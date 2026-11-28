@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from metafor import escalc_rr, fit_meta
+from metafor_pilot import escalc_rr, fit_meta
 
 ROOT = Path(__file__).parents[1]
 DATA = np.genfromtxt(ROOT / "reference/v1/bcg.csv", delimiter=",", names=True,
@@ -142,7 +142,7 @@ def test_hand_calculated_fixed_effect():
 @pytest.mark.parametrize("fixture", ["v1", "v2-interior"])
 def test_synthetic_phylogenetic_fixtures_match_r_reference(fixture):
     import csv
-    from metafor import fit_phylo
+    from metafor_pilot import fit_phylo
     root = ROOT / "reference/phylogeny" / fixture
     observations = list(csv.DictReader((root / "observations.csv").open()))
     with (root / "species-correlation.csv").open(newline="") as handle:
@@ -167,7 +167,7 @@ def test_synthetic_phylogenetic_fixtures_match_r_reference(fixture):
 
 @pytest.mark.phylogeny_model
 def test_phylogenetic_optimizer_expands_past_its_initial_variance_bound():
-    from metafor import fit_phylo
+    from metafor_pilot import fit_phylo
     result = fit_phylo([-1.,-1.,1.,1.],[.1]*4,["a","a","b","b"],
                        [[1.,.999],[.999,1.]],["a","b"])
     assert result.tau2 == pytest.approx(1950.00332547, rel=1e-4, abs=0.1)
@@ -175,7 +175,7 @@ def test_phylogenetic_optimizer_expands_past_its_initial_variance_bound():
 
 @pytest.mark.phylogeny_model
 def test_phylogenetic_variance_confounded_with_intercept_is_fixed_at_zero():
-    from metafor import fit_phylo
+    from metafor_pilot import fit_phylo
     with pytest.warns(RuntimeWarning, match="not identifiable"):
         result = fit_phylo([1., 2., 3.], [.1, .1, .1], ["only"] * 3,
                            [[1.]], ["only"])
@@ -197,7 +197,7 @@ def test_bcg_moderator_predictions_match_reference():
 
 @pytest.mark.bcg_adapters
 def test_forest_plot_data_preserves_raw_row_order_and_matches_effects():
-    from metafor import forest_plot_data
+    from metafor_pilot import forest_plot_data
     yi, vi = escalc_rr(DATA["tpos"], DATA["tneg"], DATA["cpos"], DATA["cneg"])
     model = fit_meta(yi, vi)
     data = forest_plot_data(yi, vi, DATA["author"], model)
@@ -218,7 +218,7 @@ def test_forest_plot_data_preserves_raw_row_order_and_matches_effects():
 
 @pytest.mark.bcg_edges
 def test_forest_data_excludes_missing_rows_without_renumbering():
-    from metafor import forest_plot_data
+    from metafor_pilot import forest_plot_data
     data = forest_plot_data([0.1, np.nan, 0.3], [0.2, 0.1, 0.4], ["a", "missing", "c"])
     assert [row["row"] for row in data["rows"]] == [1, 3]
 
@@ -226,7 +226,7 @@ def test_forest_data_excludes_missing_rows_without_renumbering():
 @pytest.mark.bcg_adapters
 def test_formula_adapter_matches_matrix_design_and_preserves_rows():
     import pandas as pd
-    from metafor import fit_meta_formula
+    from metafor_pilot import fit_meta_formula
     yi, vi = escalc_rr(DATA["tpos"], DATA["tneg"], DATA["cpos"], DATA["cneg"])
     table = pd.DataFrame({"yi": yi, "vi": vi, "ablat": DATA["ablat"]},
                          index=DATA["trial"])
@@ -246,7 +246,7 @@ def test_formula_adapter_matches_matrix_design_and_preserves_rows():
 @pytest.mark.bcg_adapters
 def test_formula_adapter_rejects_multiple_response_terms():
     import pandas as pd
-    from metafor import fit_meta_formula
+    from metafor_pilot import fit_meta_formula
     with pytest.raises(ValueError, match="exactly one response"):
         fit_meta_formula(pd.DataFrame({"yi": [1., 2.], "ablat": [3., 4.], "vi": [.2, .3]}),
                          "yi + ablat ~ 1")
@@ -255,7 +255,7 @@ def test_formula_adapter_rejects_multiple_response_terms():
 @pytest.mark.bcg_adapters
 def test_formula_adapter_does_not_silently_drop_zero_sampling_variance():
     import pandas as pd
-    from metafor import fit_meta_formula
+    from metafor_pilot import fit_meta_formula
     data = pd.DataFrame({"yi":[0.1,0.2,0.3],"vi":[0.2,0.0,0.3],"x":[1.,2.,3.]})
     with pytest.raises(NotImplementedError, match="zero sampling variances"):
         fit_meta_formula(data,"yi ~ x")
@@ -266,7 +266,7 @@ def test_formula_adapter_does_not_silently_drop_zero_sampling_variance():
 @pytest.mark.bcg_adapters
 def test_formula_adapter_maps_nonfinite_response_back_to_original_rows():
     import pandas as pd
-    from metafor import fit_meta_formula
+    from metafor_pilot import fit_meta_formula
     table = pd.DataFrame({"yi": [0.1, np.inf, 0.3, 0.5], "vi": [.2] * 4,
                           "x": [0., 1., 2., 3.]}, index=[11, 12, 13, 14])
     fitted = fit_meta_formula(table, "yi ~ x", method="FE")

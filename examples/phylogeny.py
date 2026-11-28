@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 import numpy as np
-from metafor import fit_phylo
+from metafor_pilot import fit_phylo
 
 ROOT = Path(__file__).parents[1]
 parser = argparse.ArgumentParser(description="Run a supplied-correlation phylogenetic fixture.")

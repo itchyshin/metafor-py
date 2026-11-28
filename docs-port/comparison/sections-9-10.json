@@ -1,0 +1,1459 @@
+[
+ {
+  "r_name": "AIC.matreg",
+  "native_name": "Matreg.AIC",
+  "r_signature": "AIC.matreg(object, ..., k=2, correct=FALSE, REML=FALSE)",
+  "native_signature": "Matreg.AIC(self, REML=False)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a plain float.",
+  "behaviour_differences": [
+   "The AIC is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); the R arguments k and correct and extra model arguments (...) are not accepted."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": "src/metafor/w5_matreg.py:60",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "BIC.matreg",
+  "native_name": "Matreg.BIC",
+  "r_signature": "BIC.matreg(object, ..., REML=FALSE)",
+  "native_signature": "Matreg.BIC(self, REML=False)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a plain float.",
+  "behaviour_differences": [
+   "The BIC is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); extra model arguments (...) are not accepted."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": "src/metafor/w5_matreg.py:65",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "aggregate.escalc",
+  "native_name": "aggregate_escalc",
+  "r_signature": "aggregate.escalc(x, cluster, time, obs, V, struct=\"CS\", rho, phi, weighted=TRUE, checkpd=TRUE, fun, na.rm=TRUE, addk=FALSE, subset, select, digits, var.names, ...)",
+  "native_signature": "aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct='CS', rho=None, phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False, subset=None, select=None, digits=<unset>, var_names=None)",
+  "argument_renames": [
+   [
+    "na.rm",
+    "na_rm"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns an escalc data frame. Python returns the package's Escalc table type.",
+  "behaviour_differences": [
+   "na.rm is written na_rm and var.names is var_names. select takes column names or 0-based positions; subset takes a logical mask or 1-based positions.",
+   "The digits argument, if left out, takes an internal 'unset' marker (R: missing)."
+  ],
+  "match_with_R": "measured within tolerance (recorded as the escalc-methods group: 240 pass, 0 fail; the report does not say which methods the 240 cases cover)",
+  "where": "src/metafor/escalc_methods.py:1260",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "bldiag",
+  "native_name": "bldiag",
+  "r_signature": "bldiag(..., order)",
+  "native_signature": "bldiag(*blocks, order=None, order_called=False)",
+  "argument_renames": [],
+  "returns_difference": "R returns a matrix (class vcovmat is kept when any input has it). Python returns an RArray that keeps the class 'vcovmat' when any input has it.",
+  "behaviour_differences": [
+   "Blocks are passed as separate arguments or as one list or dict. Scalars and vectors become diagonal blocks, and sparse inputs are made dense.",
+   "order permutes rows and columns as in R; because Python cannot see whether R's order() was called inside the argument, the extra flag order_called must be set when the value is already the output of order()."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the reshape group: 979 Python passes against 978 R cases; no per-function breakdown is reported)",
+  "where": "src/metafor/reshape.py:1431",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "blsplit",
+  "native_name": "blsplit",
+  "r_signature": "blsplit(x, cluster, fun, args, sort=FALSE)",
+  "native_signature": "blsplit(x, cluster=None, fun=None, args=None, sort=False)",
+  "argument_renames": [],
+  "returns_difference": "R returns a list of blocks (named by cluster). Python returns a dict keyed by the cluster labels as text; a missing cluster uses the key None.",
+  "behaviour_differences": [
+   "fun can be a callable or the name of a NumPy function; args can be a dict (named extra arguments), a list or tuple (positional) or None."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the reshape group: 979 Python passes against 978 R cases; no per-function breakdown is reported)",
+  "where": "src/metafor/reshape.py:1533",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "cmicalc",
+  "native_name": null,
+  "r_signature": "cmicalc(mi, method=\"exact\")",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python function of this name; nothing is returned.",
+  "behaviour_differences": [
+   "This function is not provided in the Python package (not in the list of exported names); use the R package for it."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "coef.deltamethod",
+  "native_name": null,
+  "r_signature": "coef.deltamethod(object, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python equivalent because deltamethod() is not provided.",
+  "behaviour_differences": [
+   "deltamethod() is not exported, so there is no result object to extract from."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "coef.matreg",
+  "native_name": "Matreg.coef",
+  "r_signature": "coef.matreg(object, ...)",
+  "native_signature": "Matreg.coef(self)",
+  "argument_renames": [],
+  "returns_difference": "R returns a named numeric vector. Python returns a plain NumPy array of the coefficients with no names; the names are in the result's rownames.",
+  "behaviour_differences": [
+   "Python implements this as a method of the result (coef()), not through the package-level coef() function, which raises a TypeError for a Matreg result."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": "src/metafor/w5_matreg.py:44",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "coef.permutest.rma.uni",
+  "native_name": null,
+  "r_signature": "coef.permutest.rma.uni(object, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available: the permutation-test result in Python is a PermutestRmaUni object (not exported at top level) and coef() raises a TypeError for it.",
+  "behaviour_differences": [
+   "Python's coef() does not accept a permutation-test result; read the table from the result object itself."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "coef.rma",
+  "native_name": "coef",
+  "r_signature": "coef.rma(object, ...)",
+  "native_signature": "coef(x, type=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "R returns a named numeric vector (a list of beta and alpha for location-scale models). Python returns a NamedVec (an ordered name-to-number mapping) for ordinary models and a plain dict {'beta': ..., 'alpha': ...} for location-scale models; names are the same ('intrcpt', ...).",
+  "behaviour_differences": [
+   "The function takes a fitted model and works for the ordinary univariate and Mantel-Haenszel/Peto models only; it raises a TypeError for a summary object, a permutation-test result or a Matreg result (call the object's own method instead).",
+   "type is an explicit argument (R reads it from ...); type='beta' or type='alpha' selects one set of coefficients of a location-scale model."
+  ],
+  "match_with_R": "measured with gaps: recorded only inside the result-methods group (1293 pass against 1295 R cases); the recorded gap is in confint for location-scale models, and coef itself is not itemised",
+  "where": "src/metafor/uni_methods.py:1435",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "coef.summary.rma",
+  "native_name": null,
+  "r_signature": "coef.summary.rma(object, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available as a separate function: Python's coef() raises a TypeError when given a summary object.",
+  "behaviour_differences": [
+   "In R, coef() applied to summary() output returns the full coefficient table. Python's coef() rejects the summary object; read the table from the fitted model instead."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "confint.matreg",
+  "native_name": null,
+  "r_signature": "confint.matreg(object, parm, level, digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available: the Matreg result has no confint method.",
+  "behaviour_differences": [
+   "Confidence intervals of a matreg() fit cannot be requested after the fact; the coefficient table in the result already has the interval limits (ci.lb, ci.ub) at the level given to matreg()."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "contrmat",
+  "native_name": null,
+  "r_signature": "contrmat(data, grp1, grp2, last, shorten=FALSE, minlen=2, check=TRUE, append=TRUE)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python function of this name; nothing is returned.",
+  "behaviour_differences": [
+   "This function is not provided in the Python package (not in the list of exported names); use the R package for it."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "deltamethod",
+  "native_name": null,
+  "r_signature": "deltamethod(x, vcov, fun, order=1, level, H0=0, digits)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python function of this name; nothing is returned.",
+  "behaviour_differences": [
+   "This function is not provided in the Python package (not in the list of exported names); use the R package for it."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "dfround",
+  "native_name": "dfround",
+  "r_signature": "dfround(x, digits, drop0=TRUE)",
+  "native_signature": "dfround(x, digits=None, drop0=True)",
+  "argument_renames": [],
+  "returns_difference": "Both return the rounded data frame; Python returns an RDataFrame (the package's own table type).",
+  "behaviour_differences": [
+   "Python accepts an RDataFrame, a NumPy 2-D array, an RMatrix or a pandas-like table; a plain dict is rejected with the same error R gives for a non-data-frame.",
+   "If digits is not given both use 0."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/helpers.py:126",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "emmprep",
+  "native_name": "emmprep",
+  "r_signature": "emmprep(x, verbose=FALSE, ...)",
+  "native_signature": "emmprep(x, verbose=False, file=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "R returns the reference grid created by emmeans::qdrg. Python returns an EmmGrid object built by the package's own code (the R emmeans package is not used).",
+  "behaviour_differences": [
+   "Works for ordinary univariate and rma.glmm fits fitted with a moderator formula; it stops with an error if redundant predictors were dropped or no formula was given.",
+   "The data, df, sigma and tran inputs can be passed as keyword arguments; the verbose output is written to the stream given by file (default standard output).",
+   "Joint tests and contrasts on the result are not covered by the recorded comparison."
+  ],
+  "match_with_R": "measured with gaps: 27 cases within 1e-4; 8 not implemented; joint tests and contrasts not covered",
+  "where": "src/metafor/w6_util.py:253",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fmtp",
+  "native_name": "fmtp",
+  "r_signature": "fmtp(p, digits=4, pname=\"\", equal=FALSE, sep=FALSE, add0=FALSE, quote=FALSE)",
+  "native_signature": "fmtp(p, digits=4, pname='', equal=False, sep=False, add0=False, quote=False)",
+  "argument_renames": [],
+  "returns_difference": "R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).",
+  "behaviour_differences": [
+   "Formats p-values as text. Defaults match R (digits 4, no leading zero added)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/fmt.py:35",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fmtp2",
+  "native_name": "fmtp2",
+  "r_signature": "fmtp2(p, cutoff=c(0.001,0.06), pname=\"p\", sep=TRUE, add0=FALSE, quote=FALSE)",
+  "native_signature": "fmtp2(p, cutoff=(0.001, 0.06), pname='p', sep=True, add0=False, quote=False)",
+  "argument_renames": [],
+  "returns_difference": "R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).",
+  "behaviour_differences": [
+   "Formats p-values as text using the two cutoffs (0.001 and 0.06) as R does; defaults match R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/fmt.py:65",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fmtt",
+  "native_name": "fmtt",
+  "r_signature": "fmtt(val, tname, df, df1, df2, pval, digits=4, pname=\"p-val\", format=1, sep=TRUE, quote=FALSE, call=FALSE, ...)",
+  "native_signature": "fmtt(val, tname=None, df=None, df1=None, df2=None, pval=None, digits=4.0, pname='p-val', format=1, sep=True, quote=False, call=False, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).",
+  "behaviour_differences": [
+   "Formats a test statistic with its degrees of freedom and p-value as text. Python's digits default is 4.0 (a float) where R has 4; the output was shown to agree on one example (t(df = 5) = 2.1000, p-val = 0.0300)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/fmt.py:170",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fmtx",
+  "native_name": "fmtx",
+  "r_signature": "fmtx(x, digits=4, flag=\"\", quote=FALSE, ...)",
+  "native_signature": "fmtx(x, digits=4.0, flag='', quote=False, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).",
+  "behaviour_differences": [
+   "Formats numbers as text with a fixed number of digits; defaults match R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/fmt.py:100",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "formula.rma",
+  "native_name": null,
+  "r_signature": "formula.rma(x, type=\"mods\", ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "R returns a formula object. A formula(x) function in the code returns the stored formula text of the moderators (None when no formula was given) but is not exported from the package.",
+  "behaviour_differences": [
+   "The package does not export formula(); the moderator formula is stored on the fitted model as formula_mods (text) and may be None."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/w6_glmm_methods.py:253 (defined, not exported)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "getmfopt",
+  "native_name": "getmfopt",
+  "r_signature": "getmfopt(x, default=NULL)",
+  "native_signature": "getmfopt(x=<unset>, default=None)",
+  "argument_renames": [],
+  "returns_difference": "R returns the option value or the default. Python returns the same, read from a module-level store instead of R's options('metafor').",
+  "behaviour_differences": [
+   "The option name is passed as a string (getmfopt('digits')); R takes the unquoted name (getmfopt(digits)).",
+   "The option store is a Python dict held in the package, not R's session options, so settings do not carry over to or from R.",
+   "Asking for an option when the stored state is not a dict raises an error that mimics R's 'subscript out of bounds'."
+  ],
+  "match_with_R": "measured with gaps: 58 of 61 getmfopt/setmfopt cases pass and 3 were not run; option effects 11 of 11",
+  "where": "src/metafor/w6_util.py:35",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "logLik.matreg",
+  "native_name": "Matreg.logLik",
+  "r_signature": "logLik.matreg(object, REML=FALSE, ...)",
+  "native_signature": "Matreg.logLik(self, REML=False)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a plain float. R's logLik returns an object of class logLik that carries extra attributes (such as the number of parameters); the Python float carries none.",
+  "behaviour_differences": [
+   "The log-likelihood is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); extra model arguments (...) are not accepted."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": "src/metafor/w5_matreg.py:55",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "matreg",
+  "native_name": "matreg",
+  "r_signature": "matreg(y, x, R, n, V, cov=FALSE, means, ztor=FALSE, nearpd=FALSE, level=95, digits, ...)",
+  "native_signature": "matreg(y, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False, nearpd=False, level=95)",
+  "argument_renames": [],
+  "returns_difference": "R returns an object of class matreg (a list). Python returns a Matreg, a dict subclass whose entries can also be read as attributes; the keys are given in both R-style dotted form ('fit.stats', 'sigma2.ml') and underscore form ('fit_stats', 'sigma2_ml').",
+  "behaviour_differences": [
+   "The R arguments digits and ... are not accepted.",
+   "The data are given as R (a correlation or covariance matrix); to supply variable names pass R as a tuple (matrix, names). The formula form y='a~b' is accepted as text.",
+   "The level argument keeps R's meaning (95 for 95 per cent).",
+   "Print, summary, confint and predict for the result are not provided; only coef, vcov, sigma, logLik, AIC and BIC methods exist.",
+   "R arguments with no Python counterpart in the signature: digits."
+  ],
+  "match_with_R": "measured within tolerance (23 of 23 cases agree to 1e-10; print, summary, confint and predict of the result are recorded as not verified)",
+  "where": "src/metafor/w5_matreg.py:71",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "metafor.news",
+  "native_name": null,
+  "r_signature": "metafor.news()",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python function of this name; nothing is returned.",
+  "behaviour_differences": [
+   "This function is not provided in the Python package (not in the list of exported names); use the R package for it."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "model.matrix.rma",
+  "native_name": "model_matrix (different meaning)",
+  "r_signature": "model.matrix.rma(object, asdf=FALSE, ...)",
+  "native_signature": "model_matrix(rhs, data, k)",
+  "argument_renames": [],
+  "returns_difference": "R returns the model matrix of a fitted model. The exported name model_matrix does something else: it builds a design matrix from a formula text and a data table and returns (matrix, column_names).",
+  "behaviour_differences": [
+   "Do not use the exported model_matrix to get the design matrix of a fitted model; its arguments are (rhs, data, k) and it expands a formula. The design matrix of a fit is the .X attribute (a NumPy array with k rows). An extractor with the R meaning exists in the code but is not exported."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/w2_formula.py:202",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "pairmat",
+  "native_name": null,
+  "r_signature": "pairmat(x, btt, btt2, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python function of this name; nothing is returned.",
+  "behaviour_differences": [
+   "This function is not provided in the Python package (not in the list of exported names); use the R package for it."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "predict.matreg",
+  "native_name": null,
+  "r_signature": "predict.matreg(object, newmods, intercept, addx=FALSE, level, adjust=FALSE, digits, transf, targs, vcov=FALSE, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available: the Matreg result has no predict method.",
+  "behaviour_differences": [
+   "Predictions from a matreg() fit are not provided by the package."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.confint.matreg",
+  "native_name": null,
+  "r_signature": "print.confint.matreg(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available.",
+  "behaviour_differences": [
+   "No print method exists for matreg confidence intervals because confint for matreg is not provided."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "replmiss",
+  "native_name": "replmiss",
+  "r_signature": "replmiss(x, y, data)",
+  "native_signature": "replmiss(x, y, data=None)",
+  "argument_renames": [],
+  "returns_difference": "R returns a vector of the same type as x. Python returns a list when given a list and a NumPy array when given an array.",
+  "behaviour_differences": [
+   "Replaces missing entries of x with the value y (optionally looked up in data). In Python a missing number is NaN."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/helpers.py:32",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "reporter",
+  "native_name": "reporter",
+  "r_signature": "reporter(x, ...)",
+  "native_signature": "reporter(x, dir=None, filename=None, format='html_document', open=False, digits=None, forest=None, funnel=None, footnotes=False, verbose=False, object_name=None, call=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns the path of the written .Rmd file. R returns the path of the output file invisibly, after rendering.",
+  "behaviour_differences": [
+   "Only the R Markdown text is written. Rendering to html, pdf or docx, copying references.bib and apa.csl, saving the .rdata file and opening the output are not done.",
+   "Because Python has no deparse(substitute(x)), the model's name and call text are passed as object_name and call.",
+   "The default for open is False (R: TRUE)."
+  ],
+  "match_with_R": "measured with gaps: R Markdown text 11 of 11 lines-for-lines and error messages 13 of 13; reporter to PDF needs pdflatex and is not verified",
+  "where": "src/metafor/w6_util.py:634",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "reporter.rma.uni",
+  "native_name": "reporter",
+  "r_signature": "reporter.rma.uni(x, dir, filename, format=\"html_document\", open=TRUE, digits, forest, funnel, footnotes=FALSE, verbose=TRUE, ...)",
+  "native_signature": "reporter(x, dir=None, filename=None, format='html_document', open=False, digits=None, forest=None, funnel=None, footnotes=False, verbose=False, object_name=None, call=None)",
+  "argument_renames": [],
+  "returns_difference": "As for reporter(): Python returns the path of the written .Rmd file; there is no separate method.",
+  "behaviour_differences": [
+   "In Python this is the one function reporter(); it handles the univariate-model case. Rendering, bibliography copying, the .rdata file and open=TRUE are not done; object_name and call replace R's deparse(substitute(x)) and capture.output(x$call).",
+   "The defaults differ: open is False (R: TRUE), verbose is False (R: TRUE), and footnotes is False as in R."
+  ],
+  "match_with_R": "measured with gaps: R Markdown text 11 of 11 and error messages 13 of 13; reporter to PDF needs pdflatex and is not verified",
+  "where": "src/metafor/w6_util.py:634",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "setmfopt",
+  "native_name": "setmfopt",
+  "r_signature": "setmfopt(...)",
+  "native_signature": "setmfopt(*unnamed, **newopts)",
+  "argument_renames": [],
+  "returns_difference": "Python returns None (R returns nothing visible).",
+  "behaviour_differences": [
+   "Options are given as keyword arguments (setmfopt(digits=3)); unnamed arguments are ignored, as in R. Setting an option to None removes it, as setting it to NULL does in R.",
+   "The checks on the values (space must be logical, digits numeric, theme one of the listed names, fg and bg text) follow R and raise ValueError."
+  ],
+  "match_with_R": "measured with gaps: 58 of 61 getmfopt/setmfopt cases pass and 3 were not run; option effects 11 of 11",
+  "where": "src/metafor/w6_util.py:70",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "sigma.matreg",
+  "native_name": "Matreg.sigma",
+  "r_signature": "sigma.matreg(object, REML=TRUE, ...)",
+  "native_signature": "Matreg.sigma(self, REML=True)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a plain float.",
+  "behaviour_differences": [
+   "The method raises a ValueError unless the regression was fitted from sample sizes with t-tests (test is 't'). The REML argument defaults to True, as in R."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": "src/metafor/w5_matreg.py:50",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "to.long",
+  "native_name": "to_long",
+  "r_signature": "to.long(measure, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, sdi, ni, data, slab, subset, add=1/2, to=\"none\", drop00=FALSE, vlong=FALSE, append=TRUE, var.names)",
+  "native_signature": "to_long(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None, data=None, slab=None, subset=None, add=0.5, to='none', drop00=False, vlong=False, append=True, var_names=None)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame. Python returns an RFrame (the package's table type).",
+  "behaviour_differences": [
+   "var.names is written var_names. subset takes a logical mask or 1-based positions (as in R), and append takes True/False, 1-based column positions or (partial) column names.",
+   "The na.action is read from the package's options store rather than R's options."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the reshape group: 979 Python passes against 978 R cases; no per-function breakdown is reported)",
+  "where": "src/metafor/reshape.py:869",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "to.table",
+  "native_name": "to_table",
+  "r_signature": "to.table(measure, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, sdi, ni, data, slab, subset, add=1/2, to=\"none\", drop00=FALSE, rows, cols)",
+  "native_signature": "to_table(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None, data=None, slab=None, subset=None, add=0.5, to='none', drop00=False, rows=None, cols=None, **kwargs)",
+  "argument_renames": [],
+  "returns_difference": "unconfirmed: R returns a table (the return value of to.table is not compared here); Python returns the package's own array-with-names type.",
+  "behaviour_differences": [
+   "Arguments follow R; extra keyword arguments are accepted. Python's positions in rows and cols are not recorded here as 0- or 1-based (unconfirmed)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the reshape group: 979 Python passes against 978 R cases; no per-function breakdown is reported)",
+  "where": "src/metafor/reshape.py:1031",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "to.wide",
+  "native_name": "to_wide",
+  "r_signature": "to.wide(data, study, grp, ref, grpvars, postfix=c(\".1\",\".2\"), addid=TRUE, addcomp=TRUE, adddesign=TRUE, minlen=2, var.names=c(\"id\",\"comp\",\"design\"))",
+  "native_signature": "to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=('.1', '.2'), addid=True, addcomp=True, adddesign=True, minlen=2, var_names=('id', 'comp', 'design'))",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame. Python returns the package's table type (RFrame).",
+  "behaviour_differences": [
+   "var.names is written var_names and its default is a tuple. postfix defaults to ('.1', '.2') as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the reshape group: 979 Python passes against 978 R cases; no per-function breakdown is reported)",
+  "where": "src/metafor/reshape.py:1147",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.abt",
+  "native_name": "transf_abt",
+  "r_signature": "transf.abt(xi)",
+  "native_signature": "transf_abt(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:580",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ahw",
+  "native_name": "transf_ahw",
+  "r_signature": "transf.ahw(xi)",
+  "native_signature": "transf_ahw(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:528",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.arcsin",
+  "native_name": "transf_arcsin",
+  "r_signature": "transf.arcsin(xi)",
+  "native_signature": "transf_arcsin(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:338",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.clestod",
+  "native_name": "transf_clestod",
+  "r_signature": "transf.clestod(xi)",
+  "native_signature": "transf_clestod(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:662",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtobesd",
+  "native_name": "transf_dtobesd",
+  "r_signature": "transf.dtobesd(xi)",
+  "native_signature": "transf_dtobesd(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:691",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtocles",
+  "native_name": "transf_dtocles",
+  "r_signature": "transf.dtocles(xi)",
+  "native_signature": "transf_dtocles(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:657",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtocles.int",
+  "native_name": "transf_dtocles_int",
+  "r_signature": "transf.dtocles.int(xi, targs=NULL)",
+  "native_signature": "transf_dtocles_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:671",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtocliffd",
+  "native_name": "transf_dtocliffd",
+  "r_signature": "transf.dtocliffd(xi)",
+  "native_signature": "transf_dtocliffd(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:686",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtolnor.logis",
+  "native_name": "transf_dtolnor_logis",
+  "r_signature": "transf.dtolnor.logis(xi)",
+  "native_signature": "transf_dtolnor_logis(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:859",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtolnor.norm",
+  "native_name": "transf_dtolnor_norm",
+  "r_signature": "transf.dtolnor.norm(xi)",
+  "native_signature": "transf_dtolnor_norm(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:854",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtomd",
+  "native_name": "transf_dtomd",
+  "r_signature": "transf.dtomd(xi, targs=NULL)",
+  "native_signature": "transf_dtomd(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:698",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtoovl",
+  "native_name": "transf_dtoovl",
+  "r_signature": "transf.dtoovl(xi)",
+  "native_signature": "transf_dtoovl(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:652",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtorbis",
+  "native_name": "transf_dtorbis",
+  "r_signature": "transf.dtorbis(xi, n1i, n2i)",
+  "native_signature": "transf_dtorbis(xi, n1i=None, n2i=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) n1i, n2i have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:734",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtorpb",
+  "native_name": "transf_dtorpb",
+  "r_signature": "transf.dtorpb(xi, n1i, n2i)",
+  "native_signature": "transf_dtorpb(xi, n1i=None, n2i=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) n1i, n2i have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:726",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtou1",
+  "native_name": "transf_dtou1",
+  "r_signature": "transf.dtou1(xi)",
+  "native_signature": "transf_dtou1(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:636",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtou2",
+  "native_name": "transf_dtou2",
+  "r_signature": "transf.dtou2(xi)",
+  "native_signature": "transf_dtou2(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:642",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.dtou3",
+  "native_name": "transf_dtou3",
+  "r_signature": "transf.dtou3(xi)",
+  "native_signature": "transf_dtou3(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:647",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.exp.int",
+  "native_name": "transf_exp_int",
+  "r_signature": "transf.exp.int(xi, targs=NULL)",
+  "native_signature": "transf_exp_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:263",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.exp.mode",
+  "native_name": "transf_exp_mode",
+  "r_signature": "transf.exp.mode(xi, targs=NULL)",
+  "native_signature": "transf_exp_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:270",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iabt",
+  "native_name": "transf_iabt",
+  "r_signature": "transf.iabt(xi)",
+  "native_signature": "transf_iabt(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:588",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iabt.int",
+  "native_name": "transf_iabt_int",
+  "r_signature": "transf.iabt.int(xi, targs=NULL)",
+  "native_signature": "transf_iabt_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:597",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iabt.mode",
+  "native_name": "transf_iabt_mode",
+  "r_signature": "transf.iabt.mode(xi, targs=NULL)",
+  "native_signature": "transf_iabt_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:616",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iahw",
+  "native_name": "transf_iahw",
+  "r_signature": "transf.iahw(xi)",
+  "native_signature": "transf_iahw(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:535",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iahw.int",
+  "native_name": "transf_iahw_int",
+  "r_signature": "transf.iahw.int(xi, targs=NULL)",
+  "native_signature": "transf_iahw_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:544",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iahw.mode",
+  "native_name": "transf_iahw_mode",
+  "r_signature": "transf.iahw.mode(xi, targs=NULL)",
+  "native_signature": "transf_iahw_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:563",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iarcsin",
+  "native_name": "transf_iarcsin",
+  "r_signature": "transf.iarcsin(xi)",
+  "native_signature": "transf_iarcsin(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:348",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iarcsin.int",
+  "native_name": "transf_iarcsin_int",
+  "r_signature": "transf.iarcsin.int(xi, targs=NULL)",
+  "native_signature": "transf_iarcsin_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:360",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iarcsin.mode",
+  "native_name": "transf_iarcsin_mode",
+  "r_signature": "transf.iarcsin.mode(xi, targs=NULL)",
+  "native_signature": "transf_iarcsin_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:379",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iirft",
+  "native_name": "transf_iirft",
+  "r_signature": "transf.iirft(xi, ti)",
+  "native_signature": "transf_iirft(xi, ti=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) ti have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:513",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ilogit",
+  "native_name": "transf_ilogit",
+  "r_signature": "transf.ilogit(xi)",
+  "native_signature": "transf_ilogit(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:289",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ilogit.int",
+  "native_name": "transf_ilogit_int",
+  "r_signature": "transf.ilogit.int(xi, targs=NULL)",
+  "native_signature": "transf_ilogit_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:295",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ilogit.mode",
+  "native_name": "transf_ilogit_mode",
+  "r_signature": "transf.ilogit.mode(xi, targs=NULL)",
+  "native_signature": "transf_ilogit_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:309",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ipft",
+  "native_name": "transf_ipft",
+  "r_signature": "transf.ipft(xi, ni)",
+  "native_signature": "transf_ipft(xi, ni=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) ni have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:476",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ipft.hm",
+  "native_name": "transf_ipft_hm",
+  "r_signature": "transf.ipft.hm(xi, targs)",
+  "native_signature": "transf_ipft_hm(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Needs targs (a dict) as in R; Python gives it a default of None."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:482",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iprobit",
+  "native_name": "transf_iprobit",
+  "r_signature": "transf.iprobit(xi)",
+  "native_signature": "transf_iprobit(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:408",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iprobit.int",
+  "native_name": "transf_iprobit_int",
+  "r_signature": "transf.iprobit.int(xi, targs=NULL)",
+  "native_signature": "transf_iprobit_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:413",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.iprobit.mode",
+  "native_name": "transf_iprobit_mode",
+  "r_signature": "transf.iprobit.mode(xi, targs=NULL)",
+  "native_signature": "transf_iprobit_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:427",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.irft",
+  "native_name": "transf_irft",
+  "r_signature": "transf.irft(xi, ti)",
+  "native_signature": "transf_irft(xi, ti=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) ti have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:507",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.isqrt",
+  "native_name": "transf_isqrt",
+  "r_signature": "transf.isqrt(xi)",
+  "native_signature": "transf_isqrt(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:495",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.lnortod.logis",
+  "native_name": "transf_lnortod_logis",
+  "r_signature": "transf.lnortod.logis(xi)",
+  "native_signature": "transf_lnortod_logis(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:849",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.lnortod.norm",
+  "native_name": "transf_lnortod_norm",
+  "r_signature": "transf.lnortod.norm(xi)",
+  "native_signature": "transf_lnortod_norm(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:844",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.lnortord",
+  "native_name": "transf_lnortord",
+  "r_signature": "transf.lnortord(xi, pc)",
+  "native_signature": "transf_lnortord(xi, pc=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) pc have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:828",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.lnortorr",
+  "native_name": "transf_lnortorr",
+  "r_signature": "transf.lnortorr(xi, pc)",
+  "native_signature": "transf_lnortorr(xi, pc=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) pc have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:836",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.lnortortet.digby",
+  "native_name": "transf_lnortortet_digby",
+  "r_signature": "transf.lnortortet.digby(xi)",
+  "native_signature": "transf_lnortortet_digby(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:871",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.lnortortet.pearson",
+  "native_name": "transf_lnortortet_pearson",
+  "r_signature": "transf.lnortortet.pearson(xi)",
+  "native_signature": "transf_lnortortet_pearson(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:864",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.logit",
+  "native_name": "transf_logit",
+  "r_signature": "transf.logit(xi)",
+  "native_signature": "transf_logit(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:281",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.pft",
+  "native_name": "transf_pft",
+  "r_signature": "transf.pft(xi, ni)",
+  "native_signature": "transf_pft(xi, ni=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) ni have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:460",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.probit",
+  "native_name": "transf_probit",
+  "r_signature": "transf.probit(xi)",
+  "native_signature": "transf_probit(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:400",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.r2toz",
+  "native_name": "transf_r2toz",
+  "r_signature": "transf.r2toz(xi)",
+  "native_signature": "transf_r2toz(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:247",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.rpbtod",
+  "native_name": "transf_rpbtod",
+  "r_signature": "transf.rpbtod(xi, n1i, n2i)",
+  "native_signature": "transf_rpbtod(xi, n1i=None, n2i=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) n1i, n2i have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:799",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.rpbtorbis",
+  "native_name": "transf_rpbtorbis",
+  "r_signature": "transf.rpbtorbis(xi, pi)",
+  "native_signature": "transf_rpbtorbis(xi, pi=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) pi have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:764",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.rtod",
+  "native_name": "transf_rtod",
+  "r_signature": "transf.rtod(xi, n1i, n2i)",
+  "native_signature": "transf_rtod(xi, n1i=None, n2i=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) n1i, n2i have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:782",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.rtorpb",
+  "native_name": "transf_rtorpb",
+  "r_signature": "transf.rtorpb(xi, pi)",
+  "native_signature": "transf_rtorpb(xi, pi=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R.",
+   "The extra argument(s) pi have no default in R's signature; in Python they default to None, and None stands for R's missing (for example transf_rtorpb(0.3) uses pi = 0.5 as R does). Where R has no fallback (for example ni for transf_ipft), Python raises a ValueError saying the argument is missing."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:773",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.rtoz",
+  "native_name": "transf_rtoz",
+  "r_signature": "transf.rtoz(xi)",
+  "native_signature": "transf_rtoz(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:203",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ztor",
+  "native_name": "transf_ztor",
+  "r_signature": "transf.ztor(xi)",
+  "native_signature": "transf_ztor(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:211",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ztor.int",
+  "native_name": "transf_ztor_int",
+  "r_signature": "transf.ztor.int(xi, targs=NULL)",
+  "native_signature": "transf_ztor_int(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError. R names the same list element tau2 in targs.",
+   "For a single number as input, Python returns a length-1 NumPy array rather than a plain float (observed for transf_ilogit_int)."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:217",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ztor.mode",
+  "native_name": "transf_ztor_mode",
+  "r_signature": "transf.ztor.mode(xi, targs=NULL)",
+  "native_signature": "transf_ztor_mode(xi, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a NumPy array, including for a single number input (observed for transf_ilogit_int: a length-1 array); R returns a numeric vector.",
+  "behaviour_differences": [
+   "Needs targs as a dict holding tau2 (for example {'tau2': 0.1}); leaving it out raises a ValueError."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:231",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "transf.ztor2",
+  "native_name": "transf_ztor2",
+  "r_signature": "transf.ztor2(xi)",
+  "native_signature": "transf_ztor2(xi)",
+  "argument_renames": [],
+  "returns_difference": "Python returns a float for a single number and a NumPy array for a vector (R returns a numeric vector); out-of-range input gives NaN (R: NaN with a warning).",
+  "behaviour_differences": [
+   "Scalar input returns a Python float and vector input returns a NumPy array; values outside the valid range give NaN with a warning ('NaNs produced'), as in R."
+  ],
+  "match_with_R": "measured within tolerance (recorded only as the group 'helpers, conv, fmt, transf': 1121 Python passes against 1120 R cases, 0 failed; no per-function breakdown is reported)",
+  "where": "src/metafor/transf.py:254",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vcov.deltamethod",
+  "native_name": null,
+  "r_signature": "vcov.deltamethod(object, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python equivalent because deltamethod() is not provided.",
+  "behaviour_differences": [
+   "deltamethod() is not exported, so there is no result object to extract from."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vcov.matreg",
+  "native_name": "Matreg.vcov",
+  "r_signature": "vcov.matreg(object, ...)",
+  "native_signature": "Matreg.vcov(self)",
+  "argument_renames": [],
+  "returns_difference": "R returns a named matrix. Python returns a plain NumPy array (vb) with no names; the names are in the result's rownames.",
+  "behaviour_differences": [
+   "Python implements this as a method of the result (vcov()), not through the package-level vcov() function, which raises a TypeError for a Matreg result."
+  ],
+  "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
+  "where": "src/metafor/w5_matreg.py:47",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vcov.rma",
+  "native_name": "vcov",
+  "r_signature": "vcov.rma(object, type=\"fixed\", ...)",
+  "native_signature": "vcov(x, type='fixed', **ddd)",
+  "argument_renames": [],
+  "returns_difference": "R returns a matrix with row and column names. Python returns a plain NumPy array (no names) for type='fixed', and a ListRma holding two arrays for location-scale models.",
+  "behaviour_differences": [
+   "The argument type accepts the same eight choices as R ('fixed', 'beta', 'alpha', 'delta', 'obs', 'marginal', 'fitted', 'resid'); the matrices come back without row or column labels.",
+   "Works only for the ordinary univariate and Mantel-Haenszel/Peto fits; Matreg results use their own .vcov() method."
+  ],
+  "match_with_R": "measured with gaps: recorded only inside the result-methods group (1293 pass against 1295 R cases); the recorded gap is in confint for location-scale models, and vcov itself is not itemised",
+  "where": "src/metafor/uni_methods.py:1449",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vec2mat",
+  "native_name": null,
+  "r_signature": "vec2mat(x, diag=FALSE, corr=!diag, dimnames)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Python function of this name; nothing is returned.",
+  "behaviour_differences": [
+   "This function is not provided in the Python package (not in the list of exported names); use the R package for it."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "confirmed"
+ },
+ {
+  "r_name": "se.rma",
+  "native_name": null,
+  "r_signature": "se.rma(object, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "R returns a named numeric vector of standard errors. A function se(x) exists in the code (named dict of the standard errors) but is not exported from the package.",
+  "behaviour_differences": [
+   "The package does not export se(); standard errors are available as the .se attribute of the fitted model (an array) and in the coefficient table."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/metafor/w6_glmm_methods.py:264 (defined, not exported)",
+  "status": "confirmed"
+ }
+]

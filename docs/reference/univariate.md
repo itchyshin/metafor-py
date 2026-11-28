@@ -12,7 +12,7 @@ Categorical contrast parity and full R formula semantics are not claimed.
 
 ```python
 import numpy as np
-from metafor import fit_meta
+from metafor_pilot import fit_meta
 
 fixed = fit_meta(yi, vi, method="FE")
 random = fit_meta(yi, vi, method="REML")

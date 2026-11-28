@@ -1,0 +1,58 @@
+{#- Standalone layout for the metafor-py site. Styled only by assets/site.css (see the token list there). -#}
+{%- block doctype -%}<!DOCTYPE html>{%- endblock %}
+<html lang="en" data-content_root="{{ content_root }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title|striptags|e }} - metafor-py (Python)</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+{%- for css in css_files %}
+{{ css_tag(css) }}
+{%- endfor %}
+{%- for js in script_files %}
+{{ js_tag(js) }}
+{%- endfor %}
+{%- block extrahead %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="{{ pathto(master_doc) }}">metafor-py (Python)</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ pathto('index') }}">Home</a>
+      <a href="{{ pathto('getting-started') }}">Getting started</a>
+      <a href="{{ pathto('examples/index') }}">Examples</a>
+      <a href="{{ pathto('reference/index') }}">Reference</a>
+      <a href="{{ pathto('verification') }}">Verification</a>
+      <a href="{{ pathto('compared-with-r') }}">Compared with R</a>
+      <a href="{{ pathto('base-functions') }}">Base functions</a>
+      <a href="{{ pathto('plots') }}">Plots</a>
+      <a href="{{ pathto('limitations') }}">Limitations</a>
+      <a href="{{ pathto('news') }}">News</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+      onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">Light / dark</button>
+  </div>
+</header>
+<div class="page">
+  <main id="main" class="content">
+<p class="notice">Preview build of {{ build_date }}. Not yet released. Counts come from the project's test reports; every status label is worked out by one rule from those records (see Verification).</p>
+{%- block body %}{% endblock %}
+  </main>
+  {%- if toc %}
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    {{ toc }}
+  </aside>
+  {%- endif %}
+</div>
+<footer class="site-footer">
+<p>metafor-py (metafor for Python) is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e) and licensed under <strong>GPL-2.0-or-later</strong>. The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Python, 2026); see the per-file provenance notes in the repository. No dataset is bundled. Built {{ build_date }}. Preview only.</p>
+</footer>
+</body>
+</html>

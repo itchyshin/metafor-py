@@ -1,0 +1,273 @@
+[
+ {
+  "r_name": "cooks.distance.rma.uni / cooks.distance.rma.mv",
+  "native_name": "cooks_distance",
+  "r_signature": "cooks.distance.rma.uni(model, progbar=FALSE, ...); cooks.distance.rma.mv(model, progbar=FALSE, cluster, reestimate=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "cooks_distance(x, cluster=None, reestimate=True, btt=None, na_action='na.omit')",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a named numeric vector (names are the study labels). Python returns a plain NumPy array without names; the labels are not attached. With na_action='na.omit' the array is shorter than the data, as in R. Missing is NaN, not NA.",
+  "behaviour_differences": [
+   "One function handles both single-level models (rma_uni) and multilevel models (rma_mv); R has two separate methods.",
+   "R's progbar, parallel, ncpus and cl arguments do not exist; there is no progress bar and no parallel running.",
+   "btt (which coefficients enter the distance) is a named argument in Python; in R it is passed through '...' to influence().",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:688",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "dfbetas.rma.uni / dfbetas.rma.mv",
+  "native_name": "dfbetas",
+  "r_signature": "dfbetas.rma.uni(model, progbar=FALSE, ...); dfbetas.rma.mv(model, progbar=FALSE, cluster, reestimate=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "dfbetas(x, cluster=None, reestimate=True, na_action='na.omit')",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a list.rma data frame with one column per coefficient. Python returns a ListRma object that you read by key: one entry per coefficient (for example 'intrcpt', 'X1') plus 'slab' (labels as strings) and 'digits'. Column names are the model's coefficient names.",
+  "behaviour_differences": [
+   "One function covers both rma_uni and rma_mv fits.",
+   "R's progbar, parallel, ncpus and cl arguments are not available.",
+   "The result is a keyed object, not a data frame, so use result['intrcpt'] rather than a column lookup on a data frame.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:695",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hatvalues.rma.uni / hatvalues.rma.mv",
+  "native_name": "hatvalues",
+  "r_signature": "hatvalues.rma.uni(model, type=\"diagonal\", ...); hatvalues.rma.mv(model, type=\"diagonal\", ...)",
+  "native_signature": "hatvalues(x, type='diagonal', na_action='na.omit')",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a named vector (names are study labels) or a matrix with row and column names. Python returns a plain NumPy array or 2-D array with no names. Leverage values within 10 machine epsilons of 1 are set to exactly 1, as in R.",
+  "behaviour_differences": [
+   "Valid values of type are 'diagonal' (the leverage of each study) and 'matrix' (the full hat matrix); an unknown value raises an error.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:466",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "influence.rma.uni",
+  "native_name": "influence",
+  "r_signature": "influence.rma.uni(model, digits, progbar=FALSE, ...)",
+  "native_signature": "influence(x, btt=None, digits=None, measure='all', na_action='na.omit')",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns an object of class infl.rma.uni with parts inf, dfbs, ids, not.na, is.infl, tau2, QE, k, p, m, digits. Python returns a ListRma with the same parts, but names use underscores (not_na, is_infl, ci_lb style) because dots are not valid in Python names. inf holds rstudent, dffits, cook_d, cov_r, tau2_del, QE_del, hat, weight, inf (a '*' flag) and slab (R: cook.d, cov.r, tau2.del, QE.del). ids are 1-based and follow the original row numbers of the data, as in R.",
+  "behaviour_differences": [
+   "btt and measure are ordinary named arguments in Python; in R they are passed through '...'.",
+   "Only models without location-scale terms are handled; rma_ls fits are rejected with an error (R rejects them too).",
+   "R's progbar argument does not exist.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:545",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "leave1out (generic) / leave1out.rma.uni / .rma.mh / .rma.peto",
+  "native_name": "leave1out",
+  "r_signature": "leave1out(x, ...); leave1out.rma.uni(x, cluster, digits, transf, targs, progbar=FALSE, ...); same for rma.mh and rma.peto",
+  "native_signature": "leave1out(x, cluster=None, digits=None, transf=None, targs=None, na_action='na.omit')",
+  "argument_renames": [],
+  "returns_difference": "R returns a list.rma object with estimate, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 (plus slab and digits). Python returns a ListRma with estimate, se, zval, pval, ci_lb, ci_ub, Q, Qp, tau2, I2, H2, slab, digits and transf. When a model with Knapp-Hartung (t) tests is used, R renames zval to tval; this was not checked in Python.",
+  "behaviour_differences": [
+   "Works on models without moderators only (an error is raised otherwise), and not on rma_ls fits; the same limit applies in R.",
+   "One function covers rma_uni, rma_mh and rma_peto fits; R has three methods behind one generic.",
+   "transf is a Python function applied to the estimates and bounds; targs gives its extra arguments.",
+   "R's progbar argument does not exist.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:233",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "residuals.rma",
+  "native_name": "residuals",
+  "r_signature": "residuals.rma(object, type=\"response\", ...)",
+  "native_signature": "residuals(x, type='response', **ddd)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a named numeric vector; Python returns a plain NumPy array without names. Rows removed because of missing values are dropped (as with R's default na.omit); missing results are NaN. Values below 100 machine epsilons are cleaned to zero.",
+  "behaviour_differences": [
+   "type accepts 'response', 'rstandard', 'rstudent', 'pearson' and 'cholesky'; for rma_mh fits 'pearson' is treated as 'rstandard', as in R.",
+   "Missing-value handling: Python's residuals() has no na_action argument; unusable rows are always dropped (not confirmed against R's options('na.action') behaviour for na.exclude/na.pass).",
+   "Cholesky residuals are refused for rma_mh fits with an error, as in R."
+  ],
+  "match_with_R": "measured with gaps: result methods group (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence), 1295 R cases, 1293 recorded as matching. The one recorded gap is confint for location-scale models (upper bound 2.3535 vs R 2.3114, relative 1.8e-2), not residuals. The record covers the whole group, not residuals alone.",
+  "where": "src/metafor/uni_methods.py:1509",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstandard.rma.uni / .rma.mh / .rma.peto / .rma.mv",
+  "native_name": "rstandard",
+  "r_signature": "rstandard.rma.uni(model, digits, type=\"marginal\", ...); rstandard.rma.mh(model, digits, ...); rstandard.rma.peto(model, digits, ...); rstandard.rma.mv(model, digits, cluster, ...)",
+  "native_signature": "rstandard(x, type='marginal', cluster=None, digits=None, na_action='na.omit')",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a list.rma object with resid, se, z (plus slab, digits). Python returns a ListRma with resid, se, z, slab (strings) and digits. Residuals within 100 machine epsilons of zero are set to 0.",
+  "behaviour_differences": [
+   "One function covers rma_uni, rma_mh, rma_peto and rma_mv; type applies to rma_uni and cluster to rma_mv only.",
+   "R has no conditional residuals for rma.mv; Python does not add any.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:509",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstudent.rma.uni / .rma.mh / .rma.peto / .rma.mv",
+  "native_name": "rstudent",
+  "r_signature": "rstudent.rma.uni(model, digits, progbar=FALSE, ...); rstudent.rma.mh(model, digits, progbar=FALSE, ...); rstudent.rma.peto(model, digits, progbar=FALSE, ...); rstudent.rma.mv(model, digits, progbar=FALSE, cluster, reestimate=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "rstudent(x, cluster=None, reestimate=True, digits=None, na_action='na.omit')",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a list.rma object with resid, se, z. Python returns a ListRma with resid, se, z, slab (strings) and digits. A study whose model cannot be refitted without it gives NaN (R: NA).",
+  "behaviour_differences": [
+   "One function covers rma_uni, rma_mh, rma_peto and rma_mv; cluster and reestimate apply to rma_mv only.",
+   "R's progbar, parallel, ncpus and cl arguments are not available.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: group result for the influence family (rma.uni, mh, peto, mv), 446 R cases for the whole group, recorded as all matched (one report 689 pass / 3 fail, a later re-run 692 / 0; the two differ). Gaps: rma.mv with reestimate=TRUE needs a looser tolerance of 1e-4 (gap 2.7e-5); on one older comparison set influence ids for a subset fit differed (got 1,2,3 want 1,3,4) and leave1out results had no print method.",
+  "where": "src/metafor/w4_influence.py:677",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vif / vif.rma",
+  "native_name": "vif",
+  "r_signature": "vif(x, ...); vif.rma(x, btt, att, table=FALSE, reestimate=FALSE, sim=FALSE, progbar=TRUE, seed=NULL, parallel=\"no\", ncpus=1, cl, digits, ...)",
+  "native_signature": "vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar=True, seed=None, digits=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "R returns an object of class vif.rma. Python returns a W4Result object with fields vif, vifs, table, test, names, bttspec and digits. Exact R element names were not compared here.",
+  "behaviour_differences": [
+   "sim=True (or a number of simulations) is not available: it raises NotImplementedError, because R's random sampling cannot be reproduced.",
+   "reestimate=True is not available for rma_mv models: it raises NotImplementedError. It works for rma_uni and location-scale fits.",
+   "R's parallel, ncpus and cl arguments are not available; extra settings such as fixed and intercept are read from keyword arguments.",
+   "VIFs are refused for intercept-only models with an error."
+  ],
+  "match_with_R": "measured with gaps: publication-bias and diagnostic tests group (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif), 603 R cases (51 are R errors), 603 recorded as matching; vif(reestimate=TRUE) on rma_mv is recorded as not available and NOT VERIFIED, and vif(sim) is not available. The record is for the whole group.",
+  "where": "src/metafor/w4_bias.py:1767",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "weights.rma.uni / .rma.mh / .rma.peto / .rma.mv / .rma.glmm",
+  "native_name": "weights",
+  "r_signature": "weights.rma.uni(object, type=\"diagonal\", ...); weights.rma.mh(object, type=\"diagonal\", ...); weights.rma.peto(object, type=\"diagonal\", ...); weights.rma.mv(object, type=\"diagonal\", ...); weights.rma.glmm(object, ...)",
+  "native_signature": "weights(x, *a, **kw)  [wrapper; rma_uni/rma_mv fits go to weights(x, type='diagonal', na_action='na.omit'), rma_mh and rma_peto fits go to the version in uni_methods]",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a named vector of weights in percent (names are study labels) or, for type='matrix', a matrix. Python returns a plain NumPy array without names (percent weights summing to 100 for type='diagonal').",
+  "behaviour_differences": [
+   "The default type is 'diagonal'; 'matrix' gives the full weight matrix. An unknown type raises an error.",
+   "rma_glmm fits are not covered by the weights function (R has weights.rma.glmm); not checked beyond the dispatch code.",
+   "Fits from rma_mh and rma_peto are handled by a different code path than rma_uni; the two are chosen automatically.",
+   "Python takes missing-value handling from the na_action argument (default 'na.omit'); R reads it from options('na.action'). Missing values are NaN in Python arrays and NA in R."
+  ],
+  "match_with_R": "measured with gaps: weights is named in two records, the influence family (446 R cases for the group, recorded as all matched, 689 pass / 3 fail in one report and 692 / 0 in a re-run) and the result-methods group (1295 R cases, 1293 recorded as matching). Neither record is for weights alone; gaps are those listed for the influence family.",
+  "where": "src/metafor/__init__.py:69 (wrapper); src/metafor/w4_influence.py:483",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "format.escalc (no such function in the pinned R source; the text-building part of print.escalc)",
+  "native_name": "format_escalc",
+  "r_signature": "none: R has no format.escalc. The nearest is print.escalc(x, digits=attr(x,\"digits\"), ...)",
+  "native_signature": "format_escalc(x, digits=None, row_names=True, right=True, max=None, width=80)",
+  "argument_renames": [],
+  "returns_difference": "Returns the text that print.escalc would write, as one Python string, including the leading and trailing blank lines. R's print.escalc writes to the screen and returns nothing useful.",
+  "behaviour_differences": [
+   "This function is Python-only: it returns the printed table as a string so it can be stored or compared.",
+   "row_names, right and max are the print.data.frame options that R passes through '...'; width stands in for R's getOption('width').",
+   "Columns for estimates, variances, standard errors, test statistics, p-values and bounds are rounded to the number of digits stored in the object (or the digits argument), and p-values use R's '< .0001' style."
+  ],
+  "match_with_R": "measured within tolerance: escalc methods group (escalc methods test suite), 240 pass / 0 fail; the number of R cases is not stated in the reports and the record does not say which methods the 240 cases cover.",
+  "where": "src/metafor/escalc_methods.py:1105",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.escalc",
+  "native_name": "print_escalc",
+  "r_signature": "print.escalc(x, digits=attr(x,\"digits\"), ...)",
+  "native_signature": "print_escalc(x, digits=None, file=None, **kwargs)",
+  "argument_renames": [
+   [
+    "...",
+    "kwargs"
+   ]
+  ],
+  "returns_difference": "Returns nothing; it writes the text from format_escalc to standard output or to the file object given in file (R has no file argument). R prints through the console styling; Python prints plain text.",
+  "behaviour_differences": [
+   "Extra printing options (row_names, right, max, width) are passed as keyword arguments.",
+   "With digits=None the number of digits stored in the escalc object is used, as in R."
+  ],
+  "match_with_R": "measured within tolerance: escalc methods group (escalc methods test suite), 240 pass / 0 fail; the number of R cases is not stated in the reports and the record does not say which methods the 240 cases cover.",
+  "where": "src/metafor/escalc_methods.py:1163",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "summary.escalc",
+  "native_name": "summary_escalc",
+  "r_signature": "summary.escalc(object, out.names=c(\"sei\",\"zi\",\"pval\",\"ci.lb\",\"ci.ub\"), var.names, H0=0, append=TRUE, replace=TRUE, level=95, olim, digits, transf, ...)",
+  "native_signature": "summary_escalc(object, out_names=('sei','zi','pval','ci.lb','ci.ub'), var_names=None, H0=0, append=True, replace=True, level=95, olim=None, digits=<unset>, transf=None, **transf_args)",
+  "argument_renames": [
+   [
+    "out.names",
+    "out_names"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ],
+   [
+    "...",
+    "transf_args"
+   ]
+  ],
+  "returns_difference": "R returns an object of class escalc (a data frame with added columns). Python returns a new Escalc table object; the original is not changed. The added column names keep R's dotted style ('ci.lb', 'ci.ub').",
+  "behaviour_differences": [
+   "transf must be a Python function applied element by element; extra keyword arguments are passed to it, as R passes '...' on.",
+   "out_names must have five entries; names that are not valid are changed and a warning is given, as in R.",
+   "When var_names is not given, the yi and vi column names are taken from the object, or from columns called 'yi' and 'vi'; otherwise an error is raised."
+  ],
+  "match_with_R": "measured within tolerance: escalc methods group (escalc methods test suite), 240 pass / 0 fail; the number of R cases is not stated in the reports and the record does not say which methods the 240 cases cover.",
+  "where": "src/metafor/escalc_methods.py:927",
+  "status": "confirmed"
+ }
+]

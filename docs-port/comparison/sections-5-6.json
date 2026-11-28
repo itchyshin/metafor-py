@@ -1,0 +1,350 @@
+[
+ {
+  "r_name": "regtest",
+  "native_name": "regtest",
+  "r_signature": "regtest(x, vi, sei, ni, subset, data, model=\"rma\", predictor=\"sei\", ret.fit=FALSE, digits, ...)",
+  "native_signature": "regtest(x, vi=None, sei=None, ni=None, model='rma', predictor='sei', ret_fit=False, digits=None, **ddd)",
+  "argument_renames": [
+   [
+    "ret.fit",
+    "ret_fit"
+   ]
+  ],
+  "returns_difference": "Returns a W4Result object with fields est, ci_lb, ci_ub, zval, pval, dfs, ddf, fit, method, model, predictor, digits, ret_fit (the R names with dots changed to underscores). not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The arguments subset and data are not in the Python signature, so rows cannot be selected or looked up by name from a data frame; pass the model or the vectors directly.",
+   "The argument ret.fit is written ret_fit because Python names cannot contain a dot."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:455",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "ranktest",
+  "native_name": "ranktest",
+  "r_signature": "ranktest(x, vi, sei, subset, data, digits, ...)",
+  "native_signature": "ranktest(x, vi=None, sei=None, digits=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a W4Result object with fields tau, pval and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The arguments subset and data are not in the Python signature; pass the model or the vectors directly."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:627",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "trimfill (trimfill.rma.uni)",
+  "native_name": "trimfill",
+  "r_signature": "trimfill(x, ...); trimfill.rma.uni(x, side, estimator=\"L0\", maxiter=100, verbose=FALSE, ilim, ...)",
+  "native_signature": "trimfill(x, side=None, estimator='L0', maxiter=100, verbose=False, ilim=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns an RmaUniTrimfill object, a subclass of the Python random-effects model class (R class rma.uni.trimfill, rma.uni, rma). Other field names were not compared one by one. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "Only works on a model with no moderators; it raises an error otherwise, as R does.",
+   "It refuses models that came from rma.ls, robust, selmodel or a generic fit, and stops with an error when there is only one study.",
+   "Python is a single function; R has a generic function that dispatches on the model class."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:299",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "selmodel (selmodel.rma.uni)",
+  "native_name": "selmodel",
+  "r_signature": "selmodel(x, ...); selmodel.rma.uni(x, type, alternative=\"greater\", prec, subset, delta, steps, decreasing=FALSE, verbose=FALSE, digits, control, ...)",
+  "native_signature": "selmodel(x, type=None, alternative='greater', prec=None, subset=None, delta=None, steps=None, decreasing=False, verbose=False, digits=None, control=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns an RmaUniSelmodel object with fields such as LRT, LRTdf, LRTp, LRT_tau2, LRTp_tau2, alternative and betaspec in addition to the usual model fields (R names with dots changed to underscores). not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "Four ways of fitting are not available in Python: the Nelder-Mead and nlminb optimisers and the stepcon fit (these need R packages that have no Python counterpart here); the 17 types fitted with the BFGS optimiser are available.",
+   "confint for a selmodel fit was not verified against R."
+  ],
+  "match_with_R": "measured with gaps: 212 R reference cases (35 of them R errors); Python passed 208; the 4 not matched are the Nelder-Mead, nlminb and stepcon optimiser cases that Python does not implement. Tolerances in the report: beta and tau2 1e-7, delta 1e-6, Hessian-derived values 1e-5, with 19 per-case overrides (recorded test report, re-run when recorded)",
+  "where": "src/metafor/_selmodel.py:529",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hc (hc.rma.uni)",
+  "native_name": "hc",
+  "r_signature": "hc(object, ...); hc.rma.uni(object, digits, transf, targs, control, ...)",
+  "native_signature": "hc(object, digits=None, transf=False, targs=None, control=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a W4Result object with fields beta, se, ci_lb, ci_ub, tau2 and method, plus the same quantities from the ordinary model under names ending in _rma (beta_rma, se_rma, ...). not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "In the Python signature transf defaults to False; in R it has no default value in the usage line. What happens with transf=True was not checked."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:1172",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fsn",
+  "native_name": "fsn",
+  "r_signature": "fsn(x, vi, sei, subset, data, type, alpha=0.05, target, method, exact=FALSE, verbose=FALSE, digits, ...)",
+  "native_signature": "fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, exact=False, verbose=False, digits=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a W4Result object with fields fsnum, alpha, type, method, target, meanes, pval, tau2, est and their _fsn variants, plus ub_sign and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The arguments subset and data are not in the Python signature; pass the model or the vectors directly."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:729",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "tes",
+  "native_name": "tes",
+  "r_signature": "tes(x, vi, sei, subset, data, H0=0, alternative=\"two.sided\", alpha=0.05, theta, tau2, test, tes.alternative=\"greater\", progbar=TRUE, tes.alpha=0.10, digits, ...)",
+  "native_signature": "tes(x, vi=None, sei=None, H0=0, alternative='two.sided', alpha=0.05, theta=None, tau2=None, test=None, tes_alternative='greater', progbar=True, tes_alpha=0.1, digits=None, **ddd)",
+  "argument_renames": [
+   [
+    "tes.alternative",
+    "tes_alternative"
+   ],
+   [
+    "tes.alpha",
+    "tes_alpha"
+   ]
+  ],
+  "returns_difference": "Returns a W4Result object with fields k, O, E, OEratio, X2, pval, power, sig, theta, theta_lim, test, tes_alpha, tes_alternative, digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The arguments subset and data are not in the Python signature; pass the model or the vectors directly.",
+   "Argument names with dots are written with underscores."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:1009",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "anova.rma",
+  "native_name": "anova",
+  "r_signature": "anova(object, object2, btt, X, att, Z, rhs, adjust, digits, refit=FALSE, ...)",
+  "native_signature": "anova(x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=None, digits=None, refit=False, **ddd)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a ListRma object with fields such as QM, QMdf, QMp, btt, k, p, m, test, type and digits (R class anova.rma). not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The first argument is called x in Python and object in R; call it by position to be safe.",
+   "It is a plain function (metafor.anova), not a method that R picks from the class of the model."
+  ],
+  "match_with_R": "measured with gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown",
+  "where": "src/metafor/uni_methods.py:1122",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "confint.rma",
+  "native_name": "confint",
+  "r_signature": "confint(object, parm, level, fixed=FALSE, random=TRUE, type, digits, transf, targs, verbose=FALSE, control, ...) (rma.uni method; separate methods exist for rma.mh, rma.peto, rma.glmm, rma.mv, rma.ls and the selection model)",
+  "native_signature": "confint(x, level=None, fixed=False, random=True, type=None, transf=None, targs=None, control=None, alpha=None, parm=None, digits=None, verbose=False, **ddd)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a ListRma object with fields random, random_rows, random_cols, fixed_cols, ci_null, lb_sign, ub_sign, tau2_min and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "One function stands in for several R methods; whether it covers every model class (rma.glmm, rma.mv, rma.ls, selection model) was not confirmed here.",
+   "Python has an extra alpha argument, which R uses for rma.ls objects.",
+   "confint for a selection-model fit (confint.rma.uni.selmodel) was not verified against R."
+  ],
+  "match_with_R": "measured with gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown",
+  "where": "src/metafor/uni_methods.py:950",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "permutest (permutest.rma.uni, permutest.rma.ls)",
+  "native_name": "permutest and permutest_ls",
+  "r_signature": "permutest(x, ...); permutest.rma.uni(x, exact=FALSE, iter=1000, btt=x$btt, permci=FALSE, progbar=TRUE, digits, control, ...); permutest.rma.ls(x, exact=FALSE, iter=1000, btt=x$btt, att=x$att, progbar=TRUE, digits, control, ...)",
+  "native_signature": "permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, digits=None, control=None, rng=None, **ddd); permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, digits=None, control=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "permutest returns a PermutestRmaUni object with fields such as QM, QMp, QM_perm, beta, se, zval, pval, ci_lb, ci_ub, beta_perm, zval_perm, exact, exact_iter, permci and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The rma.ls version is a separate function, permutest_ls, rather than one function that picks the method from the model.",
+   "The progress bar is off by default in Python (progbar=False); in R it is on.",
+   "Python has an extra rng argument for supplying your own random number generator; without it Python follows R's own random stream, as recorded in the report."
+  ],
+  "match_with_R": "measured within tolerance for permutest on rma.uni: 50 R reference cases, 50 Python passes (exact, random with R's own random numbers, permci). measured with gaps for permutest_ls: 22 R cases, 18 Python passes; 4 cases (LSA6) differ because the rma.ls refits fail at different permutations, p-values differ by up to 14% (recorded test report, not re-run)",
+  "where": "src/metafor/_permutest.py:90; src/metafor/w4_permutest_ls.py:76",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "robust (robust.rma.uni, robust.rma.mv)",
+  "native_name": "robust",
+  "r_signature": "robust(x, cluster, ...); robust.rma.uni(x, cluster, adjust=TRUE, clubSandwich=FALSE, digits, ...); robust.rma.mv(x, cluster, adjust=TRUE, clubSandwich=FALSE, digits, ...)",
+  "native_signature": "robust(x, cluster=None, adjust=True, clubSandwich=False, digits=None, **kw)",
+  "argument_renames": [],
+  "returns_difference": "Returns a RobustRmaUni object, a subclass of the Python random-effects model class, with the usual model fields plus cluster. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1. The class used for rma.mv input was not checked.",
+  "behaviour_differences": [
+   "In the Python signature cluster defaults to None; in R it has no default. What happens when it is left out was not checked.",
+   "Python has one function; R has separate methods for rma.uni and rma.mv fits."
+  ],
+  "match_with_R": "measured with gaps: 192 R reference cases (9 of them R errors), 191 Python passes; the gaps are the M_assmod/CS/vcov=CR3 cases, where R stops with an error about a near-singular matrix (reciprocal condition number 1.25e-16 in R, 2.9e-16 in Python). Python suite counts depend on the SciPy version: 385 of 385 pass under SciPy 1.18, 44 rounding failures near 1e-10 under SciPy 1.16. print.robust.rma was not verified (recorded test report)",
+  "where": "src/metafor/robust.py:20",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "cumul (cumul.rma.uni, cumul.rma.mh, cumul.rma.peto)",
+  "native_name": "cumul",
+  "r_signature": "cumul(x, ...); cumul.rma.uni(x, order, digits, transf, targs, collapse=FALSE, progbar=FALSE, ...) (same arguments for rma.mh and rma.peto)",
+  "native_signature": "cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, decreasing=False, na_action='na.omit')",
+  "argument_renames": [],
+  "returns_difference": "Returns a ListRma object with fields k, estimate, se, zval, pval, ci_lb, ci_ub, Q, Qp, tau2, I2, H2, slab, ids, slab_null, order, digits, transf, level, test, measure. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "Python has no progbar argument.",
+   "Python adds decreasing and na_action arguments; the R usage line does not list them.",
+   "Only works on models with no moderators and on rma.uni, rma.mh and rma.peto fits; other fits raise an error.",
+   "order must have one entry per row of the original data set (including rows with missing values)."
+  ],
+  "match_with_R": "measured within tolerance as part of the influence family (hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul): 446 R cases for the whole group; the later re-run passed all (692 of 692 Python cases); an earlier run showed 3 failures and a cumul ci.ub gap of about 1.7e-9 with a badly conditioned moderator, which did not reproduce; no cumul-only count (recorded test report)",
+  "where": "src/metafor/w4_influence.py:313",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fitted.rma",
+  "native_name": "fitted",
+  "r_signature": "fitted(object, ...)",
+  "native_signature": "fitted(x, **ddd)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a NumPy array of fitted values, with rows that had missing data dropped; for an rma.ls model it returns a dict with entries location and scale. Whether R returns a named vector was not checked.",
+  "behaviour_differences": [
+   "The result has no study labels attached (a plain array), whereas R returns a named vector; this naming difference was not confirmed against R here."
+  ],
+  "match_with_R": "not verified (the recorded group for the result methods does not list fitted; no R comparison is recorded for it)",
+  "where": "src/metafor/uni_methods.py:1479",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "predict.rma",
+  "native_name": "predict",
+  "r_signature": "predict(object, newmods, intercept, tau2.levels, gamma2.levels, hetvar, prob, addx=FALSE, level, adjust=FALSE, digits, transf, targs, vcov=FALSE, ...) (rma.ls method: newscale and addz in place of the levels arguments)",
+  "native_signature": "predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=None, hetvar=None, prob=None, addx=False, level=None, adjust=False, digits=None, transf=None, targs=None, vcov=False, newscale=None, addz=False, **ddd)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "tau2.levels",
+    "tau2_levels"
+   ],
+   [
+    "gamma2.levels",
+    "gamma2_levels"
+   ]
+  ],
+  "returns_difference": "Returns a ListRma object with fields pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, slab, digits, method, transf, pred_type, pi_dist, pi_se (R class list.rma). not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "One function covers both the ordinary and the rma.ls versions; the newscale and addz arguments only apply to rma.ls fits."
+  ],
+  "match_with_R": "measured with gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown",
+  "where": "src/metafor/uni_methods.py:579",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "ranef (ranef.rma.uni, ranef.rma.mv)",
+  "native_name": "ranef",
+  "r_signature": "ranef(object, level, digits, transf, targs, ...) (rma.mv method also has verbose=FALSE)",
+  "native_signature": "ranef(x, level=None, transf=None, targs=None)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a ListRma object with fields pred, se, pi_lb, pi_ub, slab and transf. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The Python signature has no digits argument and no ... argument, so extra arguments raise an error.",
+   "Whether Python handles rma.mv models here (R has a separate method with a verbose argument) was not confirmed."
+  ],
+  "match_with_R": "measured with gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown",
+  "where": "src/metafor/uni_methods.py:377",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "blup (blup.rma.uni)",
+  "native_name": "blup",
+  "r_signature": "blup(x, ...); blup.rma.uni(x, level, digits, transf, targs, ...)",
+  "native_signature": "blup(x, level=None, transf=None, targs=None)",
+  "argument_renames": [],
+  "returns_difference": "Returns a ListRma object with fields pred, se, pi_lb, pi_ub, slab and transf. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The Python signature has no digits argument and no ... argument, so extra arguments raise an error."
+  ],
+  "match_with_R": "measured with gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown",
+  "where": "src/metafor/uni_methods.py:372",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fitstats (fitstats.rma and the logLik, deviance, AIC, BIC, df.residual and nobs methods on the same help page)",
+  "native_name": "fitstats; also deviance, nobs, df_residual",
+  "r_signature": "fitstats(object, ...); fitstats.rma(object, ..., REML); logLik(object, REML, ...); deviance(object, REML, ...); AIC(object, ..., k=2, correct=FALSE); BIC(object, ...); df.residual(object, ...); nobs(object, all=FALSE, ...)",
+  "native_signature": "fitstats(x, *others, REML=None, names=None); deviance(x, REML=None); nobs(x, all=False, **ddd); df_residual(x, **ddd)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "fitstats returns a plain dict {column name: {row name: value}} (columns ML or REML for one model, obj1, obj2, ... or the names given for several), with rows logLik, deviance, AIC, BIC, AICc; R returns a 5-row matrix. logLik, AIC and BIC are also exported (src/metafor/__init__.py:61); their signatures were not compared here. The native_signature lists only the four functions checked.",
+  "behaviour_differences": [
+   "Several models are passed as extra positional arguments and named with the names argument; R takes them through ... and names them from the call.",
+   "Results are a nested dict, not a matrix, so use dict indexing (result['REML']['AIC'])."
+  ],
+  "match_with_R": "measured with gaps for fitstats only (deviance, nobs, df_residual, logLik, AIC and BIC are not verified): group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown",
+  "where": "src/metafor/uni_methods.py:1064; deviance src/metafor/uni_methods.py:1013; nobs src/metafor/uni_methods.py:1493; df_residual src/metafor/uni_methods.py:1488",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hettest",
+  "native_name": "hettest",
+  "r_signature": "hettest(x, vi, sei, subset, data, method=\"REML\", test=\"score\", boot=TRUE, progbar=TRUE, digits, control, ...)",
+  "native_signature": "hettest(x, vi=None, sei=None, method='REML', test='score', boot=True, progbar=True, digits=None, control=None, **ddd)",
+  "argument_renames": [],
+  "returns_difference": "Returns a W4Result object with fields statistic, df, pval, test, method, boot, iter, tau2i and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.",
+  "behaviour_differences": [
+   "The arguments subset and data are not in the Python signature; pass the model or the vectors directly."
+  ],
+  "match_with_R": "measured within tolerance: group record for trimfill, regtest, ranktest, fsn, tes, hc, hettest and vif together: 603 R reference cases (51 of them R errors), 603 Python passes, no gaps reported for Python (recorded test report, re-run when recorded); no per-function breakdown; vif(sim) and vif(reestimate) on rma.mv not verified",
+  "where": "src/metafor/w4_bias.py:1433",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "simulate.rma",
+  "native_name": "(none)",
+  "r_signature": "simulate(object, nsim=1, seed=NULL, olim, ...)",
+  "native_signature": "(no native function found in the exports)",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native function.",
+  "behaviour_differences": [
+   "No function with this name or purpose was found in the Python package; simulate and update are not exported."
+  ],
+  "match_with_R": "not verified",
+  "where": "not present",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "update.rma",
+  "native_name": "(none)",
+  "r_signature": "update(object, formula., ..., evaluate=TRUE)",
+  "native_signature": "(no native function found in the exports)",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native function.",
+  "behaviour_differences": [
+   "No function with this name or purpose was found in the Python package; to change a model, call the fitting function again with the new settings."
+  ],
+  "match_with_R": "not verified",
+  "where": "not present",
+  "status": "unconfirmed"
+ }
+]

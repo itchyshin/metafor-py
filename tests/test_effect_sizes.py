@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from metafor import escalc_or, escalc_rd, fit_meta
+from metafor_pilot import escalc_or, escalc_rd, fit_meta
 
 
 ROOT = Path(__file__).parents[1]

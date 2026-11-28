@@ -1,0 +1,51 @@
+```{raw} html
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+```
+
+# `fitted`
+
+## Signature
+
+```text
+def fitted(x, **ddd)
+```
+
+## Documentation
+
+```{raw} html
+<div class="docstring"><p>R: fitted.rma() (rma.ls: dict(location, scale)).</p></div>
+```
+
+
+## R <code>metafor</code>
+
+```{raw} html
+<p>R name(s): <code>fitted.rma</code>.</p>
+<p>Reference topic: <code>fitted.rma</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/fitted.rma.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
+<p>pkgdown section: <a href="index.html#inference-methods">Inference Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+```
+
+## Measured against R
+
+```{raw} html
+<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> NOT VERIFIED means this function's output has not yet been compared with R's, so treat its results as unchecked. No R comparison is on record for this name in the project's recorded comparison reports. It does not mean the function is wrong.</p><p>The name does not appear in any of the recorded test reports.</p></div>
+```
+
+## Compared with Julia
+
+```{raw} html
+<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+```
+
+```{raw} html
+<table class="ref"><thead><tr><th></th><th>Python (<code>fitted</code>)</th><th>Julia (<code>fitted</code>)</th></tr></thead><tbody>
+<tr><th>Status</th><td>NOT VERIFIED against R</td><td>Julia site wording: Group member, not itemised</td></tr>
+<tr><th>Group</th><td></td><td>Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights</td></tr>
+<tr><th>R reference cases</th><td></td><td>1295</td></tr>
+<tr><th>Matched by <code>metafor</code> for Python</th><td></td><td>1291 matched (recorded test report; the univariate-model suite reports its re-run, it could not be itemised the Julia suite, which prints aggregate failures).</td></tr>
+<tr><th>Unmatched, measured gap</th><td></td><td>confint for ls ML/REML: R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).</td></tr>
+</tbody></table>
+<p class="notice"><strong>Numbers: DIFFER.</strong> Status differs: Python is NOT VERIFIED against R, Julia is Group member, not itemised. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
+<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">Julia report source tag (no verbatim line recorded on the Julia side): The project notes (overall summary); the project notes (univariate-model comparison record)</pre>
+```

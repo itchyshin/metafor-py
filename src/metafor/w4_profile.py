@@ -1,0 +1,344 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Python port of profile.rma.uni and profile.rma.mv from the R package 'metafor' 5.3-4
+# (profile.rma.uni.r, profile.rma.mv.r, misc.func.hidden.profile.r; pinned commit 0031b3e).
+# Original R code Copyright (C) Wolfgang Viechtbauer; distributed under GPL-2.0-or-later.
+"""profile(): profile log-likelihood of a variance component over a grid (no plotting).
+
+Results are dicts keyed by R's names (tau2 / tau / sigma2 / ..., ll, beta, ci.lb, ci.ub, comps, xlim, ylim,
+method, vc, maxll, exp, sqrt, I2, H2).  parallel / progbar / ncpus / cl are accepted and ignored (R's results
+do not depend on them); plotting is not done here (plot.profile.rma belongs to the plot lane).
+"""
+
+import math
+import warnings
+
+import numpy as np
+from scipy import stats
+
+
+class ProfileError(ValueError):
+    """An R stop() raised by profile()."""
+
+
+def _seq_len_out(a, b, n):
+    """R's seq(a, b, length.out=n) (seq.default: endpoints exact)."""
+    n = int(n)
+    if n > 2:
+        if a == b:
+            return np.full(n, float(a))
+        n1 = n - 1
+        return np.concatenate([[a], a + np.arange(1, n1) * ((b - a) / n1), [b]]).astype(float)
+    return np.array([a, b], dtype=float)[:n]
+
+
+def _steps(steps):
+    st = np.atleast_1d(np.asarray(steps, dtype=float))
+    if np.any(np.isnan(st)):
+        raise ProfileError("No missing values allowed in 'steps' argument.")
+    if len(st) >= 2:
+        return st, True
+    if st[0] < 2:
+        raise ProfileError("Argument 'steps' must be >= 2.")
+    return st, False
+
+
+def _ylim(lls, maxll, xlim, vc, ylim, exp):
+    if ylim is None:
+        fin = lls[np.isfinite(lls)]
+        if fin.size:
+            if xlim[0] <= vc and xlim[1] >= vc:
+                vals = np.concatenate([[maxll], fin])
+            else:
+                vals = fin
+            vals = vals[~np.isnan(vals)]
+            yl = np.array([vals.min(), vals.max()])
+        else:
+            yl = np.array([maxll, maxll])
+        if not exp:
+            yl = yl + np.array([-0.1, 0.1])
+        return yl
+    yl = np.atleast_1d(np.asarray(ylim, dtype=float))
+    if len(yl) != 2:
+        raise ProfileError("Argument 'ylim' should be a vector of length 2.")
+    return np.sort(yl)
+
+
+def _collect(res, p):
+    lls = np.array([r["ll"] for r in res], dtype=float)
+    beta = np.array([np.asarray(r["beta"], dtype=float).ravel() for r in res]).reshape(len(res), p)
+    cil = np.array([np.asarray(r["ci.lb"], dtype=float).ravel() for r in res]).reshape(len(res), p)
+    ciu = np.array([np.asarray(r["ci.ub"], dtype=float).ravel() for r in res]).reshape(len(res), p)
+    return lls, beta, cil, ciu
+
+
+# ---------------------------------------------------------------- rma.uni
+
+def _profile_uni_one(val, x):
+    """metafor:::.profile.rma.uni(val, obj, profile=TRUE)."""
+    from .rma_uni import rma_uni
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            r = rma_uni(x.yi, x.vi, weights=getattr(x, "weights", None), mods=x.X, intercept=False, method=x.method,
+                        weighted=x.weighted, test=x.test, level=x.level, control=getattr(x, "control", None) or None,
+                        tau2=val, skipr2=True)
+        return {"ll": float(r.logLik()), "beta": np.asarray(r.beta, dtype=float), "ci.lb": np.asarray(r.ci_lb, dtype=float),
+                "ci.ub": np.asarray(r.ci_ub, dtype=float), "I2": float(np.atleast_1d(r.I2)[0]), "H2": float(np.atleast_1d(r.H2)[0])}
+    except Exception:  # R: try(..., silent=TRUE)
+        p = len(x.beta)
+        return {"ll": np.nan, "beta": np.full(p, np.nan), "ci.lb": np.full(p, np.nan), "ci.ub": np.full(p, np.nan),
+                "I2": np.nan, "H2": np.nan}
+
+
+def profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel="no", ncpus=1, cl=None,
+                    plot=False, sqrt=False, exp=False, **ddd):
+    """R: profile.rma.uni(fitted, xlim, ylim, steps=20, lltol=1e-03, ...) with plot=FALSE.
+
+    Returns a dict with R's names.  Extra R options in ``...`` that are supported: sqrt, exp.  pred / blup / code1 /
+    code2 / time are not ported.  Warnings R would give are issued with warnings.warn and listed in res['warnings'].
+    """
+    from .rma_uni import RmaUni
+    wl = []
+    cls = type(fitted).__name__
+    if not isinstance(fitted, RmaUni):
+        raise ProfileError("Argument 'fitted' must be an object of class \"rma.uni\".")
+    if cls in ("RmaLs", "RmaUniSelmodel", "RmaGen"):
+        raise ProfileError('Method not available for objects of class "%s".' %
+                           {"RmaLs": "rma.ls", "RmaUniSelmodel": "rma.uni.selmodel", "RmaGen": "rma.gen"}[cls])
+    if fitted.method in ("FE", "EE", "CE"):
+        raise ProfileError("Cannot profile tau^2 parameter for equal/fixed-effects models.")
+    for k_ in ("pred", "blup", "code1", "code2"):
+        if ddd.get(k_):
+            raise NotImplementedError("profile(%s=...) is not ported." % k_)
+    x = fitted
+    st, stepseq = _steps(steps)
+    if stepseq and xlim is None:
+        xlim = np.array([st.min(), st.max()])
+        xlim_given = True
+    else:
+        xlim_given = xlim is not None
+    if not xlim_given:
+        vc_lb = vc_ub = np.nan
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                ci = x.confint()
+            rnd = np.asarray(ci.random, dtype=float)
+            vc_lb = np.nanmin([x.tau2, rnd[0, 1]]) if not np.isnan(rnd[0, 1]) else np.nan
+            vc_ub = max(0.1, x.tau2, rnd[0, 2]) if not np.isnan(rnd[0, 2]) else np.nan
+        except Exception:
+            pass
+        tau2 = float(np.atleast_1d(x.tau2)[0])
+        if np.isnan(vc_lb) or np.isnan(vc_ub):
+            se = getattr(x, "se_tau2", np.nan)
+            se = np.nan if se is None else float(se)
+            vc_lb = max(0, tau2 - stats.norm.ppf(0.995) * se) if not np.isnan(se) else np.nan
+            vc_ub = max(0.1, tau2 + stats.norm.ppf(0.995) * se) if not np.isnan(se) else np.nan
+        if np.isnan(vc_lb) or np.isnan(vc_ub):
+            vc_lb, vc_ub = max(0, tau2 / 4), max(0.1, tau2 * 4)
+        if np.isnan(vc_lb) or np.isnan(vc_ub):
+            raise ProfileError("Cannot set 'xlim' automatically. Please set this argument manually.")
+        xlim = np.array([vc_lb, vc_ub], dtype=float)
+        if sqrt:
+            xlim = np.sqrt(xlim)
+    else:
+        xlim = np.atleast_1d(np.asarray(xlim, dtype=float))
+        if len(xlim) != 2:
+            raise ProfileError("Argument 'xlim' should be a vector of length 2.")
+        xlim = np.sort(xlim)
+    vcs = st.copy() if stepseq else _seq_len_out(xlim[0], xlim[1], st[0])
+    if len(vcs) <= 1:
+        raise ProfileError("Cannot set 'xlim' automatically. Please set this argument manually.")
+    if sqrt:
+        vcs = vcs ** 2
+    res = [_profile_uni_one(float(v), x) for v in vcs]
+    tau2 = float(np.atleast_1d(x.tau2)[0])
+    if sqrt:
+        vcs = np.sqrt(vcs)
+        vc = math.sqrt(tau2)
+    else:
+        vc = tau2
+    p = len(np.atleast_1d(x.beta))
+    lls, beta, cil, ciu = _collect(res, p)
+    maxll = float(x.logLik())
+    if x.method in ("ML", "REML") and np.any(lls[~np.isnan(lls)] >= maxll + lltol):
+        msg = "At least one profiled log-likelihood value is larger than the log-likelihood of the fitted model."
+        wl.append(msg)
+        warnings.warn(msg)
+    if np.all(np.isnan(lls)):
+        msg = "All model fits failed. Cannot draw profile likelihood plot."
+        wl.append(msg)
+        warnings.warn(msg)
+    if exp:
+        lls = np.exp(lls)
+        maxll = math.exp(maxll)
+    yl = _ylim(lls, maxll, xlim, vc, ylim, exp)
+    names = list(getattr(x, "xnames", None) or ["X%d" % (j + 1) for j in range(p)])
+    out = {("tau" if sqrt else "tau2"): vcs, "ll": lls, "beta": beta, "ci.lb": cil, "ci.ub": ciu, "comps": 1,
+           "xlim": xlim, "ylim": yl, "method": x.method, "vc": vc, "maxll": maxll, "exp": exp or None,
+           "sqrt": sqrt or None, "names": names,
+           "I2": np.array([r["I2"] for r in res]), "H2": np.array([r["H2"] for r in res]), "warnings": wl}
+    return out
+
+
+# ---------------------------------------------------------------- rma.mv
+
+_SP = ("CAR", "SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "PHYPL", "PHYPD")
+_SP2 = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "PHYBM", "PHYPL", "PHYPD")
+
+
+def _vcfix(x, nm):
+    v = (getattr(x, "vc_fix", None) or {}).get(nm)
+    return None if v is None else np.atleast_1d(np.asarray(v, dtype=bool))
+
+
+def _default_refit_mv(x):
+    """Refit x with given variance components (R: .profile.rma.mv builds an rma.mv call from the object)."""
+    from .rma_mv import rma_mv
+
+    def refit(**vc):
+        kw = dict(yi=x.yi, V=x.V, W=getattr(x, "W", None), mods=x.X, random=x.random, struct=x.struct, intercept=False,
+                  data=x.data, method=x.method, test=x.test, dfs=x.dfs, level=x.level, R=getattr(x, "R", None),
+                  Rscale=getattr(x, "Rscale", "cor"), sparse=getattr(x, "sparse", False), dist=getattr(x, "dist", None))
+        kw.update(vc)
+        return rma_mv(**kw)
+    return refit
+
+
+def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=None, xlim=None, ylim=None, steps=20,
+                   lltol=1e-03, progbar=True, parallel="no", ncpus=1, cl=None, plot=False, exp=False, refit=None, **ddd):
+    """R: profile.rma.mv(fitted, sigma2, tau2, rho, gamma2, phi, xlim, ylim, steps=20, lltol=1e-03, ...), plot=FALSE.
+
+    With no component named, every estimated component is profiled in R's order and the result is
+    {'parts': [...], 'comps': n} (or the single part when n == 1).  ``refit(**vc)`` refits the model with the
+    given variance-component arguments (default: from the object's stored inputs).
+    """
+    from .rma_mv import RmaMv
+    if not isinstance(fitted, RmaMv):
+        raise ProfileError("Argument 'fitted' must be an object of class \"rma.mv\".")
+    x = fitted
+    refit = refit or _default_refit_mv(x)
+    st, stepseq = _steps(steps)
+    given = {k_: v for k_, v in (("sigma2", sigma2), ("tau2", tau2), ("rho", rho), ("gamma2", gamma2), ("phi", phi))
+             if v is not None}
+    fix = {nm: _vcfix(x, nm) for nm in ("sigma2", "tau2", "rho", "gamma2", "phi")}
+    if not given:
+        nfree = lambda nm: 0 if fix[nm] is None else int(np.sum(~fix[nm]))  # noqa: E731
+        comps = (nfree("sigma2") if x.withS else 0) + (nfree("tau2") + nfree("rho") if x.withG else 0) + \
+                (nfree("gamma2") + nfree("phi") if x.withH else 0)
+        if comps == 0:
+            raise ProfileError("No components in the model for which a profile likelihood can be constructed.")
+        parts = []
+        order = ([("sigma2", x.withS)] + [("tau2", x.withG), ("rho", x.withG)] + [("gamma2", x.withH), ("phi", x.withH)])
+        for nm, on in order:
+            if not on or fix[nm] is None:
+                continue
+            for pos in np.nonzero(~fix[nm])[0] + 1:
+                parts.append(profile_rma_mv(x, **{nm: int(pos)}, xlim=xlim, ylim=ylim, steps=steps, lltol=lltol,
+                                            exp=exp, refit=refit))
+        if comps == 1:
+            out = parts[0]
+            out["comps"] = comps
+            return out
+        return {"parts": parts, "comps": comps}
+    given = {k_: (np.unique(np.round(np.atleast_1d(v))) if not isinstance(v, bool) else v) for k_, v in given.items()}
+    if len(given) > 1:
+        raise ProfileError("Must specify only one of the arguments 'sigma2', 'tau2', 'rho', 'gamma2', or 'phi'.")
+    comp, pos = next(iter(given.items()))
+    f = fix[comp]
+    if f is None or np.all(f):
+        raise ProfileError("Model does not contain any (estimated) '%s' components." % comp)
+    if isinstance(pos, bool):
+        raise ProfileError("Must specify a number for the '%s' component." % comp)
+    if len(pos) > 1:
+        raise ProfileError("Can only specify one '%s' component." % comp)
+    pos = int(pos[0])
+    if pos > len(f) or pos <= 0:
+        raise ProfileError("No such '%s' component in the model." % comp)
+    if f[pos - 1]:
+        raise ProfileError("Specified '%s' component was fixed." % comp)
+    vc = float(np.atleast_1d(getattr(x, comp))[pos - 1])
+    struct = list(x.struct) if isinstance(x.struct, (list, tuple)) else [x.struct, x.struct]
+    if stepseq and xlim is None:
+        xlim = np.array([st.min(), st.max()])
+    if xlim is None:
+        if comp == "sigma2":
+            lb, ub = max(0, vc / 4), max(0.1, vc * 4)
+        elif comp in ("tau2", "gamma2"):
+            s_ = struct[0] if comp == "tau2" else struct[1]
+            lb, ub = (max(0, vc / 2), max(0.1, vc * 2)) if s_ in _SP2 else (max(0, vc / 4), max(0.1, vc * 4))
+        else:
+            s_ = struct[0] if comp == "rho" else struct[1]
+            if s_ == "CAR":
+                lb, ub = max(0, vc - 0.5), min(0.99999, vc + 0.5)
+            elif s_ in _SP:
+                lb, ub = vc / 2, vc * 2
+            else:
+                lb, ub = max(-0.99999, vc - 0.5), min(0.99999, vc + 0.5)
+        if np.isnan(lb) or np.isnan(ub):
+            raise ProfileError("Cannot set 'xlim' automatically. Please set this argument manually.")
+        xlim = np.array([lb, ub], dtype=float)
+    else:
+        xlim = np.atleast_1d(np.asarray(xlim, dtype=float))
+        if len(xlim) != 2:
+            raise ProfileError("Argument 'xlim' should be a vector of length 2.")
+        xlim = np.sort(xlim)
+        if comp in ("sigma2", "tau2", "gamma2") and xlim[0] < 0:
+            raise ProfileError("Lower bound for profiling must be >= 0.")
+        if comp in ("rho", "phi"):
+            s_ = struct[0] if comp == "rho" else struct[1]
+            if s_ in _SP and xlim[0] < 0:
+                raise ProfileError("Lower bound for profiling must be >= 0.")
+            if xlim[0] < -1:
+                raise ProfileError("Lower bound for profiling must be >= -1.")
+            if s_ not in _SP and xlim[1] > 1:
+                raise ProfileError("Upper bound for profiling must be <= 1.")
+    vcs = st.copy() if stepseq else _seq_len_out(xlim[0], xlim[1], st[0])
+    if len(vcs) <= 1:
+        raise ProfileError("Cannot set 'xlim' automatically. Please set this argument manually.")
+    p = len(np.atleast_1d(x.beta))
+    res = []
+    for val in vcs:
+        args = {}
+        for nm in ("sigma2", "tau2", "rho", "gamma2", "phi"):
+            fx = fix[nm]
+            if fx is None:
+                continue
+            cur = np.atleast_1d(np.asarray(getattr(x, nm), dtype=float))
+            a = np.where(fx, cur, np.nan)
+            if nm == comp:
+                a[pos - 1] = val
+            args[nm] = a
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                r = refit(**args)
+            res.append({"ll": float(r.logLik()), "beta": r.beta, "ci.lb": r.ci_lb, "ci.ub": r.ci_ub})
+        except Exception:
+            res.append({"ll": np.nan, "beta": np.full(p, np.nan), "ci.lb": np.full(p, np.nan), "ci.ub": np.full(p, np.nan)})
+    lls, beta, cil, ciu = _collect(res, p)
+    maxll = float(x.logLik())
+    wl = []
+    if np.any(lls[~np.isnan(lls)] >= maxll + lltol):
+        msg = "At least one profiled log-likelihood value is larger than the log-likelihood of the fitted model."
+        wl.append(msg)
+        warnings.warn(msg)
+    if np.all(np.isnan(lls)):
+        msg = "All model fits failed. Cannot draw profile likelihood plot."
+        wl.append(msg)
+        warnings.warn(msg)
+    if exp:
+        lls = np.exp(lls)
+        maxll = math.exp(maxll)
+    yl = _ylim(lls, maxll, xlim, vc, ylim, exp)
+    return {comp: vcs, "ll": lls, "beta": beta, "ci.lb": cil, "ci.ub": ciu, "comps": 1, "ylim": yl,
+            "method": x.method, "vc": vc, "maxll": maxll, "exp": exp or None, "warnings": wl}
+
+
+def profile(fitted, *args, **kw):
+    """R: profile() generic for rma.uni and rma.mv fits (dispatch on the class)."""
+    from .rma_mv import RmaMv
+    if isinstance(fitted, RmaMv):
+        return profile_rma_mv(fitted, *args, **kw)
+    return profile_rma_uni(fitted, *args, **kw)

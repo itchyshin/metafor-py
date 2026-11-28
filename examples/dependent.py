@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from metafor import fit_meta_cov, fit_meta_nested, fit_meta_un
+from metafor_pilot import fit_meta_cov, fit_meta_nested, fit_meta_un
 
 
 ROOT = Path(__file__).parents[1] / "reference" / "dependent" / "v1"

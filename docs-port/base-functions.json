@@ -1,0 +1,359 @@
+[
+  {
+    "r": "qnorm",
+    "python": "scipy.stats.norm.isf(p/2) (CI/critical values); scipy.special.ndtri via _rhelp.qnorm",
+    "where": "src/metafor/_funnel.py:155; src/metafor/_rhelp.py:576",
+    "note": "R qnorm(1-level/2) is written as isf(level/2) in places; out-of-range p gives NaN (R: NaN with warning). Vectorised, no recycling check.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pnorm",
+    "python": "scipy.stats.norm.sf (two-sided p); scipy.special.ndtr via _rhelp.pnorm",
+    "where": "src/metafor/rma_glmm.py:531; src/metafor/_selmodel.py:179; src/metafor/_rhelp.py:572",
+    "note": "R pnorm(abs(z), lower.tail=FALSE) maps to sf. NaN propagates like NA; there is no separate NA type.",
+    "status": "confirmed"
+  },
+  {
+    "r": "dnorm",
+    "python": "scipy.stats.norm.logpdf (likelihoods); own port of nmath dnorm in _rhelp.dnorm",
+    "where": "src/metafor/_selmodel.py:342; src/metafor/_rhelp.py:532",
+    "note": "R dnorm(log=TRUE) corresponds to logpdf; argument order is (x, mean, sd) in both.",
+    "status": "confirmed"
+  },
+  {
+    "r": "qt",
+    "python": "scipy.stats.t.isf(p/2, df)",
+    "where": "src/metafor/rma_mv.py:1063; src/metafor/rma_glmm.py:527; src/metafor/escalc.py:286",
+    "note": "df<=0 is guarded explicitly and returns NaN, as in R.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pt",
+    "python": "scipy.stats.t.sf(abs(z), df)",
+    "where": "src/metafor/rma_uni.py:825; src/metafor/rma_mv.py:1062",
+    "note": "Two-sided p written as 2*sf(abs(z)); R uses pt(abs(z), df, lower.tail=FALSE).",
+    "status": "confirmed"
+  },
+  {
+    "r": "dt",
+    "python": "scipy.stats.t.pdf(x, df=)",
+    "where": "src/metafor/w3_forest.py:118; src/metafor/w3_addpoly.py:367",
+    "note": "Used for the prediction-interval polygon shape; keyword is df=.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pchisq",
+    "python": "scipy.stats.chi2.sf",
+    "where": "src/metafor/rma_uni.py:829; src/metafor/rma_mv.py:1066",
+    "note": "R pchisq(lower.tail=FALSE) maps to sf.",
+    "status": "confirmed"
+  },
+  {
+    "r": "qchisq",
+    "python": "scipy.stats.chi2.ppf / isf",
+    "where": "src/metafor/w2_confint_ls.py:90; src/metafor/uni_methods.py:163",
+    "note": "Same argument meaning; vectorised.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pf / qf",
+    "python": "scipy.stats.f.sf / f.isf",
+    "where": "src/metafor/rma_mv.py:1061; src/metafor/escalc.py:296",
+    "note": "df2<=0 guarded to NaN.",
+    "status": "confirmed"
+  },
+  {
+    "r": "lgamma",
+    "python": "scipy.special.gammaln",
+    "where": "src/metafor/_glmm.py:61",
+    "note": "Used for binomial and Poisson log-likelihood terms.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optim",
+    "python": "scipy.optimize.minimize (BFGS, CG, L-BFGS-B) with analytic gradient; Nelder-Mead via own _simplex (this is Python's general-purpose optimiser; R's Nelder-Mead option for selection models is a different thing and is not implemented)",
+    "where": "src/metafor/_mv_optim.py:444; src/metafor/_glmm.py:310; src/metafor/_rhelp.py:799 (optim_bfgs port)",
+    "note": "Not R's optim() code: scipy iterates and tolerances differ, so estimates match only to optimiser tolerance. R control list is partly mapped. optim_bfgs in _rhelp.py is a port of R's BFGS for some paths.",
+    "status": "confirmed"
+  },
+  {
+    "r": "nlminb",
+    "python": "own minimize_newton (BFGS + Newton); NOT a port of PORT",
+    "where": "src/metafor/_optim.py:166; src/metafor/_mv_optim.py:412",
+    "note": "The default metafor optimiser is replaced. Warning is emitted if another optimizer is requested (rma_uni.py:724). Converged values agree to tolerance; iteration paths and convergence codes differ.",
+    "status": "confirmed"
+  },
+  {
+    "r": "nlm",
+    "python": "scipy BFGS stand-in",
+    "where": "src/metafor/_mv_optim.py:447",
+    "note": "Stand-in only; the engine string records this.",
+    "status": "confirmed"
+  },
+  {
+    "r": "uniroot",
+    "python": "own port of R zeroin2/uniroot (Brent)",
+    "where": "src/metafor/_optim.py:73; src/metafor/_rhelp.py:742; src/metafor/w4_bias.py:150",
+    "note": "Ported so iterates match R at tol=eps^0.25; extendInt handled only in w4_bias.uniroot_ext. Not scipy.brentq.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optimize",
+    "python": "own port of Brent_fmin",
+    "where": "src/metafor/_rhelp.py:592; _rhelp.py:670",
+    "note": "Not scipy.optimize.minimize_scalar; ported for identical iterates.",
+    "status": "confirmed"
+  },
+  {
+    "r": "integrate",
+    "python": "scipy.integrate.quad wrapped as r_integrate",
+    "where": "src/metafor/_rhelp.py:775",
+    "note": "R uses QUADPACK dqags with rel.tol=eps^0.25; scipy quad is also QUADPACK but error estimates and subdivision limits may differ slightly.",
+    "status": "confirmed"
+  },
+  {
+    "r": "numDeriv::hessian",
+    "python": "own port (Richardson)",
+    "where": "src/metafor/_optim.py:116",
+    "note": "Package function, not base R; listed because it replaces optimHess-like use.",
+    "status": "confirmed"
+  },
+  {
+    "r": "solve",
+    "python": "numpy.linalg.solve / numpy.linalg.inv",
+    "where": "src/metafor/_optim.py:189; src/metafor/_glmm.py:123",
+    "note": "Singular matrix raises LinAlgError (R: error). Inverse of a matrix with tiny pivots may differ from LAPACK in R by rounding.",
+    "status": "confirmed"
+  },
+  {
+    "r": "chol",
+    "python": "numpy.linalg.cholesky (lower triangle)",
+    "where": "src/metafor/_mv_optim.py:265; src/metafor/escalc_methods.py:1450",
+    "note": "numpy returns the LOWER factor L (A=LL'); R chol() returns the UPPER factor R (A=R'R). Code transposes where needed.",
+    "status": "confirmed"
+  },
+  {
+    "r": "chol2inv(chol(A))",
+    "python": "own _chol2inv: inv(L).T @ inv(L)",
+    "where": "src/metafor/w4_influence.py:62; src/metafor/rma_uni.py:132",
+    "note": "No native function; non-PD input raises, caller maps to NaN where R used try().",
+    "status": "confirmed"
+  },
+  {
+    "r": "qr / rankMatrix",
+    "python": "numpy.linalg.qr(mode='r'); numpy.linalg.matrix_rank",
+    "where": "src/metafor/rma_uni.py:48; src/metafor/rma_uni.py:167",
+    "note": "R qr() uses LINPACK Householder with pivoting by default; numpy uses LAPACK without pivoting, so R matrices may differ in sign. Rank tolerances differ.",
+    "status": "confirmed"
+  },
+  {
+    "r": "crossprod / tcrossprod",
+    "python": "matrix operators: X.T @ W @ X",
+    "where": "src/metafor/_mv_optim.py:282",
+    "note": "No dedicated function; @ on 2-D arrays. 1-D arrays behave as vectors, not column matrices as in R.",
+    "status": "confirmed"
+  },
+  {
+    "r": "outer",
+    "python": "numpy.outer; numpy.subtract.outer",
+    "where": "src/metafor/_mv_optim.py:68; src/metafor/_mv_optim.py:149",
+    "note": "R outer(x, y, FUN) with a function maps to ufunc.outer or broadcasting.",
+    "status": "confirmed"
+  },
+  {
+    "r": "kronecker",
+    "python": "numpy.kron",
+    "where": "src/metafor/rma_glmm.py:674",
+    "note": "Same semantics.",
+    "status": "confirmed"
+  },
+  {
+    "r": "diag",
+    "python": "numpy.diag",
+    "where": "src/metafor/_mv_optim.py:51",
+    "note": "R diag(n) with a scalar builds an identity; numpy.diag(n) does not (numpy.eye used instead).",
+    "status": "confirmed"
+  },
+  {
+    "r": "det / determinant",
+    "python": "numpy.linalg.slogdet",
+    "where": "src/metafor/_glmm.py:238; src/metafor/_mv_optim.py:296",
+    "note": "Log-determinant used; sign is checked separately where relevant.",
+    "status": "confirmed"
+  },
+  {
+    "r": "eigen",
+    "python": "numpy.linalg.eigvalsh / eigh",
+    "where": "src/metafor/w4_robust.py:411",
+    "note": "Symmetric only; eigenvalues returned ascending, R returns descending (code reverses with [::-1]). Eigenvector signs may differ.",
+    "status": "confirmed"
+  },
+  {
+    "r": "cov2cor",
+    "python": "own _cov2cor",
+    "where": "src/metafor/_mv_optim.py:66",
+    "note": "No native function.",
+    "status": "confirmed"
+  },
+  {
+    "r": "order",
+    "python": "numpy.argsort(kind='stable'); numpy.lexsort",
+    "where": "src/metafor/w3_trace.py:76 (r_order); src/metafor/_forest.py:251",
+    "note": "0-BASED indices (R is 1-based). Stable sort to match R ties. NaN is sorted last by numpy, as with na.last=TRUE. lexsort keys are given in reverse order to R order(a, b).",
+    "status": "confirmed"
+  },
+  {
+    "r": "rank",
+    "python": "scipy.stats.rankdata(method='average')",
+    "where": "src/metafor/w3_trace.py:84",
+    "note": "Returns 1-based ranks (like R). NaN handling differs: R rank() puts NA last by default; rankdata propagates NaN in recent SciPy.",
+    "status": "confirmed"
+  },
+  {
+    "r": "cumsum",
+    "python": "numpy.cumsum; numpy.maximum.accumulate / minimum.accumulate (cummax/cummin)",
+    "where": "src/metafor/w3_llplot.py:46; src/metafor/w2_util.py:84",
+    "note": "R cumsum propagates NA after first NA; numpy cumsum propagates NaN likewise.",
+    "status": "confirmed"
+  },
+  {
+    "r": "p.adjust",
+    "python": "own p_adjust (holm, hochberg, hommel, BH, BY, fdr, bonferroni)",
+    "where": "src/metafor/w2_util.py:61",
+    "note": "n is the number of non-NA p-values, as in R.",
+    "status": "confirmed"
+  },
+  {
+    "r": "round",
+    "python": "numpy.round (round half to even); own r_round for digits vectors",
+    "where": "src/metafor/_rhelp.py:465; src/metafor/_rhelp.py:502",
+    "note": "R 4.0.0+ round() is not plain half-even for digits>0; r_round implements R's algorithm. numpy.round with decimals can differ at representable ties.",
+    "status": "confirmed"
+  },
+  {
+    "r": "rep / rep_len",
+    "python": "numpy.repeat; numpy.tile; numpy.resize",
+    "where": "src/metafor/escalc.py:226; src/metafor/escalc.py:968; src/metafor/escalc_methods.py:538",
+    "note": "R recycling is explicit in Python: expand1 (_rhelp.py:309) and np.resize. numpy broadcasting silently differs from R recycling for non-multiple lengths (no warning).",
+    "status": "confirmed"
+  },
+  {
+    "r": "ifelse",
+    "python": "numpy.where",
+    "where": "src/metafor/_forest.py:35",
+    "note": "numpy.where evaluates both branches (warnings suppressed with errstate); NA in the test gives False, whereas R yields NA.",
+    "status": "confirmed"
+  },
+  {
+    "r": "is.na",
+    "python": "numpy.isnan; own is_r_na / is_na_arr",
+    "where": "src/metafor/_rhelp.py:28; src/metafor/_rhelp.py:438",
+    "note": "Python has no integer or logical NA: int columns are promoted to float so NaN stands for NA (escalc_methods.py:244). NA vs NaN is not distinguished.",
+    "status": "confirmed"
+  },
+  {
+    "r": "na.omit / complete.cases",
+    "python": "boolean masks: np.isnan(...) | ...; own _na_omit",
+    "where": "src/metafor/_forest.py:298; src/metafor/w4_bias.py:120",
+    "note": "No na.action attribute object; the masks are tracked manually. Row dropping order follows R.",
+    "status": "confirmed"
+  },
+  {
+    "r": "seq_len / seq_along",
+    "python": "numpy.arange (0-based)",
+    "where": "src/metafor/_forest.py:249",
+    "note": "R sequences start at 1; numpy.arange(k) starts at 0. Ports shift explicitly (e.g. arange(k, 0, -1)).",
+    "status": "confirmed"
+  },
+  {
+    "r": "which.min / which.max / which",
+    "python": "numpy.argmin / argmax / flatnonzero / where",
+    "where": "src/metafor/_selmodel.py:231; src/metafor/w3_profile.py:55",
+    "note": "Returns 0-BASED index (R 1-based). argmax on a boolean array returns the first True, as which.max does.",
+    "status": "confirmed"
+  },
+  {
+    "r": "unique / duplicated / match",
+    "python": "numpy.unique (sorted, return_index/return_inverse); numpy.isin; list.index",
+    "where": "src/metafor/_forest.py:375; src/metafor/_permutest.py:82",
+    "note": "numpy.unique SORTS the output, R unique keeps first-seen order; code uses return_index and re-sorts where order matters.",
+    "status": "confirmed"
+  },
+  {
+    "r": "model.matrix / model.frame",
+    "python": "own model_matrix (formula parser), no patsy/formulaic",
+    "where": "src/metafor/w2_formula.py:202; src/metafor/rma_uni.py:200",
+    "note": "Not a native library call: custom implementation of treatment contrasts and interactions; only the formula features ported are supported.",
+    "status": "confirmed"
+  },
+  {
+    "r": "factor / levels",
+    "python": "own RFactor; numpy.unique(return_inverse=True)",
+    "where": "src/metafor/_rhelp.py:71; src/metafor/rma_mv.py:67",
+    "note": "Codes are 0-based; level order is sorted unique values as in R default.",
+    "status": "confirmed"
+  },
+  {
+    "r": "rbind / cbind",
+    "python": "numpy.vstack / concatenate; numpy.column_stack / hstack",
+    "where": "src/metafor/escalc.py:993; src/metafor/escalc_methods.py:1378",
+    "note": "No dimnames; colnames are tracked separately.",
+    "status": "confirmed"
+  },
+  {
+    "r": "median / var / mean / quantile",
+    "python": "numpy.median, numpy.var(ddof=1), numpy.mean, numpy.nanpercentile / quantile",
+    "where": "src/metafor/rma_uni.py:144; src/metafor/rma_uni.py:1055; src/metafor/w6_util.py:388",
+    "note": "numpy.var defaults to ddof=0, R var() is ddof=1: code passes ddof=1 explicitly. Default quantile method is linear (R type 7) in both.",
+    "status": "confirmed"
+  },
+  {
+    "r": "set.seed / rnorm / runif / sample",
+    "python": "own RRng (Mersenne-Twister with R seeding, inversion normals); numpy Generator elsewhere",
+    "where": "src/metafor/w4_bias.py:234; src/metafor/_permutest.py:144",
+    "note": "Only RRng reproduces R streams (used for hettest bootstrap). Other random draws (permutest random permutations) use numpy.random.default_rng and will NOT match R's set.seed output.",
+    "status": "confirmed"
+  },
+  {
+    "r": "sapply / lapply / vapply / mapply / Reduce / do.call",
+    "python": "Python list comprehensions and loops; no wrapper functions",
+    "where": "src/metafor/transf.py:158 (_mapply_integrate); src/metafor/rma_mv.py:1063",
+    "note": "No single native function; vectorised numpy is used where possible. Confirmed only as a pattern, not as one call.",
+    "status": "confirmed (pattern)"
+  },
+  {
+    "r": "optimHess / numDeriv",
+    "python": "numderiv_hessian (own)",
+    "where": "src/metafor/_optim.py:116",
+    "note": "See numDeriv::hessian above.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pmin / pmax",
+    "python": "numpy.minimum / numpy.maximum",
+    "where": "src/metafor/w4_robust.py:411",
+    "note": "Elementwise; NaN propagates (R pmin has na.rm=FALSE and also returns NA).",
+    "status": "confirmed"
+  },
+  {
+    "r": "rowSums / colSums / rowMeans",
+    "python": "ndarray.sum(axis=) / np.any(axis=) / np.mean(axis=)",
+    "where": "src/metafor/_glmm.py:176",
+    "note": "axis=1 is rows; NaN propagates like R with na.rm=FALSE. Only .sum(axis=1) is at the cited line (_glmm.py:176); np.any/np.mean uses are not at that line.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pbinom / dbinom / dpois / choose",
+    "python": "scipy.special / own log-likelihood terms",
+    "where": "src/metafor/_glmm.py:61",
+    "note": "No direct scipy.stats.binom call found by grep; terms are written with gammaln and logaddexp. Treat as partly unconfirmed.",
+    "status": "unconfirmed"
+  },
+  {
+    "r": "aggregate / tapply / split / rowsum",
+    "python": "not found as a single call",
+    "where": "",
+    "note": "grep found no dedicated counterpart; group operations appear to use numpy masks or loops. Needs per-function check.",
+    "status": "unconfirmed"
+  }
+]

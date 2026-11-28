@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from metafor import escalc_or, escalc_rd, escalc_rr, fit_meta
+from metafor_pilot import escalc_or, escalc_rd, escalc_rr, fit_meta
 
 ROOT = Path(__file__).parents[1]
 FIELDS = ("measure", "kind", "method", "row", "author", "yi", "vi", "beta", "se",
