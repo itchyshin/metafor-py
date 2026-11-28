@@ -47,3 +47,9 @@ structures, great-circle `dist="gcd"`, character inner variables with SP*; predi
 ## Edited outside owned files
 tests/port/test_s3_oracle.py: test_unsupported_options_raise updated (R, sparse, cvvc, GEN are now supported; it now checks
 optbeta, vccon and an unported optimizer still raise NotImplementedError). Pilot S3 otherwise unchanged: 30 pass, 0 fail.
+
+## Gap closure round (2026-11-28)
+- sp-SPGAU: closed. R stops at a genuine local mode (rho 0.1323, ll 0.564276); a higher mode exists (rho 0.675, ll 0.624824), so R's likelihood is the LOWER one. Cause was the port's spatial multi-start. Now the first fit follows a step-capped BFGS path (`_bfgs_capped`, port of the Julia `_bfgs_tr`), and restarts from other ranges run only when that fit sits on the flat plateau (objective unchanged when the range shrinks by e^-5). Reproduces R for sp-SPGAU, SPEXP, SPEXP-2groups, SPSPH, SPRAT, SPLIN-NM. Heuristic, not R's path: nlminb is still not ported.
+- sp-SPLIN: R fails (nlminb convergence = 1) at a kink of the linear structure. nlminb now raises "did not achieve convergence" when the gradient does not vanish, as R does (previously a simplex fallback returned a fit). Matches R by error.
+- two-UN-HCS: not a closable gap. phi = -0.545 is below the positive-definite bound -1/(3-1) = -0.5 of a 3-level CS correlation, so R's M is nearly singular (cond 2.2e9) and R's point is not stationary: along the directions that keep M positive definite the REML ll still rises (+1e-4 per 1e-4 step in tau2). The likelihood is unbounded toward singular M (the old Python fit reached ll +112); R stops where its Cholesky fails. The port now raises a convergence error. The fixed-component QM differs by 3.6e-7 because R's own QM is the less accurate: in 200-bit arithmetic on the same M, the port is within 1.6e-8 of the exact value and R within 3.5e-7.
+- time-CS: no gap (matches R at the default tolerance in both languages, no override).

@@ -1000,14 +1000,19 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if method not in ("FE", "EE", "CE") and (withS or withG or withH):
         if lik.free.any():
             starts = []
+            plateau_pos = []
             for T_, sl_ in ((Gterm, lik.g_r_sl), (Hterm, lik.h_r_sl)):
                 if T_ is not None and T_.struct in _mo._SP and np.isnan(T_.r_arg[0]) and con["rho.init"] is None and con["phi.init"] is None:
+                    plateau_pos += list(np.arange(len(par0))[sl_])
                     for fac in (0.1, 0.3, 3.0):
                         pp = par0.copy()
                         pp[sl_] = pp[sl_] + np.log(fac)
                         starts.append(pp)
             par, opt_info = lik.optimise(par0, optimizer=con["optimizer"], optmethod=con["optmethod"], optcontrol=optcontrol,
-                                         extra_starts=starts)
+                                         extra_starts=starts, plateau_pos=(np.array(plateau_pos, dtype=int) if plateau_pos else None))
+            if not opt_info["converged"] and con["optimizer"] == "nlminb":
+                # R: stopifnot(opt.res$convergence == 0): the optimum sits on a kink (no vanishing gradient), nlminb stops
+                raise ValueError("Optimizer (nlminb) did not achieve convergence (max |gradient| = %.2e)." % opt_info["gnorm"])
             if not opt_info["converged"]:
                 warnings.warn("Optimizer (BFGS+Newton) did not reach a stationary point (max |gradient| = %.2e)." % opt_info["gnorm"])
         else:

@@ -178,6 +178,46 @@ class Term:
         return (self.Z1 @ E @ self.Z1.T) * self.ZZ2
 
 
+
+def _bfgs_capped(fun, jac, x0, maxstep=1.0, gtol=1e-9, maxiter=1000):
+    """BFGS with a cap on the step length (a crude trust region, in the spirit of nlminb's PORT trust region).
+    Port of Metafor.jl's _bfgs_tr; used for the spatial structures, where the likelihood can have several modes and
+    the step-capped path ends where R's nlminb ends."""
+    x = np.asarray(x0, dtype=float).copy()
+    n = len(x)
+    fx = fun(x)
+    gx = np.asarray(jac(x), dtype=float)
+    B = np.eye(n)
+    for _ in range(maxiter):
+        if np.max(np.abs(gx)) < gtol:
+            break
+        d = -B @ gx
+        if d @ gx >= 0:
+            B = np.eye(n)
+            d = -gx
+        nd = np.linalg.norm(d)
+        if nd > maxstep:
+            d = d * (maxstep / nd)
+        t, ok = 1.0, False
+        while t > 1e-20:
+            xn = x + t * d
+            fn = fun(xn)
+            if np.isfinite(fn) and fn <= fx + 1e-4 * t * (gx @ d):
+                ok = True
+                break
+            t /= 2
+        if not ok:
+            break
+        gn = np.asarray(jac(xn), dtype=float)
+        sv, yv = xn - x, gn - gx
+        sy = sv @ yv
+        if sy > 1e-14:
+            r = 1.0 / sy
+            I = np.eye(n)
+            B = (I - r * np.outer(sv, yv)) @ B @ (I - r * np.outer(yv, sv)) + r * np.outer(sv, sv)
+        x, fx, gx = xn, fn, gn
+    return x
+
 class MVLik:
     """-1 * (restricted) log-likelihood of an rma.mv model as a function of the packed
     transformed parameter vector ``par`` = [sigma2 | tau2 | rho | gamma2 | phi] (only the
@@ -380,7 +420,7 @@ class MVLik:
         return g
 
     # ------------------------------------------------------------------
-    def optimise(self, par0, optimizer="nlminb", optmethod="BFGS", optcontrol=None, extra_starts=None):
+    def optimise(self, par0, optimizer="nlminb", optmethod="BFGS", optcontrol=None, extra_starts=None, plateau_pos=None):
         """Minimise negll over the free parameters.  Returns (par, info).
 
         ``optimizer`` follows R's control$optimizer.  Only the default ('nlminb', here the
@@ -410,7 +450,20 @@ class MVLik:
         if optimizer in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B"):
             optmethod, optimizer = optimizer, "optim"
         if optimizer == "nlminb":
-            x, f = minimize_newton(fun, x0, jac)
+            if plateau_pos is not None:   # spatial structure: follow the step-capped path first
+                x0_ = _bfgs_capped(fun, jac, x0)
+                x, f = minimize_newton(fun, x0_, jac)
+            else:
+                x, f = minimize_newton(fun, x0, jac)
+            if extra_starts and plateau_pos is not None:
+                # Restart only when the first fit sits on the flat plateau (the objective is unchanged when the range is shrunk
+                # towards 0).  A fit that is already a genuine local optimum is kept, because R stops at such optima too
+                # (sp-SPGAU, where a higher mode exists but R's nlminb does not reach it).
+                pp_ = embed(x)
+                pp_[plateau_pos] = pp_[plateau_pos] - 5.0
+                f_flat = self.negll(pp_)
+                if not (np.isfinite(f_flat) and abs(f_flat - f) < 1e-7 * max(1.0, abs(f))):
+                    extra_starts = None
             if extra_starts:
                 # multi-start (port addition, not in R): the SP* likelihood can have a boundary plateau
                 # (range -> 0) next to the interior optimum; take the best of several starts
@@ -429,7 +482,7 @@ class MVLik:
                     x = x2
                     engine = "BFGS+Newton, then Nelder-Mead (non-smooth likelihood)"
                 gn = float(np.max(np.abs(jac(x))))
-            return embed(x), dict(converged=gn < 1e-6 or engine.startswith("BFGS+Newton, then"), gnorm=gn,
+            return embed(x), dict(converged=gn < 1e-6, gnorm=gn,
                                   nfree=len(fr), optimizer="nlminb", engine=engine)
         from scipy import optimize
         if optimizer == "optim":
