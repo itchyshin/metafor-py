@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Frequently asked questions - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/faq.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-frequently-asked-questions">
+<h1>Numbers checked against R: Frequently asked questions<a class="headerlink" href="#numbers-checked-against-r-frequently-asked-questions" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">R checks</a> / Frequently asked questions</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../faq.html"><span class="std std-doc">Frequently asked questions</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../faq.html"><span class="std std-doc">Back to the lesson: Frequently asked questions</span></a></p>
+<p class="count-line" data-n="31" data-big="2.2e-12" data-bad="0"><strong>Values listed on this page: 31</strong> (Python beside R, in the tables below). Largest difference 2.2e-12; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Frequently asked questions: six short computations (13 BCG trials plus small invented tables)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"RR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tpos</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tneg</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cpos</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cneg</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat.bcg</span><span class="p">)</span><span class="w">   </span><span class="c1"># log risk ratios</span>
+
+<span class="c1"># Q: how are I2 and H2 computed?  Estimate tau2, then relate it to a typical sampling variance</span>
+<span class="n">fit</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">wi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fit</span><span class="o">$</span><span class="n">vi</span>
+<span class="n">vt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="n">fit</span><span class="o">$</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">wi</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">))</span><span class="w">        </span><span class="c1"># "typical" within-study variance</span>
+<span class="n">I2_hand</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">fit</span><span class="o">$</span><span class="n">tau2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">fit</span><span class="o">$</span><span class="n">tau2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vt</span><span class="p">)</span>
+<span class="n">H2_hand</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="n">fit</span><span class="o">$</span><span class="n">tau2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vt</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vt</span>
+<span class="n">fit_dl</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DL"</span><span class="p">)</span><span class="w">             </span><span class="c1"># with DL, I2 equals the Q-based formula</span>
+<span class="n">I2_q</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">fit_dl</span><span class="o">$</span><span class="n">QE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">fit_dl</span><span class="o">$</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fit_dl</span><span class="o">$</span><span class="n">QE</span>
+
+<span class="c1"># Q: what does R2 mean for a model with a moderator?</span>
+<span class="n">fit_mod</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">ablat</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+
+<span class="c1"># Q: what is the prediction interval?  Default form versus the Knapp-Hartung form</span>
+<span class="n">p_def</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span>
+<span class="n">fit_kh</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"knha"</span><span class="p">)</span>
+<span class="n">p_kh</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">fit_kh</span><span class="p">)</span>
+
+<span class="c1"># Q: what is the Freeman-Tukey transformation?  (invented counts)</span>
+<span class="n">xi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">);</span><span class="w"> </span><span class="n">ni</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">40</span><span class="p">,</span><span class="w"> </span><span class="m">55</span><span class="p">,</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="m">45</span><span class="p">,</span><span class="w"> </span><span class="m">90</span><span class="p">)</span>
+<span class="n">ti</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">120</span><span class="p">,</span><span class="w"> </span><span class="m">200</span><span class="p">,</span><span class="w"> </span><span class="m">95</span><span class="p">,</span><span class="w"> </span><span class="m">310</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">420</span><span class="p">)</span>
+<span class="n">d_pft</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PFT"</span><span class="p">,</span><span class="w"> </span><span class="n">xi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xi</span><span class="p">,</span><span class="w"> </span><span class="n">ni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni</span><span class="p">)</span>
+<span class="n">d_irft</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"IRFT"</span><span class="p">,</span><span class="w"> </span><span class="n">xi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xi</span><span class="p">,</span><span class="w"> </span><span class="n">ti</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ti</span><span class="p">)</span>
+
+<span class="c1"># Q: why does Mantel-Haenszel differ between programs?  Zero cells are handled by add / to / drop00</span>
+<span class="n">ai</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">);</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">18</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="p">,</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="m">22</span><span class="p">,</span><span class="w"> </span><span class="m">40</span><span class="p">)</span>
+<span class="n">ci</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">);</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">18</span><span class="p">,</span><span class="w"> </span><span class="m">16</span><span class="p">,</span><span class="w"> </span><span class="m">22</span><span class="p">,</span><span class="w"> </span><span class="m">24</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">31</span><span class="p">)</span>
+<span class="n">mh_def</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mh</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bi</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">di</span><span class="p">,</span><span class="w"> </span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">)</span>
+<span class="n">mh_noadd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mh</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bi</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">di</span><span class="p">,</span><span class="w"> </span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"none"</span><span class="p">,</span><span class="w"> </span><span class="n">drop00</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="n">mh_all</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mh</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bi</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">di</span><span class="p">,</span><span class="w"> </span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"all"</span><span class="p">,</span><span class="w"> </span><span class="n">drop00</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+
+<span class="c1"># Q: why not use a weighted lm() instead of rma()?  Same point estimate, different standard error</span>
+<span class="n">d_fe</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"FE"</span><span class="p">)</span>
+<span class="n">X</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cbind</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">ablat</span><span class="p">);</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">diag</span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span>
+<span class="n">b_wls</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">yi</span><span class="p">)</span>
+<span class="n">res_w</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">yi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">b_wls</span>
+<span class="n">se_wls_fixed</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">diag</span><span class="p">(</span><span class="nf">solve</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">X</span><span class="p">)))</span><span class="w">                              </span><span class="c1"># sampling variances taken as known</span>
+<span class="n">se_wls_lm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">se_wls_fixed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="n">res_w</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">2</span><span class="p">))</span><span class="w">        </span><span class="c1"># what weighted lm() reports</span>
+<span class="n">fit_fe_mod</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">ablat</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"FE"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="i-squared-and-h-squared">
+<h3>I squared and H squared<a class="headerlink" href="#i-squared-and-h-squared" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>I squared and H squared (13 BCG trials, log risk ratio)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tau squared (REML)</p></td>
+<td><p>0.313243</p></td>
+<td><p>0.313243</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Typical sampling variance</p></td>
+<td><p>0.0264212</p></td>
+<td><p>0.0264212</p></td>
+<td><p>3.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>I squared, from the fit (percent)</p></td>
+<td><p>92.2214</p></td>
+<td><p>92.2214</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I squared, by hand (percent)</p></td>
+<td><p>92.2214</p></td>
+<td><p>92.2214</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>H squared, from the fit</p></td>
+<td><p>12.8558</p></td>
+<td><p>12.8558</p></td>
+<td><p>3.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>H squared, by hand</p></td>
+<td><p>12.8558</p></td>
+<td><p>12.8558</p></td>
+<td><p>3.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>I squared, DL estimator (percent)</p></td>
+<td><p>92.1173</p></td>
+<td><p>92.1173</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I squared from Q, (Q - df) / Q (percent)</p></td>
+<td><p>92.1173</p></td>
+<td><p>92.1173</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="r-squared">
+<h3>R squared<a class="headerlink" href="#r-squared" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R squared for the latitude moderator</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R squared (percent)</p></td>
+<td><p>75.6245</p></td>
+<td><p>75.6245</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau squared with latitude</p></td>
+<td><p>0.0763547</p></td>
+<td><p>0.0763547</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau squared without moderator</p></td>
+<td><p>0.313243</p></td>
+<td><p>0.313243</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="prediction-intervals">
+<h3>Prediction intervals<a class="headerlink" href="#prediction-intervals" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Prediction interval, default and Knapp-Hartung form</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled estimate</p></td>
+<td><p>-0.714532</p></td>
+<td><p>-0.714532</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Confidence interval, lower</p></td>
+<td><p>-1.0669</p></td>
+<td><p>-1.0669</p></td>
+<td><p>2.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Confidence interval, upper</p></td>
+<td><p>-0.362167</p></td>
+<td><p>-0.362167</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval, lower</p></td>
+<td><p>-1.86669</p></td>
+<td><p>-1.86669</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval, upper</p></td>
+<td><p>0.437628</p></td>
+<td><p>0.437628</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Knapp-Hartung confidence interval, lower</p></td>
+<td><p>-1.10844</p></td>
+<td><p>-1.10844</p></td>
+<td><p>6.9e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Knapp-Hartung confidence interval, upper</p></td>
+<td><p>-0.320621</p></td>
+<td><p>-0.320621</p></td>
+<td><p>6.9e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Knapp-Hartung prediction interval, lower</p></td>
+<td><p>-1.99602</p></td>
+<td><p>-1.99602</p></td>
+<td><p>2.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Knapp-Hartung prediction interval, upper</p></td>
+<td><p>0.566952</p></td>
+<td><p>0.566952</p></td>
+<td><p>2.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="freeman-tukey-transformation">
+<h3>Freeman-Tukey transformation<a class="headerlink" href="#freeman-tukey-transformation" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Freeman-Tukey transformations (6 invented counts)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Proportion, effect size, study 1 (3 of 40)</p></td>
+<td><p>0.295788</p></td>
+<td><p>0.295788</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Proportion, effect size, study 3 (0 of 30)</p></td>
+<td><p>0.0902926</p></td>
+<td><p>0.0902926</p></td>
+<td><p>≤ 3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Proportion, sampling variance, study 1</p></td>
+<td><p>0.00617284</p></td>
+<td><p>0.00617284</p></td>
+<td><p>≤ 5.2e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rate, effect size, study 1 (3 events, 120 person-time)</p></td>
+<td><p>0.170344</p></td>
+<td><p>0.170344</p></td>
+<td><p>≤ 4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Rate, effect size, study 6 (20 events, 420 person-time)</p></td>
+<td><p>0.220912</p></td>
+<td><p>0.220912</p></td>
+<td><p>≤ 4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rate, sampling variance, study 1</p></td>
+<td><p>0.00208333</p></td>
+<td><p>0.00208333</p></td>
+<td><p>3.5e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mantel-haenszel-and-zero-cells">
+<h3>Mantel-Haenszel and zero cells<a class="headerlink" href="#mantel-haenszel-and-zero-cells" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mantel-Haenszel, odds ratio, 6 invented 2 x 2 tables with zero cells</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default (add 1/2 to zero tables), log odds ratio</p></td>
+<td><p>-0.927291</p></td>
+<td><p>-0.927291</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default, standard error</p></td>
+<td><p>0.354135</p></td>
+<td><p>0.354135</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Default, Q statistic</p></td>
+<td><p>0.572204</p></td>
+<td><p>0.572204</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No correction, drop double-zero tables: Q statistic</p></td>
+<td><p>0.326117</p></td>
+<td><p>0.326117</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Add 1/2 to all cells of every table: Q statistic</p></td>
+<td><p>0.864767</p></td>
+<td><p>0.864767</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No correction: log odds ratio</p></td>
+<td><p>-0.927291</p></td>
+<td><p>-0.927291</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Add 1/2 to all cells: log odds ratio</p></td>
+<td><p>-0.927291</p></td>
+<td><p>-0.927291</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="weighted-regression-is-not-the-same-as-rma">
+<h3>Weighted regression is not the same as rma()<a class="headerlink" href="#weighted-regression-is-not-the-same-as-rma" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weighted regression by hand against rma() with moderator latitude (fixed-effect)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept</p></td>
+<td><p>0.343565</p></td>
+<td><p>0.343565</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope of latitude</p></td>
+<td><p>-0.0292369</p></td>
+<td><p>-0.0292369</p></td>
+<td><p>≤ 5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of the slope, sampling variances known</p></td>
+<td><p>0.00265243</p></td>
+<td><p>0.00265243</p></td>
+<td><p>≤ 2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error of the slope, as weighted lm() reports it</p></td>
+<td><p>0.00443354</p></td>
+<td><p>0.00443354</p></td>
+<td><p>≤ 4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of the intercept, as weighted lm() reports it</p></td>
+<td><p>0.135473</p></td>
+<td><p>0.135473</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope from rma(), fixed-effect</p></td>
+<td><p>-0.0292369</p></td>
+<td><p>-0.0292369</p></td>
+<td><p>≤ 6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of the slope from rma(), fixed-effect</p></td>
+<td><p>0.00265243</p></td>
+<td><p>0.00265243</p></td>
+<td><p>≤ 2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 31 values. The text below may count saved quantities that are not all listed in a table (it names 24, 41), so its numbers can differ from the 31 listed here.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 41 quantities (the last Freeman-Tukey row stands for 24 values). The largest absolute difference from R is 2.2e-12;
+no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="datasets.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Datasets: the metadat data in Python</span></a><a class="pn-next" href="help.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Documentation and help</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Frequently asked questions</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#i-squared-and-h-squared">I squared and H squared</a></li>
+<li><a class="reference internal" href="#r-squared">R squared</a></li>
+<li><a class="reference internal" href="#prediction-intervals">Prediction intervals</a></li>
+<li><a class="reference internal" href="#freeman-tukey-transformation">Freeman-Tukey transformation</a></li>
+<li><a class="reference internal" href="#mantel-haenszel-and-zero-cells">Mantel-Haenszel and zero cells</a></li>
+<li><a class="reference internal" href="#weighted-regression-is-not-the-same-as-rma">Weighted regression is not the same as rma()</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

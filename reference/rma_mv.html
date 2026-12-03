@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rma_mv - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/rma_mv.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="escalc.html"><code>escalc</code></a></li>
+          <li><a href="conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group" open><summary>Model Fitting</summary><ul>
+          <li><a href="rma.html"><code>rma</code></a></li>
+          <li><a href="rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="#" aria-current="page"><code>rma_mv</code></a></li>
+          <li><a href="rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="forest.html"><code>forest</code></a></li>
+          <li><a href="funnel.html"><code>funnel</code></a></li>
+          <li><a href="radial.html"><code>radial</code></a></li>
+          <li><a href="labbe.html"><code>labbe</code></a></li>
+          <li><a href="baujat.html"><code>baujat</code></a></li>
+          <li><a href="llplot.html"><code>llplot</code></a></li>
+          <li><a href="qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="regplot.html"><code>regplot</code></a></li>
+          <li><a href="addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="gosh.html"><code>gosh</code></a></li>
+          <li><a href="plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="profile.html"><code>profile</code></a></li>
+          <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot.html"><code>plot</code></a></li>
+          <li><a href="points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="regtest.html"><code>regtest</code></a></li>
+          <li><a href="ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="fsn.html"><code>fsn</code></a></li>
+          <li><a href="tes.html"><code>tes</code></a></li>
+          <li><a href="hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="anova.html"><code>anova</code></a></li>
+          <li><a href="blup.html"><code>blup</code></a></li>
+          <li><a href="confint.html"><code>confint</code></a></li>
+          <li><a href="fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="predict.html"><code>predict</code></a></li>
+          <li><a href="ranef.html"><code>ranef</code></a></li>
+          <li><a href="robust.html"><code>robust</code></a></li>
+          <li><a href="permutest.html"><code>permutest</code></a></li>
+          <li><a href="df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="nobs.html"><code>nobs</code></a></li>
+          <li><a href="fitted.html"><code>fitted</code></a></li>
+          <li><a href="deviance.html"><code>deviance</code></a></li>
+          <li><a href="cumul.html"><code>cumul</code></a></li>
+          <li><a href="hettest.html"><code>hettest</code></a></li>
+          <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update.html"><code>update</code></a></li>
+          <li><a href="simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="influence.html"><code>influence</code></a></li>
+          <li><a href="leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="weights.html"><code>weights</code></a></li>
+          <li><a href="residuals.html"><code>residuals</code></a></li>
+          <li><a href="dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="vcov.html"><code>vcov</code></a></li>
+          <li><a href="coef.html"><code>coef</code></a></li>
+          <li><a href="logLik.html"><code>logLik</code></a></li>
+          <li><a href="AIC.html"><code>AIC</code></a></li>
+          <li><a href="BIC.html"><code>BIC</code></a></li>
+          <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="sigma.html"><code>sigma</code></a></li>
+          <li><a href="formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="dfround.html"><code>dfround</code></a></li>
+          <li><a href="to_long.html"><code>to_long</code></a></li>
+          <li><a href="to_table.html"><code>to_table</code></a></li>
+          <li><a href="to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="matreg.html"><code>matreg</code></a></li>
+          <li><a href="getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="reporter.html"><code>reporter</code></a></li>
+          <li><a href="contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="topics/transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="head.html"><code>head</code></a></li>
+          <li><a href="tail.html"><code>tail</code></a></li>
+          <li><a href="cbind.html"><code>cbind</code></a></li>
+          <li><a href="rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="NA.html"><code>NA</code></a></li>
+          <li><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="space_on.html"><code>space_on</code></a></li>
+          <li><a href="reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="se_default.html"><code>se_default</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="format_real.html"><code>format_real</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="Factor.html"><code>Factor</code></a></li>
+          <li><a href="RArray.html"><code>RArray</code></a></li>
+          <li><a href="RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="RList.html"><code>RList</code></a></li>
+          <li><a href="RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="rma-mv">
+<h1><code class="docutils literal notranslate"><span class="pre">rma_mv</span></code><a class="headerlink" href="#rma-mv" title="Link to this heading">¶</a></h1>
+<p class="rd-title sig-summary">Meta-Analysis via Multivariate/Multilevel Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_mv(</span><span class="sig-l">    yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None,</span><span class="sig-l">    random=None, struct=None, intercept=True, method=&quot;REML&quot;, test=&quot;z&quot;,</span><span class="sig-l">    dfs=&quot;residual&quot;, level=95, btt=None, R=None, Rscale=&quot;cor&quot;, sigma2=None,</span><span class="sig-l">    tau2=None, rho=None, gamma2=None, phi=None, cvvc=False, sparse=False,</span><span class="sig-l">    verbose=False, control=None, digits=None, na_action=&quot;na.omit&quot;, **ddd</span><span class="sig-l">)</span></pre><p class="src-link">Defined in <code>rma_mv.py</code>, lines 446 to 1571.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html"><code>rma.mv</code></a> on the R <code>metafor</code> site.</p><p class="small site-pointers">Worked example: <a href="../analyses/multilevel.html">multilevel model</a>.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Fit a multilevel/multivariate meta-analytic model (R: rma.mv).
+
+``subset`` follows R: 1-based study numbers (``subset=[1, 2, 3]``), negative numbers drop studies
+(``subset=[-1]``), or a boolean mask of length k.
+
+``na_action`` plays the role of R&#x27;s ``options(na.action)`` (&quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot;: rows with
+missing values are dropped with a warning; &quot;na.fail&quot;: stop).  The value is kept with the fit and is the
+default ``na_action`` of residuals(), hatvalues(), weights(), rstandard() and the other diagnostics.</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>Note that the argument is <code>V</code>, not <code>v</code> (Python is case sensitive).</li><li>(In Python, <code>&quot;gcd&quot;</code> is not available yet.)</li></ul><h4 class="py-notes-h">Note: the Python version</h4><ul><li>R offers many optimizers from other packages (minqa, nloptr, dfoptim, ucminf, lbfgsb3c, subplex, BB, optimx, optimParallel).</li><li>In Python, <code>&quot;nlminb&quot;</code> (the default), the <code>optim</code> methods (<code>&quot;Nelder-Mead&quot;</code>, <code>&quot;BFGS&quot;</code>, <code>&quot;CG&quot;</code>, <code>&quot;L-BFGS-B&quot;</code>), <code>&quot;nlm&quot;</code>, <code>&quot;uobyqa&quot;</code>, <code>&quot;newuoa&quot;</code>, <code>&quot;bobyqa&quot;</code>, <code>&quot;nloptr&quot;</code> and <code>&quot;subplex&quot;</code> are accepted and mapped to SciPy routines of the same family; other optimizer names raise an error.</li><li>In Python, <code>verbose</code> is accepted but no progress output is printed yet.</li><li>In R, setting <code>sparse=TRUE</code> can speed this up; in Python, <code>sparse</code> has no effect yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class <code>RmaMv</code> (R: <code>c(&quot;rma.mv&quot;,&quot;rma&quot;)</code>). Attribute names are the R names with <code>.</code> replaced by <code>_</code>; for example <code>res.ci_lb</code> (also <code>res[&quot;ci.lb&quot;]</code>). The object contains the following components:</p><h4 class="py-notes-h">Examples</h4><p>Each example of the R help page is run in Python, in the same order: log odds ratios for the BCG vaccine data, a random-effects model with <code>rma</code> and the same model with <code>rma_mv(..., random=&quot;~ 1 | trial&quot;)</code>, conversion to long format with <code>to_long</code>, log odds per group with <code>escalc(measure=&quot;PLO&quot;)</code>, and the bivariate random-effects model with <code>random=&quot;~ group | study&quot;</code> and <code>struct=&quot;UN&quot;</code>.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to fit meta-analytic multivariate/multilevel fixed- and random/mixed-effects models with or without moderators via linear (mixed-effects) models. See below for more details on these models.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rma_mv</span><span class="p">(</span>
+    <span class="n">yi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">V</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">W</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">random</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">struct</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"z"</span><span class="p">,</span>
+    <span class="n">dfs</span><span class="o">=</span><span class="s2">"residual"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">Rscale</span><span class="o">=</span><span class="s2">"cor"</span><span class="p">,</span> <span class="n">sigma2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">tau2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gamma2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">phi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cvvc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">control</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">na_action</span><span class="o">=</span><span class="s2">"na.omit"</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="yi" data-r="yi"><td><code>yi</code></td><td><code>yi</code></td><td><code>None</code></td><td>vector of length $k$ with the effect size estimates. See &#x27;Details&#x27;.<br><span class="small">Python: A list, numpy array or pandas Series, or a string naming a column of <code>data</code>. An <code>Escalc</code> object is also accepted (its <code>yi</code> column is used). A formula string such as <code>&quot;yi ~ mod1 + mod2&quot;</code> specifies the outcome and the moderators at once (then <code>mods</code> is ignored).</span></td></tr><tr data-args="V" data-r="V"><td><code>V</code></td><td><code>V</code></td><td><code>None</code></td><td>vector of length $k$ with the corresponding sampling variances or a $k \times k$ variance-covariance matrix of the sampling errors. See &#x27;Details&#x27;.<br><span class="small">Python: A vector, a 2-D numpy array, a string naming a column of <code>data</code>, or a list of square numpy arrays (combined into a block-diagonal matrix; see &#x27;Note&#x27;).</span></td></tr><tr data-args="W" data-r="W"><td><code>W</code></td><td><code>W</code></td><td><code>None</code></td><td>optional argument to specify a vector of length $k$ with user-defined weights or a $k \times k$ user-defined weight matrix. See &#x27;Details&#x27;.<br><span class="small">Python: A vector or a symmetric matrix.</span></td></tr><tr data-args="mods" data-r="mods"><td><code>mods</code></td><td><code>mods</code></td><td><code>None</code></td><td>optional argument to include one or more moderators in the model. A single moderator can be given as a vector of length $k$ specifying the values of the moderator. Multiple moderators are specified by giving a matrix with $k$ rows and as many columns as there are moderator variables. Alternatively, a model formula can be used to specify the model. See &#x27;Details&#x27;.<br><span class="small">Python: A vector, a 2-D array, a dict of columns, or a one-sided formula string such as <code>&quot;~ mod1 + mod2&quot;</code> whose variables are looked up in <code>data</code>.</span></td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td>optional data frame containing the data supplied to the function.<br><span class="small">Python: A pandas DataFrame, an <code>Escalc</code> object or a dict of equal-length columns.</span></td></tr><tr data-args="slab" data-r="slab"><td><code>slab</code></td><td><code>slab</code></td><td><code>None</code></td><td>optional vector with labels for the $k$ estimates.</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td>optional (logical or numeric) vector to specify the subset of studies (or more precisely, rows of the dataset) that should be used for the analysis.<br><span class="small">Python: A boolean mask or 0-based integer positions.</span></td></tr><tr data-args="random" data-r="random"><td><code>random</code></td><td><code>random</code></td><td><code>None</code></td><td>either a single one-sided formula or list of one-sided formulas to specify the random-effects structure of the model. See &#x27;Details&#x27;.<br><span class="small">Python: Formulas are strings, for example <code>&quot;~ 1 | study&quot;</code>, <code>&quot;~ 1 | district/school&quot;</code> or <code>&quot;~ outcome | study&quot;</code>; several formulas are given as a list of strings.</span></td></tr><tr data-args="struct" data-r="struct"><td><code>struct</code></td><td><code>struct</code></td><td><code>None</code></td><td>character string to specify the variance structure of an <code>~ inner | outer</code> formula in the <code>random</code> argument. Either <code>&quot;CS&quot;</code> for compound symmetry, <code>&quot;HCS&quot;</code> for heteroscedastic compound symmetry, <code>&quot;UN&quot;</code> or <code>&quot;GEN&quot;</code> for an unstructured variance-covariance matrix, <code>&quot;ID&quot;</code> for a scaled identity matrix, <code>&quot;DIAG&quot;</code> for a diagonal matrix, <code>&quot;AR&quot;</code> for an AR(1) autoregressive structure, <code>&quot;HAR&quot;</code> for a heteroscedastic AR(1) autoregressive structure, <code>&quot;CAR&quot;</code> for a continuous-time autoregressive structure, or one of <code>&quot;SPEXP&quot;</code>, <code>&quot;SPGAU&quot;</code>, <code>&quot;SPLIN&quot;</code>, <code>&quot;SPRAT&quot;</code>, or <code>&quot;SPSPH&quot;</code> for one of the spatial correlation structures. See &#x27;Details&#x27;.<br><span class="small">Python: A string, or a list of two strings for two <code>~ inner | outer</code> terms.</span></td></tr><tr data-args="intercept" data-r="intercept"><td><code>intercept</code></td><td><code>intercept</code></td><td><code>True</code></td><td>logical to specify whether an intercept should be added to the model (the default is <code>True</code>). Ignored when <code>mods</code> is a formula.</td></tr><tr data-args="method" data-r="method"><td><code>method</code></td><td><code>method</code></td><td><code>&quot;REML&quot;</code></td><td>character string to specify whether the model should be fitted via maximum likelihood (<code>&quot;ML&quot;</code>) or via restricted maximum likelihood (<code>&quot;REML&quot;</code>) estimation (the default is <code>&quot;REML&quot;</code>).<br><span class="small">Python: <code>&quot;EE&quot;</code>, <code>&quot;FE&quot;</code> and <code>&quot;CE&quot;</code> are also accepted and fit a model without random effects (<code>random</code> is then ignored with a warning).</span></td></tr><tr data-args="test" data-r="test"><td><code>test</code></td><td><code>test</code></td><td><code>&quot;z&quot;</code></td><td>character string to specify how test statistics and confidence intervals for the fixed effects should be computed. By default (<code>test=&quot;z&quot;</code>), Wald-type tests and CIs are obtained, which are based on a standard normal distribution. When <code>test=&quot;t&quot;</code>, a t-distribution is used instead. See &#x27;Details&#x27;.<br><span class="small">Python: <code>&quot;knha&quot;</code> (or <code>&quot;hksj&quot;</code>) and <code>&quot;adhoc&quot;</code> are also accepted.</span></td></tr><tr data-args="dfs" data-r="dfs"><td><code>dfs</code></td><td><code>dfs</code></td><td><code>&quot;residual&quot;</code></td><td>character string to specify how the (denominator) degrees of freedom should be calculated when <code>test=&quot;t&quot;</code>. Either <code>dfs=&quot;residual&quot;</code> or <code>dfs=&quot;contain&quot;</code>. Can also be a numeric vector with the degrees of freedom for each model coefficient. See &#x27;Details&#x27;.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>95</code></td><td>numeric value between 0 and 100 to specify the confidence interval level (the default is 95).</td></tr><tr data-args="btt" data-r="btt"><td><code>btt</code></td><td><code>btt</code></td><td><code>None</code></td><td>optional vector of indices to specify which coefficients to include in the omnibus test of moderators. Can also be a string to search for (as a regular expression) among the coefficient names. See &#x27;Details&#x27;.<br><span class="small">Python: Indices are 1-based, as in R (the intercept is coefficient 1).</span></td></tr><tr data-args="R" data-r="R"><td><code>R</code></td><td><code>R</code></td><td><code>None</code></td><td>an optional named list of known correlation matrices corresponding to (some of) the components specified via the <code>random</code> argument. See &#x27;Details&#x27;.<br><span class="small">Python: A dict mapping the name of the grouping variable of a <code>~ 1 | id</code> term to a square matrix, or to a tuple <code>(matrix, labels)</code>; the labels must match the values of <code>id</code>.</span></td></tr><tr data-args="Rscale" data-r="Rscale"><td><code>Rscale</code></td><td><code>Rscale</code></td><td><code>&quot;cor&quot;</code></td><td>character string, integer, or logical to specify how matrices specified via the <code>R</code> argument should be scaled. See &#x27;Details&#x27;.</td></tr><tr data-args="sigma2" data-r="sigma2"><td><code>sigma2</code></td><td><code>sigma2</code></td><td><code>None</code></td><td>optional numeric vector (of the same length as the number of random intercept components specified via the <code>random</code> argument) to fix the corresponding $\sigma^2$ value(s). A specific $\sigma^2$ value can be fixed by setting the corresponding element of this argument to the desired value. A specific $\sigma^2$ value will be estimated if the corresponding element is set equal to <code>NA</code>. See &#x27;Details&#x27;.<br><span class="small">Python: Use NaN (<code>np.nan</code>) in place of R&#x27;s <code>NA</code> for a component that should be estimated.</span></td></tr><tr data-args="tau2" data-r="tau2"><td><code>tau2</code></td><td><code>tau2</code></td><td><code>None</code></td><td>optional numeric value (for <code>struct=&quot;CS&quot;</code>, <code>&quot;AR&quot;</code>, <code>&quot;CAR&quot;</code>, or a spatial correlation structure) or vector (for <code>struct=&quot;HCS&quot;</code>, <code>&quot;UN&quot;</code>, or <code>&quot;HAR&quot;</code>) to fix the amount of (residual) heterogeneity for the levels of the <code>inner</code> factor corresponding to an <code>~ inner | outer</code> formula specified in the <code>random</code> argument. A numeric value fixes a particular $\tau^2$ value, while <code>NA</code> means that the value should be estimated. See &#x27;Details&#x27;.<br><span class="small">Python: Use NaN (<code>np.nan</code>) in place of <code>NA</code>.</span></td></tr><tr data-args="rho" data-r="rho"><td><code>rho</code></td><td><code>rho</code></td><td><code>None</code></td><td>optional numeric value (for <code>struct=&quot;CS&quot;</code>, <code>&quot;HCS&quot;</code>, <code>&quot;AR&quot;</code>, <code>&quot;HAR&quot;</code>, <code>&quot;CAR&quot;</code>, or a spatial correlation structure) or vector (for <code>struct=&quot;UN&quot;</code>) to fix the correlation between the levels of the <code>inner</code> factor corresponding to an <code>~ inner | outer</code> formula specified in the <code>random</code> argument. A numeric value fixes a particular $\rho$ value, while <code>NA</code> means that the value should be estimated. See &#x27;Details&#x27;.<br><span class="small">Python: Use NaN (<code>np.nan</code>) in place of <code>NA</code>.</span></td></tr><tr data-args="gamma2" data-r="gamma2"><td><code>gamma2</code></td><td><code>gamma2</code></td><td><code>None</code></td><td>as <code>tau2</code> argument, but for a second <code>~ inner | outer</code> formula specified in the <code>random</code> argument. See &#x27;Details&#x27;.</td></tr><tr data-args="phi" data-r="phi"><td><code>phi</code></td><td><code>phi</code></td><td><code>None</code></td><td>as <code>rho</code> argument, but for a second <code>~ inner | outer</code> formula specified in the <code>random</code> argument. See &#x27;Details&#x27;.</td></tr><tr data-args="cvvc" data-r="cvvc"><td><code>cvvc</code></td><td><code>cvvc</code></td><td><code>False</code></td><td>logical to specify whether to calculate the variance-covariance matrix of the variance/correlation components (can also be set to <code>&quot;varcov&quot;</code> or <code>&quot;varcor&quot;</code>). See &#x27;Details&#x27;.<br><span class="small">Python: <code>&quot;transf&quot;</code> is also accepted (the matrix on the scale of the transformed parameters used by the optimizer). The Hessian is approximated numerically.</span></td></tr><tr data-args="sparse" data-r="sparse"><td><code>sparse</code></td><td><code>sparse</code></td><td><code>False</code></td><td>logical to specify whether the function should use sparse matrix objects to the extent possible (can speed up model fitting substantially for certain models). See &#x27;Note&#x27;.<br><span class="small">Python: Accepted for compatibility, but dense matrix algebra is always used, so it has no effect on speed.</span></td></tr><tr data-args="verbose" data-r="verbose"><td><code>verbose</code></td><td><code>verbose</code></td><td><code>False</code></td><td>logical to specify whether output should be generated on the progress of the model fitting (the default is <code>False</code>). Can also be an integer. Values &gt; 1 generate more verbose output. See &#x27;Note&#x27;.<br><span class="small">Python: Accepted and stored in the fitted object, but no progress output is printed yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4.<br><span class="small">Python: An integer, or a dict of digits per output part (see <code>setmfopt</code>).</span></td></tr><tr data-args="control" data-r="control"><td><code>control</code></td><td><code>control</code></td><td><code>None</code></td><td>optional list of control values for the estimation algorithms. If unspecified, default values are defined inside the function. See &#x27;Note&#x27;.<br><span class="small">Python: A dict. Keys use the R names, e.g. <code>{&quot;optimizer&quot;: &quot;BFGS&quot;, &quot;sigma2.init&quot;: [0.1], &quot;check.k.gtr.1&quot;: False}</code>.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>additional arguments.<br><span class="small">Python: Accepts <code>dist</code>, <code>tdist</code>, <code>cutoff</code>, <code>outlist</code>, <code>time</code>, <code>abbrev</code>, <code>restart</code> and <code>retopt</code>; any other name is ignored with a warning. <code>optbeta</code>, <code>beta</code>, <code>vccon</code>, <code>lambda1</code> and <code>lambda2</code> are not available in Python yet.</span><br><span class="small">Python: also accepted here: <code>dist</code> (Distance specification for the spatial structures.)</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>&quot;na.omit&quot;</code></td><td><strong>Python only.</strong> What to do with studies that have missing values. &quot;na.omit&quot; leaves them out of the fit; &quot;na.exclude&quot; also leaves them out of the fit but keeps a row for them, filled with missing values, in results that have one row per study; &quot;na.pass&quot; passes them on; &quot;na.fail&quot; stops with an error. Where the default is None, the setting that the model was fitted with is used. R has no such argument: it reads the setting from its na.action option.</td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<h3 class="rd-sub">Specifying the Data</h3><p>The function can be used in combination with any of the usual effect size measures used in meta-analyses (e.g., log risk ratios, log odds ratios, risk differences, mean differences, standardized mean differences, log transformed ratios of means, raw correlation coefficients, correlation coefficients transformed with Fisher&#x27;s r-to-z transformation), or, more generally, any set of estimates (with corresponding sampling variances) one would like to meta-analyze. Simply specify the effect size estimates via the <code>yi</code> argument and the corresponding sampling variances via the <code>V</code> argument. In case the sampling errors are correlated, then one can specify the entire variance-covariance matrix of the sampling errors via the <code>V</code> argument.</p><p>The <code>escalc</code> function can be used to compute a wide variety of effect size measures (and the corresponding sampling variances) based on various summary statistics. Equations for computing the covariance between the sampling errors for a variety of different effect size measures can be found, for example, in Gleser and Olkin (2009), Lajeunesse (2011), and Wei and Higgins (2013). For raw and Fisher r-to-z transformed correlations, one can find suitable equations, for example, in Steiger (1980). The latter are implemented in the <code>rcalc</code> function. See also <code>vcalc</code> for a function that can be used to construct or approximate the variance-covariance matrix of dependent estimates for a wide variety of circumstances.</p><h3 class="rd-sub">Specifying Fixed Effects</h3><p>With <code>rma_mv(yi, V)</code>, a fixed-effects model is fitted to the data (note: arguments <code>struct</code>, <code>sigma2</code>, <code>tau2</code>, <code>rho</code>, <code>gamma2</code>, <code>phi</code>, <code>R</code>, and <code>Rscale</code> are not relevant then and are ignored). The model is then simply given by $y \sim N(\theta, V)$, where $y$ is a (column) vector with the effect size estimates, $\theta$ is the (average) true effect, and $V$ is the variance-covariance matrix of the sampling errors (if a vector of sampling variances is provided via the <code>V</code> argument, then $V$ is assumed to be diagonal). Note that the argument is <code>V</code>, not <code>v</code>.</p><p>One or more moderators can be included in the model via the <code>mods</code> argument. A single moderator can be given as a vector of length $k$ specifying the values of the moderator. Multiple moderators are specified by giving an appropriate model matrix (i.e., $X$) with $k$ rows and as many columns as there are moderator variables (e.g., <code>mods=np.column_stack([mod1, mod2, mod3])</code>). The intercept is added to the model matrix by default unless <code>intercept=False</code>.</p><p>Alternatively, one can use standard formula syntax to specify the model. In this case, the <code>mods</code> argument should be set equal to a one-sided formula string of the form <code>mods=&quot;~ model&quot;</code> (e.g., <code>mods=&quot;~ mod1 + mod2 + mod3&quot;</code>). Interactions, polynomial terms, and factors can be added to the model in this manner. When specifying a model formula via the <code>mods</code> argument, the <code>intercept</code> argument is ignored. Instead, the inclusion/exclusion of the intercept is controlled by the specified formula (e.g., <code>mods=&quot;~ 0 + mod1 + mod2 + mod3&quot;</code> or <code>mods=&quot;~ mod1 + mod2 + mod3 - 1&quot;</code> would lead to the removal of the intercept). One can also directly specify moderators via the <code>yi</code> argument (e.g., <code>rma_mv(&quot;yi ~ mod1 + mod2 + mod3&quot;, &quot;vi&quot;, data=dat)</code>). In that case, the <code>mods</code> argument is ignored and the inclusion/exclusion of the intercept is again controlled by the specified formula.</p><p>With moderators included, the model is then given by $y \sim N(X\beta, V)$, where $X$ denotes the model matrix containing the moderator values (and with the first column equal to 1s for the intercept term if it is included) and $\beta$ is a column vector containing the corresponding model coefficients. The model coefficients (i.e., $\beta$) are then estimated with $b = (X&#x27;WX)^{-1} X&#x27;Wy$, where $W = V^{-1}$ is the weight matrix (without moderators, $X$ is just a column vector of 1&#x27;s). With the <code>W</code> argument, one can also specify user-defined weights (or a weight matrix).</p><h3 class="rd-sub">Specifying Random Effects</h3><p>One can fit random/mixed-effects models to the data by specifying the desired random effects structure via the <code>random</code> argument. The <code>random</code> argument is either a single one-sided formula or a list of one-sided formulas (given as strings). One formula type that can be specified via this argument is of the form <code>random=&quot;~ 1 | id&quot;</code>. Such a formula adds a random effect corresponding to the grouping variable <code>id</code> to the model. Estimates with the same value of the <code>id</code> variable receive the same value of the random effect, while estimates with different values of the <code>id</code> variable are assumed to be independent. The variance component corresponding to such a formula is denoted by $\sigma^2$. An arbitrary number of such formulas can be specified as a list of formulas (e.g., <code>random=[&quot;~ 1 | id1&quot;, &quot;~ 1 | id2&quot;]</code>), with variance components $\sigma^2_1$, $\sigma^2_2$, and so on. Nested random effects of this form can also be added using <code>random=&quot;~ 1 | id1/id2&quot;</code>, which adds a random effect corresponding to the grouping variable <code>id1</code> and a random effect corresponding to <code>id2</code> within <code>id1</code> to the model. This can be extended to models with even more levels of nesting (e.g., <code>random=&quot;~ 1 | id1/id2/id3&quot;</code>).</p><p>Random effects of this form are useful to model clustering (and hence non-independence) induced by a multilevel structure in the data (e.g., estimates derived from the same paper, lab, research group, or species may be more similar to each other than estimates derived from different papers, labs, research groups, or species). See, for example, Konstantopoulos (2011) and Nakagawa and Santos (2012) for more details.</p><p>See the datasets dat.konstantopoulos2011, dat.bornmann2007, dat.obrien2003, and dat.crede2010 (R package metadat) for examples of multilevel meta-analyses.</p><p>In addition or alternatively to specifying one or multiple <code>~ 1 | id</code> terms, the <code>random</code> argument can also contain a formula of the form <code>~ inner | outer</code>. Estimates with the same value of the <code>outer</code> grouping variable share correlated random effects corresponding to the levels of the <code>inner</code> grouping variable, while estimates with different values of the <code>outer</code> grouping variable are assumed to be independent (note that the <code>inner</code> variable is automatically treated as a factor). The <code>struct</code> argument is used to specify the variance structure corresponding to the <code>inner</code> variable. With <code>struct=&quot;CS&quot;</code>, a compound symmetric structure is assumed (i.e., a single variance component $\tau^2$ corresponding to the $j = 1, \ldots, J$ levels of the <code>inner</code> variable and a single correlation coefficient $\rho$ for the correlation between the different levels). With <code>struct=&quot;HCS&quot;</code>, a heteroscedastic compound symmetric structure is assumed (with $\tau^2_j$ denoting the variance component corresponding to the $j$th level of the <code>inner</code> variable and a single correlation coefficient $\rho$ for the correlation between the different levels). With <code>struct=&quot;UN&quot;</code>, an unstructured (but positive definite) variance-covariance matrix is assumed (with $\tau^2_j$ as described above and correlation coefficient $\rho_{jj&#x27;}$ for the combination of the $j$th and $j&#x27;$th level of the <code>inner</code> variable). For example, for an <code>inner</code> variable with four levels, these structures correspond to variance-covariance matrices with lower triangles of the form: CS: diagonal $\tau^2$, off-diagonal $\rho\tau^2$; HCS: diagonal $\tau_j^2$, element $(j, j&#x27;)$ equal to $\rho\tau_j\tau_{j&#x27;}$; UN: diagonal $\tau_j^2$, element $(j, j&#x27;)$ equal to $\rho_{jj&#x27;}\tau_j\tau_{j&#x27;}$.</p><p>Structures <code>struct=&quot;ID&quot;</code> and <code>struct=&quot;DIAG&quot;</code> are just like <code>struct=&quot;CS&quot;</code> and <code>struct=&quot;HCS&quot;</code>, respectively, except that $\rho$ is set to 0, so that we either get a scaled identity matrix or a diagonal matrix.</p><p>With the <code>outer</code> term corresponding to a study identification variable and the <code>inner</code> term to a variable indicating the treatment type or study arm, such a random effect could be used to estimate how strongly different treatment effects within the same study are correlated and/or whether the amount of heterogeneity differs across different treatment types or study arms. Network meta-analyses (also known as mixed treatment comparisons) will also typically require such a random effect (e.g., Salanti et al., 2008). The meta-analytic bivariate model (e.g., van Houwelingen, Arends, &amp; Stijnen, 2002) can also be fitted in this manner (see the examples below). The <code>inner</code> term could also correspond to a variable indicating different types of outcomes measured within the same study, which allows for fitting multivariate models with multiple correlated effects per study (e.g., Berkey et al., 1998; Kalaian &amp; Raudenbush, 1996).</p><p>See dat.berkey1998, dat.assink2016, dat.kalaian1996, dat.dagostino1998, and dat.craft2003 for examples of multivariate meta-analyses with multiple outcomes. See dat.knapp2017, dat.mccurdy2020, and dat.tannersmith2016 for further examples of multilevel/multivariate models with complex data structures. See dat.kearon1998 for an example using a bivariate model to analyze sensitivity and specificity. See dat.hasselblad1998, dat.pagliaro1992, dat.lopez2019, and dat.senn2013 for examples of network meta-analyses.</p><p>For meta-analyses of studies reporting estimates at multiple time points, it may also be reasonable to assume that the true effects are correlated over time according to an autoregressive structure (Ishak et al., 2007; Trikalinos &amp; Olkin, 2012). For this purpose, one can choose <code>struct=&quot;AR&quot;</code>, corresponding to a structure with a single variance component $\tau^2$ and AR(1) autocorrelation among the values of the random effect. The values of the <code>inner</code> variable should then reflect the various time points, with increasing values reflecting later time points. This structure assumes equally spaced time points, so the actual values of the <code>inner</code> variable are not relevant, only their ordering. One can also use <code>struct=&quot;HAR&quot;</code>, which allows for fitting a heteroscedastic AR(1) structure (with $\tau^2_j$ denoting the variance component of the $j$th measurement occasion). Finally, when time points are not evenly spaced, one might consider using <code>struct=&quot;CAR&quot;</code> for a continuous-time autoregressive structure, in which case the values of the <code>inner</code> variable should reflect the exact time points of the measurement occasions. For example, for an <code>inner</code> variable with four time points, the element $(j, j&#x27;)$ of the variance-covariance matrix is $\rho^{|j-j&#x27;|}\tau^2$ for AR, $\rho^{|j-j&#x27;|}\tau_j\tau_{j&#x27;}$ for HAR, and $\rho^{|t_j-t_{j&#x27;}|}\tau^2$ for CAR (with $t_j$ the time points).</p><p>See dat.fine1993 and dat.ishak2007 for examples involving such structures.</p><p>For estimates that have a known spatial configuration, various spatial correlation structures are also available. For these structures, the formula is of the form <code>random=&quot;~ var1 + var2 + ... | outer&quot;</code>, where <code>var1</code>, <code>var2</code>, and so on are variables to specify the spatial coordinates (e.g., longitude and latitude) based on which distances (by default Euclidean) will be computed. Let $d$ denote the distance between two points that share the same value of the <code>outer</code> variable (if all true effects are allowed to be spatially correlated, simply set <code>outer</code> to a variable that is a constant). Then the correlation between the true effects corresponding to these two points is a function of $d$ and the parameter $\rho$. The following structures can be specified: exponential (<code>&quot;SPEXP&quot;</code>): $\exp(-d/\rho)$; Gaussian (<code>&quot;SPGAU&quot;</code>): $\exp(-d^2/\rho^2)$; linear (<code>&quot;SPLIN&quot;</code>): $(1 - d/\rho) I(d &lt; \rho)$; rational quadratic (<code>&quot;SPRAT&quot;</code>): $1 - (d/\rho)^2 / (1 + (d/\rho)^2)$; spherical (<code>&quot;SPSPH&quot;</code>): $(1 - 1.5(d/\rho) + 0.5(d/\rho)^3) I(d &lt; \rho)$. The covariance between the true effects is then the correlation times $\tau^2$.</p><p>Note that $I(d &lt; \rho)$ is equal to 1 if $d &lt; \rho$ and 0 otherwise. The parameterization of the various structures is based on Pinheiro and Bates (2000). Instead of Euclidean distances, one can also use other distance measures by setting the argument <code>dist</code> to either <code>&quot;maximum&quot;</code> for the maximum distance between two points (supremum norm), to <code>&quot;manhattan&quot;</code> for the absolute distance between the coordinate vectors (L1 norm), or to <code>&quot;gcd&quot;</code> for the great-circle distance (WGS84 ellipsoid method). In the latter case, only two variables, namely the longitude and latitude (in decimal degrees, with minus signs for West and South), must be specified.</p><p>If a distance matrix has already been computed, one can also pass this matrix to the <code>dist</code> argument. In this case, one should use a formula of the form <code>random=&quot;~ id | outer&quot;</code>, where <code>id</code> are location identifiers, with corresponding row/column names in the distance matrix specified via the <code>dist</code> argument.</p><p>See dat.maire2019 for an example of a meta-analysis with a spatial correlation structure.</p><p>An <code>~ inner | outer</code> formula can also be used to add random effects to the model corresponding to a set of predictor variables when <code>struct=&quot;GEN&quot;</code>. Here, the <code>inner</code> term is used to specify one or multiple variables (e.g., <code>random=&quot;~ var1 + var2 | outer&quot;</code>) and corresponding &#x27;random slopes&#x27; are added to the model (and a &#x27;random intercept&#x27; unless the intercept is removed from the <code>inner</code> term). The variance-covariance matrix of the random effects added in this manner is assumed to be a general unstructured (but positive definite) matrix. Such a random effects structure may be useful in a meta-analysis examining the dose-response relationship between a moderator variable and the size of the true effect (sometimes called a &#x27;dose-response meta-analysis&#x27;).</p><p>See dat.obrien2003 for an example of a meta-analysis examining a dose-response relationship.</p><p>The <code>random</code> argument can also contain a second formula of the form <code>~ inner | outer</code> (but no more). A second formula of this form works exactly as described above, but its variance components are denoted by $\gamma^2$ and its correlation components by $\phi$. The <code>struct</code> argument should then be of length 2 to specify the variance-covariance structure for the first and second component, respectively.</p><p>When the <code>random</code> argument contains a formula of the form <code>~ 1 | id</code>, one can use the (optional) argument <code>R</code> to specify a corresponding known correlation matrix for the random effect (i.e., <code>R={&quot;id&quot;: Cor}</code>, where <code>Cor</code> is the correlation matrix). In that case, estimates with the same value of the <code>id</code> variable receive the same value for the random effect, while estimates with different values of the <code>id</code> variable receive values that are correlated as specified in the corresponding correlation matrix given via the <code>R</code> argument. The row/column labels of the correlation matrix given via the <code>R</code> argument must therefore correspond to the unique values of the <code>id</code> variable. When the <code>random</code> argument contains multiple formulas of the form <code>~ 1 | id</code>, one can specify known correlation matrices for none, some, or all of those terms (e.g., with <code>random=[&quot;~ 1 | id1&quot;, &quot;~ 1 | id2&quot;]</code>, one could specify a matrix for <code>id1</code> only, or for both <code>id1</code> and <code>id2</code>).</p><p>Such a random effect with a known (or at least approximately known) correlation structure is useful in a variety of contexts. For example, such a component can be used to account for the correlations induced by the shared phylogenetic history among organisms (e.g., plants, fungi, animals). In that case, <code>~ 1 | species</code> is used to specify the species and argument <code>R</code> is used to specify the phylogenetic correlation matrix of the species studied in the meta-analysis. The corresponding variance component then indicates how much variance/heterogeneity is attributable to the specified phylogeny. See Nakagawa and Santos (2012) for more details. As another example, in a genetic meta-analysis studying disease association for several single nucleotide polymorphisms (SNPs), linkage disequilibrium (LD) among the SNPs can induce an approximately known degree of correlation among the effects. In that case, <code>~ 1 | snp</code> could be used to specify the SNPs and <code>R</code> the corresponding LD correlation matrix for the SNPs included in the meta-analysis.</p><p>The <code>Rscale</code> argument controls how matrices specified via the <code>R</code> argument are scaled. With <code>Rscale=&quot;none&quot;</code> (or <code>Rscale=0</code> or <code>Rscale=False</code>), no scaling is used. With <code>Rscale=&quot;cor&quot;</code> (or <code>Rscale=1</code> or <code>Rscale=True</code>), the matrices are converted with a covariance-to-correlation transformation (as R&#x27;s <code>cov2cor</code>) to ensure that they are correlation matrices (assuming they were covariance matrices to begin with). With <code>Rscale=&quot;cor0&quot;</code> (or <code>Rscale=2</code>), first this conversion is applied and then the elements of each correlation matrix are scaled with $(R - \min(R)) / (1 - \min(R))$ (this ensures that a correlation of zero in a phylogenetic correlation matrix corresponds to the split at the root node of the tree comprising the species that are actually analyzed). Finally, <code>Rscale=&quot;cov0&quot;</code> (or <code>Rscale=3</code>) only rescales with $R - \min(R)$ (which ensures that a phylogenetic covariance matrix is rooted at the lowest split).</p><p>See dat.moura2021 and dat.lim2014 for examples of meta-analyses with phylogenetic correlation structures.</p><p>Together with the variance-covariance matrix of the sampling errors (i.e., $V$), the specified random effects structure of the model implies a particular &#x27;marginal&#x27; variance-covariance matrix of the effect size estimates. Once estimates of the variance components (i.e., of the $\sigma^2$, $\tau^2$, $\rho$, $\gamma^2$, and/or $\phi$ values) have been obtained (either using maximum likelihood or restricted maximum likelihood estimation), the estimated marginal variance-covariance matrix can be constructed (denoted by $M$). The model coefficients (i.e., $\beta$) are then estimated with $b = (X&#x27;WX)^{-1} X&#x27;Wy$, where $W = M^{-1}$ is the weight matrix. With the <code>W</code> argument, one can again specify user-defined weights (or a weight matrix).</p><h3 class="rd-sub">Fixing Variance/Correlation Components</h3><p>Arguments <code>sigma2</code>, <code>tau2</code>, <code>rho</code>, <code>gamma2</code>, and <code>phi</code> can be used to fix particular variance/correlation components at a given value. This is useful for sensitivity analyses (e.g., for plotting the regular/restricted log-likelihood as a function of a particular variance/correlation component), likelihood ratio tests, or for imposing a desired variance-covariance structure on the data.</p><p>For example, if <code>random=[&quot;~ 1 | id1&quot;, &quot;~ 1 | id2&quot;]</code> or <code>random=&quot;~ 1 | id1/id2&quot;</code>, then <code>sigma2</code> must be of length 2 (corresponding to $\sigma^2_1$ and $\sigma^2_2$) and a fixed value can be assigned to either or both variance components. Setting a particular component to NaN (<code>np.nan</code>) means that the component will be estimated by the function (e.g., <code>sigma2=[0, np.nan]</code> would fix $\sigma^2_1$ to 0 and estimate $\sigma^2_2$).</p><p>Argument <code>tau2</code> is only relevant when the <code>random</code> argument contains an <code>~ inner | outer</code> formula. In that case, if the <code>tau2</code> argument is used, it must be either of length 1 (for <code>&quot;CS&quot;</code>, <code>&quot;ID&quot;</code>, <code>&quot;AR&quot;</code>, <code>&quot;CAR&quot;</code>, or one of the spatial correlation structures) or of the same length as the number of unique values of the <code>inner</code> variable (for <code>&quot;HCS&quot;</code>, <code>&quot;DIAG&quot;</code>, <code>&quot;UN&quot;</code>, or <code>&quot;HAR&quot;</code>). A numeric value in the <code>tau2</code> argument then fixes the corresponding variance component to that value, while NaN (<code>np.nan</code>) means that the component will be estimated. Similarly, if argument <code>rho</code> is used, it must be either of length 1 (for <code>&quot;CS&quot;</code>, <code>&quot;HCS&quot;</code>, <code>&quot;AR&quot;</code>, <code>&quot;HAR&quot;</code>, or one of the spatial correlation structures) or of length $J(J-1)/2$ (for <code>&quot;UN&quot;</code>), where $J$ denotes the number of unique values of the <code>inner</code> variable. Again, a numeric value fixes the corresponding correlation, while NaN (<code>np.nan</code>) means that the correlation will be estimated. For example, with <code>struct=&quot;CS&quot;</code> and <code>rho=0</code>, the variance-covariance matrix of the <code>inner</code> variable will be diagonal with $\tau^2$ along the diagonal. For <code>struct=&quot;UN&quot;</code>, the values specified under <code>rho</code> should be given in column-wise order (e.g., for an <code>inner</code> variable with four levels, the order would be $\rho_{21}$, $\rho_{31}$, $\rho_{41}$, $\rho_{32}$, $\rho_{42}$, $\rho_{43}$).</p><p>Similarly, arguments <code>gamma2</code> and <code>phi</code> are only relevant when the <code>random</code> argument contains a second <code>~ inner | outer</code> formula. The arguments then work exactly as described above.</p><h3 class="rd-sub">Omnibus Test of Moderators</h3><p>For models including moderators, an omnibus test of all model coefficients is conducted that excludes the intercept (the first coefficient) if it is included in the model. If no intercept is included in the model, then the omnibus test includes all coefficients in the model including the first. Alternatively, one can manually specify the indices of the coefficients to test via the <code>btt</code> (&#x27;betas to test&#x27;) argument (i.e., to test $H_0: \beta_{j \in \text{btt}} = 0$, where $\beta_{j \in \text{btt}}$ is the set of coefficients to be tested). For example, with <code>btt=[3, 4]</code>, only the third and fourth coefficients from the model are included in the test (if an intercept is included in the model, then it corresponds to the first coefficient in the model; indices are 1-based). Instead of specifying the coefficient numbers, one can specify a string for <code>btt</code>. In that case, a regular expression search is used to find all coefficient names that match the string. The omnibus test is called the $Q_M$-test and follows asymptotically a chi-square distribution with $m$ degrees of freedom (with $m$ denoting the number of coefficients tested) under the null hypothesis (that the true value of all coefficients tested is equal to 0).</p><h3 class="rd-sub">Categorical Moderators</h3><p>Categorical moderator variables can be included in the model via the <code>mods</code> argument in the same way that appropriately (dummy) coded categorical variables can be included in linear models. One can either do the dummy coding manually or use a model formula to automate the coding (note that string/character variables in a model formula are automatically converted to factors).</p><h3 class="rd-sub">Tests and Confidence Intervals</h3><p>By default, tests of individual coefficients in the model (and the corresponding confidence intervals) are based on a standard normal distribution, while the omnibus test is based on a chi-square distribution (see above). As an alternative, one can set <code>test=&quot;t&quot;</code>, in which case tests of individual coefficients and confidence intervals are based on a t-distribution with $k-p$ degrees of freedom, while the omnibus test then uses an F-distribution with $m$ and $k-p$ degrees of freedom (with $k$ denoting the total number of estimates included in the analysis and $p$ the total number of model coefficients including the intercept if it is present). Note that <code>test=&quot;t&quot;</code> is not the same as <code>test=&quot;knha&quot;</code> in <code>rma_uni</code>, as no adjustment to the standard errors of the estimated coefficients is made.</p><p>The method for calculating the (denominator) degrees of freedom described above (which corresponds to <code>dfs=&quot;residual&quot;</code>) is quite simplistic and may lead to tests with inflated Type I error rates and confidence intervals that are too narrow on average. As an alternative, one can set <code>dfs=&quot;contain&quot;</code> (which automatically also sets <code>test=&quot;t&quot;</code>), in which case the degrees of freedom for the test of a particular model coefficient, $b_j$, are determined by checking whether $x_j$, the corresponding column of the model matrix $X$, varies at the level corresponding to a particular random effect in the model. If such a random effect can be found, then the degrees of freedom are set to $l-p$, where $l$ denotes the number of unique values of this random effect (i.e., for an <code>~ 1 | id</code> term, the number of unique values of the <code>id</code> variable and for an <code>~ inner | outer</code> term, the number of unique values of the <code>outer</code> variable). If no such random effect can be found, then $k-p$ is used as the degrees of freedom. For the omnibus F-test, the minimum of the degrees of freedom of all coefficients involved in the test is used as the denominator degrees of freedom. This approach for calculating the degrees of freedom should often lead to tests with better control of the Type I error rate and confidence intervals with closer to nominal coverage rates.</p><p>One can also set <code>dfs</code> to a numeric vector with the desired values for the degrees of freedom for testing the model coefficients (e.g., if some other method for determining the degrees of freedom was used).</p><h3 class="rd-sub">Tests and Confidence Intervals for Variance/Correlation Components</h3><p>Depending on the random effects structure specified, the model may include one or multiple variance/correlation components. Profile likelihood confidence intervals for such components can be obtained using the <code>confint_rma_mv</code> function. Corresponding likelihood ratio tests can be obtained using the <code>anova</code> function (by comparing two models where the size of the component to be tested is constrained to some null value in the reduced model). It is also always a good idea to examine plots of the (restricted) log-likelihood as a function of the variance/correlation components in the model using the <code>profile_rma_mv</code> function to check for parameter identifiability (see &#x27;Note&#x27;).</p><h3 class="rd-sub">Test for (Residual) Heterogeneity</h3><p>A test for (residual) heterogeneity is automatically carried out by the function. Without moderators in the model, this test is the generalized/weighted least squares extension of Cochran&#x27;s $Q$-test, which tests whether the variability in the estimates is larger than one would expect based on sampling variability (and the given covariances among the sampling errors) alone. A significant test suggests that the true effects are heterogeneous. When moderators are included in the model, this is the $Q_E$-test for residual heterogeneity, which tests whether the variability in the estimates that is not accounted for by the moderators included in the model is larger than one would expect based on sampling variability (and the given covariances among the sampling errors) alone.</p><h3 class="rd-sub">Variance-Covariance Matrix of the Variance/Correlation Components</h3><p>In some cases, one might want to obtain the variance-covariance matrix of the variance/correlation components of the model (i.e., of the estimated $\sigma^2$, $\tau^2$, $\rho$, $\gamma^2$, and $\phi$ values). The function will try to calculate this matrix when <code>cvvc=True</code> (or equivalently, when <code>cvvc=&quot;varcor&quot;</code>). When <code>struct=&quot;UN&quot;</code>, one can also set <code>cvvc=&quot;varcov&quot;</code> in which case the variance-covariance matrix is given for the variance and covariance components (instead of the correlation components). The element of the model object that contains the resulting variance-covariance matrix is called <code>vvc</code>. See <code>matreg</code> for an example making use of such a matrix.</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>An object of class <code>c(&quot;rma.mv&quot;,&quot;rma&quot;)</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>beta</code></td><td><code>beta</code></td><td>estimated coefficients of the model.</td></tr><tr><td><code>se</code></td><td><code>se</code></td><td>standard errors of the coefficients.</td></tr><tr><td><code>zval</code></td><td><code>zval</code></td><td>test statistics of the coefficients.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>corresponding p-values.</td></tr><tr><td><code>ci_lb</code></td><td><code>ci.lb</code></td><td>lower bound of the confidence intervals for the coefficients.</td></tr><tr><td><code>ci_ub</code></td><td><code>ci.ub</code></td><td>upper bound of the confidence intervals for the coefficients.</td></tr><tr><td><code>vb</code></td><td><code>vb</code></td><td>variance-covariance matrix of the estimated coefficients.</td></tr><tr><td><code>sigma2</code></td><td><code>sigma2</code></td><td>estimated $\sigma^2$ value(s).</td></tr><tr><td><code>tau2</code></td><td><code>tau2</code></td><td>estimated $\tau^2$ value(s).</td></tr><tr><td><code>rho</code></td><td><code>rho</code></td><td>estimated $\rho$ value(s).</td></tr><tr><td><code>gamma2</code></td><td><code>gamma2</code></td><td>estimated $\gamma^2$ value(s).</td></tr><tr><td><code>phi</code></td><td><code>phi</code></td><td>estimated $\phi$ value(s).</td></tr><tr><td><code>k</code></td><td><code>k</code></td><td>number of estimates included in the analysis.</td></tr><tr><td><code>p</code></td><td><code>p</code></td><td>number of coefficients in the model (including the intercept).</td></tr><tr><td><code>m</code></td><td><code>m</code></td><td>number of coefficients included in the omnibus test of moderators.</td></tr><tr><td><code>QE</code></td><td><code>QE</code></td><td>test statistic of the test for (residual) heterogeneity.</td></tr><tr><td><code>QEp</code></td><td><code>QEp</code></td><td>corresponding p-value.</td></tr><tr><td><code>QM</code></td><td><code>QM</code></td><td>test statistic of the omnibus test of moderators.</td></tr><tr><td><code>QMp</code></td><td><code>QMp</code></td><td>corresponding p-value.</td></tr><tr><td><code>int_only</code></td><td><code>int.only</code></td><td>logical that indicates whether the model is an intercept-only model.</td></tr><tr><td><code>yi, V, X</code></td><td><code>yi, V, X</code></td><td>the estimates, the corresponding variance-covariance matrix of the sampling errors, and the model matrix.</td></tr><tr><td><code>M</code></td><td><code>M</code></td><td>the estimated marginal variance-covariance matrix of the estimates.</td></tr><tr><td><code>fit_stats</code></td><td><code>fit.stats</code></td><td>a list with the log-likelihood, deviance, AIC, BIC, and AICc values.<br><span class="small">Python: the log-likelihood, deviance, AIC, BIC, and AICc values (a dict with entries <code>&quot;ML&quot;</code> and <code>&quot;REML&quot;</code>, each a dict with keys <code>ll</code>, <code>dev</code>, <code>AIC</code>, <code>BIC</code>, <code>AICc</code>).</span></td></tr><tr><td><code>vvc</code></td><td><code>vvc</code></td><td>variance-covariance matrix of the variance/correlation components (<code>None</code> when <code>cvvc=False</code>).</td></tr><tr><td><code>...</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table></section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">¶</a></h2>
+<p>The results of the fitted model are formatted and printed with the print function. If fit statistics should also be given, use <code>summary</code> (or use the <code>fitstats</code> function to extract them). Full versus reduced model comparisons in terms of fit statistics and likelihood ratio tests can be obtained with <code>anova</code>. Wald-type tests for sets of model coefficients or linear combinations thereof can be obtained with the same function. Tests and confidence intervals based on (cluster) robust methods can be obtained with <code>robust</code>.</p><p>Predicted/fitted values can be obtained with <code>predict</code> and <code>fitted</code>. For best linear unbiased predictions, see <code>ranef</code>.</p><p>The <code>residuals</code>, <code>rstandard</code>, and <code>rstudent</code> functions extract raw and standardized residuals. See <code>influence</code> for additional model diagnostics (e.g., to determine influential studies). For models with moderators, variance inflation factors can be obtained with <code>vif</code>.</p><p>Confidence intervals for any variance/correlation components in the model can be obtained with <code>confint_rma_mv</code>.</p><p>For random/mixed-effects models, the <code>profile_rma_mv</code> function can be used to obtain a plot of the (restricted) log-likelihood as a function of a specific variance/correlation component of the model. For models with moderators, <code>regplot</code> draws scatter plots / bubble plots, showing the (marginal) relationship between the estimates and a selected moderator from the model.</p><p>Other extractor functions include <code>coef</code>, <code>vcov</code>, <code>se</code>, <code>logLik</code>, <code>deviance</code>, <code>AIC</code>, <code>BIC</code>, <code>hatvalues</code>, and <code>weights</code>.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>Argument <code>V</code> also accepts a list of variance-covariance matrices for the estimates. From the list elements, the full (block diagonal) variance-covariance matrix is then automatically constructed. For this to work correctly, the list elements (and the values in the matrices therein) must be in the same order as the effect size estimates passed via the <code>yi</code> argument.</p><p>Model fitting is done via numerical optimization over the model parameters. <code>nlminb</code> is used by default and a different optimizer can be chosen via the <code>control</code> argument (e.g., <code>control={&quot;optimizer&quot;: &quot;BFGS&quot;}</code> or <code>control={&quot;optimizer&quot;: &quot;Nelder-Mead&quot;}</code>).</p><p>Additional control parameters can be specified via the <code>control</code> argument (e.g., <code>control={&quot;iter.max&quot;: 1000, &quot;rel.tol&quot;: 1e-8}</code>). Control argument <code>mfmaxit</code> (which is infinite by default and is independent of the control arguments of the various optimizers) hard exits when the specified number of iterations has been exceeded. Control argument <code>nearpd</code> can be set to True to force the marginal variance-covariance matrix of the estimates to be positive definite.</p><p>When using the <code>cvvc</code> argument, the variance-covariance matrix of the variance/correlation components is obtained by inverting the Hessian, which is numerically approximated. Note that these computations may not be numerically stable, especially when the estimates are close to their parameter bounds.</p><p>At the moment, the starting values are not chosen in a terribly clever way and could be far off. As a result, the optimizer may be slow to converge or may even get stuck at a local maximum. One can set the starting values manually for the various variance/correlation components in the model via the <code>control</code> argument by specifying the vectors <code>&quot;sigma2.init&quot;</code>, <code>&quot;tau2.init&quot;</code>, <code>&quot;rho.init&quot;</code>, <code>&quot;gamma2.init&quot;</code>, and/or <code>&quot;phi.init&quot;</code> as needed. Especially for complex models, it is a good idea to try out different starting values to make sure that the same estimates are obtained.</p><p>Information on the progress of the optimization algorithm can be obtained by setting <code>verbose=TRUE</code>.</p><p>Whether a particular variance/correlation component is actually identifiable needs to be carefully examined when fitting complex models. The function does some limited checking internally to fix variances and/or correlations to zero when it appears that insufficient information is available to estimate a particular parameter. For example, if a particular factor only has a single level, the corresponding variance component is set to 0 (this check can be switched off with <code>control={&quot;check.k.gtr.1&quot;: False}</code>). However, it is strongly advised in general to do post model fitting checks to make sure that the likelihood surface around the ML/REML estimates is not flat for some of the parameter estimates (which would imply that the estimates are essentially arbitrary). For example, one can plot the (restricted) log-likelihood as a function of each variance/correlation component in the model to make sure that each profile plot shows a clear peak at the corresponding ML/REML estimate. The <code>profile_rma_mv</code> function can be used for this purpose.</p><p>Finally, note that the model fitting is not done in a very efficient manner at the moment, which is partly a result of allowing for crossed random effects and correlations across the entire dataset (e.g., when using the <code>R</code> argument). As a result, the function works directly with the entire $k \times k$ (marginal) variance-covariance matrix of the estimates (instead of working with smaller blocks in a block diagonal structure). As a result, model fitting can be slow for large $k$. Setting <code>sparse=TRUE</code> can speed this up.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Berkey, C. S., Hoaglin, D. C., Antczak-Bouckoms, A., Mosteller, F., &amp; Colditz, G. A. (1998). Meta-analysis of multiple outcomes by regression with random effects. Statistics in Medicine, 17(22), 2537-2550. <a href="https://doi.org/10.1002/(sici)1097-0258(19981130)17:22&lt;2537::aid-sim953&gt;3.0.co;2-c">https://doi.org/10.1002/(sici)1097-0258(19981130)17:22&lt;2537::aid-sim953&gt;3.0.co;2-c</a></li><li>Gleser, L. J., &amp; Olkin, I. (2009). Stochastically dependent effect sizes. In H. Cooper, L. V. Hedges, &amp; J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 357-376). New York: Russell Sage Foundation.</li><li>Ishak, K. J., Platt, R. W., Joseph, L., Hanley, J. A., &amp; Caro, J. J. (2007). Meta-analysis of longitudinal studies. Clinical Trials, 4(5), 525-539. <a href="https://doi.org/10.1177/1740774507083567">https://doi.org/10.1177/1740774507083567</a></li><li>Kalaian, H. A., &amp; Raudenbush, S. W. (1996). A multivariate mixed linear model for meta-analysis. Psychological Methods, 1(3), 227-235. <a href="https://doi.org/10.1037/1082-989X.1.3.227">https://doi.org/10.1037/1082-989X.1.3.227</a></li><li>Konstantopoulos, S. (2011). Fixed effects and variance components estimation in three-level meta-analysis. Research Synthesis Methods, 2(1), 61-76. <a href="https://doi.org/10.1002/jrsm.35">https://doi.org/10.1002/jrsm.35</a></li><li>Lajeunesse, M. J. (2011). On the meta-analysis of response ratios for studies with correlated and multi-group designs. Ecology, 92(11), 2049-2055. <a href="https://doi.org/10.1890/11-0423.1">https://doi.org/10.1890/11-0423.1</a></li><li>Nakagawa, S., &amp; Santos, E. S. A. (2012). Methodological issues and advances in biological meta-analysis. Evolutionary Ecology, 26(5), 1253-1274. <a href="https://doi.org/10.1007/s10682-012-9555-5">https://doi.org/10.1007/s10682-012-9555-5</a></li><li>Pinheiro, J. C., &amp; Bates, D. (2000). Mixed-effects models in S and S-PLUS. New York: Springer.</li><li>Steiger, J. H. (1980). Tests for comparing elements of a correlation matrix. Psychological Bulletin, 87(2), 245-251. <a href="https://doi.org/10.1037/0033-2909.87.2.245">https://doi.org/10.1037/0033-2909.87.2.245</a></li><li>Salanti, G., Higgins, J. P. T., Ades, A. E., &amp; Ioannidis, J. P. A. (2008). Evaluation of networks of randomized trials. Statistical Methods in Medical Research, 17(3), 279-301. <a href="https://doi.org/10.1177/0962280207080643">https://doi.org/10.1177/0962280207080643</a></li><li>Trikalinos, T. A., &amp; Olkin, I. (2012). Meta-analysis of effect sizes reported at multiple time points: A multivariate approach. Clinical Trials, 9(5), 610-620. <a href="https://doi.org/10.1177/1740774512453218">https://doi.org/10.1177/1740774512453218</a></li><li>van Houwelingen, H. C., Arends, L. R., &amp; Stijnen, T. (2002). Advanced methods in meta-analysis: Multivariate approach and meta-regression. Statistics in Medicine, 21(4), 589-624. <a href="https://doi.org/10.1002/sim.1040">https://doi.org/10.1002/sim.1040</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Wei, Y., &amp; Higgins, J. P. (2013). Estimating within-study covariances in multivariate meta-analysis with multiple outcomes. Statistics in Medicine, 32(7), 1191-1205. <a href="https://doi.org/10.1002/sim.5679">https://doi.org/10.1002/sim.5679</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="rma_mh.html"><code>rma_mh</code></a>: pool 2x2 tables or person-time data with the Mantel-Haenszel method</li><li><a href="rma_peto.html"><code>rma_peto</code></a>: pool 2x2 tables with Peto&#x27;s one-step method for odds ratios</li><li><a href="rma_glmm.html"><code>rma_glmm</code></a>: fit a generalized linear mixed model directly to counts</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/rma.mv.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">rma_mv</span><span class="p">,</span> <span class="n">to_long</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_cols</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>  <span class="c1"># Python: rcalc/to_long/to_table/to_wide do not accept a DataFrame yet, so pass its columns</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">}</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"columns"</span><span class="p">)</span> <span class="k">else</span> <span class="n">df</span>
+
+<span class="c1">### calculate log odds ratios and corresponding sampling variances</span>
+<span class="n">dat_bcg</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_bcg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### fit random-effects model using rma.uni()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">))</span>
+
+<span class="n">dat</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="c1">### fit random-effects model using rma.mv()</span>
+<span class="c1">### note: sigma^2 in this model is the same as tau^2 from the previous model</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | trial"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">))</span>
+
+<span class="c1">### change data into long format</span>
+<span class="n">dl</span> <span class="o">=</span> <span class="n">to_long</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">_cols</span><span class="p">(</span><span class="n">dat_bcg</span><span class="p">),</span> <span class="n">append</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">format</span><span class="p">())</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dl</span><span class="p">[</span><span class="s2">"group"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="c1">### set levels/labels for group ("con" = control/non-vaccinated, "exp" = experimental/vaccinated)</span>
+<span class="n">dat_long</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"study"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dl</span><span class="p">[</span><span class="s2">"study"</span><span class="p">]),</span> <span class="s2">"group"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"con"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">),</span>
+            <span class="s2">"out1"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dl</span><span class="p">[</span><span class="s2">"out1"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="s2">"out2"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dl</span><span class="p">[</span><span class="s2">"out2"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat_long</span><span class="p">)</span>
+
+<span class="c1">### calculate log odds and corresponding sampling variances</span>
+<span class="n">dat_long</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PLO"</span><span class="p">,</span> <span class="n">xi</span><span class="o">=</span><span class="s2">"out1"</span><span class="p">,</span> <span class="n">mi</span><span class="o">=</span><span class="s2">"out2"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_long</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat_long</span><span class="p">)</span>
+
+<span class="c1">### fit bivariate random-effects model using rma.mv()</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ group"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ group | study"</span><span class="p">,</span> <span class="n">struct</span><span class="o">=</span><span class="s2">"UN"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_long</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+1      1              Aronson 1948    4   119   11   128    44     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
+        yi     vi 
+1  -0.9387 0.3571 
+2  -1.6662 0.2081 
+3  -1.3863 0.4334 
+4  -1.4564 0.0203 
+5  -0.2191 0.0520 
+6  -0.9581 0.0099 
+7  -1.6338 0.2270 
+8   0.0120 0.0040 
+9  -0.4717 0.0570 
+10 -1.4012 0.0754 
+11 -0.3408 0.0125 
+12  0.4466 0.5342 
+13 -0.0173 0.0716 
+
+
+Random-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3378 (SE = 0.1784)
+tau (square root of estimated tau^2 value):      0.5812
+I^2 (total heterogeneity / total variability):   92.07%
+H^2 (total variability / sampling variability):  12.61
+
+Test for Heterogeneity:
+Q(df = 12) = 163.1649, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7452  0.1860  -4.0057  &lt;.0001  -1.1098  -0.3806  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 13; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.3378  0.5812     13     no   trial 
+
+Test for Heterogeneity:
+Q(df = 12) = 163.1649, p-val &lt; .0001
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html#examples">the examples of the R help page <code>rma.mv</code></a>.</p></section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rma_mv: likelihood at R&#x27;s estimates (rtol 1e-8)&quot;, matched: 96 of 96 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_mv: full fits (struct, test, dfs, R, sparse, cvvc, fixed)&quot;, the record lists gaps (see the gap line) and no tolerance is recorded for the whole group (the record gives 163 per-case override entries, almost all between 1e-6 and 1e-4 relative, but no single tolerance for the group); for the group &quot;rma_mv: R errors reproduced as errors&quot;, matched: 2 of 4 recorded R cases, the record lists gaps (see the gap line) and no tolerance is recorded. Counts not reconciled: 2 of 101 cases are unmatched, but the gap text names 3 structures that differ (sp-SPGAU, two-UN-HCS, sp-SPLIN) plus ucminf. These numbers are not a match count.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>rma_mv: likelihood at R&#x27;s estimates (rtol 1e-8)</dd>
+<dt>R reference cases</dt><dd>96 (Python)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>96 of 96 (1 override: two-UN-HCS QM 3.7e-7) (recorded test report only)</dd>
+<dt>Unmatched, measured gap</dt><dd>two-UN-HCS QM 3.7e-7 (Python, overridden). The 96 of 96 counts this case as a match only through the override: its difference (3.7e-7) is above the stated rtol of 1e-8, so against the stated tolerance it is 95 matching and 1 with a measured gap.</dd>
+<dt>Source</dt><dd><code>project notes (multivariate-model comparison record)</code></dd>
+</dl>
+<dl class="ev">
+<dt>Group</dt><dd>rma_mv: full fits (struct, test, dfs, R, sparse, cvvc, fixed)</dd>
+<dt>R reference cases</dt><dd>101 without R error</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>Recorded in the report (not a match count): 99 of 101 (recorded test report only)</dd>
+<dt>Unmatched, measured gap</dt><dd>R&#x27;s nlminb stops short: about 1e-6 to 1e-4 relative in p-values and tau2 (163 per-case overrides in the tests data folder). sp-SPGAU: R stops on a flat spot, Python reaches a better optimum, so it does not reproduce R. two-UN-HCS: R&#x27;s near-singular fit differs from Python&#x27;s. sp-SPLIN: R&#x27;s nlminb fails, Python returns a fit.</dd>
+<dt>Source</dt><dd><code>project notes (multivariate-model comparison record)</code></dd>
+</dl>
+<p class="notice"><strong>Counts not reconciled: 2 of 101 cases are unmatched, but the gap text names 3 structures that differ (sp-SPGAU, two-UN-HCS, sp-SPLIN) plus ucminf. These numbers are not a match count.</strong></p>
+<p class="note">The report says 99 of 101 matched, but its gap text names three structures that differ (sp-SPGAU, two-UN-HCS, sp-SPLIN) and ucminf among the R-error cases, so the counts are not reconciled. The 163 override entries are entries in a tolerance file; the report does not say how they relate to the 101 cases. The reports record that R&#x27;s nlminb routine (compiled Fortran code in R) is not reproduced exactly: optimizer=&#x27;nlminb&#x27;, the default, is accepted, but its steps are not a copy of R&#x27;s; the user accepted the documented gaps for now (the project notes (multivariate-model comparison record)).</p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_mv: R errors reproduced as errors</dd>
+<dt>R reference cases</dt><dd>11 (7 need missing R packages, skipped)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of 4 (recorded test report only)</dd>
+<dt>Unmatched, measured gap</dt><dd>ucminf (both implementations), sp-SPLIN (Python only).</dd>
+<dt>Source</dt><dd><code>project notes (multivariate-model comparison record)</code></dd>
+</dl>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#mv_ll">this group on the Verification page</a>.</p></section>
+<section id="same-function-elsewhere">
+<h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.rma_mv(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html"><code>rma.mv</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/rma.mv.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/rma_mv.html"><code>rma_mv</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> rma.mv nlminb stops early on a flat REML surface</p><p class="note-on-r"><strong>Note on R:</strong> forest.rma(): showweights=&quot;rowsum&quot; for fits other than rma.mv</p><p class="note-on-r"><strong>Note on R:</strong> rma.mv(vccon=): the number of parameters leaves out components without an entry in &#x27;vccon&#x27;</p><p class="note-on-r"><strong>Note on R:</strong> rma.mv(vccon=): a constraint vector of the wrong length is recycled without a check</p><p class="note-on-r"><strong>Note on R:</strong> rma.mv(beta=): the stored number of coefficients is the number of estimated ones</p><p class="note-on-r"><strong>Note on R:</strong> rma.mv(cvvc=) silently ignores an unknown string</p><p class="note-on-r"><strong>Note on R:</strong> methods on rma.mv(beta=) fits, BLAS-dependent RD warnings</p></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/rma.mv.html"><code>rma.mv</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>rma.mv</code>.</p>
+<p>R help page: <a href="topics/rma.mv.html"><code>rma.mv</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#model-fitting">Model Fitting</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="RmaMv.html"><span class="pn-label">previous</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">RmaMv</span></code></span></a><a class="pn-next" href="robust.html"><span class="pn-label">next</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">robust</span></code></span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">rma_mv</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#methods">Methods</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#same-function-elsewhere">Same function elsewhere</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

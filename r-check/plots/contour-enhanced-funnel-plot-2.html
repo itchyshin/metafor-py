@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures checked against R: Contour-enhanced funnel plot with precision on the vertical axis - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/plots/contour-enhanced-funnel-plot-2.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="figures-checked-against-r-contour-enhanced-funnel-plot-with-precision-on-the-vertical-axis">
+<h1>Figures checked against R: Contour-enhanced funnel plot with precision on the vertical axis<a class="headerlink" href="#figures-checked-against-r-contour-enhanced-funnel-plot-with-precision-on-the-vertical-axis" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Contour-enhanced funnel plot with precision on the vertical axis</p><p><a class="reference internal" href="../../plots/contour-enhanced-funnel-plot-2.html"><span class="std std-doc">Back to the lesson: Contour-enhanced funnel plot with precision on the vertical axis</span></a></p>
+<p class="count-line" data-n="17" data-big="3.6e-14" data-bad="0"><strong>Values listed on this page: 17</strong> (Python beside R, in the tables below). Largest difference 3.6e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:contour_enhanced_funnel_plot_2">the <code>metafor</code> project page</a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A funnel plot shows each study’s effect size against a measure of its size or precision. With no bias, small studies scatter widely at the bottom
+and large studies cluster tightly at the top, so the points form a funnel around the true effect. Publication bias, among other things, can make the funnel lopsided.</p>
+<p>A contour-enhanced funnel plot adds shaded regions that mark where an effect would be statistically significant at the 10, 5 and 1 percent level
+(Peters et al., 2008). The shading helps with a question that a plain funnel cannot answer: where do the missing studies lie? If the empty
+part of the funnel falls in the white area, where results are not significant, selective reporting of significant findings is a plausible reason for the gap. If the empty
+part falls in a shaded area, other causes of asymmetry, such as differences in study quality or true heterogeneity, become more plausible.</p>
+<p>This page draws such a plot with precision (1 divided by the standard error) on the vertical axis, so that the most precise trials sit at the top and the contours bend
+away from the no-effect line like a pair of horns. The data are the 17 randomised trials of injected killed whole-cell cholera vaccines in the data set
+<code class="docutils literal notranslate"><span class="pre">dat.graves2010</span></code> (the trials of the Cochrane review by Graves et al., 2010), analysed as log odds ratios of cholera in vaccinated against control groups. The page runs in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python. The figure is drawn by each language’s own plotting code, so fonts and line weights differ a little; the numbers underneath are compared exactly.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>. Data: the R package metadat, as shipped with <code>metafor</code> for Python and read with <code class="docutils literal notranslate"><span class="pre">load_dataset</span></code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Read the trial counts and compute the log odds ratio and its sampling variance for each trial with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>.</p></li>
+<li><p>Fit a random-effects model by REML. The funnel is drawn from the fitted model, so it is centred on the no-effect line (<code class="docutils literal notranslate"><span class="pre">refline</span> <span class="pre">=</span> <span class="pre">0</span></code>) and the contours show significance against zero.</p></li>
+<li><p>Draw the funnel with <code class="docutils literal notranslate"><span class="pre">yaxis</span> <span class="pre">=</span> <span class="pre">&quot;seinv&quot;</span></code> and the three significance levels. The <code class="docutils literal notranslate"><span class="pre">shade</span></code> argument gives the colour of each band from the non-significant centre outwards; <code class="docutils literal notranslate"><span class="pre">back</span></code> is the colour of the most significant region.</p></li>
+<li><p>Run the regression test for funnel asymmetry, which regresses the effect sizes on their standard errors, as a number to go with the picture.</p></li>
+<li><p>Compare all numbers with R.</p></li>
+</ol>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-contour-enhanced-funnel-plot-2-1" id="tabs-plots-contour-enhanced-funnel-plot-2-1-py" checked><label for="tabs-plots-contour-enhanced-funnel-plot-2-1-py">Python</label><input type="radio" class="t-r" name="tabs-plots-contour-enhanced-funnel-plot-2-1" id="tabs-plots-contour-enhanced-funnel-plot-2-1-r"><label for="tabs-plots-contour-enhanced-funnel-plot-2-1-r">R</label><div class="tabpanel p-py"><pre><code># Contour-enhanced funnel plot with precision on the vertical axis (cholera vaccine trials)
+import numpy as np
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+import metafor as mf
+from metafor.plot_render import render
+
+d = mf.load_dataset(&quot;dat.graves2010&quot;)   # columns: study, ai, n1i, ci, n2i
+
+# Log odds ratio and sampling variance for each trial (counts: events and group sizes, vaccine vs placebo)
+dat = mf.escalc(measure=&quot;OR&quot;, ai=d[&quot;ai&quot;], n1i=d[&quot;n1i&quot;], ci=d[&quot;ci&quot;], n2i=d[&quot;n2i&quot;], data=d)
+
+# Random-effects model (REML); the funnel plot is drawn from the fitted model
+res = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;REML&quot;)
+
+# Precision (1/se) on the vertical axis, shaded bands for p &lt; .10, .05 and .01 around no effect (refline = 0)
+r = mf.funnel(res, yaxis=&quot;seinv&quot;, level=[90, 95, 99], refline=0, legend=True,
+              xlim=(-3.2, 1.5), ylim=(0.01, 7), steps=4, ylab=&quot;Precision (1 / standard error)&quot;,
+              xlab=&quot;Log odds ratio&quot;, back=&quot;gray85&quot;, shade=[&quot;white&quot;, &quot;gray70&quot;, &quot;gray45&quot;], draw=False)
+# The recorded legend call keeps its plain-text labels under a different key than the renderer reads
+for c in r[&quot;trace&quot;]:
+    if c.get(&quot;fn&quot;) == &quot;legend&quot; and &quot;legend.plain&quot; in c[&quot;args&quot;]:
+        c[&quot;args&quot;][&quot;legend_plain&quot;] = c[&quot;args&quot;][&quot;legend.plain&quot;]
+fig, ax = render(r[&quot;trace&quot;], figsize=(7, 6))
+fig.set_size_inches(7, 6)
+fig.savefig(&quot;funnel_contour2_Python.png&quot;, dpi=150)
+plt.close(fig)
+
+# Small-study (Egger-type) regression test
+rt = mf.regtest(res, model=&quot;rma&quot;, predictor=&quot;sei&quot;)
+print(rt)</code></pre></div><div class="tabpanel p-r"><pre><code># Contour-enhanced funnel plot with precision on the vertical axis (cholera vaccine trials)
+library(metafor)
+
+# Log odds ratio and sampling variance for each trial (counts: events and group sizes, vaccine vs placebo)
+dat &lt;- escalc(measure = &quot;OR&quot;, ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = dat.graves2010)
+
+# Random-effects model (REML); the funnel plot is drawn from the fitted model
+res &lt;- rma(yi, vi, data = dat, method = &quot;REML&quot;)
+
+# Precision (1/se) on the vertical axis, shaded bands for p &lt; .10, .05 and .01 around no effect (refline = 0)
+png(&quot;funnel_contour2_R.png&quot;, width = 7, height = 6, units = &quot;in&quot;, res = 150)
+funnel(res, yaxis = &quot;seinv&quot;, level = c(90, 95, 99), refline = 0, legend = TRUE,
+       xlim = c(-3.2, 1.5), ylim = c(0.01, 7), steps = 4, ylab = &quot;Precision (1 / standard error)&quot;,
+       xlab = &quot;Log odds ratio&quot;, back = &quot;gray85&quot;, shade = c(&quot;white&quot;, &quot;gray70&quot;, &quot;gray45&quot;))
+dev.off()
+
+# Small-study (Egger-type) regression test
+rt &lt;- regtest(res, model = &quot;rma&quot;, predictor = &quot;sei&quot;)
+rt</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">contour2.R</span></code>, <code class="docutils literal notranslate"><span class="pre">contour2.py</span></code>) run these snippets
+and additionally write the numbers to a results file.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="the-figures">
+<h3>The figures<a class="headerlink" href="#the-figures" title="Link to this heading">¶</a></h3>
+<p>Python:</p>
+<p><img alt="Contour-enhanced funnel plot drawn in Python" src="../../_images/funnel_contour2_Python.png" /></p>
+<p>R:</p>
+<p><img alt="Contour-enhanced funnel plot drawn in R" src="../../_images/funnel_contour2_R.png" /></p>
+</section>
+<section id="numbers-behind-the-figure">
+<h3>Numbers behind the figure<a class="headerlink" href="#numbers-behind-the-figure" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Effect sizes (log odds ratio)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of trials</p></td>
+<td><p>17</p></td>
+<td><p>17</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the log odds ratios</p></td>
+<td><p>-16.1285</p></td>
+<td><p>-16.1285</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the sampling variances</p></td>
+<td><p>1.78171</p></td>
+<td><p>1.78171</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Smallest precision (1 / standard error)</p></td>
+<td><p>1.30891</p></td>
+<td><p>1.30891</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Largest precision (1 / standard error)</p></td>
+<td><p>6.36563</p></td>
+<td><p>6.36563</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Random-effects model (REML)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log odds ratio</p></td>
+<td><p>-0.803071</p></td>
+<td><p>-0.803071</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0815361</p></td>
+<td><p>0.0815361</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.0452011</p></td>
+<td><p>0.0452011</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent)</p></td>
+<td><p>43.5169</p></td>
+<td><p>43.5169</p></td>
+<td><p>2.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic</p></td>
+<td><p>32.9867</p></td>
+<td><p>32.9867</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood</p></td>
+<td><p>-8.63297</p></td>
+<td><p>-8.63297</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Trials inside each shaded contour (two-sided)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Trials with p &lt; 0.10</p></td>
+<td><p>15</p></td>
+<td><p>15</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trials with p &lt; 0.05</p></td>
+<td><p>15</p></td>
+<td><p>15</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Trials with p &lt; 0.01</p></td>
+<td><p>13</p></td>
+<td><p>13</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Regression test for funnel asymmetry (predictor: standard error)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>-2.96123</p></td>
+<td><p>-2.96123</p></td>
+<td><p>1.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.00306414</p></td>
+<td><p>0.00306414</p></td>
+<td><p>1.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope on the standard error</p></td>
+<td><p>-2.63173</p></td>
+<td><p>-2.63173</p></td>
+<td><p>1.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<p>The tables above set the R 5.3-4 value beside the Python value for 17 quantities. The largest absolute difference from R in any of them is 3.6e-14;
+no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder
+and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>. The two figures were also compared by eye: the points, the contour curves, the shading and the legend
+text agree; only fonts, marker sizes and the legend box differ.</p>
+</section>
+<section id="how-to-read-it">
+<h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>The funnel.</strong> The pooled log odds ratio is -0.803 (odds ratio 0.45), so the vaccine is associated with lower odds of cholera. Most points lie to the left of the no-effect line.</p></li>
+<li><p><strong>The contours.</strong> 15 of the 17 trials lie outside the 10 percent contour, 15 outside the 5 percent contour and 13 outside the 1 percent contour, in other words nearly all trials are individually significant.
+The white wedge in the middle, where an estimate would not be significant, contains only 2 trials.</p></li>
+<li><p><strong>What the empty space says.</strong> No trial lies to the right of the no-effect line. The empty right half includes the white wedge, where small trials with weak or null results would
+fall if they had been run and reported, so selective publication is one reasonable explanation for the asymmetry. It is not the only one: if the vaccine truly protects, trials with harmful and
+significant results (the shaded area on the right) are not expected either, and with 17 trials and real heterogeneity (I^2 about 44 percent) other explanations stay open.
+Read the plot as a prompt for that question, not as an answer.</p></li>
+<li><p><strong>The regression test.</strong> The test for funnel asymmetry gives z = -2.96, p = 0.0031, which points the same way as the picture.</p></li>
+<li><p><strong>Axis limits.</strong> With precision on the vertical axis, a standard error of zero would sit at infinity, so the lower limit has to be a small positive number (here 0.01). The tick labels
+come from <code class="docutils literal notranslate"><span class="pre">steps</span> <span class="pre">=</span> <span class="pre">4</span></code> evenly spaced values between the limits, which is why they are not round numbers. The limits (-3.2 to 1.5 and 0.01 to 7) were chosen by eye to hold all 17 points
+and are not tuned to other data: change <code class="docutils literal notranslate"><span class="pre">xlim</span></code> and <code class="docutils literal notranslate"><span class="pre">ylim</span></code> for other data sets.</p></li>
+<li><p><strong>Choice of shading.</strong> <code class="docutils literal notranslate"><span class="pre">shade</span></code> colours the central non-significant wedge and the two bands next to it (10 to 5 percent, then 5 to 1 percent); <code class="docutils literal notranslate"><span class="pre">back</span></code> colours everything beyond the 1 percent contour.
+Here the 5 to 1 percent band is the darkest and the outer region is a light grey, so shade does not simply darken towards the edge. Any colours work if the four regions stay distinguishable from each other and from the black points.</p></li>
+</ul>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Three graphics settings that R accepts through its plotting system are not available in Python: <code class="docutils literal notranslate"><span class="pre">xaxs</span> <span class="pre">=</span> <span class="pre">&quot;i&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">yaxs</span> <span class="pre">=</span> <span class="pre">&quot;i&quot;</span></code> (axes that end exactly at the limits, with no padding), and
+<code class="docutils literal notranslate"><span class="pre">las</span> <span class="pre">=</span> <span class="pre">1</span></code> (horizontal tick labels). I tested them by passing each to <code class="docutils literal notranslate"><span class="pre">funnel</span></code> in Python; Python stopped with a TypeError (unknown argument).
+Neither figure above uses these settings, so each has a small margin beyond the limits on each axis and vertical y-axis labels in R. I also ran R with <code class="docutils literal notranslate"><span class="pre">xaxs</span> <span class="pre">=</span> <span class="pre">&quot;i&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">yaxs</span> <span class="pre">=</span> <span class="pre">&quot;i&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">las</span> <span class="pre">=</span> <span class="pre">1</span></code>; it accepted them and the axes then ended exactly at the limits, which Python cannot do.</p>
+<p>The line-type argument <code class="docutils literal notranslate"><span class="pre">lty</span></code> is different: <code class="docutils literal notranslate"><span class="pre">funnel</span></code> accepts it in both R and Python, so it is not missing. I drew the same funnel with <code class="docutils literal notranslate"><span class="pre">lty</span> <span class="pre">=</span> <span class="pre">0</span></code> in each language.
+In both, this removes the boundary lines of the contours.
+The figures on this page use the default line type. Nothing else on this page is missing.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “Contour-Enhanced Funnel Plot 2” page of the <code>metafor</code> project wiki (https://www.metafor-project.org/doku.php/plots:contour_enhanced_funnel_plot_2); see the original for the R version.
+The idea of contour-enhanced funnel plots is from Peters, Sutton, Jones, Abrams and Rushton (2008), Journal of Clinical Epidemiology, 61(10), 991-996. The trial data are those summarised by
+Graves, Deeks, Demicheli and Jefferson (2010), Cochrane Database of Systematic Reviews, 8, CD000974. The code, text and figures on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="../notes/weights-in-rma-mv-models.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Weights in models fitted with rma.mv()</span></a><a class="pn-next" href="forest-plot-bmj.html"><span class="pn-label">next</span><span class="pn-title">Figures checked against R: Forest plot in the style of a journal figure</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Figures checked against R: Contour-enhanced funnel plot with precision on the vertical axis</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#the-figures">The figures</a></li>
+<li><a class="reference internal" href="#numbers-behind-the-figure">Numbers behind the figure</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#how-to-read-it">How to read it</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>predict.rma - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/topics/predict.rma.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../index.html" aria-current="page">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="../index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="../escalc.html"><code>escalc</code></a></li>
+          <li><a href="../conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="../conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="../conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="../rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="../vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="../rma.html"><code>rma</code></a></li>
+          <li><a href="../rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="../rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="../rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="../rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="../rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="../forest.html"><code>forest</code></a></li>
+          <li><a href="../funnel.html"><code>funnel</code></a></li>
+          <li><a href="../radial.html"><code>radial</code></a></li>
+          <li><a href="../labbe.html"><code>labbe</code></a></li>
+          <li><a href="../baujat.html"><code>baujat</code></a></li>
+          <li><a href="../llplot.html"><code>llplot</code></a></li>
+          <li><a href="../qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="../regplot.html"><code>regplot</code></a></li>
+          <li><a href="../addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="../gosh.html"><code>gosh</code></a></li>
+          <li><a href="../plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="../plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="../plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="../plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="../plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="../profile.html"><code>profile</code></a></li>
+          <li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="../plot.html"><code>plot</code></a></li>
+          <li><a href="../points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="../selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="../trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="../regtest.html"><code>regtest</code></a></li>
+          <li><a href="../ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="../fsn.html"><code>fsn</code></a></li>
+          <li><a href="../tes.html"><code>tes</code></a></li>
+          <li><a href="../hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="../anova.html"><code>anova</code></a></li>
+          <li><a href="../blup.html"><code>blup</code></a></li>
+          <li><a href="../confint.html"><code>confint</code></a></li>
+          <li><a href="../fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="../predict.html"><code>predict</code></a></li>
+          <li><a href="../ranef.html"><code>ranef</code></a></li>
+          <li><a href="../robust.html"><code>robust</code></a></li>
+          <li><a href="../permutest.html"><code>permutest</code></a></li>
+          <li><a href="../df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="../nobs.html"><code>nobs</code></a></li>
+          <li><a href="../fitted.html"><code>fitted</code></a></li>
+          <li><a href="../deviance.html"><code>deviance</code></a></li>
+          <li><a href="../cumul.html"><code>cumul</code></a></li>
+          <li><a href="../hettest.html"><code>hettest</code></a></li>
+          <li><a href="../permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="../update.html"><code>update</code></a></li>
+          <li><a href="../simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="../cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="../hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="../influence.html"><code>influence</code></a></li>
+          <li><a href="../leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="../rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="../rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="../weights.html"><code>weights</code></a></li>
+          <li><a href="../residuals.html"><code>residuals</code></a></li>
+          <li><a href="../dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="../vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="../summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="../print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="../format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="../summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="../vcov.html"><code>vcov</code></a></li>
+          <li><a href="../coef.html"><code>coef</code></a></li>
+          <li><a href="../logLik.html"><code>logLik</code></a></li>
+          <li><a href="../AIC.html"><code>AIC</code></a></li>
+          <li><a href="../BIC.html"><code>BIC</code></a></li>
+          <li><a href="../model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="../se.html"><code>se</code></a></li>
+          <li><a href="../sigma.html"><code>sigma</code></a></li>
+          <li><a href="../formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="../aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="../fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="../fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="../fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="../fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="../replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="../dfround.html"><code>dfround</code></a></li>
+          <li><a href="../to_long.html"><code>to_long</code></a></li>
+          <li><a href="../to_table.html"><code>to_table</code></a></li>
+          <li><a href="../to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="../blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="../bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="../matreg.html"><code>matreg</code></a></li>
+          <li><a href="../getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="../setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="../emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="../reporter.html"><code>reporter</code></a></li>
+          <li><a href="../contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="../pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="../vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="../cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="../deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="../aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="../head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="../as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="../as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="../head.html"><code>head</code></a></li>
+          <li><a href="../tail.html"><code>tail</code></a></li>
+          <li><a href="../cbind.html"><code>cbind</code></a></li>
+          <li><a href="../rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="../NA.html"><code>NA</code></a></li>
+          <li><a href="../IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="../new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="../default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="../copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="../escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="../register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="../unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="../get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="../space_on.html"><code>space_on</code></a></li>
+          <li><a href="../reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="../load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="../list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="../load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="../list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="../dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="../vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="../coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="../vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="../render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="../print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="../se_default.html"><code>se_default</code></a></li>
+          <li><a href="../se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="../formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="../update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="../simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="../update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="../deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="../fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="../rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="../set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="../head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="../vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="../subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="../format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="../format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="../print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="../summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="../format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="../format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="../print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="../confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="../predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="../render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="../render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="../abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="../ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="../weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="../residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="../anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="../render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="../render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="../render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="../render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="../render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="../render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="../render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="../render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="../render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="../render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="../render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="../render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="../render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="../format_real.html"><code>format_real</code></a></li>
+          <li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="../plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="../plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="../points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="../plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="../plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="../qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="../qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="../model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="../Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="../AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="../NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="../RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="../RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="../RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="../RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="../RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="../Factor.html"><code>Factor</code></a></li>
+          <li><a href="../RArray.html"><code>RArray</code></a></li>
+          <li><a href="../RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="../RList.html"><code>RList</code></a></li>
+          <li><a href="../RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="../RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="../RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="../RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="../ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="../NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="../RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="../RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="../Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="../EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="../MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="../DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="../RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="../SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="../ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="../PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="../ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="../SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="predict-rma">
+<h1><code class="docutils literal notranslate"><span class="pre">predict.rma</span></code><a class="headerlink" href="#predict-rma" title="Link to this heading">¶</a></h1>
+<p class="rd-title">Predicted Values for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="predict.rma.html"><code>predict.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>predict.rma</code>, <code>predict.rma.ls</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../predict.html"><code>predict</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python, row names can be given as a dict of named rows or a pandas DataFrame index, and a dict of named values can replace a named vector.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A ListRma result object (R class c(&quot;predict.rma&quot;,&quot;list.rma&quot;)); fields are attributes (x.ci_lb) and can also be read with R&#x27;s names (x[&quot;ci.lb&quot;]). It prints like R; use as_data_frame to turn it into a data frame. If vcov=True, the result is a pair: the object described here and the variance-covariance matrix of the predicted values.</p><h4 class="py-notes-h">Examples</h4><p>The R examples of this help page, translated line by line.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>The function computes predicted values, corresponding standard errors, confidence intervals, and prediction intervals for fitted models (R class &quot;rma&quot;).</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># S3 method for class 'rma'</span>
+<span class="n">predict</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tau2_levels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gamma2_levels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">hetvar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prob</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">transf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vcov</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">newscale</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">addz</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.ls'</span>
+<span class="n">predict</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tau2_levels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gamma2_levels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">hetvar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prob</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">transf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vcov</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">newscale</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">addz</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="object"><td><code>x</code></td><td><code>object</code></td><td><code>required</code></td><td>A fitted model: the result of rma_uni (also location-scale fits), rma_mh, rma_peto or rma_mv.<br><span class="small">Python: Named object in R; the first positional argument here.</span></td></tr><tr data-args="newmods" data-r="newmods"><td><code>newmods</code></td><td><code>newmods</code></td><td><code>None</code></td><td>Optional vector or matrix with the values of the moderators for which the predicted values should be calculated. See Details. A list, numpy array or a dict of named values is accepted.</td></tr><tr data-args="intercept" data-r="intercept"><td><code>intercept</code></td><td><code>intercept</code></td><td><code>None</code></td><td>Logical: whether the intercept should be included when calculating the predicted values for newmods. If unspecified, the intercept is automatically added when the model also included an intercept.</td></tr><tr data-args="tau2_levels" data-r="tau2.levels"><td><code>tau2_levels</code></td><td><code>tau2.levels</code></td><td><code>None</code></td><td>Optional vector with the levels of the inner factor when computing prediction intervals. Only relevant for rma_mv models that include more than a single tau^2 value. See Details.<br><span class="small">Python: Used for rma_mv fits only.</span></td></tr><tr data-args="gamma2_levels" data-r="gamma2.levels"><td><code>gamma2_levels</code></td><td><code>gamma2.levels</code></td><td><code>None</code></td><td>Optional vector with the levels of the inner factor when computing prediction intervals. Only relevant for rma_mv models that include more than a single gamma^2 value. See Details.<br><span class="small">Python: Used for rma_mv fits only.</span></td></tr><tr data-args="hetvar" data-r="hetvar"><td><code>hetvar</code></td><td><code>hetvar</code></td><td><code>None</code></td><td>Optional numeric vector with the amount of heterogeneity for computing prediction intervals. See Details.</td></tr><tr data-args="prob" data-r="prob"><td><code>prob</code></td><td><code>prob</code></td><td><code>None</code></td><td>Optional character string (e.g., &quot;&lt;0&quot; or &quot;&gt;0&quot;) to obtain probabilistic estimates from the predictive distribution. See Details.<br><span class="small">Python: For rma_mv fits, prob, digits, transf, targs and vcov are not used yet (they are not passed on to predict_rma_mv).</span></td></tr><tr data-args="addx" data-r="addx"><td><code>addx</code></td><td><code>addx</code></td><td><code>False</code></td><td>Logical: whether the values of the moderator variables should be added to the returned object. See Examples.</td></tr><tr data-args="newscale" data-r="newscale"><td><code>newscale</code></td><td><code>newscale</code></td><td><code>None</code></td><td>Optional vector or matrix with the values of the scale variables for which the predicted values should be calculated. Only relevant for location-scale models. See Details.</td></tr><tr data-args="addz" data-r="addz"><td><code>addz</code></td><td><code>addz</code></td><td><code>False</code></td><td>Logical: whether the values of the scale variables should be added to the returned object (location-scale models only).</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>Numeric value between 0 and 100 for the confidence and prediction interval level. If unspecified, the value stored in the fitted model is used.</td></tr><tr data-args="adjust" data-r="adjust"><td><code>adjust</code></td><td><code>adjust</code></td><td><code>False</code></td><td>Logical: whether the width of the confidence and prediction intervals should be adjusted with a Bonferroni correction.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer: number of decimal places to which the printed results are rounded.<br><span class="small">Python: For rma_mv fits, prob, digits, transf, targs and vcov are not used yet (they are not passed on to predict_rma_mv).</span></td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>Optional function to transform the predicted values and interval bounds (e.g., transf=np.exp; see also the transf_* functions). If unspecified, no transformation is used.<br><span class="small">Python: For rma_mv fits, prob, digits, transf, targs and vcov are not used yet (they are not passed on to predict_rma_mv).</span></td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function given to transf. For transf_exp_int and similar integral transformations the tau^2 value is taken from the model when targs is not given.<br><span class="small">Python: For rma_mv fits, prob, digits, transf, targs and vcov are not used yet (they are not passed on to predict_rma_mv).</span></td></tr><tr data-args="vcov" data-r="vcov"><td><code>vcov</code></td><td><code>vcov</code></td><td><code>False</code></td><td>Logical: whether the variance-covariance matrix of the predicted values should also be returned. Ignored when transf is used.<br><span class="small">Python: For rma_mv fits, prob, digits, transf, targs and vcov are not used yet (they are not passed on to predict_rma_mv).</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments. The R argument predtype (and its older name pi.type), which selects how the prediction interval is computed (see Note), is given here.<br><span class="small">Python: also accepted here: <code>predtype</code> (How the prediction interval is computed: &quot;default&quot;, &quot;simple&quot;, &quot;riley&quot; (Riley et al., 2011; see Note) or &quot;t&quot; followed by a number of degrees of freedom (e.g., &quot;t5&quot;).); <code>pi_type</code> (Older name of predtype, kept for compatibility.); <code>newvi</code> (Optional sampling variance(s) of new studies, added to the variance of the prediction interval.); <code>verbose (via **ddd)</code> (Accepted for compatibility with R&#x27;s internal call; it has no visible effect.)</span></td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>For an equal-effects model, predict(x) returns the estimated (average) effect for the set of studies included in the meta-analysis. This is the same as the estimated intercept in the equal-effects model (i.e., $\hat{\theta}$).</p><p>For a random-effects model, predict(x) returns the estimated (average) effect in the hypothetical population of studies from which the set of studies included in the meta-analysis are assumed to be a random selection. This is the same as the estimated intercept in the random-effects model (i.e., $\hat{\mu}$).</p><p>For models including one or more moderators, predict(x) returns $\hat{y} = Xb$, where $X$ denotes the model matrix (see model_matrix) and $b$ the estimated model coefficients (see coef), or in words, the estimated (average) effects for values of the moderator(s) equal to those of the $k$ studies included in the meta-analysis (i.e., the &#x27;fitted values&#x27; for the $k$ studies).</p><p>For models including $p&#x27;$ moderator variables, new moderator values (for $k_{new}$ hypothetical new studies) can be specified by setting newmods equal to a $k_{new} \times p&#x27;$ matrix with the corresponding new moderator values (if newmods is a vector, then only a single predicted value is computed unless the model only includes a single moderator variable, in which case predicted values corresponding to all the vector values are computed). If the model includes an intercept (so that the model matrix has $p&#x27; + 1$ columns), then it will be automatically added to newmods unless one sets intercept=False; alternatively, if newmods is a $k_{new} \times (p&#x27;+1)$ matrix, then the intercept argument is ignored and the first column of the matrix determines whether the intercept is included when computing the predicted values or not. Note that any factors in the original model get turned into the appropriate contrast variables within the rma_uni function, so that newmods should actually include the values for the contrast variables. If the matrix given via newmods has row names, then these are used to label the predicted values in the output.</p><p>For random/mixed-effects models, a prediction interval is also computed (Riley et al., 2011, but see Note). The interval estimates where level% of the true effects fall in the population of studies (and hence where the true effect of a new study from the population of studies should fall in level% of the cases).</p><p>Analogously, argument prob can be used to specify a string along the lines of prob=&quot;&lt;0&quot; or prob=&quot;&gt;0&quot; to estimate, based on the predictive distribution, the proportion of true effects below/above 0 (or some other cutoff, such as a minimally clinically useful value). Equivalently, this is the probability that the true effect in a new study (from the same population of studies) will fall below/above the specified cutoff value (e.g., $\Pr(\theta_{i,new} &lt; 0)$ or $\Pr(\theta_{i,new} &gt; 0)$).</p><p>For random-effects models fitted with rma_mv, the model may include multiple $\tau^2$ values (i.e., when the random argument includes an &#x27;~ inner | outer&#x27; term and struct=&quot;HCS&quot;, &quot;DIAG&quot;, &quot;HAR&quot; or &quot;UN&quot;). In that case, the function provides prediction intervals for each level of the inner factor (since the prediction intervals differ depending on the $\tau^2$ value). Alternatively, one can use the tau2_levels argument to specify for which level(s) the prediction interval should be provided. If the model includes a second &#x27;~ inner | outer&#x27; term with multiple $\gamma^2$ values, prediction intervals for each combination of levels of the inner factors will be provided. Alternatively, one can use the tau2_levels and gamma2_levels arguments to specify for which level combination(s) the prediction interval should be provided.</p><p>When using newmods for mixed-effects models fitted with rma_mv, if the model includes multiple $\tau^2$ (and multiple $\gamma^2$) values, then one must use the tau2_levels (and gamma2_levels) argument to specify the levels of the inner factor(s) (i.e., a vector of length $k_{new}$) to obtain the appropriate prediction interval(s); otherwise the bounds are missing. Alternatively, one can use the hetvar argument to specify a vector with the amount of heterogeneity for the predicted values.</p><p>For location-scale models fitted with rma_uni, one can use newmods to specify the values of the $p&#x27;$ moderator variables included in the model and newscale to specify the values of the $q&#x27;$ scale variables included in the model. Whenever newmods is specified, the function computes predicted effects for the specified moderator values. To obtain the corresponding prediction intervals, one must also specify the corresponding newscale values. If only newscale is specified (and not newmods), the function computes the predicted log-transformed $\tau^2$ values (when using a log link) for the specified scale values. By setting transf=np.exp, one can then obtain the predicted $\tau^2$ values.</p><p>When computing multiple predicted values, one can set adjust=True to obtain confidence/prediction intervals whose width is adjusted based on a Bonferroni correction (e.g., instead of 95% CIs, the function provides $(100 - 5/k_{new})$% CIs, where $k_{new}$ denotes the number of predicted values computed).</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>An object of class <code>c(&quot;predict.rma&quot;,&quot;list.rma&quot;)</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>pred</code></td><td><code>pred</code></td><td>Predicted value(s).</td></tr><tr><td><code>se</code></td><td><code>se</code></td><td>Corresponding standard error(s).</td></tr><tr><td><code>ci_lb</code></td><td><code>ci.lb</code></td><td>Lower bound of the confidence interval(s).</td></tr><tr><td><code>ci_ub</code></td><td><code>ci.ub</code></td><td>Upper bound of the confidence interval(s).</td></tr><tr><td><code>pi_lb</code></td><td><code>pi.lb</code></td><td>Lower bound of the prediction interval(s) (only for random/mixed-effects models).</td></tr><tr><td><code>pi_ub</code></td><td><code>pi.ub</code></td><td>Upper bound of the prediction interval(s) (only for random/mixed-effects models).</td></tr><tr><td><code>prob</code></td><td><code>prob</code></td><td>Probabilistic estimate(s) from the predictive distribution (only when prob was specified).</td></tr><tr><td><code>tau2_level</code></td><td><code>tau2.level</code></td><td>The level(s) of the inner factor (only for rma_mv models with multiple tau^2 values).</td></tr><tr><td><code>gamma2_level</code></td><td><code>gamma2.level</code></td><td>The level(s) of the inner factor (only for rma_mv models with multiple gamma^2 values).</td></tr><tr><td><code>X</code></td><td><code>X</code></td><td>The moderator value(s) used to calculate the predicted values (only when addx=True).</td></tr><tr><td><code>Z</code></td><td><code>Z</code></td><td>The scale value(s) used to calculate the predicted values (only when addz=True and only for location-scale models).</td></tr><tr><td><code>...</code></td><td><code>...</code></td><td>Some additional elements (e.g., slab, digits, transf).</td></tr></tbody></table><p>If <code>vcov=TRUE</code>, then the returned object is a list with the first element equal to the one as described above and the second element equal to the variance-covariance matrix of the predicted values.</p><p>The object is formatted and printed with the <code>print</code> function. To format the results as a data frame, one can use the <code>as.data.frame</code> function.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>Confidence and prediction intervals are constructed based on the critical values from a standard normal distribution (i.e., $\pm 1.96$ for level=95). When the model was fitted with test=&quot;t&quot;, &quot;knha&quot;, &quot;hksj&quot; or &quot;adhoc&quot;, then a t-distribution with $k-p$ degrees of freedom is used, where $p$ denotes the total number of columns of the model matrix (i.e., counting the intercept term if the model includes one).</p><p>For a random-effects model (where $p=1$) fitted with rma_uni, note that this differs slightly from Riley et al. (2011), who suggest to use a t-distribution with $k-2$ degrees of freedom for constructing the prediction interval. Neither a normal, nor a t-distribution with $k-1$ or $k-2$ degrees of freedom is correct; all of these are approximations. The computations are done in the way described above, so that the prediction interval is identical to the confidence interval when $\hat{\tau}^2 = 0$, which could be argued is the logical thing that should happen. If the prediction interval for a random-effects model should be computed as described by Riley et al. (2011), then one can use predtype=&quot;riley&quot; (and for mixed-effects meta-regression models, the function then uses $k-p-1$ degrees of freedom).</p><p>The predicted values are based only on the fixed effects of the model. Best linear unbiased predictions (BLUPs) that combine the fitted values based on the fixed effects and the estimated contributions of the random effects can be obtained with blup (currently only for rma_uni fits).</p><p>When using the transf argument, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are omitted from the printed output. Also, vcov=True is ignored when using the transf argument.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Hedges, L. V., &amp; Olkin, I. (1985). Statistical methods for meta-analysis. San Diego, CA: Academic Press.</li><li>Riley, R. D., Higgins, J. P. T., &amp; Deeks, J. J. (2011). Interpretation of random effects meta-analyses. British Medical Journal, 342, d549. <a href="https://doi.org/10.1136/bmj.d549">https://doi.org/10.1136/bmj.d549</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W., &amp; López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697--715. <a href="https://doi.org/10.1002/jrsm.1562">https://doi.org/10.1002/jrsm.1562</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="../fitted.html"><code>fitted</code></a>: fitted values of the studies</li><li><a href="../blup.html"><code>blup</code></a>: best linear unbiased predictions of the true effects of the studies</li><li><a href="../addpoly.html"><code>addpoly</code></a>: add summary polygons to a forest plot</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/predict.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">predict</span><span class="p">,</span> <span class="n">transf_exp_int</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">))</span>
+
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### estimated average log risk ratio with 95% CI/PI</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">### estimated average risk ratio with 95% CI/PI</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">### note: strictly speaking, the value obtained is the estimated median risk ratio</span>
+<span class="c1">### because exponentiation is a non-linear transformation; but we can estimate the</span>
+<span class="c1">### average risk ratio by using the integral transformation</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_exp_int</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">tau2</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">### predict() can automatically extract the tau^2 value needed for the integral</span>
+<span class="c1">### transformation from the model object, so we don't need to specify it</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_exp_int</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">### note: the prediction interval is not printed here, because the regular back-</span>
+<span class="c1">### transformation gives the correct bounds for the PI (the integral transformation</span>
+<span class="c1">### is only needed to obtain the estimated average risk ratio and its CI)</span>
+
+<span class="c1">### estimate the probability that the true log risk ratio is below 0 in a new study</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">prob</span><span class="o">=</span><span class="s2">"&lt;0"</span><span class="p">))</span>
+
+<span class="c1">### fit mixed-effects model with absolute latitude as a moderator</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### predicted average risk ratios for given absolute latitude values</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1">### predicted average risk ratios for 10-60 degrees absolute latitude</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1">### can also include the intercept term in the 'newmods' matrix</span>
+<span class="n">nm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">nm</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1">### apply a Bonferroni correction for obtaining the interval bounds</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">nm</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1">### fit mixed-effects model with absolute latitude and publication year as moderators</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat + year"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### predicted average risk ratios for 10 and 60 degrees latitude in 1950 and 1980</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span> <span class="p">[</span><span class="mi">1950</span><span class="p">,</span> <span class="mi">1950</span><span class="p">,</span> <span class="mi">1980</span><span class="p">,</span> <span class="mi">1980</span><span class="p">]]),</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1">### predicted average risk ratios for 10 and 60 degrees latitude in 1970 (row names as labels)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1970</span><span class="p">],</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">1970</span><span class="p">]]),</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>   <span class="c1"># R row names at10/at60 not passed</span>
+
+<span class="c1">### fit mixed-effects model with two moderators (one of which is a factor)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat + factor(alloc)"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### examine how the factor was actually coded for the studies in the dataset</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1">### predicted average risk ratios at 30 degrees for the three factor levels</span>
+<span class="c1">### note: the contrast (dummy) variables need to specified explicitly here</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>   <span class="c1"># for alternate  allocation</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>   <span class="c1"># for random     allocation</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">addx</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>   <span class="c1"># for systematic allocation</span>
+
+<span class="c1">### can also use a named vector with arbitrary order and abbreviated variable names</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">{</span><span class="s2">"sys"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"ran"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"abl"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">{</span><span class="s2">"sys"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"ran"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"abl"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">{</span><span class="s2">"sys"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"ran"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"abl"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4894 0.3441 0.6962 0.1546 1.5490 
+
+
+   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 
+
+
+   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 
+
+
+    pred     se   ci.lb   ci.ub   pi.lb  pi.ub   prob 
+ -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 0.8879 
+
+
+     pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+1  0.3574 0.2714 0.4705 0.1947 0.6560         1      44 
+2  0.2595 0.1749 0.3848 0.1328 0.5070         1      55 
+3  0.3788 0.2927 0.4901 0.2079 0.6900         1      42 
+4  0.2831 0.1977 0.4054 0.1478 0.5422         1      52 
+5  0.8809 0.6321 1.2276 0.4667 1.6625         1      13 
+6  0.3574 0.2714 0.4705 0.1947 0.6560         1      44 
+7  0.7397 0.5639 0.9704 0.4036 1.3557         1      19 
+8  0.8809 0.6321 1.2276 0.4667 1.6625         1      13 
+9  0.5861 0.4716 0.7284 0.3270 1.0505         1      27 
+10 0.3788 0.2927 0.4901 0.2079 0.6900         1      42 
+11 0.7616 0.5752 1.0083 0.4138 1.4016         1      18 
+12 0.4922 0.3989 0.6073 0.2753 0.8799         1      33 
+13 0.4922 0.3989 0.6073 0.2753 0.8799         1      33 
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+1 0.9612 0.6668 1.3857 0.5000 1.8478         1      10 
+2 0.7185 0.5526 0.9343 0.3936 1.3117         1      20 
+3 0.5371 0.4355 0.6623 0.3005 0.9600         1      30 
+4 0.4015 0.3151 0.5115 0.2218 0.7266         1      40 
+5 0.3001 0.2144 0.4201 0.1586 0.5678         1      50 
+6 0.2243 0.1423 0.3538 0.1105 0.4552         1      60 
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+1 0.9612 0.6668 1.3857 0.5000 1.8478         1      10 
+2 0.7185 0.5526 0.9343 0.3936 1.3117         1      20 
+3 0.5371 0.4355 0.6623 0.3005 0.9600         1      30 
+4 0.4015 0.3151 0.5115 0.2218 0.7266         1      40 
+5 0.3001 0.2144 0.4201 0.1586 0.5678         1      50 
+6 0.2243 0.1423 0.3538 0.1105 0.4552         1      60 
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+1 0.9612 0.5875 1.5727 0.3988 2.3167         1      10 
+2 0.7185 0.5046 1.0232 0.3196 1.6155         1      20 
+3 0.5371 0.4051 0.7121 0.2458 1.1736         1      30 
+4 0.4015 0.2898 0.5562 0.1806 0.8922         1      40 
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html#examples">the examples of the R help page <code>predict.rma</code></a>.</p></section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">predict.rma</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

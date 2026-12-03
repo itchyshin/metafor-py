@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Network meta-analysis from arm-level counts: smoking cessation - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/network-hasselblad1998.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-network-meta-analysis-from-arm-level-counts-smoking-cessation">
+<h1>Numbers checked against R: Network meta-analysis from arm-level counts: smoking cessation<a class="headerlink" href="#numbers-checked-against-r-network-meta-analysis-from-arm-level-counts-smoking-cessation" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Network meta-analysis from arm-level counts: smoking cessation</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/network-hasselblad1998.html"><span class="std std-doc">Network meta-analysis from arm-level counts: smoking cessation</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/network-hasselblad1998.html"><span class="std std-doc">Back to the lesson: Network meta-analysis from arm-level counts: smoking cessation</span></a></p>
+<p class="count-line" data-n="68" data-big="7.0e-10" data-bad="0"><strong>Values listed on this page: 68</strong> (Python beside R, in the tables below). Largest difference 7.0e-10; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Network meta-analysis from arm-level counts: 4 smoking cessation strategies, 24 trials, outcome = number who quit</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">arms</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.hasselblad1998</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"study"</span><span class="p">,</span><span class="w"> </span><span class="s">"trt"</span><span class="p">,</span><span class="w"> </span><span class="s">"xi"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni"</span><span class="p">)]</span><span class="w">   </span><span class="c1"># one row per trial arm: quitters xi out of ni</span>
+<span class="n">arms</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PLO"</span><span class="p">,</span><span class="w"> </span><span class="n">xi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xi</span><span class="p">,</span><span class="w"> </span><span class="n">ni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arms</span><span class="p">)</span><span class="w">   </span><span class="c1"># log odds of quitting per arm (adds 1/2 to an arm with 0 events)</span>
+
+<span class="c1"># Route 1, arm-based: a fixed intercept for every trial, treatment effects against no contact,</span>
+<span class="c1"># and a random effect per arm with correlation 1/2 within a trial</span>
+<span class="n">arms</span><span class="o">$</span><span class="n">sid</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"s%02d"</span><span class="p">,</span><span class="w"> </span><span class="n">arms</span><span class="o">$</span><span class="n">study</span><span class="p">)</span>
+<span class="n">others</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"self_help"</span><span class="p">,</span><span class="w"> </span><span class="s">"ind_counseling"</span><span class="p">,</span><span class="w"> </span><span class="s">"grp_counseling"</span><span class="p">)</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="n">others</span><span class="p">)</span><span class="w"> </span><span class="n">arms</span><span class="p">[[</span><span class="n">t</span><span class="p">]]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">arms</span><span class="o">$</span><span class="n">trt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+<span class="n">res_arm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">self_help</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ind_counseling</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">grp_counseling</span><span class="p">,</span>
+<span class="w">                  </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">trt</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arms</span><span class="p">)</span>
+<span class="nf">tail</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">res_arm</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+
+<span class="c1"># Route 2, contrast-based: one row per contrast against the reference arm of the trial (no contact when present)</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">to.wide</span><span class="p">(</span><span class="n">arms</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"study"</span><span class="p">,</span><span class="w"> </span><span class="s">"trt"</span><span class="p">,</span><span class="w"> </span><span class="s">"xi"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni"</span><span class="p">,</span><span class="w"> </span><span class="s">"yi"</span><span class="p">,</span><span class="w"> </span><span class="s">"vi"</span><span class="p">)],</span><span class="w"> </span><span class="n">study</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"study"</span><span class="p">,</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"trt"</span><span class="p">,</span><span class="w"> </span><span class="n">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"no_contact"</span><span class="p">,</span>
+<span class="w">               </span><span class="n">grpvars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"xi"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni"</span><span class="p">,</span><span class="w"> </span><span class="s">"yi"</span><span class="p">,</span><span class="w"> </span><span class="s">"vi"</span><span class="p">))</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">lor</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">yi.1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">yi.2</span><span class="w">      </span><span class="c1"># log odds ratio</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">vlor</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi.1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi.2</span><span class="w">      </span><span class="c1"># its sampling variance</span>
+
+<span class="c1"># Sampling covariance matrix: contrasts of a multi-arm trial share the reference arm and covary by its variance</span>
+<span class="n">block</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">s</span><span class="o">$</span><span class="n">vi.2</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="w">  </span><span class="nf">diag</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">vlor</span>
+<span class="w">  </span><span class="n">b</span>
+<span class="p">}</span>
+<span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">bldiag</span><span class="p">(</span><span class="nf">lapply</span><span class="p">(</span><span class="nf">split</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">unique</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="p">))),</span><span class="w"> </span><span class="n">block</span><span class="p">))</span><span class="w">   </span><span class="c1"># one block per trial, in row order</span>
+
+<span class="c1"># Contrast columns (+1 first treatment, -1 second), no contact last, then the consistency model</span>
+<span class="n">dat</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">contrmat</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">grp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"trt.1"</span><span class="p">,</span><span class="w"> </span><span class="n">grp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"trt.2"</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"no_contact"</span><span class="p">)</span>
+<span class="n">trts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">setdiff</span><span class="p">(</span><span class="nf">colnames</span><span class="p">(</span><span class="n">dat</span><span class="p">)[(</span><span class="nf">ncol</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="o">:</span><span class="nf">ncol</span><span class="p">(</span><span class="n">dat</span><span class="p">)],</span><span class="w"> </span><span class="s">"no_contact"</span><span class="p">)</span>
+<span class="n">cons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">reformulate</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"0"</span><span class="p">,</span><span class="w"> </span><span class="n">trts</span><span class="p">))</span>
+<span class="n">res</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">lor</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cons</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+<span class="n">res</span>
+
+<span class="c1"># League table as odds ratios: all 6 pairwise comparisons</span>
+<span class="n">all_trts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">trts</span><span class="p">,</span><span class="w"> </span><span class="s">"no_contact"</span><span class="p">)</span>
+<span class="n">pairs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">combn</span><span class="p">(</span><span class="n">all_trts</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">))</span>
+<span class="n">L</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">trts</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="m">1</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">trts</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="m">2</span><span class="p">])))</span>
+<span class="n">league</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">)</span>
+<span class="nf">data.frame</span><span class="p">(</span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pairs</span><span class="p">[,</span><span class="w"> </span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pairs</span><span class="p">[,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="n">OR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">league</span><span class="o">$</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">ci.lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">league</span><span class="o">$</span><span class="n">ci.lb</span><span class="p">,</span><span class="w"> </span><span class="n">ci.ub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">league</span><span class="o">$</span><span class="n">ci.ub</span><span class="p">)</span>
+
+<span class="c1"># Inconsistency: design model (one parameter per design and contrast) against the consistency model</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">dpar</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">design</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">comp</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">":"</span><span class="p">)</span>
+<span class="n">fe_cons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">lor</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cons</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">fe_des</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">lor</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dpar</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">q_split</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">fe_des</span><span class="p">,</span><span class="w"> </span><span class="n">fe_cons</span><span class="p">)</span><span class="w">                    </span><span class="c1"># common-effect version: LRT equals Q(total) - Q(within designs)</span>
+<span class="n">re_cons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">lor</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cons</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">re_des</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">lor</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dpar</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">lrt_inc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">re_des</span><span class="p">,</span><span class="w"> </span><span class="n">re_cons</span><span class="p">)</span><span class="w">                    </span><span class="c1"># random-effects version</span>
+<span class="n">q_split</span>
+<span class="n">lrt_inc</span>
+
+<span class="c1"># Back to one row per group: to.long() rebuilds group rows from the contrast table (useful when data arrive as 2x2 tables)</span>
+<span class="n">long</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">to.long</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xi.1</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni.1</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xi.2</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni.2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"study"</span><span class="p">,</span><span class="w"> </span><span class="s">"comp"</span><span class="p">,</span><span class="w"> </span><span class="s">"xi.1"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni.1"</span><span class="p">,</span><span class="w"> </span><span class="s">"xi.2"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni.2"</span><span class="p">)])</span>
+<span class="nf">head</span><span class="p">(</span><span class="n">long</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+
+<span class="c1"># Figure: the network (line width = number of trials making that comparison, point size = number of arms)</span>
+<span class="n">edges</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.data.frame</span><span class="p">(</span><span class="nf">table</span><span class="p">(</span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">trt.1</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">trt.2</span><span class="p">),</span><span class="w"> </span><span class="n">stringsAsFactors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<span class="n">edges</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">edges</span><span class="p">[</span><span class="n">edges</span><span class="o">$</span><span class="n">Freq</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="n">ang</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kc">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="nf">seq_along</span><span class="p">(</span><span class="n">all_trts</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">all_trts</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kc">pi</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">4</span>
+<span class="n">pos</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cbind</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="n">ang</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="n">ang</span><span class="p">));</span><span class="w"> </span><span class="nf">rownames</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">all_trts</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"network_R.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1200</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1100</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">)</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="nf">plot</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"n"</span><span class="p">,</span><span class="w"> </span><span class="n">xlim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">-1.6</span><span class="p">,</span><span class="w"> </span><span class="m">1.6</span><span class="p">),</span><span class="w"> </span><span class="n">ylim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">-1.4</span><span class="p">,</span><span class="w"> </span><span class="m">1.4</span><span class="p">),</span><span class="w"> </span><span class="n">axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">asp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="nf">segments</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">edges</span><span class="o">$</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="s">"x"</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">[</span><span class="n">edges</span><span class="o">$</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="s">"y"</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">[</span><span class="n">edges</span><span class="o">$</span><span class="n">second</span><span class="p">,</span><span class="w"> </span><span class="s">"x"</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">[</span><span class="n">edges</span><span class="o">$</span><span class="n">second</span><span class="p">,</span><span class="w"> </span><span class="s">"y"</span><span class="p">],</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">edges</span><span class="o">$</span><span class="n">Freq</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"grey50"</span><span class="p">)</span>
+<span class="nf">points</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">pch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">21</span><span class="p">,</span><span class="w"> </span><span class="n">bg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"steelblue"</span><span class="p">,</span><span class="w"> </span><span class="n">cex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">table</span><span class="p">(</span><span class="n">arms</span><span class="o">$</span><span class="n">trt</span><span class="p">)[</span><span class="n">all_trts</span><span class="p">])))</span>
+<span class="nf">text</span><span class="p">(</span><span class="n">pos</span><span class="p">[,</span><span class="w"> </span><span class="s">"x"</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1.25</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">[,</span><span class="w"> </span><span class="s">"y"</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1.22</span><span class="p">,</span><span class="w"> </span><span class="n">all_trts</span><span class="p">)</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="data-preparation">
+<h3>Data preparation<a class="headerlink" href="#data-preparation" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data preparation</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of arms</p></td>
+<td><p>50</p></td>
+<td><p>50</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of trials</p></td>
+<td><p>24</p></td>
+<td><p>24</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of contrasts</p></td>
+<td><p>26</p></td>
+<td><p>26</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log odds and sampling variances of all arms</p></td>
+<td><p>100 values</p></td>
+<td><p>100 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>Log odds ratios and sampling variances of all contrasts</p></td>
+<td><p>52 values</p></td>
+<td><p>52 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>Covariance of the two contrasts of trial 2 (three arms)</p></td>
+<td><p>0.118745</p></td>
+<td><p>0.118745</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of all elements of V</p></td>
+<td><p>10.0864</p></td>
+<td><p>10.0864</p></td>
+<td><p>3.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Column sums of the contrast matrix (4 treatments)</p></td>
+<td><p>4 values</p></td>
+<td><p>4 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of contrast rows for each of the 6 pairs of treatments</p></td>
+<td><p>6 values</p></td>
+<td><p>6 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="two-routes-to-the-same-model-reml-log-odds-ratios-against-no-contact">
+<h3>Two routes to the same model (REML): log odds ratios against no contact<a class="headerlink" href="#two-routes-to-the-same-model-reml-log-odds-ratios-against-no-contact" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Two routes to the same model (REML): log odds ratios against no contact</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>group counselling, arm-based: estimate</p></td>
+<td><p>0.867078</p></td>
+<td><p>0.867078</p></td>
+<td><p>5.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling, contrast-based: estimate</p></td>
+<td><p>0.867078</p></td>
+<td><p>0.867078</p></td>
+<td><p>9.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling, arm-based: standard error</p></td>
+<td><p>0.371867</p></td>
+<td><p>0.371867</p></td>
+<td><p>6.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling, contrast-based: standard error</p></td>
+<td><p>0.371867</p></td>
+<td><p>0.371867</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling, arm-based: CI lower</p></td>
+<td><p>0.138233</p></td>
+<td><p>0.138233</p></td>
+<td><p>7.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling, contrast-based: CI lower</p></td>
+<td><p>0.138233</p></td>
+<td><p>0.138233</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling, arm-based: CI upper</p></td>
+<td><p>1.59592</p></td>
+<td><p>1.59592</p></td>
+<td><p>1.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling, contrast-based: CI upper</p></td>
+<td><p>1.59592</p></td>
+<td><p>1.59592</p></td>
+<td><p>3.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling, arm-based: estimate</p></td>
+<td><p>0.707996</p></td>
+<td><p>0.707996</p></td>
+<td><p>4.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling, contrast-based: estimate</p></td>
+<td><p>0.707995</p></td>
+<td><p>0.707995</p></td>
+<td><p>7.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling, arm-based: standard error</p></td>
+<td><p>0.19511</p></td>
+<td><p>0.19511</p></td>
+<td><p>3.9e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling, contrast-based: standard error</p></td>
+<td><p>0.19511</p></td>
+<td><p>0.19511</p></td>
+<td><p>6.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling, arm-based: CI lower</p></td>
+<td><p>0.325587</p></td>
+<td><p>0.325587</p></td>
+<td><p>3.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling, contrast-based: CI lower</p></td>
+<td><p>0.325587</p></td>
+<td><p>0.325587</p></td>
+<td><p>6.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling, arm-based: CI upper</p></td>
+<td><p>1.0904</p></td>
+<td><p>1.0904</p></td>
+<td><p>1.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling, contrast-based: CI upper</p></td>
+<td><p>1.0904</p></td>
+<td><p>1.0904</p></td>
+<td><p>2.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>self-help, arm-based: estimate</p></td>
+<td><p>0.396477</p></td>
+<td><p>0.396477</p></td>
+<td><p>3.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>self-help, contrast-based: estimate</p></td>
+<td><p>0.396476</p></td>
+<td><p>0.396476</p></td>
+<td><p>5.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>self-help, arm-based: standard error</p></td>
+<td><p>0.328402</p></td>
+<td><p>0.328402</p></td>
+<td><p>6.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>self-help, contrast-based: standard error</p></td>
+<td><p>0.328401</p></td>
+<td><p>0.328401</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>self-help, arm-based: CI lower</p></td>
+<td><p>-0.247179</p></td>
+<td><p>-0.247179</p></td>
+<td><p>9.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>self-help, contrast-based: CI lower</p></td>
+<td><p>-0.247178</p></td>
+<td><p>-0.247178</p></td>
+<td><p>1.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>self-help, arm-based: CI upper</p></td>
+<td><p>1.04013</p></td>
+<td><p>1.04013</p></td>
+<td><p>1.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>self-help, contrast-based: CI upper</p></td>
+<td><p>1.04013</p></td>
+<td><p>1.04013</p></td>
+<td><p>2.8e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2, arm-based</p></td>
+<td><p>0.449376</p></td>
+<td><p>0.449376</p></td>
+<td><p>2.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2, contrast-based</p></td>
+<td><p>0.449375</p></td>
+<td><p>0.449375</p></td>
+<td><p>4.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of fixed effects, arm-based (24 trial intercepts + 3)</p></td>
+<td><p>27</p></td>
+<td><p>27</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of fixed effects, contrast-based</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Arm-based: the 24 trial intercepts</p></td>
+<td><p>24 values</p></td>
+<td><p>24 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contrast-based: residual heterogeneity QE (23 df)</p></td>
+<td><p>202.493</p></td>
+<td><p>202.493</p></td>
+<td><p>4.0e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Contrast-based: omnibus test QM (3 df)</p></td>
+<td><p>14.4057</p></td>
+<td><p>14.4057</p></td>
+<td><p>7.0e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contrast-based: p value of QM</p></td>
+<td><p>0.00240187</p></td>
+<td><p>0.00240187</p></td>
+<td><p>7.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Contrast-based: REML log-likelihood</p></td>
+<td><p>-29.4405</p></td>
+<td><p>-29.4405</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="league-table-odds-ratios-for-all-pairs">
+<h3>League table: odds ratios for all pairs<a class="headerlink" href="#league-table-odds-ratios-for-all-pairs" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>League table: odds ratios for all pairs</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>group counselling against individual counselling: odds ratio</p></td>
+<td><p>1.17243</p></td>
+<td><p>1.17243</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling against individual counselling: CI lower</p></td>
+<td><p>0.586865</p></td>
+<td><p>0.586865</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling against individual counselling: CI upper</p></td>
+<td><p>2.34228</p></td>
+<td><p>2.34228</p></td>
+<td><p>5.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling against self-help: odds ratio</p></td>
+<td><p>1.60096</p></td>
+<td><p>1.60096</p></td>
+<td><p>6.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling against self-help: CI lower</p></td>
+<td><p>0.723568</p></td>
+<td><p>0.723568</p></td>
+<td><p>1.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling against self-help: CI upper</p></td>
+<td><p>3.54225</p></td>
+<td><p>3.54225</p></td>
+<td><p>1.0e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling against no contact: odds ratio</p></td>
+<td><p>2.37995</p></td>
+<td><p>2.37995</p></td>
+<td><p>2.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>group counselling against no contact: CI lower</p></td>
+<td><p>1.14824</p></td>
+<td><p>1.14824</p></td>
+<td><p>1.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>group counselling against no contact: CI upper</p></td>
+<td><p>4.93288</p></td>
+<td><p>4.93288</p></td>
+<td><p>1.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling against self-help: odds ratio</p></td>
+<td><p>1.3655</p></td>
+<td><p>1.3655</p></td>
+<td><p>2.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling against self-help: CI lower</p></td>
+<td><p>0.702843</p></td>
+<td><p>0.702843</p></td>
+<td><p>1.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling against self-help: CI upper</p></td>
+<td><p>2.65291</p></td>
+<td><p>2.65291</p></td>
+<td><p>6.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling against no contact: odds ratio</p></td>
+<td><p>2.02992</p></td>
+<td><p>2.02992</p></td>
+<td><p>1.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>individual counselling against no contact: CI lower</p></td>
+<td><p>1.38484</p></td>
+<td><p>1.38484</p></td>
+<td><p>8.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>individual counselling against no contact: CI upper</p></td>
+<td><p>2.97547</p></td>
+<td><p>2.97547</p></td>
+<td><p>6.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>self-help against no contact: odds ratio</p></td>
+<td><p>1.48658</p></td>
+<td><p>1.48658</p></td>
+<td><p>8.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>self-help against no contact: CI lower</p></td>
+<td><p>0.781002</p></td>
+<td><p>0.781002</p></td>
+<td><p>1.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>self-help against no contact: CI upper</p></td>
+<td><p>2.82959</p></td>
+<td><p>2.82959</p></td>
+<td><p>8.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction limits of the 6 odds ratios</p></td>
+<td><p>12 values</p></td>
+<td><p>12 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inconsistency-design-model-against-consistency-model">
+<h3>Inconsistency: design model against consistency model<a class="headerlink" href="#inconsistency-design-model-against-consistency-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inconsistency: design model against consistency model</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Common effect: Q total (23 df)</p></td>
+<td><p>202.493</p></td>
+<td><p>202.493</p></td>
+<td><p>4.0e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Common effect: Q within designs (16 df)</p></td>
+<td><p>187.312</p></td>
+<td><p>187.312</p></td>
+<td><p>1.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Common effect: Q between designs = inconsistency (7 df)</p></td>
+<td><p>15.1809</p></td>
+<td><p>15.1809</p></td>
+<td><p>5.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Common effect: p value</p></td>
+<td><p>0.0337495</p></td>
+<td><p>0.0337495</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random effects (ML): tau^2, consistency model</p></td>
+<td><p>0.375797</p></td>
+<td><p>0.375797</p></td>
+<td><p>1.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random effects (ML): tau^2, design model</p></td>
+<td><p>0.30105</p></td>
+<td><p>0.30105</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random effects (ML): log-likelihood, consistency model</p></td>
+<td><p>-31.4638</p></td>
+<td><p>-31.4638</p></td>
+<td><p>2.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random effects (ML): log-likelihood, design model</p></td>
+<td><p>-28.2435</p></td>
+<td><p>-28.2435</p></td>
+<td><p>3.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random effects (ML): likelihood-ratio statistic (7 df)</p></td>
+<td><p>6.44054</p></td>
+<td><p>6.44054</p></td>
+<td><p>2.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random effects (ML): p value</p></td>
+<td><p>0.489351</p></td>
+<td><p>0.489351</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Design model (ML): its 10 coefficients and standard errors</p></td>
+<td><p>20 values</p></td>
+<td><p>20 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="back-to-group-rows-with-to-long">
+<h3>Back to group rows with to.long<a class="headerlink" href="#back-to-group-rows-with-to-long" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Back to group rows with to.long</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of rows (2 per contrast)</p></td>
+<td><p>52</p></td>
+<td><p>52</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of events (out1)</p></td>
+<td><p>2102</p></td>
+<td><p>2102</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of non-events (out2)</p></td>
+<td><p>14856</p></td>
+<td><p>14856</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>First 6 rows: events and non-events</p></td>
+<td><p>12 values</p></td>
+<td><p>12 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="The network of comparisons, R" src="../../_images/network_R.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 68 values. The text below may count saved quantities that are not all listed in a table (it names 298), so its numbers can differ from the 68 listed here.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 298 quantities (rows marked “values” stand for many numbers at once). The largest absolute difference from R in any of them is 7.0e-10;
+no quantity differs by more than 1e-6, the tolerance of the check column.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="multivariate.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Multivariate model with a given sampling covariance matrix</span></a><a class="pn-next" href="network-senn2013.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Network meta-analysis from contrasts: glucose-lowering drugs</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Network meta-analysis from arm-level counts: smoking cessation</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#data-preparation">Data preparation</a></li>
+<li><a class="reference internal" href="#two-routes-to-the-same-model-reml-log-odds-ratios-against-no-contact">Two routes to the same model (REML): log odds ratios against no contact</a></li>
+<li><a class="reference internal" href="#league-table-odds-ratios-for-all-pairs">League table: odds ratios for all pairs</a></li>
+<li><a class="reference internal" href="#inconsistency-design-model-against-consistency-model">Inconsistency: design model against consistency model</a></li>
+<li><a class="reference internal" href="#back-to-group-rows-with-to-long">Back to group rows with to.long</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

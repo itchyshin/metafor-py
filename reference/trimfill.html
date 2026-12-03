@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trimfill - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/trimfill.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="escalc.html"><code>escalc</code></a></li>
+          <li><a href="conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="rma.html"><code>rma</code></a></li>
+          <li><a href="rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="forest.html"><code>forest</code></a></li>
+          <li><a href="funnel.html"><code>funnel</code></a></li>
+          <li><a href="radial.html"><code>radial</code></a></li>
+          <li><a href="labbe.html"><code>labbe</code></a></li>
+          <li><a href="baujat.html"><code>baujat</code></a></li>
+          <li><a href="llplot.html"><code>llplot</code></a></li>
+          <li><a href="qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="regplot.html"><code>regplot</code></a></li>
+          <li><a href="addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="gosh.html"><code>gosh</code></a></li>
+          <li><a href="plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="profile.html"><code>profile</code></a></li>
+          <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot.html"><code>plot</code></a></li>
+          <li><a href="points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group" open><summary>Publication Bias</summary><ul>
+          <li><a href="selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="#" aria-current="page"><code>trimfill</code></a></li>
+          <li><a href="regtest.html"><code>regtest</code></a></li>
+          <li><a href="ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="fsn.html"><code>fsn</code></a></li>
+          <li><a href="tes.html"><code>tes</code></a></li>
+          <li><a href="hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="anova.html"><code>anova</code></a></li>
+          <li><a href="blup.html"><code>blup</code></a></li>
+          <li><a href="confint.html"><code>confint</code></a></li>
+          <li><a href="fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="predict.html"><code>predict</code></a></li>
+          <li><a href="ranef.html"><code>ranef</code></a></li>
+          <li><a href="robust.html"><code>robust</code></a></li>
+          <li><a href="permutest.html"><code>permutest</code></a></li>
+          <li><a href="df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="nobs.html"><code>nobs</code></a></li>
+          <li><a href="fitted.html"><code>fitted</code></a></li>
+          <li><a href="deviance.html"><code>deviance</code></a></li>
+          <li><a href="cumul.html"><code>cumul</code></a></li>
+          <li><a href="hettest.html"><code>hettest</code></a></li>
+          <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update.html"><code>update</code></a></li>
+          <li><a href="simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="influence.html"><code>influence</code></a></li>
+          <li><a href="leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="weights.html"><code>weights</code></a></li>
+          <li><a href="residuals.html"><code>residuals</code></a></li>
+          <li><a href="dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="vcov.html"><code>vcov</code></a></li>
+          <li><a href="coef.html"><code>coef</code></a></li>
+          <li><a href="logLik.html"><code>logLik</code></a></li>
+          <li><a href="AIC.html"><code>AIC</code></a></li>
+          <li><a href="BIC.html"><code>BIC</code></a></li>
+          <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="sigma.html"><code>sigma</code></a></li>
+          <li><a href="formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="dfround.html"><code>dfround</code></a></li>
+          <li><a href="to_long.html"><code>to_long</code></a></li>
+          <li><a href="to_table.html"><code>to_table</code></a></li>
+          <li><a href="to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="matreg.html"><code>matreg</code></a></li>
+          <li><a href="getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="reporter.html"><code>reporter</code></a></li>
+          <li><a href="contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="topics/transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="head.html"><code>head</code></a></li>
+          <li><a href="tail.html"><code>tail</code></a></li>
+          <li><a href="cbind.html"><code>cbind</code></a></li>
+          <li><a href="rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="NA.html"><code>NA</code></a></li>
+          <li><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="space_on.html"><code>space_on</code></a></li>
+          <li><a href="reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="se_default.html"><code>se_default</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="format_real.html"><code>format_real</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="Factor.html"><code>Factor</code></a></li>
+          <li><a href="RArray.html"><code>RArray</code></a></li>
+          <li><a href="RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="RList.html"><code>RList</code></a></li>
+          <li><a href="RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="trimfill">
+<h1><code class="docutils literal notranslate"><span class="pre">trimfill</span></code><a class="headerlink" href="#trimfill" title="Link to this heading">¶</a></h1>
+<p class="rd-title sig-summary">Trim and Fill Analysis for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.trimfill(</span><span class="sig-l">    x, side=None, estimator=&quot;L0&quot;, maxiter=100, verbose=False, ilim=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link">Defined in <code>bias_tests.py</code>, lines 351 to 551.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html"><code>trimfill</code></a> on the R <code>metafor</code> site.</p><p class="small site-pointers">Worked example: <a href="../analyses/pubbias.html">publication bias</a>.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Trim-and-fill method for estimating and adjusting for funnel plot asymmetry.
+
+Estimates the number of studies missing from a meta-analysis because of suppression of the
+most extreme results on one side of the funnel plot (Duval and Tweedie, 2000a, 2000b), imputes
+them, and refits the model to the augmented data. R: ``trimfill()``.
+
+The method is a nonparametric (rank-based) data augmentation technique and applies only to
+equal- or random-effects models without moderators. It is best treated as a sensitivity
+analysis for one particular form of publication bias, not as a way of obtaining a more
+&quot;valid&quot; pooled estimate.
+
+Parameters
+----------
+x : RmaUni
+    A fitted model from :func:`rma` (``rma.uni``) without moderators.
+side : {&quot;left&quot;, &quot;right&quot;} or None, default None
+    Side of the funnel plot on which the missing studies are imputed. If None, the side is
+    chosen from the sign of the slope of the regression test (see :func:`regtest`).
+estimator : {&quot;L0&quot;, &quot;R0&quot;, &quot;Q0&quot;}, default &quot;L0&quot;
+    Estimator of the number of missing studies. &quot;L0&quot; and &quot;R0&quot; are recommended; &quot;R0&quot; also
+    gives a test of the null hypothesis of no missing studies on the chosen side.
+maxiter : int, default 100
+    Maximum number of iterations of the trim-and-fill algorithm.
+verbose : bool, default False
+    Whether to print progress of the iterative algorithm.
+ilim : array_like or None, default None
+    Lower and upper limits for the imputed values (for bounded effect sizes such as
+    correlations or proportions). If None, no limits are used.
+**ddd
+    Further arguments passed on to the model refits (for example ``level``).
+
+Returns
+-------
+RmaUniTrimfill
+    A fitted ``rma.uni`` object based on the augmented data, with the usual attributes
+    (``beta``, ``se``, ``ci_lb``, ``ci_ub``, ``tau2``, ...) plus ``k0`` (estimated number of
+    missing studies), ``se_k0`` (its standard error), ``side`` (side of imputation),
+    ``p_k0`` (p-value for no missing studies, only for ``estimator=&quot;R0&quot;``, else NaN),
+    ``yi`` and ``vi`` (observed plus imputed values) and ``fill`` (boolean array, True for
+    imputed studies).
+
+Notes
+-----
+The same model type (equal- or random-effects, estimator, weighting) as in ``x`` is used
+during trimming and for the final fit. To use a different model for the final analysis,
+refit the augmented ``yi``/``vi`` with :func:`rma`.
+
+References
+----------
+Duval, S. and Tweedie, R. (2000). Trim and fill: A simple funnel-plot-based method of
+testing and adjusting for publication bias in meta-analysis. Biometrics, 56, 455-463.
+
+Examples
+--------
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; yi = [0.45, 0.62, 0.30, 0.81, 0.12, 0.55, 0.95, 0.20, 0.70, 0.38]
+&gt;&gt;&gt; vi = [0.02, 0.05, 0.03, 0.09, 0.04, 0.06, 0.12, 0.015, 0.10, 0.07]
+&gt;&gt;&gt; res = mf.rma(yi, vi)
+&gt;&gt;&gt; tf = mf.trimfill(res)
+&gt;&gt;&gt; int(tf.k0), tf.side
+(3, &#x27;left&#x27;)
+&gt;&gt;&gt; round(float(tf.beta[0]), 4)
+0.3456
+&gt;&gt;&gt; int(tf.fill.sum())
+3
+
+See Also
+--------
+regtest, ranktest, fsn, funnel</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>An RmaUniTrimfill object (an rma_uni fit, R class c(&quot;rma.uni.trimfill&quot;,&quot;rma.uni&quot;,&quot;rma&quot;)). It contains the same components as objects created by rma_uni, except that the data are augmented by the trim and fill method. The following components are also added. The results of the fitted model after the data augmentation are printed like any rma_uni fit. Calling funnel on the object provides a funnel plot of the observed and imputed data.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to carry out a trim and fill analysis for rma_uni fits (objects of R class &quot;rma.uni&quot;).</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trimfill</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s2">"L0"</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ilim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">trimfill</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s2">"L0"</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ilim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted rma_uni model (an RmaUni object) without moderators.</td></tr><tr data-args="side" data-r="side"><td><code>side</code></td><td><code>side</code></td><td><code>None</code></td><td>optional character string (either &quot;left&quot; or &quot;right&quot;) to specify on which side of the funnel plot the missing studies should be imputed. If left unspecified, the side is chosen within the function depending on the results of the regression test (see regtest for details on this test).</td></tr><tr data-args="estimator" data-r="estimator"><td><code>estimator</code></td><td><code>estimator</code></td><td><code>&quot;L0&quot;</code></td><td>character string (either &quot;L0&quot;, &quot;R0&quot;, or &quot;Q0&quot;) to specify the estimator for the number of missing studies (the default is &quot;L0&quot;).</td></tr><tr data-args="maxiter" data-r="maxiter"><td><code>maxiter</code></td><td><code>maxiter</code></td><td><code>100</code></td><td>integer to specify the maximum number of iterations for the trim and fill method (the default is 100).</td></tr><tr data-args="verbose" data-r="verbose"><td><code>verbose</code></td><td><code>verbose</code></td><td><code>False</code></td><td>logical to specify whether output should be generated on the progress of the iterative algorithm used as part of the trim and fill method (the default is False).</td></tr><tr data-args="ilim" data-r="ilim"><td><code>ilim</code></td><td><code>ilim</code></td><td><code>None</code></td><td>limits for the imputed values (a two-element vector). If unspecified, no limits are used.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments, passed on to the model refits (for example level).</td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>The trim and fill method is a nonparametric (rank-based) data augmentation technique proposed by Duval and Tweedie (2000a, 2000b; see also Duval, 2005). The method can be used to estimate the number of studies missing from a meta-analysis due to suppression of the most extreme results on one side of the funnel plot. The method then augments the observed data so that the funnel plot is more symmetric and recomputes the pooled estimate based on the complete data. The trim and fill method can only be used in the context of an equal- or a random-effects model (i.e., in models without moderators). The method should not be regarded as a way of yielding a more &#x27;valid&#x27; estimate of the pooled effect, but as a way of examining the sensitivity of the results to one particular selection mechanism (i.e., one particular form of publication bias).</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>An object of class <code>c(&quot;rma.uni.trimfill&quot;,&quot;rma.uni&quot;,&quot;rma&quot;)</code>. The object is a list containing the same components as objects created by <code>rma.uni</code>, except that the data are augmented by the trim and fill method. The following components are also added:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>k0</code></td><td><code>k0</code></td><td>estimated number of missing studies.</td></tr><tr><td><code>side</code></td><td><code>side</code></td><td>either &quot;left&quot; or &quot;right&quot;, indicating on which side of the funnel plot the missing studies (if any) were imputed.</td></tr><tr><td><code>se_k0</code></td><td><code>se.k0</code></td><td>standard error of k0.</td></tr><tr><td><code>p_k0</code></td><td><code>p.k0</code></td><td>p-value for the test of $H_0$: no missing studies on the chosen side (only when estimator=&quot;R0&quot;; NaN otherwise).</td></tr><tr><td><code>yi</code></td><td><code>yi</code></td><td>the observed effect size estimates plus the imputed values (if there are any).</td></tr><tr><td><code>vi</code></td><td><code>vi</code></td><td>the corresponding sampling variances</td></tr><tr><td><code>fill</code></td><td><code>fill</code></td><td>a boolean array indicating which of the values in yi are the observed (False) and the imputed (True) data.</td></tr></tbody></table><p>The results of the fitted model after the data augmentation are printed with the <code>print</code> function. Calling <code>funnel</code> on the object provides a funnel plot of the observed and imputed data.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>Three different estimators for the number of missing studies were proposed by Duval and Tweedie (2000a, 2000b). Based on these articles and Duval (2005), &quot;R0&quot; and &quot;L0&quot; are recommended. An advantage of estimator &quot;R0&quot; is that it provides a test of the null hypothesis that the number of missing studies (on the chosen side) is zero.</p><p>If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the ilim argument to enforce those limits when imputing values (i.e., imputed values cannot exceed those limits then).</p><p>The model used during the trim and fill procedure is the same as used by the original model object. Hence, if an equal-effects model is passed to the function, then an equal-effects model is also used during the trim and fill procedure and the results provided are also based on an equal-effects model. This would be an &#x27;equal-equal&#x27; approach. Similarly, if a random-effects model is passed to the function, then the same model is used as part of the trim and fill procedure and for the final analysis. This would be a &#x27;random-random&#x27; approach. However, one can also easily fit a different model for the final analysis than was used for the trim and fill procedure. See Examples for an illustration of an &#x27;equal-random&#x27; approach.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Duval, S. J., &amp; Tweedie, R. L. (2000a). Trim and fill: A simple funnel-plot-based method of testing and adjusting for publication bias in meta-analysis. Biometrics, 56(2), 455–463. <a href="https://doi.org/10.1111/j.0006-341x.2000.00455.x">https://doi.org/10.1111/j.0006-341x.2000.00455.x</a></li><li>Duval, S. J., &amp; Tweedie, R. L. (2000b). A nonparametric &quot;trim and fill&quot; method of accounting for publication bias in meta-analysis. Journal of the American Statistical Association, 95(449), 89–98. <a href="https://doi.org/10.1080/01621459.2000.10473905">https://doi.org/10.1080/01621459.2000.10473905</a></li><li>Duval, S. J. (2005). The trim and fill method. In H. R. Rothstein, A. J. Sutton, &amp; M. Borenstein (Eds.) Publication bias in meta-analysis: Prevention, assessment, and adjustments (pp. 127–144). Chichester, England: Wiley.</li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="funnel.html"><code>funnel</code></a>: funnel plot of the effect sizes against their precision</li><li><a href="regtest.html"><code>regtest</code></a>: regression test for funnel plot asymmetry</li><li><a href="ranktest.html"><code>ranktest</code></a>: rank correlation test for funnel plot asymmetry</li><li><a href="tes.html"><code>tes</code></a>: test of excess significance</li><li><a href="fsn.html"><code>fsn</code></a>: fail-safe N: how many unpublished null results would overturn the finding</li><li><a href="selmodel.html"><code>selmodel</code></a>: fit a selection model that allows for publication bias</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/trimfill.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">trimfill</span><span class="p">,</span> <span class="n">funnel</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat_bcg</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_bcg</span><span class="p">)</span>
+
+<span class="c1">### meta-analysis of the log risk ratios using an equal-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="n">taf</span> <span class="o">=</span> <span class="n">trimfill</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">taf</span><span class="p">)</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">taf</span><span class="p">,</span> <span class="n">cex</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="p">{</span><span class="s2">"show"</span><span class="p">:</span> <span class="s2">"cis"</span><span class="p">})</span>
+
+<span class="c1">### estimator "R0" also provides test of H0: no missing studies (on the chosen side)</span>
+<span class="n">taf</span> <span class="o">=</span> <span class="n">trimfill</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s2">"R0"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">taf</span><span class="p">)</span>
+
+<span class="c1">### meta-analysis of the log risk ratios using a random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="n">taf</span> <span class="o">=</span> <span class="n">trimfill</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">taf</span><span class="p">)</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">taf</span><span class="p">,</span> <span class="n">cex</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="p">{</span><span class="s2">"show"</span><span class="p">:</span> <span class="s2">"cis"</span><span class="p">})</span>
+
+<span class="c1">### the examples above are equal-equal and random-random approaches</span>
+
+<span class="c1">### illustration of an equal-random approach</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="n">taf</span> <span class="o">=</span> <span class="n">trimfill</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="n">filled</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"yi"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taf</span><span class="o">.</span><span class="n">yi</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="s2">"vi"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taf</span><span class="o">.</span><span class="n">vi</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taf</span><span class="o">.</span><span class="n">fill</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">filled</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Estimated number of missing studies on the right side: 4 (SE = 2.3853)
+
+Equal-Effects Model (k = 17)
+
+I^2 (total heterogeneity / total variability):   93.91%
+H^2 (total variability / sampling variability):  16.42
+
+Test for Heterogeneity:
+Q(df = 16) = 262.7316, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Estimated number of missing studies on the right side: 4 (SE = 3.1623)
+Test of H0: no missing studies on the right side:      p-val = 0.0312
+
+Equal-Effects Model (k = 17)
+
+I^2 (total heterogeneity / total variability):   93.91%
+H^2 (total variability / sampling variability):  16.42
+
+Test for Heterogeneity:
+Q(df = 16) = 262.7316, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Estimated number of missing studies on the right side: 1 (SE = 2.4528)
+
+Random-Effects Model (k = 14; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3313 (SE = 0.1701)
+tau (square root of estimated tau^2 value):      0.5756
+I^2 (total heterogeneity / total variability):   92.14%
+H^2 (total variability / sampling variability):  12.72
+
+Test for Heterogeneity:
+Q(df = 13) = 154.6750, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.6571  0.1785  -3.6805  0.0002  -1.0070  -0.3072  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html#examples">the examples of the R help page <code>trimfill</code></a>.</p></section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 603 of 603 recorded R cases; no tolerance is recorded; the Compared with R entry for regtest records &quot;Partly matches R&quot;; the Compared with R entry for ranktest records &quot;Partly matches R&quot;; the Compared with R entry for trimfill records &quot;Partly matches R&quot;; the Compared with R entry for hc records &quot;Partly matches R&quot;; the Compared with R entry for fsn records &quot;Partly matches R&quot;; the Compared with R entry for tes records &quot;Partly matches R&quot;; the Compared with R entry for hettest records &quot;Partly matches R&quot;; the Compared with R entry for vif / vif.rma records &quot;Partly matches R&quot;.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>publication-bias and diagnostic tests (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
+<dt>R reference cases</dt><dd>603 (51 are R errors)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>603 (re-run when the comparison was recorded)</dd>
+<dt>Unmatched, measured gap</dt><dd>none for Python.</dd>
+<dt>Source</dt><dd><code>project notes (diagnostics comparison record); project notes (overall summary of the recorded R comparison)</code></dd>
+</dl>
+<p class="note">vif(sim) and vif(reestimate) on rma.mv are listed under NOT VERIFIED in the diagnostics record.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p></section>
+<section id="same-function-elsewhere">
+<h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.trimfill(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html"><code>trimfill</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/trimfill.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/trimfill.html"><code>trimfill</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/trimfill.html"><code>trimfill</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>trimfill</code>, <code>trimfill.rma.uni</code>.</p>
+<p>R help page: <a href="topics/trimfill.html"><code>trimfill</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#publication-bias">Publication Bias</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="cumul.html"><span class="pn-label">previous</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">cumul</span></code></span></a><a class="pn-next" href="regtest.html"><span class="pn-label">next</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">regtest</span></code></span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">trimfill</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#same-function-elsewhere">Same function elsewhere</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

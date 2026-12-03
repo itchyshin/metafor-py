@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates: what changed in the Python version, by date - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/updates.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="_static/pydata-like.css">
+<script src="_static/documentation_options.js?v=7f41d439"></script>
+<script src="_static/doctools.js?v=fd6eb6e6"></script>
+<script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="getting-started.html">Getting started</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="analyses/index.html">Analysis examples</a>
+      <a href="plots.html">Plots</a>
+      <a href="function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="tips.html">Tips</a>
+      <a href="notes/index.html">Tips and notes</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="help.html">Help</a>
+      <a href="faq.html">FAQ</a>
+      <a href="features.html">Features</a>
+      <a href="compared-with-r.html">Compared with R</a>
+      <a href="match-r.html">How closely we match R</a>
+      <a href="verification.html">Verification</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="news.html">News</a>
+      <a href="#" aria-current="page">Updates</a>
+      <a href="credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-toc">
+  <main id="main" class="content">
+  <section id="updates-what-changed-in-the-python-version-by-date">
+<h1>Updates: what changed in the Python version, by date<a class="headerlink" href="#updates-what-changed-in-the-python-version-by-date" title="Link to this heading">¶</a></h1>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A dated record of what was added, fixed or checked in the Python version of <code>metafor</code>, in the data package and on this documentation site, newest first.
+Each entry is taken from the project’s notes for that day.
+Where an entry says that a result agrees with R, the claim was run again for this page in R <code>metafor</code> 5.3-4 and Python, and the measured difference is given in the entry and in the tables under “Checks run for this page”.
+The last section lists what is planned next.</p>
+<p>The reference throughout is R <code>metafor</code> 5.3-4. The history of the R package itself is in <a class="reference external" href="https://wviechtb.github.io/metafor/news/index.html">its own news file</a>.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
+</section>
+<section id="dated-entries">
+<h2>Dated entries<a class="headerlink" href="#dated-entries" title="Link to this heading">¶</a></h2>
+<section id="november-2026">
+<h3>30 November 2026<a class="headerlink" href="#november-2026" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Python.</strong> R’s own optimiser for the default fits. The algorithm behind R’s <code class="docutils literal notranslate"><span class="pre">nlminb()</span></code> is now part of the package. It is the default for multilevel and multivariate models (<code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> in R, <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> here) and for location-scale models (<code class="docutils literal notranslate"><span class="pre">rma</span></code> with <code class="docutils literal notranslate"><span class="pre">scale</span></code>), and <code class="docutils literal notranslate"><span class="pre">selmodel</span></code> accepts <code class="docutils literal notranslate"><span class="pre">optimizer</span> <span class="pre">=</span> <span class="pre">&quot;nlminb&quot;</span></code>. On 2,344 test problems (44 named cases and 2,300 random objective functions) the package returns the same parameters, objective value, iteration counts and messages as R’s <code class="docutils literal notranslate"><span class="pre">nlminb()</span></code> on arm64 macOS. Re-run for this page (checks 2, 3 and 5 below): the three-level model agrees with R to 3.1e-11 and the selection model to 1.6e-11. In the location-scale model the coefficients agree to 1.3e-10, but the standard errors of the scale coefficients differ from R by up to 1.5e-06 (see the table).</p></li>
+<li><p><strong>Python.</strong> Generalized linear mixed models (<code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> in R, <code class="docutils literal notranslate"><span class="pre">rma_glmm</span></code> here) moved closer to R: 216 of 336 comparison cases now agree with R on every reported quantity to a relative 1e-4 (136 on 26 November). These models use their own fitting code in Python, so small differences from R remain; one is measured below. Re-run for this page (check 4 below): largest difference from R 9.9e-06.</p></li>
+<li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">gosh</span></code> now works for Mantel-Haenszel fits of incidence rate ratios and differences (it agrees with R to 1e-10 on <code class="docutils literal notranslate"><span class="pre">dat.nielweise2008</span></code>), failed subset fits are reported and not hidden, and the histogram break rules “Scott” and “FD” are available.</p></li>
+<li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">cumul</span></code> and <code class="docutils literal notranslate"><span class="pre">leave1out</span></code>: confidence limits with 1 to 3 degrees of freedom now use a t quantile computed to full precision (the library value was off by up to 4e-11 in relative terms, enough to fail a strict comparison with R). Both functions also take the <code class="docutils literal notranslate"><span class="pre">time</span></code> argument.</p></li>
+<li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">vif</span></code> for <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> models with a known correlation matrix: refits were wrong when the row names of the matrix were not in the order of the factor levels. Fixed, with tests against R.</p></li>
+<li><p><strong>Data.</strong> The data package (<code class="docutils literal notranslate"><span class="pre">metadat</span></code>) holds all 114 datasets of R metadat 1.6-0. Every value was compared with a fresh export from R. Facts that a CSV file cannot carry are now kept as well: which factors are ordered, the per-row sample sizes attached to effect sizes, row names, and the names of the <code class="docutils literal notranslate"><span class="pre">digits</span></code> settings. Re-run for this page (check 6 below): 114 datasets counted in R and Python.</p></li>
+<li><p><strong>Python.</strong> New tests for hard <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> cases: a phylogenetic model with a nearly singular correlation matrix and a variance component at zero, and a three-outcome multivariate model with correlations near 1 and missing outcomes. The results agree with R 5.3-4 to about 1e-6 or better (the worst case recorded is a between-study variance in the unstructured model, at 1.1e-6 in relative terms).</p></li>
+<li><p><strong>Python.</strong> Results that had first been checked against R <code>metafor</code> 5.0-1 (fit statistics, helper functions, result containers, reporting text) were checked again with 5.3-4. No case differed between the two R versions, so every earlier comparison holds for 5.3-4.</p></li>
+<li><p><strong>Sites.</strong> 61 new pages modelled on the <code>metafor</code> project website, each with our own text, code and figures in R and Python: 19 analyses of published datasets, 7 plot pages, 32 tips and notes with their index, a help page and a list of frequently asked questions. A new page, “How closely we match R”, collects the measured differences. An independent check re-ran three analysis pages and found every number on them equal to the re-run value.</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>29 November 2026<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">subset</span></code> follows R’s rule (rows are numbered from 1) in all six model-fitting functions. New generic functions: <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code>, <code class="docutils literal notranslate"><span class="pre">aggregate</span></code>, <code class="docutils literal notranslate"><span class="pre">cbind</span></code>, <code class="docutils literal notranslate"><span class="pre">rbind</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code> and <code class="docutils literal notranslate"><span class="pre">simulate</span></code>. <code class="docutils literal notranslate"><span class="pre">vif</span></code> with simulation for <code class="docutils literal notranslate"><span class="pre">rma</span></code> fits, including location-scale models. Quantiles use R’s default definition (type 7) everywhere.</p></li>
+<li><p><strong>Python.</strong> Model formulas: for 18 test formulas, including nesting (<code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">a/b</span></code>) and interactions (<code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">(a</span> <span class="pre">+</span> <span class="pre">b)^2</span></code>), coefficient names, coefficients and the log-likelihood equal R.</p></li>
+<li><p><strong>Sites.</strong> Function pages follow the order of R’s help pages (arguments, details, value, references), with usage lines taken from the actual function signatures. New sections on this site: seven analysis examples, the function map, tips, the feature table and the argument-name cheat sheet. Three of the analyses were re-run in R 5.3-4 and all 356 R numbers on the pages matched.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>28 November 2026<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Python.</strong> Name settled: the Python package is <code class="docutils literal notranslate"><span class="pre">metafor</span></code>.</p></li>
+<li><p><strong>Python.</strong> The fit-statistic functions accept <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> fits.</p></li>
+<li><p><strong>Sites.</strong> First complete build of the documentation site, with one page per exported name (187) arranged in the 12 reference sections of the R package, followed by the pages “Base functions” and “Compared with R”.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>27 November 2026<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Python.</strong> The six work areas were merged into one package: effect sizes, transformations and reshaping; univariate models and their methods; plots; diagnostics, bias tests, robust variance estimation, profile likelihood, selection models and permutation tests; multilevel and multivariate models with <code class="docutils literal notranslate"><span class="pre">vcalc</span></code> and <code class="docutils literal notranslate"><span class="pre">matreg</span></code>; generalized linear mixed models, utilities and the dataset loader. At that point Python had 187 public names, tested against stored results of R <code>metafor</code> (pinned to version 5.3-4). For example, all 137 comparison cases for <code class="docutils literal notranslate"><span class="pre">rma.mh</span></code> and <code class="docutils literal notranslate"><span class="pre">rma.peto</span></code> and their methods matched R. Re-run for this page (check 1 below): largest difference from R 4.4e-16.</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>24 November 2026<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Python.</strong> First steps in the Python repository: demonstrations with the BCG vaccine data and a phylogenetic model, models for dependent effect sizes with test fixtures from R, odds ratio and risk difference examples, and a first tutorial site. Reference documentation with pairwise comparisons against R followed on 25 November.</p></li>
+</ul>
+</section>
+</section>
+<section id="checks-run-for-this-page">
+<h2>Checks run for this page<a class="headerlink" href="#checks-run-for-this-page" title="Link to this heading">¶</a></h2>
+<p>Five models and one count, run in R and Python on 30 November 2026.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-updates-1" id="tabs-updates-1-py" checked><label for="tabs-updates-1-py">Python</label><input type="radio" class="t-r" name="tabs-updates-1" id="tabs-updates-1-r"><label for="tabs-updates-1-r">R</label><div class="tabpanel p-py"><pre><code># Five quick checks that go with the dated entries: the same models in R and Python
+import metafor as mf
+
+# 1. Random-effects model, BCG vaccine trials (log risk ratios)
+bcg = mf.load_dataset(&quot;dat.bcg&quot;)
+dat = mf.escalc(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg).to_pandas()
+res = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;])
+
+# 2. Three-level model, school calendar data (effects within schools within districts)
+kon = mf.load_dataset(&quot;dat.konstantopoulos2011&quot;)
+mv = mf.rma_mv(kon[&quot;yi&quot;], kon[&quot;vi&quot;], random=&quot;~ 1 | district/school&quot;, data=kon)
+
+# 3. Location-scale model: latitude as a predictor of the amount of heterogeneity
+ls = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], scale=&quot;~ ablat&quot;, data=dat)
+
+# 4. Binomial-normal model on the 2x2 counts (unconditional model with fixed study effects)
+glmm = mf.rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg, model=&quot;UM.FS&quot;)
+
+# 5. Selection model: a step function with one cut point at a one-sided p value of 0.025
+sel = mf.selmodel(res, type=&quot;stepfun&quot;, alternative=&quot;less&quot;, steps=0.025)
+
+for fit in (res, mv, ls, glmm, sel):
+    print(fit)</code></pre></div><div class="tabpanel p-r"><pre><code># Five quick checks that go with the dated entries: the same models in R and Python
+library(metafor)
+
+# 1. Random-effects model, BCG vaccine trials (log risk ratios)
+dat &lt;- escalc(measure = &quot;RR&quot;, ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+res &lt;- rma(yi, vi, data = dat)
+
+# 2. Three-level model, school calendar data (effects within schools within districts)
+kon &lt;- dat.konstantopoulos2011
+mv &lt;- rma.mv(yi, vi, random = ~ 1 | district/school, data = kon)
+
+# 3. Location-scale model: latitude as a predictor of the amount of heterogeneity
+ls &lt;- rma(yi, vi, scale = ~ ablat, data = dat)
+
+# 4. Binomial-normal model on the 2x2 counts (unconditional model with fixed study effects)
+glmm &lt;- rma.glmm(measure = &quot;OR&quot;, ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg, model = &quot;UM.FS&quot;)
+
+# 5. Selection model: a step function with one cut point at a one-sided p value of 0.025
+sel &lt;- selmodel(res, type = &quot;stepfun&quot;, alternative = &quot;less&quot;, steps = 0.025)
+
+res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">updates.R</span></code>, <code class="docutils literal notranslate"><span class="pre">updates.py</span></code>) run these snippets and write the numbers to a results file.</p>
+<section id="random-effects-model-dat-bcg">
+<h3>1. Random-effects model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code><a class="headerlink" href="#random-effects-model-dat-bcg" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>1. Random-effects model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log risk ratio</p></td>
+<td><p>-0.714532</p></td>
+<td><p>-0.714532</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.179782</p></td>
+<td><p>0.179782</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2 (REML)</p></td>
+<td><p>0.313243</p></td>
+<td><p>0.313243</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="three-level-model-dat-konstantopoulos2011">
+<h3>2. Three-level model, <code class="docutils literal notranslate"><span class="pre">dat.konstantopoulos2011</span></code><a class="headerlink" href="#three-level-model-dat-konstantopoulos2011" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>2. Three-level model, <code class="docutils literal notranslate"><span class="pre">dat.konstantopoulos2011</span></code></p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled estimate</p></td>
+<td><p>0.184713</p></td>
+<td><p>0.184713</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0845559</p></td>
+<td><p>0.0845559</p></td>
+<td><p>1.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Variance between districts</p></td>
+<td><p>0.0650619</p></td>
+<td><p>0.0650619</p></td>
+<td><p>3.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Variance between schools within districts</p></td>
+<td><p>0.0327365</p></td>
+<td><p>0.0327365</p></td>
+<td><p>9.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Restricted log-likelihood</p></td>
+<td><p>-7.95872</p></td>
+<td><p>-7.95872</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="location-scale-model-dat-bcg">
+<h3>3. Location-scale model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code><a class="headerlink" href="#location-scale-model-dat-bcg" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>3. Location-scale model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log risk ratio</p></td>
+<td><p>-0.715638</p></td>
+<td><p>-0.715638</p></td>
+<td><p>2.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.179803</p></td>
+<td><p>0.179803</p></td>
+<td><p>9.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept</p></td>
+<td><p>-1.15359</p></td>
+<td><p>-1.15359</p></td>
+<td><p>1.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale coefficient of latitude</p></td>
+<td><p>-0.00021841</p></td>
+<td><p>-0.00021841</p></td>
+<td><p>4.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of the scale intercept</p></td>
+<td><p>2.371</p></td>
+<td><p>2.37099</p></td>
+<td><p>1.5e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error of the scale coefficient of latitude</p></td>
+<td><p>0.0701821</p></td>
+<td><p>0.0701821</p></td>
+<td><p>4.2e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="binomial-normal-model-dat-bcg">
+<h3>4. Binomial-normal model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code><a class="headerlink" href="#binomial-normal-model-dat-bcg" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>4. Binomial-normal model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log odds ratio</p></td>
+<td><p>-0.745013</p></td>
+<td><p>-0.745023</p></td>
+<td><p>9.9e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.175562</p></td>
+<td><p>0.175565</p></td>
+<td><p>2.8e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2 (ML)</p></td>
+<td><p>0.294894</p></td>
+<td><p>0.294903</p></td>
+<td><p>9.0e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-function-selection-model-dat-bcg">
+<h3>5. Step-function selection model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code><a class="headerlink" href="#step-function-selection-model-dat-bcg" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>5. Step-function selection model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Adjusted pooled log risk ratio</p></td>
+<td><p>-0.620562</p></td>
+<td><p>-0.620562</p></td>
+<td><p>1.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.261325</p></td>
+<td><p>0.261325</p></td>
+<td><p>1.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2 (ML)</p></td>
+<td><p>0.291245</p></td>
+<td><p>0.291245</p></td>
+<td><p>2.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Relative chance of selection for p above 0.025</p></td>
+<td><p>0.63553</p></td>
+<td><p>0.63553</p></td>
+<td><p>5.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of that value</p></td>
+<td><p>0.586619</p></td>
+<td><p>0.586619</p></td>
+<td><p>5.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Likelihood ratio statistic for selection</p></td>
+<td><p>0.242499</p></td>
+<td><p>0.242499</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value</p></td>
+<td><p>0.622407</p></td>
+<td><p>0.622407</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="datasets">
+<h3>6. Datasets<a class="headerlink" href="#datasets" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>6. Datasets</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of datasets in the data package</p></td>
+<td><p>114</p></td>
+<td><p>114</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="agreement-across-languages">
+<h3>Agreement across languages<a class="headerlink" href="#agreement-across-languages" title="Link to this heading">¶</a></h3>
+<p>The tables above set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 9.9e-06; 4 quantities differ by more than 1e-6: Standard error of the scale intercept (1.5e-06); Pooled log odds ratio (9.9e-06); Standard error (2.8e-06); tau^2 (ML) (9.0e-06). The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>Two groups of differences are larger than the tolerance, and both are known:</p>
+<ul class="simple">
+<li><p>Location-scale model: the estimates agree, but the standard errors of the scale coefficients come from a numerical second derivative of the likelihood, which magnifies rounding differences. In relative terms the Python values are within 6.3e-07 of R.</p></li>
+<li><p>Binomial-normal model: Python fits this model with its own code, while R relies on the lme4 package, so the estimates agree to within about five digits, not to machine precision.</p></li>
+</ul>
+</section>
+</section>
+<section id="what-is-next">
+<h2>What is next<a class="headerlink" href="#what-is-next" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Generalized linear mixed models: close the remaining differences from R (see the entry of 30 November and check 4 above).</p></li>
+<li><p>Location-scale models: bring the standard errors of the scale coefficients to the same accuracy as the estimates (check 3 above).</p></li>
+<li><p>Not yet available in Python when this entry was written: the step-function selection model with monotonic constraint (<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;stepcon&quot;</span></code>; Python stopped with a “not implemented” error, and R needs the additional package Rsolnp for it). Since then Python fits it with a translation of Rsolnp, and an independent reviewer compared it with R: the main fit agrees to about 1e-8 in the log-likelihood, while the test of tau^2 for <code class="docutils literal notranslate"><span class="pre">stepcon</span></code> is decided by rounding and can differ from R (see the Limitations page). The identity link for location-scale models (<code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code>), which Python still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by an independent reviewer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load_dataset</span></code> inside the Python package offers 110 of the 114 datasets; the other four load from the data package (see the Datasets page). One loader for all 114 is an open item.</p></li>
+<li><p>Releases: the package has not been published to a package registry yet. Before that, the licence terms of the Fortran optimisation routines behind R’s <code class="docutils literal notranslate"><span class="pre">nlminb()</span></code> have to be confirmed, since the translation mentioned in the entry of 30 November is based on them.</p></li>
+<li><p>More pages in the style of this one and of the 61 pages added on 30 November: worked analyses of selection models, location-scale models, cluster-robust inference, network meta-analysis, rare events, and phylogenetic and spatial models.</p></li>
+</ul>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Counts of matching comparison cases in the entries are quoted from the project’s notes of that day and were not all run again for this page. What was run again is in the tables above.</p></li>
+<li><p>Dates are local dates.</p></li>
+</ul>
+</section>
+<section id="source-of-the-idea">
+<h2>Source of the idea<a class="headerlink" href="#source-of-the-idea" title="Link to this heading">¶</a></h2>
+<p>Inspired by the update log and the to-do list of the <code>metafor</code> project website (https://www.metafor-project.org/doku.php/updates and <a class="reference external" href="https://www.metafor-project.org/doku.php/todo">https://www.metafor-project.org/doku.php/todo</a>); see the original for the R version. The entries here concern the Python version only, and the text and code are our own.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="limitations.html"><span class="pn-label">previous</span><span class="pn-title">Limitations and documented gaps</span></a><a class="pn-next" href="credits-and-links.html"><span class="pn-label">next</span><span class="pn-title">Credits, licences and further reading</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Updates: what changed in the Python version, by date</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#dated-entries">Dated entries</a><ul>
+<li><a class="reference internal" href="#november-2026">30 November 2026</a></li>
+<li><a class="reference internal" href="#id1">29 November 2026</a></li>
+<li><a class="reference internal" href="#id2">28 November 2026</a></li>
+<li><a class="reference internal" href="#id3">27 November 2026</a></li>
+<li><a class="reference internal" href="#id4">24 November 2026</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#checks-run-for-this-page">Checks run for this page</a><ul>
+<li><a class="reference internal" href="#random-effects-model-dat-bcg">1. Random-effects model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></a></li>
+<li><a class="reference internal" href="#three-level-model-dat-konstantopoulos2011">2. Three-level model, <code class="docutils literal notranslate"><span class="pre">dat.konstantopoulos2011</span></code></a></li>
+<li><a class="reference internal" href="#location-scale-model-dat-bcg">3. Location-scale model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></a></li>
+<li><a class="reference internal" href="#binomial-normal-model-dat-bcg">4. Binomial-normal model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></a></li>
+<li><a class="reference internal" href="#step-function-selection-model-dat-bcg">5. Step-function selection model, <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code></a></li>
+<li><a class="reference internal" href="#datasets">6. Datasets</a></li>
+<li><a class="reference internal" href="#agreement-across-languages">Agreement across languages</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-next">What is next</a></li>
+<li><a class="reference internal" href="#notes">Notes</a></li>
+<li><a class="reference internal" href="#source-of-the-idea">Source of the idea</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

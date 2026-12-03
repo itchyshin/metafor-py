@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Tips - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/tips.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-tips">
+<h1>Numbers checked against R: Tips<a class="headerlink" href="#numbers-checked-against-r-tips" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">R checks</a> / Tips</p><p>This page is for readers who want to see how closely the numbers of the <a class="reference internal" href="../tips.html"><span class="std std-doc">Tips</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python code and output. Each snippet below is shown in Python and in R, with the values from both.</p>
+<p><a class="reference internal" href="../tips.html"><span class="std std-doc">Back to the lesson: Tips</span></a></p>
+<p class="count-line" data-n="44" data-big="0" data-bad="0"><strong>Values listed on this page: 44</strong> (Python beside R, in the tables below). Largest difference 0; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>15 short tips for people who know R <code>metafor</code> or are meeting meta-analysis for the first time. Each snippet was run in R and Python (R <code>metafor</code> 5.3-4, Python <code>metafor</code>) and the numbers under it are the real results. Each snippet runs as it stands, in a fresh session, and prints the values listed in its table.</p>
+<section id="tip-1-name-columns-with-strings">
+<h2>Tip 1. Name columns with strings<a class="headerlink" href="#tip-1-name-columns-with-strings" title="Link to this heading">¶</a></h2>
+<p>In R you write bare column names, because the data argument is searched for them. Python has no such lookup, so you pass the name as a value: a string. You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as <code class="docutils literal notranslate"><span class="pre">ai</span></code>, <code class="docutils literal notranslate"><span class="pre">slab</span></code>, <code class="docutils literal notranslate"><span class="pre">mods</span></code> terms in a formula string or <code class="docutils literal notranslate"><span class="pre">cluster</span></code>. The values below are the effect size and variance of the first BCG study, and they agree with R.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-1" id="tabs-tip-1-py" checked><label for="tabs-tip-1-py">Python</label><input type="radio" class="t-r" name="tabs-tip-1" id="tabs-tip-1-r"><label for="tabs-tip-1-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+out = [dat[&quot;yi&quot;][0], dat[&quot;vi&quot;][0]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+c(dat$yi[1], dat$vi[1])</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Effect size (log risk ratio), first study</p></td>
+<td><p>-0.889311</p></td>
+<td><p>-0.889311</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance, first study</p></td>
+<td><p>0.325585</p></td>
+<td><p>0.325585</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-2-pick-the-effect-size-measure-before-the-model">
+<h2>Tip 2. Pick the effect size measure before the model<a class="headerlink" href="#tip-2-pick-the-effect-size-measure-before-the-model" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">measure</span></code> argument of <code class="docutils literal notranslate"><span class="pre">escalc</span></code> decides what every later number means, so choose it first and write it down. For two-group event counts the usual choices are the log risk ratio (<code class="docutils literal notranslate"><span class="pre">RR</span></code>), the log odds ratio (<code class="docutils literal notranslate"><span class="pre">OR</span></code>) and the risk difference (<code class="docutils literal notranslate"><span class="pre">RD</span></code>). Each one answers a slightly different question, and the pooled values below are on three different scales: the first two are log ratios, the third is a raw difference in proportions. Do not compare them directly; compare their direction and size relative to their own standard errors. Switching the measure is a one-word change, and <code class="docutils literal notranslate"><span class="pre">escalc</span></code> handles the zero-cell correction for you.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-2" id="tabs-tip-2-py" checked><label for="tabs-tip-2-py">Python</label><input type="radio" class="t-r" name="tabs-tip-2" id="tabs-tip-2-r"><label for="tabs-tip-2-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+bcg = mf.load_dataset(&quot;dat.bcg&quot;)
+out = [float(mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=mf.escalc(m, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg)).beta[0])
+       for m in [&quot;RR&quot;, &quot;OR&quot;, &quot;RD&quot;]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+sapply(c(&quot;RR&quot;, &quot;OR&quot;, &quot;RD&quot;), function(m)
+  coef(rma(yi, vi, data=escalc(measure=m, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg))))</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log risk ratio (RR)</p></td>
+<td><p>-0.714532</p></td>
+<td><p>-0.714532</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pooled log odds ratio (OR)</p></td>
+<td><p>-0.745178</p></td>
+<td><p>-0.745178</p></td>
+</tr>
+<tr class="row-even"><td><p>Pooled risk difference (RD)</p></td>
+<td><p>-0.0251735</p></td>
+<td><p>-0.0251735</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-3-compare-heterogeneity-estimators-then-keep-one">
+<h2>Tip 3. Compare heterogeneity estimators, then keep one<a class="headerlink" href="#tip-3-compare-heterogeneity-estimators-then-keep-one" title="Link to this heading">¶</a></h2>
+<p>The default estimator of the between-study variance is restricted maximum likelihood (<code class="docutils literal notranslate"><span class="pre">REML</span></code>), a sound general choice. Other estimators, such as DerSimonian-Laird (<code class="docutils literal notranslate"><span class="pre">DL</span></code>), Paule-Mandel (<code class="docutils literal notranslate"><span class="pre">PM</span></code>) or empirical Bayes (<code class="docutils literal notranslate"><span class="pre">EB</span></code>), give slightly different values of tau squared, and with few studies the differences can matter. A quick way to see how much your conclusion depends on the estimator is to refit with several and look at the spread. Decide on one estimator before you look at the results, report it, and treat the others as a sensitivity check. The values below are the tau squared estimates for the BCG data.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-3" id="tabs-tip-3-py" checked><label for="tabs-tip-3-py">Python</label><input type="radio" class="t-r" name="tabs-tip-3" id="tabs-tip-3-r"><label for="tabs-tip-3-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+out = [mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=m).tau2 for m in [&quot;DL&quot;, &quot;REML&quot;, &quot;ML&quot;, &quot;PM&quot;, &quot;EB&quot;, &quot;HE&quot;]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+sapply(c(&quot;DL&quot;, &quot;REML&quot;, &quot;ML&quot;, &quot;PM&quot;, &quot;EB&quot;, &quot;HE&quot;), function(m) rma(yi, vi, data=dat, method=m)$tau2)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tau squared, DL</p></td>
+<td><p>0.30876</p></td>
+<td><p>0.30876</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau squared, REML</p></td>
+<td><p>0.313243</p></td>
+<td><p>0.313243</p></td>
+</tr>
+<tr class="row-even"><td><p>tau squared, ML</p></td>
+<td><p>0.280028</p></td>
+<td><p>0.280028</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau squared, PM</p></td>
+<td><p>0.318094</p></td>
+<td><p>0.318094</p></td>
+</tr>
+<tr class="row-even"><td><p>tau squared, EB</p></td>
+<td><p>0.318069</p></td>
+<td><p>0.318069</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau squared, HE</p></td>
+<td><p>0.328564</p></td>
+<td><p>0.328564</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-4-write-moderators-as-a-formula-string">
+<h2>Tip 4. Write moderators as a formula string<a class="headerlink" href="#tip-4-write-moderators-as-a-formula-string" title="Link to this heading">¶</a></h2>
+<p>R takes a one-sided formula such as <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">ablat</span></code>. In Python you write the same formula inside quotation marks, and the package parses it, so <code class="docutils literal notranslate"><span class="pre">mods=&quot;~</span> <span class="pre">ablat</span> <span class="pre">+</span> <span class="pre">year&quot;</span></code> works as you would expect, including <code class="docutils literal notranslate"><span class="pre">factor()</span></code> and interactions. Keep the tilde. The coefficients come back in the order of the formula, with the intercept first, and the omnibus test of the moderators sits in <code class="docutils literal notranslate"><span class="pre">QMp</span></code>. The numbers below are the intercept, the slope for absolute latitude and the p-value of the moderator test; latitude clearly explains part of the heterogeneity in this data set.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-4" id="tabs-tip-4-py" checked><label for="tabs-tip-4-py">Python</label><input type="radio" class="t-r" name="tabs-tip-4" id="tabs-tip-4-r"><label for="tabs-tip-4-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ ablat&quot;, data=dat)
+out = list(res.beta) + [res.QMp]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, mods = ~ ablat, data=dat)
+c(coef(res), res$QMp)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept</p></td>
+<td><p>0.251464</p></td>
+<td><p>0.251464</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope for ablat</p></td>
+<td><p>-0.0291017</p></td>
+<td><p>-0.0291017</p></td>
+</tr>
+<tr class="row-even"><td><p>p-value of the moderator test</p></td>
+<td><p>5.24586e-05</p></td>
+<td><p>5.24586e-05</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-5-get-one-coefficient-per-group-with-factor-and-no-intercept">
+<h2>Tip 5. Get one coefficient per group with factor() and no intercept<a class="headerlink" href="#tip-5-get-one-coefficient-per-group-with-factor-and-no-intercept" title="Link to this heading">¶</a></h2>
+<p>A categorical moderator is coded as a factor inside the formula string. By default the first level becomes the reference and the other coefficients are differences from it. If you would rather read the estimate for each group directly, remove the intercept with <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">1</span></code> (in R, <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">factor(alloc)</span> <span class="pre">-</span> <span class="pre">1</span></code>). The three values below are then the pooled log risk ratios for the groups alternate, random and systematic allocation, in alphabetical order of the levels. Check the order of the levels before you label a table: it follows the sorted level names, not the order in which the groups first appear in your data.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-5" id="tabs-tip-5-py" checked><label for="tabs-tip-5-py">Python</label><input type="radio" class="t-r" name="tabs-tip-5" id="tabs-tip-5-r"><label for="tabs-tip-5-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+out = list(mf.rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ factor(alloc) - 1&quot;, data=dat).beta)
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+coef(rma(yi, vi, mods = ~ factor(alloc) - 1, data=dat))</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean for alternate allocation</p></td>
+<td><p>-0.517956</p></td>
+<td><p>-0.517956</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean for random allocation</p></td>
+<td><p>-0.965774</p></td>
+<td><p>-0.965774</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean for systematic allocation</p></td>
+<td><p>-0.428918</p></td>
+<td><p>-0.428918</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-6-subset-counts-from-1-like-r">
+<h2>Tip 6. subset= counts from 1, like R<a class="headerlink" href="#tip-6-subset-counts-from-1-like-r" title="Link to this heading">¶</a></h2>
+<p>Positions given to <code class="docutils literal notranslate"><span class="pre">subset</span></code> follow R, so the first study is number 1, not 0. This is a common trap for Python users, whose own lists start at 0. The snippet below fits the first five studies only. The count of studies and the pooled estimate show that studies 1 to 5 were used. If you mix <code class="docutils literal notranslate"><span class="pre">subset</span></code> with your own slicing, keep one convention in mind: inside <code>metafor</code> calls the numbering is R’s, outside it is the language’s. When in doubt, print <code class="docutils literal notranslate"><span class="pre">res.k</span></code> or the study labels of the fit to confirm which studies were used.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-6" id="tabs-tip-6-py" checked><label for="tabs-tip-6-py">Python</label><input type="radio" class="t-r" name="tabs-tip-6" id="tabs-tip-6-r"><label for="tabs-tip-6-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, subset=[1, 2, 3, 4, 5])
+out = [res.k, res.beta[0]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, data=dat, subset=1:5)
+c(res$k, coef(res))</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of studies used</p></td>
+<td><p>5</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pooled log risk ratio</p></td>
+<td><p>-1.05859</p></td>
+<td><p>-1.05859</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-7-missing-effect-sizes-are-dropped-and-you-are-told">
+<h2>Tip 7. Missing effect sizes are dropped, and you are told<a class="headerlink" href="#tip-7-missing-effect-sizes-are-dropped-and-you-are-told" title="Link to this heading">¶</a></h2>
+<p>When an effect size, a variance or a moderator is missing, the study is left out of the fit, as in R, and the number of studies that remain is reported in <code class="docutils literal notranslate"><span class="pre">k</span></code>. In Python use <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (or <code class="docutils literal notranslate"><span class="pre">None</span></code> in a column). A warning tells you that a study was omitted; read it, because silent loss of studies changes the weights. The snippet blanks the second study and refits. The count drops from 13 to 12 and the pooled estimate moves a little. If you need to see which studies were dropped, compare the study labels of the fit with those of your data.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-7" id="tabs-tip-7-py" checked><label for="tabs-tip-7-py">Python</label><input type="radio" class="t-r" name="tabs-tip-7" id="tabs-tip-7-r"><label for="tabs-tip-7-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+import numpy as np
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+yi = np.array(dat[&quot;yi&quot;], dtype=float); yi[1] = np.nan
+res = mf.rma(yi, dat[&quot;vi&quot;])
+out = [res.k, res.beta[0]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+yi &lt;- dat$yi; yi[2] &lt;- NA
+res &lt;- rma(yi, dat$vi)
+c(res$k, coef(res))</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of studies used</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pooled log risk ratio</p></td>
+<td><p>-0.654031</p></td>
+<td><p>-0.654031</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-8-use-test-knha-when-the-number-of-studies-is-small">
+<h2>Tip 8. Use test=”knha” when the number of studies is small<a class="headerlink" href="#tip-8-use-test-knha-when-the-number-of-studies-is-small" title="Link to this heading">¶</a></h2>
+<p>The default Wald test treats the estimated tau squared as if it were known, which makes confidence intervals too narrow when there are few studies. The Knapp-Hartung adjustment, requested with <code class="docutils literal notranslate"><span class="pre">test=&quot;knha&quot;</span></code>, uses a t distribution and a corrected standard error, and it is a good default for random-effects models with a modest number of studies. The interval below is wider than the default one. The argument is spelled the same in R and Python, so this is one of the easiest habits to carry over from R.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-8" id="tabs-tip-8-py" checked><label for="tabs-tip-8-py">Python</label><input type="radio" class="t-r" name="tabs-tip-8" id="tabs-tip-8-r"><label for="tabs-tip-8-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, test=&quot;knha&quot;)
+out = [res.ci_lb[0], res.ci_ub[0]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, data=dat, test=&quot;knha&quot;)
+c(res$ci.lb, res$ci.ub)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lower confidence limit</p></td>
+<td><p>-1.10844</p></td>
+<td><p>-1.10844</p></td>
+</tr>
+<tr class="row-odd"><td><p>Upper confidence limit</p></td>
+<td><p>-0.320621</p></td>
+<td><p>-0.320621</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-9-back-transform-with-transf-and-look-at-the-prediction-interval">
+<h2>Tip 9. Back-transform with transf and look at the prediction interval<a class="headerlink" href="#tip-9-back-transform-with-transf-and-look-at-the-prediction-interval" title="Link to this heading">¶</a></h2>
+<p>Pooled log ratios are hard to read, so ask <code class="docutils literal notranslate"><span class="pre">predict</span></code> to transform the results back with <code class="docutils literal notranslate"><span class="pre">transf</span></code>. In R you pass the function <code class="docutils literal notranslate"><span class="pre">exp</span></code>; in Python pass <code class="docutils literal notranslate"><span class="pre">numpy.exp</span></code>. The result holds the pooled estimate, its confidence interval and the prediction interval, which tells you where the effect of a new study might fall. The prediction interval is usually much wider than the confidence interval when studies are heterogeneous, and reporting both gives readers a fair picture. The values below are the risk ratio, its confidence limits and its prediction limits.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-9" id="tabs-tip-9-py" checked><label for="tabs-tip-9-py">Python</label><input type="radio" class="t-r" name="tabs-tip-9" id="tabs-tip-9-r"><label for="tabs-tip-9-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+import numpy as np
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat)
+p = mf.predict(res, transf=np.exp)
+out = [p.pred[0], p.ci_lb[0], p.ci_ub[0], p.pi_lb[0], p.pi_ub[0]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, data=dat)
+p &lt;- predict(res, transf=exp)
+c(p$pred, p$ci.lb, p$ci.ub, p$pi.lb, p$pi.ub)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled risk ratio</p></td>
+<td><p>0.489421</p></td>
+<td><p>0.489421</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lower confidence limit</p></td>
+<td><p>0.344074</p></td>
+<td><p>0.344074</p></td>
+</tr>
+<tr class="row-even"><td><p>Upper confidence limit</p></td>
+<td><p>0.696166</p></td>
+<td><p>0.696166</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lower prediction limit</p></td>
+<td><p>0.154634</p></td>
+<td><p>0.154634</p></td>
+</tr>
+<tr class="row-even"><td><p>Upper prediction limit</p></td>
+<td><p>1.54903</p></td>
+<td><p>1.54903</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-10-draw-a-forest-plot-with-matplotlib-and-save-it">
+<h2>Tip 10. Draw a forest plot with matplotlib and save it<a class="headerlink" href="#tip-10-draw-a-forest-plot-with-matplotlib-and-save-it" title="Link to this heading">¶</a></h2>
+<p>Plot functions keep their R names and return the layout they used. In Python <code class="docutils literal notranslate"><span class="pre">forest</span></code> draws with matplotlib on the current figure, so you save it the usual way with <code class="docutils literal notranslate"><span class="pre">plt.savefig</span></code>; on a server without a display, select the <code class="docutils literal notranslate"><span class="pre">Agg</span></code> backend first. The numbers below are that layout: the number of rows and the left and right limits of the x axis. They agree with R, and the plot itself is the part to inspect by eye.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-10" id="tabs-tip-10-py" checked><label for="tabs-tip-10-py">Python</label><input type="radio" class="t-r" name="tabs-tip-10" id="tabs-tip-10-r"><label for="tabs-tip-10-r">R</label><div class="tabpanel p-py"><pre><code>import matplotlib.pyplot as plt
+import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat)
+lay = mf.forest(res)
+plt.savefig(&quot;forest.png&quot;)
+out = [len(lay[&quot;rows&quot;]), lay[&quot;xlim&quot;][0], lay[&quot;xlim&quot;][1]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, data=dat)
+png(&quot;forest.png&quot;); lay &lt;- forest(res); invisible(dev.off())
+c(length(lay$rows), lay$xlim)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of rows drawn</p></td>
+<td><p>13</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-odd"><td><p>Left limit of the x axis</p></td>
+<td><p>-4.85</p></td>
+<td><p>-4.85</p></td>
+</tr>
+<tr class="row-even"><td><p>Right limit of the x axis</p></td>
+<td><p>4.12</p></td>
+<td><p>4.12</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-11-switch-the-optimiser-when-a-multilevel-model-does-not-converge">
+<h2>Tip 11. Switch the optimiser when a multilevel model does not converge<a class="headerlink" href="#tip-11-switch-the-optimiser-when-a-multilevel-model-does-not-converge" title="Link to this heading">¶</a></h2>
+<p>Multilevel models fitted with <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> maximise a likelihood with a numerical optimiser. If a fit warns about convergence, or you want a check on the answer, pass a different optimiser through <code class="docutils literal notranslate"><span class="pre">control</span></code>. In R this is a list and in Python a dictionary. A well-behaved model gives the same variance components with any sound optimiser, and the two pairs below agree to several digits. If two optimisers disagree, suspect an over-parameterised random-effects structure rather than the software, and simplify the model. For independent estimates with a single random effect, <code class="docutils literal notranslate"><span class="pre">rma_uni</span></code> is the simpler choice.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-11" id="tabs-tip-11-py" checked><label for="tabs-tip-11-py">Python</label><input type="radio" class="t-r" name="tabs-tip-11" id="tabs-tip-11-r"><label for="tabs-tip-11-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+d = mf.load_dataset(&quot;dat.konstantopoulos2011&quot;)
+def m(**kw): return list(mf.rma_mv(&quot;yi&quot;, &quot;vi&quot;, random=&quot;~ 1 | district/school&quot;, data=d, **kw).sigma2)
+out = m(control=dict(optimizer=&quot;nlminb&quot;)) + m(control=dict(optimizer=&quot;optim&quot;, optmethod=&quot;BFGS&quot;))
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+m &lt;- function(...) rma.mv(yi, vi, random = ~ 1 | district/school, data=dat.konstantopoulos2011, ...)$sigma2
+c(m(control=list(optimizer=&quot;nlminb&quot;)), m(control=list(optimizer=&quot;optim&quot;, optmethod=&quot;BFGS&quot;)))</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>District variance, nlminb</p></td>
+<td><p>0.0650619</p></td>
+<td><p>0.0650619</p></td>
+</tr>
+<tr class="row-odd"><td><p>School variance, nlminb</p></td>
+<td><p>0.0327365</p></td>
+<td><p>0.0327365</p></td>
+</tr>
+<tr class="row-even"><td><p>District variance, BFGS</p></td>
+<td><p>0.0650619</p></td>
+<td><p>0.0650619</p></td>
+</tr>
+<tr class="row-odd"><td><p>School variance, BFGS</p></td>
+<td><p>0.0327365</p></td>
+<td><p>0.0327365</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 6e-09.</p>
+</section>
+<section id="tip-12-add-cluster-robust-standard-errors-to-a-multilevel-model">
+<h2>Tip 12. Add cluster-robust standard errors to a multilevel model<a class="headerlink" href="#tip-12-add-cluster-robust-standard-errors-to-a-multilevel-model" title="Link to this heading">¶</a></h2>
+<p>When the same district or lab contributes several effect sizes, errors within a cluster are not independent. A multilevel model addresses this through its random effects, and <code class="docutils literal notranslate"><span class="pre">robust</span></code> adds a second safeguard: standard errors that stay valid even if the variance model is only roughly right. Pass the cluster identifier as a vector: the column of your data, such as <code class="docutils literal notranslate"><span class="pre">dat$district</span></code> in R and <code class="docutils literal notranslate"><span class="pre">d[&quot;district&quot;]</span></code> in Python. The call returns a new object, so keep the original fit if you still need it. The value below is the robust standard error of the overall effect in the district-and-school model.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-12" id="tabs-tip-12-py" checked><label for="tabs-tip-12-py">Python</label><input type="radio" class="t-r" name="tabs-tip-12" id="tabs-tip-12-r"><label for="tabs-tip-12-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+d = mf.load_dataset(&quot;dat.konstantopoulos2011&quot;)
+res = mf.rma_mv(&quot;yi&quot;, &quot;vi&quot;, random=&quot;~ 1 | district/school&quot;, data=d)
+out = list(mf.robust(res, cluster=d[&quot;district&quot;]).se)
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- dat.konstantopoulos2011
+res &lt;- rma.mv(yi, vi, random = ~ 1 | district/school, data=dat)
+robust(res, cluster=dat$district)$se</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cluster-robust standard error of the intercept</p></td>
+<td><p>0.0845022</p></td>
+<td><p>0.0845022</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 6e-11.</p>
+</section>
+<section id="tip-13-move-an-r-script-over-line-by-line">
+<h2>Tip 13. Move an R script over line by line<a class="headerlink" href="#tip-13-move-an-r-script-over-line-by-line" title="Link to this heading">¶</a></h2>
+<p>Most of a typical R script translates with three rules: dots in names become underscores (<code class="docutils literal notranslate"><span class="pre">rma.uni</span></code> becomes <code class="docutils literal notranslate"><span class="pre">rma_uni</span></code>), <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, <code class="docutils literal notranslate"><span class="pre">FALSE</span></code> and <code class="docutils literal notranslate"><span class="pre">NULL</span></code> become the language’s own values, and columns are named with a string. The call below uses a method, a Knapp-Hartung test and a 90 percent confidence level, and each argument keeps its name. Fit the model in R and in your language, and compare tau squared, I squared and the interval before you trust the rest of the script. The numbers should agree to many digits. If a call fails or differs, check the cheat sheet in this section and then report the case.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-13" id="tabs-tip-13-py" checked><label for="tabs-tip-13-py">Python</label><input type="radio" class="t-r" name="tabs-tip-13" id="tabs-tip-13-r"><label for="tabs-tip-13-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma_uni(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;DL&quot;, test=&quot;knha&quot;, level=90)
+out = [res.tau2, res.I2, res.ci_lb[0], res.ci_ub[0]]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma.uni(yi, vi, data=dat, method=&quot;DL&quot;, test=&quot;knha&quot;, level=90)
+c(res$tau2, res$I2, res$ci.lb, res$ci.ub)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tau squared</p></td>
+<td><p>0.30876</p></td>
+<td><p>0.30876</p></td>
+</tr>
+<tr class="row-odd"><td><p>I squared (%)</p></td>
+<td><p>92.1173</p></td>
+<td><p>92.1173</p></td>
+</tr>
+<tr class="row-even"><td><p>Lower 90% confidence limit</p></td>
+<td><p>-1.03617</p></td>
+<td><p>-1.03617</p></td>
+</tr>
+<tr class="row-odd"><td><p>Upper 90% confidence limit</p></td>
+<td><p>-0.392064</p></td>
+<td><p>-0.392064</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-14-test-funnel-asymmetry-and-fill-the-funnel">
+<h2>Tip 14. Test funnel asymmetry and fill the funnel<a class="headerlink" href="#tip-14-test-funnel-asymmetry-and-fill-the-funnel" title="Link to this heading">¶</a></h2>
+<p>Two quick checks for small-study effects need only a fitted model. <code class="docutils literal notranslate"><span class="pre">regtest</span></code> runs a regression test for funnel plot asymmetry, and <code class="docutils literal notranslate"><span class="pre">trimfill</span></code> estimates how many studies might be missing on one side and adds them. Neither proves publication bias: asymmetry has other causes, such as real differences between small and large studies. Treat the output as a prompt to look harder. The values below are the p-value of the regression test and the number of studies that trim-and-fill adds. For the BCG data the test shows no clear asymmetry.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-14" id="tabs-tip-14-py" checked><label for="tabs-tip-14-py">Python</label><input type="radio" class="t-r" name="tabs-tip-14" id="tabs-tip-14-r"><label for="tabs-tip-14-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat)
+out = [mf.regtest(res).pval, mf.trimfill(res).k0]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, data=dat)
+c(regtest(res)$pval, trimfill(res)$k0)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>p-value of the regression test</p></td>
+<td><p>0.421785</p></td>
+<td><p>0.421785</p></td>
+</tr>
+<tr class="row-odd"><td><p>Studies added by trim and fill</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="tip-15-check-that-no-single-study-drives-the-result">
+<h2>Tip 15. Check that no single study drives the result<a class="headerlink" href="#tip-15-check-that-no-single-study-drives-the-result" title="Link to this heading">¶</a></h2>
+<p>A leave-one-out analysis refits the model once for each study, leaving that study out, and shows how far the pooled estimate moves. If the range is narrow, no single study dominates. If one study shifts the estimate a lot, look at it closely before you decide how to report the result. The call needs only the fitted model. The two numbers below are the smallest and largest pooled log risk ratio across the thirteen refits. Combine this with <code class="docutils literal notranslate"><span class="pre">influence</span></code>, which returns standard diagnostics such as Cook’s distance, when a study looks suspicious.</p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-tip-15" id="tabs-tip-15-py" checked><label for="tabs-tip-15-py">Python</label><input type="radio" class="t-r" name="tabs-tip-15" id="tabs-tip-15-r"><label for="tabs-tip-15-r">R</label><div class="tabpanel p-py"><pre><code>import metafor as mf
+dat = mf.escalc(&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=mf.load_dataset(&quot;dat.bcg&quot;))
+res = mf.rma(&quot;yi&quot;, &quot;vi&quot;, data=dat)
+est = list(mf.leave1out(res)[&quot;estimate&quot;])
+out = [min(est), max(est)]
+print(*out)</code></pre></div><div class="tabpanel p-r"><pre><code>library(metafor)
+dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+res &lt;- rma(yi, vi, data=dat)
+range(leave1out(res)$estimate)</code></pre></div></div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Smallest leave-one-out estimate</p></td>
+<td><p>-0.794768</p></td>
+<td><p>-0.794768</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest leave-one-out estimate</p></td>
+<td><p>-0.628409</p></td>
+<td><p>-0.628409</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest absolute difference from R: 0.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="recipes.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Frequently needed recipes</span></a><a class="pn-next" href="analyses/berkey1995.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Random-effects meta-regression of the BCG vaccine trials</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Tips</a><ul>
+<li><a class="reference internal" href="#tip-1-name-columns-with-strings">Tip 1. Name columns with strings</a></li>
+<li><a class="reference internal" href="#tip-2-pick-the-effect-size-measure-before-the-model">Tip 2. Pick the effect size measure before the model</a></li>
+<li><a class="reference internal" href="#tip-3-compare-heterogeneity-estimators-then-keep-one">Tip 3. Compare heterogeneity estimators, then keep one</a></li>
+<li><a class="reference internal" href="#tip-4-write-moderators-as-a-formula-string">Tip 4. Write moderators as a formula string</a></li>
+<li><a class="reference internal" href="#tip-5-get-one-coefficient-per-group-with-factor-and-no-intercept">Tip 5. Get one coefficient per group with factor() and no intercept</a></li>
+<li><a class="reference internal" href="#tip-6-subset-counts-from-1-like-r">Tip 6. subset= counts from 1, like R</a></li>
+<li><a class="reference internal" href="#tip-7-missing-effect-sizes-are-dropped-and-you-are-told">Tip 7. Missing effect sizes are dropped, and you are told</a></li>
+<li><a class="reference internal" href="#tip-8-use-test-knha-when-the-number-of-studies-is-small">Tip 8. Use test=”knha” when the number of studies is small</a></li>
+<li><a class="reference internal" href="#tip-9-back-transform-with-transf-and-look-at-the-prediction-interval">Tip 9. Back-transform with transf and look at the prediction interval</a></li>
+<li><a class="reference internal" href="#tip-10-draw-a-forest-plot-with-matplotlib-and-save-it">Tip 10. Draw a forest plot with matplotlib and save it</a></li>
+<li><a class="reference internal" href="#tip-11-switch-the-optimiser-when-a-multilevel-model-does-not-converge">Tip 11. Switch the optimiser when a multilevel model does not converge</a></li>
+<li><a class="reference internal" href="#tip-12-add-cluster-robust-standard-errors-to-a-multilevel-model">Tip 12. Add cluster-robust standard errors to a multilevel model</a></li>
+<li><a class="reference internal" href="#tip-13-move-an-r-script-over-line-by-line">Tip 13. Move an R script over line by line</a></li>
+<li><a class="reference internal" href="#tip-14-test-funnel-asymmetry-and-fill-the-funnel">Tip 14. Test funnel asymmetry and fill the funnel</a></li>
+<li><a class="reference internal" href="#tip-15-check-that-no-single-study-drives-the-result">Tip 15. Check that no single study drives the result</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

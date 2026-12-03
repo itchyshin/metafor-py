@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fsn - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/topics/fsn.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../index.html" aria-current="page">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="../index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="../escalc.html"><code>escalc</code></a></li>
+          <li><a href="../conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="../conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="../conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="../rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="../vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="../rma.html"><code>rma</code></a></li>
+          <li><a href="../rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="../rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="../rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="../rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="../rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="../forest.html"><code>forest</code></a></li>
+          <li><a href="../funnel.html"><code>funnel</code></a></li>
+          <li><a href="../radial.html"><code>radial</code></a></li>
+          <li><a href="../labbe.html"><code>labbe</code></a></li>
+          <li><a href="../baujat.html"><code>baujat</code></a></li>
+          <li><a href="../llplot.html"><code>llplot</code></a></li>
+          <li><a href="../qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="../regplot.html"><code>regplot</code></a></li>
+          <li><a href="../addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="../gosh.html"><code>gosh</code></a></li>
+          <li><a href="../plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="../plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="../plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="../plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="../plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="../profile.html"><code>profile</code></a></li>
+          <li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="../plot.html"><code>plot</code></a></li>
+          <li><a href="../points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="../selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="../trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="../regtest.html"><code>regtest</code></a></li>
+          <li><a href="../ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="../fsn.html"><code>fsn</code></a></li>
+          <li><a href="../tes.html"><code>tes</code></a></li>
+          <li><a href="../hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="../anova.html"><code>anova</code></a></li>
+          <li><a href="../blup.html"><code>blup</code></a></li>
+          <li><a href="../confint.html"><code>confint</code></a></li>
+          <li><a href="../fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="../predict.html"><code>predict</code></a></li>
+          <li><a href="../ranef.html"><code>ranef</code></a></li>
+          <li><a href="../robust.html"><code>robust</code></a></li>
+          <li><a href="../permutest.html"><code>permutest</code></a></li>
+          <li><a href="../df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="../nobs.html"><code>nobs</code></a></li>
+          <li><a href="../fitted.html"><code>fitted</code></a></li>
+          <li><a href="../deviance.html"><code>deviance</code></a></li>
+          <li><a href="../cumul.html"><code>cumul</code></a></li>
+          <li><a href="../hettest.html"><code>hettest</code></a></li>
+          <li><a href="../permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="../update.html"><code>update</code></a></li>
+          <li><a href="../simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="../cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="../hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="../influence.html"><code>influence</code></a></li>
+          <li><a href="../leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="../rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="../rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="../weights.html"><code>weights</code></a></li>
+          <li><a href="../residuals.html"><code>residuals</code></a></li>
+          <li><a href="../dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="../vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="../summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="../print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="../format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="../summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="../vcov.html"><code>vcov</code></a></li>
+          <li><a href="../coef.html"><code>coef</code></a></li>
+          <li><a href="../logLik.html"><code>logLik</code></a></li>
+          <li><a href="../AIC.html"><code>AIC</code></a></li>
+          <li><a href="../BIC.html"><code>BIC</code></a></li>
+          <li><a href="../model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="../se.html"><code>se</code></a></li>
+          <li><a href="../sigma.html"><code>sigma</code></a></li>
+          <li><a href="../formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="../aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="../fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="../fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="../fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="../fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="../replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="../dfround.html"><code>dfround</code></a></li>
+          <li><a href="../to_long.html"><code>to_long</code></a></li>
+          <li><a href="../to_table.html"><code>to_table</code></a></li>
+          <li><a href="../to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="../blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="../bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="../matreg.html"><code>matreg</code></a></li>
+          <li><a href="../getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="../setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="../emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="../reporter.html"><code>reporter</code></a></li>
+          <li><a href="../contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="../pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="../vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="../cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="../deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="../aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="../head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="../as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="../as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="../head.html"><code>head</code></a></li>
+          <li><a href="../tail.html"><code>tail</code></a></li>
+          <li><a href="../cbind.html"><code>cbind</code></a></li>
+          <li><a href="../rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="../NA.html"><code>NA</code></a></li>
+          <li><a href="../IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="../new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="../default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="../copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="../escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="../register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="../unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="../get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="../space_on.html"><code>space_on</code></a></li>
+          <li><a href="../reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="../load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="../list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="../load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="../list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="../dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="../vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="../coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="../vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="../render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="../print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="../se_default.html"><code>se_default</code></a></li>
+          <li><a href="../se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="../formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="../update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="../simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="../update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="../deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="../fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="../rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="../set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="../head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="../vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="../subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="../format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="../format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="../print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="../summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="../format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="../format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="../print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="../confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="../predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="../render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="../render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="../abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="../ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="../weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="../residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="../anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="../render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="../render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="../render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="../render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="../render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="../render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="../render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="../render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="../render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="../render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="../render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="../render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="../render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="../format_real.html"><code>format_real</code></a></li>
+          <li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="../plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="../plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="../points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="../plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="../plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="../qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="../qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="../model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="../Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="../AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="../NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="../RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="../RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="../RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="../RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="../RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="../Factor.html"><code>Factor</code></a></li>
+          <li><a href="../RArray.html"><code>RArray</code></a></li>
+          <li><a href="../RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="../RList.html"><code>RList</code></a></li>
+          <li><a href="../RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="../RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="../RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="../RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="../ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="../NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="../RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="../RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="../Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="../EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="../MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="../DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="../RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="../SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="../ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="../PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="../ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="../SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="fsn">
+<h1><code class="docutils literal notranslate"><span class="pre">fsn</span></code><a class="headerlink" href="#fsn" title="Link to this heading">¶</a></h1>
+<p class="rd-title">Fail-Safe N Analysis (File Drawer Analysis)</p><p class="small">R help page <a href="fsn.html"><code>fsn</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/fsn.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>fsn</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../fsn.html"><code>fsn</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class BiasResult (kind &quot;fsn&quot;) with attribute access (for example res.fsnum). Some components may be nan if they are not applicable to the chosen method. The results are formatted with render_fsn() and printed with print().</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>tau2_fsn</code></td><td><code>tau2.fsn</code></td><td>the estimated amount of heterogeneity when combining the observed studies with those in the file drawer.</td></tr><tr><td><code>pval_fsn</code></td><td><code>pval.fsn</code></td><td>the p-value when combining the observed studies with those in the file drawer.</td></tr></tbody></table></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to compute the fail-safe N (also called a file drawer analysis).</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fsn</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">vi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sei</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">exact</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a vector with the effect size estimates or a fitted model (from rma() or rma_uni()).</td></tr><tr data-args="vi" data-r="vi"><td><code>vi</code></td><td><code>vi</code></td><td><code>None</code></td><td>vector with the corresponding sampling variances. Ignored if x is a fitted model.</td></tr><tr data-args="sei" data-r="sei"><td><code>sei</code></td><td><code>sei</code></td><td><code>None</code></td><td>vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> optional (logical or numeric) vector to specify the subset of studies that should be used for the calculation. Ignored if x is a fitted model.<br><span class="small">Python: Not available in Python yet; subset the vectors before passing them.</span></td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> optional data frame containing the variables given to the arguments above.<br><span class="small">Python: Not available in Python yet; pass the columns themselves (for example fsn(dat[&quot;yi&quot;], dat[&quot;vi&quot;])).</span></td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>None</code></td><td>optional string to specify the type of method to use for the calculation of the fail-safe N. Possible options are &quot;Rosenthal&quot; (the default when x is a vector with estimates), &quot;Orwin&quot;, &quot;Rosenberg&quot;, or &quot;General&quot; (the default when x is a fitted model). Can be abbreviated. See Details.<br><span class="small">Python: &quot;Binomial&quot; is also accepted.</span></td></tr><tr data-args="alpha" data-r="alpha"><td><code>alpha</code></td><td><code>alpha</code></td><td><code>0.05</code></td><td>target alpha level for the Rosenthal, Rosenberg, and General methods (the default is 0.05).</td></tr><tr data-args="target" data-r="target"><td><code>target</code></td><td><code>target</code></td><td><code>None</code></td><td>target pooled estimate for the Orwin and General methods.</td></tr><tr data-args="method" data-r="method"><td><code>method</code></td><td><code>method</code></td><td><code>None</code></td><td>optional string to specify the model fitting method for type=&quot;General&quot; (if unspecified, either &quot;REML&quot; by default or the method that was used in fitting the model). See rma_uni for options.</td></tr><tr data-args="exact" data-r="exact"><td><code>exact</code></td><td><code>exact</code></td><td><code>False</code></td><td>logical to specify whether the general method should be based on exact (but slower) or approximate (but faster) calculations.</td></tr><tr data-args="verbose" data-r="verbose"><td><code>verbose</code></td><td><code>verbose</code></td><td><code>False</code></td><td>logical to specify whether output should be generated on the progress of the calculations for type=&quot;General&quot; (the default is False).</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: The recognised extra arguments are listed next.</span><br><span class="small">Python: also accepted here: <code>pool</code> (How p-values are combined for the Rosenthal method: &quot;stouffer&quot; (default) or &quot;fisher&quot;.); <code>mumiss</code> (Average effect of the studies assumed to be in the file drawer (default 0, i.e. null results).); <code>maxint</code> (Upper bound on the reported fail-safe N.); <code>tol</code> (Tolerance of the root search used by the iterative methods.); <code>maxiter</code> (Maximum number of iterations of the root search.); <code>interval</code> (Search interval of the root search (default (0, 50k)).); <code>tau2</code> (Fix the amount of heterogeneity for type=&quot;General&quot;.); <code>test</code> (Test used for type=&quot;General&quot; (for example &quot;z&quot; or &quot;t&quot;).); <code>weighted</code> (Switch inverse-variance weighting on or off (Orwin and General methods).)</span></td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>The function can be used to calculate the &#x27;fail-safe N&#x27;, that is, the minimum number of studies averaging null results that would have to be added to a given set of $k$ studies to change the conclusion of a meta-analysis. If this number is small (in relation to the actual number of studies), then this indicates that the results based on the observed studies are not robust to publication bias (of the form assumed by the method, that is, where a set of studies averaging null results is missing). The method is also called a &#x27;file drawer analysis&#x27; as it assumes that there is a set of studies averaging null results hiding in file drawers, which can overturn the findings from a meta-analysis. There are various types of methods that are all based on the same principle, which are described in more detail further below. Note that the fail-safe N is not an estimate of the number of missing studies, only how many studies must be hiding in file drawers for the findings to be overturned.</p><p>Via argument x, one can either pass a vector with the effect size estimates to the function (and then the corresponding sampling variances via vi or the standard errors via sei) or a fitted model. When passing a model object to argument x, the model must be a model without moderators (i.e., either an equal- or a random-effects model).</p><h3 class="rd-sub">Rosenthal Method</h3><p>The Rosenthal method (type=&quot;Rosenthal&quot;) calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the (one-tailed) combined significance level (i.e., p-value) to a particular alpha level, which can be specified via the alpha argument (0.05 by default). The calculation is based on Stouffer&#x27;s method for combining p-values and is described in Rosenthal (1979). Note that the method is primarily of interest for historical reasons, but the other methods described below are more closely aligned with the way meta-analyses are typically conducted in practice.</p><h3 class="rd-sub">Orwin Method</h3><p>The Orwin method (type=&quot;Orwin&quot;) calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the pooled estimate to a target value (as specified via the target argument). The method is described in Orwin (1983). When vi (or sei) is not specified, the method is based on the unweighted average of the estimates; otherwise, the method uses the inverse-variance weighted average. If the target argument is not specified, then the target value will be equal to the (unweighted) average of the estimates divided by 2 (which is entirely arbitrary and will always lead to a fail-safe N number that is equal to $k$). One should really set target to a value that reflects a pooled estimate that would be considered to be practically irrelevant. Note that if target has the opposite sign as the actually observed average, then its sign is automatically flipped.</p><h3 class="rd-sub">Rosenberg Method</h3><p>The Rosenberg method (type=&quot;Rosenberg&quot;) calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the significance level (i.e., p-value) of the pooled estimate (as estimated based on an equal-effects model) to a particular alpha level, which can be specified via the alpha argument (0.05 by default). The method is described in Rosenberg (2005). Note that the p-value is calculated based on a standard normal distribution (instead of a t-distribution, as suggested by Rosenberg, 2005), but the difference is typically negligible.</p><h3 class="rd-sub">General Method</h3><p>This method is a generalization of the methods by Orwin and Rosenberg (see Viechtbauer, 2024). By default (i.e., when target is not specified), it calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the significance level (i.e., p-value) of the pooled estimate (as estimated based on a chosen model) to a particular alpha level, which can be specified via the alpha argument (0.05 by default). The type of model that is used in the calculation is chosen via the method argument. If this is unspecified, then a random-effects model is automatically used (using method=&quot;REML&quot;) or the method that was used in fitting the model (see rma_uni for options). Therefore, when setting method=&quot;EE&quot;, then an equal-effects model is used, which yields (essentially) identical results as Rosenberg&#x27;s method.</p><p>If target is specified, then the method calculates the minimum number of studies averaging null results that would have to be added to a given set of studies to reduce the pooled estimate (as estimated based on a chosen model) to a target value (as specified via the target argument). As described above, the type of model that is used in the calculation is chosen via the method argument. When setting method=&quot;EE&quot;, then an equal-effects model is used, which yields (essentially) identical results as Orwin&#x27;s method with inverse-variance weights.</p><p>The method uses an iterative algorithm for calculating the fail-safe N, which can be computationally expensive especially when N is large. By default, the method uses approximate (but faster) calculations, but when setting exact=True, the method uses exact (but slower) calculations. The difference between the two is typically negligible. If N is larger than $10^7$, then the calculated number is given as &gt;1e+07.</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>An object of class <code>&quot;fsn&quot;</code>. The object is a list containing the following components (some of which may be <code>NA</code> if they are not applicable to the chosen method):</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>type</code></td><td>the type of method used.</td></tr><tr><td><code>fsnum</code></td><td><code>fsnum</code></td><td>the calculated fail-safe N.</td></tr><tr><td><code>est</code></td><td><code>est</code></td><td>the pooled estimate based on the observed studies (also available as meanes).</td></tr><tr><td><code>tau2</code></td><td><code>tau2</code></td><td>the estimated amount of heterogeneity based on the observed studies.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>the p-value of the observed results.</td></tr><tr><td><code>alpha</code></td><td><code>alpha</code></td><td>the specified target alpha level.</td></tr><tr><td><code>target</code></td><td><code>target</code></td><td>the target pooled estimate.</td></tr><tr><td><code>est_fsn</code></td><td><code>est.fsn</code></td><td>the pooled estimate when combining the observed studies with those in the file drawer.</td></tr><tr><td><code>tau2</code></td><td><code>tau2</code></td><td>the estimated amount of heterogeneity when combining the observed studies with those in the file drawer.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>the p-value when combining the observed studies with those in the file drawer.</td></tr><tr><td><code>method, ub_sign, digits</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table><p>The results are formatted and printed with the <code>print</code> function.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>If the significance level of the pooled estimate is already above the specified alpha level or if the pooled estimate is already below the target value for the given set of studies, then the fail-safe N value is zero.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Rosenthal, R. (1979). The &quot;file drawer problem&quot; and tolerance for null results. Psychological Bulletin, 86(3), 638-641. <a href="https://doi.org/10.1037/0033-2909.86.3.638">https://doi.org/10.1037/0033-2909.86.3.638</a></li><li>Orwin, R. G. (1983). A fail-safe N for effect size in meta-analysis. Journal of Educational Statistics, 8(2), 157-159. <a href="https://doi.org/10.3102/10769986008002157">https://doi.org/10.3102/10769986008002157</a></li><li>Rosenberg, M. S. (2005). The file-drawer problem revisited: A general weighted method for calculating fail-safe numbers in meta-analysis. Evolution, 59(2), 464-468. <a href="https://doi.org/10.1111/j.0014-3820.2005.tb01004.x">https://doi.org/10.1111/j.0014-3820.2005.tb01004.x</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2024). A fail-safe N computation based on the random-effects model. Annual Meeting of the Society for Research Synthesis Methodology, Amsterdam, The Netherlands. <a href="https://www.wvbauer.com/lib/exe/fetch.php/talks:2024_viechtbauer_srsm_fail_safe_n.pdf">https://www.wvbauer.com/lib/exe/fetch.php/talks:2024_viechtbauer_srsm_fail_safe_n.pdf</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="../regtest.html"><code>regtest</code></a>: regression test for funnel plot asymmetry</li><li><a href="../ranktest.html"><code>ranktest</code></a>: rank correlation test for funnel plot asymmetry</li><li><a href="../trimfill.html"><code>trimfill</code></a>: trim and fill method to estimate the number of missing studies</li><li><a href="../tes.html"><code>tes</code></a>: test of excess significance</li><li><a href="../selmodel.html"><code>selmodel</code></a>: fit a selection model that allows for publication bias</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/fsn.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">))</span>
+<span class="c1">### fit equal-effects model</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>
+<span class="n">yi</span><span class="p">,</span> <span class="n">vi</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]</span>
+<span class="c1">### fail-safe N computations</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"Orwin"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)))</span>  <span class="c1"># target corresponds to a 5% risk reduction</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"Orwin"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)))</span>  <span class="c1"># Orwin's method with 1/vi weights</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"General"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>  <span class="c1"># like Orwin's method</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"Rosenberg"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"General"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>  <span class="c1"># like Rosenberg's method</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"General"</span><span class="p">))</span>  <span class="c1"># based on a random-effects model</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"General"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)))</span>  <span class="c1"># based on a random-effects model</span>
+<span class="c1">### fit a random-effects model and use fsn() on the model object</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  &lt;.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Fail-safe N Calculation Using the Rosenthal Approach
+
+Observed Significance Level: &lt;.0001
+Target Significance Level:   0.05
+
+Fail-safe N: 598
+
+
+Fail-safe N Calculation Using the Orwin Approach
+
+Average Effect Size: -0.7407
+Target Effect Size:  -0.0513
+
+Fail-safe N: 175
+
+
+Fail-safe N Calculation Using the Orwin Approach
+
+Average Effect Size: -0.4303
+Target Effect Size:  -0.0513
+
+Fail-safe N: 97
+
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.4303 (with file drawer: -0.0509)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0003)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 97
+
+
+Fail-safe N Calculation Using the Rosenberg Approach
+
+Average Effect Size:         -0.4303
+Observed Significance Level:  &lt;.0001
+Target Significance Level:    0.05
+
+Fail-safe N: 370
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/fsn.html#examples">the examples of the R help page <code>fsn</code></a>.</p></section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">fsn</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

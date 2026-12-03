@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plot - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/plot.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="escalc.html"><code>escalc</code></a></li>
+          <li><a href="conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="rma.html"><code>rma</code></a></li>
+          <li><a href="rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group" open><summary>Plots / Figures</summary><ul>
+          <li><a href="forest.html"><code>forest</code></a></li>
+          <li><a href="funnel.html"><code>funnel</code></a></li>
+          <li><a href="radial.html"><code>radial</code></a></li>
+          <li><a href="labbe.html"><code>labbe</code></a></li>
+          <li><a href="baujat.html"><code>baujat</code></a></li>
+          <li><a href="llplot.html"><code>llplot</code></a></li>
+          <li><a href="qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="regplot.html"><code>regplot</code></a></li>
+          <li><a href="addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="gosh.html"><code>gosh</code></a></li>
+          <li><a href="plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="profile.html"><code>profile</code></a></li>
+          <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="#" aria-current="page"><code>plot</code></a></li>
+          <li><a href="points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="regtest.html"><code>regtest</code></a></li>
+          <li><a href="ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="fsn.html"><code>fsn</code></a></li>
+          <li><a href="tes.html"><code>tes</code></a></li>
+          <li><a href="hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="anova.html"><code>anova</code></a></li>
+          <li><a href="blup.html"><code>blup</code></a></li>
+          <li><a href="confint.html"><code>confint</code></a></li>
+          <li><a href="fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="predict.html"><code>predict</code></a></li>
+          <li><a href="ranef.html"><code>ranef</code></a></li>
+          <li><a href="robust.html"><code>robust</code></a></li>
+          <li><a href="permutest.html"><code>permutest</code></a></li>
+          <li><a href="df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="nobs.html"><code>nobs</code></a></li>
+          <li><a href="fitted.html"><code>fitted</code></a></li>
+          <li><a href="deviance.html"><code>deviance</code></a></li>
+          <li><a href="cumul.html"><code>cumul</code></a></li>
+          <li><a href="hettest.html"><code>hettest</code></a></li>
+          <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update.html"><code>update</code></a></li>
+          <li><a href="simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="influence.html"><code>influence</code></a></li>
+          <li><a href="leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="weights.html"><code>weights</code></a></li>
+          <li><a href="residuals.html"><code>residuals</code></a></li>
+          <li><a href="dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="vcov.html"><code>vcov</code></a></li>
+          <li><a href="coef.html"><code>coef</code></a></li>
+          <li><a href="logLik.html"><code>logLik</code></a></li>
+          <li><a href="AIC.html"><code>AIC</code></a></li>
+          <li><a href="BIC.html"><code>BIC</code></a></li>
+          <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="sigma.html"><code>sigma</code></a></li>
+          <li><a href="formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="dfround.html"><code>dfround</code></a></li>
+          <li><a href="to_long.html"><code>to_long</code></a></li>
+          <li><a href="to_table.html"><code>to_table</code></a></li>
+          <li><a href="to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="matreg.html"><code>matreg</code></a></li>
+          <li><a href="getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="reporter.html"><code>reporter</code></a></li>
+          <li><a href="contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="topics/transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="head.html"><code>head</code></a></li>
+          <li><a href="tail.html"><code>tail</code></a></li>
+          <li><a href="cbind.html"><code>cbind</code></a></li>
+          <li><a href="rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="NA.html"><code>NA</code></a></li>
+          <li><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="space_on.html"><code>space_on</code></a></li>
+          <li><a href="reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="se_default.html"><code>se_default</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="format_real.html"><code>format_real</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="Factor.html"><code>Factor</code></a></li>
+          <li><a href="RArray.html"><code>RArray</code></a></li>
+          <li><a href="RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="RList.html"><code>RList</code></a></li>
+          <li><a href="RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="plot">
+<h1><code class="docutils literal notranslate"><span class="pre">plot</span></code><a class="headerlink" href="#plot" title="Link to this heading">¶</a></h1>
+<p class="rd-title sig-summary">Plot Method for Fitted Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot(x, *args, **kw)</span></pre><p class="src-link">Defined in <code>__init__.py</code>, lines 255 to 284.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html"><code>plot.rma</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: plot() for fitted models and for the results of influence, cumul, gosh, profile, permutest, vif and
+selmodel: dispatches to plot_rma / plot_rma_mv / plot_rma_glmm / plot_infl / plot_cumul / plot_gosh /
+plot_profile / plot_permutest / plot_vif / plot_selmodel.</pre></details><h4 class="py-notes-h">Return value</h4><p>A dictionary of plot data with the drawing record of the four panels (and, when drawn, the matplotlib figure). R returns nothing useful.</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>trace</code></td><td><code></code></td><td>the recorded drawing primitives (native-only).</td></tr></tbody></table><h4 class="py-notes-h">Note: the Python version</h4><ul><li>In Python, models with moderators work for rma_uni fits; the QQ plot envelope of R&#x27;s default (envelope=TRUE) is not reproduced exactly, so pass envelope=False for the QQ panel.</li></ul><h4 class="py-notes-h">Examples</h4><p>Both R examples are translated; the QQ panel uses envelope=False.</p><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <code>plot_rma</code> (used when x is an rma_uni, rma_mh or rma_peto fit; passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, qqplot=False, draw=True, ax=None, **kw)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of R class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;. The method is not (yet) implemented for models of class &quot;rma.glmm&quot; or &quot;rma.mv&quot;.<br><span class="small">Python: plot_rma_mv and plot_rma_glmm exist and raise the same error as R.</span></td></tr><tr data-args="qqplot" data-r="qqplot"><td><code>qqplot</code></td><td><code>qqplot</code></td><td><code>False</code></td><td>logical to specify whether a normal QQ plot should be drawn (the default is False).</td></tr><tr data-args="kw" data-r="..."><td><code>**kw</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Passed on to forest, funnel and radial where those accept them; envelope is passed to qqnorm.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Logical: whether to render the figure.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Where to draw or record. <span class="small">A matplotlib Axes.</span></td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <code>plot_rma_mv</code> (used when x is an rma_mv fit; passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, qqplot=False, **kw)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of R class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;. The method is not (yet) implemented for models of class &quot;rma.glmm&quot; or &quot;rma.mv&quot;.<br><span class="small">Python: plot_rma_mv and plot_rma_glmm exist and raise the same error as R.</span></td></tr><tr data-args="qqplot" data-r="qqplot"><td><code>qqplot</code></td><td><code>qqplot</code></td><td><code>False</code></td><td>logical to specify whether a normal QQ plot should be drawn (the default is False).</td></tr><tr data-args="kw" data-r="..."><td><code>**kw</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Passed on to forest, funnel and radial where those accept them; envelope is passed to qqnorm.</span><br><span class="small">Python: also accepted here: <code>draw</code> (Logical: whether to render the figure.); <code>ax</code> (Where to draw or record.)</span></td></tr><tr data-args="" data-r=""><td><code>draw</code><br><em>not an argument of plot</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Logical: whether to render the figure.<br><span class="small">Python: taken by <a href="plot_rma.html"><code>plot_rma</code></a> (<code>draw</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>ax</code><br><em>not an argument of plot</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Where to draw or record.<br><span class="small">Python: taken by <a href="plot_rma.html"><code>plot_rma</code></a> (<code>ax</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <code>plot_rma_glmm</code> (used when x is an rma_glmm fit; passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, qqplot=False, **kw)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of R class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;. The method is not (yet) implemented for models of class &quot;rma.glmm&quot; or &quot;rma.mv&quot;.<br><span class="small">Python: plot_rma_mv and plot_rma_glmm exist and raise the same error as R.</span></td></tr><tr data-args="qqplot" data-r="qqplot"><td><code>qqplot</code></td><td><code>qqplot</code></td><td><code>False</code></td><td>logical to specify whether a normal QQ plot should be drawn (the default is False).</td></tr><tr data-args="kw" data-r="..."><td><code>**kw</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Passed on to forest, funnel and radial where those accept them; envelope is passed to qqnorm.</span><br><span class="small">Python: also accepted here: <code>draw</code> (Logical: whether to render the figure.); <code>ax</code> (Where to draw or record.)</span></td></tr><tr data-args="" data-r=""><td><code>draw</code><br><em>not an argument of plot</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Logical: whether to render the figure.<br><span class="small">Python: taken by <a href="plot_rma.html"><code>plot_rma</code></a> (<code>draw</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>ax</code><br><em>not an argument of plot</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Where to draw or record.<br><span class="small">Python: taken by <a href="plot_rma.html"><code>plot_rma</code></a> (<code>ax</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <a href="topics/plot.infl.rma.uni.html"><code>plot.infl.rma.uni</code></a> (used when x is the result of influence(); passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_style=1, las=0, pch=21, bg=None, bg_infl=None, col_na=None, draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>an object of class &quot;infl.rma.uni&quot; obtained with influence.<br><span class="small">Python: The result of influence(res) for an rma_uni fit (use metafor.uni_methods.influence, which keeps the entries the plot needs).</span></td></tr><tr data-args="plotinf" data-r="plotinf"><td><code>plotinf</code></td><td><code>plotinf</code></td><td><code>True</code></td><td>logical to specify whether the various case diagnostics should be plotted (the default is True). Can also be a vector of up to 8 integers to specify which plots to draw. See Details for the numbers corresponding to the various plots.<br><span class="small">Python: The plot numbers are 1 to 8 as in R (e.g., [1, 2, 3, 4]).</span></td></tr><tr data-args="plotdfbs" data-r="plotdfbs"><td><code>plotdfbs</code></td><td><code>plotdfbs</code></td><td><code>False</code></td><td>logical to specify whether the DFBETAS values should be plotted (the default is False). Can also be a vector of integers to specify for which coefficient(s) to plot the DFBETAS values.<br><span class="small">Python: Coefficient numbers start at 1 as in R.</span></td></tr><tr data-args="dfbsnew" data-r="dfbsnew"><td><code>dfbsnew</code></td><td><code>dfbsnew</code></td><td><code>False</code></td><td>logical to specify whether a new device should be opened for plotting the DFBETAS values (the default is False).</td></tr><tr data-args="logcov" data-r="logcov"><td><code>logcov</code></td><td><code>logcov</code></td><td><code>True</code></td><td>logical to specify whether the covariance ratios should be plotted on a log scale (the default is True).</td></tr><tr data-args="slab_style" data-r="slab.style"><td><code>slab_style</code></td><td><code>slab.style</code></td><td><code>1</code></td><td>integer to specify the style of the x-axis labels: 1 = study number, 2 = study label, 3 = abbreviated study label. Note that study labels, even when abbreviated, may be too long to fit in the margins.</td></tr><tr data-args="las" data-r="las"><td><code>las</code></td><td><code>las</code></td><td><code>0</code></td><td>integer between 0 and 3 to specify the alignment of the axis labels. The most useful alternative to 0 is 3, so that the x-axis labels are drawn vertical to the axis.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>21</code></td><td>plotting symbol to use. By default, an open circle is used.</td></tr><tr data-args="bg" data-r="bg"><td><code>bg</code></td><td><code>bg</code></td><td><code>None</code></td><td>optional character string to specify the background color of open plotting symbols. If unspecified, gray is used by default.</td></tr><tr data-args="bg_infl" data-r="bg.infl"><td><code>bg_infl</code></td><td><code>bg.infl</code></td><td><code>None</code></td><td>optional character string to specify the background color when the point is considered influential. If unspecified, red is used by default.</td></tr><tr data-args="col_na" data-r="col.na"><td><code>col_na</code></td><td><code>col.na</code></td><td><code>None</code></td><td>optional character string to specify the color for lines connecting two points with missing values in between. If unspecified, a light shade of gray is used by default.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Recognised: minlength (for abbreviated labels, default 4), strict and layout (deprecated, ignored). Other names raise an error.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Whether to render the figure (otherwise only the drawing record is built).</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> An existing matplotlib Axes to draw into.</td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <a href="topics/plot.cumul.rma.html"><code>plot.cumul.rma</code></a> (used when x is the result of cumul(); passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=None, transf=None, atransf=None, targs=None, digits=None, cols=None, grid=True, pch=19, cex=1, lwd=2, draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>An object of class &quot;cumul.rma&quot; obtained with cumul.<br><span class="small">Python: The result of cumul(res, order=...).</span></td></tr><tr data-args="yaxis" data-r="yaxis"><td><code>yaxis</code></td><td><code>yaxis</code></td><td><code>None</code></td><td>Either &quot;tau2&quot;, &quot;tau&quot;, &quot;I2&quot;, or &quot;H2&quot; to specify what values should be placed on the y-axis. See &#x27;Details&#x27;.<br><span class="small">Python: None means &quot;tau2&quot; for random-effects models and &quot;I2&quot; otherwise.</span></td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.<br><span class="small">Python: A pair of numbers.</span></td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.<br><span class="small">Python: A pair of numbers.</span></td></tr><tr data-args="xlab" data-r="xlab"><td><code>xlab</code></td><td><code>xlab</code></td><td><code>None</code></td><td>Title for the x-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="ylab" data-r="ylab"><td><code>ylab</code></td><td><code>ylab</code></td><td><code>None</code></td><td>Title for the y-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="at" data-r="at"><td><code>at</code></td><td><code>at</code></td><td><code>None</code></td><td>Position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions/labels to some sensible values.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>Optional argument to specify a function to transform the pooled estimates (e.g., transf=exp). If unspecified, no transformation is used.<br><span class="small">Python: A callable, for example np.exp.</span></td></tr><tr data-args="atransf" data-r="atransf"><td><code>atransf</code></td><td><code>atransf</code></td><td><code>None</code></td><td>Optional argument to specify a function to transform the x-axis labels (e.g., atransf=exp). If unspecified, no transformation is used.<br><span class="small">Python: Use either transf or atransf, not both.</span></td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function specified via transf or atransf.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the tick mark labels of the x- and y-axis should be rounded. Can also be a vector of two integers, the first to specify the number of decimal places for the x-axis, the second for the y-axis labels (e.g., digits=c(2,3)). If unspecified, the function tries to set the argument to some sensible values.<br><span class="small">Python: An int or a pair such as (2, 3).</span></td></tr><tr data-args="cols" data-r="cols"><td><code>cols</code></td><td><code>cols</code></td><td><code>None</code></td><td>Vector with two or more colors for visualizing the order of the cumulative results.<br><span class="small">Python: A list of color names.</span></td></tr><tr data-args="grid" data-r="grid"><td><code>grid</code></td><td><code>grid</code></td><td><code>True</code></td><td>Logical to specify whether a grid should be added to the plot. Can also be a color name.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>19</code></td><td>Plotting symbol to use. By default, a filled circle is used.<br><span class="small">Python: R&#x27;s symbol codes.</span></td></tr><tr data-args="cex" data-r="cex"><td><code>cex</code></td><td><code>cex</code></td><td><code>1</code></td><td>Symbol expansion factor.</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>2</code></td><td>Line width.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments.<br><span class="small">Python: Accepts addgrid (same as grid) and at_lab (labels for the at positions); other names raise an error. Further R graphics parameters are not available in Python yet.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Draw the plot with matplotlib. With False, only the drawing instructions and the data are returned.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A matplotlib Axes to draw into; a new figure is used when None.</td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <a href="topics/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> (used when x is the result of gosh(); passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, het=&quot;I2&quot;, pch=16, cex=None, out=None, col=None, alpha=None, border=None, xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None, adjust=None, lwd=None, labels=None, draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>an object of class gosh.rma obtained with gosh().</td></tr><tr data-args="het" data-r="het"><td><code>het</code></td><td><code>het</code></td><td><code>&quot;I2&quot;</code></td><td>string to specify the heterogeneity measure to plot. Either &quot;I2&quot;, &quot;H2&quot;, &quot;QE&quot;, &quot;tau2&quot;, or &quot;tau&quot; (the last two only for random/mixed-effects models).</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>16</code></td><td>plotting symbol to use. By default, a borderless filled circle is used (R symbol codes).</td></tr><tr data-args="cex" data-r="cex"><td><code>cex</code></td><td><code>cex</code></td><td><code>None</code></td><td>symbol expansion factor.</td></tr><tr data-args="out" data-r="out"><td><code>out</code></td><td><code>out</code></td><td><code>None</code></td><td>optional integer to specify the number of a study that may be a potential outlier. If specified, subsets containing the specified study are drawn in a different color than those not containing the study.</td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>optional string to specify the color of the points (if unspecified, points are drawn in black). When out is used, two colors should be specified (if unspecified, red is used for subsets containing the specified study and blue otherwise).</td></tr><tr data-args="alpha" data-r="alpha"><td><code>alpha</code></td><td><code>alpha</code></td><td><code>None</code></td><td>optional alpha transparency value for the points (0 means fully transparent and 1 means opaque). If unspecified, the function sets this to a sensible value.</td></tr><tr data-args="border" data-r="border"><td><code>border</code></td><td><code>border</code></td><td><code>None</code></td><td>optional string to specify the color of the borders of the histogram bars. Set to False to omit the borders.</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.</td></tr><tr data-args="xhist" data-r="xhist"><td><code>xhist</code></td><td><code>xhist</code></td><td><code>True</code></td><td>logical to specify whether a histogram should be drawn for the x-axis (the default is True).</td></tr><tr data-args="yhist" data-r="yhist"><td><code>yhist</code></td><td><code>yhist</code></td><td><code>True</code></td><td>logical to specify whether a histogram should be drawn for the y-axis (the default is True).</td></tr><tr data-args="hh" data-r="hh"><td><code>hh</code></td><td><code>hh</code></td><td><code>0.3</code></td><td>numeric value (or vector of two values) to adjust the height of the histogram(s). Must be between 0 and 1, but should not be too close to 0 or 1, as otherwise the plot cannot be drawn.</td></tr><tr data-args="breaks" data-r="breaks"><td><code>breaks</code></td><td><code>breaks</code></td><td><code>None</code></td><td>optional argument for choosing the (number of) breakpoints of the histogram(s), as in R&#x27;s hist().</td></tr><tr data-args="adjust" data-r="adjust"><td><code>adjust</code></td><td><code>adjust</code></td><td><code>None</code></td><td>optional argument for adjusting the bandwidth of the kernel density estimate(s) (values larger than 1 result in more smoothing), as in R&#x27;s density().</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>None</code></td><td>optional numeric value to specify the line width of the estimated densities. Set to 0 to omit the line(s).</td></tr><tr data-args="labels" data-r="labels"><td><code>labels</code></td><td><code>labels</code></td><td><code>None</code></td><td>optional argument to specify the x-axis and y-axis labels.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: The R argument trim and other graphical parameters are not available in Python yet.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Draw the figure with matplotlib; with False only the recorded plot calls are returned.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Optional matplotlib Axes to draw into.</td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <a href="topics/plot.permutest.rma.uni.html"><code>plot.permutest.rma.uni</code></a> (used when x is the result of permutest(); passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, beta=None, alpha=None, QM=False, QS=False, breaks=&quot;Scott&quot;, freq=False, col=None, border=None, col_out=None, col_ref=None, col_density=None, trim=0, adjust=1, lwd=(2, 0, 0, 4), legend=False, draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>The result of permutest (PermutestRmaUni or PermutestRmaLs).</td></tr><tr data-args="beta" data-r="beta"><td><code>beta</code></td><td><code>beta</code></td><td><code>None</code></td><td>Optional vector of indices to specify which (location) coefficients should be plotted. None means R&#x27;s missing argument (the default selection); np.nan means R&#x27;s NA, which shows none.</td></tr><tr data-args="alpha" data-r="alpha"><td><code>alpha</code></td><td><code>alpha</code></td><td><code>None</code></td><td>Optional vector of indices to specify which scale coefficients should be plotted. Only relevant for location-scale models.</td></tr><tr data-args="QM" data-r="QM"><td><code>QM</code></td><td><code>QM</code></td><td><code>False</code></td><td>Logical: whether the permutation distribution of the omnibus test of the (location) coefficients should be plotted.</td></tr><tr data-args="QS" data-r="QS"><td><code>QS</code></td><td><code>QS</code></td><td><code>False</code></td><td>Logical: whether the permutation distribution of the omnibus test of the scale coefficients should be plotted. Only relevant for location-scale models.</td></tr><tr data-args="breaks" data-r="breaks"><td><code>breaks</code></td><td><code>breaks</code></td><td><code>&quot;Scott&quot;</code></td><td>Argument passed on to the histogram routine to set (the method for determining) the (number of) breakpoints (a method name, a number or a sequence of breakpoints, as in R&#x27;s hist).</td></tr><tr data-args="freq" data-r="freq"><td><code>freq</code></td><td><code>freq</code></td><td><code>False</code></td><td>Logical: whether frequencies or probability densities should be plotted (the default is to plot densities; with frequencies the density curves are not drawn).</td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>Optional colour of the histogram bars.</td></tr><tr data-args="border" data-r="border"><td><code>border</code></td><td><code>border</code></td><td><code>None</code></td><td>Optional colour of the borders around the bars.</td></tr><tr data-args="col_out" data-r="col.out"><td><code>col_out</code></td><td><code>col.out</code></td><td><code>None</code></td><td>Optional colour of the bars that are more extreme than the observed test statistic (the default is a semi-transparent shade of red).</td></tr><tr data-args="col_ref" data-r="col.ref"><td><code>col_ref</code></td><td><code>col.ref</code></td><td><code>None</code></td><td>Optional colour of the theoretical reference/null distribution that is superimposed on top of the histogram (the default is a dark shade of gray).</td></tr><tr data-args="col_density" data-r="col.density"><td><code>col_density</code></td><td><code>col.density</code></td><td><code>None</code></td><td>Optional colour of the kernel density estimate of the permutation distribution that is superimposed on top of the histogram (the default is blue).</td></tr><tr data-args="trim" data-r="trim"><td><code>trim</code></td><td><code>trim</code></td><td><code>0</code></td><td>The fraction (up to 0.5) of observations to be trimmed from the tails of each permutation distribution before its histogram is plotted.</td></tr><tr data-args="adjust" data-r="adjust"><td><code>adjust</code></td><td><code>adjust</code></td><td><code>1</code></td><td>Numeric value for adjusting the bandwidth of the kernel density estimate (as the adjust argument of R&#x27;s density).</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>(2, 0, 0, 4)</code></td><td>Numeric vector to specify the width of the vertical lines corresponding to the value of the observed test statistic, of the theoretical reference/null distribution, of the density estimate, and of the vertical line at 0 (note: by default, the theoretical reference/null distribution and the density estimate both have a line width of 0 and are therefore not plotted).</td></tr><tr data-args="legend" data-r="legend"><td><code>legend</code></td><td><code>legend</code></td><td><code>False</code></td><td>Logical: whether a legend should be added to the plot. Can also be a position keyword or a dict with elements x, y, inset and cex. See Details.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments: alternative, p2defn and stat (override the values stored in x) and further graphical arguments (e.g., xlim).</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Whether to render the plot with matplotlib. With False, only the recorded drawing instructions are returned.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A matplotlib Axes to draw into.</td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <a href="topics/plot.vif.rma.html"><code>plot.vif.rma</code></a> (used when x is the result of vif(); passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, breaks=&quot;Scott&quot;, freq=False, col=None, border=None, col_out=None, col_density=None, trim=0, adjust=1, lwd=(2, 0), draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>an object of class &quot;vif.rma&quot; obtained with vif (with sim=TRUE in R).<br><span class="small">Python: vif(sim=True) is not available in Python yet, so the simulated distributions must come from elsewhere (for example an object exported from R).</span></td></tr><tr data-args="breaks" data-r="breaks"><td><code>breaks</code></td><td><code>breaks</code></td><td><code>&quot;Scott&quot;</code></td><td>the method for determining (or the number of, or the vector of) breakpoints of the histograms, as for R&#x27;s hist.</td></tr><tr data-args="freq" data-r="freq"><td><code>freq</code></td><td><code>freq</code></td><td><code>False</code></td><td>logical to specify whether frequencies (if true) or probability densities should be plotted.</td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>optional character string to specify the color of the histogram bars.</td></tr><tr data-args="border" data-r="border"><td><code>border</code></td><td><code>border</code></td><td><code>None</code></td><td>optional character string to specify the color of the borders around the bars.</td></tr><tr data-args="col_out" data-r="col.out"><td><code>col_out</code></td><td><code>col.out</code></td><td><code>None</code></td><td>optional character string to specify the color of the bars that are more extreme than the observed (G)VIF value (the default is a semi-transparent shade of red).</td></tr><tr data-args="col_density" data-r="col.density"><td><code>col_density</code></td><td><code>col.density</code></td><td><code>None</code></td><td>optional character string to specify the color of the kernel density estimate of the distribution that is superimposed on top of the histogram (the default is blue).</td></tr><tr data-args="trim" data-r="trim"><td><code>trim</code></td><td><code>trim</code></td><td><code>0</code></td><td>the fraction (up to 0.5) of observations to be trimmed from the upper tail of each distribution before its histogram is plotted.</td></tr><tr data-args="adjust" data-r="adjust"><td><code>adjust</code></td><td><code>adjust</code></td><td><code>1</code></td><td>numeric value for adjusting the bandwidth of the kernel density estimate (as for R&#x27;s density).</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>(2, 0)</code></td><td>numeric vector to specify the width of the vertical lines corresponding to the value of the observed (G)VIFs and of the density estimate (note: by default, the density estimate has a line width of 0 and is therefore not plotted).</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments (mainadd, setmfrow, tail; other graphical arguments are recorded).</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Whether to render the plot with matplotlib.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> An existing matplotlib Axes to draw on.</td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <a href="topics/plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> (used when x is a selection model; passed through <code>plot</code>)</h4></summary><pre class="py-sig">plot(x, xlim=None, ylim=None, n=1000, prec=&quot;max&quot;, scale=False, ci=False, reps=1000, shade=True, rug=True, add=False, lty=(&#x27;solid&#x27;, &#x27;dotted&#x27;), lwd=(2, 1), draw=True, ax=None, seed=None, _dsim=None, **kw)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a selection model object obtained with selmodel.</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits. Essentially the range of p-values for which the selection function should be drawn. If unspecified, the function sets the limits automatically.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits. If unspecified, the function sets the limits automatically.</td></tr><tr data-args="n" data-r="n"><td><code>n</code></td><td><code>n</code></td><td><code>1000</code></td><td>numeric value to specify for how many p-values within the x-axis limits the function value should be computed (the default is 1000).</td></tr><tr data-args="prec" data-r="prec"><td><code>prec</code></td><td><code>prec</code></td><td><code>&quot;max&quot;</code></td><td>either a character string (with options &quot;max&quot;, &quot;min&quot;, &quot;mean&quot;, or &quot;median&quot;) or a numeric value. See &#x27;Details&#x27;.</td></tr><tr data-args="scale" data-r="scale"><td><code>scale</code></td><td><code>scale</code></td><td><code>False</code></td><td>logical to specify whether the function values should be rescaled to a 0 to 1 range (the default is False).</td></tr><tr data-args="ci" data-r="ci"><td><code>ci</code></td><td><code>ci</code></td><td><code>False</code></td><td>logical to specify whether a confidence interval should be drawn around the selection function (the default is False). Can also be a string (with options &quot;boot&quot; or &quot;wald&quot;). See &#x27;Details&#x27;.</td></tr><tr data-args="reps" data-r="reps"><td><code>reps</code></td><td><code>reps</code></td><td><code>1000</code></td><td>numeric value to specify the number of bootstrap samples to draw for generating the confidence interval bounds (the default is 1000).</td></tr><tr data-args="shade" data-r="shade"><td><code>shade</code></td><td><code>shade</code></td><td><code>True</code></td><td>logical to specify whether the confidence interval region should be shaded (the default is True). Can also be a character string to specify the color for the shading.</td></tr><tr data-args="rug" data-r="rug"><td><code>rug</code></td><td><code>rug</code></td><td><code>True</code></td><td>logical to specify whether the observed p-values should be added as tick marks on the x-axis (the default is True).</td></tr><tr data-args="add" data-r="add"><td><code>add</code></td><td><code>add</code></td><td><code>False</code></td><td>logical to specify whether the function should be added to an existing plot (the default is False).</td></tr><tr data-args="lty" data-r="lty"><td><code>lty</code></td><td><code>lty</code></td><td><code>(&#x27;solid&#x27;, &#x27;dotted&#x27;)</code></td><td>the line types for the selection function and the confidence interval bounds.</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>(2, 1)</code></td><td>the line widths for the selection function and the confidence interval bounds.</td></tr><tr data-args="kw" data-r="..."><td><code>**kw</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments, passed on to the drawing calls (for example col=&quot;blue&quot;).</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> If False, the plot is not drawn and only the values are returned.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A matplotlib Axes to draw into.</td></tr><tr data-args="seed" data-r=""><td><code>seed</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Seed for the random numbers of the bootstrap confidence interval (numpy&#x27;s generator, so draws differ from R&#x27;s).</td></tr><tr data-args="_dsim" data-r=""><td><code>_dsim</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table></details></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Functions to plot fitted models of R class &quot;rma.uni&quot;, &quot;rma.mh&quot;, &quot;rma.peto&quot;, and &quot;rma.glmm&quot;.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.mh'</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.peto'</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.glmm'</span>
+<span class="n">plot_rma_glmm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.mv'</span>
+<span class="n">plot_rma_mv</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of R class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;. The method is not (yet) implemented for models of class &quot;rma.glmm&quot; or &quot;rma.mv&quot;.<br><span class="small">Python: plot_rma_mv and plot_rma_glmm exist and raise the same error as R.</span></td></tr><tr data-args="qqplot" data-r="qqplot"><td><code>qqplot</code></td><td><code>qqplot</code></td><td><code>False</code></td><td>logical to specify whether a normal QQ plot should be drawn (the default is False).</td></tr><tr data-args="args kw" data-r="..."><td><code>*args</code>, <code>**kw</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Passed on to forest, funnel and radial where those accept them; envelope is passed to qqnorm.</span><br><span class="small">Python: the arguments of the methods (<code>plot.infl.rma.uni</code>, <code>plot.cumul.rma</code>, <code>plot.gosh.rma</code>, <code>plot.permutest.rma.uni</code>, <code>plot.vif.rma</code>, <code>plot.rma.uni.selmodel</code>) are listed in the Notes for Python users box.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>plot_rma: True</code></td><td><strong>Python only.</strong> <strong>Only for <code>plot_rma</code>.</strong> Logical: whether to render the figure.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>plot_rma: None</code></td><td><strong>Python only.</strong> <strong>Only for <code>plot_rma</code>.</strong> Where to draw or record. <span class="small">A matplotlib Axes.</span></td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>Four plots are produced. If the model does not contain any moderators, then a forest plot, funnel plot, radial plot, and a plot of the standardized residuals is provided. If qqplot=True, the last plot is replaced by a normal QQ plot of the standardized residuals.</p><p>If the model contains moderators, then a forest plot, funnel plot, plot of the standardized residuals against the fitted values, and a plot of the standardized residuals is provided. If qqplot=True, the last plot is replaced by a normal QQ plot of the standardized residuals.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>If the number of studies is large, the forest plot may become difficult to read due to the small font size. Making the figure taller should provide more space.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="forest.html"><code>forest</code></a>: forest plot of the studies and the pooled estimate</li><li><a href="funnel.html"><code>funnel</code></a>: funnel plot of the effect sizes against their precision</li><li><a href="radial.html"><code>radial</code></a>: radial (Galbraith) plot</li><li><a href="qqnorm.html"><code>qqnorm</code></a>: normal QQ plot of the residuals</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/plot.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="c1"># draw=False: the server python has no matplotlib, so the package's trace is built but not rendered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">plot_rma</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">))</span>
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### plot results</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># envelope=TRUE (R default; guarded: it raised NotImplementedInPort in earlier versions)</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">envelope</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1">### fit mixed-effects model with absolute latitude and publication year as moderators</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat + year"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### plot results</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plot_rma</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">qqplot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">envelope</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html#examples">the examples of the R help page <code>plot.rma</code></a>.</p></section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 2 line(s); project notes (univariate-model comparison record): 2 line(s); project notes (plot comparison record): 13 line(s); project notes (diagnostics comparison record): 1 line(s); project notes (rma.glmm and utilities comparison record): 1 line(s); test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div></section>
+<section id="same-function-elsewhere">
+<h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.plot(...)</code>.</p><div class="same-elsewhere"><ul><li>R <code>metafor</code> help page: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html"><code>plot.rma</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/index.html">the reference index of the Julia version</a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/plot.rma.html"><code>plot.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>plot.cumul.rma</code>, <code>plot.gosh.rma</code>, <code>plot.infl.rma.uni</code>, <code>plot.permutest.rma.uni</code>, <code>plot.profile.rma</code>, <code>plot.rma.glmm</code>, <code>plot.rma.mh</code>, <code>plot.rma.mv</code>, <code>plot.rma.peto</code>, <code>plot.rma.uni</code>, <code>plot.rma.uni.selmodel</code>, <code>plot.vif.rma</code>.</p>
+<p>R help page: <a href="topics/plot.rma.html"><code>plot.rma</code></a> (translated for Python on this page). Also documented on: <a href="topics/plot.cumul.rma.html"><code>plot.cumul.rma</code></a>, <a href="topics/plot.gosh.rma.html"><code>plot.gosh.rma</code></a>, <a href="topics/plot.infl.rma.uni.html"><code>plot.infl.rma.uni</code></a>, <a href="topics/plot.permutest.rma.uni.html"><code>plot.permutest.rma.uni</code></a>, <a href="topics/plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a>, <a href="topics/plot.vif.rma.html"><code>plot.vif.rma</code></a>, <a href="topics/profile.rma.html"><code>profile.rma</code></a>.</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="summary.html"><span class="pn-label">previous</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">summary</span></code></span></a><a class="pn-next" href="head.html"><span class="pn-label">next</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">head</span></code></span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">plot</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#same-function-elsewhere">Same function elsewhere</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curved relationships in meta-regression - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/non-linear-meta-regression.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="curved-relationships-in-meta-regression">
+<h1>Curved relationships in meta-regression<a class="headerlink" href="#curved-relationships-in-meta-regression" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Curved relationships in meta-regression</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:non_linear_meta_regression">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 26 values, largest difference 8.6e-11. <a class="reference internal" href="../r-check/notes/non-linear-meta-regression.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A meta-regression with a single numeric moderator fits a straight line through the effect sizes. Many relationships are not straight:
+an effect may grow quickly at first and then level off, or rise and fall again. A straight line fitted to such data gives a slope that
+describes no part of the range well, and the lack of fit is counted as heterogeneity.</p>
+<p>A curve can be fitted with the ordinary model-fitting function, because the model only has to be linear in its coefficients, not in
+the moderator. The moderator is replaced by several columns computed from it (a basis), and <code class="docutils literal notranslate"><span class="pre">rma</span></code> estimates one coefficient per column.
+This page uses two families of bases: polynomials (the moderator, its square, its cube) and a restricted cubic spline, a smooth curve made of
+cubic pieces joined at chosen points called knots and forced to be a straight line beyond the first and last knot.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Read the simulated data (columns <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">xi</span></code> for weeks, <code class="docutils literal notranslate"><span class="pre">yi</span></code>, <code class="docutils literal notranslate"><span class="pre">vi</span></code>).</p></li>
+<li><p>Fit a linear, a quadratic and a cubic polynomial meta-regression, all by maximum likelihood.</p></li>
+<li><p>Build the restricted cubic spline basis with a short function of our own and fit the spline model. With four knots the basis has three columns
+(the moderator and two non-linear terms), so the model has the same number of coefficients as the cubic polynomial.</p></li>
+<li><p>Test whether the curve is needed: a Wald test of the two non-linear spline terms, and likelihood ratio tests of the spline and the cubic model against the line.</p></li>
+<li><p>Compare the four models with <code class="docutils literal notranslate"><span class="pre">fitstats</span></code>.</p></li>
+<li><p>Predict the mean effect on a grid of weeks with <code class="docutils literal notranslate"><span class="pre">predict</span></code>, and at 25 weeks, outside the range of the data.</p></li>
+<li><p>Draw the bubble plot of the cubic model with <code class="docutils literal notranslate"><span class="pre">regplot</span></code>, passing the <code class="docutils literal notranslate"><span class="pre">predict</span></code> result through <code class="docutils literal notranslate"><span class="pre">pred</span></code> and <code class="docutils literal notranslate"><span class="pre">xvals</span></code> to draw its curve and band, and add the line and the spline.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Curved relationships in meta-regression: polynomials and a restricted cubic spline (80 simulated estimates)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"nonlinear-sim.csv"</span><span class="p">)</span>   <span class="c1"># columns: id, xi (weeks), yi, vi (simulated, seed 4127)</span>
+<span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">,</span> <span class="n">vi</span> <span class="o">=</span> <span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"xi"</span><span class="p">,</span> <span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">))</span>
+
+<span class="c1"># Maximum likelihood, so that models with different moderators can be compared by likelihood, AIC and BIC</span>
+<span class="n">fit_lin</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="n">xi</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="n">fit_quad</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">xi</span><span class="p">,</span> <span class="n">xi</span><span class="o">**</span><span class="mi">2</span><span class="p">]),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="n">fit_cub</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">xi</span><span class="p">,</span> <span class="n">xi</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">xi</span><span class="o">**</span><span class="mi">3</span><span class="p">]),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+
+<span class="c1"># Restricted cubic spline basis: cubic between the knots, straight lines beyond the outer knots</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rcs_basis</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">knots</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">knots</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">p3</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">3</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">term</span> <span class="o">=</span> <span class="p">(</span><span class="n">p3</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+                <span class="o">-</span> <span class="n">p3</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+                <span class="o">+</span> <span class="n">p3</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]))</span>
+        <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">term</span> <span class="o">/</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span>
+
+<span class="c1"># Four knots at fixed quantiles of the moderator: the same number of coefficients as the cubic polynomial</span>
+<span class="n">knots</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.65</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">])</span>
+<span class="n">fit_rcs</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="n">rcs_basis</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">knots</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+
+<span class="c1"># Is the curve needed? Wald test of the two non-linear spline terms, and likelihood ratio tests against the line</span>
+<span class="n">wald_rcs</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit_rcs</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="n">lrt_rcs</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit_rcs</span><span class="p">,</span> <span class="n">fit_lin</span><span class="p">)</span>
+<span class="n">lrt_cub</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit_cub</span><span class="p">,</span> <span class="n">fit_lin</span><span class="p">)</span>
+
+<span class="c1"># Fit statistics of the four models side by side</span>
+<span class="n">fs</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">fitstats</span><span class="p">(</span><span class="n">fit_lin</span><span class="p">,</span> <span class="n">fit_quad</span><span class="p">,</span> <span class="n">fit_cub</span><span class="p">,</span> <span class="n">fit_rcs</span><span class="p">)</span>
+
+<span class="c1"># Predicted mean effects on a grid, and at 25 weeks (beyond the data, which stop at 20 weeks)</span>
+<span class="n">grid_wk</span>       <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">20.01</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+<span class="n">pred_lin</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_lin</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">grid_wk</span><span class="p">)</span>
+<span class="n">pred_cub</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_cub</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">grid_wk</span><span class="p">,</span> <span class="n">grid_wk</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">grid_wk</span><span class="o">**</span><span class="mi">3</span><span class="p">]))</span>
+<span class="n">pred_rcs</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_rcs</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">rcs_basis</span><span class="p">(</span><span class="n">grid_wk</span><span class="p">,</span> <span class="n">knots</span><span class="p">))</span>
+<span class="n">out_lin</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_lin</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="mf">25.0</span><span class="p">)</span>
+<span class="n">out_cub</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_cub</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">25.0</span><span class="p">,</span> <span class="mf">25.0</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">25.0</span><span class="o">**</span><span class="mi">3</span><span class="p">]]))</span>
+<span class="n">out_rcs</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_rcs</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">rcs_basis</span><span class="p">(</span><span class="mf">25.0</span><span class="p">,</span> <span class="n">knots</span><span class="p">))</span>
+
+<span class="c1"># Figure: bubble plot of the cubic model, its curve and band taken from predict() through pred and xvals,</span>
+<span class="c1"># plus the line of the linear model, the spline curve and the knots</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="p">;</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+<span class="n">r</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">regplot</span><span class="p">(</span><span class="n">fit_cub</span><span class="p">,</span> <span class="n">mod</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">pred</span><span class="o">=</span><span class="n">pred_cub</span><span class="p">,</span> <span class="n">xvals</span><span class="o">=</span><span class="n">grid_wk</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Programme length (weeks)"</span><span class="p">,</span> <span class="n">ylab</span><span class="o">=</span><span class="s2">"Effect size"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">tr</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">]</span>
+<span class="n">tr</span><span class="o">.</span><span class="n">lines</span><span class="p">(</span><span class="n">grid_wk</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pred_lin</span><span class="o">.</span><span class="n">pred</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="n">col</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">lwd</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lty</span><span class="o">=</span><span class="s2">"dashed"</span><span class="p">)</span>
+<span class="n">tr</span><span class="o">.</span><span class="n">lines</span><span class="p">(</span><span class="n">grid_wk</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pred_rcs</span><span class="o">.</span><span class="n">pred</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="n">col</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">lwd</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tr</span><span class="o">.</span><span class="n">abline</span><span class="p">(</span><span class="n">v</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">knots</span><span class="p">),</span> <span class="n">lty</span><span class="o">=</span><span class="s2">"dotted"</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">"gray50"</span><span class="p">)</span>
+<span class="n">tr</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="s2">"bottomright"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="p">[</span><span class="s2">"Cubic polynomial (with 95% CI)"</span><span class="p">,</span> <span class="s2">"Linear"</span><span class="p">,</span> <span class="s2">"Restricted cubic spline"</span><span class="p">],</span>
+          <span class="n">col</span><span class="o">=</span><span class="p">[</span><span class="s2">"black"</span><span class="p">,</span> <span class="s2">"red"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">],</span> <span class="n">lty</span><span class="o">=</span><span class="p">[</span><span class="s2">"solid"</span><span class="p">,</span> <span class="s2">"dashed"</span><span class="p">,</span> <span class="s2">"solid"</span><span class="p">],</span> <span class="n">lwd</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">));</span> <span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"curves_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The snippets run on their own from a clone of the repository (see Getting started) and <code class="docutils literal notranslate"><span class="pre">nonlinear-sim.csv</span></code> is in the working directory .</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>The code above fits the models and prints nothing. Add these lines at the end to print the results:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">fs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wald_rcs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lrt_rcs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lrt_cub</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"prediction at 25 weeks (linear, cubic, spline):"</span><span class="p">,</span> <span class="n">out_lin</span><span class="o">.</span><span class="n">pred</span><span class="p">,</span> <span class="n">out_cub</span><span class="o">.</span><span class="n">pred</span><span class="p">,</span> <span class="n">out_rcs</span><span class="o">.</span><span class="n">pred</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>What the code prints with those lines added:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>              obj1      obj2      obj3      obj4
+logLik    28.41964  32.10638  32.89069  32.56470
+deviance 122.15835 114.78485 113.21624 113.86821
+AIC      -50.83927 -56.21276 -55.78138 -55.12941
+BIC      -43.69319 -46.68466 -43.87125 -43.21928
+AICc     -50.52348 -55.67943 -54.97057 -54.31860
+
+Test of Moderators (coefficients 3:4):
+QM(df = 2) = 8.5961, p-val = 0.0136
+
+
+        df      AIC      BIC     AICc  logLik    LRT   pval       QE  tau^2 
+Full     5 -55.1294 -43.2193 -54.3186 32.5647               123.7832 0.0085 
+Reduced  3 -50.8393 -43.6932 -50.5235 28.4196 8.2901 0.0158 136.6657 0.0107 
+             R^2 
+Full             
+Reduced 20.6537% 
+
+
+        df      AIC      BIC     AICc  logLik    LRT   pval       QE  tau^2 
+Full     5 -55.7814 -43.8712 -54.9706 32.8907               122.8848 0.0084 
+Reduced  3 -50.8393 -43.6932 -50.5235 28.4196 8.9421 0.0114 136.6657 0.0107 
+             R^2 
+Full             
+Reduced 22.0911% 
+
+prediction at 25 weeks (linear, cubic, spline): [0.95363901] [1.04626693] [0.84732106]
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The coefficient count includes the intercept; each model also estimates tau2. Lower AIC, BIC and AICc are better.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weeks</p></th>
+<th class="head"><p>Linear</p></th>
+<th class="head"><p>Cubic</p></th>
+<th class="head"><p>Spline</p></th>
+<th class="head"><p>True mean used in the simulation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>0.559</p></td>
+<td><p>0.442</p></td>
+<td><p>0.455</p></td>
+<td><p>0.441</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>0.610</p></td>
+<td><p>0.628</p></td>
+<td><p>0.619</p></td>
+<td><p>0.668</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>0.696</p></td>
+<td><p>0.752</p></td>
+<td><p>0.753</p></td>
+<td><p>0.775</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>0.782</p></td>
+<td><p>0.768</p></td>
+<td><p>0.767</p></td>
+<td><p>0.795</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>0.851</p></td>
+<td><p>0.798</p></td>
+<td><p>0.798</p></td>
+<td><p>0.799</p></td>
+</tr>
+</tbody>
+</table>
+<p>Tests of curvature: Wald test of the two non-linear spline terms QM(2) = 8.596, p = 0.0136; likelihood ratio test of the spline against the line
+8.290, p = 0.0158; likelihood ratio test of the cubic against the line 8.942, p = 0.0114.</p>
+<p>Predicted mean effect at 25 weeks (95% confidence interval), five weeks beyond the longest programme in the data: linear 0.954 (0.843 to 1.064); cubic 1.046 (0.286 to 1.806); spline 0.847 (0.567 to 1.128).</p>
+<section id="figure">
+<h3>Figure<a class="headerlink" href="#figure" title="Link to this heading">¶</a></h3>
+<p>The bubble plot (point size by precision) is drawn by <code class="docutils literal notranslate"><span class="pre">regplot</span></code> for the cubic model. Because that model has three moderator columns, the curve and its 95%
+confidence band come from the <code class="docutils literal notranslate"><span class="pre">predict</span></code> result passed through <code class="docutils literal notranslate"><span class="pre">pred</span></code>, together with the grid of weeks in <code class="docutils literal notranslate"><span class="pre">xvals</span></code>. The line of the linear model (red, dashed), the restricted
+cubic spline (blue) and the knot positions (dotted) are added to the same plot.</p>
+<p><img alt="Fitted line and curves drawn in Python" src="../_images/curves_Python.png" /></p>
+<p>The R version of this note, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:non_linear_meta_regression">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="spline-basis">
+<h3>Spline basis<a class="headerlink" href="#spline-basis" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Spline basis</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>knots (5th, 35th, 65th, 95th percentile of weeks)</p></td>
+<td><p>2.495, 7.665, 12.3, 18.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>basis values for the first study</p></td>
+<td><p>3.4, 0.00296727, 0</p></td>
+</tr>
+<tr class="row-even"><td><p>column sums of the basis</p></td>
+<td><p>802, 308.71, 59.0727</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-fits">
+<h3>Model fits<a class="headerlink" href="#model-fits" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model fits (ML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>linear: coefficients</p></td>
+<td><p>0.524711, 0.0171571</p></td>
+</tr>
+<tr class="row-odd"><td><p>linear: standard errors</p></td>
+<td><p>0.040439, 0.00356251</p></td>
+</tr>
+<tr class="row-even"><td><p>linear: tau2</p></td>
+<td><p>0.0107272</p></td>
+</tr>
+<tr class="row-odd"><td><p>linear: QM</p></td>
+<td><p>23.1941</p></td>
+</tr>
+<tr class="row-even"><td><p>linear: QM p value</p></td>
+<td><p>1.46449e-06</p></td>
+</tr>
+<tr class="row-odd"><td><p>linear: QE</p></td>
+<td><p>136.666</p></td>
+</tr>
+<tr class="row-even"><td><p>linear: R2 (%)</p></td>
+<td><p>45.4725</p></td>
+</tr>
+<tr class="row-odd"><td><p>quadratic: coefficients</p></td>
+<td><p>0.367914, 0.0575579, -0.00194122</p></td>
+</tr>
+<tr class="row-even"><td><p>quadratic: standard errors</p></td>
+<td><p>0.0682448, 0.0148965, 0.000699625</p></td>
+</tr>
+<tr class="row-odd"><td><p>quadratic: tau2</p></td>
+<td><p>0.00844746</p></td>
+</tr>
+<tr class="row-even"><td><p>quadratic: QM</p></td>
+<td><p>33.6603</p></td>
+</tr>
+<tr class="row-odd"><td><p>quadratic: QM p value</p></td>
+<td><p>4.90646e-08</p></td>
+</tr>
+<tr class="row-even"><td><p>quadratic: QE</p></td>
+<td><p>124.331</p></td>
+</tr>
+<tr class="row-odd"><td><p>quadratic: R2 (%)</p></td>
+<td><p>57.0606</p></td>
+</tr>
+<tr class="row-even"><td><p>cubic: coefficients</p></td>
+<td><p>0.252932, 0.109779, -0.00789348, 0.000190865</p></td>
+</tr>
+<tr class="row-odd"><td><p>cubic: standard errors</p></td>
+<td><p>0.114293, 0.0442599, 0.00480299, 0.000152368</p></td>
+</tr>
+<tr class="row-even"><td><p>cubic: tau2</p></td>
+<td><p>0.00835743</p></td>
+</tr>
+<tr class="row-odd"><td><p>cubic: QM</p></td>
+<td><p>35.3805</p></td>
+</tr>
+<tr class="row-even"><td><p>cubic: QM p value</p></td>
+<td><p>1.01237e-07</p></td>
+</tr>
+<tr class="row-odd"><td><p>cubic: QE</p></td>
+<td><p>122.885</p></td>
+</tr>
+<tr class="row-even"><td><p>cubic: R2 (%)</p></td>
+<td><p>57.5182</p></td>
+</tr>
+<tr class="row-odd"><td><p>spline: coefficients</p></td>
+<td><p>0.341392, 0.0568568, -0.0997869, 0.231569</p></td>
+</tr>
+<tr class="row-even"><td><p>spline: standard errors</p></td>
+<td><p>0.0786613, 0.0166725, 0.0574659, 0.174699</p></td>
+</tr>
+<tr class="row-odd"><td><p>spline: tau2</p></td>
+<td><p>0.00851162</p></td>
+</tr>
+<tr class="row-even"><td><p>spline: QM</p></td>
+<td><p>34.4704</p></td>
+</tr>
+<tr class="row-odd"><td><p>spline: QM p value</p></td>
+<td><p>1.57618e-07</p></td>
+</tr>
+<tr class="row-even"><td><p>spline: QE</p></td>
+<td><p>123.783</p></td>
+</tr>
+<tr class="row-odd"><td><p>spline: R2 (%)</p></td>
+<td><p>56.7344</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fit-statistics">
+<h3>Fit statistics<a class="headerlink" href="#fit-statistics" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fit statistics (linear, quadratic, cubic, spline)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>log-likelihood</p></td>
+<td><p>28.4196, 32.1064, 32.8907, 32.5647</p></td>
+</tr>
+<tr class="row-odd"><td><p>deviance</p></td>
+<td><p>122.158, 114.785, 113.216, 113.868</p></td>
+</tr>
+<tr class="row-even"><td><p>AIC</p></td>
+<td><p>-50.8393, -56.2128, -55.7814, -55.1294</p></td>
+</tr>
+<tr class="row-odd"><td><p>BIC</p></td>
+<td><p>-43.6932, -46.6847, -43.8712, -43.2193</p></td>
+</tr>
+<tr class="row-even"><td><p>AICc</p></td>
+<td><p>-50.5235, -55.6794, -54.9706, -54.3186</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="predictions">
+<h3>Predictions<a class="headerlink" href="#predictions" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Predicted mean effects</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>linear: all 77 grid values (1 to 20 weeks)</p></td>
+<td><p>0.541868, 0.546157, 0.550447, … (77 values)</p></td>
+</tr>
+<tr class="row-odd"><td><p>linear: CI lower bounds on the grid</p></td>
+<td><p>0.468747, 0.474547, 0.480335, … (77 values)</p></td>
+</tr>
+<tr class="row-even"><td><p>linear: CI upper bounds on the grid</p></td>
+<td><p>0.614989, 0.617768, 0.620558, … (77 values)</p></td>
+</tr>
+<tr class="row-odd"><td><p>linear: at 25 weeks (estimate, CI lower, CI upper)</p></td>
+<td><p>0.953639, 0.843403, 1.06387</p></td>
+</tr>
+<tr class="row-even"><td><p>cubic: all 77 grid values (1 to 20 weeks)</p></td>
+<td><p>0.355009, 0.378196, 0.400485, … (77 values)</p></td>
+</tr>
+<tr class="row-odd"><td><p>cubic: CI lower bounds on the grid</p></td>
+<td><p>0.202534, 0.240493, 0.276303, … (77 values)</p></td>
+</tr>
+<tr class="row-even"><td><p>cubic: CI upper bounds on the grid</p></td>
+<td><p>0.507485, 0.515899, 0.524668, … (77 values)</p></td>
+</tr>
+<tr class="row-odd"><td><p>cubic: at 25 weeks (estimate, CI lower, CI upper)</p></td>
+<td><p>1.04627, 0.286176, 1.80636</p></td>
+</tr>
+<tr class="row-even"><td><p>spline: all 77 grid values (1 to 20 weeks)</p></td>
+<td><p>0.398249, 0.412463, 0.426677, … (77 values)</p></td>
+</tr>
+<tr class="row-odd"><td><p>spline: CI lower bounds on the grid</p></td>
+<td><p>0.273864, 0.295284, 0.31657, … (77 values)</p></td>
+</tr>
+<tr class="row-even"><td><p>spline: CI upper bounds on the grid</p></td>
+<td><p>0.522634, 0.529642, 0.536784, … (77 values)</p></td>
+</tr>
+<tr class="row-odd"><td><p>spline: at 25 weeks (estimate, CI lower, CI upper)</p></td>
+<td><p>0.847321, 0.567141, 1.1275</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The linear model predicts 0.559 at 2 weeks, where the simulated truth is 0.441, and keeps rising at the long end where the truth is flat. Both curves stay much closer to the truth across the observed range. The Wald test of the non-linear spline terms and the two likelihood ratio tests all have p values near 0.01 to 0.02. The likelihood ratio tests are valid because the models are nested (the line is the spline or the cubic with the extra coefficients set to zero) and were fitted by maximum likelihood. Likelihoods from REML fits must not be compared between models with different moderators, which is why <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;ML&quot;</span></code> is used throughout. AIC and AICc prefer all three curves to the line and rank the quadratic model first.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The spline basis functions of R (<code class="docutils literal notranslate"><span class="pre">rms::rcs</span></code>, <code class="docutils literal notranslate"><span class="pre">splines::ns</span></code>) and the penalised smooths of mgcv are not part of <code>metafor</code> in any language. The restricted cubic spline basis here is
+written out as a short function; thin plate and other penalised smooths are not covered.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “Modeling Non-Linear Associations in Meta-Regression” page of the <code>metafor</code> project documentation, <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:non_linear_meta_regression">https://www.metafor-project.org/doku.php/tips:non_linear_meta_regression</a>; see the original for the R version. The text, code, simulated data and figures on this page were written for this project. The restricted cubic spline basis follows the formula in Harrell (2015), Regression Modeling Strategies, 2nd edition.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="multiple-imputation-with-mice-and-metafor.html"><span class="pn-label">previous</span><span class="pn-title">Multiple imputation for missing moderators</span></a><a class="pn-next" href="random-effects-mh-method.html"><span class="pn-label">next</span><span class="pn-title">The random-effects Mantel-Haenszel method</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Curved relationships in meta-regression</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#figure">Figure</a></li>
+<li><a class="reference internal" href="#spline-basis">Spline basis</a></li>
+<li><a class="reference internal" href="#model-fits">Model fits</a></li>
+<li><a class="reference internal" href="#fit-statistics">Fit statistics</a></li>
+<li><a class="reference internal" href="#predictions">Predictions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

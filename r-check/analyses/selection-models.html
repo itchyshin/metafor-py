@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Selection models: step functions and smooth weight functions - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/selection-models.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-selection-models-step-functions-and-smooth-weight-functions">
+<h1>Numbers checked against R: Selection models: step functions and smooth weight functions<a class="headerlink" href="#numbers-checked-against-r-selection-models-step-functions-and-smooth-weight-functions" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Selection models: step functions and smooth weight functions</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/selection-models.html"><span class="std std-doc">Selection models: step functions and smooth weight functions</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/selection-models.html"><span class="std std-doc">Back to the lesson: Selection models: step functions and smooth weight functions</span></a></p>
+<p class="count-line" data-n="168" data-big="1.1e-09" data-bad="0"><strong>Values listed on this page: 168</strong> (Python beside R, in the tables below). Largest difference 1.1e-09; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Selection models for publication bias: step functions and smooth weight functions</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="c1"># Part 1. 81 effects from studies of whether the colour red makes a person look more attractive</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.lehmann2018</span><span class="w">                    </span><span class="c1"># yi = standardized mean difference, vi = its sampling variance</span>
+<span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span><span class="w">   </span><span class="c1"># selection models are fitted by maximum likelihood</span>
+<span class="n">res</span>
+
+<span class="c1"># Step functions: studies with a one-sided p value above a cutpoint are less likely to be published</span>
+<span class="n">sel1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.025</span><span class="p">)</span><span class="w">             </span><span class="c1"># one cutpoint</span>
+<span class="n">sel2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">))</span><span class="w">     </span><span class="c1"># two cutpoints</span>
+<span class="n">sel1</span>
+<span class="n">sel2</span>
+<span class="nf">anova</span><span class="p">(</span><span class="n">sel1</span><span class="p">,</span><span class="w"> </span><span class="n">sel2</span><span class="p">)</span><span class="w">                         </span><span class="c1"># does the second cutpoint improve the fit?</span>
+
+<span class="c1"># Profile likelihood for the relative weight of the non-significant studies in the one-cutpoint model</span>
+<span class="n">ci_delta</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">confint</span><span class="p">(</span><span class="n">sel1</span><span class="p">,</span><span class="w"> </span><span class="n">delta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="n">ci_tau2</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">confint</span><span class="p">(</span><span class="n">sel1</span><span class="p">,</span><span class="w"> </span><span class="n">tau2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="n">prof</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">profile</span><span class="p">(</span><span class="n">sel1</span><span class="p">,</span><span class="w"> </span><span class="n">delta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">xlim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="n">plot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+
+<span class="c1"># The same step model with the weights forced to fall as p rises</span>
+<span class="n">sel3</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="m">0.10</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">))</span>
+<span class="n">sel3d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="m">0.10</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">),</span><span class="w"> </span><span class="n">decreasing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+
+<span class="c1"># Smooth weight functions: the weight changes gradually with the p value</span>
+<span class="n">types</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"beta"</span><span class="p">,</span><span class="w"> </span><span class="s">"halfnorm"</span><span class="p">,</span><span class="w"> </span><span class="s">"negexp"</span><span class="p">,</span><span class="w"> </span><span class="s">"logistic"</span><span class="p">,</span><span class="w"> </span><span class="s">"power"</span><span class="p">)</span>
+<span class="n">smooth</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">types</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">type</span><span class="p">))</span>
+<span class="nf">names</span><span class="p">(</span><span class="n">smooth</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">types</span>
+<span class="n">smooth</span><span class="o">$</span><span class="n">halfnorm</span>
+
+<span class="c1"># One table for all models</span>
+<span class="n">models</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="n">none</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">step1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sel1</span><span class="p">,</span><span class="w"> </span><span class="n">step2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sel2</span><span class="p">),</span><span class="w"> </span><span class="n">smooth</span><span class="p">)</span>
+<span class="n">tab</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">estimate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">models</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="n">m</span><span class="o">$</span><span class="n">beta</span><span class="p">[</span><span class="m">1</span><span class="p">]),</span>
+<span class="w">                  </span><span class="n">ci.lb</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">models</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="n">m</span><span class="o">$</span><span class="n">ci.lb</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">ci.ub</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">models</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="n">m</span><span class="o">$</span><span class="n">ci.ub</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">tau2</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">models</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="n">m</span><span class="o">$</span><span class="n">tau2</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">AIC</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">models</span><span class="p">,</span><span class="w"> </span><span class="n">AIC</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">LRT.pval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">models</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">is.null</span><span class="p">(</span><span class="n">m</span><span class="o">$</span><span class="n">LRTp</span><span class="p">))</span><span class="w"> </span><span class="kc">NA</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">m</span><span class="o">$</span><span class="n">LRTp</span><span class="p">))</span>
+<span class="nf">round</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+
+<span class="c1"># Estimated selection functions (plot() returns the curve; here they are drawn together)</span>
+<span class="nf">pdf</span><span class="p">(</span><span class="kc">NULL</span><span class="p">)</span>
+<span class="n">curves</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="n">step2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sel2</span><span class="p">),</span><span class="w"> </span><span class="n">smooth</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"halfnorm"</span><span class="p">,</span><span class="w"> </span><span class="s">"negexp"</span><span class="p">,</span><span class="w"> </span><span class="s">"logistic"</span><span class="p">,</span><span class="w"> </span><span class="s">"power"</span><span class="p">)]),</span><span class="w"> </span><span class="n">plot</span><span class="p">)</span>
+<span class="nf">invisible</span><span class="p">(</span><span class="nf">dev.off</span><span class="p">())</span>
+<span class="n">cols</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"black"</span><span class="p">,</span><span class="w"> </span><span class="s">"#1b6ca8"</span><span class="p">,</span><span class="w"> </span><span class="s">"#d95f02"</span><span class="p">,</span><span class="w"> </span><span class="s">"#2a9d5c"</span><span class="p">,</span><span class="w"> </span><span class="s">"#9b59b6"</span><span class="p">)</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"selection_functions_R.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7.5</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">)</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="nf">plot</span><span class="p">(</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">xlim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">ylim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1.05</span><span class="p">),</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"One-sided p value"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Relative likelihood of selection"</span><span class="p">,</span><span class="w"> </span><span class="n">las</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_along</span><span class="p">(</span><span class="n">curves</span><span class="p">))</span><span class="w"> </span><span class="nf">lines</span><span class="p">(</span><span class="n">curves</span><span class="p">[[</span><span class="n">i</span><span class="p">]]</span><span class="o">$</span><span class="n">xs</span><span class="p">,</span><span class="w"> </span><span class="n">curves</span><span class="p">[[</span><span class="n">i</span><span class="p">]]</span><span class="o">$</span><span class="n">ys</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="s">"s"</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">"l"</span><span class="p">)</span>
+<span class="nf">rug</span><span class="p">(</span><span class="n">sel1</span><span class="o">$</span><span class="n">pvals</span><span class="p">)</span>
+<span class="nf">legend</span><span class="p">(</span><span class="s">"topright"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"step (0.025, 0.5)"</span><span class="p">,</span><span class="w"> </span><span class="s">"half-normal"</span><span class="p">,</span><span class="w"> </span><span class="s">"negative exponential"</span><span class="p">,</span><span class="w"> </span><span class="s">"logistic"</span><span class="p">,</span><span class="w"> </span><span class="s">"power"</span><span class="p">),</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">bty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"n"</span><span class="p">)</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+
+<span class="c1"># Profile likelihood of the weight parameter, with the 95% cut-off line</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"profile_delta_R.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">)</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="nf">plot</span><span class="p">(</span><span class="n">prof</span><span class="o">$</span><span class="n">delta</span><span class="p">,</span><span class="w"> </span><span class="n">prof</span><span class="o">$</span><span class="n">ll</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"o"</span><span class="p">,</span><span class="w"> </span><span class="n">pch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">19</span><span class="p">,</span><span class="w"> </span><span class="n">las</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Relative weight of studies with p &gt; 0.025"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Log-likelihood"</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">logLik</span><span class="p">(</span><span class="n">sel1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">qchisq</span><span class="p">(</span><span class="m">0.95</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">ci_delta</span><span class="o">$</span><span class="n">random</span><span class="p">[</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="p">]),</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+
+<span class="c1"># Part 2. Sensitivity analysis with fixed weights: 23 trials of practice facilitation</span>
+<span class="n">bas</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.baskerville2012</span>
+<span class="n">res_b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">smd</span><span class="p">,</span><span class="w"> </span><span class="n">sei</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">se</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bas</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">steps</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.05</span><span class="p">,</span><span class="w"> </span><span class="m">0.10</span><span class="p">,</span><span class="w"> </span><span class="m">0.50</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="n">moderate</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res_b</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steps</span><span class="p">,</span><span class="w"> </span><span class="n">delta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">0.9</span><span class="p">,</span><span class="w"> </span><span class="m">0.7</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">))</span>
+<span class="n">severe</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res_b</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steps</span><span class="p">,</span><span class="w"> </span><span class="n">delta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">0.7</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span><span class="w"> </span><span class="m">0.3</span><span class="p">))</span>
+<span class="n">moderate</span>
+<span class="n">severe</span>
+<span class="n">sel_b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">selmodel</span><span class="p">(</span><span class="n">res_b</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"stepfun"</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.025</span><span class="p">)</span><span class="w">   </span><span class="c1"># an estimated weight, for comparison</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="red-and-attractiveness-no-selection-and-step-functions-81-effects">
+<h3>Red and attractiveness: no selection and step functions (81 effects)<a class="headerlink" href="#red-and-attractiveness-no-selection-and-step-functions-81-effects" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Red and attractiveness: no selection and step functions (81 effects)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No selection: mean effect</p></td>
+<td><p>0.206854</p></td>
+<td><p>0.206854</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No selection: CI lower</p></td>
+<td><p>0.119051</p></td>
+<td><p>0.119051</p></td>
+<td><p>4.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>No selection: CI upper</p></td>
+<td><p>0.294657</p></td>
+<td><p>0.294657</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No selection: tau^2</p></td>
+<td><p>0.100869</p></td>
+<td><p>0.100869</p></td>
+<td><p>2.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>No selection: log-likelihood</p></td>
+<td><p>-45.3467</p></td>
+<td><p>-45.3467</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Effects with one-sided p of 0.025 or less</p></td>
+<td><p>25</p></td>
+<td><p>25</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>One cutpoint: mean effect</p></td>
+<td><p>0.1328</p></td>
+<td><p>0.1328</p></td>
+<td><p>3.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>One cutpoint: standard error</p></td>
+<td><p>0.0655245</p></td>
+<td><p>0.0655245</p></td>
+<td><p>2.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>One cutpoint: CI lower</p></td>
+<td><p>0.00437388</p></td>
+<td><p>0.00437388</p></td>
+<td><p>4.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>One cutpoint: CI upper</p></td>
+<td><p>0.261225</p></td>
+<td><p>0.261225</p></td>
+<td><p>4.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>One cutpoint: tau^2</p></td>
+<td><p>0.0811283</p></td>
+<td><p>0.0811283</p></td>
+<td><p>2.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>One cutpoint: weight of interval 2</p></td>
+<td><p>0.548454</p></td>
+<td><p>0.548454</p></td>
+<td><p>1.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>One cutpoint: standard error of weight 2</p></td>
+<td><p>0.249511</p></td>
+<td><p>0.249511</p></td>
+<td><p>8.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>One cutpoint: test of the weights (LRT)</p></td>
+<td><p>1.76462</p></td>
+<td><p>1.76462</p></td>
+<td><p>4.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>One cutpoint: p value of the test</p></td>
+<td><p>0.184049</p></td>
+<td><p>0.184049</p></td>
+<td><p>9.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>One cutpoint: log-likelihood</p></td>
+<td><p>-44.4644</p></td>
+<td><p>-44.4644</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>One cutpoint: AIC</p></td>
+<td><p>94.9287</p></td>
+<td><p>94.9287</p></td>
+<td><p>1.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: mean effect</p></td>
+<td><p>0.0725095</p></td>
+<td><p>0.0725095</p></td>
+<td><p>7.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two cutpoints: standard error</p></td>
+<td><p>0.09004</p></td>
+<td><p>0.09004</p></td>
+<td><p>5.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: CI lower</p></td>
+<td><p>-0.103966</p></td>
+<td><p>-0.103966</p></td>
+<td><p>3.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two cutpoints: CI upper</p></td>
+<td><p>0.248985</p></td>
+<td><p>0.248985</p></td>
+<td><p>1.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: tau^2</p></td>
+<td><p>0.0841995</p></td>
+<td><p>0.0841995</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two cutpoints: weight of interval 2</p></td>
+<td><p>0.50223</p></td>
+<td><p>0.50223</p></td>
+<td><p>4.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: weight of interval 3</p></td>
+<td><p>0.341002</p></td>
+<td><p>0.341002</p></td>
+<td><p>1.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two cutpoints: standard error of weight 2</p></td>
+<td><p>0.2337</p></td>
+<td><p>0.2337</p></td>
+<td><p>1.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: standard error of weight 3</p></td>
+<td><p>0.229157</p></td>
+<td><p>0.229157</p></td>
+<td><p>1.9e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two cutpoints: test of the weights (LRT)</p></td>
+<td><p>2.71822</p></td>
+<td><p>2.71822</p></td>
+<td><p>3.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: p value of the test</p></td>
+<td><p>0.256889</p></td>
+<td><p>0.256889</p></td>
+<td><p>3.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two cutpoints: log-likelihood</p></td>
+<td><p>-43.9876</p></td>
+<td><p>-43.9876</p></td>
+<td><p>2.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two cutpoints: AIC</p></td>
+<td><p>95.9751</p></td>
+<td><p>95.9751</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints: mean effect</p></td>
+<td><p>0.0701209</p></td>
+<td><p>0.0701209</p></td>
+<td><p>8.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints: standard error</p></td>
+<td><p>0.0972526</p></td>
+<td><p>0.0972526</p></td>
+<td><p>1.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints: CI lower</p></td>
+<td><p>-0.120491</p></td>
+<td><p>-0.120491</p></td>
+<td><p>3.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints: CI upper</p></td>
+<td><p>0.260732</p></td>
+<td><p>0.260732</p></td>
+<td><p>2.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints: tau^2</p></td>
+<td><p>0.0838447</p></td>
+<td><p>0.0838447</p></td>
+<td><p>7.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints: weight of interval 2</p></td>
+<td><p>0.507125</p></td>
+<td><p>0.507125</p></td>
+<td><p>2.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints: weight of interval 3</p></td>
+<td><p>0.493367</p></td>
+<td><p>0.493367</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints: weight of interval 4</p></td>
+<td><p>0.335251</p></td>
+<td><p>0.335251</p></td>
+<td><p>8.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints: test of the weights (LRT)</p></td>
+<td><p>2.72235</p></td>
+<td><p>2.72235</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints: p value of the test</p></td>
+<td><p>0.436443</p></td>
+<td><p>0.436443</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints: log-likelihood</p></td>
+<td><p>-43.9855</p></td>
+<td><p>-43.9855</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints: AIC</p></td>
+<td><p>97.971</p></td>
+<td><p>97.971</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints, decreasing: mean effect</p></td>
+<td><p>0.0698141</p></td>
+<td><p>0.0698141</p></td>
+<td><p>6.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints, decreasing: standard error</p></td>
+<td><p>0.0971306</p></td>
+<td><p>0.0971306</p></td>
+<td><p>1.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints, decreasing: CI lower</p></td>
+<td><p>-0.120558</p></td>
+<td><p>-0.120558</p></td>
+<td><p>3.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints, decreasing: CI upper</p></td>
+<td><p>0.260187</p></td>
+<td><p>0.260187</p></td>
+<td><p>3.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints, decreasing: tau^2</p></td>
+<td><p>0.0838003</p></td>
+<td><p>0.0838003</p></td>
+<td><p>4.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints, decreasing: weight of interval 2</p></td>
+<td><p>0.507763</p></td>
+<td><p>0.507763</p></td>
+<td><p>2.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints, decreasing: weight of interval 3</p></td>
+<td><p>0.492275</p></td>
+<td><p>0.492275</p></td>
+<td><p>8.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints, decreasing: weight of interval 4</p></td>
+<td><p>0.334509</p></td>
+<td><p>0.334509</p></td>
+<td><p>4.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints, decreasing: test of the weights (LRT)</p></td>
+<td><p>2.72228</p></td>
+<td><p>2.72228</p></td>
+<td><p>5.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints, decreasing: p value of the test</p></td>
+<td><p>0.436454</p></td>
+<td><p>0.436454</p></td>
+<td><p>8.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Three cutpoints, decreasing: log-likelihood</p></td>
+<td><p>-43.9855</p></td>
+<td><p>-43.9855</p></td>
+<td><p>2.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three cutpoints, decreasing: AIC</p></td>
+<td><p>97.9711</p></td>
+<td><p>97.9711</p></td>
+<td><p>5.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Two against one cutpoint: LRT</p></td>
+<td><p>0.953598</p></td>
+<td><p>0.953598</p></td>
+<td><p>7.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two against one cutpoint: p value</p></td>
+<td><p>0.328805</p></td>
+<td><p>0.328805</p></td>
+<td><p>1.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-likelihood-for-the-one-cutpoint-model">
+<h3>Profile likelihood for the one-cutpoint model<a class="headerlink" href="#profile-likelihood-for-the-one-cutpoint-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile likelihood for the one-cutpoint model</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Weight of studies with p &gt; 0.025: estimate</p></td>
+<td><p>0.548454</p></td>
+<td><p>0.548454</p></td>
+<td><p>1.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight of studies with p &gt; 0.025: CI lower</p></td>
+<td><p>0.222243</p></td>
+<td><p>0.222243</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Weight of studies with p &gt; 0.025: CI upper</p></td>
+<td><p>1.32834</p></td>
+<td><p>1.32834</p></td>
+<td><p>1.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2: estimate</p></td>
+<td><p>0.0811283</p></td>
+<td><p>0.0811283</p></td>
+<td><p>2.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2: CI lower</p></td>
+<td><p>0.0406534</p></td>
+<td><p>0.0406534</p></td>
+<td><p>3.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2: CI upper</p></td>
+<td><p>0.14764</p></td>
+<td><p>0.14764</p></td>
+<td><p>6.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the weight fixed at 0.1</p></td>
+<td><p>-51.1165</p></td>
+<td><p>-51.1165</p></td>
+<td><p>7.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood with the weight fixed at 0.5</p></td>
+<td><p>-44.485</p></td>
+<td><p>-44.485</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the weight fixed at 1</p></td>
+<td><p>-45.3467</p></td>
+<td><p>-45.3467</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood with the weight fixed at 1.5</p></td>
+<td><p>-46.952</p></td>
+<td><p>-46.952</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the weight fixed at 2</p></td>
+<td><p>-48.5848</p></td>
+<td><p>-48.5848</p></td>
+<td><p>2.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="red-and-attractiveness-smooth-weight-functions">
+<h3>Red and attractiveness: smooth weight functions<a class="headerlink" href="#red-and-attractiveness-smooth-weight-functions" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Red and attractiveness: smooth weight functions</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Half-normal: mean effect</p></td>
+<td><p>0.0847758</p></td>
+<td><p>0.0847758</p></td>
+<td><p>3.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal: standard error</p></td>
+<td><p>0.0775717</p></td>
+<td><p>0.0775717</p></td>
+<td><p>1.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Half-normal: CI lower</p></td>
+<td><p>-0.0672621</p></td>
+<td><p>-0.0672621</p></td>
+<td><p>3.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal: CI upper</p></td>
+<td><p>0.236814</p></td>
+<td><p>0.236814</p></td>
+<td><p>3.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Half-normal: tau^2</p></td>
+<td><p>0.128898</p></td>
+<td><p>0.128898</p></td>
+<td><p>1.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal: delta</p></td>
+<td><p>1.02889</p></td>
+<td><p>1.02889</p></td>
+<td><p>1.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Half-normal: standard error of delta</p></td>
+<td><p>0.493423</p></td>
+<td><p>0.493423</p></td>
+<td><p>7.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal: test of selection (LRT)</p></td>
+<td><p>1.65213</p></td>
+<td><p>1.65213</p></td>
+<td><p>4.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Half-normal: p value of the test</p></td>
+<td><p>0.198669</p></td>
+<td><p>0.198669</p></td>
+<td><p>4.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal: AIC</p></td>
+<td><p>95.0412</p></td>
+<td><p>95.0412</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential: mean effect</p></td>
+<td><p>0.111813</p></td>
+<td><p>0.111813</p></td>
+<td><p>9.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential: standard error</p></td>
+<td><p>0.120092</p></td>
+<td><p>0.120092</p></td>
+<td><p>7.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential: CI lower</p></td>
+<td><p>-0.123563</p></td>
+<td><p>-0.123563</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential: CI upper</p></td>
+<td><p>0.34719</p></td>
+<td><p>0.34719</p></td>
+<td><p>8.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential: tau^2</p></td>
+<td><p>0.110805</p></td>
+<td><p>0.110805</p></td>
+<td><p>2.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential: delta</p></td>
+<td><p>0.744129</p></td>
+<td><p>0.744129</p></td>
+<td><p>1.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential: standard error of delta</p></td>
+<td><p>0.815545</p></td>
+<td><p>0.815545</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential: test of selection (LRT)</p></td>
+<td><p>0.836074</p></td>
+<td><p>0.836074</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential: p value of the test</p></td>
+<td><p>0.360522</p></td>
+<td><p>0.360522</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential: AIC</p></td>
+<td><p>95.8573</p></td>
+<td><p>95.8573</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic: mean effect</p></td>
+<td><p>0.0993335</p></td>
+<td><p>0.0993335</p></td>
+<td><p>1.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic: standard error</p></td>
+<td><p>0.122962</p></td>
+<td><p>0.122962</p></td>
+<td><p>1.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic: CI lower</p></td>
+<td><p>-0.141668</p></td>
+<td><p>-0.141668</p></td>
+<td><p>3.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic: CI upper</p></td>
+<td><p>0.340335</p></td>
+<td><p>0.340335</p></td>
+<td><p>3.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic: tau^2</p></td>
+<td><p>0.114737</p></td>
+<td><p>0.114737</p></td>
+<td><p>2.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic: delta</p></td>
+<td><p>1.30606</p></td>
+<td><p>1.30606</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic: standard error of delta</p></td>
+<td><p>1.05481</p></td>
+<td><p>1.05481</p></td>
+<td><p>1.1e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic: test of selection (LRT)</p></td>
+<td><p>1.01385</p></td>
+<td><p>1.01385</p></td>
+<td><p>6.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic: p value of the test</p></td>
+<td><p>0.313982</p></td>
+<td><p>0.313982</p></td>
+<td><p>1.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic: AIC</p></td>
+<td><p>95.6795</p></td>
+<td><p>95.6795</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power: mean effect</p></td>
+<td><p>-0.257856</p></td>
+<td><p>-0.257856</p></td>
+<td><p>5.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power: standard error</p></td>
+<td><p>0.282852</p></td>
+<td><p>0.282852</p></td>
+<td><p>5.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power: CI lower</p></td>
+<td><p>-0.812236</p></td>
+<td><p>-0.812236</p></td>
+<td><p>1.0e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power: CI upper</p></td>
+<td><p>0.296524</p></td>
+<td><p>0.296524</p></td>
+<td><p>1.0e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power: tau^2</p></td>
+<td><p>0.2623</p></td>
+<td><p>0.2623</p></td>
+<td><p>6.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power: delta</p></td>
+<td><p>0.589091</p></td>
+<td><p>0.589091</p></td>
+<td><p>8.9e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power: standard error of delta</p></td>
+<td><p>0.207643</p></td>
+<td><p>0.207643</p></td>
+<td><p>2.9e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power: test of selection (LRT)</p></td>
+<td><p>9.83306</p></td>
+<td><p>9.83306</p></td>
+<td><p>6.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power: p value of the test</p></td>
+<td><p>0.00171403</p></td>
+<td><p>0.00171403</p></td>
+<td><p>5.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power: AIC</p></td>
+<td><p>86.8603</p></td>
+<td><p>86.8603</p></td>
+<td><p>5.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Beta: mean effect</p></td>
+<td><p>0.525658</p></td>
+<td><p>0.525658</p></td>
+<td><p>2.2e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Beta: standard error</p></td>
+<td><p>0.38446</p></td>
+<td><p>0.38446</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Beta: CI lower</p></td>
+<td><p>-0.227871</p></td>
+<td><p>-0.227871</p></td>
+<td><p>2.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Beta: CI upper</p></td>
+<td><p>1.27919</p></td>
+<td><p>1.27919</p></td>
+<td><p>2.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Beta: tau^2</p></td>
+<td><p>0.535495</p></td>
+<td><p>0.535495</p></td>
+<td><p>5.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Beta: delta 1</p></td>
+<td><p>1.31546</p></td>
+<td><p>1.31546</p></td>
+<td><p>8.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Beta: standard error of delta 1</p></td>
+<td><p>0.0870372</p></td>
+<td><p>0.0870372</p></td>
+<td><p>1.8e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Beta: delta 2</p></td>
+<td><p>1.52446</p></td>
+<td><p>1.52446</p></td>
+<td><p>9.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Beta: standard error of delta 2</p></td>
+<td><p>0.206012</p></td>
+<td><p>0.206012</p></td>
+<td><p>1.0e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Beta: test of selection (LRT)</p></td>
+<td><p>22.6306</p></td>
+<td><p>22.6306</p></td>
+<td><p>6.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Beta: p value of the test</p></td>
+<td><p>1.21851e-05</p></td>
+<td><p>1.21851e-05</p></td>
+<td><p>2.5e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Beta: AIC</p></td>
+<td><p>76.0628</p></td>
+<td><p>76.0628</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="estimated-relative-likelihood-of-selection-at-chosen-p-values">
+<h3>Estimated relative likelihood of selection at chosen p values<a class="headerlink" href="#estimated-relative-likelihood-of-selection-at-chosen-p-values" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Estimated relative likelihood of selection at chosen p values</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Step (0.025, 0.5), p near 0.025</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step (0.025, 0.5), p near 0.1</p></td>
+<td><p>0.50223</p></td>
+<td><p>0.50223</p></td>
+<td><p>4.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Step (0.025, 0.5), p near 0.5</p></td>
+<td><p>0.50223</p></td>
+<td><p>0.50223</p></td>
+<td><p>4.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step (0.025, 0.5), p near 1</p></td>
+<td><p>0.341002</p></td>
+<td><p>0.341002</p></td>
+<td><p>1.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Half-normal, p near 0.025</p></td>
+<td><p>0.999356</p></td>
+<td><p>0.999356</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal, p near 0.1</p></td>
+<td><p>0.989743</p></td>
+<td><p>0.989743</p></td>
+<td><p>1.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Half-normal, p near 0.5</p></td>
+<td><p>0.772798</p></td>
+<td><p>0.772798</p></td>
+<td><p>2.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Half-normal, p near 1</p></td>
+<td><p>0.357404</p></td>
+<td><p>0.357404</p></td>
+<td><p>4.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential, p near 0.025</p></td>
+<td><p>0.98155</p></td>
+<td><p>0.98155</p></td>
+<td><p>2.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential, p near 0.1</p></td>
+<td><p>0.928219</p></td>
+<td><p>0.928219</p></td>
+<td><p>9.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Negative exponential, p near 0.5</p></td>
+<td><p>0.689053</p></td>
+<td><p>0.689053</p></td>
+<td><p>3.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative exponential, p near 1</p></td>
+<td><p>0.475148</p></td>
+<td><p>0.475148</p></td>
+<td><p>4.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic, p near 0.025</p></td>
+<td><p>0.983659</p></td>
+<td><p>0.983659</p></td>
+<td><p>1.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic, p near 0.1</p></td>
+<td><p>0.934725</p></td>
+<td><p>0.934725</p></td>
+<td><p>5.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Logistic, p near 0.5</p></td>
+<td><p>0.68432</p></td>
+<td><p>0.68432</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logistic, p near 1</p></td>
+<td><p>0.426294</p></td>
+<td><p>0.426294</p></td>
+<td><p>3.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power, p near 0.025</p></td>
+<td><p>0.985176</p></td>
+<td><p>0.985176</p></td>
+<td><p>2.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power, p near 0.1</p></td>
+<td><p>0.939753</p></td>
+<td><p>0.939753</p></td>
+<td><p>8.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Power, p near 0.5</p></td>
+<td><p>0.66437</p></td>
+<td><p>0.66437</p></td>
+<td><p>4.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power, p near 1</p></td>
+<td><p>0.00113382</p></td>
+<td><p>0.00113382</p></td>
+<td><p>1.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="practice-facilitation-fixed-weights-23-trials">
+<h3>Practice facilitation: fixed weights (23 trials)<a class="headerlink" href="#practice-facilitation-fixed-weights-23-trials" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Practice facilitation: fixed weights (23 trials)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No selection: mean effect</p></td>
+<td><p>0.555211</p></td>
+<td><p>0.555211</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No selection: CI lower</p></td>
+<td><p>0.431201</p></td>
+<td><p>0.431201</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>No selection: CI upper</p></td>
+<td><p>0.679221</p></td>
+<td><p>0.679221</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No selection: tau^2</p></td>
+<td><p>0.0162192</p></td>
+<td><p>0.0162192</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Moderate selection: mean effect</p></td>
+<td><p>0.517329</p></td>
+<td><p>0.517329</p></td>
+<td><p>1.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moderate selection: standard error</p></td>
+<td><p>0.0688775</p></td>
+<td><p>0.0688775</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Moderate selection: CI lower</p></td>
+<td><p>0.382331</p></td>
+<td><p>0.382331</p></td>
+<td><p>3.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moderate selection: CI upper</p></td>
+<td><p>0.652326</p></td>
+<td><p>0.652326</p></td>
+<td><p>3.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Moderate selection: tau^2</p></td>
+<td><p>0.0166091</p></td>
+<td><p>0.0166091</p></td>
+<td><p>7.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moderate selection: log-likelihood</p></td>
+<td><p>-4.97404</p></td>
+<td><p>-4.97404</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Severe selection: mean effect</p></td>
+<td><p>0.481969</p></td>
+<td><p>0.481969</p></td>
+<td><p>5.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Severe selection: standard error</p></td>
+<td><p>0.0692661</p></td>
+<td><p>0.0692661</p></td>
+<td><p>3.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Severe selection: CI lower</p></td>
+<td><p>0.34621</p></td>
+<td><p>0.34621</p></td>
+<td><p>6.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Severe selection: CI upper</p></td>
+<td><p>0.617729</p></td>
+<td><p>0.617729</p></td>
+<td><p>6.2e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Severe selection: tau^2</p></td>
+<td><p>0.0161908</p></td>
+<td><p>0.0161908</p></td>
+<td><p>1.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Severe selection: log-likelihood</p></td>
+<td><p>-3.6844</p></td>
+<td><p>-3.6844</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated weight, one cutpoint: mean effect</p></td>
+<td><p>0.469033</p></td>
+<td><p>0.469033</p></td>
+<td><p>1.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimated weight, one cutpoint: standard error</p></td>
+<td><p>0.0923737</p></td>
+<td><p>0.0923737</p></td>
+<td><p>2.8e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated weight, one cutpoint: CI lower</p></td>
+<td><p>0.287984</p></td>
+<td><p>0.287984</p></td>
+<td><p>5.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimated weight, one cutpoint: CI upper</p></td>
+<td><p>0.650082</p></td>
+<td><p>0.650082</p></td>
+<td><p>5.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated weight, one cutpoint: tau^2</p></td>
+<td><p>0.00769356</p></td>
+<td><p>0.00769356</p></td>
+<td><p>1.2e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimated weight, one cutpoint: log-likelihood</p></td>
+<td><p>-5.97974</p></td>
+<td><p>-5.97974</p></td>
+<td><p>1.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimated weight, one cutpoint: weight of p &gt; 0.025</p></td>
+<td><p>0.440444</p></td>
+<td><p>0.440444</p></td>
+<td><p>3.2e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimated weight, one cutpoint: p value of the test</p></td>
+<td><p>0.224993</p></td>
+<td><p>0.224993</p></td>
+<td><p>6.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;stepcon&quot;</span></code> (step function with constrained weights)</p></td>
+<td><p>not implemented when this page was run (fits now; see the update below)</p></td>
+<td><p>needs the Rsolnp package (not installed here)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>optimizer “BFGS” (the default)</p></td>
+<td><p>runs</p></td>
+<td><p>runs</p></td>
+<td><p>1.4e-13</p></td>
+</tr>
+<tr class="row-even"><td><p>optimizer “Nelder-Mead”</p></td>
+<td><p>runs</p></td>
+<td><p>runs</p></td>
+<td><p>1.1e-15</p></td>
+</tr>
+<tr class="row-odd"><td><p>optimizer “nlminb”</p></td>
+<td><p>runs</p></td>
+<td><p>runs</p></td>
+<td><p>6.5e-11</p></td>
+</tr>
+<tr class="row-even"><td><p>optimizer “nlm”</p></td>
+<td><p>not implemented</p></td>
+<td><p>runs</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>optimizer “bobyqa”</p></td>
+<td><p>not implemented</p></td>
+<td><p>runs</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>optimizer “ucminf”</p></td>
+<td><p>not implemented</p></td>
+<td><p>did not converge</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>optimizer “nloptr”</p></td>
+<td><p>not implemented</p></td>
+<td><p>runs</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>plot with <code class="docutils literal notranslate"><span class="pre">ci</span> <span class="pre">=</span> <span class="pre">&quot;wald&quot;</span></code></p></td>
+<td><p>runs</p></td>
+<td><p>runs</p></td>
+<td><p>1.7e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>plot with a bootstrap interval, seed 1234</p></td>
+<td><p>runs</p></td>
+<td><p>runs</p></td>
+<td><p>1.6e-10</p></td>
+</tr>
+<tr class="row-even"><td><p>plot with a bootstrap interval, R-style draws passed as <code class="docutils literal notranslate"><span class="pre">dsim</span></code></p></td>
+<td><p>not tested</p></td>
+<td><p>(reference)</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="Estimated selection functions, R" src="../../_images/selection_functions_R.png" /></p>
+<p><img alt="Profile likelihood of the weight in the one-cutpoint model, R" src="../../_images/profile_delta_R.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 168 values. The text below may count saved quantities that are not all listed in a table (it names 163), so its numbers can differ from the 168 listed here.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 163 quantities. The largest absolute difference from R in any of them is 1.1e-09;
+no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6.
+The tables do not show every stored number. Over all 316 finite values in the results files that can be compared with R (including z values, p values and standard errors of tau^2), the largest absolute difference is 2.3e-09 (halfnorm, zval), so the 1e-6 conclusion holds there too.
+Python maximises the same likelihood as R with its own implementation of the BFGS optimiser. Differences of about 1e-9 are plausibly optimiser tolerance, but this was not tested here.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="rothman2008.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a><a class="pn-next" href="spatial-maire2019.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Spatially correlated effects: distance-based structures</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Selection models: step functions and smooth weight functions</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#red-and-attractiveness-no-selection-and-step-functions-81-effects">Red and attractiveness: no selection and step functions (81 effects)</a></li>
+<li><a class="reference internal" href="#profile-likelihood-for-the-one-cutpoint-model">Profile likelihood for the one-cutpoint model</a></li>
+<li><a class="reference internal" href="#red-and-attractiveness-smooth-weight-functions">Red and attractiveness: smooth weight functions</a></li>
+<li><a class="reference internal" href="#estimated-relative-likelihood-of-selection-at-chosen-p-values">Estimated relative likelihood of selection at chosen p values</a></li>
+<li><a class="reference internal" href="#practice-facilitation-fixed-weights-23-trials">Practice facilitation: fixed weights (23 trials)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

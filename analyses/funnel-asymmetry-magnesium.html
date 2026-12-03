@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funnel asymmetry tests and their options: the magnesium trials - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/funnel-asymmetry-magnesium.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007b.html">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crede2010.html">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location-scale.html">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="funnel-asymmetry-tests-and-their-options-the-magnesium-trials">
+<h1>Funnel asymmetry tests and their options: the magnesium trials<a class="headerlink" href="#funnel-asymmetry-tests-and-their-options-the-magnesium-trials" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Funnel asymmetry tests and their options: the magnesium trials</p><p>R functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/regtest.html"><code class="docutils literal notranslate"><span class="pre">regtest</span></code></a>, <a class="reference external" href="https://wviechtb.github.io/metafor/reference/trimfill.html"><code class="docutils literal notranslate"><span class="pre">trimfill</span></code></a> (R has no separate write-up of this analysis).</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 234 values, largest difference 1.1e-12. <a class="reference internal" href="../r-check/analyses/funnel-asymmetry-magnesium.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A funnel plot sets each trial’s effect against its precision. When small trials report larger benefits than large ones, the plot is lopsided, and a family of methods tries to put a number on that: regression tests, a rank correlation test, trim and fill, and fail-safe N. Each of them has options, and the options are not cosmetic.</p>
+<p>The outcome is death. Fifteen of the trials are small or of moderate size and most of them favour magnesium. The sixteenth, ISIS-4, randomised about 58000 patients and found no benefit. The set is a standard teaching example for small-study effects, because here the answer is known: the largest trial disagrees with the pooled small ones.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load the data and pool the log odds ratios with an equal-effects and a random-effects (REML) model.</p></li>
+<li><p>Run the regression test with both models (<code class="docutils literal notranslate"><span class="pre">&quot;rma&quot;</span></code>: a meta-regression with the same heterogeneity model as the fit; <code class="docutils literal notranslate"><span class="pre">&quot;lm&quot;</span></code>: the classical weighted regression) and all six predictors.</p></li>
+<li><p>Run the rank correlation test.</p></li>
+<li><p>Run trim and fill with two estimators of the number of missing trials (<code class="docutils literal notranslate"><span class="pre">&quot;L0&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;R0&quot;</span></code>), on both sides, for both models. Try the third estimator (<code class="docutils literal notranslate"><span class="pre">&quot;Q0&quot;</span></code>) as well.</p></li>
+<li><p>Compute the fail-safe N in its four definitions.</p></li>
+<li><p>Run a cumulative meta-analysis, adding the trials from the most precise to the least precise, and in order of publication.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Funnel plot asymmetry in the magnesium trials: how much the answer depends on the options</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.egger2001"</span><span class="p">))</span>   <span class="c1"># 16 trials of intravenous magnesium after a heart attack</span>
+<span class="n">dat</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"study"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+
+<span class="c1"># Log odds ratios pooled with an equal-effects and a random-effects model</span>
+<span class="n">tabs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ai"</span><span class="p">],</span> <span class="n">n1i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n1i"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ci"</span><span class="p">],</span> <span class="n">n2i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n2i"</span><span class="p">],</span> <span class="n">slab</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]))</span>
+<span class="n">ee</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">,</span> <span class="o">**</span><span class="n">tabs</span><span class="p">)</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">,</span> <span class="o">**</span><span class="n">tabs</span><span class="p">)</span>
+
+<span class="c1"># 1. Regression tests: two models times six predictors</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">model</span><span class="p">,</span> <span class="n">predictor</span> <span class="ow">in</span> <span class="n">product</span><span class="p">([</span><span class="s2">"rma"</span><span class="p">,</span> <span class="s2">"lm"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"sei"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="s2">"ni"</span><span class="p">,</span> <span class="s2">"ninv"</span><span class="p">,</span> <span class="s2">"sqrtni"</span><span class="p">,</span> <span class="s2">"sqrtninv"</span><span class="p">]):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">regtest</span><span class="p">(</span><span class="n">re</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">predictor</span><span class="o">=</span><span class="n">predictor</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">predictor</span><span class="o">=</span><span class="n">predictor</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">zval</span><span class="p">,</span> <span class="n">pval</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">pval</span><span class="p">,</span>
+                     <span class="n">limit</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">est</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">r</span><span class="o">.</span><span class="n">est</span><span class="p">))</span>   <span class="c1"># estimate for an infinitely large trial</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># 2. Rank correlation test</span>
+<span class="n">rank</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">ranktest</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rank</span><span class="p">)</span>
+
+<span class="c1"># 3. Trim and fill: two estimators, both sides, both models</span>
+<span class="n">fills</span> <span class="o">=</span> <span class="p">{(</span><span class="n">name</span><span class="p">,</span> <span class="n">est</span><span class="p">,</span> <span class="n">side</span><span class="p">):</span> <span class="n">mf</span><span class="o">.</span><span class="n">trimfill</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="n">est</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">)</span>
+         <span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fit</span><span class="p">),</span> <span class="n">est</span><span class="p">,</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">product</span><span class="p">([(</span><span class="s2">"EE"</span><span class="p">,</span> <span class="n">ee</span><span class="p">),</span> <span class="p">(</span><span class="s2">"RE"</span><span class="p">,</span> <span class="n">re</span><span class="p">)],</span> <span class="p">[</span><span class="s2">"L0"</span><span class="p">,</span> <span class="s2">"R0"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">])}</span>
+<span class="n">tf</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="nb">dict</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">estimator</span><span class="o">=</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="n">key</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">k0</span><span class="o">=</span><span class="n">f</span><span class="o">.</span><span class="n">k0</span><span class="p">,</span> <span class="n">odds_ratio</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                        <span class="n">lb</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">ci_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">ub</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">ci_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fills</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">tf_default</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">trimfill</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>   <span class="c1"># side chosen by the function, estimator L0</span>
+
+<span class="c1"># 4. Fail-safe N: four definitions</span>
+<span class="n">yi</span><span class="p">,</span> <span class="n">vi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">yi</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">vi</span><span class="p">)</span>
+<span class="n">fs_rosenthal</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">)</span>                                        <span class="c1"># Rosenthal: how many null trials until p &gt; 0.05</span>
+<span class="n">fs_orwin</span>     <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"Orwin"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.9</span><span class="p">))</span>          <span class="c1"># Orwin: until the plain mean reaches OR = 0.9</span>
+<span class="n">fs_rosenberg</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"Rosenberg"</span><span class="p">)</span>                      <span class="c1"># Rosenberg: weighted, equal-effects version</span>
+<span class="n">fs_general</span>   <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"General"</span><span class="p">)</span>                        <span class="c1"># General: random-effects version</span>
+<span class="n">fs_general_t</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">fsn</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"General"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.9</span><span class="p">))</span>    <span class="c1"># General with an effect size target</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">f</span><span class="o">.</span><span class="n">fsnum</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fs_rosenthal</span><span class="p">,</span> <span class="n">fs_orwin</span><span class="p">,</span> <span class="n">fs_rosenberg</span><span class="p">,</span> <span class="n">fs_general</span><span class="p">,</span> <span class="n">fs_general_t</span><span class="p">)])</span>
+
+<span class="c1"># 5. Cumulative meta-analysis, adding trials from the most to the least precise, and in order of publication</span>
+<span class="n">cum_precision</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">cumul</span><span class="p">(</span><span class="n">re</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">vi</span><span class="p">)</span>
+<span class="n">cum_year</span>      <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">cumul</span><span class="p">(</span><span class="n">re</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"year"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cum_precision</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+<p>R builds the grid of options with <code class="docutils literal notranslate"><span class="pre">expand.grid</span></code> and <code class="docutils literal notranslate"><span class="pre">sapply</span></code>. Python loops over <code class="docutils literal notranslate"><span class="pre">itertools.product</span></code> and collects the rows in a pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   model predictor  statistic    pval   limit
+0    rma       sei    -4.6686  0.0000  0.0419
+1    rma        vi    -2.0914  0.0365 -0.4001
+2    rma        ni     2.0117  0.0442     NaN
+3    rma      ninv    -2.1125  0.0346 -0.3591
+4    rma    sqrtni     2.3460  0.0190     NaN
+5    rma  sqrtninv    -4.9772  0.0000  0.0735
+6     lm       sei    -5.7846  0.0000  0.0996
+7     lm        vi    -3.3473  0.0048  0.0336
+8     lm        ni     4.2822  0.0008     NaN
+9     lm      ninv    -3.6162  0.0028  0.0372
+10    lm    sqrtni     4.6410  0.0004     NaN
+11    lm  sqrtninv    -5.6083  0.0001  0.1050
+
+Rank Correlation Test for Funnel Plot Asymmetry
+
+Kendall's tau = 0.1500, p = 0.4503
+
+  model estimator   side  k0  odds_ratio     lb     ub
+0    EE        L0   left   0       1.015  0.956  1.077
+1    EE        L0  right   8       1.036  0.976  1.099
+2    EE        R0   left   0       1.015  0.956  1.077
+3    EE        R0  right  12       1.043  0.983  1.107
+4    RE        L0   left   0       0.465  0.307  0.704
+5    RE        L0  right   7       0.676  0.443  1.031
+6    RE        R0   left   0       0.465  0.307  0.704
+7    RE        R0  right   3       0.556  0.372  0.832
+[131.0, 139.0, 0.0, 17.0, 52.0]
+
+                   k estimate     se    zval   pval   ci.lb   ci.ub       Q 
+ISIS-4 1995        1   0.0576 0.0316  1.8200 0.0688 -0.0044  0.1196  0.0000 
+LIMIT-2 1992       2  -0.0922 0.1761 -0.5233 0.6007 -0.4374  0.2530  5.6659 
+Rasmussen 1986     3  -0.3141 0.2756 -1.1394 0.2545 -0.8543  0.2262 12.6553 
+Feldstedt 1988     4  -0.2161 0.2166 -0.9976 0.3185 -0.6405  0.2084 12.8017 
+Singh 1990         5  -0.2612 0.2001 -1.3051 0.1919 -0.6534  0.1310 14.6599 
+Shechter 1995      6  -0.4361 0.2459 -1.7737 0.0761 -0.9180  0.0458 22.4524 
+Golf 1991          7  -0.4646 0.2268 -2.0482 0.0405 -0.9091 -0.0200 24.4698 
+Thogersen 1991     8  -0.4817 0.2111 -2.2820 0.0225 -0.8954 -0.0680 26.1841 
+Shechter 1991      9  -0.5998 0.2272 -2.6407 0.0083 -1.0451 -0.1546 33.1583 
+Smith 1986        10  -0.6358 0.2208 -2.8789 0.0040 -1.0687 -0.2029 35.7439 
+Shechter 1989     11  -0.7159 0.2279 -3.1408 0.0017 -1.1626 -0.2692 40.8665 
+Pereira 1990      12  -0.7783 0.2308 -3.3727 0.0007 -1.2306 -0.3260 44.8895 
+Ceremuzynski 1989 13  -0.7895 0.2256 -3.4987 0.0005 -1.2317 -0.3472 46.0701 
+Morton 1984       14  -0.7840 0.2197 -3.5691 0.0004 -1.2146 -0.3535 46.5301 
+Abraham 1987      15  -0.7623 0.2143 -3.5573 0.0004 -1.1823 -0.3423 46.5318 
+Bertschat 1989    16  -0.7666 0.2118 -3.6194 0.0003 -1.1817 -0.3515 47.0593 
+                      Qp   tau2      I2      H2 
+ISIS-4 1995       1.0000 0.0000  0.0000  1.0000 
+LIMIT-2 1992      0.0173 0.0525 82.3506  5.6659 
+Rasmussen 1986    0.0018 0.1827 90.1406 10.1426 
+Feldstedt 1988    0.0051 0.1217 81.4102  5.3793 
+Singh 1990        0.0055 0.1136 76.4828  4.2522 
+Shechter 1995     0.0004 0.2321 84.8088  6.5828 
+Golf 1991         0.0004 0.2103 81.4452  5.3894 
+Thogersen 1991    0.0005 0.1913 78.0391  4.5536 
+Shechter 1991     0.0001 0.2618 81.3275  5.3555 
+Smith 1986        0.0000 0.2612 79.7807  4.9458 
+Shechter 1989     0.0000 0.3049 80.7501  5.1948 
+Pereira 1990      0.0000 0.3346 80.8810  5.2304 
+Ceremuzynski 1989 0.0000 0.3265 79.2516  4.8196 
+Morton 1984       0.0000 0.3121 77.2728  4.4000 
+Abraham 1987      0.0000 0.2969 75.1425  4.0229 
+Bertschat 1989    0.0000 0.2926 73.6401  3.7936 
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="the-two-pooled-estimates-already-disagree">
+<h3>The two pooled estimates already disagree<a class="headerlink" href="#the-two-pooled-estimates-already-disagree" title="Link to this heading">¶</a></h3>
+<p>The equal-effects odds ratio is 1.01 (0.96 to 1.08): no effect. The random-effects odds ratio is
+0.46 (0.31 to 0.70): the odds of death roughly halved. The equal-effects model weights by precision alone, so ISIS-4
+decides the result. The random-effects model adds the same between-trial variance to every trial, which evens out the weights and lets the
+fifteen smaller trials speak. A gap of this size between the two models is itself a sign of small-study effects.</p>
+</section>
+<section id="regression-tests-twelve-versions">
+<h3>Regression tests: twelve versions<a class="headerlink" href="#regression-tests-twelve-versions" title="Link to this heading">¶</a></h3>
+<p>The statistic is a z value for <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;rma&quot;</span></code> and a t value with 14 degrees of freedom for <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;lm&quot;</span></code>. The limit
+estimate is the intercept of the regression: the log odds ratio predicted for a trial with a standard error (or sampling
+variance, or inverse sample size) of zero.</p>
+<p>Three things stand out.</p>
+<ul class="simple">
+<li><p><strong>All twelve tests reject symmetry at the 5% level, but the p values span five orders of magnitude</strong>, from 6.4e-07 (<code class="docutils literal notranslate"><span class="pre">rma</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrtninv</span></code>) to 0.044 (<code class="docutils literal notranslate"><span class="pre">rma</span></code>, <code class="docutils literal notranslate"><span class="pre">ni</span></code>).
+With fewer trials or a weaker pattern, the choice of predictor would decide whether the test is “significant”.</p></li>
+<li><p><strong>The sign of the statistic depends on the predictor.</strong> It is negative for <code class="docutils literal notranslate"><span class="pre">sei</span></code>, <code class="docutils literal notranslate"><span class="pre">vi</span></code>, <code class="docutils literal notranslate"><span class="pre">ninv</span></code> and <code class="docutils literal notranslate"><span class="pre">sqrtninv</span></code>, which grow as trials get smaller, and positive for
+<code class="docutils literal notranslate"><span class="pre">ni</span></code> and <code class="docutils literal notranslate"><span class="pre">sqrtni</span></code>, which grow as trials get larger. Both signs say the same thing: smaller trials show lower odds ratios.</p></li>
+<li><p><strong>The limit estimate is not robust.</strong> With <code class="docutils literal notranslate"><span class="pre">sei</span></code> or <code class="docutils literal notranslate"><span class="pre">sqrtninv</span></code> it is close to zero in both models (odds ratios near 1, in line with ISIS-4).
+With <code class="docutils literal notranslate"><span class="pre">vi</span></code> or <code class="docutils literal notranslate"><span class="pre">ninv</span></code> in the mixed-effects model it is -0.40 and -0.36 (odds ratios near 0.7). The assumed shape of the
+relation between effect and precision drives the extrapolation. No limit estimate is given for <code class="docutils literal notranslate"><span class="pre">ni</span></code> and <code class="docutils literal notranslate"><span class="pre">sqrtni</span></code>, because the intercept would describe a trial of size zero.</p></li>
+</ul>
+<p>The last two rows of the table repeat the default test on the equal-effects fit. The statistic is larger in size than for the random-effects fit, because without a
+between-trial variance all scatter is read as a relation with precision.</p>
+</section>
+<section id="rank-correlation-test-no-signal-at-all">
+<h3>Rank correlation test: no signal at all<a class="headerlink" href="#rank-correlation-test-no-signal-at-all" title="Link to this heading">¶</a></h3>
+<p>Kendall’s tau is 0.15 with p = 0.45. This is not a contradiction of the regression tests but a property of the test: it
+standardises each trial around the equal-effects estimate, and that estimate is ISIS-4 in all but name. Seen from there, almost every
+trial lies on the same side, and the ranks of the standardised deviations carry little information about precision. The test has
+no options to change this. With one dominant trial, do not read a non-significant rank test as evidence of symmetry.</p>
+</section>
+<section id="trim-and-fill-side-estimator-and-model-all-matter">
+<h3>Trim and fill: side, estimator and model all matter<a class="headerlink" href="#trim-and-fill-side-estimator-and-model-all-matter" title="Link to this heading">¶</a></h3>
+<p>The number of trials that the method adds (<code class="docutils literal notranslate"><span class="pre">k0</span></code>) and the pooled odds ratio after adding them:</p>
+<ul class="simple">
+<li><p><strong>Side.</strong> Left to itself, <code class="docutils literal notranslate"><span class="pre">trimfill</span></code> picks the side from the sign of the regression test and chooses the right-hand side here, where the missing trials would show harm.
+Forcing <code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">&quot;left&quot;</span></code> adds no trial in any of the four combinations, so the result equals the original fit. A wrong side does not produce an error, only a
+reassuring and empty answer.</p></li>
+<li><p><strong>Estimator.</strong> For the random-effects fit, <code class="docutils literal notranslate"><span class="pre">L0</span></code> adds 7 trials and <code class="docutils literal notranslate"><span class="pre">R0</span></code> adds 3. The adjusted odds ratio is
+0.68 (0.44 to 1.03) with <code class="docutils literal notranslate"><span class="pre">L0</span></code>, whose interval includes 1, and
+0.56 (0.37 to 0.83) with <code class="docutils literal notranslate"><span class="pre">R0</span></code>, whose interval does not. <code class="docutils literal notranslate"><span class="pre">R0</span></code> also gives a test of
+“no missing trials” (p = 0.0625 for the random-effects fit).</p></li>
+<li><p><strong>Model.</strong> For the equal-effects fit the method adds more trials (8 with <code class="docutils literal notranslate"><span class="pre">L0</span></code>, 12 with <code class="docutils literal notranslate"><span class="pre">R0</span></code>) and the estimate hardly moves
+(1.015 before, 1.036 and 1.043 after), because the added trials are small and ISIS-4 keeps its weight.</p></li>
+</ul>
+<p>None of the adjusted random-effects estimates comes close to the result of ISIS-4. Trim and fill assumes that the asymmetry comes from suppressed
+trials on one side of a symmetric funnel; it shrinks the estimate but does not replace a large, well-run trial.</p>
+<p>The funnel plot of the default call (random-effects fit, <code class="docutils literal notranslate"><span class="pre">L0</span></code>, right-hand side), with the filled-in trials as open circles:</p>
+<p>R:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Funnel plot of the random-effects fit after trim and fill (estimator L0); open circles are the filled-in trials.</span>
+<span class="c1"># Writes fig_funnel_r.png.</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.egger2001</span>
+<span class="n">re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">tf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">trimfill</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"fig_funnel_r.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.5</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">150</span><span class="p">)</span>
+<span class="nf">funnel</span><span class="p">(</span><span class="n">tf</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Log odds ratio"</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">re</span><span class="p">),</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"dashed"</span><span class="p">)</span><span class="w">   </span><span class="c1"># the estimate before filling</span>
+<span class="nf">legend</span><span class="p">(</span><span class="s">"topleft"</span><span class="p">,</span><span class="w"> </span><span class="n">bg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"white"</span><span class="p">,</span><span class="w"> </span><span class="n">pch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">19</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">),</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">"dotted"</span><span class="p">,</span><span class="w"> </span><span class="s">"dashed"</span><span class="p">),</span>
+<span class="w">       </span><span class="n">legend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Observed trials"</span><span class="p">,</span><span class="w"> </span><span class="s">"Filled-in trials"</span><span class="p">,</span><span class="w"> </span><span class="s">"Estimate after filling"</span><span class="p">,</span><span class="w"> </span><span class="s">"Estimate before filling"</span><span class="p">))</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Funnel plot of the random-effects fit after trim and fill (estimator L0); open circles are the filled-in trials.</span>
+<span class="c1"># Writes fig_funnel_py.png.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.egger2001"</span><span class="p">))</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ai"</span><span class="p">],</span> <span class="n">n1i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n1i"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ci"</span><span class="p">],</span> <span class="n">n2i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n2i"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="n">tf</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">trimfill</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">funnel</span><span class="p">(</span><span class="n">tf</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Log odds ratio"</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">]</span><span class="o">.</span><span class="n">abline</span><span class="p">(</span><span class="n">v</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">lty</span><span class="o">=</span><span class="s2">"dashed"</span><span class="p">)</span>   <span class="c1"># the estimate before filling</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">plot</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">)</span>
+<span class="n">handles</span> <span class="o">=</span> <span class="p">[</span><span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Observed trials"</span><span class="p">),</span>
+           <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">markerfacecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Filled-in trials"</span><span class="p">),</span>
+           <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Estimate after filling"</span><span class="p">),</span>
+           <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Estimate before filling"</span><span class="p">)]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">handles</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">framealpha</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig_funnel_py.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Python: funnel plot after trim and fill" src="../_images/fig_funnel_py.png" /></p>
+<p>The figure comes from the <code class="docutils literal notranslate"><span class="pre">funnel</span></code> function, with a legend added by matplotlib.</p>
+</section>
+<section id="fail-safe-n-four-numbers-that-answer-four-questions">
+<h3>Fail-safe N: four numbers that answer four questions<a class="headerlink" href="#fail-safe-n-four-numbers-that-answer-four-questions" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Question it answers</p></th>
+<th class="head"><p>N</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rosenthal</p></td>
+<td><p>How many trials with a z value of zero until the combined (unweighted) test is no longer significant?</p></td>
+<td><p>131</p></td>
+</tr>
+<tr class="row-odd"><td><p>Orwin, target odds ratio 0.9</p></td>
+<td><p>How many null trials until the plain average of the log odds ratios reaches the target?</p></td>
+<td><p>139</p></td>
+</tr>
+<tr class="row-even"><td><p>Rosenberg</p></td>
+<td><p>How many null trials of average precision until the equal-effects estimate is no longer significant?</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>General</p></td>
+<td><p>The same for the random-effects estimate</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p>General, target odds ratio 0.9</p></td>
+<td><p>How many until the random-effects estimate reaches the target?</p></td>
+<td><p>52</p></td>
+</tr>
+</tbody>
+</table>
+<p>The answers run from 0 to 139. Rosenthal and Orwin ignore the size of the trials, so the fifteen small trials outvote ISIS-4 and the result
+looks safe. Rosenberg weights by precision, the equal-effects estimate is not significant to begin with (p = 0.63), and so
+the number is zero. The general version sits in between. A fail-safe N without its type says very little.</p>
+</section>
+<section id="cumulative-meta-analysis-the-order-tells-the-story">
+<h3>Cumulative meta-analysis: the order tells the story<a class="headerlink" href="#cumulative-meta-analysis-the-order-tells-the-story" title="Link to this heading">¶</a></h3>
+<p>Random-effects odds ratio after each added trial, most precise trial first:</p>
+<p>And in order of publication (year; trials of the same year in the order of the data set):</p>
+<p>Sorted by precision, the pooled odds ratio starts at 1.06 with ISIS-4 alone and drifts down as the smaller trials are added, to
+0.46 with all sixteen. A drift in one direction as precision falls is the cumulative picture of a small-study effect.
+Sorted by year, the estimate was 0.39 after the thirteen trials up to 1991 and still 0.42 just before ISIS-4;
+adding ISIS-4 under a random-effects model moves it only to 0.46.</p>
+<p>R:</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cumulative forest plot: trials added from the most to the least precise. Writes fig_cumul_r.png.</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.egger2001</span>
+<span class="n">re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">,</span>
+<span class="w">          </span><span class="n">slab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">))</span>
+<span class="n">cum</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumul</span><span class="p">(</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"fig_cumul_r.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.5</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">150</span><span class="p">)</span>
+<span class="nf">forest</span><span class="p">(</span><span class="n">cum</span><span class="p">,</span><span class="w"> </span><span class="n">atransf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">,</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">0.25</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)),</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Pooled odds ratio (log scale)"</span><span class="p">,</span>
+<span class="w">       </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Trial added"</span><span class="p">,</span><span class="w"> </span><span class="s">"Odds ratio [95% CI]"</span><span class="p">))</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cumulative forest plot: trials added from the most to the least precise. Writes fig_cumul_py.png.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.egger2001"</span><span class="p">))</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"study"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">))</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ai"</span><span class="p">],</span> <span class="n">n1i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n1i"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ci"</span><span class="p">],</span> <span class="n">n2i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n2i"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
+<span class="n">cum</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">cumul</span><span class="p">(</span><span class="n">re</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">vi</span><span class="p">))</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span><span class="n">cum</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Pooled odds ratio (log scale)"</span><span class="p">,</span>
+                 <span class="n">header</span><span class="o">=</span><span class="p">[</span><span class="s2">"Trial added"</span><span class="p">,</span> <span class="s2">"Odds ratio [95% CI]"</span><span class="p">],</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">plot</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig_cumul_py.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Python: cumulative forest plot by precision" src="../_images/fig_cumul_py.png" /></p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>“Egger’s test was significant” is incomplete: say which model and which predictor. The same holds for the trim-and-fill estimator and side and for the type of fail-safe N. For log odds ratios the standard error is tied to the effect size by construction, which can produce asymmetry on its own; predictors based on the sample size (<code class="docutils literal notranslate"><span class="pre">ninv</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrtninv</span></code>) avoid that. The test of Peters and colleagues follows this idea; <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;lm&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">predictor</span> <span class="pre">=</span> <span class="pre">&quot;ninv&quot;</span></code> is the closest version here. <strong>Do not trust the limit estimate as an adjusted effect</strong> unless the conclusions are the same across predictors. Here they are not. If <code class="docutils literal notranslate"><span class="pre">k0</span></code> is zero, look at the funnel plot before concluding that nothing is missing.</p>
+<p>Wolfgang Viechtbauer’s reference pages for the functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/regtest.html"><code class="docutils literal notranslate"><span class="pre">regtest</span></code></a>, <a class="reference external" href="https://wviechtb.github.io/metafor/reference/trimfill.html"><code class="docutils literal notranslate"><span class="pre">trimfill</span></code></a>.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Each point below was tried in Python and R for this page.</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">funnel(...,</span> <span class="pre">legend=True)</span></code>.</strong> The plot is drawn, but the legend shows unformatted expression text. The Python figure above adds its legend with matplotlib. In R <code class="docutils literal notranslate"><span class="pre">legend</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> gives a readable legend.</p></li>
+</ul>
+<p>Everything else on this page (twelve regression tests, rank test, <code class="docutils literal notranslate"><span class="pre">L0</span></code> and <code class="docutils literal notranslate"><span class="pre">R0</span></code> on both sides, four types of fail-safe N, cumulative analysis in either order) runs in R and in Python.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the worked analyses and plot pages of the <code>metafor</code> project wiki (https://www.metafor-project.org/doku.php/metafor); see the wiki for the R originals. This page has no single counterpart there. The code, the figures and the text were written for this project. The data are those in <code class="docutils literal notranslate"><span class="pre">dat.egger2001</span></code> of the metadat package.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="cluster-robust.html"><span class="pn-label">previous</span><span class="pn-title">Cluster-robust inference for dependent effect sizes</span></a><a class="pn-next" href="network-senn2013.html"><span class="pn-label">next</span><span class="pn-title">Network meta-analysis from contrasts: glucose-lowering drugs</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Funnel asymmetry tests and their options: the magnesium trials</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#the-two-pooled-estimates-already-disagree">The two pooled estimates already disagree</a></li>
+<li><a class="reference internal" href="#regression-tests-twelve-versions">Regression tests: twelve versions</a></li>
+<li><a class="reference internal" href="#rank-correlation-test-no-signal-at-all">Rank correlation test: no signal at all</a></li>
+<li><a class="reference internal" href="#trim-and-fill-side-estimator-and-model-all-matter">Trim and fill: side, estimator and model all matter</a></li>
+<li><a class="reference internal" href="#fail-safe-n-four-numbers-that-answer-four-questions">Fail-safe N: four numbers that answer four questions</a></li>
+<li><a class="reference internal" href="#cumulative-meta-analysis-the-order-tells-the-story">Cumulative meta-analysis: the order tells the story</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

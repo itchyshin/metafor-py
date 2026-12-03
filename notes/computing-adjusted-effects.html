@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computing adjusted effects from a meta-regression - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/computing-adjusted-effects.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="computing-adjusted-effects-from-a-meta-regression">
+<h1>Computing adjusted effects from a meta-regression<a class="headerlink" href="#computing-adjusted-effects-from-a-meta-regression" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Computing adjusted effects from a meta-regression</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:computing_adjusted_effects">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 46 values, largest difference 1.4e-13. <a class="reference internal" href="../r-check/notes/computing-adjusted-effects.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A meta-regression gives coefficients, but what readers often want are effects: the expected effect for a type of study, with the other moderators held at a stated value. Such an adjusted effect is a linear combination of the coefficients, so it comes with a standard error and a confidence interval. This page computes adjusted effects in two ways. First, directly with <code class="docutils literal notranslate"><span class="pre">predict</span></code>, by building the rows of the design matrix for the cases of interest.</p>
+<p>The example uses the BCG vaccine trials (<code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code>, from the metadat collection). The effect size is the log risk ratio, and the model has the allocation method (alternate, random, systematic) and the absolute latitude as moderators. The adjusted effect of each allocation method is the model prediction at the mean latitude of the 13 trials (33.46 degrees).</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Compute the log risk ratios with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>.</p></li>
+<li><p>Fit the meta-regression <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">alloc</span> <span class="pre">+</span> <span class="pre">ablat</span></code> by REML.</p></li>
+<li><p>Build one row of moderator values per allocation method, with latitude set to its mean, and call <code class="docutils literal notranslate"><span class="pre">predict(res,</span> <span class="pre">newmods</span> <span class="pre">=</span> <span class="pre">...)</span></code>.</p></li>
+<li><p>Average the three adjusted effects with equal weights.</p></li>
+<li><p>Show the observed trial effects with the adjusted effects added as polygons.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Adjusted effects from a meta-regression: BCG vaccine trials, allocation method adjusted for absolute latitude</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">bcg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">))</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"tpos"</span><span class="p">],</span> <span class="n">bi</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"tneg"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"cpos"</span><span class="p">],</span> <span class="n">di</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"cneg"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">bcg</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="s2">"ablat"</span><span class="p">):</span>
+    <span class="n">dat</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="c1"># Meta-regression with allocation method (3 levels) and absolute latitude</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ alloc + ablat"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1"># Adjusted effect for each allocation method: the model prediction at the mean latitude of the trials</span>
+<span class="n">mlat</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"ablat"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">newmods</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">mlat</span><span class="p">],</span>     <span class="c1"># alternate</span>
+                    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">mlat</span><span class="p">],</span>     <span class="c1"># random</span>
+                    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">mlat</span><span class="p">]])</span>    <span class="c1"># systematic</span>
+<span class="n">pred</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">newmods</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+
+<span class="c1"># The same quantities from emmprep() and its emmeans method (reference grid at the mean latitude)</span>
+<span class="n">sav</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">emmprep</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="n">emm</span> <span class="o">=</span> <span class="n">sav</span><span class="o">.</span><span class="n">emmeans</span><span class="p">(</span><span class="s2">"alloc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">emm</span><span class="p">)</span>
+
+<span class="c1"># Average adjusted effect over the three allocation methods (equal weights): predict at the average of the three design rows</span>
+<span class="n">avg</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">newmods</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">avg</span><span class="p">)</span>
+
+<span class="c1"># Forest plot of the trials with the three adjusted effects added as polygons</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">mf</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">]),</span> <span class="n">vi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]),</span> <span class="n">slab</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"author"</span><span class="p">]),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mi">17</span><span class="p">),</span> <span class="n">rows</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)),</span>
+          <span class="n">xlab</span><span class="o">=</span><span class="s2">"Log risk ratio"</span><span class="p">)</span>
+<span class="n">mf</span><span class="o">.</span><span class="n">addpoly</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">rows</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">mlab</span><span class="o">=</span><span class="p">[</span><span class="s2">"alternate"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">,</span> <span class="s2">"systematic"</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig-adjusted-Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The snippets run on their own from a clone of the repository (see Getting started).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1446 (SE = 0.1124)
+tau (square root of estimated tau^2 value):             0.3803
+I^2 (residual heterogeneity / unaccounted variability): 70.11%
+H^2 (unaccounted variability / sampling variability):   3.35
+R^2 (amount of heterogeneity accounted for):            53.84%
+
+Test for Residual Heterogeneity:
+QE(df = 9) = 26.2034, p-val = 0.0019
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt            0.2932  0.4050   0.7239  0.4691  -0.5006   1.0870     
+allocrandom       -0.2675  0.3504  -0.7633  0.4453  -0.9543   0.4193     
+allocsystematic    0.0585  0.3795   0.1540  0.8776  -0.6854   0.8023     
+ablat             -0.0273  0.0092  -2.9650  0.0030  -0.0453  -0.0092  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+     pred     se   ci.lb   ci.ub   pi.lb   pi.ub 
+1 -0.6195 0.2935 -1.1948 -0.0442 -1.5610  0.3220 
+2 -0.8870 0.1912 -1.2617 -0.5123 -1.7212 -0.0528 
+3 -0.5610 0.2443 -1.0399 -0.0822 -1.4469  0.3248 
+
+{'alloc': ['alternate', 'random', 'systematic'], 'emmean': array([-0.6194945 , -0.88698617, -0.56103253]), 'SE': array([0.29354305, 0.1911784 , 0.24433199]), 'df': array([nan, nan, nan]), 'asymp.LCL': array([-1.19482831, -1.26168894, -1.03991442]), 'asymp.UCL': array([-0.04416069, -0.51228339, -0.08215063])}
+
+    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.6892 0.1430 -0.9695 -0.4089 -1.4854 0.1071 
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The residual heterogeneity variance is 0.1446.</p>
+<section id="adjusted-effects-with-predict">
+<h3>Adjusted effects with <code class="docutils literal notranslate"><span class="pre">predict</span></code><a class="headerlink" href="#adjusted-effects-with-predict" title="Link to this heading">¶</a></h3>
+<p>At the mean latitude the adjusted log risk ratio is -0.6195 for alternate, -0.8870 for random and -0.5610 for systematic allocation. The confidence intervals describe the uncertainty about each adjusted mean effect; the prediction intervals
+(PI) describe where the true effect of a new trial would lie, so they are wider.</p>
+</section>
+<section id="the-same-quantities-from-emmprep-and-emmeans">
+<h3>The same quantities from <code class="docutils literal notranslate"><span class="pre">emmprep</span></code> and emmeans<a class="headerlink" href="#the-same-quantities-from-emmprep-and-emmeans" title="Link to this heading">¶</a></h3>
+<p>The marginal means from the reference grid agree with the <code class="docutils literal notranslate"><span class="pre">predict</span></code> results, as they must: both are the linear combination of the coefficients at the same covariate values. emmeans reports the interval as
+<code class="docutils literal notranslate"><span class="pre">asymp.LCL</span></code> and <code class="docutils literal notranslate"><span class="pre">asymp.UCL</span></code> because no degrees of freedom are used (a z-based test, as in the model).</p>
+</section>
+<section id="average-adjusted-effect">
+<h3>Average adjusted effect<a class="headerlink" href="#average-adjusted-effect" title="Link to this heading">¶</a></h3>
+<p>Averaging the three design rows (equal weight for each allocation method) and predicting at that average row gives the equal-weight average of the three adjusted effects: -0.6892 with standard error 0.1430.
+It is not the average over the trials as they happen to be distributed across the allocation methods; for that, use weights equal to the observed shares of the three methods in the data.</p>
+</section>
+<section id="figure">
+<h3>Figure<a class="headerlink" href="#figure" title="Link to this heading">¶</a></h3>
+<p>The forest plot shows the 13 observed log risk ratios and, below them, the three adjusted effects as polygons (95 percent confidence intervals). The plot is drawn with the <code class="docutils literal notranslate"><span class="pre">forest</span></code> and <code class="docutils literal notranslate"><span class="pre">addpoly</span></code> functions.</p>
+<p><img alt="Forest plot with adjusted effects, Python" src="../_images/fig-adjusted-Python.png" /></p>
+<p>The R version of this note, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:computing_adjusted_effects">the <code>metafor</code> project page</a>.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>An adjusted effect is a prediction with the other moderators set to a chosen value. Here latitude is set to its mean; a different choice (say 20 or 45 degrees) gives different adjusted effects, because each coefficient is estimated from a model without interactions that holds the allocation differences constant across latitudes. The coefficient of <code class="docutils literal notranslate"><span class="pre">random</span></code> (-0.2675) is the difference between random and alternate allocation at any fixed latitude; it has a large standard error (0.3504), so the three adjusted effects overlap a lot even though the latitude slope is clearly negative. Adjusted effects with wide, overlapping intervals do not show a difference between methods. Use the confidence interval for the mean effect of a type of study and the prediction interval for a new study. With 13 trials and 4 coefficients the model is estimated from 9 residual degrees of freedom.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the <code>metafor</code> project page “Computing Adjusted Effects Based on Meta-Regression Models” (https://www.metafor-project.org/doku.php/tips:computing_adjusted_effects); see the original for the R version.
+The text, code and results on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="comp-two-independent-estimates.html"><span class="pn-label">previous</span><span class="pn-title">Comparing estimates of independent meta-analyses</span></a><a class="pn-next" href="convergence-problems-rma-mv.html"><span class="pn-label">next</span><span class="pn-title">Convergence problems with rma.mv()</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Computing adjusted effects from a meta-regression</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#adjusted-effects-with-predict">Adjusted effects with <code class="docutils literal notranslate"><span class="pre">predict</span></code></a></li>
+<li><a class="reference internal" href="#the-same-quantities-from-emmprep-and-emmeans">The same quantities from <code class="docutils literal notranslate"><span class="pre">emmprep</span></code> and emmeans</a></li>
+<li><a class="reference internal" href="#average-adjusted-effect">Average adjusted effect</a></li>
+<li><a class="reference internal" href="#figure">Figure</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

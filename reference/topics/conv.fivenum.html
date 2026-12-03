@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conv.fivenum - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/topics/conv.fivenum.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../index.html" aria-current="page">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="../index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="../escalc.html"><code>escalc</code></a></li>
+          <li><a href="../conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="../conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="../conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="../rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="../vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="../rma.html"><code>rma</code></a></li>
+          <li><a href="../rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="../rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="../rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="../rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="../rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="../forest.html"><code>forest</code></a></li>
+          <li><a href="../funnel.html"><code>funnel</code></a></li>
+          <li><a href="../radial.html"><code>radial</code></a></li>
+          <li><a href="../labbe.html"><code>labbe</code></a></li>
+          <li><a href="../baujat.html"><code>baujat</code></a></li>
+          <li><a href="../llplot.html"><code>llplot</code></a></li>
+          <li><a href="../qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="../regplot.html"><code>regplot</code></a></li>
+          <li><a href="../addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="../gosh.html"><code>gosh</code></a></li>
+          <li><a href="../plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="../plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="../plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="../plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="../plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="../profile.html"><code>profile</code></a></li>
+          <li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="../plot.html"><code>plot</code></a></li>
+          <li><a href="../points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="../selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="../trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="../regtest.html"><code>regtest</code></a></li>
+          <li><a href="../ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="../fsn.html"><code>fsn</code></a></li>
+          <li><a href="../tes.html"><code>tes</code></a></li>
+          <li><a href="../hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="../anova.html"><code>anova</code></a></li>
+          <li><a href="../blup.html"><code>blup</code></a></li>
+          <li><a href="../confint.html"><code>confint</code></a></li>
+          <li><a href="../fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="../predict.html"><code>predict</code></a></li>
+          <li><a href="../ranef.html"><code>ranef</code></a></li>
+          <li><a href="../robust.html"><code>robust</code></a></li>
+          <li><a href="../permutest.html"><code>permutest</code></a></li>
+          <li><a href="../df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="../nobs.html"><code>nobs</code></a></li>
+          <li><a href="../fitted.html"><code>fitted</code></a></li>
+          <li><a href="../deviance.html"><code>deviance</code></a></li>
+          <li><a href="../cumul.html"><code>cumul</code></a></li>
+          <li><a href="../hettest.html"><code>hettest</code></a></li>
+          <li><a href="../permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="../update.html"><code>update</code></a></li>
+          <li><a href="../simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="../cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="../hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="../influence.html"><code>influence</code></a></li>
+          <li><a href="../leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="../rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="../rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="../weights.html"><code>weights</code></a></li>
+          <li><a href="../residuals.html"><code>residuals</code></a></li>
+          <li><a href="../dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="../vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="../summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="../print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="../format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="../summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="../vcov.html"><code>vcov</code></a></li>
+          <li><a href="../coef.html"><code>coef</code></a></li>
+          <li><a href="../logLik.html"><code>logLik</code></a></li>
+          <li><a href="../AIC.html"><code>AIC</code></a></li>
+          <li><a href="../BIC.html"><code>BIC</code></a></li>
+          <li><a href="../model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="../se.html"><code>se</code></a></li>
+          <li><a href="../sigma.html"><code>sigma</code></a></li>
+          <li><a href="../formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="../aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="../fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="../fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="../fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="../fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="../replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="../dfround.html"><code>dfround</code></a></li>
+          <li><a href="../to_long.html"><code>to_long</code></a></li>
+          <li><a href="../to_table.html"><code>to_table</code></a></li>
+          <li><a href="../to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="../blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="../bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="../matreg.html"><code>matreg</code></a></li>
+          <li><a href="../getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="../setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="../emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="../reporter.html"><code>reporter</code></a></li>
+          <li><a href="../contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="../pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="../vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="../cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="../deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="../aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="../head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="../as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="../as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="../head.html"><code>head</code></a></li>
+          <li><a href="../tail.html"><code>tail</code></a></li>
+          <li><a href="../cbind.html"><code>cbind</code></a></li>
+          <li><a href="../rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="../NA.html"><code>NA</code></a></li>
+          <li><a href="../IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="../new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="../default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="../copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="../escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="../register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="../unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="../get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="../space_on.html"><code>space_on</code></a></li>
+          <li><a href="../reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="../load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="../list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="../load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="../list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="../dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="../vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="../coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="../vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="../render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="../print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="../se_default.html"><code>se_default</code></a></li>
+          <li><a href="../se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="../formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="../update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="../simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="../update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="../deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="../fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="../rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="../set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="../head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="../vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="../subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="../format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="../format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="../print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="../summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="../format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="../format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="../print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="../confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="../predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="../render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="../render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="../abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="../ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="../weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="../residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="../anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="../render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="../render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="../render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="../render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="../render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="../render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="../render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="../render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="../render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="../render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="../render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="../render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="../render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="../format_real.html"><code>format_real</code></a></li>
+          <li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="../plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="../plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="../points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="../plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="../plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="../qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="../qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="../model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="../Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="../AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="../NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="../RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="../RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="../RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="../RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="../RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="../Factor.html"><code>Factor</code></a></li>
+          <li><a href="../RArray.html"><code>RArray</code></a></li>
+          <li><a href="../RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="../RList.html"><code>RList</code></a></li>
+          <li><a href="../RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="../RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="../RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="../RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="../ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="../NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="../RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="../RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="../Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="../EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="../MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="../DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="../RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="../SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="../ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="../PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="../ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="../SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="conv-fivenum">
+<h1><code class="docutils literal notranslate"><span class="pre">conv.fivenum</span></code><a class="headerlink" href="#conv-fivenum" title="Link to this heading">¶</a></h1>
+<p class="rd-title">Estimate Means and Standard Deviations from Five-Number Summary Values</p><p class="small">R help page <a href="conv.fivenum.html"><code>conv.fivenum</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>conv.fivenum</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a> <span class="badge matches" title="Matches R, tolerance not recorded">Matches R, tolerance not recorded</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python these four methods are translated from the R packages estmeansd and metaBLUE, so they run without those R packages.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>If data was not given or append=False, a data frame with two variables named var_names[0] (default &quot;mean&quot;) and var_names[1] (default &quot;sd&quot;) holding the estimated means and SDs. If data was given and append=True, the data frame is returned with these variables added or filled in. If a variable in var_names already exists and replace=&quot;ifna&quot; (or False), only its missing values are replaced with the estimates (where possible). With replace=&quot;all&quot; (or True), every value for which an estimate can be computed is replaced, but a non-missing value is never replaced with a missing one; replace=&quot;complete&quot; replaces all values. Per-column attributes are kept in the col_attrs of the result.</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>col_attrs[&lt;mean or sd column&gt;][&quot;est&quot;]</code></td><td><code>attr &quot;est&quot;</code></td><td>Logical vector that is true for values that were estimated (added when missing values of an existing variable are replaced).</td></tr><tr><td><code>col_attrs[&lt;mean column&gt;][&quot;tval&quot;]</code></td><td><code>attr &quot;tval&quot;</code></td><td>Test statistic of the test for skewness.</td></tr><tr><td><code>col_attrs[&lt;mean column&gt;][&quot;crit&quot;]</code></td><td><code>attr &quot;crit&quot;</code></td><td>Critical value of the test for skewness.</td></tr><tr><td><code>col_attrs[&lt;mean column&gt;][&quot;sig&quot;]</code></td><td><code>attr &quot;sig&quot;</code></td><td>Whether the test for skewness was significant.</td></tr><tr><td><code>col_attrs[&lt;mean column&gt;][&quot;dist&quot;]</code></td><td><code>attr &quot;dist&quot;</code></td><td>The assumed distribution.</td></tr></tbody></table><h4 class="py-notes-h">Examples</h4><p>The R examples translated line by line. The calls that use method=&quot;qe&quot;, &quot;bc&quot;, &quot;mln&quot; or &quot;blue&quot; are left out here, because they failed in R itself when this page was made (the optional R packages these methods need were not installed). The four methods are available in Python; see Details above.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to estimate means and standard deviations from five-number summary values.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">conv_fivenum</span><span class="p">(</span>
+    <span class="nb">min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">include</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="s2">"norm"</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s1">'mean'</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">),</span> <span class="n">append</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"ifna"</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="min" data-r="min"><td><code>min</code></td><td><code>min</code></td><td><code>None</code></td><td>Minimum values (array_like (list or numpy array), or a column name of data).</td></tr><tr data-args="q1" data-r="q1"><td><code>q1</code></td><td><code>q1</code></td><td><code>None</code></td><td>Lower (first) quartile values (array_like (list or numpy array), or a column name of data).</td></tr><tr data-args="median" data-r="median"><td><code>median</code></td><td><code>median</code></td><td><code>None</code></td><td>Median values (array_like (list or numpy array), or a column name of data).</td></tr><tr data-args="q3" data-r="q3"><td><code>q3</code></td><td><code>q3</code></td><td><code>None</code></td><td>Upper (third) quartile values (array_like (list or numpy array), or a column name of data).</td></tr><tr data-args="max" data-r="max"><td><code>max</code></td><td><code>max</code></td><td><code>None</code></td><td>Maximum values (array_like (list or numpy array), or a column name of data).</td></tr><tr data-args="n" data-r="n"><td><code>n</code></td><td><code>n</code></td><td><code>None</code></td><td>Sample sizes (array_like (list or numpy array), or a column name of data).</td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td>Optional data frame containing the variables given to the arguments above. A pandas DataFrame, dict of columns or the package&#x27;s own data frame is accepted.</td></tr><tr data-args="include" data-r="include"><td><code>include</code></td><td><code>include</code></td><td><code>None</code></td><td>Optional (logical or 1-based numeric) vector to specify the subset of studies for which means and standard deviations should be estimated.</td></tr><tr data-args="method" data-r="method"><td><code>method</code></td><td><code>method</code></td><td><code>&quot;default&quot;</code></td><td>String to specify the method to use. Either &quot;default&quot; (same as &quot;luo/wan/shi&quot;, which is the current default), &quot;qe&quot;, &quot;bc&quot;, &quot;mln&quot; or &quot;blue&quot;. Can be abbreviated. See Details.<br><span class="small">Python: The values &quot;qe&quot;, &quot;bc&quot;, &quot;mln&quot; and &quot;blue&quot; are translated from the R packages estmeansd and metaBLUE and are available in Python. blue, bc and mln equal R to about 5e-15 (bc and mln with seed=); qe equals R to about 1e-10, or about 1e-5 when the gamma distribution is chosen (checked by an independent reviewer on fresh R 5.3-4 runs). Licence note: the main package is GPL-2.0-only. The estmeansd translation (methods qe, bc and mln) is the separate optional add-on metafor-estmeansd, GPL-3.0-or-later (see NOTICE).</span></td></tr><tr data-args="dist" data-r="dist"><td><code>dist</code></td><td><code>dist</code></td><td><code>&quot;norm&quot;</code></td><td>String to specify the assumed distribution for the underlying data (&quot;norm&quot; for a normal distribution or &quot;lnorm&quot; for a log-normal distribution). Can also be a vector of strings if different distributions are assumed for different studies. Only relevant when method=&quot;default&quot;.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>True</code></td><td>Whether the estimated means and standard deviations of the log-transformed data should be back-transformed as described by Shi et al. (2020b). Only relevant when dist=&quot;lnorm&quot; and method=&quot;default&quot;.</td></tr><tr data-args="test" data-r="test"><td><code>test</code></td><td><code>test</code></td><td><code>True</code></td><td>Whether a study should be excluded from the estimation if the test for skewness is significant (whether this is applicable depends on the method; see Details).</td></tr><tr data-args="var_names" data-r="var.names"><td><code>var_names</code></td><td><code>var.names</code></td><td><code>(&#x27;mean&#x27;, &#x27;sd&#x27;)</code></td><td>Two names: the name of the variable for the estimated means and the name of the variable for the estimated standard deviations.</td></tr><tr data-args="append" data-r="append"><td><code>append</code></td><td><code>append</code></td><td><code>True</code></td><td>Whether the data frame given via data should be returned together with the estimated values.</td></tr><tr data-args="replace" data-r="replace"><td><code>replace</code></td><td><code>replace</code></td><td><code>&quot;ifna&quot;</code></td><td>String or logical to specify how values in var_names should be replaced (&quot;ifna&quot; or False, &quot;all&quot; or True, or &quot;complete&quot;). Only relevant when data is given and the variables in var_names already exist in it. See Value.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments. Only verbose and seed are accepted; they matter only for the methods that rely on other R packages, which are not available.</td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>Various effect size measures require means and standard deviations (SDs) as input (for example raw or standardized mean differences, or ratios of means / response ratios; see escalc for details). For some studies, authors may not give means and SDs, but other statistics, such as the so-called five-number summary, consisting of the minimum, lower/first quartile, median, upper/third quartile and maximum of the sample values (plus the sample sizes). Occasionally, only a subset of these values is given.</p><p>This function estimates means and standard deviations from five-number summary values based on various methods described in the literature (Bland, 2015; Cai et al., 2021; Hozo et al., 2005; Luo et al., 2016; McGrath et al., 2020; Shi et al., 2020a; Walter &amp; Yao, 2007; Wan et al., 2014; Yang et al., 2022).</p><p>When method=&quot;default&quot; (which is the same as &quot;luo/wan/shi&quot;), the following methods are used:</p><h3 class="rd-sub">Case 1: Min, Median, Max</h3><p>If only the minimum, median and maximum are available for a study (plus the sample size), the function uses the method by Luo et al. (2016), equation (7), to estimate the mean and the method by Wan et al. (2014), equation (9), to estimate the SD.</p><h3 class="rd-sub">Case 2: Q1, Median, Q3</h3><p>If only the lower/first quartile, median and upper/third quartile are available for a study (plus the sample size), the function uses the method by Luo et al. (2016), equation (11), to estimate the mean and the method by Wan et al. (2014), equation (16), to estimate the SD.</p><h3 class="rd-sub">Case 3: Min, Q1, Median, Q3, Max</h3><p>If the full five-number summary is available for a study (plus the sample size), the function uses the method by Luo et al. (2016), equation (15), to estimate the mean and the method by Shi et al. (2020a), equation (10), to estimate the SD.</p><p>The median is not actually needed in the methods by Wan et al. (2014) and Shi et al. (2020a), so the SD can be estimated even if the median is unavailable (this can be useful if a study gives the mean directly, but instead of the SD, it gives the minimum/maximum and/or first/third quartile values).</p><p>The sample size must be at least 5 to apply these methods. Studies with a smaller sample size are not included in the estimation. The function also checks that $min \le q1 \le median \le q3 \le max$ and throws an error if any study is found where this is not the case.</p><h3 class="rd-sub">Test for Skewness</h3><p>The methods above were derived under the assumption that the data are normally distributed. Testing this assumption would require the raw data, but based on the three cases above, Shi et al. (2023) derived tests for skewness that only require the given quantile values and the sample sizes. These tests are carried out automatically. When test=True (the default), a study is excluded from the estimation if the test is significant. If all studies should be included, set test=False, but note that the accuracy of the methods will tend to be poorer when the data come from an apparently skewed (and hence non-normal) distribution.</p><h3 class="rd-sub">Log-Normal Distribution</h3><p>When dist=&quot;lnorm&quot;, the raw data are assumed to follow a log-normal distribution. In this case, the methods described by Shi et al. (2020b) are used to estimate the mean and SD of the log-transformed data for the three cases above. When transf=True (the default), the estimated mean and SD of the log-transformed data are back-transformed to the estimated mean and SD of the raw data (using the bias-corrected back-transformation described by Shi et al., 2020b). The test for skewness is also carried out when dist=&quot;lnorm&quot;, but now testing whether the log-transformed data show skewness.</p><h3 class="rd-sub">Alternative Methods</h3><p>The methods of the estmeansd package can be used instead to estimate means and SDs for the three cases above: the quantile estimation method (method=&quot;qe&quot;; McGrath et al., 2020), the Box-Cox method (method=&quot;bc&quot;; McGrath et al., 2020) and the method for unknown non-normal distributions (method=&quot;mln&quot;; Cai et al., 2021). These methods do not assume normally distributed data (so test is ignored), but they can only be used when the values are positive (except for the quantile estimation method, which also works with negative values but then assumes normality, so the skewness test is applied when test=True). All of these methods may struggle when some of the values are equal (many ties or rounded values). The Box-Cox method and the method for unknown non-normal distributions use simulated data, so results change slightly on repeated runs unless the seed is set.</p><p>With method=&quot;blue&quot;, R uses the BLUE_s function of the metaBLUE package (Yang et al., 2022), which assumes normally distributed data (so the skewness test is applied when test=True).</p><p>The methods qe, bc and mln also need the optional Python add-on metafor-estmeansd (pip install ./addons/estmeansd from the repository); blue does not. Differences from R: the quantile estimation method (qe) uses SciPy for the gamma and beta quantile functions where R uses its own qgamma and qbeta, so qe agrees with R to about 1e-10 and, when the gamma distribution is chosen, to about 1e-5 (the worst case seen in an independent reviewer&#x27;s sweep of 300 random inputs was 1.7e-4); on a Mac with Apple&#x27;s own linear-algebra library R may take a different optimiser path than Python in rare cases. The estmeansd translation is the optional add-on metafor-estmeansd (GPL-3.0-or-later); install it from the addons/estmeansd folder of the repository to use qe, bc and mln (pip install ./addons/estmeansd).</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>If the <code>data</code> argument was not specified or <code>append=FALSE</code>, a data frame with two variables called <code>var.names[1]</code> (by default <code>&quot;mean&quot;</code>) and <code>var.names[2]</code> (by default <code>&quot;sd&quot;</code>) with the estimated means and SDs.</p><p>If <code>data</code> was specified and <code>append=TRUE</code>, then the original data frame is returned. If <code>var.names[1]</code> is a variable in <code>data</code> and <code>replace=&quot;ifna&quot;</code> (or <code>replace=FALSE</code>), then only missing values in this variable are replaced with the estimated means (where possible) and otherwise a new variable called <code>var.names[1]</code> is added to the data frame. Similarly, if <code>var.names[2]</code> is a variable in <code>data</code> and <code>replace=&quot;ifna&quot;</code> (or <code>replace=FALSE</code>), then only missing values in this variable are replaced with the estimated SDs (where possible) and otherwise a new variable called <code>var.names[2]</code> is added to the data frame.</p><p>If <code>replace=&quot;all&quot;</code> (or <code>replace=TRUE</code>), then all values in <code>var.names[1]</code> and <code>var.names[2]</code> where an estimated mean and SD can be computed are replaced, even for cases where the value in <code>var.names[1]</code> and <code>var.names[2]</code> is not missing. However, non-missing values are never replaced with missing values. To also allow this (i.e., to completely replace all values), use <code>replace=&quot;complete&quot;</code>.</p><p>When missing values in <code>var.names[1]</code> are replaced, an attribute called <code>&quot;est&quot;</code> is added to the variable, which is a logical vector that is <code>TRUE</code> for values that were estimated. The same is done when missing values in <code>var.names[2]</code> are replaced.</p><p>Attributes called <code>&quot;tval&quot;</code>, <code>&quot;crit&quot;</code>, <code>&quot;sig&quot;</code>, and <code>&quot;dist&quot;</code> are also added to <code>var.names[1]</code> corresponding to the test statistic and critical value for the test for skewness, whether the test was significant, and the assumed distribution (for the quantile estimation method, this is the distribution that provides the best fit to the given values).</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>A word of caution: under the given distributional assumptions, the estimated means and SDs are approximately unbiased, and so are effect size estimates computed from them (assuming the measure is unbiased when computed from directly given means and SDs). However, estimated means and SDs are less precise (more variable) than directly given ones (especially under case 1), so computing the sampling variance of a measure with equations that assume directly given means and SDs will tend to underestimate its actual sampling variance, giving too much weight to estimates based on estimated means and SDs (see also McGrath et al., 2023). It is therefore prudent to treat such effect size estimates with caution (for example, by examining in a moderator analysis whether studies that give means and SDs directly differ systematically from those where they had to be estimated, and/or as part of a sensitivity analysis). McGrath et al. (2023) also suggest bootstrapping to estimate the sampling variance of such effect size estimates (see the R package metamedian). Methods for estimating means and SDs from five-number summary values are an active area of research. Currently method=&quot;default&quot; is identical to method=&quot;luo/wan/shi&quot;, but this might change in the future; for reproducibility, set method=&quot;luo/wan/shi&quot; explicitly.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Bland, M. (2015). Estimating mean and standard deviation from the sample size, three quartiles, minimum, and maximum. International Journal of Statistics in Medical Research, 4(1), 57-64. <a href="https://doi.org/10.6000/1929-6029.2015.04.01.6">https://doi.org/10.6000/1929-6029.2015.04.01.6</a></li><li>Cai, S., Zhou, J., &amp; Pan, J. (2021). Estimating the sample mean and standard deviation from order statistics and sample size in meta-analysis. Statistical Methods in Medical Research, 30(12), 2701-2719. <a href="https://doi.org/10.1177/09622802211047348">https://doi.org/10.1177/09622802211047348</a></li><li>Hozo, S. P., Djulbegovic, B. &amp; Hozo, I. (2005). Estimating the mean and variance from the median, range, and the size of a sample. BMC Medical Research Methodology, 5, 13. <a href="https://doi.org/10.1186/1471-2288-5-13">https://doi.org/10.1186/1471-2288-5-13</a></li><li>Luo, D., Wan, X., Liu, J. &amp; Tong, T. (2016). Optimally estimating the sample mean from the sample size, median, mid-range, and/or mid-quartile range. Statistical Methods in Medical Research, 27(6), 1785-1805. <a href="https://doi.org/10.1177/0962280216669183">https://doi.org/10.1177/0962280216669183</a></li><li>McGrath, S., Zhao, X., Steele, R., Thombs, B. D., Benedetti, A., &amp; the DEPRESsion Screening Data (DEPRESSD) Collaboration (2020). Estimating the sample mean and standard deviation from commonly reported quantiles in meta-analysis. Statistical Methods in Medical Research, 29(9), 2520-2537. <a href="https://doi.org/10.1177/0962280219889080">https://doi.org/10.1177/0962280219889080</a></li><li>McGrath, S., Katzenschlager, S., Zimmer, A. J., Seitel, A., Steele, R., &amp; Benedetti, A. (2023). Standard error estimation in meta-analysis of studies reporting medians. Statistical Methods in Medical Research, 32(2), 373-388. <a href="https://doi.org/10.1177/09622802221139233">https://doi.org/10.1177/09622802221139233</a></li><li>Shi, J., Luo, D., Weng, H., Zeng, X.-T., Lin, L., Chu, H. &amp; Tong, T. (2020a). Optimally estimating the sample standard deviation from the five-number summary. Research Synthesis Methods, 11(5), 641-654. <a href="https://doi.org/https://doi.org/10.1002/jrsm.1429">https://doi.org/https://doi.org/10.1002/jrsm.1429</a></li><li>Shi, J., Tong, T., Wang, Y. &amp; Genton, M. G. (2020b). Estimating the mean and variance from the five-number summary of a log-normal distribution. Statistics and Its Interface, 13(4), 519-531. <a href="https://doi.org/10.4310/sii.2020.v13.n4.a9">https://doi.org/10.4310/sii.2020.v13.n4.a9</a></li><li>Shi, J., Luo, D., Wan, X., Liu, Y., Liu, J., Bian, Z. &amp; Tong, T. (2023). Detecting the skewness of data from the five-number summary and its application in meta-analysis. Statistical Methods in Medical Research, 32(7), 1338-1360. <a href="https://doi.org/10.1177/09622802231172043">https://doi.org/10.1177/09622802231172043</a></li><li>Walter, S. D. &amp; Yao, X. (2007). Effect sizes can be calculated for studies reporting ranges for outcome variables in systematic reviews. Journal of Clinical Epidemiology, 60(8), 849-852. <a href="https://doi.org/10.1016/j.jclinepi.2006.11.003">https://doi.org/10.1016/j.jclinepi.2006.11.003</a></li><li>Wan, X., Wang, W., Liu, J. &amp; Tong, T. (2014). Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range. BMC Medical Research Methodology, 14, 135. <a href="https://doi.org/10.1186/1471-2288-14-135">https://doi.org/10.1186/1471-2288-14-135</a></li><li>Yang, X., Hutson, A. D., &amp; Wang, D. (2022). A generalized BLUE approach for combining location and scale information in a meta-analysis. Journal of Applied Statistics, 49(15), 3846-3867. <a href="https://doi.org/10.1080/02664763.2021.1967890">https://doi.org/10.1080/02664763.2021.1967890</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="../escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/conv.fivenum.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">predict</span><span class="p">,</span> <span class="n">conv_fivenum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor._rhelp</span><span class="w"> </span><span class="kn">import</span> <span class="n">R_NA</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">na</span><span class="p">(</span><span class="o">*</span><span class="n">v</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">R_NA</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mkdat</span><span class="p">(</span><span class="n">q3</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">mx</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="kc">None</span><span class="p">)):</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">case</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="nb">min</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">q1</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">median</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="n">q3</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="o">*</span><span class="n">q3</span><span class="p">),</span> <span class="nb">max</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="o">*</span><span class="n">mx</span><span class="p">),</span> <span class="n">mean</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">),</span> <span class="n">sd</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">),</span>
+                <span class="n">n</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">attrs_of</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="n">col</span><span class="p">):</span>
+    <span class="c1"># R: data.frame(attributes(dat$mean)); the per-column attributes tval and crit</span>
+    <span class="n">ca</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"col_attrs"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ca</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tval"</span><span class="p">,</span> <span class="s2">"crit"</span><span class="p">)}</span>   <span class="c1"># R: dfround(..., digits=3)</span>
+
+<span class="c1"># example data frame</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mkdat</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># note that study 4 provides the mean and SD directly, while studies 1-3 provide five-number</span>
+<span class="c1"># summary values or a subset thereof (corresponding to cases 1-3 above)</span>
+
+<span class="c1"># estimate means/SDs (note: existing values in 'mean' and 'sd' are not touched)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_fivenum</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q1"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q3"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1"># check attributes (none of the tests are significant, so means/SDs are estimated for studies 1-3)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">attrs_of</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">))</span>
+
+<span class="c1"># calculate the log transformed coefficient of variation and corresponding sampling variance</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"CVLN"</span><span class="p">,</span> <span class="n">mi</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span> <span class="n">sdi</span><span class="o">=</span><span class="s2">"sd"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># fit equal-effects model to the estimates</span>
+<span class="n">res</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1"># estimated coefficient of variation (with 95% CI)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">############################################################################</span>
+
+<span class="c1"># example data frame</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mkdat</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># try out different methods</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv_fivenum</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q1"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q3"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+<span class="c1"># L46-L50 (set.seed(1234); conv.fivenum(..., method="qe"/"bc"/"mln"/"blue")) ERROR in R itself (the optional R</span>
+<span class="c1"># packages that these methods need are not installed), so they are skipped.</span>
+
+<span class="c1">############################################################################</span>
+
+<span class="c1"># example data frame</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mkdat</span><span class="p">(</span><span class="n">q3</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">mx</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># for study 3, the third quartile and maximum value suggest that the data have</span>
+<span class="c1"># a right skewed distribution (they are much further away from the median than</span>
+<span class="c1"># the minimum and first quartile)</span>
+
+<span class="c1"># estimate means/SDs</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_fivenum</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q1"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q3"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1"># note that the mean and SD are not estimated for study 3; this is because the</span>
+<span class="c1"># test for skewness is significant for this study</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">attrs_of</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">))</span>
+
+<span class="c1"># estimate means/SDs, but assume that the data for study 3 come from a log-normal distribution</span>
+<span class="c1"># and back-transform the estimated mean/SD of the log-transformed data back to the raw data</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_fivenum</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q1"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q3"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span>
+                   <span class="n">dist</span><span class="o">=</span><span class="p">[</span><span class="s2">"norm"</span><span class="p">,</span> <span class="s2">"norm"</span><span class="p">,</span> <span class="s2">"lnorm"</span><span class="p">,</span> <span class="s2">"norm"</span><span class="p">],</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1"># this works now because the test for skewness of the log-transformed data is not significant</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">attrs_of</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 10., nan]), 'max': array([14., nan, 14., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}
+   case  min   q1  median    q3   max      mean        sd     n
+0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
+1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
+2   3.0  2.0  4.0     6.0  10.0  14.0  6.938841  3.679435  20.0
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
+{'tval': array([0.333, 0.333, 0.491,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}
+
+  case min q1 median q3 max     mean       sd  n      yi     vi 
+1    1   2 NA      6 NA  14 6.594468 3.211576 20 -0.6932 0.0382 
+2    2  NA  4      6 10  NA 6.719500 4.787076 20 -0.3128 0.0517 
+3    3   2  4      6 10  14 6.938841 3.679435 20 -0.6081 0.0404 
+4   NA  NA NA     NA NA  NA 7.000000 4.200000 20 -0.4845 0.0443 
+
+
+Equal-Effects Model (k = 4)
+
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  0.60
+
+Test for Heterogeneity:
+Q(df = 3) = 1.7974, p-val = 0.6155
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.5405  0.1038  -5.2092  &lt;.0001  -0.7439  -0.3372  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub 
+ 0.5824 0.4753 0.7138 
+
+{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 10., nan]), 'max': array([14., nan, 14., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}
+   case  min   q1  median    q3   max      mean        sd     n
+0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
+1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
+2   3.0  2.0  4.0     6.0  10.0  14.0  6.938841  3.679435  20.0
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
+{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 14., nan]), 'max': array([14., nan, 20., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}
+   case  min   q1  median    q3   max      mean        sd     n
+0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
+1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
+2   3.0  2.0  4.0     6.0  14.0  20.0       NaN       NaN  20.0
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
+{'tval': array([0.333, 0.333, 0.818,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}
+   case  min   q1  median    q3   max      mean        sd     n
+0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
+1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
+2   3.0  2.0  4.0     6.0  14.0  20.0  8.758702  6.740320  20.0
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
+{'tval': array([0.333, 0.333, 0.353,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html#examples">the examples of the R help page <code>conv.fivenum</code></a>.</p></section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">conv.fivenum</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

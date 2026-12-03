@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location-scale models: predictors of heterogeneity - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/location-scale.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007b.html">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crede2010.html">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="location-scale-models-predictors-of-heterogeneity">
+<h1>Location-scale models: predictors of heterogeneity<a class="headerlink" href="#location-scale-models-predictors-of-heterogeneity" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Location-scale models: predictors of heterogeneity</p><p>R functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.uni.html"><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></a> (R has no separate write-up of this analysis).</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 104 values, 2 of them above the tolerance of the check (largest difference 1.0e-03). The recorded reason is on the <a class="reference internal" href="../r-check/analyses/location-scale.html"><span class="std std-doc">details page</span></a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A meta-regression asks whether a study characteristic predicts the size of the effect. A location-scale model asks a second question as well:
+does a study characteristic predict how much the true effects differ from each other? The model has two parts.</p>
+<ul class="simple">
+<li><p><strong>Location</strong>: the mean of the true effects, <code class="docutils literal notranslate"><span class="pre">mu_i</span> <span class="pre">=</span> <span class="pre">x_i'</span> <span class="pre">beta</span></code>, exactly as in a meta-regression.</p></li>
+<li><p><strong>Scale</strong>: the heterogeneity variance, <code class="docutils literal notranslate"><span class="pre">log(tau^2_i)</span> <span class="pre">=</span> <span class="pre">z_i'</span> <span class="pre">alpha</span></code>. The log link keeps every <code class="docutils literal notranslate"><span class="pre">tau^2_i</span></code> positive. A positive coefficient means more heterogeneity as the predictor rises;
+<code class="docutils literal notranslate"><span class="pre">exp(alpha)</span></code> is the factor by which <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> changes for a one-unit increase.</p></li>
+</ul>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Fit the usual random-effects model, then the same model with <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">1</span></code>. The single scale coefficient is <code class="docutils literal notranslate"><span class="pre">log(tau^2)</span></code>.</p></li>
+<li><p>Add the logarithm of the sample size to the scale part.</p></li>
+<li><p>Test the predictor: a likelihood ratio test with <code class="docutils literal notranslate"><span class="pre">anova</span></code> (both models are REML fits with the same location part, so the comparison is valid), and the Wald-type test <code class="docutils literal notranslate"><span class="pre">QS</span></code> that the fit reports.</p></li>
+<li><p>Turn the coefficients into <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> values at chosen sample sizes with <code class="docutils literal notranslate"><span class="pre">predict(...,</span> <span class="pre">newscale</span> <span class="pre">=</span> <span class="pre">...,</span> <span class="pre">transf</span> <span class="pre">=</span> <span class="pre">exp)</span></code>.</p></li>
+<li><p>Check the Wald-type results against profile likelihood intervals (<code class="docutils literal notranslate"><span class="pre">confint</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code>) and a permutation test (<code class="docutils literal notranslate"><span class="pre">permutest</span></code>).</p></li>
+<li><p>Put predictors in both parts: prompts for the mean; log sample size and prompts for the heterogeneity. Test the two scale slopes jointly with <code class="docutils literal notranslate"><span class="pre">anova(...,</span> <span class="pre">att</span> <span class="pre">=</span> <span class="pre">2:3)</span></code>.</p></li>
+<li><p>Refit with maximum likelihood and with t and F tests (<code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">=</span> <span class="pre">&quot;knha&quot;</span></code>).</p></li>
+</ol>
+<p>The figures are drawn with base R graphics and matplotlib from the numbers that <code class="docutils literal notranslate"><span class="pre">predict</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code> return.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Location-scale models: predictors of the amount of heterogeneity (48 studies of writing-to-learn interventions)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.ticker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">chi2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bangertdrowns2004"</span><span class="p">))</span>   <span class="c1"># yi = standardized mean difference, vi = sampling variance, ni = sample size, meta = 0/1, ...</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">dat</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">logn</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ni"</span><span class="p">]))</span>
+
+<span class="c1"># The usual random-effects model: one tau^2 for all studies</span>
+<span class="n">res0</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res0</span><span class="p">)</span>
+
+<span class="c1"># The same model written as a location-scale model: log(tau^2) = alpha</span>
+<span class="n">res1</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"~ 1"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">res1</span><span class="o">.</span><span class="n">alpha</span><span class="p">))</span>          <span class="c1"># equals tau^2 of the usual model</span>
+
+<span class="c1"># Scale part with a predictor: log(tau^2) = alpha1 + alpha2 * log(n)</span>
+<span class="n">res2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"~ logn"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res2</span><span class="p">)</span>
+
+<span class="c1"># Does the predictor improve the model? Likelihood ratio test, and the Wald-type test from the fit</span>
+<span class="n">lrt</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="n">res1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lrt</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"QS"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">res2</span><span class="o">.</span><span class="n">QS</span><span class="p">),</span> <span class="s2">"p"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">res2</span><span class="o">.</span><span class="n">QSp</span><span class="p">)}))</span>
+
+<span class="c1"># tau^2 implied by the model at chosen sample sizes (exp undoes the log link)</span>
+<span class="n">sizes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">])</span>
+<span class="n">tau2_at</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="n">newscale</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">sizes</span><span class="p">),</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tau2_at</span><span class="p">)</span>
+
+<span class="c1"># Profile likelihood: intervals for the scale coefficients and the profile of the slope</span>
+<span class="n">ci_a1</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">confint</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ci_a2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">confint</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">prof</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">progbar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Permutation test (1000 random permutations; the seed makes the run repeatable)</span>
+<span class="n">perm</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">permutest</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="nb">iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1234</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">perm</span><span class="p">)</span>
+
+<span class="c1"># Predictors in both parts: metacognitive prompts (meta) for the mean, log(n) and meta for the heterogeneity</span>
+<span class="n">res3</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ meta"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"~ logn + meta"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res3</span><span class="p">)</span>
+<span class="n">wald3</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span> <span class="n">att</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>                                   <span class="c1"># joint test of the two scale slopes</span>
+<span class="n">tau2_meta</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span> <span class="n">newscale</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">]),</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]),</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>   <span class="c1"># tau^2 at n = 100, without and with prompts</span>
+<span class="n">mean_meta</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>                         <span class="c1"># mean effect without and with prompts</span>
+
+<span class="c1"># Other settings: maximum likelihood, and t and F tests</span>
+<span class="n">res2_ml</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"~ logn"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="n">res2_knha</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"~ logn"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"knha"</span><span class="p">)</span>
+
+<span class="c1"># Figure 1: tau^2 as a function of sample size, with a 95% band and the observed sample sizes</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">geomspace</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">550</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">band</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span> <span class="n">newscale</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">band</span><span class="o">.</span><span class="n">ci_lb</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">band</span><span class="o">.</span><span class="n">ci_ub</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.85"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">band</span><span class="o">.</span><span class="n">pred</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"location-scale model"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">res0</span><span class="o">.</span><span class="n">tau2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"usual model (one value)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ni"</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dat</span><span class="p">),</span> <span class="mf">0.002</span><span class="p">),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xscale</span><span class="o">=</span><span class="s2">"log"</span><span class="p">,</span> <span class="n">yscale</span><span class="o">=</span><span class="s2">"log"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.002</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Sample size of the study (log scale)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Estimated $\tau^2$ (log scale)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">500</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"20"</span><span class="p">,</span> <span class="s2">"50"</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_minor_formatter</span><span class="p">(</span><span class="n">matplotlib</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">NullFormatter</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"tau2_by_n_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+
+<span class="c1"># Figure 2: profile likelihood of the slope for log(n)</span>
+<span class="n">est</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">ub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ci_a2</span><span class="o">.</span><span class="n">random</span><span class="p">,</span> <span class="nb">float</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">prof</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">],</span> <span class="n">prof</span><span class="p">[</span><span class="s2">"ll"</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">res2</span><span class="p">))</span> <span class="o">-</span> <span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">est</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">bound</span> <span class="ow">in</span> <span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">ub</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Slope of log(n) in the scale part"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Restricted log-likelihood"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"profile_alpha_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Location-Scale Model (k = 48; tau^2 estimator: REML)
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results (Location):
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8210  &lt;.0001  0.1317  0.3122  *** 
+
+Model Results (Scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -2.9970  0.4603  -6.5107  &lt;.0001  -3.8992  -2.0948  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+[0.04993863]
+
+Location-Scale Model (k = 48; tau^2 estimator: REML)
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results (Location):
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.1708  0.0412  4.1445  &lt;.0001  0.0900  0.2515  *** 
+
+Test of Scale Coefficients (coefficient 2):
+QM(df = 1) = 3.3488, p-val = 0.0673
+
+Model Results (Scale):
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt    1.5141  2.3582   0.6421  0.5208  -3.1078  6.1361    
+logn      -0.9659  0.5278  -1.8300  0.0673  -2.0003  0.0686  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE 
+Full     3 39.8610 45.4114 40.4191 -16.9305               107.1061 
+Reduced  2 40.9886 44.6889 41.2613 -18.4943 3.1276 0.0770 107.1061 
+
+QS    3.348796
+p     0.067254
+dtype: float64
+
+    pred  ci.lb  ci.ub 
+1 0.2029 0.0483 0.8524 
+2 0.1039 0.0424 0.2548 
+3 0.0532 0.0249 0.1138 
+4 0.0272 0.0084 0.0882 
+5 0.0139 0.0023 0.0836 
+
+&lt;permutest.rma.ls pval=0.001 pval_alpha=[0.76076076 0.05605606]&gt;
+
+Location-Scale Model (k = 46; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 94.2474, p-val &lt; .0001
+
+Test of Location Coefficients (coefficient 2):
+QM(df = 1) = 3.8077, p-val = 0.0510
+
+Model Results (Location):
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.0890  0.0416  2.1381  0.0325   0.0074  0.1706  * 
+meta       0.1757  0.0900  1.9513  0.0510  -0.0008  0.3521  . 
+
+Test of Scale Coefficients (coefficients 2:3):
+QM(df = 2) = 5.1236, p-val = 0.0772
+
+Model Results (Scale):
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt    0.7295  3.1902   0.2287  0.8191  -5.5232  6.9822    
+logn      -1.0524  0.6815  -1.5441  0.1226  -2.3882  0.2834    
+meta       1.8439  1.0596   1.7401  0.0818  -0.2329  3.9207  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The usual model gives a mean effect of 0.222 and one heterogeneity variance, tau^2 = 0.0499. With the log of the sample size in the scale part, the slope is -0.966
+(standard error 0.528): the estimated tau^2 falls from 0.203 for a study of 25 participants to 0.053 for 100 and 0.014 for 400. The evidence for this trend is weak.
+The Wald-type test gives p = 0.067, the likelihood ratio test p = 0.077, the permutation test p = 0.056, and the profile likelihood interval for the slope
+(-2.18 to 0.12) includes zero. The mean effect drops to 0.171, because the model now treats large studies as more consistent and gives them more weight.</p>
+<section id="profile-likelihood-and-permutation-test-for-the-scale-part">
+<h3>Profile likelihood and permutation test for the scale part<a class="headerlink" href="#profile-likelihood-and-permutation-test-for-the-scale-part" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile likelihood and permutation test for the scale part</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Scale intercept: profile CI lower</p></td>
+<td><p>-3.67051</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept: profile CI upper</p></td>
+<td><p>6.5433</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale slope: profile CI lower</p></td>
+<td><p>-2.17704</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale slope: profile CI upper</p></td>
+<td><p>0.119595</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the slope fixed at -2.325</p></td>
+<td><p>-19.2025</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood with the slope fixed at -1.610</p></td>
+<td><p>-17.5942</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the slope fixed at -0.894</p></td>
+<td><p>-16.9397</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood with the slope fixed at -0.179</p></td>
+<td><p>-18.0048</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the slope fixed at 0.394</p></td>
+<td><p>-19.7145</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value: mean effect</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutation p value: scale intercept</p></td>
+<td><p>0.76</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value: scale slope</p></td>
+<td><p>0.056</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutation p value: test of the scale slope (QS)</p></td>
+<td><p>0.056</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="figure-estimated-tau-2-against-sample-size">
+<h3>Figure: Estimated tau^2 against sample size<a class="headerlink" href="#figure-estimated-tau-2-against-sample-size" title="Link to this heading">¶</a></h3>
+<p><img alt="Estimated tau^2 against sample size, Python" src="../_images/tau2_by_n_Python.png" /></p>
+<p>The line is the tau^2 implied by the location-scale model, the grey band its 95% interval, and the dashed line the single tau^2 of the usual model. The ticks mark the sample sizes of the 48 studies.</p>
+</section>
+<section id="figure-profile-likelihood-of-the-scale-slope">
+<h3>Figure: Profile likelihood of the scale slope<a class="headerlink" href="#figure-profile-likelihood-of-the-scale-slope" title="Link to this heading">¶</a></h3>
+<p><img alt="Profile likelihood of the scale slope, Python" src="../_images/profile_alpha_Python.png" /></p>
+<p>The solid vertical line is the estimate, the dotted lines are the 95% profile likelihood limits, and the dashed line is the log-likelihood at which the limits are read off.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">log(tau^2)</span> <span class="pre">=</span> <span class="pre">a1</span> <span class="pre">+</span> <span class="pre">a2</span> <span class="pre">*</span> <span class="pre">log(n)</span></code>, tau^2 is proportional to <code class="docutils literal notranslate"><span class="pre">n</span></code> raised to the power <code class="docutils literal notranslate"><span class="pre">a2</span></code>. The estimate, -0.97, is close to -1, the value at which tau^2 is inversely proportional to the sample size, as the sampling variance already is. Small studies would then be more variable in their true effects as well as in their sampling error. The interval is wide (-2.18 to 0.12), so this is a suggestion. The weight of a study is <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(v_i</span> <span class="pre">+</span> <span class="pre">tau^2_i)</span></code>. Under the usual model every study gets the same tau^2 added; under the location-scale model large studies get a smaller one and so relatively more weight.</p>
+<p>Wolfgang Viechtbauer’s reference pages for the functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.uni.html"><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></a>.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Three of the options listed as not implemented in the table (<code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">optbeta</span></code> and <code class="docutils literal notranslate"><span class="pre">randhet</span></code>) have been added to Python since; the text below says what was checked afterwards. The table is the record of the run that made this page and was not re-run.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a transformation inside the formula, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">log(ni)</span></code></p></td>
+<td><p>runs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code> (tau^2 linear in the predictors)</p></td>
+<td><p>not implemented when run (available since)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">optbeta</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> (undocumented R option)</p></td>
+<td><p>not implemented when run (available since)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">randhet</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> (undocumented R option)</p></td>
+<td><p>not implemented when run (available since)</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code></strong> raised a “not implemented” error in Python when this page was run. It is available now (with the default optimiser <code class="docutils literal notranslate"><span class="pre">nlminb</span></code>; another optimiser still raises a not-implemented error). An independent reviewer compared it with R on 28 fresh cases: equal to R, including R’s own message “Error when trying to invert the Hessian.” and the missing standard errors that go with it. R fits it for these data but reports no standard errors for the scale part.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">optbeta</span> <span class="pre">=</span> <span class="pre">TRUE</span></code></strong> was not available in either package when this page was run; it is now (checked against fresh R cases as for the identity link). It is an undocumented option of the R function; in R it changed the standard error of the mean effect here and left the scale coefficients as they were.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">randhet</span> <span class="pre">=</span> <span class="pre">TRUE</span></code></strong> was not available in either package when this page was run; it is now (checked against fresh R cases as for the identity link). It is also undocumented in R, where it switched the fit to maximum likelihood and added a variance parameter (printed as omega^2, estimated at zero here).</p></li>
+<li><p><strong>Permutation p values</strong> follow R except in permutations where the permuted fit has a near-singular Hessian, as measured above: Python then returns no test statistic for that permutation.</p></li>
+</ul>
+<p>Everything else on this page, including <code class="docutils literal notranslate"><span class="pre">predict</span></code> with <code class="docutils literal notranslate"><span class="pre">newscale</span></code>, <code class="docutils literal notranslate"><span class="pre">confint</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code> for the scale coefficients, <code class="docutils literal notranslate"><span class="pre">anova</span></code> with <code class="docutils literal notranslate"><span class="pre">att</span></code>, and transformations inside formulas, runs in R and in Python.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the location-scale model examples of the <code>metafor</code> project (https://www.metafor-project.org/doku.php/metafor and the <code class="docutils literal notranslate"><span class="pre">rma</span></code> help page, https://wviechtb.github.io/metafor/reference/rma.uni.html); see the original for the R version. References: Viechtbauer, W. and Lopez-Lopez, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods, 13, 697-715.
+Bangert-Drowns, R. L., Hurley, M. M. and Wilkinson, B. (2004). The effects of school-based writing-to-learn interventions on academic achievement: a meta-analysis. Review of Educational Research, 74, 29-58.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="selection-models.html"><span class="pn-label">previous</span><span class="pn-title">Selection models: step functions and smooth weight functions</span></a><a class="pn-next" href="../reference/index.html"><span class="pn-label">next</span><span class="pn-title">Reference</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Location-scale models: predictors of heterogeneity</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#profile-likelihood-and-permutation-test-for-the-scale-part">Profile likelihood and permutation test for the scale part</a></li>
+<li><a class="reference internal" href="#figure-estimated-tau-2-against-sample-size">Figure: Estimated tau^2 against sample size</a></li>
+<li><a class="reference internal" href="#figure-profile-likelihood-of-the-scale-slope">Figure: Profile likelihood of the scale slope</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

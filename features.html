@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features and R parity - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/features.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="_static/pydata-like.css">
+<script src="_static/documentation_options.js?v=7f41d439"></script>
+<script src="_static/doctools.js?v=fd6eb6e6"></script>
+<script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="getting-started.html">Getting started</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="analyses/index.html">Analysis examples</a>
+      <a href="plots.html">Plots</a>
+      <a href="function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="tips.html">Tips</a>
+      <a href="notes/index.html">Tips and notes</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="help.html">Help</a>
+      <a href="faq.html">FAQ</a>
+      <a href="#" aria-current="page">Features</a>
+      <a href="compared-with-r.html">Compared with R</a>
+      <a href="match-r.html">How closely we match R</a>
+      <a href="verification.html">Verification</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="news.html">News</a>
+      <a href="updates.html">Updates</a>
+      <a href="credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-toc">
+  <main id="main" class="content">
+  <section id="features-and-r-parity">
+<h1>Features and R parity<a class="headerlink" href="#features-and-r-parity" title="Link to this heading">¶</a></h1>
+<p>R’s own list of the functions: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/index.html">wviechtb.github.io/metafor</a>.</p>
+<p>This table compares every function that the R package <code>metafor</code> 5.3-4 exports with the names exported by the Python version. It was produced by a script that reads the NAMESPACE file of the R library and the <code class="docutils literal notranslate"><span class="pre">__all__</span></code> list of the Python package. A name counts as present when the same name (R dots written as underscores) is exported; presence says nothing about whether every argument behaves like R, which the comparison pages check separately.</p>
+<section id="counts">
+<h2>Counts<a class="headerlink" href="#counts" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head text-right"><p>R names</p></th>
+<th class="head text-right"><p>In Python</p></th>
+<th class="head text-right"><p>R only</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Functions (not S3 methods)</p></td>
+<td class="text-right"><p>119</p></td>
+<td class="text-right"><p>118</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Generics (predict, anova, plot, …)</p></td>
+<td class="text-right"><p>38</p></td>
+<td class="text-right"><p>38</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>Both groups</p></td>
+<td class="text-right"><p>157</p></td>
+<td class="text-right"><p>156</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+</tbody>
+</table>
+<p>R exports 279 names in total. 160 of them are S3 method names that R lists next to the ordinary functions (for example <code class="docutils literal notranslate"><span class="pre">print.rma.uni</span></code>); R registers 160 S3 methods overall. These are reached in Python through the generic (<code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">plot</span></code>, <code class="docutils literal notranslate"><span class="pre">predict</span></code>, …), so they are counted by generic below rather than one by one.</p>
+</section>
+<section id="table-by-group">
+<h2>Table by group<a class="headerlink" href="#table-by-group" title="Link to this heading">¶</a></h2>
+<section id="data-and-effect-sizes">
+<h3>Data and effect sizes<a class="headerlink" href="#data-and-effect-sizes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bldiag</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bldiag</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blsplit</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blsplit</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmicalc</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmicalc</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contrmat</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">contrmat</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conv.2x2</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conv_2x2</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conv.delta</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conv_delta</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conv.fivenum</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conv_fivenum</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conv.wald</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conv_wald</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">escalc</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">escalc</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pairmat</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pairmat</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcalc</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rcalc</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">replmiss</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">replmiss</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to.long</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">to_long</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to.table</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">to_table</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to.wide</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">to_wide</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vcalc</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcalc</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vec2mat</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vec2mat</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aggregate</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aggregate</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="models">
+<h3>Models<a class="headerlink" href="#models" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blup</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blup</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deltamethod</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deltamethod</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">matreg</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">matreg</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ranef</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ranef</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rma</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rma</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rma_glmm</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rma.mh</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rma_mh</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rma.mv</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rma_mv</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rma.peto</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rma_peto</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rma_uni</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coef</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coef</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">df.residual</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">df_residual</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fitted</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fitted</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">formula</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formula</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.matrix</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model_matrix</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nobs</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nobs</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">residuals</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulate</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulate</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vcov</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcov</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">weights</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inference-and-tests">
+<h3>Inference and tests<a class="headerlink" href="#inference-and-tests" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">emmprep</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">emmprep</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fitstats</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fitstats</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hc</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hc</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">permutest</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">permutest</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">robust</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robust</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AIC</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AIC</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BIC</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIC</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">anova</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">anova</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">confint</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">confint</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deviance</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deviance</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logLik</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logLik</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">predict</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">predict</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">summary</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">summary</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="diagnostics">
+<h3>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cumul</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cumul</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gosh</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gosh</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hettest</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hettest</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">leave1out</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">leave1out</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vif</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vif</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cooks.distance</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cooks_distance</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dfbetas</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dfbetas</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hatvalues</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hatvalues</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">influence</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">influence</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rstandard</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rstandard</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rstudent</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rstudent</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="publication-bias">
+<h3>Publication bias<a class="headerlink" href="#publication-bias" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fsn</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fsn</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ranktest</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ranktest</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regtest</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regtest</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selmodel</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">selmodel</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tes</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tes</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trimfill</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">trimfill</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plots">
+<h3>Plots<a class="headerlink" href="#plots" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">addpoly</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">addpoly</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">baujat</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">baujat</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">forest</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">forest</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">funnel</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">funnel</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">labbe</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">labbe</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">llplot</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">llplot</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radial</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">radial</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regplot</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regplot</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">points</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">points</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qqnorm</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qqnorm</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="utilities">
+<h3>Utilities<a class="headerlink" href="#utilities" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>R name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Python name</p></th>
+<th class="head"><p>In Python</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dfround</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dfround</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fmtp</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmtp</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fmtp2</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmtp2</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fmtt</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmtt</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fmtx</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmtx</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getmfopt</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getmfopt</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metafor.news</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">metafor_news</span></code></p></td>
+<td><p>no</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reporter</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reporter</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">se</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">se</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">setmfopt</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setmfopt</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.abt</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_abt</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ahw</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ahw</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.arcsin</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_arcsin</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.clestod</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_clestod</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtobesd</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtobesd</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtocles</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtocles</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtocles.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtocles_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtocliffd</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtocliffd</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtolnor.logis</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtolnor_logis</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtolnor.norm</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtolnor_norm</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtomd</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtomd</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtoovl</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtoovl</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtorbis</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtorbis</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtorpb</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtorpb</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtou1</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtou1</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtou2</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtou2</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.dtou3</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_dtou3</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.exp.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_exp_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.exp.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_exp_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iabt</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iabt</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iabt.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iabt_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iabt.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iabt_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iahw</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iahw</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iahw.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iahw_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iahw.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iahw_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iarcsin</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iarcsin</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iarcsin.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iarcsin_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iarcsin.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iarcsin_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iirft</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iirft</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ilogit</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ilogit</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ilogit.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ilogit_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ilogit.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ilogit_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ipft</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ipft</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ipft.hm</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ipft_hm</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iprobit</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iprobit</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iprobit.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iprobit_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.iprobit.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_iprobit_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.irft</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_irft</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.isqrt</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_isqrt</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.lnortod.logis</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_lnortod_logis</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.lnortod.norm</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_lnortod_norm</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.lnortord</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_lnortord</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.lnortorr</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_lnortorr</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.lnortortet.digby</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_lnortortet_digby</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.lnortortet.pearson</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_lnortortet_pearson</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.logit</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_logit</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.pft</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_pft</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.probit</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_probit</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.r2toz</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_r2toz</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.rpbtod</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_rpbtod</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.rpbtorbis</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_rpbtorbis</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.rtod</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_rtod</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.rtorpb</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_rtorpb</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.rtoz</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_rtoz</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ztor</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ztor</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ztor.int</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ztor_int</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ztor.mode</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ztor_mode</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transf.ztor2</span></code></p></td>
+<td><p>function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transf_ztor2</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">as.data.frame</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">as_data_frame</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">as.matrix</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">as_matrix</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cbind</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbind</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">head</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">head</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">print</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">print</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>the built-in print() shows an object’s text form</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rbind</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rbind</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tail</span></code></p></td>
+<td><p>generic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tail</span></code></p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="function-map.html"><span class="pn-label">previous</span><span class="pn-title">Function map</span></a><a class="pn-next" href="tips.html"><span class="pn-label">next</span><span class="pn-title">Tips</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Features and R parity</a><ul>
+<li><a class="reference internal" href="#counts">Counts</a></li>
+<li><a class="reference internal" href="#table-by-group">Table by group</a><ul>
+<li><a class="reference internal" href="#data-and-effect-sizes">Data and effect sizes</a></li>
+<li><a class="reference internal" href="#models">Models</a></li>
+<li><a class="reference internal" href="#inference-and-tests">Inference and tests</a></li>
+<li><a class="reference internal" href="#diagnostics">Diagnostics</a></li>
+<li><a class="reference internal" href="#publication-bias">Publication bias</a></li>
+<li><a class="reference internal" href="#plots">Plots</a></li>
+<li><a class="reference internal" href="#utilities">Utilities</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

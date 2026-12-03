@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peto’s method for sparse trials: beta blockers after a heart attack - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/yusuf1985.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007b.html">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crede2010.html">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location-scale.html">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="peto-s-method-for-sparse-trials-beta-blockers-after-a-heart-attack">
+<h1>Peto’s method for sparse trials: beta blockers after a heart attack<a class="headerlink" href="#peto-s-method-for-sparse-trials-beta-blockers-after-a-heart-attack" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Peto&#x27;s method for sparse trials: beta blockers after a heart attack</p><p>R version of this analysis: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:yusuf1985">the <code>metafor</code> project page</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 48 values, largest difference 4.8e-14. <a class="reference internal" href="../r-check/analyses/yusuf1985.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Randomised trials of a treatment for a rare outcome often report small counts, and some arms have no events at all. Pooling such
+trials with an ordinary inverse-variance model on the log odds ratio is awkward, because a table with a zero cell has no finite odds ratio.
+Peto’s one-step method sidesteps this: for each trial it uses the difference between the observed and the expected number of events in
+the treated arm, and it works when events are rare and the two arms are of similar size. In <code>metafor</code> it is <code class="docutils literal notranslate"><span class="pre">rma.peto</span></code>, and the same
+estimate can be reached with <code class="docutils literal notranslate"><span class="pre">escalc(measure</span> <span class="pre">=</span> <span class="pre">&quot;PETO&quot;)</span></code> followed by an equal-effects <code class="docutils literal notranslate"><span class="pre">rma</span></code>.</p>
+<p>The outcome is death. The data set holds several tables of the article; this page uses the first table of oral trials (table “6”), which has 22 trials. One of them has no counts at all, so 21 trials are analysed, and three of those have no events in either arm and therefore contribute nothing to the pooled estimate. Rows of the data are not printed on this page.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load the data, keep table 6, drop the trial without counts, and add the counts of patients without the event (<code class="docutils literal notranslate"><span class="pre">bi</span></code>, <code class="docutils literal notranslate"><span class="pre">di</span></code>).</p></li>
+<li><p>Look at the size ratio of the two arms, because Peto’s method is accurate when the arms are of similar size.</p></li>
+<li><p>Fit the Peto model with <code class="docutils literal notranslate"><span class="pre">rma.peto</span></code> and read off the pooled log odds ratio, its test, and the heterogeneity statistics.</p></li>
+<li><p>Back-transform to the odds ratio with <code class="docutils literal notranslate"><span class="pre">predict(...,</span> <span class="pre">transf</span> <span class="pre">=</span> <span class="pre">exp)</span></code>.</p></li>
+<li><p>Compute the Peto effect sizes with <code class="docutils literal notranslate"><span class="pre">escalc</span></code> (no continuity correction) and fit an inverse-variance equal-effects model: the estimate is the same.</p></li>
+<li><p>Draw the likelihood of the log odds ratio for each trial, scaled to equal area and unscaled.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Peto's method for sparse 2x2 tables: beta blockers after myocardial infarction (short-term oral trials)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">raw</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.yusuf1985"</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+<span class="c1"># Keep the trials of the short-term oral beta blocker table; one trial has no counts, so drop it</span>
+<span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"6"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"ai"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+<span class="n">ai</span><span class="p">,</span> <span class="n">n1i</span><span class="p">,</span> <span class="n">ci</span><span class="p">,</span> <span class="n">n2i</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"n1i"</span><span class="p">,</span> <span class="s2">"ci"</span><span class="p">,</span> <span class="s2">"n2i"</span><span class="p">))</span>
+<span class="n">trial</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">][</span><span class="n">keep</span><span class="p">]</span>
+<span class="n">bi</span> <span class="o">=</span> <span class="n">n1i</span> <span class="o">-</span> <span class="n">ai</span>                 <span class="c1"># treated patients without the event</span>
+<span class="n">di</span> <span class="o">=</span> <span class="n">n2i</span> <span class="o">-</span> <span class="n">ci</span>                 <span class="c1"># control patients without the event</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ai</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">n1i</span> <span class="o">/</span> <span class="n">n2i</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">100</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">n1i</span> <span class="o">/</span> <span class="n">n2i</span><span class="p">))</span>   <span class="c1"># how unbalanced are the arms?</span>
+
+<span class="c1"># Fit the Peto one-step model (an equal-effects model for the log odds ratio)</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_peto</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="n">trial</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>    <span class="c1"># pooled odds ratio with its 95% confidence interval</span>
+
+<span class="c1"># The same estimate from an inverse-variance equal-effects model on the Peto effect sizes</span>
+<span class="c1"># (add = 0: trials with no events in either arm have no usable effect size and are left out)</span>
+<span class="n">d2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PETO"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">add</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fit2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">yi</span><span class="p">,</span> <span class="n">d2</span><span class="o">.</span><span class="n">vi</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit2</span><span class="p">)</span>
+
+<span class="c1"># Likelihood of the log odds ratio, one curve per trial (conditional likelihood, as in llplot)</span>
+<span class="n">pl</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">llplot</span><span class="p">(</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># equal-area curves</span>
+<span class="n">pl</span><span class="o">.</span><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"likelihood-py-scaled.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">pu</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">llplot</span><span class="p">(</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># unscaled curves</span>
+<span class="n">pu</span><span class="o">.</span><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"likelihood-py-unscaled.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started) (Python also needs matplotlib for the figures).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>21
+[0.91304348 0.99122807 1.03125    1.125      2.00775194] 1.0996442303266314
+
+Equal-Effects Model (k = 21)
+
+I^2 (total heterogeneity / total variability):  0.00%
+H^2 (total variability / sampling variability): 0.64
+
+Test for Heterogeneity: 
+Q(df = 17) = 10.8275, p-val = 0.8654
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb   ci.ub 
+ -0.0692  0.1194  -0.5794  0.5623  -0.3031  0.1648 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.9332  0.7385  1.1792 
+
+
+   pred  ci.lb  ci.ub 
+ 0.9332 0.7385 1.1792 
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  0.64
+
+Test for Heterogeneity:
+Q(df = 17) = 10.8275, p-val = 0.8654
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.0692  0.1194  -0.5794  0.5623  -0.3031  0.1648    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="likelihood-curves">
+<h3>Likelihood curves<a class="headerlink" href="#likelihood-curves" title="Link to this heading">¶</a></h3>
+<p>Each curve is the conditional likelihood of the log odds ratio given the margins of one trial’s 2 x 2 table (Fisher’s noncentral hypergeometric
+distribution), drawn over the range where the trial’s 99.99 percent confidence interval lies. Trials with no event in either arm carry no
+information about the odds ratio and are not drawn, so 18 curves remain. A thick, dark curve is a trial with a small sampling variance; a thin, pale
+curve is a small trial. A dashed or dotted curve marks a trial with a zero cell, which has a half added to each cell for the plotting window; the one that
+runs off to the far left in the unscaled plots is a trial with no events in the treated arm and some in the control arm, whose likelihood keeps rising towards a log odds ratio of minus infinity.</p>
+<p><img alt="Python: equal-area likelihood curves" src="../_images/likelihood-py-scaled.png" /></p>
+<p><em>Python, <code class="docutils literal notranslate"><span class="pre">llplot(&quot;OR&quot;,</span> <span class="pre">scale=True)</span></code>.</em></p>
+<p><img alt="Python: unscaled likelihood curves" src="../_images/likelihood-py-unscaled.png" /></p>
+<p><em>Python, <code class="docutils literal notranslate"><span class="pre">llplot(&quot;OR&quot;,</span> <span class="pre">scale=False)</span></code>.</em></p>
+<p>The R version of this analysis, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:yusuf1985">the <code>metafor</code> project page</a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Likelihood curves on a common grid (18 trials, 401 points from -2 to 2)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>unscaled: sum over trials at log OR = -0.5</p></td>
+<td><p>3.08104</p></td>
+</tr>
+<tr class="row-odd"><td><p>unscaled: sum over trials at log OR = 0</p></td>
+<td><p>3.52322</p></td>
+</tr>
+<tr class="row-even"><td><p>unscaled: sum over trials at log OR = 0.5</p></td>
+<td><p>2.57087</p></td>
+</tr>
+<tr class="row-odd"><td><p>unscaled: trial 1 at log OR = 0</p></td>
+<td><p>0.169125</p></td>
+</tr>
+<tr class="row-even"><td><p>unscaled: trial 5 at log OR = 0</p></td>
+<td><p>0.113353</p></td>
+</tr>
+<tr class="row-odd"><td><p>unscaled: curves drawn</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p>equal-area: sum over trials at log OR = -0.5</p></td>
+<td><p>7.96062</p></td>
+</tr>
+<tr class="row-odd"><td><p>equal-area: sum over trials at log OR = 0</p></td>
+<td><p>10.8083</p></td>
+</tr>
+<tr class="row-even"><td><p>equal-area: sum over trials at log OR = 0.5</p></td>
+<td><p>6.52609</p></td>
+</tr>
+<tr class="row-odd"><td><p>equal-area: trial 1 at log OR = 0</p></td>
+<td><p>0.921388</p></td>
+</tr>
+<tr class="row-even"><td><p>equal-area: trial 5 at log OR = 0</p></td>
+<td><p>1.1467</p></td>
+</tr>
+<tr class="row-odd"><td><p>equal-area: curves drawn</p></td>
+<td><p>18</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The pooled odds ratio is 0.933 with a 95 percent confidence interval from 0.738 to 1.179 (log scale -0.0692, standard error 0.1194, p = 0.562). Beta blockers given in the short term after a heart attack, in these trials, show no clear change in the odds of death; the interval allows both a reduction and an increase. Q = 10.83 on 17 degrees of freedom (p = 0.865) and I^2 is 0 percent. The Q statistic is below its degrees of freedom, so there is no sign of differences between trials beyond sampling variation. With very few events per trial the Q test has little power, so this is weak reassurance. The arms are close in size (the ratio of the treated to the control group size has median 1.03, ranging from 0.91 to 2.01), which is the situation where Peto’s method behaves well.</p>
+<p>Wolfgang Viechtbauer’s own explanation: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:yusuf1985">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">llplot</span></code> in R supports <code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">=</span> <span class="pre">&quot;GEN&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;OR&quot;</span></code> only; a Peto-specific likelihood plot does not exist in R or in Python.</p></li>
+<li><p>The R <code class="docutils literal notranslate"><span class="pre">llplot</span></code> function needs the BiasedUrn package for the noncentral hypergeometric density. That package was not installed on the machine used for this page, so the R figure and the R column of the likelihood table were produced with a base R function that computes the same conditional likelihood and applies the same plotting window; <code class="docutils literal notranslate"><span class="pre">llplot</span></code> itself was not run in R. Python computes the density inside <code>metafor</code>.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the Yusuf et al. (1985) page of the <code>metafor</code> project wiki (https://www.metafor-project.org/doku.php/analyses:yusuf1985); see the original for the R version. The code, the figures and the text on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="influence.html"><span class="pn-label">previous</span><span class="pn-title">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</span></a><a class="pn-next" href="raudenbush1985.html"><span class="pn-label">next</span><span class="pn-title">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Peto’s method for sparse trials: beta blockers after a heart attack</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#likelihood-curves">Likelihood curves</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

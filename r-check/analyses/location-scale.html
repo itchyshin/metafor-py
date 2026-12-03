@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Location-scale models: predictors of heterogeneity - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/location-scale.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-location-scale-models-predictors-of-heterogeneity">
+<h1>Numbers checked against R: Location-scale models: predictors of heterogeneity<a class="headerlink" href="#numbers-checked-against-r-location-scale-models-predictors-of-heterogeneity" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Location-scale models: predictors of heterogeneity</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/location-scale.html"><span class="std std-doc">Location-scale models: predictors of heterogeneity</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/location-scale.html"><span class="std std-doc">Back to the lesson: Location-scale models: predictors of heterogeneity</span></a></p>
+<p class="count-line" data-n="104" data-big="1.0e-03" data-bad="2"><strong>Values listed on this page: 104</strong> (Python beside R, in the tables below). Largest difference 1.0e-03; 2 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Location-scale models: predictors of the amount of heterogeneity (48 studies of writing-to-learn interventions)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.bangertdrowns2004</span><span class="w">       </span><span class="c1"># yi = standardized mean difference, vi = sampling variance, ni = sample size, meta = 0/1, ...</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">logn</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">ni</span><span class="p">)</span>
+
+<span class="c1"># The usual random-effects model: one tau^2 for all studies</span>
+<span class="n">res0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+<span class="n">res0</span>
+
+<span class="c1"># The same model written as a location-scale model: log(tau^2) = alpha</span>
+<span class="n">res1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+<span class="n">res1</span>
+<span class="nf">exp</span><span class="p">(</span><span class="n">res1</span><span class="o">$</span><span class="n">alpha</span><span class="p">)</span><span class="w">                    </span><span class="c1"># equals tau^2 of the usual model</span>
+
+<span class="c1"># Scale part with a predictor: log(tau^2) = alpha1 + alpha2 * log(n)</span>
+<span class="n">res2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">logn</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+<span class="n">res2</span>
+
+<span class="c1"># Does the predictor improve the model? Likelihood ratio test, and the Wald-type test from the fit</span>
+<span class="n">lrt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">res1</span><span class="p">)</span>
+<span class="n">lrt</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">QS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res2</span><span class="o">$</span><span class="n">QS</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res2</span><span class="o">$</span><span class="n">QSp</span><span class="p">)</span>
+
+<span class="c1"># tau^2 implied by the model at chosen sample sizes (exp() undoes the log link)</span>
+<span class="n">sizes</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">25</span><span class="p">,</span><span class="w"> </span><span class="m">50</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">200</span><span class="p">,</span><span class="w"> </span><span class="m">400</span><span class="p">)</span>
+<span class="n">tau2_at</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">newscale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">sizes</span><span class="p">),</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">)</span>
+<span class="n">tau2_at</span>
+
+<span class="c1"># Profile likelihood: intervals for the scale coefficients and the profile of the slope</span>
+<span class="n">ci_a1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">confint</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="n">ci_a2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">confint</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="n">prof</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">profile</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">plot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+
+<span class="c1"># Permutation test (1000 random permutations; the seed makes the run repeatable)</span>
+<span class="n">perm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">permutest</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1000</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1234</span><span class="p">)</span>
+<span class="n">perm</span>
+
+<span class="c1"># Predictors in both parts: metacognitive prompts (meta) for the mean, log(n) and meta for the heterogeneity</span>
+<span class="n">res3</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">meta</span><span class="p">,</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">logn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">meta</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+<span class="n">res3</span>
+<span class="n">wald3</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span><span class="w"> </span><span class="n">att</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="o">:</span><span class="m">3</span><span class="p">)</span><span class="w">                                     </span><span class="c1"># joint test of the two scale slopes</span>
+<span class="n">tau2_meta</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span><span class="w"> </span><span class="n">newscale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cbind</span><span class="p">(</span><span class="nf">log</span><span class="p">(</span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)),</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">)</span><span class="w">   </span><span class="c1"># tau^2 at n = 100, without and with prompts</span>
+<span class="n">mean_meta</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w">                       </span><span class="c1"># mean effect without and with prompts</span>
+
+<span class="c1"># Other settings: maximum likelihood, and t and F tests</span>
+<span class="n">res2_ml</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">logn</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">res2_knha</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">logn</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"knha"</span><span class="p">)</span>
+
+<span class="c1"># Figure 1: tau^2 as a function of sample size, with a 95% band and the observed sample sizes</span>
+<span class="n">grid</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nf">seq</span><span class="p">(</span><span class="nf">log</span><span class="p">(</span><span class="m">16</span><span class="p">),</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="m">550</span><span class="p">),</span><span class="w"> </span><span class="n">length.out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="p">))</span>
+<span class="n">band</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res2</span><span class="p">,</span><span class="w"> </span><span class="n">newscale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">)</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"tau2_by_n_R.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.8</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">)</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="nf">plot</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="n">band</span><span class="o">$</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"n"</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"xy"</span><span class="p">,</span><span class="w"> </span><span class="n">ylim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.002</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">las</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sample size of the study (log scale)"</span><span class="p">,</span>
+<span class="w">     </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">expression</span><span class="p">(</span><span class="nf">paste</span><span class="p">(</span><span class="s">"Estimated "</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="o">^</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">" (log scale)"</span><span class="p">)))</span>
+<span class="nf">polygon</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="nf">rev</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">band</span><span class="o">$</span><span class="n">ci.lb</span><span class="p">,</span><span class="w"> </span><span class="nf">rev</span><span class="p">(</span><span class="n">band</span><span class="o">$</span><span class="n">ci.ub</span><span class="p">)),</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"grey85"</span><span class="p">,</span><span class="w"> </span><span class="n">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NA</span><span class="p">)</span>
+<span class="nf">lines</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="n">band</span><span class="o">$</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res0</span><span class="o">$</span><span class="n">tau2</span><span class="p">,</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="nf">rug</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">ni</span><span class="p">)</span>
+<span class="nf">legend</span><span class="p">(</span><span class="s">"topright"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"location-scale model"</span><span class="p">,</span><span class="w"> </span><span class="s">"usual model (one value)"</span><span class="p">),</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">bty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"n"</span><span class="p">)</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+
+<span class="c1"># Figure 2: profile likelihood of the slope for log(n)</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"profile_alpha_R.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">)</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">4.5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="nf">plot</span><span class="p">(</span><span class="n">prof</span><span class="o">$</span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="n">prof</span><span class="o">$</span><span class="n">ll</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"o"</span><span class="p">,</span><span class="w"> </span><span class="n">pch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">19</span><span class="p">,</span><span class="w"> </span><span class="n">las</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Slope of log(n) in the scale part"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Restricted log-likelihood"</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">logLik</span><span class="p">(</span><span class="n">res2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">qchisq</span><span class="p">(</span><span class="m">0.95</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">ci_a2</span><span class="o">$</span><span class="n">random</span><span class="p">[</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="p">]),</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="usual-model-and-the-same-model-in-location-scale-form-48-studies">
+<h3>Usual model and the same model in location-scale form (48 studies)<a class="headerlink" href="#usual-model-and-the-same-model-in-location-scale-form-48-studies" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Usual model and the same model in location-scale form (48 studies)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Usual model: mean effect</p></td>
+<td><p>0.22193</p></td>
+<td><p>0.22193</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Usual model: standard error</p></td>
+<td><p>0.0460345</p></td>
+<td><p>0.0460345</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Usual model: tau^2</p></td>
+<td><p>0.0499411</p></td>
+<td><p>0.0499411</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Usual model: restricted log-likelihood</p></td>
+<td><p>-18.4943</p></td>
+<td><p>-18.4943</p></td>
+<td><p>2.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept only: mean effect</p></td>
+<td><p>0.221929</p></td>
+<td><p>0.221929</p></td>
+<td><p>1.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept only: alpha</p></td>
+<td><p>-2.99696</p></td>
+<td><p>-2.99696</p></td>
+<td><p>8.0e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept only: standard error of alpha</p></td>
+<td><p>0.460314</p></td>
+<td><p>0.460314</p></td>
+<td><p>2.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept only: exp(alpha)</p></td>
+<td><p>0.0499386</p></td>
+<td><p>0.0499386</p></td>
+<td><p>4.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept only: restricted log-likelihood</p></td>
+<td><p>-18.4943</p></td>
+<td><p>-18.4943</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="heterogeneity-modelled-by-log-sample-size">
+<h3>Heterogeneity modelled by log sample size<a class="headerlink" href="#heterogeneity-modelled-by-log-sample-size" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Heterogeneity modelled by log sample size</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean effect</p></td>
+<td><p>0.170757</p></td>
+<td><p>0.170757</p></td>
+<td><p>3.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0412009</p></td>
+<td><p>0.0412009</p></td>
+<td><p>1.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.0900044</p></td>
+<td><p>0.0900044</p></td>
+<td><p>2.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.251509</p></td>
+<td><p>0.251509</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept: estimate</p></td>
+<td><p>1.51414</p></td>
+<td><p>1.51414</p></td>
+<td><p>1.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept: standard error</p></td>
+<td><p>2.35818</p></td>
+<td><p>2.35818</p></td>
+<td><p>1.0e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept: z value</p></td>
+<td><p>0.642079</p></td>
+<td><p>0.642079</p></td>
+<td><p>2.8e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept: p value</p></td>
+<td><p>0.520822</p></td>
+<td><p>0.520822</p></td>
+<td><p>1.8e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale intercept: CI lower</p></td>
+<td><p>-3.1078</p></td>
+<td><p>-3.1078</p></td>
+<td><p>2.0e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept: CI upper</p></td>
+<td><p>6.13608</p></td>
+<td><p>6.13608</p></td>
+<td><p>2.0e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale slope of log(n): estimate</p></td>
+<td><p>-0.96586</p></td>
+<td><p>-0.96586</p></td>
+<td><p>1.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale slope of log(n): standard error</p></td>
+<td><p>0.527801</p></td>
+<td><p>0.527801</p></td>
+<td><p>2.3e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale slope of log(n): z value</p></td>
+<td><p>-1.82997</p></td>
+<td><p>-1.82997</p></td>
+<td><p>7.9e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale slope of log(n): p value</p></td>
+<td><p>0.0672542</p></td>
+<td><p>0.0672542</p></td>
+<td><p>1.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale slope of log(n): CI lower</p></td>
+<td><p>-2.00033</p></td>
+<td><p>-2.00033</p></td>
+<td><p>4.5e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale slope of log(n): CI upper</p></td>
+<td><p>0.0686101</p></td>
+<td><p>0.0686101</p></td>
+<td><p>4.5e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Wald-type test of the slope (QS, 1 df)</p></td>
+<td><p>3.3488</p></td>
+<td><p>3.3488</p></td>
+<td><p>2.9e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wald-type test: p value</p></td>
+<td><p>0.0672542</p></td>
+<td><p>0.0672542</p></td>
+<td><p>1.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Likelihood ratio test against one tau^2</p></td>
+<td><p>3.12763</p></td>
+<td><p>3.12763</p></td>
+<td><p>1.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Likelihood ratio test: p value</p></td>
+<td><p>0.0769753</p></td>
+<td><p>0.0769753</p></td>
+<td><p>4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Restricted log-likelihood</p></td>
+<td><p>-16.9305</p></td>
+<td><p>-16.9305</p></td>
+<td><p>1.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tau-2-implied-at-chosen-sample-sizes">
+<h3>tau^2 implied at chosen sample sizes<a class="headerlink" href="#tau-2-implied-at-chosen-sample-sizes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>tau^2 implied at chosen sample sizes</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>n = 25: tau^2</p></td>
+<td><p>0.202939</p></td>
+<td><p>0.202939</p></td>
+<td><p>2.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 25: CI lower</p></td>
+<td><p>0.0483164</p></td>
+<td><p>0.0483164</p></td>
+<td><p>2.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 25: CI upper</p></td>
+<td><p>0.85239</p></td>
+<td><p>0.85239</p></td>
+<td><p>4.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 50: tau^2</p></td>
+<td><p>0.1039</p></td>
+<td><p>0.1039</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 50: CI lower</p></td>
+<td><p>0.0423655</p></td>
+<td><p>0.0423655</p></td>
+<td><p>7.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 50: CI upper</p></td>
+<td><p>0.254809</p></td>
+<td><p>0.254809</p></td>
+<td><p>3.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 100: tau^2</p></td>
+<td><p>0.0531938</p></td>
+<td><p>0.0531938</p></td>
+<td><p>6.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 100: CI lower</p></td>
+<td><p>0.0248668</p></td>
+<td><p>0.0248668</p></td>
+<td><p>7.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 100: CI upper</p></td>
+<td><p>0.113789</p></td>
+<td><p>0.113789</p></td>
+<td><p>6.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 200: tau^2</p></td>
+<td><p>0.0272338</p></td>
+<td><p>0.0272338</p></td>
+<td><p>3.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 200: CI lower</p></td>
+<td><p>0.00841268</p></td>
+<td><p>0.00841268</p></td>
+<td><p>2.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 200: CI upper</p></td>
+<td><p>0.0881619</p></td>
+<td><p>0.0881619</p></td>
+<td><p>2.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 400: tau^2</p></td>
+<td><p>0.013943</p></td>
+<td><p>0.013943</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>n = 400: CI lower</p></td>
+<td><p>0.00232409</p></td>
+<td><p>0.00232409</p></td>
+<td><p>1.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>n = 400: CI upper</p></td>
+<td><p>0.0836482</p></td>
+<td><p>0.0836482</p></td>
+<td><p>5.0e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-likelihood-and-permutation-test-for-the-scale-part">
+<h3>Profile likelihood and permutation test for the scale part<a class="headerlink" href="#profile-likelihood-and-permutation-test-for-the-scale-part" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile likelihood and permutation test for the scale part</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Scale intercept: profile CI lower</p></td>
+<td><p>-3.67051</p></td>
+<td><p>-3.67051</p></td>
+<td><p>3.8e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale intercept: profile CI upper</p></td>
+<td><p>6.5433</p></td>
+<td><p>6.5433</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale slope: profile CI lower</p></td>
+<td><p>-2.17704</p></td>
+<td><p>-2.17704</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale slope: profile CI upper</p></td>
+<td><p>0.119595</p></td>
+<td><p>0.119595</p></td>
+<td><p>4.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the slope fixed at -2.325</p></td>
+<td><p>-19.2025</p></td>
+<td><p>-19.2025</p></td>
+<td><p>1.4e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood with the slope fixed at -1.610</p></td>
+<td><p>-17.5942</p></td>
+<td><p>-17.5942</p></td>
+<td><p>5.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the slope fixed at -0.894</p></td>
+<td><p>-16.9397</p></td>
+<td><p>-16.9397</p></td>
+<td><p>8.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood with the slope fixed at -0.179</p></td>
+<td><p>-18.0048</p></td>
+<td><p>-18.0048</p></td>
+<td><p>8.7e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood with the slope fixed at 0.394</p></td>
+<td><p>-19.7145</p></td>
+<td><p>-19.7145</p></td>
+<td><p>1.9e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value: mean effect</p></td>
+<td><p>0.001</p></td>
+<td><p>0.001</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutation p value: scale intercept</p></td>
+<td><p>0.76</p></td>
+<td><p>0.761</p></td>
+<td><p>1.0e-03</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value: scale slope</p></td>
+<td><p>0.056</p></td>
+<td><p>0.056</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutation p value: test of the scale slope (QS)</p></td>
+<td><p>0.056</p></td>
+<td><p>0.056</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="predictors-in-both-parts-46-studies-with-complete-data">
+<h3>Predictors in both parts (46 studies with complete data)<a class="headerlink" href="#predictors-in-both-parts-46-studies-with-complete-data" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Predictors in both parts (46 studies with complete data)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean part: intercept (no prompts)</p></td>
+<td><p>0.0890324</p></td>
+<td><p>0.0890324</p></td>
+<td><p>1.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean part: slope of prompts</p></td>
+<td><p>0.175679</p></td>
+<td><p>0.175679</p></td>
+<td><p>8.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean part: standard error of the slope</p></td>
+<td><p>0.0900305</p></td>
+<td><p>0.0900305</p></td>
+<td><p>1.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean part: p value of the slope</p></td>
+<td><p>0.0510176</p></td>
+<td><p>0.0510176</p></td>
+<td><p>7.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale part: intercept</p></td>
+<td><p>0.729505</p></td>
+<td><p>0.729505</p></td>
+<td><p>5.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale part: standard error of the intercept</p></td>
+<td><p>3.19022</p></td>
+<td><p>3.19022</p></td>
+<td><p>1.3e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale part: p value of the intercept</p></td>
+<td><p>0.819126</p></td>
+<td><p>0.819126</p></td>
+<td><p>7.1e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale part: slope of log(n)</p></td>
+<td><p>-1.05237</p></td>
+<td><p>-1.05237</p></td>
+<td><p>9.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale part: standard error of the slope of log(n)</p></td>
+<td><p>0.681531</p></td>
+<td><p>0.681531</p></td>
+<td><p>2.4e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale part: p value of the slope of log(n)</p></td>
+<td><p>0.122556</p></td>
+<td><p>0.122556</p></td>
+<td><p>1.3e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale part: slope of prompts</p></td>
+<td><p>1.84389</p></td>
+<td><p>1.84389</p></td>
+<td><p>1.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale part: standard error of the slope of prompts</p></td>
+<td><p>1.05962</p></td>
+<td><p>1.05962</p></td>
+<td><p>1.7e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Scale part: p value of the slope of prompts</p></td>
+<td><p>0.0818351</p></td>
+<td><p>0.0818351</p></td>
+<td><p>4.9e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Joint test of the two scale slopes (QS, 2 df)</p></td>
+<td><p>5.12365</p></td>
+<td><p>5.12365</p></td>
+<td><p>1.7e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Joint test: p value</p></td>
+<td><p>0.0771638</p></td>
+<td><p>0.0771638</p></td>
+<td><p>6.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean effect without prompts</p></td>
+<td><p>0.0890324</p></td>
+<td><p>0.0890324</p></td>
+<td><p>1.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean effect without prompts: CI lower</p></td>
+<td><p>0.00741866</p></td>
+<td><p>0.00741866</p></td>
+<td><p>2.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean effect without prompts: CI upper</p></td>
+<td><p>0.170646</p></td>
+<td><p>0.170646</p></td>
+<td><p>5.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean effect with prompts</p></td>
+<td><p>0.264712</p></td>
+<td><p>0.264712</p></td>
+<td><p>9.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean effect with prompts: CI lower</p></td>
+<td><p>0.108263</p></td>
+<td><p>0.108263</p></td>
+<td><p>6.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean effect with prompts: CI upper</p></td>
+<td><p>0.42116</p></td>
+<td><p>0.42116</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2 at n = 100 without prompts</p></td>
+<td><p>0.0162956</p></td>
+<td><p>0.0162956</p></td>
+<td><p>1.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2 at n = 100 without prompts: CI lower</p></td>
+<td><p>0.00261017</p></td>
+<td><p>0.00261017</p></td>
+<td><p>7.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2 at n = 100 without prompts: CI upper</p></td>
+<td><p>0.101736</p></td>
+<td><p>0.101736</p></td>
+<td><p>2.8e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2 at n = 100 with prompts</p></td>
+<td><p>0.103006</p></td>
+<td><p>0.103006</p></td>
+<td><p>4.9e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2 at n = 100 with prompts: CI lower</p></td>
+<td><p>0.0383383</p></td>
+<td><p>0.0383383</p></td>
+<td><p>7.8e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2 at n = 100 with prompts: CI upper</p></td>
+<td><p>0.276754</p></td>
+<td><p>0.276754</p></td>
+<td><p>5.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="other-settings-for-the-log-n-model">
+<h3>Other settings for the log(n) model<a class="headerlink" href="#other-settings-for-the-log-n-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Other settings for the log(n) model</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Maximum likelihood: mean effect</p></td>
+<td><p>0.167765</p></td>
+<td><p>0.167765</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum likelihood: standard error</p></td>
+<td><p>0.0402434</p></td>
+<td><p>0.0402434</p></td>
+<td><p>4.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum likelihood: CI lower</p></td>
+<td><p>0.0888896</p></td>
+<td><p>0.0888896</p></td>
+<td><p>3.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum likelihood: CI upper</p></td>
+<td><p>0.246641</p></td>
+<td><p>0.246641</p></td>
+<td><p>1.9e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum likelihood: scale slope</p></td>
+<td><p>-1.02521</p></td>
+<td><p>-1.02521</p></td>
+<td><p>2.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum likelihood: standard error of the slope</p></td>
+<td><p>0.539062</p></td>
+<td><p>0.539062</p></td>
+<td><p>2.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum likelihood: p value of the slope</p></td>
+<td><p>0.0571917</p></td>
+<td><p>0.0571917</p></td>
+<td><p>9.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum likelihood: slope CI lower</p></td>
+<td><p>-2.08175</p></td>
+<td><p>-2.08175</p></td>
+<td><p>4.5e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum likelihood: slope CI upper</p></td>
+<td><p>0.0313309</p></td>
+<td><p>0.0313309</p></td>
+<td><p>4.0e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>t and F tests: mean effect</p></td>
+<td><p>0.170757</p></td>
+<td><p>0.170757</p></td>
+<td><p>3.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>t and F tests: standard error</p></td>
+<td><p>0.0416441</p></td>
+<td><p>0.0416441</p></td>
+<td><p>7.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>t and F tests: CI lower</p></td>
+<td><p>0.0869797</p></td>
+<td><p>0.0869797</p></td>
+<td><p>2.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>t and F tests: CI upper</p></td>
+<td><p>0.254534</p></td>
+<td><p>0.254534</p></td>
+<td><p>5.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>t and F tests: scale slope</p></td>
+<td><p>-0.96586</p></td>
+<td><p>-0.96586</p></td>
+<td><p>1.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>t and F tests: standard error of the slope</p></td>
+<td><p>0.527801</p></td>
+<td><p>0.527801</p></td>
+<td><p>2.3e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>t and F tests: p value of the slope</p></td>
+<td><p>0.0737386</p></td>
+<td><p>0.0737386</p></td>
+<td><p>1.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>t and F tests: slope CI lower</p></td>
+<td><p>-2.02827</p></td>
+<td><p>-2.02827</p></td>
+<td><p>4.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>t and F tests: slope CI upper</p></td>
+<td><p>0.0965474</p></td>
+<td><p>0.0965475</p></td>
+<td><p>4.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a transformation inside the formula, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">log(ni)</span></code></p></td>
+<td><p>runs</p></td>
+<td><p>runs</p></td>
+<td><p>1.0e-08</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code> (tau^2 linear in the predictors)</p></td>
+<td><p>not implemented when run (available since)</p></td>
+<td><p>runs, but no standard errors for the scale part (Hessian could not be inverted)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">optbeta</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> (undocumented R option)</p></td>
+<td><p>not implemented when run (available since)</p></td>
+<td><p>runs</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">randhet</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> (undocumented R option)</p></td>
+<td><p>not implemented when run (available since)</p></td>
+<td><p>runs</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="Estimated tau^2 against sample size, R" src="../../_images/tau2_by_n_R.png" /></p>
+<p><img alt="Profile likelihood of the scale slope, R" src="../../_images/profile_alpha_R.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 104 values. The text below may count saved quantities that are not all listed in a table (it names 103), so its numbers can differ from the 104 listed here.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 103 quantities. 2 of them differ from R by more than 1e-6 (the tolerance of the check column); the largest difference is 1.0e-03.
+All model fits, tests, predictions and profile values agree to better than 1e-6. The differences are in two places.</p>
+<ul class="simple">
+<li><p><strong>Lower profile limit of the scale intercept.</strong> R gives -3.670512; Python gives -3.670508, a difference of 3.8e-06. The limit is found by a root search on a flat
+part of the profile, and the searches stop at slightly different points. The other three limits agree to better than 1e-6.</p></li>
+<li><p><strong>Permutation p values of the scale part.</strong> Python runs the same 1000 permutations as R (the <code class="docutils literal notranslate"><span class="pre">seed</span></code> argument reproduces the R draws), and the 1000 refitted scale coefficients agree with R to
+1.7e-06. In permutation number 590 the permuted data give a slope of almost exactly zero (-0.000036) and a nearly singular Hessian.
+R still returns a test statistic for the intercept there (-2.984); Python returns none for that permutation. R therefore counts 761 of 1000 permutations as at least as extreme for the scale intercept,
+and Python 760 of 1000 (0.760). For the slope the counts are the same (56), so R and Python both give 0.056.
+In 22 other permutations with a slope close to zero, the intercept statistic differs from R by more than 1e-4 (at most 0.012), again because of the near-singular Hessian; none of these changes a count.
+The p value of interest, the one for the slope, is 0.056 in both to the precision a permutation test has.</p></li>
+</ul>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="lipsey2001.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a><a class="pn-next" href="matreg-craft2003.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Regression from pooled correlation matrices</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Location-scale models: predictors of heterogeneity</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#usual-model-and-the-same-model-in-location-scale-form-48-studies">Usual model and the same model in location-scale form (48 studies)</a></li>
+<li><a class="reference internal" href="#heterogeneity-modelled-by-log-sample-size">Heterogeneity modelled by log sample size</a></li>
+<li><a class="reference internal" href="#tau-2-implied-at-chosen-sample-sizes">tau^2 implied at chosen sample sizes</a></li>
+<li><a class="reference internal" href="#profile-likelihood-and-permutation-test-for-the-scale-part">Profile likelihood and permutation test for the scale part</a></li>
+<li><a class="reference internal" href="#predictors-in-both-parts-46-studies-with-complete-data">Predictors in both parts (46 studies with complete data)</a></li>
+<li><a class="reference internal" href="#other-settings-for-the-log-n-model">Other settings for the log(n) model</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

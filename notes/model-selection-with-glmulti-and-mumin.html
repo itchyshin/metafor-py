@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model selection and multimodel inference for a meta-regression - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/model-selection-with-glmulti-and-mumin.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="model-selection-and-multimodel-inference-for-a-meta-regression">
+<h1>Model selection and multimodel inference for a meta-regression<a class="headerlink" href="#model-selection-and-multimodel-inference-for-a-meta-regression" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Model selection and multimodel inference for a meta-regression</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:model_selection_with_glmulti_and_mumin">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 63 values, largest difference 7.8e-14. <a class="reference internal" href="../r-check/notes/model-selection-with-glmulti-and-mumin.html"><span class="std std-doc">Details</span></a></p>
+<p><em>Related page on the same subject:</em> <a class="reference internal" href="model-selection-with-glmulti.html"><span class="std std-doc">model selection with glmulti</span></a>, the shorter version that uses glmulti alone.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>With several candidate moderators there are many possible meta-regression models, and picking one by a sequence of significance
+tests tends to overstate what the data can tell. An information-theoretic alternative fits every model in a candidate set, ranks the
+models by an information criterion, and then draws conclusions from the whole set: how much support each model has, how much
+each moderator matters across the set, and what the coefficients and predictions are once model uncertainty is carried along.</p>
+<p>Neither exists for Python, so <strong>this page writes the whole procedure out by hand</strong> in about forty lines per language, using only <code class="docutils literal notranslate"><span class="pre">rma</span></code>, <code class="docutils literal notranslate"><span class="pre">logLik</span></code> and <code class="docutils literal notranslate"><span class="pre">predict</span></code>. The steps are plain arithmetic on the fitted models, which also makes it easy to see what each number means.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Keep the studies with no missing value in any of the seven moderators (41 of 48). All models must be fitted to the same studies, or their likelihoods cannot be compared.</p></li>
+<li><p>List all 2^7 = 128 subsets of the moderators (main effects only) and fit each model with <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;ML&quot;</span></code>.</p></li>
+<li><p>Compute AICc for each model from its log-likelihood, and from it the difference to the best model and the Akaike weight.</p></li>
+<li><p>Rank the models and look at the best ones.</p></li>
+<li><p>Sum the weights of the models that contain each moderator (its importance).</p></li>
+<li><p>Average the coefficients over all models with the weights, and compute a standard error that includes the disagreement between models.</p></li>
+<li><p>Predict the average effect for one profile of moderator values from every model and average those predictions in the same way.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># All-subsets model selection and multimodel inference for a meta-regression, written out by hand</span>
+<span class="c1"># (48 studies on writing-to-learn interventions, 7 candidate moderators, 128 models)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bangertdrowns2004"</span><span class="p">)</span>
+<span class="n">mods</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"length"</span><span class="p">,</span> <span class="s2">"wic"</span><span class="p">,</span> <span class="s2">"feedback"</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">,</span> <span class="s2">"pers"</span><span class="p">,</span> <span class="s2">"imag"</span><span class="p">,</span> <span class="s2">"meta"</span><span class="p">]</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">dat</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="n">mods</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># every model must use the same studies</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dat</span><span class="p">))</span>
+
+<span class="c1"># All 2^7 = 128 subsets of the moderators (model 1 has none, model 128 has all seven)</span>
+<span class="n">subsets</span> <span class="o">=</span> <span class="p">[[</span><span class="n">m</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mods</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">&gt;&gt;</span> <span class="n">j</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">128</span><span class="p">)]</span>
+<span class="n">label</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">if</span> <span class="n">s</span> <span class="k">else</span> <span class="s2">"1"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">subsets</span><span class="p">]</span>
+
+<span class="c1"># Fit each model by maximum likelihood (REML likelihoods are not comparable across sets of moderators)</span>
+<span class="n">fits</span> <span class="o">=</span> <span class="p">[</span><span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ "</span> <span class="o">+</span> <span class="n">l</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">label</span><span class="p">]</span>
+
+<span class="c1"># AICc: AIC with a small-sample correction; npar counts the coefficients and tau^2</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">aicc_of</span><span class="p">(</span><span class="n">fit</span><span class="p">):</span>
+    <span class="n">npar</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">beta</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">fit</span><span class="p">))</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">npar</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">npar</span> <span class="o">*</span> <span class="p">(</span><span class="n">npar</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">k</span> <span class="o">-</span> <span class="n">npar</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">aicc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">aicc_of</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fits</span><span class="p">])</span>
+
+<span class="c1"># Akaike weights: relative support for each model within this set</span>
+<span class="n">delta</span> <span class="o">=</span> <span class="n">aicc</span> <span class="o">-</span> <span class="n">aicc</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">delta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">delta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">aicc</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+<span class="n">top10</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"model"</span><span class="p">:</span> <span class="p">[</span><span class="n">label</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">],</span> <span class="s2">"AICc"</span><span class="p">:</span> <span class="n">aicc</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="s2">"delta"</span><span class="p">:</span> <span class="n">delta</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="n">w</span><span class="p">[</span><span class="n">order</span><span class="p">]})</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">top10</span><span class="p">)</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">fits</span><span class="p">[</span><span class="n">order</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best</span><span class="p">)</span>
+
+<span class="c1"># Importance of a moderator: the summed weight of the models that contain it</span>
+<span class="n">importance</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="n">m</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">subsets</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mods</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">importance</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="c1"># Model-averaged coefficients: a moderator that is not in a model has coefficient 0 (and variance 0) there</span>
+<span class="n">terms</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"intrcpt"</span><span class="p">]</span> <span class="o">+</span> <span class="n">mods</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">128</span><span class="p">,</span> <span class="mi">8</span><span class="p">));</span> <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">128</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">subsets</span><span class="p">):</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span> <span class="o">+</span> <span class="n">mods</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+    <span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span>
+    <span class="n">V</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">se</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">avg</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="n">B</span>
+<span class="c1"># unconditional standard error (Buckland, Burnham and Augustin 1997): adds the spread of the estimates across models</span>
+<span class="n">avg_se</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V</span> <span class="o">+</span> <span class="p">(</span><span class="n">B</span> <span class="o">-</span> <span class="n">avg</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="c1"># the same idea in its later form (Burnham and Anderson 2004): average the variances, then take the root</span>
+<span class="n">avg_se2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="p">(</span><span class="n">V</span> <span class="o">+</span> <span class="p">(</span><span class="n">B</span> <span class="o">-</span> <span class="n">avg</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">averaged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"estimate"</span><span class="p">:</span> <span class="n">avg</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">:</span> <span class="n">avg_se</span><span class="p">,</span> <span class="s2">"se2"</span><span class="p">:</span> <span class="n">avg_se2</span><span class="p">,</span> <span class="s2">"ci.lb"</span><span class="p">:</span> <span class="n">avg</span> <span class="o">-</span> <span class="mf">1.959963984540054</span> <span class="o">*</span> <span class="n">avg_se</span><span class="p">,</span> <span class="s2">"ci.ub"</span><span class="p">:</span> <span class="n">avg</span> <span class="o">+</span> <span class="mf">1.959963984540054</span> <span class="o">*</span> <span class="n">avg_se</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">terms</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">averaged</span><span class="p">)</span>
+
+<span class="c1"># Multimodel prediction for one profile of moderator values (our own choice of profile)</span>
+<span class="n">new</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"wic"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"feedback"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"pers"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"imag"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"meta"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<span class="n">pr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">128</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">subsets</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="n">new</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">s</span><span class="p">])</span> <span class="k">if</span> <span class="n">s</span> <span class="k">else</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fits</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">pr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">pred</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">se</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="n">mm_pred</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="n">pr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">mm_se</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">pr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">pr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">mm_pred</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">mm_se2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="p">(</span><span class="n">pr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">pr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">mm_pred</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mm_pred</span><span class="p">,</span> <span class="n">mm_se</span><span class="p">,</span> <span class="n">mm_se2</span><span class="p">,</span> <span class="n">mm_pred</span> <span class="o">-</span> <span class="mf">1.959963984540054</span> <span class="o">*</span> <span class="n">mm_se</span><span class="p">,</span> <span class="n">mm_pred</span> <span class="o">+</span> <span class="mf">1.959963984540054</span> <span class="o">*</span> <span class="n">mm_se</span><span class="p">)</span>
+
+<span class="c1"># Figures (matplotlib): AICc of all models in rank order, and the importance of each moderator</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">129</span><span class="p">),</span> <span class="n">aicc</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">aicc</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Model rank"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"AICc"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"aicc_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+<span class="n">imp</span> <span class="o">=</span> <span class="n">importance</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">imp</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">imp</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Importance (summed Akaike weight)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"importance_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>41
+                    model       AICc     delta    weight
+0                    imag  13.502247  0.000000  0.067057
+1             imag + meta  13.504515  0.002267  0.066981
+2         feedback + imag  14.003149  0.500902  0.052200
+3           length + imag  14.130949  0.628702  0.048969
+4  feedback + imag + meta  14.434335  0.932088  0.042077
+5       wic + imag + meta  14.748334  1.246087  0.035963
+6  feedback + pers + imag  14.986646  1.484399  0.031923
+7             pers + imag  15.058191  1.555944  0.030802
+8    length + imag + meta  15.210613  1.708366  0.028541
+9              wic + imag  15.410733  1.908486  0.025824
+
+Mixed-Effects Model (k = 41; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0088 (SE = 0.0084)
+tau (square root of estimated tau^2 value):             0.0937
+I^2 (residual heterogeneity / unaccounted variability): 20.92%
+H^2 (unaccounted variability / sampling variability):   1.26
+R^2 (amount of heterogeneity accounted for):            66.58%
+
+Test for Residual Heterogeneity:
+QE(df = 39) = 57.8357, p-val = 0.0265
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 9.4642, p-val = 0.0021
+
+Model Results:
+
+         estimate      se    zval    pval   ci.lb   ci.ub      
+intrcpt    0.1439  0.0347  4.1477  &lt;.0001  0.0759  0.2119  *** 
+imag       0.4437  0.1442  3.0764  0.0021  0.1610  0.7264   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+imag        0.847824
+meta        0.424365
+feedback    0.367132
+length      0.325539
+pers        0.291322
+wic         0.264263
+info        0.241566
+dtype: float64
+          estimate        se       se2     ci.lb     ci.ub
+intrcpt   0.108404  0.095613  0.103105 -0.078995  0.295802
+length    0.002272  0.004138  0.005019 -0.005839  0.010383
+wic      -0.017004  0.039337  0.054466 -0.094103  0.060095
+feedback  0.036604  0.060711  0.068926 -0.082388  0.155596
+info     -0.018272  0.051631  0.079911 -0.119466  0.082922
+pers      0.013244  0.044679  0.068788 -0.074324  0.100813
+imag      0.351153  0.189530  0.201648 -0.020318  0.722625
+meta      0.051201  0.076700  0.085290 -0.099128  0.201531
+0.21517049198514854 0.08942902791155664 0.10024490861245149 0.03989281810607026 0.3904481658642268
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="figure-aicc-of-all-128-models">
+<h3>Figure: AICc of all 128 models<a class="headerlink" href="#figure-aicc-of-all-128-models" title="Link to this heading">¶</a></h3>
+<p><img alt="Python AICc plot" src="../_images/aicc_Python.png" /></p>
+<p>Models in rank order, best on the left. The dashed line is 2 units above the smallest AICc.</p>
+</section>
+<section id="figure-importance-of-the-moderators">
+<h3>Figure: importance of the moderators<a class="headerlink" href="#figure-importance-of-the-moderators" title="Link to this heading">¶</a></h3>
+<p><img alt="Python importance plot" src="../_images/importance_Python.png" /></p>
+<p>The dashed line at 0.8 is a common rule of thumb for a moderator that deserves attention. It is a guide, not a test.</p>
+<p>The R version of this note, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:model_selection_with_glmulti_and_mumin">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="multimodel-prediction">
+<h3>Multimodel prediction<a class="headerlink" href="#multimodel-prediction" title="Link to this heading">¶</a></h3>
+<p>The profile is our own choice: a treatment of 10 weeks with writing in class, feedback, personal writing and metacognitive prompts, and without
+informational or imaginative components (<code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">=</span> <span class="pre">10,</span> <span class="pre">wic</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">feedback</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">info</span> <span class="pre">=</span> <span class="pre">0,</span> <span class="pre">pers</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">imag</span> <span class="pre">=</span> <span class="pre">0,</span> <span class="pre">meta</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p>
+<p>With the 1997 form of the standard error the 95% interval is 0.0399 to 0.3904.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>All 128 models are fitted by maximum likelihood so that their AICc values can be compared, and the chosen model is refitted by REML for reporting. With 41 studies and up to 9 parameters the AICc correction matters, and a smaller AICc is better. The first figure ranks the models, and the second shows how strongly each moderator is supported, with 0.8 as a rough guide and not a test. The multimodel prediction for the chosen profile has a 95% interval of 0.0399 to 0.3904.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="meta-regression-with-log-rr.html"><span class="pn-label">previous</span><span class="pn-title">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a><a class="pn-next" href="model-selection-with-glmulti.html"><span class="pn-label">next</span><span class="pn-title">Model selection with an all-subsets search (replaces the glmulti page)</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Model selection and multimodel inference for a meta-regression</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#figure-aicc-of-all-128-models">Figure: AICc of all 128 models</a></li>
+<li><a class="reference internal" href="#figure-importance-of-the-moderators">Figure: importance of the moderators</a></li>
+<li><a class="reference internal" href="#multimodel-prediction">Multimodel prediction</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>selmodel - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/topics/selmodel.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../index.html" aria-current="page">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="../index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="../escalc.html"><code>escalc</code></a></li>
+          <li><a href="../conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="../conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="../conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="../rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="../vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="../rma.html"><code>rma</code></a></li>
+          <li><a href="../rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="../rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="../rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="../rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="../rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="../forest.html"><code>forest</code></a></li>
+          <li><a href="../funnel.html"><code>funnel</code></a></li>
+          <li><a href="../radial.html"><code>radial</code></a></li>
+          <li><a href="../labbe.html"><code>labbe</code></a></li>
+          <li><a href="../baujat.html"><code>baujat</code></a></li>
+          <li><a href="../llplot.html"><code>llplot</code></a></li>
+          <li><a href="../qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="../regplot.html"><code>regplot</code></a></li>
+          <li><a href="../addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="../gosh.html"><code>gosh</code></a></li>
+          <li><a href="../plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="../plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="../plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="../plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="../plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="../profile.html"><code>profile</code></a></li>
+          <li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="../plot.html"><code>plot</code></a></li>
+          <li><a href="../points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="../selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="../trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="../regtest.html"><code>regtest</code></a></li>
+          <li><a href="../ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="../fsn.html"><code>fsn</code></a></li>
+          <li><a href="../tes.html"><code>tes</code></a></li>
+          <li><a href="../hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="../anova.html"><code>anova</code></a></li>
+          <li><a href="../blup.html"><code>blup</code></a></li>
+          <li><a href="../confint.html"><code>confint</code></a></li>
+          <li><a href="../fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="../predict.html"><code>predict</code></a></li>
+          <li><a href="../ranef.html"><code>ranef</code></a></li>
+          <li><a href="../robust.html"><code>robust</code></a></li>
+          <li><a href="../permutest.html"><code>permutest</code></a></li>
+          <li><a href="../df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="../nobs.html"><code>nobs</code></a></li>
+          <li><a href="../fitted.html"><code>fitted</code></a></li>
+          <li><a href="../deviance.html"><code>deviance</code></a></li>
+          <li><a href="../cumul.html"><code>cumul</code></a></li>
+          <li><a href="../hettest.html"><code>hettest</code></a></li>
+          <li><a href="../permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="../update.html"><code>update</code></a></li>
+          <li><a href="../simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="../cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="../hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="../influence.html"><code>influence</code></a></li>
+          <li><a href="../leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="../rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="../rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="../weights.html"><code>weights</code></a></li>
+          <li><a href="../residuals.html"><code>residuals</code></a></li>
+          <li><a href="../dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="../vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="../summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="../print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="../format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="../summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="../vcov.html"><code>vcov</code></a></li>
+          <li><a href="../coef.html"><code>coef</code></a></li>
+          <li><a href="../logLik.html"><code>logLik</code></a></li>
+          <li><a href="../AIC.html"><code>AIC</code></a></li>
+          <li><a href="../BIC.html"><code>BIC</code></a></li>
+          <li><a href="../model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="../se.html"><code>se</code></a></li>
+          <li><a href="../sigma.html"><code>sigma</code></a></li>
+          <li><a href="../formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="../aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="../fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="../fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="../fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="../fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="../replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="../dfround.html"><code>dfround</code></a></li>
+          <li><a href="../to_long.html"><code>to_long</code></a></li>
+          <li><a href="../to_table.html"><code>to_table</code></a></li>
+          <li><a href="../to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="../blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="../bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="../matreg.html"><code>matreg</code></a></li>
+          <li><a href="../getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="../setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="../emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="../reporter.html"><code>reporter</code></a></li>
+          <li><a href="../contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="../pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="../vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="../cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="../deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="../aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="../head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="../as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="../as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="../head.html"><code>head</code></a></li>
+          <li><a href="../tail.html"><code>tail</code></a></li>
+          <li><a href="../cbind.html"><code>cbind</code></a></li>
+          <li><a href="../rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="../NA.html"><code>NA</code></a></li>
+          <li><a href="../IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="../new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="../default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="../copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="../escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="../register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="../unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="../get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="../space_on.html"><code>space_on</code></a></li>
+          <li><a href="../reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="../load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="../list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="../load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="../list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="../dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="../vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="../coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="../vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="../render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="../print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="../se_default.html"><code>se_default</code></a></li>
+          <li><a href="../se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="../formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="../update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="../simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="../update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="../deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="../fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="../rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="../set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="../head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="../vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="../subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="../format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="../format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="../print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="../summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="../format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="../format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="../print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="../confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="../predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="../render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="../render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="../abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="../ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="../weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="../residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="../anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="../render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="../render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="../render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="../render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="../render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="../render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="../render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="../render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="../render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="../render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="../render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="../render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="../render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="../format_real.html"><code>format_real</code></a></li>
+          <li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="../plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="../plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="../points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="../plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="../plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="../qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="../qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="../model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="../Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="../AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="../NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="../RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="../RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="../RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="../RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="../RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="../Factor.html"><code>Factor</code></a></li>
+          <li><a href="../RArray.html"><code>RArray</code></a></li>
+          <li><a href="../RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="../RList.html"><code>RList</code></a></li>
+          <li><a href="../RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="../RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="../RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="../RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="../ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="../NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="../RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="../RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="../Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="../EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="../MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="../DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="../RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="../SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="../ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="../PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="../ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="../SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="selmodel">
+<h1><code class="docutils literal notranslate"><span class="pre">selmodel</span></code><a class="headerlink" href="#selmodel" title="Link to this heading">¶</a></h1>
+<p class="rd-title">Selection Models</p><p class="small">R help page <a href="selmodel.html"><code>selmodel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/selmodel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>selmodel</code>, <code>selmodel.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../selmodel.html"><code>selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python, the argument must be a boolean vector with one element per study used in the model fit (for example dat[&quot;Preregistered&quot;] == &quot;Not Pre-Registered&quot; when no studies were dropped for missing values).</li></ul><h4 class="py-notes-h">Note: the Python version</h4><ul><li>Also available are nlminb (a translation of R&#x27;s nlminb routine) and solnp (a translation of Rsolnp::solnp(); the default for type=&quot;stepcon&quot;).</li><li>The many other optimizers that R offers (the minqa, nloptr, alabama, dfoptim, ucminf, lbfgsb3c, subplex, BB, optimx and optimParallel packages, and nlm) are not available in Python yet.</li><li>The R options hesspack=&quot;pracma&quot; and hesspack=&quot;calculus&quot; are not available in Python yet.</li><li>The more detailed progress output of R (verbose=2, and verbose=3, which draws the selection function as the optimization proceeds) is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaUniSelmodel (a subclass of RmaUni). It contains the same components as a regular fitted model, but the parameter estimates are based on the selection model. Most importantly, the elements beta to se_tau2 below are modified based on the selection model, and the elements from delta onwards are added. With ptable=True, only the table of p-value counts is returned.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to fit selection models.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">selmodel</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span> <span class="n">prec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">steps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">decreasing</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">control</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">selmodel</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span> <span class="n">prec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">steps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">decreasing</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">control</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a fitted model of class RmaUni (from rma() or rma_uni()).</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>None</code></td><td>string to specify the type of selection model. Possible options are &quot;beta&quot;, &quot;halfnorm&quot;, &quot;negexp&quot;, &quot;logistic&quot;, &quot;power&quot;, &quot;negexppow&quot;, &quot;stepfun&quot;, &quot;trunc&quot;, and &quot;truncest&quot;. Can be abbreviated (matched as a pattern against the type names, as in R). Must be specified.<br><span class="small">Python: Type=&quot;stepcon&quot; is fitted with a translation of Rsolnp::solnp(); the main fit equals R to about 1e-8 in the log-likelihood and 1e-5 in the estimates (checked by an independent reviewer on fresh R cases); the LRT.tau2 refit of stepcon depends on the linear-algebra library and can differ from R (see the notes on accuracy).</span></td></tr><tr data-args="alternative" data-r="alternative"><td><code>alternative</code></td><td><code>alternative</code></td><td><code>&quot;greater&quot;</code></td><td>string to specify the sidedness of the hypothesis when testing the effect size estimates. Possible options are &quot;greater&quot; (the default), &quot;less&quot;, or &quot;two.sided&quot;. Can be abbreviated.</td></tr><tr data-args="prec" data-r="prec"><td><code>prec</code></td><td><code>prec</code></td><td><code>None</code></td><td>optional string to specify the measure of precision (only relevant for selection models that can incorporate this into the selection function). Possible options are &quot;sei&quot;, &quot;vi&quot;, &quot;ninv&quot;, or &quot;sqrtninv&quot;.</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td>optional boolean vector (list or numpy array of length k, the number of studies used in the model) to specify the subset of studies to which the selection function applies.<br><span class="small">Python: Numeric index vectors and expressions evaluated within the data of the original model fit (as in R) are not available in Python yet; build the boolean vector yourself.</span></td></tr><tr data-args="delta" data-r="delta"><td><code>delta</code></td><td><code>delta</code></td><td><code>None</code></td><td>optional numeric vector (of the same length as the number of selection model parameters) to fix the corresponding $\delta$ value(s). A $\delta$ value can be fixed by setting the corresponding element of this argument to the desired value. A $\delta$ value will be estimated if the corresponding element is set equal to numpy.nan.</td></tr><tr data-args="steps" data-r="steps"><td><code>steps</code></td><td><code>steps</code></td><td><code>None</code></td><td>numeric vector of one or more values that can or must be specified for certain selection functions.</td></tr><tr data-args="decreasing" data-r="decreasing"><td><code>decreasing</code></td><td><code>decreasing</code></td><td><code>False</code></td><td>logical to specify whether the $\delta$ values in a step function selection model must be a monotonically decreasing function of the p-values (the default is False). Only relevant when type=&quot;stepfun&quot;.</td></tr><tr data-args="verbose" data-r="verbose"><td><code>verbose</code></td><td><code>verbose</code></td><td><code>False</code></td><td>logical to specify whether output should be generated on the progress of the model fitting (the default is False). See Note.<br><span class="small">Python: Only a short start message is shown; the integer levels of R (more detail, and drawing the selection function while fitting) are not available in Python yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="control" data-r="control"><td><code>control</code></td><td><code>control</code></td><td><code>None</code></td><td>optional dict of control values for the estimation algorithm. Names may use &#x27;.&#x27; or &#x27;_&#x27; (for example delta.max or delta_max). See Note.<br><span class="small">Python: The optim optimizer with method &quot;BFGS&quot; (default) or &quot;Nelder-Mead&quot;, nlminb, and solnp (the default for type=&quot;stepcon&quot;) are available in Python; nloptr (it stops with a not-implemented error), alabama, constrOptim.nl for stepcon, the other R optimizers and hesspack=&quot;calculus&quot; are not available yet.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: The recognised extra arguments are listed next; others give a warning.</span><br><span class="small">Python: also accepted here: <code>tau2</code> (Fix the value of $\tau^2$ in the selection model instead of estimating it.); <code>beta</code> (Fix the values of the model coefficients instead of estimating them.); <code>skiphes</code> (Skip computing the Hessian (no standard errors).); <code>skiphet</code> (Skip the likelihood ratio test for $\tau^2$.); <code>skipintcheck</code> (Skip the check that the integral of the weighted density can be computed.); <code>scaleprec</code> (Set to False to switch off the automatic rescaling of the chosen precision measure (R documents this in Note).); <code>defmap</code> (Use the default parameter mapping for the $\delta$ parameters.); <code>ptable</code> (If True, only return the table of p-value counts per interval defined by steps, without fitting the model.); <code>retopt</code> (Return the raw optimizer output.); <code>pval</code> (Supply the p-values used by the selection function directly.); <code>mapfun</code> (Custom function mapping the unconstrained parameters to the $\delta$ scale.); <code>mapinvfun</code> (Inverse of mapfun.); <code>time</code> (Accepted for compatibility with R.)</span></td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>Selection models are a general class of models that attempt to model the process by which the studies included in a meta-analysis may have been influenced by some form of publication bias. If a particular selection model is an adequate approximation for the underlying selection process, then the model provides estimates of the parameters of interest (e.g., the average true effect and the amount of heterogeneity in the true effects) that are &#x27;corrected&#x27; for this selection process (i.e., they are estimates of the parameters in the population of studies before any selection has taken place). The present function fits a variety of such selection models. To do so, one should pass an object fitted with the rma_uni() function to the first argument. The model that will then be fitted is of the same form as the original model combined with the specific selection model chosen (see below for possible options). For example, if the original model was a random-effects model, then a random-effects selection model will be fitted. Similarly, if the original model included moderators, then they will also be accounted for in the selection model fitted. Model fitting is done via maximum likelihood (ML) estimation over the fixed- and random-effects parameters (e.g., $\mu$ and $\tau^2$ in a random-effects model) and the selection model parameters.</p><p>Argument type determines the specific type of selection model that should be fitted. Many selection models are based on the idea that selection may have taken place based on the p-values of the studies. In particular, let $y_i$ and $v_i$ denote the effect size estimate and the corresponding sampling variance of the ith study. Then $z_i = y_i / \sqrt{v_i}$ is the (Wald-type) test statistic for testing the null hypothesis $H_0: \theta_i = 0$ and $p_i = 1 - \Phi(z_i)$ (if alternative=&quot;greater&quot;), $p_i = \Phi(z_i)$ (if alternative=&quot;less&quot;), or $p_i = 2(1 - \Phi(|z_i|))$ (if alternative=&quot;two.sided&quot;) the corresponding (one- or two-sided) p-value, where $\Phi()$ denotes the cumulative distribution function of a standard normal distribution. Finally, let $w(p_i)$ denote some function that specifies the relative likelihood of selection given the p-value of a study.</p><p>If $w(p_i) &gt; w(p_{i&#x27;})$ when $p_i &lt; p_{i&#x27;}$ (i.e., $w(p_i)$ is larger for smaller p-values), then alternative=&quot;greater&quot; implies selection in favor of increasingly significant positive effects, alternative=&quot;less&quot; implies selection in favor of increasingly significant negative effects, and alternative=&quot;two.sided&quot; implies selection in favor of increasingly significant effects regardless of their direction.</p><h3 class="rd-sub">Beta Selection Model</h3><p>When type=&quot;beta&quot;, the function can be used to fit the &#x27;beta selection model&#x27; by Citkowicz and Vevea (2017). For this model, the selection function is given by $w(p_i) = p_i^{\delta_1 - 1} \times (1 - p_i)^{\delta_2 - 1}$ where $\delta_1 &gt; 0$ and $\delta_2 &gt; 0$. The null hypothesis $H_0: \delta_1 = \delta_2 = 1$ represents the case where there is no selection according to the model. Note that the model allows for a non-monotonic selection function.</p><p>As suggested by Pustejovsky (2024), the model can be modified by truncating p-values smaller or larger than certain thresholds. The modified selection function is then given by $w(p_i) = \tilde{p}_i^{\delta_1 - 1} \times (1 - \tilde{p}_i)^{\delta_2 - 1}$ where $\tilde{p}_i = \min(\max(\alpha_1, p_i), \alpha_2)$. To fit such a selection model, one should specify the two $\alpha$ values (with $0 &lt; \alpha &lt; 1$) via the steps argument.</p><h3 class="rd-sub">Half-Normal, Negative-Exponential, Logistic, and Power Selection Models</h3><p>Preston et al. (2004) suggested the first three of the following selection functions: half-normal (type=&quot;halfnorm&quot;): $w(p_i) = \exp(-\delta \times p_i^2)$; negative-exponential (type=&quot;negexp&quot;): $w(p_i) = \exp(-\delta \times p_i)$; logistic (type=&quot;logistic&quot;): $w(p_i) = 2 \times \exp(-\delta \times p_i) / (1 + \exp(-\delta \times p_i))$; power (type=&quot;power&quot;): $w(p_i) = (1 - p_i)^\delta$.</p><p>The power selection model is added here as it has similar properties as the models suggested by Preston et al. (2004). For all models, assume $\delta \ge 0$, so that all functions imply a monotonically decreasing relationship between the p-value and the selection probability. For all functions, $H_0: \delta = 0$ implies no selection.</p><p>Here, these functions are extended to allow for the possibility that $w(p_i) = 1$ for p-values below a certain significance threshold denoted by $\alpha$ (e.g., to model the case that the relative likelihood of selection is equally high for all significant studies but decreases monotonically for p-values above the significance threshold). To fit such a selection model, one should specify the $\alpha$ value (with $0 &lt; \alpha &lt; 1$) via the steps argument. There should be at least one observed p-value below and one observed p-value above the chosen threshold to fit these models. The selection functions are then given by $\min(1, w(p_i) / w(\alpha))$.</p><p>Preston et al. (2004) also suggested selection functions where the relative likelihood of selection not only depends on the p-value, but also the precision (e.g., standard error) of the estimate (if two studies have similar p-values, it may be plausible to assume that the larger / more precise study has a higher probability of selection). These selection functions (plus the corresponding power function) are given by: half-normal: $w(p_i) = \exp(-\delta \times \mathrm{prec}_i \times p_i^2)$; negative-exponential: $w(p_i) = \exp(-\delta \times \mathrm{prec}_i \times p_i)$; logistic: $w(p_i) = 2 \times \exp(-\delta \times \mathrm{prec}_i \times p_i) / (1 + \exp(-\delta \times \mathrm{prec}_i \times p_i))$; power: $w(p_i) = (1 - p_i)^{\delta \times \mathrm{prec}_i}$,</p><p>where $\mathrm{prec}_i = \sqrt{v_i}$ (i.e., the standard error of the ith study) according to Preston et al. (2004). Here, this idea is generalized to allow the user to specify the specific measure of precision to use (via the prec argument). Possible options are prec=&quot;sei&quot; for the standard errors, prec=&quot;vi&quot; for the sampling variances, prec=&quot;ninv&quot; for the inverse of the sample sizes, and prec=&quot;sqrtninv&quot; for the inverse square root of the sample sizes.</p><p>Using some function of the sample sizes as a measure of precision is only possible when information about the sample sizes is actually stored within the object passed to the selmodel function. See Note.</p><p>Note that $\mathrm{prec}_i$ is really a measure of imprecision (with higher values corresponding to lower precision). Also, regardless of the specific measure chosen, the values are actually rescaled with $\mathrm{prec}_i = \mathrm{prec}_i / \max(\mathrm{prec}_i)$ inside of the function, such that $\mathrm{prec}_i = 1$ for the least precise study and $\mathrm{prec}_i &lt; 1$ for the remaining studies (the rescaling does not actually change the fit of the model, it only helps to improve the stability of the model fitting algorithm).</p><p>One can also use the steps argument as described above in combination with these selection functions (studies with p-values below the chosen threshold then have $w(p_i) = 1$ regardless of their exact p-value or precision).</p><h3 class="rd-sub">Negative Exponential Power Selection Model</h3><p>As an extension of the half-normal and negative-exponential models, one can also choose type=&quot;negexppow&quot; for a &#x27;negative exponential power selection model&#x27;. The selection function for this model is given by $w(p_i) = \exp(-\delta_1 \times p_i^{1/\delta_2})$ where $\delta_1 \ge 0$ and $\delta_2 \ge 0$ (see Begg &amp; Mazumdar, 1994, although here a different parameterization is used, such that increasing $\delta_2$ leads to more severe selection).</p><p>This model affords greater flexibility in the shape of the selection function, but requires the estimation of the additional power parameter (the half-normal and negative-exponential models are therefore special cases when fixing $\delta_2$ to 0.5 or 1, respectively). $H_0: \delta_1 = 0$ again implies no selection, but so does $H_0: \delta_2 = 0$.</p><p>One can again use the steps argument to specify a single significance threshold, $\alpha$, so that $w(p_i) = 1$ for p-values below this threshold and otherwise $w(p_i)$ follows the selection function as given above. One can also use the prec argument to specify a measure of precision in combination with this model, which leads to the selection function $w(p_i) = \exp(-\delta_1 \times \mathrm{prec}_i \times p_i^{1/\delta_2})$ and hence is the logical extension of the negative exponential power selection model that also incorporates some measure of precision into the selection process.</p><h3 class="rd-sub">Step Function Selection Models</h3><p>When type=&quot;stepfun&quot;, the function can be used to fit &#x27;step function models&#x27; as described by Iyengar and Greenhouse (1988), Hedges (1992), Vevea and Hedges (1995), Vevea and Woods (2005), and others. For these models, one must specify one or multiple values via the steps argument, which define intervals in which the relative likelihood of selection is constant. Let $\alpha_1 &lt; \alpha_2 &lt; \ldots &lt; \alpha_c$ denote these cutpoints sorted in increasing order, with the constraint that $\alpha_c = 1$ (if the highest value specified via steps is not 1, the function will automatically add this cutpoint), and define $\alpha_0 = 0$. The selection function is then given by $w(p_i) = \delta_j$ for $\alpha_{j-1} &lt; p_i \le \alpha_j$ where $\delta_j \ge 0$. To make the model identifiable, we set $\delta_1 = 1$. The $\delta_j$ values therefore denote the likelihood of selection in the various intervals relative to the interval for p-values between 0 and $\alpha_1$. Hence, the null hypothesis $H_0: \delta_j = 1$ for $j = 1, \ldots, c$ implies no selection.</p><p>For example, if steps=[0.05, 0.10, 0.50, 1], then $\delta_2$ is the likelihood of selection for p-values between 0.05 and 0.10, $\delta_3$ is the likelihood of selection for p-values between 0.10 and 0.50, and $\delta_4$ is the likelihood of selection for p-values between 0.50 and 1 relative to the likelihood of selection for p-values between 0 and 0.05.</p><p>There should be at least one observed p-value within each interval to fit this model. If there are no p-values between $\alpha_0 = 0$ and $\alpha_1$ (i.e., within the first interval for which $\delta_1 = 1$), then estimates of $\delta_2, \ldots, \delta_c$ will try to drift to infinity. If there are no p-values between $\alpha_{j-1}$ and $\alpha_j$ for $j = 2, \ldots, c$, then $\delta_j$ will try to drift to zero. In either case, results should be treated with great caution. A common practice is then to collapse and/or adjust the intervals until all intervals contain at least one study. By setting ptable=True, the function simply returns the p-value table and does not attempt any model fitting.</p><p>Note that when alternative=&quot;greater&quot; or alternative=&quot;less&quot; (i.e., when we assume that the relative likelihood of selection is not only related to the p-values of the studies, but also the directionality of the effects), then it would usually make sense to divide conventional levels of significance (e.g., 0.05) by 2 before passing these values to the steps argument. For example, if we think that studies were selected for positive effects that are significant at two-tailed $\alpha = 0.05$, then we should use alternative=&quot;greater&quot; in combination with steps=[0.025, 1].</p><p>When specifying a single cutpoint in the context of a random-effects model (typically steps=[0.025, 1] with either alternative=&quot;greater&quot; or alternative=&quot;less&quot;), this model is sometimes called the &#x27;three-parameter selection model&#x27; (3PSM), corresponding to the parameters $\mu$, $\tau^2$, and $\delta_2$ (e.g., Carter et al., 2019; McShane et al., 2016; Pustejovsky &amp; Rodgers, 2019). The same idea but in the context of an equal-effects model was also described by Iyengar and Greenhouse (1988).</p><p>Note that $\delta_j$ (for $j = 2, \ldots, c$) can be larger than 1 (implying a greater likelihood of selection for p-values in the corresponding interval relative to the first interval). With control={&quot;delta_max&quot;: 1}, one can enforce that the likelihood of selection for p-values above the first cutpoint can never be greater than the likelihood of selection for p-values below it. This constraint should be used with caution, as it may force $\delta_j$ estimates to fall on the boundary of the parameter space. Alternatively, one can set decreasing=True, in which case the $\delta_j$ values must be a monotonically decreasing function of the p-values (which also forces $\delta_j \le 1$). This feature should be considered experimental.</p><p>One of the challenges when fitting this model with many cutpoints is the large number of parameters that need to be estimated (which is especially problematic when the number of studies is small). An alternative approach suggested by Vevea and Woods (2005) is to fix the $\delta_j$ values to some a priori chosen values instead of estimating them. One can then conduct a sensitivity analysis by examining the results (e.g., the estimates of $\mu$ and $\tau^2$ in a random-effects model) for a variety of different sets of $\delta_j$ values (reflecting more or less severe forms of selection). This can be done by specifying the $\delta_j$ values via the delta argument. Table 1 in Vevea and Woods (2005) provides some illustrative examples of moderate and severe selection functions for one- and two-tailed selection. The code below creates a dict that contains these functions.</p><p>tab = {<br>
+    &quot;steps&quot;:       [0.005, 0.01, 0.05, 0.10, 0.25, 0.35, 0.50, 0.65, 0.75, 0.90, 0.95, 0.99, 0.995, 1],<br>
+    &quot;delta.mod.1&quot;: [1, 0.99, 0.95, 0.80, 0.75, 0.65, 0.60, 0.55, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50],<br>
+    &quot;delta.sev.1&quot;: [1, 0.99, 0.90, 0.75, 0.60, 0.50, 0.40, 0.35, 0.30, 0.25, 0.10, 0.10, 0.10, 0.10],<br>
+    &quot;delta.mod.2&quot;: [1, 0.99, 0.95, 0.90, 0.80, 0.75, 0.60, 0.60, 0.75, 0.80, 0.90, 0.95, 0.99, 1.00],<br>
+    &quot;delta.sev.2&quot;: [1, 0.99, 0.90, 0.75, 0.60, 0.50, 0.25, 0.25, 0.50, 0.60, 0.75, 0.90, 0.99, 1.00]}</p><p>These four functions are &quot;merely examples and should not be regarded as canonical&quot; (Vevea &amp; Woods, 2005).</p><h3 class="rd-sub">Truncated Distribution Selection Model</h3><p>When type=&quot;trunc&quot;, the model assumes that the relative likelihood of selection depends not on the p-value but on the value of the effect size estimate of a study. Let $y_c$ denote a single cutpoint (which can be specified via argument steps and which is assumed to be 0 when unspecified). Let $w(y_i) = 1$ if $y_i &gt; y_c$ and $w(y_i) = \delta_1$ if $y_i \le y_c$ denote the selection function when alternative=&quot;greater&quot; and $w(y_i) = 1$ if $y_i &lt; y_c$ and $w(y_i) = \delta_1$ if $y_i \ge y_c$ when alternative=&quot;less&quot; (note that alternative=&quot;two.sided&quot; is not an option for this type of selection model). Therefore, when alternative=&quot;greater&quot;, $\delta_1$ denotes the likelihood of selection for effect size estimates that fall below the chosen cutpoint relative to those that fall above it (and vice-versa when alternative=&quot;less&quot;). Hence, the null hypothesis $H_0: \delta_1 = 1$ implies no selection.</p><p>In principle, it is also possible to obtain a maximum likelihood estimate of the cutpoint. For this, one can set type=&quot;truncest&quot;, in which case the selection function is given by $w(y_i) = 1$ if $y_i &gt; \delta_2$ and $w(y_i) = \delta_1$ if $y_i \le \delta_2$ when alternative=&quot;greater&quot; and analogously when alternative=&quot;less&quot;. Therefore, instead of specifying the cutpoint via the steps argument, it is estimated via $\delta_2$. Note that estimating both $\delta_1$ and $\delta_2$ simultaneously is typically very difficult (the likelihood surface is often quite rugged with multiple local optima) and will require a large number of studies. The implementation of this selection function should be considered experimental.</p><p>Models similar to those described above were proposed by Rust et al. (1990) and Formann (2008), but made various simplifying assumptions (e.g., Formann assumed $\delta_1 = 0$) and did not account for the heteroscedastic nature of the sampling variances of the effect size estimates, nor did they allow for heterogeneity in the true effects or the influence of moderators.</p><h3 class="rd-sub">Subsets of Studies Affected and Unaffected by Publication Bias</h3><p>In some meta-analyses, some of the studies are known (or are assumed) to be free of publication bias (e.g., preregistered studies). In this case, the selection function should only apply to a subset of the studies (e.g., the non-registered studies). Using the subset argument, one can specify to which subset of studies the selection function should apply (note though that all studies are still included in the model fitting).</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>An object of class <code>c(&quot;rma.uni&quot;,&quot;rma&quot;)</code>. The object is a list containing the same components as a regular <code>c(&quot;rma.uni&quot;,&quot;rma&quot;)</code> object, but the parameter estimates are based on the selection model. Most importantly, the following elements are modified based on the selection model:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>beta</code></td><td><code>beta</code></td><td>estimated coefficients of the model.</td></tr><tr><td><code>se</code></td><td><code>se</code></td><td>standard errors of the coefficients.</td></tr><tr><td><code>zval</code></td><td><code>zval</code></td><td>test statistics of the coefficients.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>corresponding p-values.</td></tr><tr><td><code>ci_lb</code></td><td><code>ci.lb</code></td><td>lower bound of the confidence intervals for the coefficients.</td></tr><tr><td><code>ci_ub</code></td><td><code>ci.ub</code></td><td>upper bound of the confidence intervals for the coefficients.</td></tr><tr><td><code>vb</code></td><td><code>vb</code></td><td>variance-covariance matrix of the estimated coefficients.</td></tr><tr><td><code>tau2</code></td><td><code>tau2</code></td><td>estimated amount of (residual) heterogeneity. Always 0 when method=&quot;EE&quot;.</td></tr><tr><td><code>se_tau2</code></td><td><code>se.tau2</code></td><td>standard error of the estimated amount of (residual) heterogeneity.</td></tr></tbody></table><p>In addition, the object contains the following additional elements:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>delta</code></td><td><code>delta</code></td><td>estimated selection model parameter(s).</td></tr><tr><td><code>se_delta</code></td><td><code>se.delta</code></td><td>corresponding standard error(s).</td></tr><tr><td><code>zval_delta</code></td><td><code>zval.delta</code></td><td>corresponding test statistic(s).</td></tr><tr><td><code>pval_delta</code></td><td><code>pval.delta</code></td><td>corresponding p-value(s).</td></tr><tr><td><code>ci_lb_delta</code></td><td><code>ci.lb.delta</code></td><td>lower bound of the confidence intervals for the parameter(s).</td></tr><tr><td><code>ci_ub_delta</code></td><td><code>ci.ub.delta</code></td><td>upper bound of the confidence intervals for the parameter(s).</td></tr><tr><td><code>LRT</code></td><td><code>LRT</code></td><td>test statistic of the likelihood ratio test for the selection model parameter(s).</td></tr><tr><td><code>LRTdf</code></td><td><code>LRTdf</code></td><td>degrees of freedom for the likelihood ratio test.</td></tr><tr><td><code>LRTp</code></td><td><code>LRTp</code></td><td>p-value for the likelihood ratio test.</td></tr><tr><td><code>LRT_tau2</code></td><td><code>LRT.tau2</code></td><td>test statistic of the likelihood ratio test for testing $H_0: \tau^2 = 0$ (nan when fitting an equal-effects model).</td></tr><tr><td><code>LRTp_tau2</code></td><td><code>LRTp.tau2</code></td><td>p-value for the likelihood ratio test.</td></tr><tr><td><code>ptable</code></td><td><code>ptable</code></td><td>frequency table for the observed p-values falling into the intervals defined by the steps argument (None when steps is not specified).</td></tr><tr><td><code>...</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table></section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">¶</a></h2>
+<p>The results of the fitted model are printed with print() (or render_selmodel() for the text). The estimated selection function can be drawn with plot_selmodel(). The profile_selmodel() function can be used to obtain a plot of the log-likelihood as a function of $\tau^2$ and/or the selection model parameter(s) of the model. Corresponding confidence intervals can be obtained with confint_selmodel().</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>Model fitting is done via numerical optimization over the model parameters. By default, a quasi-Newton (BFGS) optimizer that follows R&#x27;s optim() with method &quot;BFGS&quot; is used. One can also choose the Nelder-Mead method via the control argument (e.g., control={&quot;optimizer&quot;: &quot;Nelder-Mead&quot;}). Also available are nlminb and solnp (a translation of Rsolnp::solnp(); the default for type=&quot;stepcon&quot;).</p><p>Additional control parameters for the optimizer can be specified via the control argument (e.g., control={&quot;maxit&quot;: 1000, &quot;reltol&quot;: 1e-8}); the optim options maxit, reltol, abstol and ndeps are recognised.</p><p>All selection models (except for type=&quot;stepfun&quot;, type=&quot;trunc&quot;, and type=&quot;truncest&quot;) require repeated evaluations of an integral, which is done via adaptive quadrature (the same QUADPACK routine as R&#x27;s integrate() function). One can adjust the settings of the integration via control element intCtrl, which is a dict of named settings (e.g., control={&quot;intCtrl&quot;: {&quot;rel_tol&quot;: 1e-4, &quot;subdivisions&quot;: 100}}).</p><p>The starting values for the fixed effects, the $\tau^2$ value (only relevant in random/mixed-effects selection models), and the $\delta$ parameter(s) are chosen automatically by the function, but one can also set the starting values manually via the control argument by specifying a vector of the appropriate length for beta_init, a single value for tau2_init, and a vector of the appropriate length for delta_init (the R spellings beta.init, tau2.init and delta.init are also accepted).</p><p>By default, the $\delta$ parameter(s) are constrained to a certain range, which improves the stability of the optimization algorithm. For all models, the maximum is set to 100 and the minimum to 0 (except for type=&quot;beta&quot;, where the minimum for both parameters is 1e-5, and when type=&quot;stepfun&quot; with decreasing=True, in which case the maximum is set to 1). These defaults can be changed via the control argument by specifying a scalar or a vector of the appropriate length for delta_min and/or delta_max. For example, control={&quot;delta_max&quot;: float(&quot;inf&quot;)} lifts the upper bound. Note that when a parameter estimate drifts close to its imposed bound, a warning will be issued.</p><p>A difficulty with fitting the beta selection model (i.e., type=&quot;beta&quot;) is the behavior of $w(p_i)$ when $p_i = 0$ or $p_i = 1$. When $\delta_1 &lt; 1$ or $\delta_2 &lt; 1$, then this leads to selection weights equal to infinity, which causes problems when computing the likelihood function. Following Citkowicz and Vevea (2017), this problem can be avoided by censoring p-values too close to 0 or 1. The specific censoring point can be set via the pval_min element of the control argument. The default for this selection model is pval_min=1e-5. A similar issue arises for the power selection model (i.e., type=&quot;power&quot;) when $p_i = 1$. Again, pval_min=1e-5 is used to circumvent this issue. For all other selection models, the default is pval_min=0.</p><p>The variance-covariance matrix corresponding to the estimates of the fixed effects, the $\tau^2$ value (only relevant in random/mixed-effects selection models), and the $\delta$ parameter(s) is obtained by inverting the Hessian, which is numerically approximated with the Richardson extrapolation method of the numDeriv R package (reproduced natively). This may fail, leading to missing values for the standard errors and hence test statistics, p-values, and confidence interval bounds. One can set control argument hessianCtrl to named settings for the Hessian approximation (the default is r=6). When $\tau^2$ is estimated to be smaller than either $10^{-4}$ or $\min(v_1, \ldots, v_k)/10$ (where $v_i$ denotes the sampling variances of the ith study), then $\tau^2$ is effectively treated as zero for computing the standard errors (which helps to avoid numerical problems in approximating the Hessian). This cutoff can be adjusted via the tau2tol control argument (e.g., tau2tol=0 to switch off this behavior). Similarly, for type=&quot;beta&quot; and type=&quot;stepfun&quot;, $\delta$ estimates below $10^{-4}$ are treated as effectively zero for computing the standard errors. In this case, the corresponding standard errors are missing. This cutoff can be adjusted via the deltatol control argument (e.g., deltatol=0 to switch off this behavior).</p><p>Setting verbose=True prints a short message when fitting starts. The more detailed progress output of R (verbose=2, and verbose=3.</p><p>For selection functions where the prec argument is relevant, using a function of the sample sizes as the measure of precision (i.e., prec=&quot;ninv&quot; or prec=&quot;sqrtninv&quot;) is only possible when information about the sample sizes is actually stored within the object passed to the selmodel function. That should automatically be the case when the effect size estimates were computed with the escalc function or when the estimates were computed within the model fitting function. Otherwise, one can pass the sample sizes to rma_uni() via its ni argument.</p><p>Finally, the automatic rescaling of the chosen precision measure can be switched off by setting scaleprec=False.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Begg, C. B., &amp; Mazumdar, M. (1994). Operating characteristics of a rank correlation test for publication bias. Biometrics, 50(4), 1088-1101. <a href="https://doi.org/10.2307/2533446">https://doi.org/10.2307/2533446</a></li><li>Carter, E. C., Schönbrodt, F. D., Gervais, W. M., &amp; Hilgard, J. (2019). Correcting for bias in psychology: A comparison of meta-analytic methods. Advances in Methods and Practices in Psychological Science, 2(2), 115-144. <a href="https://doi.org/10.1177/2515245919847196">https://doi.org/10.1177/2515245919847196</a></li><li>Citkowicz, M., &amp; Vevea, J. L. (2017). A parsimonious weight function for modeling publication bias. Psychological Methods, 22(1), 28-41. <a href="https://doi.org/10.1037/met0000119">https://doi.org/10.1037/met0000119</a></li><li>Formann, A. K. (2008). Estimating the proportion of studies missing for meta-analysis due to publication bias. Contemporary Clinical Trials, 29(5), 732-739. <a href="https://doi.org/10.1016/j.cct.2008.05.004">https://doi.org/10.1016/j.cct.2008.05.004</a></li><li>Hedges, L. V. (1992). Modeling publication selection effects in meta-analysis. Statistical Science, 7(2), 246-255. <a href="https://doi.org/10.1214/ss/1177011364">https://doi.org/10.1214/ss/1177011364</a></li><li>Iyengar, S., &amp; Greenhouse, J. B. (1988). Selection models and the file drawer problem. Statistical Science, 3(1), 109-117. <a href="https://doi.org/10.1214/ss/1177013012">https://doi.org/10.1214/ss/1177013012</a></li><li>McShane, B. B., Bockenholt, U., &amp; Hansen, K. T. (2016). Adjusting for publication bias in meta-analysis: An evaluation of selection methods and some cautionary notes. Perspectives on Psychological Science, 11(5), 730-749. <a href="https://doi.org/10.1177/1745691616662243">https://doi.org/10.1177/1745691616662243</a></li><li>Preston, C., Ashby, D., &amp; Smyth, R. (2004). Adjusting for publication bias: Modelling the selection process. Journal of Evaluation in Clinical Practice, 10(2), 313-322. <a href="https://doi.org/10.1111/j.1365-2753.2003.00457.x">https://doi.org/10.1111/j.1365-2753.2003.00457.x</a></li><li>Pustejovsky, J. E., &amp; Rodgers, M. A. (2019). Testing for funnel plot asymmetry of standardized mean differences. Research Synthesis Methods, 10(1), 57-71. <a href="https://doi.org/10.1002/jrsm.1332">https://doi.org/10.1002/jrsm.1332</a></li><li>Pustejovsky, J. E. (2024). Beta-density selection models for meta-analysis. <a href="https://jepusto.com/posts/beta-density-selection-models/">https://jepusto.com/posts/beta-density-selection-models/</a></li><li>Rust, R. T., Lehmann, D. R. &amp; Farley, J. U. (1990). Estimating publication bias in meta-analysis. Journal of Marketing Research, 27(2), 220-226. <a href="https://doi.org/10.1177/002224379002700209">https://doi.org/10.1177/002224379002700209</a></li><li>Vevea, J. L., &amp; Hedges, L. V. (1995). A general linear model for estimating effect size in the presence of publication bias. Psychometrika, 60(3), 419-435. <a href="https://doi.org/10.1007/BF02294384">https://doi.org/10.1007/BF02294384</a></li><li>Vevea, J. L., &amp; Woods, C. M. (2005). Publication bias in research synthesis: Sensitivity analysis using a priori weight functions. Psychological Methods, 10(4), 428-443. <a href="https://doi.org/10.1037/1082-989X.10.4.428">https://doi.org/10.1037/1082-989X.10.4.428</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="../rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a>: plot the estimated selection function</li><li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a>: profile the log-likelihood over a selection model parameter</li><li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a>: confidence intervals for the parameters of a selection model</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/selmodel.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python. 7 parts that R wraps in <code>\dontrun{}</code> are marked <em>not run by default (as in R)</em>.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span><span class="p">,</span> <span class="n">selmodel</span><span class="p">,</span> <span class="n">plot</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">rma_mh</span><span class="p">,</span> <span class="n">predict</span><span class="p">,</span> <span class="n">funnel</span><span class="p">,</span> <span class="n">transf_ztor</span>
+
+<span class="c1">### example from Citkowicz and Vevea (2017) for beta selection model</span>
+<span class="c1">### copy data into 'dat' and examine data</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.baskerville2012"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"smd"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"se"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1">### funnel plot</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">],</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Standardized Mean Difference"</span><span class="p">)</span>
+
+<span class="c1">### fit beta selection model</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"beta"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+
+<span class="c1"># plot the selection function</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+
+<span class="c1"># only apply the selection function to studies with a quality score below 10</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"beta"</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+
+<span class="c1"># use a truncated beta selection function (need to switch optimizers to get convergence)</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"beta"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="p">[</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.975</span><span class="p">],</span> <span class="n">control</span><span class="o">=</span><span class="p">{</span><span class="s2">"optimizer"</span><span class="p">:</span> <span class="s2">"nlminb"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+<span class="c1">### fit mixed-effects meta-regression model with 'blind' dummy variable as moderator</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"smd"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"se"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ blind"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1">### predicted average effect for studies that do not and that do use blinding</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+
+<span class="c1">### fit beta selection model</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"beta"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+
+<span class="c1">############################################################################</span>
+<span class="c1">### example from Preston et al. (2004)</span>
+<span class="c1">### copy data into 'dat' and examine data</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.hahn2001"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### meta-analysis of (log) odds rations using the Mantel-Haenszel method</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma_mh</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"ai"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"ci"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"study"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1">### calculate log odds ratios and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"ai"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"ci"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">drop00</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### fit equal-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+
+<span class="c1">### predicted odds ratio (with 95% CI)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">### funnel plot</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">]),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+
+<span class="c1">### fit half-normal, negative-exponential, logistic, and power selection models</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="n">sel1</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"halfnorm"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">)</span>
+<span class="n">sel2</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"negexp"</span><span class="p">,</span>   <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">)</span>
+<span class="n">sel3</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"logistic"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">)</span>
+<span class="n">sel4</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"power"</span><span class="p">,</span>    <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">)</span>
+
+<span class="c1"># plot the selection functions</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">sel1</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">sel2</span><span class="p">,</span> <span class="n">add</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">sel3</span><span class="p">,</span> <span class="n">add</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">sel4</span><span class="p">,</span> <span class="n">add</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">"green"</span><span class="p">)</span>
+
+<span class="c1"># add legend (R: legend("topright", ...); with matplotlib, label the lines and call legend() on the axes)</span>
+
+<span class="c1"># show estimates of delta (and corresponding SEs)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Half-normal"</span><span class="p">,</span> <span class="s2">"Negative-exponential"</span><span class="p">,</span> <span class="s2">"Logistic"</span><span class="p">,</span> <span class="s2">"Power"</span><span class="p">]</span>
+<span class="n">sels</span> <span class="o">=</span> <span class="p">[</span><span class="n">sel1</span><span class="p">,</span> <span class="n">sel2</span><span class="p">,</span> <span class="n">sel3</span><span class="p">,</span> <span class="n">sel4</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">lab</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">sels</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lab</span><span class="si">:</span><span class="s2">22s</span><span class="si">}</span><span class="s2"> delta = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">delta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  se = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">se_delta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># predicted odds ratios (with 95% CI)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sels</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+<span class="c1">### fit selection models including standard error as precision measure (note: using</span>
+<span class="c1">### scaleprec=FALSE here since Preston et al. (2004) did not use the rescaling)</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="n">sel1</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"halfnorm"</span><span class="p">,</span> <span class="n">prec</span><span class="o">=</span><span class="s2">"sei"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">,</span> <span class="n">scaleprec</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">sel2</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"negexp"</span><span class="p">,</span>   <span class="n">prec</span><span class="o">=</span><span class="s2">"sei"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">,</span> <span class="n">scaleprec</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">sel3</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"logistic"</span><span class="p">,</span> <span class="n">prec</span><span class="o">=</span><span class="s2">"sei"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">,</span> <span class="n">scaleprec</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">sel4</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"power"</span><span class="p">,</span>    <span class="n">prec</span><span class="o">=</span><span class="s2">"sei"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"less"</span><span class="p">,</span> <span class="n">scaleprec</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># show estimates of delta (and corresponding SEs)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Half-normal"</span><span class="p">,</span> <span class="s2">"Negative-exponential"</span><span class="p">,</span> <span class="s2">"Logistic"</span><span class="p">,</span> <span class="s2">"Power"</span><span class="p">]</span>
+<span class="n">sels</span> <span class="o">=</span> <span class="p">[</span><span class="n">sel1</span><span class="p">,</span> <span class="n">sel2</span><span class="p">,</span> <span class="n">sel3</span><span class="p">,</span> <span class="n">sel4</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">lab</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">sels</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lab</span><span class="si">:</span><span class="s2">22s</span><span class="si">}</span><span class="s2"> delta = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">delta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  se = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">se_delta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># predicted odds ratio (with 95% CI)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sels</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+
+<span class="c1">############################################################################</span>
+<span class="c1">### meta-analysis on the effect of environmental tobacco smoke on lung cancer risk</span>
+<span class="c1">### copy data into 'dat' and examine data</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.hackshaw1998"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1">### funnel plot</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span>
+
+<span class="c1">### step function selection model</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"stepfun"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="p">[</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+
+<span class="c1"># plot the selection function</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+
+<span class="c1"># truncated distribution selection model (with steps=0 by default)</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"trunc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+
+<span class="c1">############################################################################</span>
+<span class="c1">### meta-analysis on the effect of the color red on attractiveness ratings</span>
+<span class="c1">### copy data into 'dat', select only results for male raters, and examine data</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.lehmann2018"</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"Gender"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Males"</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">)[</span><span class="n">m</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dat</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1">### step function selection model (3PSM)</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"stepfun"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mf">0.025</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+
+<span class="c1"># step function selection model that only applies to the non-preregistered studies</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"stepfun"</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mf">0.025</span><span class="p">,</span>
+               <span class="n">subset</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"Preregistered"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Not Pre-Registered"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+
+<span class="c1">############################################################################</span>
+<span class="c1">### validity of student ratings example from Vevea &amp; Woods (2005)</span>
+<span class="c1">### copy data into 'dat' and examine data</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.cohen1981"</span><span class="p">)</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="p">{</span><span class="n">cols</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="n">dat</span><span class="p">[</span><span class="n">cols</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)}</span>       <span class="c1"># R: dat[c(1,4,5)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### calculate r-to-z transformed correlations and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"ZCOR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="s2">"ri"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+<span class="c1">### predicted average correlation (with 95% CI)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_ztor</span><span class="p">))</span>
+
+<span class="c1">### funnel plot</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>
+
+<span class="c1">### selection functions from Vevea &amp; Woods (2005)</span>
+<span class="c1">### apply step function model with a priori chosen selection weights</span>
+<span class="c1"># ---- not run by default (as in R): R wraps this part in \dontrun{} ----</span>
+<span class="c1"># tab: the selection weights defined just before this part of R's example</span>
+<span class="n">tab</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"steps"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.65</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.995</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s2">"delta.mod.1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.65</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">],</span>
+    <span class="s2">"delta.sev.1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">],</span>
+    <span class="s2">"delta.mod.2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">1.00</span><span class="p">],</span>
+    <span class="s2">"delta.sev.2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">1.00</span><span class="p">]}</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">selmodel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"stepfun"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="n">tab</span><span class="p">[</span><span class="s2">"steps"</span><span class="p">],</span> <span class="n">delta</span><span class="o">=</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">tab</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"steps"</span><span class="p">}</span>
+
+<span class="c1"># estimates (transformed correlation) and tau^2 values</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"res"</span><span class="p">,</span> <span class="n">res</span><span class="p">)]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">sel</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">12s</span><span class="si">}</span><span class="s2"> estimate = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">beta</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  varcomp = </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">tau2</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># ---- end of the part not run by default ----</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>              author  year  score design  ...  hours  tailor   smd    se
+0      Kottke et al.  1992      6    cct  ...   1.00       1  1.01  0.52
+1     McBride et al.  2000      6    rct  ...   1.00       1  0.82  0.46
+2      Stange et al.  2000      6    rct  ...   1.50       1  0.59  0.23
+3        Lobo et al.  2004      6    rct  ...   1.00       1  0.44  0.18
+4   Roetzhiem et al.  2005      6   crct  ...   1.00       0  0.84  0.29
+5        Hogg et al.  2008      6    cct  ...   1.50       1  0.73  0.29
+6        Aspy et al.  2008      6    cct  ...   6.00       1  1.12  0.36
+7        Jaen et al.  2010      6    rct  ...   6.00       1  0.04  0.37
+8    Cockburn et al.  1992      7    rct  ...   0.25       0  0.24  0.15
+9      Modell et al.  1998      7    rct  ...   1.00       0  0.32  0.40
+10     Engels et al.  2006      7    rct  ...   1.00       1  1.04  0.32
+11       Aspy et al.  2008      7    rct  ...   6.00       1  1.31  0.57
+12   Deitrich et al.  1992      8    rct  ...   1.00       1  0.59  0.29
+13       Lobo et al.  2002      8    rct  ...   1.00       1  0.66  0.19
+14      Bryce et al.  1995      9    rct  ...  15.00       0  0.62  0.31
+15  Kinsinger et al.  1998      9    rct  ...   0.75       1  0.47  0.27
+16    Solberg et al.  1998      9    rct  ...   3.00       1  1.08  0.32
+17    Lemelin et al.  2001      9    rct  ...   1.75       1  0.98  0.32
+18   Frijling et al.  2002      9   crct  ...   1.00       0  0.26  0.18
+19   Frijling et al.  2003      9   crct  ...   1.00       1  0.39  0.18
+20   Margolis et al.  2004     10    rct  ...   1.00       1  0.60  0.31
+21       Mold et al.  2008     10    rct  ...   4.00       1  0.94  0.53
+22       Hogg et al.  2008     12    rct  ...   0.75       1  0.11  0.27
+
+[23 rows x 18 columns]
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.016 (SE = 0.024)
+tau (square root of estimated tau^2 value):      0.127
+I^2 (total heterogeneity / total variability):   18.64%
+H^2 (total variability / sampling variability):  1.23
+
+Test for Heterogeneity:
+Q(df = 22) = 27.552, p-val = 0.191
+
+Model Results:
+
+estimate     se   zval   pval  ci.lb  ci.ub      
+   0.555  0.063  8.775  &lt;.001  0.431  0.679  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0000
+tau (square root of estimated tau^2 value):      0.0016
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.0088, p-val = 0.9252
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.1148  0.1664  0.6896  0.4905  -0.2114  0.4409    
+
+Test for Selection Model Parameters:
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/selmodel.html#examples">the examples of the R help page <code>selmodel</code></a>.</p></section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">selmodel</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#methods">Methods</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

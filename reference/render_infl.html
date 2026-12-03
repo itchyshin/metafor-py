@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>render_infl - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/render_infl.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="escalc.html"><code>escalc</code></a></li>
+          <li><a href="conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="rma.html"><code>rma</code></a></li>
+          <li><a href="rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="forest.html"><code>forest</code></a></li>
+          <li><a href="funnel.html"><code>funnel</code></a></li>
+          <li><a href="radial.html"><code>radial</code></a></li>
+          <li><a href="labbe.html"><code>labbe</code></a></li>
+          <li><a href="baujat.html"><code>baujat</code></a></li>
+          <li><a href="llplot.html"><code>llplot</code></a></li>
+          <li><a href="qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="regplot.html"><code>regplot</code></a></li>
+          <li><a href="addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="gosh.html"><code>gosh</code></a></li>
+          <li><a href="plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="profile.html"><code>profile</code></a></li>
+          <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot.html"><code>plot</code></a></li>
+          <li><a href="points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="regtest.html"><code>regtest</code></a></li>
+          <li><a href="ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="fsn.html"><code>fsn</code></a></li>
+          <li><a href="tes.html"><code>tes</code></a></li>
+          <li><a href="hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="anova.html"><code>anova</code></a></li>
+          <li><a href="blup.html"><code>blup</code></a></li>
+          <li><a href="confint.html"><code>confint</code></a></li>
+          <li><a href="fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="predict.html"><code>predict</code></a></li>
+          <li><a href="ranef.html"><code>ranef</code></a></li>
+          <li><a href="robust.html"><code>robust</code></a></li>
+          <li><a href="permutest.html"><code>permutest</code></a></li>
+          <li><a href="df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="nobs.html"><code>nobs</code></a></li>
+          <li><a href="fitted.html"><code>fitted</code></a></li>
+          <li><a href="deviance.html"><code>deviance</code></a></li>
+          <li><a href="cumul.html"><code>cumul</code></a></li>
+          <li><a href="hettest.html"><code>hettest</code></a></li>
+          <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update.html"><code>update</code></a></li>
+          <li><a href="simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="influence.html"><code>influence</code></a></li>
+          <li><a href="leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="weights.html"><code>weights</code></a></li>
+          <li><a href="residuals.html"><code>residuals</code></a></li>
+          <li><a href="dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="vcov.html"><code>vcov</code></a></li>
+          <li><a href="coef.html"><code>coef</code></a></li>
+          <li><a href="logLik.html"><code>logLik</code></a></li>
+          <li><a href="AIC.html"><code>AIC</code></a></li>
+          <li><a href="BIC.html"><code>BIC</code></a></li>
+          <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="sigma.html"><code>sigma</code></a></li>
+          <li><a href="formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="dfround.html"><code>dfround</code></a></li>
+          <li><a href="to_long.html"><code>to_long</code></a></li>
+          <li><a href="to_table.html"><code>to_table</code></a></li>
+          <li><a href="to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="matreg.html"><code>matreg</code></a></li>
+          <li><a href="getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="reporter.html"><code>reporter</code></a></li>
+          <li><a href="contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="topics/transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="head.html"><code>head</code></a></li>
+          <li><a href="tail.html"><code>tail</code></a></li>
+          <li><a href="cbind.html"><code>cbind</code></a></li>
+          <li><a href="rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group" open><summary>Python-side types and helpers</summary><ul>
+          <li><a href="NA.html"><code>NA</code></a></li>
+          <li><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="space_on.html"><code>space_on</code></a></li>
+          <li><a href="reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="se_default.html"><code>se_default</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="#" aria-current="page"><code>render_infl</code></a></li>
+          <li><a href="render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="format_real.html"><code>format_real</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="Factor.html"><code>Factor</code></a></li>
+          <li><a href="RArray.html"><code>RArray</code></a></li>
+          <li><a href="RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="RList.html"><code>RList</code></a></li>
+          <li><a href="RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="render-infl">
+<h1><code class="docutils literal notranslate"><span class="pre">render_infl</span></code><a class="headerlink" href="#render-infl" title="Link to this heading">¶</a></h1>
+<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_infl(x, digits=None, infonly=False)</span></pre><p class="src-link">Defined in <code>tr_r_style_printing_of_bias_heterogeneity_influence_results.py</code>, lines 501 to 525.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html"><code>influence.rma.uni</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: print.infl.rma.uni().</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>influence returns a ListRma (R class &quot;infl.rma.uni&quot;) with the components below; render_infl returns the printed text. cooks_distance returns a numpy array with one Cook&#x27;s distance per study, dfbetas a ListRma with one column per coefficient, and hatvalues a numpy array (or the hat matrix for type=&quot;matrix&quot;). The results are plotted with plot_infl.</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>is_infl</code></td><td><code>is.infl</code></td><td>1 for influential cases, 0 otherwise (NaN if undetermined).</td></tr></tbody></table><h4 class="py-notes-h">Examples</h4><p>Leave-one-out diagnostics, Cook&#x27;s distances, DFBETAS and hat values for a meta-regression of the BCG data on ablat and year.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Functions to compute various outlier and influential study diagnostics (some of which indicate the influence of deleting one study at a time on the model fit or the fitted/residual values) for models fitted with rma_uni. For the corresponding documentation for rma_mv fits, see influence.rma.mv.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">influence</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">na_action</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">progbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">time</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">code1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">code2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+<span class="c1"># S3 method for class 'infl.rma.uni'</span>
+<span class="n">render_infl</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">infonly</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">cooks_distance</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reestimate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">na_action</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">progbar</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">dfbetas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reestimate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">na_action</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma.uni'</span>
+<span class="n">hatvalues</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"diagonal"</span><span class="p">,</span> <span class="n">na_action</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>a fitted model from rma_uni (RmaUni).<br><span class="small">Python: R calls this argument model; here it is the first positional argument x.</span></td></tr><tr data-args="" data-r="x"><td><em>not an argument of render_infl</em></td><td><code>x</code></td><td><code>n/a</code></td><td>the result of influence() (for render_infl).<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>x</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="" data-r="progbar"><td><em>not available</em></td><td><code>progbar</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> logical to specify whether a progress bar should be shown.<br><span class="small">Python: No progress bar is shown in Python yet, and the exported functions do not accept this argument.</span></td></tr><tr data-args="infonly" data-r="infonly"><td><code>infonly</code></td><td><code>infonly</code></td><td><code>False</code></td><td>logical to specify whether only the influential cases should be printed.</td></tr><tr data-args="" data-r="type"><td><em>not an argument of render_infl</em></td><td><code>type</code></td><td><code>n/a</code></td><td>character string to specify whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned (for hatvalues).<br><span class="small">Python: taken by <a href="hatvalues.html"><code>hatvalues</code></a> (<code>type</code>, default <code>&quot;diagonal&quot;</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: Extra arguments are not accepted in Python.</span></td></tr><tr data-args="" data-r=""><td><code>cluster</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.<br><span class="small">Python: taken by <a href="cooks_distance.html"><code>cooks_distance</code></a> (<code>cluster</code>, default <code>None</code>), <a href="dfbetas.html"><code>dfbetas</code></a> (<code>cluster</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>reestimate</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.<br><span class="small">Python: taken by <a href="cooks_distance.html"><code>cooks_distance</code></a> (<code>reestimate</code>, default <code>True</code>), <a href="dfbetas.html"><code>dfbetas</code></a> (<code>reestimate</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>btt</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Which model coefficients are used when computing Cook&#x27;s distance and the covariance ratio (influence and cooks_distance). If not given, all coefficients are used.<br><span class="small">Python: taken by <a href="cooks_distance.html"><code>cooks_distance</code></a> (<code>btt</code>, default <code>None</code>), <a href="influence.html"><code>influence</code></a> (<code>btt</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>measure</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> &quot;all&quot; returns the full result; &quot;rstudent&quot;, &quot;cooks.distance&quot; or &quot;dfbetas&quot; return only that diagnostic (this is how rstudent, cooks_distance and dfbetas call influence).<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>measure</code>, default <code>&quot;all&quot;</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>time</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>time</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>code1</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>code1</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>code2</code><br><em>not an argument of render_infl</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>code2</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>The term &#x27;case&#x27; below refers to a particular row from the dataset used in the model fitting (which is typically synonymous with &#x27;study&#x27;).</p><p>The influence function calculates the following leave-one-out diagnostics for each case: the externally standardized residual; the DFFITS value; Cook&#x27;s distance; the covariance ratio; the leave-one-out amount of (residual) heterogeneity; the leave-one-out test statistic of the test for (residual) heterogeneity; the DFBETAS value(s).</p><p>The diagonal elements of the hat matrix and the weights (in %) given to the estimates during the model fitting are also provided (except for their scaling, the hat values and weights are the same for models without moderators, but will differ when moderators are included).</p><p>For details on externally standardized residuals, see rstudent.</p><p>The DFFITS value essentially indicates by how many standard deviations the predicted value for the i-th case changes after excluding the i-th case from the model fitting.</p><p>Cook&#x27;s distance can be interpreted as the Mahalanobis distance between the entire set of predicted values once with the i-th case included and once with the i-th case excluded from the model fitting.</p><p>The covariance ratio is defined as the determinant of the variance-covariance matrix of the parameter estimates based on the dataset with the i-th case removed divided by the determinant of the variance-covariance matrix of the parameter estimates based on the complete dataset. A value below 1 therefore indicates that removal of the i-th case yields more precise estimates of the model coefficients.</p><p>The leave-one-out amount of (residual) heterogeneity is the estimated value of τ² based on the dataset with the i-th case removed. This is always equal to 0 for equal-effects models.</p><p>Similarly, the leave-one-out test statistic of the test for (residual) heterogeneity is the value of the test statistic of the test for (residual) heterogeneity calculated based on the dataset with the i-th case removed.</p><p>Finally, the DFBETAS value(s) essentially indicate(s) how many standard deviations the estimated coefficient(s) change(s) after excluding the i-th case from the model fitting.</p><p>A case may be considered to be &#x27;influential&#x27; if at least one of the following is true: the absolute DFFITS value is larger than $3 \times \sqrt{p/(k-p)}$, where p is the number of model coefficients and k the number of cases; the lower tail area of a chi-square distribution with p degrees of freedom cut off by the Cook&#x27;s distance is larger than 50%; the hat value is larger than $3 \times (p/k)$; any DFBETAS value is larger than 1.</p><p>Cases which are considered influential with respect to any of these measures are marked with an asterisk. Note that the chosen cut-offs are (somewhat) arbitrary. Substantively informed judgment should always be used when examining the influence of each case on the results.</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>An object of class <code>&quot;infl.rma.uni&quot;</code>, which is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>inf</code></td><td><code>inf</code></td><td>the externally standardized residuals (rstudent), DFFITS values (dffits), Cook&#x27;s distances (cook_d), covariance ratios (cov_r), leave-one-out τ² estimates (tau2_del), leave-one-out (residual) heterogeneity test statistics (QE_del), hat values (hat), weights (weight), and an indicator whether a case is influential (inf), plus slab.</td></tr><tr><td><code>dfbs</code></td><td><code>dfbs</code></td><td>an element of class <code>&quot;list.rma&quot;</code> with the DFBETAS values.<br><span class="small">Python: the DFBETAS values (one element per coefficient), plus slab.</span></td></tr><tr><td><code>ids, not_na, tau2, QE, k, p, m, digits</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table><p>The results are printed with <code>print</code> and plotted with <code>plot</code>. To format the results as a data frame, one can use the <code>as.data.frame</code> function.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>Leave-one-out diagnostics are calculated by refitting the model k times. Depending on how large k is, it may take a few moments to finish the calculations. There are shortcuts for calculating at least some of these values without refitting the model each time, but these are currently not implemented (and may not exist for all of the leave-one-out diagnostics calculated by the function).</p><p>It may not be possible to fit the model after deletion of the i-th case from the dataset. This will result in missing (NaN) values for that case.</p><p>Certain relationships between the leave-one-out diagnostics and the (internally or externally) standardized residuals (Belsley, Kuh, &amp; Welsch, 1980; Cook &amp; Weisberg, 1982) no longer hold for meta-analytic models. Maybe there are other relationships. These remain to be determined.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.</li><li>Cook, R. D., &amp; Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.</li><li>Hedges, L. V., &amp; Olkin, I. (1985). Statistical methods for meta-analysis. San Diego, CA: Academic Press.</li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, &amp; I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. <a href="https://doi.org/10.1201/9781315119403">https://doi.org/10.1201/9781315119403</a></li><li>Viechtbauer, W., &amp; Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112–125. <a href="https://doi.org/10.1002/jrsm.11">https://doi.org/10.1002/jrsm.11</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="plot_infl.html"><code>plot_infl</code></a>: plot the case diagnostics</li><li><a href="rstudent.html"><code>rstudent</code></a>: externally standardized (leave-one-out) residuals</li><li><a href="weights.html"><code>weights</code></a>: the weight each study gets in the model</li><li><a href="topics/influence.rma.mv.html"><code>influence.rma.mv</code></a>: case diagnostics for models fitted with rma_mv</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/influence.rma.uni.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">))</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat + year"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### fit mixed-effects model with absolute latitude and publication year as moderators</span>
+<span class="c1">### compute the diagnostics</span>
+<span class="n">inf</span> <span class="o">=</span> <span class="n">influence</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inf</span><span class="p">)</span>
+<span class="c1">### plot the values</span>
+<span class="n">plot_infl</span><span class="p">(</span><span class="n">inf</span><span class="p">)</span>
+<span class="c1">### compute Cook's distances, DFBETAS values, and hat values</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cooks_distance</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dfbetas</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hatvalues</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+<span class="n">plot_infl</span><span class="p">(</span><span class="n">influence</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>$inf
+
+   rstudent  dffits cook.d  cov.r tau2.del  QE.del    hat  weight inf 
+1    0.2978  0.1785 0.0348 1.8003   0.1317 28.3142 0.1725  3.3664     
+2   -0.4303 -0.2368 0.0620 1.9207   0.1308 27.5744 0.2367  4.8106     
+3   -0.5100 -0.1094 0.0125 1.2348   0.1191 27.7572 0.0487  2.7920     
+4   -1.4032 -2.9415 7.3179 3.5225   0.0906 23.1836 0.8082 11.2312   * 
+5   -0.1490 -0.0263 0.0032 2.6341   0.1497 27.2543 0.2483  9.0681     
+6    1.0551  0.8926 0.7205 1.3621   0.0994 21.2875 0.4061 12.4817     
+7   -2.5961 -0.6815 0.4173 0.2379   0.0544 19.1240 0.0766  4.4008     
+8    0.4793  0.3703 0.1899 2.9984   0.1498 24.1266 0.3627 12.8020     
+9    0.2027  0.1305 0.0237 2.2071   0.1501 28.2874 0.1030  8.7848     
+10  -0.9872 -0.3870 0.1470 1.0702   0.1072 24.7567 0.1310  7.9919     
+11  -0.1197 -0.0030 0.0052 2.8336   0.1583 25.5103 0.2214 11.9238     
+12   1.4677  0.2171 0.0469 0.9274   0.1059 26.1197 0.0235  2.2836     
+13   2.1302  0.8150 0.4994 0.2178   0.0498 21.4920 0.1612  8.0630     
+
+$dfbs
+
+   intrcpt   ablat    year 
+1   0.1492 -0.0622 -0.1491 
+2  -0.0949 -0.1001  0.0963 
+3  -0.0280 -0.0403  0.0283 
+4   2.2248 -2.5380 -2.2161 
+5   0.0350  0.0063 -0.0354 
+6   0.5935 -0.0008 -0.5954 
+7  -0.2659  0.5368  0.2591 
+8  -0.0394 -0.2110  0.0431 
+9   0.0728 -0.0865 -0.0718 
+10 -0.1188 -0.0973  0.1194 
+11  0.0631 -0.0343 -0.0631 
+12 -0.0413  0.0465  0.0419 
+13 -0.8276  0.6269  0.8279 
+
+[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
+ 3.23697384e-03 7.20524896e-01 4.17263935e-01 1.89852980e-01
+ 2.37229291e-02 1.46959602e-01 5.23279506e-03 4.69153992e-02
+ 4.99370066e-01]
+
+   intrcpt   ablat    year 
+1   0.1492 -0.0622 -0.1491 
+2  -0.0949 -0.1001  0.0963 
+3  -0.0280 -0.0403  0.0283 
+4   2.2248 -2.5380 -2.2161 
+5   0.0350  0.0063 -0.0354 
+6   0.5935 -0.0008 -0.5954 
+7  -0.2659  0.5368  0.2591 
+8  -0.0394 -0.2110  0.0431 
+9   0.0728 -0.0865 -0.0718 
+10 -0.1188 -0.0973  0.1194 
+11  0.0631 -0.0343 -0.0631 
+12 -0.0413  0.0465  0.0419 
+13 -0.8276  0.6269  0.8279 
+
+[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
+ 0.07657599 0.36274386 0.10304034 0.13102564 0.22140605 0.02353859
+ 0.1612458 ]
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html#examples">the examples of the R help page <code>influence.rma.uni</code></a>.</p></section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<div class="status-tr"><p><strong>Checked against R (translation test, 60 of 61).</strong> This name&#x27;s group (9 exported names) passed a translation test: 61 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 60 passed, 1 skipped. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>
+<section id="same-function-elsewhere">
+<h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.render_infl(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html"><code>influence.rma.uni</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/influence.rma.uni.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/rtext_infl.html"><code>rtext_infl</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/influence.rma.uni.html"><code>influence.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>print.infl.rma.uni</code>.</p>
+<p>R help page: <a href="topics/influence.rma.uni.html"><code>influence.rma.uni</code></a> (translated for Python on this page).</p>
+<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>influence.rma.uni</code> under Model Diagnostics).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="render_vif.html"><span class="pn-label">previous</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">render_vif</span></code></span></a><a class="pn-next" href="render_bias_result.html"><span class="pn-label">next</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">render_bias_result</span></code></span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">render_infl</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#same-function-elsewhere">Same function elsewhere</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

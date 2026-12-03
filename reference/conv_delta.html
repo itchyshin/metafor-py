@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conv_delta - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/conv_delta.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group" open><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="escalc.html"><code>escalc</code></a></li>
+          <li><a href="conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="#" aria-current="page"><code>conv_delta</code></a></li>
+          <li><a href="conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="rma.html"><code>rma</code></a></li>
+          <li><a href="rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="forest.html"><code>forest</code></a></li>
+          <li><a href="funnel.html"><code>funnel</code></a></li>
+          <li><a href="radial.html"><code>radial</code></a></li>
+          <li><a href="labbe.html"><code>labbe</code></a></li>
+          <li><a href="baujat.html"><code>baujat</code></a></li>
+          <li><a href="llplot.html"><code>llplot</code></a></li>
+          <li><a href="qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="regplot.html"><code>regplot</code></a></li>
+          <li><a href="addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="gosh.html"><code>gosh</code></a></li>
+          <li><a href="plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="profile.html"><code>profile</code></a></li>
+          <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot.html"><code>plot</code></a></li>
+          <li><a href="points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="regtest.html"><code>regtest</code></a></li>
+          <li><a href="ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="fsn.html"><code>fsn</code></a></li>
+          <li><a href="tes.html"><code>tes</code></a></li>
+          <li><a href="hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="anova.html"><code>anova</code></a></li>
+          <li><a href="blup.html"><code>blup</code></a></li>
+          <li><a href="confint.html"><code>confint</code></a></li>
+          <li><a href="fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="predict.html"><code>predict</code></a></li>
+          <li><a href="ranef.html"><code>ranef</code></a></li>
+          <li><a href="robust.html"><code>robust</code></a></li>
+          <li><a href="permutest.html"><code>permutest</code></a></li>
+          <li><a href="df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="nobs.html"><code>nobs</code></a></li>
+          <li><a href="fitted.html"><code>fitted</code></a></li>
+          <li><a href="deviance.html"><code>deviance</code></a></li>
+          <li><a href="cumul.html"><code>cumul</code></a></li>
+          <li><a href="hettest.html"><code>hettest</code></a></li>
+          <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update.html"><code>update</code></a></li>
+          <li><a href="simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="influence.html"><code>influence</code></a></li>
+          <li><a href="leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="weights.html"><code>weights</code></a></li>
+          <li><a href="residuals.html"><code>residuals</code></a></li>
+          <li><a href="dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="vcov.html"><code>vcov</code></a></li>
+          <li><a href="coef.html"><code>coef</code></a></li>
+          <li><a href="logLik.html"><code>logLik</code></a></li>
+          <li><a href="AIC.html"><code>AIC</code></a></li>
+          <li><a href="BIC.html"><code>BIC</code></a></li>
+          <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="sigma.html"><code>sigma</code></a></li>
+          <li><a href="formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="dfround.html"><code>dfround</code></a></li>
+          <li><a href="to_long.html"><code>to_long</code></a></li>
+          <li><a href="to_table.html"><code>to_table</code></a></li>
+          <li><a href="to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="matreg.html"><code>matreg</code></a></li>
+          <li><a href="getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="reporter.html"><code>reporter</code></a></li>
+          <li><a href="contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="topics/transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="head.html"><code>head</code></a></li>
+          <li><a href="tail.html"><code>tail</code></a></li>
+          <li><a href="cbind.html"><code>cbind</code></a></li>
+          <li><a href="rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="NA.html"><code>NA</code></a></li>
+          <li><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="space_on.html"><code>space_on</code></a></li>
+          <li><a href="reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="se_default.html"><code>se_default</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="format_real.html"><code>format_real</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="Factor.html"><code>Factor</code></a></li>
+          <li><a href="RArray.html"><code>RArray</code></a></li>
+          <li><a href="RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="RList.html"><code>RList</code></a></li>
+          <li><a href="RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="conv-delta">
+<h1><code class="docutils literal notranslate"><span class="pre">conv_delta</span></code><a class="headerlink" href="#conv-delta" title="Link to this heading">¶</a></h1>
+<p class="rd-title sig-summary">Transform Estimates and their Sampling Variances using the Delta Method</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.conv_delta(</span><span class="sig-l">    yi=None, vi=None, ni=None, data=None, include=None, transf=None,</span><span class="sig-l">    var_names=None, append=True, replace=&quot;ifna&quot;, **dots</span><span class="sig-l">)</span></pre><p class="src-link">Defined in <code>conv.py</code>, lines 244 to 439.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html"><code>conv.delta</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Transform estimates and their sampling variances with the delta method.
+
+Transforms effect size estimates ``yi`` and their sampling variances
+``vi`` through a function ``transf`` using the delta method (R:
+``conv.delta()``). The transformed estimate is ``f(yi)`` and the
+transformed sampling variance is ``vi * f&#x27;(yi)**2``, where ``f&#x27;`` is the
+derivative of ``f`` evaluated at ``yi``. The derivative is computed
+numerically (Richardson extrapolation, as in R&#x27;s ``numDeriv::grad``).
+
+This is useful in data preparation when one type of effect size has to
+be converted to another, for example when some studies report a
+standardized mean difference and others a correlation.
+
+Parameters
+----------
+yi : array_like or str
+    Effect size estimates. A string is taken as a column name in ``data``.
+vi : array_like or str
+    Corresponding sampling variances (or a column name in ``data``).
+ni : array_like or str, optional
+    Total sample sizes of the studies. They play no role in the
+    calculations, but are stored with the estimates and can be used by
+    other functions (for example to put sample sizes on the y-axis of a
+    funnel plot). If ``ni`` is also an argument of ``transf``, it is passed
+    on to ``transf`` as well.
+data : data frame, dict or None, optional
+    Data containing the variables named in the other arguments.
+include : array_like or str, optional
+    Logical or 1-based numeric vector selecting the studies for which the
+    transformation is carried out. Other studies get missing values.
+transf : callable
+    Function used for the transformation. Its first argument must be the
+    effect size estimates. Additional arguments are given via ``**dots``.
+    Their names must not clash with the argument names of
+    ``numDeriv::grad()`` (``func``, ``method``, ``side``).
+var_names : sequence of str, optional
+    Two names for the transformed estimates and their sampling variances.
+    If ``data`` is an ``escalc`` object, the names are taken from it;
+    otherwise the defaults are ``&quot;yi&quot;`` and ``&quot;vi&quot;``.
+append : bool, default True
+    If True and ``data`` is given, return ``data`` together with the new
+    values. If False, return only the two new variables.
+replace : {&quot;ifna&quot;, &quot;all&quot;, &quot;complete&quot;} or bool, default &quot;ifna&quot;
+    How existing values in ``var_names`` are handled (only relevant when
+    ``data`` is given and the variables already exist). ``&quot;ifna&quot;`` (or
+    False) replaces only missing values. ``&quot;all&quot;`` (or True) replaces all
+    values for which a transformed value can be computed, but never
+    overwrites a non-missing value with a missing one. ``&quot;complete&quot;``
+    replaces everything, including with missing values.
+**dots
+    Further arguments for ``transf`` (for example ``n1i`` and ``n2i`` for
+    ``transf_dtorpb``). Each may be a scalar, a vector or a column name
+    in ``data``.
+
+Returns
+-------
+data frame
+    If ``data`` is None or ``append=False``: an escalc-type data frame
+    with two variables (``var_names[0]``, ``var_names[1]``) holding the
+    transformed estimates and sampling variances. Otherwise ``data``
+    with these variables added or filled in, following ``replace``.
+
+Notes
+-----
+The delta method gives approximately the same results as the analytic
+formulas used by ``escalc`` (for instance, logit-transforming raw
+proportions reproduces the ``&quot;PLO&quot;`` measure).
+
+See Also
+--------
+escalc : Compute effect sizes and sampling variances.
+conv_wald : Back-calculate sampling variances from CIs and tests.
+conv_2x2 : Reconstruct 2x2 table cell frequencies.
+conv_fivenum : Estimate means and SDs from five-number summaries.
+
+References
+----------
+van der Vaart, A. W. (1998). *Asymptotic statistics*. Cambridge
+University Press.
+
+Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor
+package. *Journal of Statistical Software*, 36(3), 1-48.
+
+Examples
+--------
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; dat = mf.escalc(measure=&quot;PR&quot;, xi=[5, 12], ni=[40, 80])
+&gt;&gt;&gt; out = mf.conv_delta(dat[&quot;yi&quot;], dat[&quot;vi&quot;], transf=mf.transf_logit)
+&gt;&gt;&gt; np.round(out[&quot;yi&quot;], 4).tolist()
+[-1.9459, -1.7346]
+&gt;&gt;&gt; np.round(out[&quot;vi&quot;], 4).tolist()
+[0.2286, 0.098]
+
+Using ``data`` with new variable names; the original columns are kept:
+
+&gt;&gt;&gt; out = mf.conv_delta(&quot;yi&quot;, &quot;vi&quot;, data=dat, transf=mf.transf_logit,
+...                     var_names=(&quot;yi_t&quot;, &quot;vi_t&quot;))
+&gt;&gt;&gt; list(out.to_dict())
+[&#x27;yi&#x27;, &#x27;vi&#x27;, &#x27;yi_t&#x27;, &#x27;vi_t&#x27;]
+&gt;&gt;&gt; np.round(out[&quot;yi_t&quot;], 4).tolist()
+[-1.9459, -1.7346]</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>If data was not specified or append=False, an escalc data frame with two variables called var_names[0] (by default &quot;yi&quot;) and var_names[1] (by default &quot;vi&quot;) with the transformed estimates and the corresponding sampling variances (computed as described above).</p><p>If data was specified and append=True, then the original data are returned. If var_names[0] is a variable in data and replace=&quot;ifna&quot; (or replace=False), then only missing values in this variable are replaced with the transformed estimates (where possible) and otherwise a new variable called var_names[0] is added. Similarly, if var_names[1] is a variable in data and replace=&quot;ifna&quot; (or replace=False), then only missing values in this variable are replaced with the sampling variances calculated as described above (where possible) and otherwise a new variable called var_names[1] is added.</p><p>If replace=&quot;all&quot; (or replace=True), then all values in var_names[0] and var_names[1] are replaced, even for cases where the value is not missing. However, non-missing values are never replaced with missing values. To also allow this (i.e., to completely replace all values), use replace=&quot;complete&quot;.</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>yi</code></td><td><code>yi</code></td><td>The transformed estimates (named by var_names[0]).</td></tr><tr><td><code>vi</code></td><td><code>vi</code></td><td>Their sampling variances (named by var_names[1]).</td></tr></tbody></table><h4 class="py-notes-h">Examples</h4><p>The R examples of this help page, translated line by line.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to transform estimates and their sampling variances using the delta method.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">conv_delta</span><span class="p">(</span>
+    <span class="n">yi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">include</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">var_names</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">append</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"ifna"</span><span class="p">,</span> <span class="o">**</span><span class="n">dots</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="yi" data-r="yi"><td><code>yi</code></td><td><code>yi</code></td><td><code>None</code></td><td>Vector with the effect size estimates; a vector, or a column name (str) in data.</td></tr><tr data-args="vi" data-r="vi"><td><code>vi</code></td><td><code>vi</code></td><td><code>None</code></td><td>Vector with the corresponding sampling variances.</td></tr><tr data-args="ni" data-r="ni"><td><code>ni</code></td><td><code>ni</code></td><td><code>None</code></td><td>Vector with the total sample sizes of the studies.</td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td>Optional data containing the variables given to the arguments above: a dict of columns, a pandas DataFrame or an escalc data frame.</td></tr><tr data-args="include" data-r="include"><td><code>include</code></td><td><code>include</code></td><td><code>None</code></td><td>Optional (logical or numeric) vector to specify the subset of studies for which the transformation should be carried out.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>A function which should be used for the transformation (e.g., transf_logit).</td></tr><tr data-args="var_names" data-r="var.names"><td><code>var_names</code></td><td><code>var.names</code></td><td><code>None</code></td><td>Vector with two names: the name of the variable for the transformed estimates and the name of the variable for the corresponding sampling variances (if data is an escalc object, the names are taken from the object; otherwise the defaults are &quot;yi&quot; and &quot;vi&quot;).</td></tr><tr data-args="append" data-r="append"><td><code>append</code></td><td><code>append</code></td><td><code>True</code></td><td>Logical: whether the data given via data should be returned together with the estimated values.</td></tr><tr data-args="replace" data-r="replace"><td><code>replace</code></td><td><code>replace</code></td><td><code>&quot;ifna&quot;</code></td><td>Character string or logical to specify how values in var_names should be replaced (only relevant when using data and if variables in var_names already exist in the data). See Value.</td></tr><tr data-args="dots" data-r="..."><td><code>**dots</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments for the transformation function (e.g., n1i and n2i for transf_dtorpb). Each may be a scalar, a vector or a column name in data.</td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>The escalc function can be used to compute a wide variety of effect size measures. In some cases, it may be necessary to transform one type of measure to another. The present function provides a general method for doing so via the delta method (e.g., van der Vaart, 1998), which briefly works as follows.</p><p>Let $y_i$ denote the effect size estimate for a particular study and $v_i$ the corresponding sampling variance. Then $f(y_i)$ will be the transformed estimate, where $f(\cdot)$ is the function specified via the transf argument. The sampling variance of the transformed estimate is then computed with $v_i \times f&#x27;(y_i)^2$, where $f&#x27;(y_i)$ denotes the derivative of $f(\cdot)$ evaluated at $y_i$. The function computes the derivative numerically (Richardson extrapolation, as done by the grad function of the R package numDeriv).</p><p>The first argument of the function specified via transf should be for the effect size estimates. The function can have additional arguments, which can be specified via **dots. However, these additional arguments cannot have names that match one of the arguments of the numerical derivative routine (func, method, side; an error is issued if such a naming clash is detected).</p><p>Optionally, one can use the ni argument to supply the total sample sizes of the studies. This has no relevance for the calculations done by the present function, but some other functions may use this information (e.g., when drawing a funnel plot with the funnel function and one adjusts the yaxis argument to one of the options that puts the sample sizes or some transformation thereof on the y-axis).</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>If the <code>data</code> argument was not specified or <code>append=FALSE</code>, a data frame of class <code>c(&quot;escalc&quot;,&quot;data.frame&quot;)</code> with two variables called <code>var.names[1]</code> (by default <code>&quot;yi&quot;</code>) and <code>var.names[2]</code> (by default <code>&quot;vi&quot;</code>) with the transformed estimates and the corresponding sampling variances (computed as described above).</p><p>If <code>data</code> was specified and <code>append=TRUE</code>, then the original data frame is returned. If <code>var.names[1]</code> is a variable in <code>data</code> and <code>replace=&quot;ifna&quot;</code> (or <code>replace=FALSE</code>), then only missing values in this variable are replaced with the transformed estimates (where possible) and otherwise a new variable called <code>var.names[1]</code> is added to the data frame. Similarly, if <code>var.names[2]</code> is a variable in <code>data</code> and <code>replace=&quot;ifna&quot;</code> (or <code>replace=FALSE</code>), then only missing values in this variable are replaced with the sampling variances calculated as described above (where possible) and otherwise a new variable called <code>var.names[2]</code> is added to the data frame.</p><p>If <code>replace=&quot;all&quot;</code> (or <code>replace=TRUE</code>), then all values in <code>var.names[1]</code> and <code>var.names[2]</code> are replaced, even for cases where the value in <code>var.names[1]</code> and <code>var.names[2]</code> is not missing. However, non-missing values are never replaced with missing values. To also allow this (i.e., to completely replace all values), use <code>replace=&quot;complete&quot;</code>.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>van der Vaart, A. W. (1998). Asymptotic statistics. Cambridge, UK: Cambridge University Press.</li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li><li><a href="deltamethod.html"><code>deltamethod</code></a>: standard errors and intervals for functions of the coefficients</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/conv.delta.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span><span class="p">,</span> <span class="n">transf_lnortod_norm</span><span class="p">,</span> <span class="n">transf_lnortortet_pearson</span><span class="p">,</span> <span class="n">transf_rtod</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">conv_delta</span><span class="p">,</span> <span class="n">conv_wald</span><span class="p">,</span> <span class="n">conv_2x2</span><span class="p">,</span> <span class="n">transf_logit</span><span class="p">,</span> <span class="n">transf_dtolnor_norm</span><span class="p">,</span> <span class="n">transf_dtorpb</span><span class="p">,</span>
+                     <span class="n">transf_lnortod_norm</span><span class="p">,</span> <span class="n">transf_rtod</span><span class="p">,</span> <span class="n">transf_lnortortet_pearson</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor._rhelp</span><span class="w"> </span><span class="kn">import</span> <span class="n">R_NA</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">na</span><span class="p">(</span><span class="o">*</span><span class="n">v</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">R_NA</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">names</span><span class="p">):</span>
+    <span class="c1"># R: dat$name &lt;- NULL</span>
+    <span class="k">for</span> <span class="n">nm</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">del</span> <span class="n">d</span><span class="p">[</span><span class="n">nm</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">d</span><span class="o">.</span><span class="n">_cols</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">nm</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">d</span>
+
+<span class="c1">############################################################################</span>
+
+<span class="c1">### the following examples illustrate that the use of the delta method (with numeric derivatives)</span>
+<span class="c1">### yields essentially identical results as the analytic calculations that are done by escalc()</span>
+
+<span class="c1">### compute logit transformed proportions and corresponding sampling variances for two studies</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PLO"</span><span class="p">,</span> <span class="n">xi</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">ni</span><span class="o">=</span><span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">]))</span>
+
+<span class="c1">### compute raw proportions and corresponding sampling variances for the two studies</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PR"</span><span class="p">,</span> <span class="n">xi</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">ni</span><span class="o">=</span><span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### apply the logit transformation (note: this yields the same values as above with measure="PLO")</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv_delta</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_logit</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### using the 'data' argument</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv_delta</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_logit</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"yi.t"</span><span class="p">,</span> <span class="s2">"vi.t"</span><span class="p">))</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### or replace the existing 'yi' and 'vi' values</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv_delta</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_logit</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">######################################</span>
+
+<span class="c1">### use escalc() with measure D2ORN which transforms standardized mean differences (computed</span>
+<span class="c1">### from means and standard deviations) into the corresponding log odds ratios</span>
+<span class="n">dn</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.normand1999"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"D2ORN"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dn</span><span class="p">))</span>
+
+<span class="c1">### use escalc() to compute standardized mean differences (without the usual bias correction) and</span>
+<span class="c1">### then apply the same transformation to the standardized mean differences</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"SMD"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dn</span><span class="p">,</span> <span class="n">correct</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv_delta</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_dtolnor_norm</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">######################################</span>
+
+<span class="c1">### an example where the transformation function takes additional arguments</span>
+
+<span class="c1">### use escalc() with measure RPB which transforms standardized mean differences (computed</span>
+<span class="c1">### from means and standard deviations) into the corresponding point-biserial correlations</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RPB"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dn</span><span class="p">))</span>
+
+<span class="c1">### use escalc() to compute standardized mean differences (without the usual bias correction) and</span>
+<span class="c1">### then apply the same transformation to the standardized mean differences</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"SMD"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dn</span><span class="p">,</span> <span class="n">correct</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv_delta</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_dtorpb</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">############################################################################</span>
+
+<span class="c1">### a more elaborate example showing how this function could be used in the data</span>
+<span class="c1">### preparation steps for a meta-analysis of standardized mean differences (SMDs)</span>
+
+<span class="c1"># Python: a dict of columns stands in for data.frame(); na() builds the NA entries</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">study</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
+           <span class="n">m1i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mf">2.03</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">sd1i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mf">0.95</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">n1i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">145</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">m2i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mf">1.25</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">sd2i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mf">1.04</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">n2i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">tval</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mf">2.12</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">dval</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.37</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">ai</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">bi</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">ci</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">di</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">74</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="o">**</span><span class="p">{</span><span class="s2">"or"</span><span class="p">:</span> <span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">2.56</span><span class="p">,</span> <span class="kc">None</span><span class="p">)},</span> <span class="n">lower</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.23</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">upper</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">5.30</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">corr</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.32</span><span class="p">),</span> <span class="n">ntot</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">86</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### study types:</span>
+<span class="c1">### 1) reports means and SDs so that the SMD can be directly calculated</span>
+<span class="c1">### 2) reports the t-statistic from an independent samples t-test (and group sizes)</span>
+<span class="c1">### 3) reports the standardized mean difference directly (and group sizes)</span>
+<span class="c1">### 4) dichotomized the continuous dependent variable and reports the resulting 2x2 table</span>
+<span class="c1">### 5) dichotomized the continuous dependent variable and reports an odds ratio with 95% CI</span>
+<span class="c1">### 6) treated the group variable continuously and reports a Pearson product-moment correlation</span>
+
+<span class="c1">### use escalc() to directly compute the SMD and its variance for studies 1, 2, and 3</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"SMD"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span>
+             <span class="n">ti</span><span class="o">=</span><span class="s2">"tval"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"dval"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### use escalc() with measure OR2DN to compute the SMD value for study 4</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR2DN"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"ai"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"bi"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"ci"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"di"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### use conv.wald() to convert the OR and CI into the log odds ratio and its variance for study 5</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_wald</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="s2">"or"</span><span class="p">,</span> <span class="n">ci_lb</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">ci_ub</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"lnor"</span><span class="p">,</span> <span class="s2">"vlnor"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### use conv.delta() to transform the log odds ratio into the SMD value for study 5</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_delta</span><span class="p">(</span><span class="s2">"lnor"</span><span class="p">,</span> <span class="s2">"vlnor"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_lnortod_norm</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### remove the lnor and vlnor variables (no longer needed)</span>
+<span class="n">drop</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"lnor"</span><span class="p">,</span> <span class="s2">"vlnor"</span><span class="p">)</span>
+
+<span class="c1">### use escalc() with measure COR to compute the sampling variance of ri for study 6</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"COR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="s2">"corr"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ntot"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"ri"</span><span class="p">,</span> <span class="s2">"vri"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### use conv.delta() to transform the correlation into the SMD value for study 6</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_delta</span><span class="p">(</span><span class="s2">"ri"</span><span class="p">,</span> <span class="s2">"vri"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_rtod</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### remove the ri and vri variables (no longer needed)</span>
+<span class="n">drop</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"ri"</span><span class="p">,</span> <span class="s2">"vri"</span><span class="p">)</span>
+
+<span class="c1">### now variable 'yi' is complete with the SMD values for all studies</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### fit an equal-effects model to the SMD values</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>
+
+<span class="c1">############################################################################</span>
+
+<span class="c1">### a more elaborate example showing how this function could be used in the data</span>
+<span class="c1">### preparation steps for a meta-analysis of correlation coefficients</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">study</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
+           <span class="n">ri</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mf">0.42</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">tval</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mf">2.85</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">phi</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.27</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">ni</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="mi">93</span><span class="p">,</span> <span class="mi">182</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">112</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">ai</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">bi</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">ci</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">39</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">di</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="o">**</span><span class="p">{</span><span class="s2">"or"</span><span class="p">:</span> <span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.86</span><span class="p">)},</span> <span class="n">lower</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.12</span><span class="p">),</span>
+           <span class="n">upper</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">3.10</span><span class="p">),</span>
+           <span class="n">m1i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">54.1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">sd1i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">5.79</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">n1i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">m2i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">51.7</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">sd2i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">6.23</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+           <span class="n">n2i</span><span class="o">=</span><span class="n">na</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### study types:</span>
+<span class="c1">### 1) reports the correlation coefficient directly</span>
+<span class="c1">### 2) reports the t-statistic from a t-test of H0: rho = 0</span>
+<span class="c1">### 3) dichotomized one variable and reports means and SDs for the two corresponding groups</span>
+<span class="c1">### 4) reports the phi coefficient, marginal counts, and total sample size</span>
+<span class="c1">### 5) dichotomized both variables and reports the resulting 2x2 table</span>
+<span class="c1">### 6) dichotomized both variables and reports an odds ratio with 95% CI</span>
+
+<span class="c1">### use escalc() to directly compute the correlation and its variance for studies 1 and 2</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"COR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="s2">"ri"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">ti</span><span class="o">=</span><span class="s2">"tval"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### use escalc() with measure RBIS to compute the biserial correlation for study 3</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RBIS"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span>
+             <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### use conv.2x2() to reconstruct the 2x2 table for study 4</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_2x2</span><span class="p">(</span><span class="n">ri</span><span class="o">=</span><span class="s2">"phi"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### use escalc() with measure RTET to compute the tetrachoric correlation for studies 4 and 5</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RTET"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"ai"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"bi"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"ci"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"di"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### use conv.wald() to convert the OR and CI into the log odds ratio and its variance for study 6</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_wald</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="s2">"or"</span><span class="p">,</span> <span class="n">ci_lb</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">ci_ub</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"lnor"</span><span class="p">,</span> <span class="s2">"vlnor"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### use conv.delta() to estimate the tetrachoric correlation from the log odds ratio for study 6</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">conv_delta</span><span class="p">(</span><span class="s2">"lnor"</span><span class="p">,</span> <span class="s2">"vlnor"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_lnortortet_pearson</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### remove the lnor and vlnor variables (no longer needed)</span>
+<span class="n">drop</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span> <span class="s2">"lnor"</span><span class="p">,</span> <span class="s2">"vlnor"</span><span class="p">)</span>
+
+<span class="c1">### now variable 'yi' is complete with the correlations for all studies</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
+
+<span class="c1">### fit an equal-effects model to the correlations</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>       yi     vi 
+1 -1.9459 0.2286 
+2 -1.7346 0.0980 
+
+
+      yi     vi 
+1 0.1250 0.0027 
+2 0.1500 0.0016 
+
+         yi        vi
+0 -1.945910  0.228571
+1 -1.734601  0.098039
+      yi        vi      yi.t      vi.t
+0  0.125  0.002734 -1.945910  0.228571
+1  0.150  0.001594 -1.734601  0.098039
+         yi        vi
+0 -1.945910  0.228571
+1 -1.734601  0.098039
+
+  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi 
+1     1          Edinburgh 155  55   47 156  75   64 -0.5875 0.0356 
+2     2     Orpington-Mild  31  27    7  32  29    4 -0.5813 0.1756 
+3     3 Orpington-Moderate  75  64   17  71 119   29 -3.8441 0.1253 
+4     4   Orpington-Severe  18  66   20  18 137   48 -3.1861 0.4435 
+5     5      Montreal-Home   8  14    8  13  18   11 -0.6600 0.5601 
+6     6  Montreal-Transfer  57  19    7  52  18    4  0.2861 0.1005 
+7     7          Newcastle  34  52   45  33  41   34  0.4541 0.1641 
+8     8               Umea 110  21   16 183  31   27 -0.7024 0.0405 
+9     9            Uppsala  60  30   27  52  23   20  0.4811 0.0988 
+
+   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi
+0      1           Edinburgh  155   55  ...   75    64 -0.587457  0.035571
+1      2      Orpington-Mild   31   27  ...   29     4 -0.581282  0.175582
+2      3  Orpington-Moderate   75   64  ...  119    29 -3.844051  0.125250
+3      4    Orpington-Severe   18   66  ...  137    48 -3.186060  0.443486
+4      5       Montreal-Home    8   14  ...   18    11 -0.660000  0.560107
+5      6   Montreal-Transfer   57   19  ...   18     4  0.286056  0.100494
+6      7           Newcastle   34   52  ...   41    34  0.454150  0.164113
+7      8                Umea  110   21  ...   31    27 -0.702396  0.040469
+8      9             Uppsala   60   30  ...   23    20  0.481056  0.098764
+
+[9 rows x 10 columns]
+
+  study             source n1i m1i sd1i n2i m2i sd2i      yi     vi 
+1     1          Edinburgh 155  55   47 156  75   64 -0.1758 0.0030 
+2     2     Orpington-Mild  31  27    7  32  29    4 -0.1762 0.0151 
+3     3 Orpington-Moderate  75  64   17  71 119   29 -0.7609 0.0009 
+4     4   Orpington-Severe  18  66   20  18 137   48 -0.7048 0.0055 
+5     5      Montreal-Home   8  14    8  13  18   11 -0.2001 0.0474 
+6     6  Montreal-Transfer  57  19    7  52  18    4  0.0871 0.0092 
+7     7          Newcastle  34  52   45  33  41   34  0.1384 0.0147 
+8     8               Umea 110  21   16 183  31   27 -0.2026 0.0031 
+9     9            Uppsala  60  30   27  52  23   20  0.1452 0.0086 
+
+   study              source  n1i  m1i  ...  m2i  sd2i        yi        vi
+0      1           Edinburgh  155   55  ...   75    64 -0.175810  0.002992
+1      2      Orpington-Mild   31   27  ...   29     4 -0.176188  0.015145
+2      3  Orpington-Moderate   75   64  ...  119    29 -0.760853  0.000870
+3      4    Orpington-Severe   18   66  ...  137    48 -0.704784  0.005497
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html#examples">the examples of the R help page <code>conv.delta</code></a>.</p></section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: the record lists gaps (see the gap line); no tolerance is recorded. Counts not reconciled: 1121 passes are recorded against 1120 R cases. These numbers are not a match count.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>helpers, conv, fmt, transf</dd>
+<dt>R reference cases</dt><dd>1120</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>Recorded in the report (not a match count): 1121 (helpers suite: 1121 / 0 fail) (re-run when the comparison was recorded)</dd>
+<dt>Unmatched, measured gap</dt><dd>conv.fivenum: the record says it needed packages that were absent then and was not verified. Since then its methods qe, bc, mln and blue were translated and compared with fresh R runs by an independent reviewer (blue, bc, mln to about 5e-15, qe to about 1e-10; see the conv_fivenum page).</dd>
+<dt>Source</dt><dd><code>project notes (overall summary of the recorded R comparison)</code></dd>
+</dl>
+<p class="notice"><strong>Counts not reconciled: 1121 passes are recorded against 1120 R cases. These numbers are not a match count.</strong></p>
+<p class="note">The group is reported as a whole; the reports do not give a per-function breakdown. The pass count (1121) is one above the R case count (1120) and the reports do not explain this.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#helpers">this group on the Verification page</a>.</p></section>
+<section id="same-function-elsewhere">
+<h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_delta(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html"><code>conv.delta</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.delta.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/conv_delta.html"><code>conv_delta</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/conv.delta.html"><code>conv.delta</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>conv.delta</code>.</p>
+<p>R help page: <a href="topics/conv.delta.html"><code>conv.delta</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="conv_2x2.html"><span class="pn-label">previous</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">conv_2x2</span></code></span></a><a class="pn-next" href="conv_fivenum.html"><span class="pn-label">next</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">conv_fivenum</span></code></span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">conv_delta</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#same-function-elsewhere">Same function elsewhere</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

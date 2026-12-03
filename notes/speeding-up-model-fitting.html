@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speeding up model fitting - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/speeding-up-model-fitting.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="speeding-up-model-fitting">
+<h1>Speeding up model fitting<a class="headerlink" href="#speeding-up-model-fitting" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Speeding up model fitting</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:speeding_up_model_fitting">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 25 values, largest difference 1.6e-07. <a class="reference internal" href="../r-check/notes/speeding-up-model-fitting.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Multilevel and multivariate meta-analytic models fitted with <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> become slow as the number of effect sizes grows, because every likelihood evaluation works with matrices whose size is the number of effect sizes (the sampling covariance matrix V, and the matrices that link effect sizes to the levels of each random effect). When the random effects have many levels, most entries of those matrices are zero. This page measures that on a simulated data set of 800 effect sizes from 100 studies, and checks what the Python copy does with the same argument.</p>
+<p>The data are simulated for this page (no real data): 100 studies with 8 effect sizes each, a moderator <code class="docutils literal notranslate"><span class="pre">x</span></code>, known sampling variances, and sampling errors correlated at 0.5 within studies. The model has a mean, a slope for <code class="docutils literal notranslate"><span class="pre">x</span></code>, a random effect for studies and one for each effect size within a study (<code class="docutils literal notranslate"><span class="pre">random</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">study</span> <span class="pre">/</span> <span class="pre">esid</span></code>), with V built by <code class="docutils literal notranslate"><span class="pre">vcalc()</span></code>.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Read the data and build V with <code class="docutils literal notranslate"><span class="pre">vcalc()</span></code> (block diagonal, correlation 0.5 inside each study).</p></li>
+<li><p>Fit the model in the default way and with <code class="docutils literal notranslate"><span class="pre">sparse</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>, timing each fit.</p></li>
+<li><p>Fit a cheaper model with a random effect for studies only, to see how much the model structure matters compared with the storage format.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Speeding up the fitting of a multilevel model: sparse matrices (800 simulated effect sizes, 100 studies)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"sim-speed.csv"</span><span class="p">)</span>        <span class="c1"># columns: study, esid, x, yi, vi (simulated, seed 20261130)</span>
+
+<span class="c1"># Sampling covariance matrix: known variances, correlation 0.5 between effects from the same study</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">vcalc</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"study"</span><span class="p">],</span> <span class="n">obs</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"esid"</span><span class="p">],</span> <span class="n">rho</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">timed</span><span class="p">(</span><span class="n">fun</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">out</span> <span class="o">=</span> <span class="n">fun</span><span class="p">();</span> <span class="k">return</span> <span class="n">out</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+
+<span class="c1"># Dense fit and sparse fit of the same model: random intercepts for studies and effect sizes within studies</span>
+<span class="n">res_dense</span><span class="p">,</span> <span class="n">t_dense</span> <span class="o">=</span> <span class="n">timed</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">V</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ x"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study / esid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">))</span>
+<span class="n">res_sparse</span><span class="p">,</span> <span class="n">t_sparse</span> <span class="o">=</span> <span class="n">timed</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">V</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ x"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study / esid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1"># A cheaper model for comparison: study-level random effect only</span>
+<span class="n">res_one</span><span class="p">,</span> <span class="n">t_one</span> <span class="o">=</span> <span class="n">timed</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">V</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ x"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_dense</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The data are generated by <code class="docutils literal notranslate"><span class="pre">make_data.R</span></code>.</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Multivariate Meta-Analysis Model (k = 800; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed      factor 
+sigma^2.1  0.0912  0.3019    100     no       study 
+sigma^2.2  0.0486  0.2204    800     no  study/esid 
+
+Test for Residual Heterogeneity:
+QE(df = 798) = 4336.7851, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 140.9214, p-val &lt; .0001
+
+Model Results:
+
+         estimate      se     zval    pval   ci.lb   ci.ub      
+intrcpt    0.3080  0.0337   9.1393  &lt;.0001  0.2419  0.3740  *** 
+x          0.1940  0.0163  11.8710  &lt;.0001  0.1620  0.2260  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="estimates">
+<h3>Estimates<a class="headerlink" href="#estimates" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cheaper model: random effect for studies only</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept</p></td>
+<td><p>0.285858</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope of x</p></td>
+<td><p>0.200869</p></td>
+</tr>
+<tr class="row-even"><td><p>sigma^2, studies</p></td>
+<td><p>0.121033</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood</p></td>
+<td><p>-892.211</p></td>
+</tr>
+<tr class="row-even"><td><p>QM</p></td>
+<td><p>525.911</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="time">
+<h3>Time<a class="headerlink" href="#time" title="Link to this heading">¶</a></h3>
+<p>The times below are wall-clock seconds for one fit on a shared machine that was busy with other work, so they are rough and will differ on your computer; the ratio is more informative than the seconds.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fit</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dense, two random effects (seconds)</p></td>
+<td><p>0.90</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sparse = TRUE, two random effects (seconds)</p></td>
+<td><p>0.96</p></td>
+</tr>
+<tr class="row-even"><td><p>Studies only, dense (seconds)</p></td>
+<td><p>0.43</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dense time divided by sparse time</p></td>
+<td><p>0.94</p></td>
+</tr>
+</tbody>
+</table>
+<p>In Python the same argument gives no gain (0.94): the copy accepts <code class="docutils literal notranslate"><span class="pre">sparse</span></code>, but the computation still uses dense matrices (see below).</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The cost grows quickly with the number of effect sizes and with the number of levels of the random effects. A model with one random effect that has few levels is cheap; a random effect with one level per effect size (here 800) is the expensive part. It helps when there are many effect sizes and random effects with many levels, and V is block diagonal or diagonal. For a few dozen effect sizes the conversion overhead can make it no faster, or slower. Sparse storage is an exact reformulation, not an approximation; the dense and sparse results above differ only at rounding level. Simplify the random-effects structure if the data cannot support it; use a block-diagonal V that matches the data (a full V of all effect sizes is far more expensive than one built with <code class="docutils literal notranslate"><span class="pre">vcalc()</span></code> per cluster); use good starting values for the variance components; and fit with REML rather than evaluating many candidate models when exploring.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>In the Python copy <code class="docutils literal notranslate"><span class="pre">sparse</span> <span class="pre">=</span> <span class="pre">True</span></code> is accepted by <code class="docutils literal notranslate"><span class="pre">rma_mv()</span></code> and by <code class="docutils literal notranslate"><span class="pre">vcalc()</span></code>, but the fit still uses dense matrices, so there is no speed gain.</p></li>
+<li><p>In Python, passing the sparse V returned by <code class="docutils literal notranslate"><span class="pre">vcalc(...,</span> <span class="pre">sparse=True)</span></code> (a SciPy sparse matrix) to <code class="docutils literal notranslate"><span class="pre">rma_mv()</span></code> stopped with an error (“setting an array element with a sequence”) when tried while preparing this page, so the snippet above uses the dense V. The R version of this step (V as a sparse matrix) is left out of the shared snippets for that reason.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “Speeding Up Model Fitting” page of the <code>metafor</code> project documentation, <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:speeding_up_model_fitting">https://www.metafor-project.org/doku.php/tips:speeding_up_model_fitting</a>; see the original for the R version. The text, code, simulated data and examples on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="rma-uni-vs-rma-mv.html"><span class="pn-label">previous</span><span class="pn-title">A comparison of rma() and rma.mv()</span></a><a class="pn-next" href="testing-factors-lincoms.html"><span class="pn-label">next</span><span class="pn-title">Testing factors and linear combinations of coefficients</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Speeding up model fitting</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#estimates">Estimates</a></li>
+<li><a class="reference internal" href="#time">Time</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

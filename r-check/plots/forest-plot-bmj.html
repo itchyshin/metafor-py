@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures checked against R: Forest plot in the style of a journal figure - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/plots/forest-plot-bmj.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="figures-checked-against-r-forest-plot-in-the-style-of-a-journal-figure">
+<h1>Figures checked against R: Forest plot in the style of a journal figure<a class="headerlink" href="#figures-checked-against-r-forest-plot-in-the-style-of-a-journal-figure" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Forest plot in the style of a journal figure</p><p><a class="reference internal" href="../../plots/forest-plot-bmj.html"><span class="std std-doc">Back to the lesson: Forest plot in the style of a journal figure</span></a></p>
+<p class="count-line" data-n="29" data-big="4.6e-14" data-bad="0"><strong>Values listed on this page: 29</strong> (Python beside R, in the tables below). Largest difference 4.6e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:forest_plot_bmj">the <code>metafor</code> project page</a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Journals ask for different things in a forest plot: counts of events for each arm, the effect size with its confidence interval, the weight of each trial, a label for each side
+of the no-effect line, and a line with heterogeneity statistics under the pooled estimate. <code class="docutils literal notranslate"><span class="pre">forest()</span></code> draws the basic layout, and the rest can be added with <code class="docutils literal notranslate"><span class="pre">text()</span></code>
+and the other low-level drawing calls. This page builds such a figure step by step on a small set of invented data, so that the layout can be reused for real data.</p>
+<p>The invented data are eight small two-arm trials of a made-up treatment, with the number of events and the group size in each arm. The effect size is the risk difference (events per person in the treatment
+arm minus events per person in the control arm), pooled with a DerSimonian-Laird random-effects model. A negative risk difference means fewer events with treatment. The page runs in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python. The data are typed into each script, so nothing needs to be downloaded.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Type in the counts and compute the risk difference and its sampling variance for each trial with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>.</p></li>
+<li><p>Fit the DerSimonian-Laird random-effects model with <code class="docutils literal notranslate"><span class="pre">rma</span></code>.</p></li>
+<li><p>Draw the forest plot with <code class="docutils literal notranslate"><span class="pre">forest</span></code>: study labels, two count columns (<code class="docutils literal notranslate"><span class="pre">ilab</span></code>), the risk difference with its interval, and the weights (<code class="docutils literal notranslate"><span class="pre">showweights</span></code>). Set the axis range (<code class="docutils literal notranslate"><span class="pre">alim</span></code>) wide enough that no interval ends in an arrow.</p></li>
+<li><p>Add the text that <code class="docutils literal notranslate"><span class="pre">forest</span></code> does not draw: direction hints under the axis and two lines of statistics (between-trial variation, pooled effect), with p values formatted by <code class="docutils literal notranslate"><span class="pre">fmtp</span></code>.</p></li>
+<li><p>Draw a second figure in which the prediction interval is shown as a distribution, using a predictive distribution that we supply (<code class="docutils literal notranslate"><span class="pre">preddist</span></code>) and a drawing range (<code class="docutils literal notranslate"><span class="pre">predlim</span></code>), and check whether the <code class="docutils literal notranslate"><span class="pre">fonts</span></code> argument is accepted.</p></li>
+<li><p>Compare the numbers behind the figures with R.</p></li>
+</ol>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-forest-plot-bmj-1" id="tabs-plots-forest-plot-bmj-1-py" checked><label for="tabs-plots-forest-plot-bmj-1-py">Python</label><input type="radio" class="t-r" name="tabs-plots-forest-plot-bmj-1" id="tabs-plots-forest-plot-bmj-1-r"><label for="tabs-plots-forest-plot-bmj-1-r">R</label><div class="tabpanel p-py"><pre><code># Forest plot laid out like a journal figure: count columns, risk difference with 95% CI, weights, direction hints, statistics lines
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+import metafor as mf
+from metafor.plot_render import render
+from textstyle import restyle   # small helper: bold headers and tick-label size, which the renderer leaves out
+
+# Invented data: eight small trials of a made-up treatment (events and group sizes in each arm)
+dat = pd.DataFrame({
+    &quot;trial&quot;: [&quot;Trial &quot; + c for c in &quot;ABCDEFGH&quot;],
+    &quot;year&quot;: [2011, 2013, 2014, 2015, 2016, 2018, 2019, 2020],
+    &quot;ai&quot;:  [12, 8, 30, 9, 18, 22, 6, 14], &quot;n1i&quot;: [120, 60, 310, 45, 150, 260, 80, 200],
+    &quot;ci&quot;:  [21, 11, 41, 4, 29, 24, 21, 15], &quot;n2i&quot;: [118, 62, 305, 44, 152, 255, 79, 198]})
+slab = [f&quot;{t}, {y}&quot; for t, y in zip(dat[&quot;trial&quot;], dat[&quot;year&quot;])]
+
+# Risk difference (treatment minus control) and its sampling variance, one per trial
+dat = mf.escalc(measure=&quot;RD&quot;, ai=dat[&quot;ai&quot;], n1i=dat[&quot;n1i&quot;], ci=dat[&quot;ci&quot;], n2i=dat[&quot;n2i&quot;], data=dat)
+
+# DerSimonian-Laird random-effects model
+res = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;DL&quot;, slab=slab)
+
+k = len(dat)
+r = mf.forest(res, xlim=(-1.4, 1.0), alim=(-0.4, 0.3), at=[-0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3], ylim=(-4.5, k + 3),
+              ilab=np.column_stack([[f&quot;{a}/{n}&quot; for a, n in zip(dat[&quot;ai&quot;], dat[&quot;n1i&quot;])],
+                                    [f&quot;{c}/{n}&quot; for c, n in zip(dat[&quot;ci&quot;], dat[&quot;n2i&quot;])]]),
+              ilab_xpos=[-1.02, -0.77], ilab_lab=[&quot;Treated&quot;, &quot;Control&quot;], header=[&quot;Trial&quot;, &quot;Risk difference [95% CI]&quot;],
+              showweights=True, mlab=&quot;Pooled (DL)&quot;, xlab=&quot;&quot;, cex=0.85, pch=15, refline=0, digits=(2, 1), draw=False)
+tr = r[&quot;trace&quot;]
+# Direction hints under the axis: negative values mean fewer events with treatment
+tr.text([-0.05, 0.05], [-3.4, -3.4], [&quot;fewer events with treatment&quot;, &quot;fewer events with control&quot;], pos=[2, 4], cex=0.8)
+# Two short lines of statistics, written in one call; p values go through fmtp()
+stat_lines = [
+    f&quot;Between-trial variation: Q({res.k - 1}) = {res.QE:.2f}, p = {mf.fmtp(res.QEp, digits=3)[0]}, I2 = {res.I2:.0f}%, tau2 = {res.tau2:.4f}&quot;,
+    f&quot;Pooled effect: z = {float(res.zval[0]):.2f}, p = {mf.fmtp(float(res.pval[0]), digits=3)[0]}&quot;]
+tr.text([-1.4, -1.4], [-1.9, -2.5], stat_lines, pos=4, cex=0.8)
+fig, ax = render(tr, figsize=(9, 5.5))
+fig.set_size_inches(9, 5.5)
+restyle(ax, tr, cex=0.85)
+fig.savefig(&quot;forest_bmj_Python.png&quot;, dpi=150)
+plt.close(fig)</code></pre></div><div class="tabpanel p-r"><pre><code># Forest plot laid out like a journal figure: count columns, risk difference with 95% CI, weights, direction hints, statistics lines
+library(metafor)
+
+# Invented data: eight small trials of a made-up treatment (events and group sizes in each arm)
+dat &lt;- data.frame(
+  trial = paste(&quot;Trial&quot;, LETTERS[1:8]),
+  year  = c(2011, 2013, 2014, 2015, 2016, 2018, 2019, 2020),
+  ai  = c(12,  8, 30,  9, 18, 22,  6, 14), n1i = c(120,  60, 310, 45, 150, 260,  80, 200),
+  ci  = c(21, 11, 41,  4, 29, 24, 21, 15), n2i = c(118,  62, 305, 44, 152, 255,  79, 198))
+
+# Risk difference (treatment minus control) and its sampling variance, one per trial
+dat &lt;- escalc(measure = &quot;RD&quot;, ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = dat, slab = paste0(trial, &quot;, &quot;, year))
+
+# DerSimonian-Laird random-effects model
+res &lt;- rma(yi, vi, data = dat, method = &quot;DL&quot;)
+
+k &lt;- nrow(dat)
+png(&quot;forest_bmj_R.png&quot;, width = 9, height = 5.5, units = &quot;in&quot;, res = 150)
+forest(res, xlim = c(-1.4, 1.0), alim = c(-0.4, 0.3), at = seq(-0.4, 0.3, 0.1), ylim = c(-4.5, k + 3),
+       ilab = cbind(paste0(dat$ai, &quot;/&quot;, dat$n1i), paste0(dat$ci, &quot;/&quot;, dat$n2i)), ilab.xpos = c(-1.02, -0.77),
+       ilab.lab = c(&quot;Treated&quot;, &quot;Control&quot;), header = c(&quot;Trial&quot;, &quot;Risk difference [95% CI]&quot;),
+       showweights = TRUE, mlab = &quot;Pooled (DL)&quot;, xlab = &quot;&quot;, cex = 0.85, pch = 15, refline = 0, digits = c(2, 1))
+# Direction hints under the axis: negative values mean fewer events with treatment
+text(c(-0.05, 0.05), -3.4, c(&quot;fewer events with treatment&quot;, &quot;fewer events with control&quot;), pos = c(2, 4), cex = 0.8)
+# Two short lines of statistics, written in one call; p values go through fmtp()
+stat_lines &lt;- c(
+  sprintf(&quot;Between-trial variation: Q(%d) = %.2f, p = %s, I2 = %.0f%%, tau2 = %.4f&quot;, res$k - 1, res$QE, fmtp(res$QEp, digits = 3), res$I2, res$tau2),
+  sprintf(&quot;Pooled effect: z = %.2f, p = %s&quot;, res$zval, fmtp(res$pval, digits = 3)))
+text(rep(-1.4, 2), c(-1.9, -2.5), stat_lines, pos = 4, cex = 0.8)
+dev.off()
+fmtp(res$pval, digits = 3)</code></pre></div></div><p><strong>Second figure</strong></p>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-forest-plot-bmj-2" id="tabs-plots-forest-plot-bmj-2-py" checked><label for="tabs-plots-forest-plot-bmj-2-py">Python</label><input type="radio" class="t-r" name="tabs-plots-forest-plot-bmj-2" id="tabs-plots-forest-plot-bmj-2-r"><label for="tabs-plots-forest-plot-bmj-2-r">R</label><div class="tabpanel p-py"><pre><code># Second figure: the prediction interval drawn as a distribution, from a custom predictive distribution; uses dat and res from above
+# Custom predictive distribution: evenly spaced quantiles of a logistic distribution whose
+# mean and standard deviation match the model&#x27;s prediction distribution (tau2 + se^2)
+p = (np.arange(1, 2001) - 0.5) / 2000   # same as R&#x27;s ppoints(2000)
+draws = float(res.beta[0]) + np.sqrt(3) / np.pi * np.sqrt(res.tau2 + res.se[0] ** 2) * np.log(p / (1 - p))
+r2 = mf.forest(res, addpred=True, predstyle=&quot;dist&quot;, preddist=draws, predlim=(-0.3, 0.2),
+               xlim=(-0.7, 0.5), alim=(-0.4, 0.3), at=[-0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3], header=True, mlab=&quot;Pooled (DL)&quot;,
+               xlab=&quot;Risk difference&quot;, cex=0.85, digits=2, draw=False)
+fig, ax = render(r2[&quot;trace&quot;], figsize=(9, 5.5))
+fig.set_size_inches(9, 5.5)
+restyle(ax, r2[&quot;trace&quot;], cex=0.85)
+fig.savefig(&quot;forest_bmj_dist_Python.png&quot;, dpi=150)
+plt.close(fig)
+pr = mf.predict(res)
+# Does forest() take the fonts argument? Compare the drawing instructions with and without it.
+try:
+    same = mf.forest(res, fonts=&quot;serif&quot;, draw=False)[&quot;trace&quot;].to_json() == mf.forest(res, draw=False)[&quot;trace&quot;].to_json()
+    fonts_status = &quot;accepted, drawing unchanged&quot; if same else &quot;accepted, drawing changed&quot;
+except Exception as e:
+    fonts_status = &quot;error: &quot; + str(e)
+print(&quot;fonts:&quot;, fonts_status)</code></pre></div><div class="tabpanel p-r"><pre><code># Second figure: the prediction interval drawn as a distribution, from a custom predictive distribution; uses dat and res from above
+# Custom predictive distribution: evenly spaced quantiles of a logistic distribution whose
+# mean and standard deviation match the model&#x27;s prediction distribution (tau2 + se^2)
+p &lt;- ppoints(2000)
+draws &lt;- as.numeric(res$beta) + sqrt(3) / pi * sqrt(res$tau2 + res$se^2) * log(p / (1 - p))
+png(&quot;forest_bmj_dist_R.png&quot;, width = 9, height = 5.5, units = &quot;in&quot;, res = 150)
+forest(res, addpred = TRUE, predstyle = &quot;dist&quot;, preddist = draws, predlim = c(-0.3, 0.2),
+       xlim = c(-0.7, 0.5), alim = c(-0.4, 0.3), at = seq(-0.4, 0.3, 0.1), header = TRUE, mlab = &quot;Pooled (DL)&quot;,
+       xlab = &quot;Risk difference&quot;, cex = 0.85, digits = 2)
+dev.off()
+pr &lt;- predict(res)
+# Does forest() take the fonts argument? (R: yes)
+pdf(NULL)   # draw on a throwaway device
+fonts_status &lt;- tryCatch({ forest(res, fonts = c(&quot;serif&quot;, &quot;sans&quot;)); &quot;accepted&quot; }, error = function(e) paste(&quot;error:&quot;, conditionMessage(e)))
+invisible(dev.off())
+cat(&quot;fonts:&quot;, fonts_status, &quot;\n&quot;)</code></pre></div></div><p>The first three snippets run on their own from a clone of the repository (see Getting started); the second-figure snippets continue from them. In Python, <code class="docutils literal notranslate"><span class="pre">textstyle.py</span></code> (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does
+not do that by itself. The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">bmj.R</span></code>, <code class="docutils literal notranslate"><span class="pre">bmj.py</span></code>) run these snippets and additionally write the numbers to a results file.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="the-figures">
+<h3>The figures<a class="headerlink" href="#the-figures" title="Link to this heading">¶</a></h3>
+<p>Python:</p>
+<p><img alt="Forest plot in journal style, drawn in Python" src="../../_images/forest_bmj_Python.png" /></p>
+<p>R:</p>
+<p><img alt="Forest plot in journal style, drawn in R" src="../../_images/forest_bmj_R.png" /></p>
+<p>The second figure, with the prediction interval drawn as a distribution (from <code class="docutils literal notranslate"><span class="pre">preddist</span></code>, limited to -0.3 to 0.2 by <code class="docutils literal notranslate"><span class="pre">predlim</span></code>):</p>
+<p>Python:</p>
+<p><img alt="Prediction interval as a distribution, drawn in Python" src="../../_images/forest_bmj_dist_Python.png" /></p>
+<p>R:</p>
+<p><img alt="Prediction interval as a distribution, drawn in R" src="../../_images/forest_bmj_dist_R.png" /></p>
+</section>
+<section id="numbers-behind-the-figure">
+<h3>Numbers behind the figure<a class="headerlink" href="#numbers-behind-the-figure" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Effect sizes (risk difference)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of trials</p></td>
+<td><p>8</p></td>
+<td><p>8</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the risk differences</p></td>
+<td><p>-0.327485</p></td>
+<td><p>-0.327485</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the sampling variances</p></td>
+<td><p>0.0187356</p></td>
+<td><p>0.0187356</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trial A: risk difference</p></td>
+<td><p>-0.0779661</p></td>
+<td><p>-0.0779661</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Trial A: sampling variance</p></td>
+<td><p>0.00198978</p></td>
+<td><p>0.00198978</p></td>
+<td><p>4.8e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trial H: risk difference</p></td>
+<td><p>-0.00575758</p></td>
+<td><p>-0.00575758</p></td>
+<td><p>2.6e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Trial H: sampling variance</p></td>
+<td><p>0.000679128</p></td>
+<td><p>0.000679128</p></td>
+<td><p>1.1e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Random-effects model (DerSimonian-Laird)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled risk difference</p></td>
+<td><p>-0.0400059</p></td>
+<td><p>-0.0400059</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0201836</p></td>
+<td><p>0.0201836</p></td>
+<td><p>5.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>-1.9821</p></td>
+<td><p>-1.9821</p></td>
+<td><p>4.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.0474676</p></td>
+<td><p>0.0474676</p></td>
+<td><p>1.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>-0.079565</p></td>
+<td><p>-0.079565</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>-0.000446861</p></td>
+<td><p>-0.000446861</p></td>
+<td><p>7.4e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.00156319</p></td>
+<td><p>0.00156319</p></td>
+<td><p>2.2e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent)</p></td>
+<td><p>53.4941</p></td>
+<td><p>53.4941</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>H^2</p></td>
+<td><p>2.15026</p></td>
+<td><p>2.15026</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q statistic (7 df)</p></td>
+<td><p>15.0518</p></td>
+<td><p>15.0518</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value of the Q test</p></td>
+<td><p>0.0353405</p></td>
+<td><p>0.0353405</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight of Trial A (percent)</p></td>
+<td><p>11.4658</p></td>
+<td><p>11.4658</p></td>
+<td><p>4.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Weight of Trial B (percent)</p></td>
+<td><p>6.97202</p></td>
+<td><p>6.97202</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight of Trial C (percent)</p></td>
+<td><p>18.2955</p></td>
+<td><p>18.2955</p></td>
+<td><p>3.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Weight of Trial D (percent)</p></td>
+<td><p>5.82213</p></td>
+<td><p>5.82213</p></td>
+<td><p>2.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight of Trial E (percent)</p></td>
+<td><p>12.409</p></td>
+<td><p>12.409</p></td>
+<td><p>3.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Weight of Trial F (percent)</p></td>
+<td><p>18.5555</p></td>
+<td><p>18.5555</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight of Trial G (percent)</p></td>
+<td><p>8.31249</p></td>
+<td><p>8.31249</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Weight of Trial H (percent)</p></td>
+<td><p>18.1676</p></td>
+<td><p>18.1676</p></td>
+<td><p>4.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the weights</p></td>
+<td><p>100</p></td>
+<td><p>100</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval lower limit</p></td>
+<td><p>-0.127011</p></td>
+<td><p>-0.127011</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval upper limit</p></td>
+<td><p>0.046999</p></td>
+<td><p>0.046999</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<p>The p values written on the figure by <code class="docutils literal notranslate"><span class="pre">fmtp</span></code> are the same text in R and Python: yes (pooled-effect test “0.047”, Q test “0.035”).</p>
+</section>
+</section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<p>The tables above set the R 5.3-4 value beside the Python value for 29 quantities. Nothing on this page is random (the data are typed in and the custom predictive distribution is a fixed set of quantiles), so a re-run gives the same numbers; we re-ran R and Python from scratch to confirm that. The largest absolute difference from R in any of them is 4.6e-14;
+no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder
+and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>. The two figures were compared by eye: the layout, the numbers in the columns and the text lines are the same;
+fonts, line weights and the spacing around the axis differ a little. In the second figure the shaded density and the interval printed beside it agree in both; only the header text of the right-hand column differs (R prints “Risk Difference [95% CI]”, Python prints “Estimate [95% CI]”).</p>
+</section>
+<section id="how-to-read-it">
+<h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Effect.</strong> The pooled risk difference is -0.040 (95% interval -0.080 to -0.000), about 4 fewer events per 100 people with treatment; the interval only just excludes zero (p = 0.047), so this is a weak result.</p></li>
+<li><p><strong>Heterogeneity.</strong> Q = 15.05 on 7 degrees of freedom (p = 0.035) and I^2 = 53 percent. Trial D leans the other way and Trial G is far to the left, which is why the random-effects interval is wider than a fixed-effect one would be.
+With only eight small trials, the estimate of tau^2 (0.0016) is itself uncertain.</p></li>
+<li><p><strong>Weights.</strong> With random effects the weights are closer to equal than the sample sizes are. The three heaviest trials are Trial C (18.3 percent), Trial F (18.6 percent), Trial H (18.2 percent), each with a bit under a fifth of the total; the lightest, Trial D, has 5.8 percent.</p></li>
+<li><p><strong>Axis range.</strong> <code class="docutils literal notranslate"><span class="pre">alim</span></code> limits the part of the axis that is drawn. When an interval reaches beyond it, <code class="docutils literal notranslate"><span class="pre">forest</span></code> ends the line with an arrow. We set <code class="docutils literal notranslate"><span class="pre">alim</span></code> to -0.4 to 0.3 so that every interval is shown in full.
+When the outcome is a ratio, plot on the log scale and use <code class="docutils literal notranslate"><span class="pre">atransf</span> <span class="pre">=</span> <span class="pre">exp</span></code>, as in a standard forest plot.</p></li>
+<li><p><strong>The favours labels</strong> are ordinary text placed in plot coordinates (x = -0.05 and 0.05 on the risk-difference scale), not part of the axis. They do not move when you change the axis range, so move them too.</p></li>
+<li><p><strong>Square symbols.</strong> <code class="docutils literal notranslate"><span class="pre">pch</span> <span class="pre">=</span> <span class="pre">15</span></code> draws squares sized by weight, as many journals expect.</p></li>
+</ul>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Fonts.</strong> What we measured: in R, <code class="docutils literal notranslate"><span class="pre">forest(res,</span> <span class="pre">fonts</span> <span class="pre">=</span> <span class="pre">c(&quot;serif&quot;,</span> <span class="pre">&quot;sans&quot;))</span></code> is accepted. In Python, <code class="docutils literal notranslate"><span class="pre">forest(...,</span> <span class="pre">fonts=&quot;serif&quot;)</span></code> is accepted, drawing unchanged (no error, but the argument has no effect). So only R can set fonts for parts of the plot. The Python figure above uses a small helper for bold headers.</p></li>
+<li><p><strong>Prediction-interval display.</strong> <code class="docutils literal notranslate"><span class="pre">predstyle</span> <span class="pre">=</span> <span class="pre">&quot;dist&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">predlim</span></code> and <code class="docutils literal notranslate"><span class="pre">preddist</span></code> all ran in Python (second figure above) and give the same interval as R (-0.1270 to 0.0470). We did not test <code class="docutils literal notranslate"><span class="pre">predlim</span></code> together with a transformation of the axis (<code class="docutils literal notranslate"><span class="pre">transf</span></code>), because risk differences are not transformed; check that combination on your own data before relying on it outside R.</p></li>
+<li><p><strong>Typography.</strong> The shape of arrow heads, the fonts and the exact spacing differ between the R and Python figures, because the Python figure is drawn by replaying R’s drawing instructions with matplotlib.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “Forest Plot in BMJ Style” page of the <code>metafor</code> project wiki (https://www.metafor-project.org/doku.php/plots:forest_plot_bmj); see the original for the R version.
+That page recreates a forest plot from a journal article using real published data; this page uses invented data of our own and our own layout.
+The code, text, data and figures on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="contour-enhanced-funnel-plot-2.html"><span class="pn-label">previous</span><span class="pn-title">Figures checked against R: Contour-enhanced funnel plot with precision on the vertical axis</span></a><a class="pn-next" href="forest-plot-orchard-style.html"><span class="pn-label">next</span><span class="pn-title">Figures checked against R: Forest plot in orchard style</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Figures checked against R: Forest plot in the style of a journal figure</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#the-figures">The figures</a></li>
+<li><a class="reference internal" href="#numbers-behind-the-figure">Numbers behind the figure</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#how-to-read-it">How to read it</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

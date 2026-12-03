@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight estimators of the between-study variance in the random-effects model - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/viechtbauer2005.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007b.html">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crede2010.html">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location-scale.html">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="eight-estimators-of-the-between-study-variance-in-the-random-effects-model">
+<h1>Eight estimators of the between-study variance in the random-effects model<a class="headerlink" href="#eight-estimators-of-the-between-study-variance-in-the-random-effects-model" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Eight estimators of the between-study variance in the random-effects model</p><p>R version of this analysis: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2005">the <code>metafor</code> project page</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 47 values, largest difference 1.8e-14. <a class="reference internal" href="../r-check/analyses/viechtbauer2005.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>In a random-effects meta-analysis each study estimates its own true effect, and the true effects vary around an overall mean with
+variance tau2 (the between-study variance). The size of tau2 is the main thing that distinguishes a random-effects analysis from an
+equal-effects one: it enters the weights of every study, so the choice of estimator for tau2 changes the pooled estimate, its standard
+error and the confidence interval. Several estimators are in common use. Viechtbauer (2005, Journal of Educational and Behavioral
+Statistics) compared the main ones for bias and efficiency; this page does not repeat that comparison, which needs a simulation study, but
+shows how to compute the estimators in <code>metafor</code> and what they give on two small data sets.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rma</span></code> selects the estimator with the <code class="docutils literal notranslate"><span class="pre">method</span></code> argument. This page uses <code class="docutils literal notranslate"><span class="pre">HS</span></code> (Hunter-Schmidt), <code class="docutils literal notranslate"><span class="pre">HE</span></code> (Hedges), <code class="docutils literal notranslate"><span class="pre">DL</span></code> (DerSimonian-Laird), <code class="docutils literal notranslate"><span class="pre">ML</span></code>
+(maximum likelihood), <code class="docutils literal notranslate"><span class="pre">REML</span></code> (restricted maximum likelihood), <code class="docutils literal notranslate"><span class="pre">EB</span></code> (empirical Bayes) and <code class="docutils literal notranslate"><span class="pre">SJ</span></code> (Sidik-Jonkman), and adds <code class="docutils literal notranslate"><span class="pre">PM</span></code> (Paule-Mandel).
+HS, HE, DL and SJ are non-iterative formulas; ML, REML, EB and PM are found by an iterative search. Every estimate is truncated at zero when the
+raw value would be negative.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Type in the effect sizes <code class="docutils literal notranslate"><span class="pre">yi</span></code> and the sampling variances <code class="docutils literal notranslate"><span class="pre">vi</span></code> of the two data sets.</p></li>
+<li><p>Fit the random-effects model once per estimator by changing only <code class="docutils literal notranslate"><span class="pre">method</span></code>.</p></li>
+<li><p>Collect tau2, the pooled mean and its standard error for each fit.</p></li>
+<li><p>Compute HS, HE and DL directly from their formulas and compare them with <code class="docutils literal notranslate"><span class="pre">rma</span></code>.</p></li>
+<li><p>Draw a forest plot of data set A.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Eight between-study variance estimators on two small made-up data sets</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Data set A: 12 studies with clear heterogeneity (invented effect sizes and sampling variances)</span>
+<span class="n">yiA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.31</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.58</span><span class="p">,</span> <span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.19</span><span class="p">,</span> <span class="mf">0.71</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.52</span><span class="p">])</span>
+<span class="n">viA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.045</span><span class="p">,</span> <span class="mf">0.032</span><span class="p">,</span> <span class="mf">0.060</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.071</span><span class="p">,</span> <span class="mf">0.040</span><span class="p">,</span> <span class="mf">0.018</span><span class="p">,</span> <span class="mf">0.085</span><span class="p">,</span> <span class="mf">0.022</span><span class="p">,</span> <span class="mf">0.050</span><span class="p">,</span> <span class="mf">0.030</span><span class="p">,</span> <span class="mf">0.065</span><span class="p">])</span>
+<span class="c1"># Data set B: 8 studies with mild heterogeneity</span>
+<span class="n">yiB</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">])</span>
+<span class="n">viB</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.030</span><span class="p">,</span> <span class="mf">0.040</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.050</span><span class="p">,</span> <span class="mf">0.035</span><span class="p">,</span> <span class="mf">0.045</span><span class="p">,</span> <span class="mf">0.020</span><span class="p">,</span> <span class="mf">0.040</span><span class="p">])</span>
+
+<span class="n">methods</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HS"</span><span class="p">,</span> <span class="s2">"HE"</span><span class="p">,</span> <span class="s2">"DL"</span><span class="p">,</span> <span class="s2">"ML"</span><span class="p">,</span> <span class="s2">"REML"</span><span class="p">,</span> <span class="s2">"EB"</span><span class="p">,</span> <span class="s2">"SJ"</span><span class="p">,</span> <span class="s2">"PM"</span><span class="p">]</span>
+<span class="n">fitA</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">yiA</span><span class="p">,</span> <span class="n">viA</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">}</span>
+<span class="n">fitB</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">yiB</span><span class="p">,</span> <span class="n">viB</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">}</span>
+
+<span class="c1"># tau^2 and the pooled mean under each estimator</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">fits</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">fitA</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">fitB</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fits</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">tau2</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">se</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+<span class="c1"># Equal-effects model and Cochran's Q for reference</span>
+<span class="n">ee</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">yiA</span><span class="p">,</span> <span class="n">viA</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ee</span><span class="o">.</span><span class="n">QE</span><span class="p">,</span> <span class="n">ee</span><span class="o">.</span><span class="n">QEp</span><span class="p">)</span>
+
+<span class="c1"># Three of the estimators written out by hand for data set A (wi = 1/vi, k studies)</span>
+<span class="n">wi</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">viA</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">yiA</span><span class="p">)</span>
+<span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span> <span class="o">*</span> <span class="p">(</span><span class="n">yiA</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span> <span class="o">*</span> <span class="n">yiA</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">hand</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">HS</span><span class="o">=</span><span class="p">(</span><span class="n">Q</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">),</span>                                   <span class="c1"># Hunter-Schmidt</span>
+            <span class="n">HE</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">yiA</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">viA</span><span class="p">),</span>                     <span class="c1"># Hedges: variance of the estimates minus mean sampling variance</span>
+            <span class="n">DL</span><span class="o">=</span><span class="p">(</span><span class="n">Q</span> <span class="o">-</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">)))</span>   <span class="c1"># DerSimonian-Laird</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">m</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">hand</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+
+<span class="c1"># Forest plot of data set A under the REML model</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">))</span>
+<span class="n">mf</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span><span class="n">fitA</span><span class="p">[</span><span class="s2">"REML"</span><span class="p">],</span> <span class="n">xlab</span><span class="o">=</span><span class="s2">"Effect size"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"forest-Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A
+HS 0.026180698665265643 0.1716316166237839 0.0741134307913241
+HE 0.047903787878787865 0.1837129961149088 0.08607900555077688
+DL 0.03253961049161891 0.17578700956181365 0.077848182610224
+ML 0.024082204294504698 0.17011468455974554 0.07282778575376633
+REML 0.03261459201951233 0.17583242637288207 0.07789090460583684
+EB 0.041980339852152646 0.18095432043131837 0.08302031595289242
+SJ 0.05799997959600222 0.18774881342021393 0.09102103967095741
+PM 0.04197943106787106 0.1809538713580035 0.08301983651880118
+B
+HS 0.03999583080385755 0.22304583046396642 0.09642512090628876
+HE 0.05420357142857143 0.22306895400959476 0.10535312422285058
+DL 0.05109790990416323 0.22305528016904763 0.10347100830906561
+ML 0.03978526821481114 0.22304652470697606 0.09628618072626019
+REML 0.05072899482657614 0.22305388749343552 0.10324503825950207
+EB 0.052253229888384496 0.22305997690692617 0.10417533689452578
+SJ 0.06061909930235456 0.2231056433603037 0.10913365545792246
+PM 0.05226238553566503 0.22306001607309706 0.10418089854722838
+20.658379907245518 0.03708807182409856
+{'HS': 0.026180698665265643, 'HE': 0.04790378787878787, 'DL': 0.032539610491618916}
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="figures">
+<h3>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h3>
+<p>Forest plot of data set A from the REML fit, drawn by the <code class="docutils literal notranslate"><span class="pre">forest</span></code> function.</p>
+<p><img alt="Python forest plot" src="../_images/forest-Python.png" /></p>
+<p>The R version of this analysis, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2005">the <code>metafor</code> project page</a>.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>On data set A, tau2 runs from 0.0241 (ML) to 0.0580 (SJ); on data set B from 0.0398 (ML) to 0.0606 (SJ). ML does not correct for estimating the mean, so it gives a smaller tau2 than REML on both data sets here (0.0241 against 0.0326 on A). The difference matters most when k is small. The pooled mean moves little (0.170 to 0.188 on data set A) because the weights stay nearly proportional; the standard error moves more, since it grows with tau2. HS, HE and DL are simple enough to write out, and the formulas reproduce <code class="docutils literal notranslate"><span class="pre">rma</span></code> to within 0 (after truncating at zero). This is a useful check when you doubt what a function does.</p>
+<p>Wolfgang Viechtbauer’s own explanation: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2005">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="rothman2008.html"><span class="pn-label">previous</span><span class="pn-title">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a><a class="pn-next" href="viechtbauer2007a.html"><span class="pn-label">next</span><span class="pn-title">Confidence intervals for the between-study variance</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Eight estimators of the between-study variance in the random-effects model</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#figures">Figures</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

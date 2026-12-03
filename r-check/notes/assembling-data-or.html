@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Assembling data for a meta-analysis of odds ratios - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/notes/assembling-data-or.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-assembling-data-for-a-meta-analysis-of-odds-ratios">
+<h1>Numbers checked against R: Assembling data for a meta-analysis of odds ratios<a class="headerlink" href="#numbers-checked-against-r-assembling-data-for-a-meta-analysis-of-odds-ratios" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Assembling data for a meta-analysis of odds ratios</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/assembling-data-or.html"><span class="std std-doc">Assembling data for a meta-analysis of odds ratios</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../notes/assembling-data-or.html"><span class="std std-doc">Back to the lesson: Assembling data for a meta-analysis of odds ratios</span></a></p>
+<p class="count-line" data-n="21" data-big="2.0e-13" data-bad="0"><strong>Values listed on this page: 21</strong> (Python beside R, in the tables below). Largest difference 2.0e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Assembling log odds ratios from two kinds of reports: 2x2 counts and a published OR with its 95% CI</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.bcg</span><span class="w">                                   </span><span class="c1"># 13 trials, counts tpos, tneg, cpos, cneg</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">slab</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">author</span><span class="p">,</span><span class="w"> </span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">year</span><span class="p">)</span>
+
+<span class="c1"># Pretend trials 3, 6 and 10 are known only through a published OR and 95% CI (rounded to 2 decimals)</span>
+<span class="n">only_or</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">trial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">or</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.25</span><span class="p">,</span><span class="w"> </span><span class="m">0.38</span><span class="p">,</span><span class="w"> </span><span class="m">0.25</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">lb</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.07</span><span class="p">,</span><span class="w"> </span><span class="m">0.32</span><span class="p">,</span><span class="w"> </span><span class="m">0.14</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">ub</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.91</span><span class="p">,</span><span class="w"> </span><span class="m">0.47</span><span class="p">,</span><span class="w"> </span><span class="m">0.42</span><span class="p">))</span>
+
+<span class="c1"># Part 1: trials with counts -&gt; log odds ratio and sampling variance</span>
+<span class="n">dat1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tpos</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tneg</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cpos</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cneg</span><span class="p">,</span>
+<span class="w">               </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">[</span><span class="o">!</span><span class="n">dat</span><span class="o">$</span><span class="n">trial</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="n">only_or</span><span class="o">$</span><span class="n">trial</span><span class="p">,</span><span class="w"> </span><span class="p">])</span>
+
+<span class="c1"># Part 2: trials with OR and CI -&gt; log odds ratio and variance (Wald-type conversion on the log scale)</span>
+<span class="n">dat2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">conv.wald</span><span class="p">(</span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">or</span><span class="p">,</span><span class="w"> </span><span class="n">ci.lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ci.ub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ub</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">only_or</span><span class="p">,</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log</span><span class="p">)</span>
+
+<span class="c1"># Combine and fit the random-effects model</span>
+<span class="n">yi</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">dat1</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">dat2</span><span class="o">$</span><span class="n">yi</span><span class="p">)</span>
+<span class="n">vi</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">dat1</span><span class="o">$</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">dat2</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span>
+<span class="n">slab</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">dat1</span><span class="o">$</span><span class="n">slab</span><span class="p">,</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">slab</span><span class="p">[</span><span class="nf">match</span><span class="p">(</span><span class="n">only_or</span><span class="o">$</span><span class="n">trial</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">trial</span><span class="p">)],</span><span class="w"> </span><span class="s">" (OR, CI)"</span><span class="p">))</span>
+<span class="n">res</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">,</span><span class="w"> </span><span class="n">slab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slab</span><span class="p">)</span>
+<span class="n">res</span>
+
+<span class="c1"># Pooled odds ratio and prediction interval on the odds ratio scale</span>
+<span class="nf">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">)</span>
+
+<span class="c1"># Reference: the same model when all 13 trials are entered from their counts</span>
+<span class="n">res_full</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tpos</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tneg</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cpos</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cneg</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">res</span><span class="o">$</span><span class="n">beta</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="o">$</span><span class="n">tau2</span><span class="p">);</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">res_full</span><span class="o">$</span><span class="n">beta</span><span class="p">,</span><span class="w"> </span><span class="n">res_full</span><span class="o">$</span><span class="n">tau2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="converted-trials-or-and-ci-to-log-or">
+<h3>Converted trials (OR and CI to log OR)<a class="headerlink" href="#converted-trials-or-and-ci-to-log-or" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Converted trials (OR and CI to log OR)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Log odds ratio, trial 3</p></td>
+<td><p>-1.38629</p></td>
+<td><p>-1.38629</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance, trial 3</p></td>
+<td><p>0.428155</p></td>
+<td><p>0.428155</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log odds ratio, trial 6</p></td>
+<td><p>-0.967584</p></td>
+<td><p>-0.967584</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance, trial 6</p></td>
+<td><p>0.00961694</p></td>
+<td><p>0.00961694</p></td>
+<td><p>3.5e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log odds ratio, trial 10</p></td>
+<td><p>-1.38629</p></td>
+<td><p>-1.38629</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance, trial 10</p></td>
+<td><p>0.0785476</p></td>
+<td><p>0.0785476</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="random-effects-model-on-the-assembled-data-reml">
+<h3>Random-effects model on the assembled data (REML)<a class="headerlink" href="#random-effects-model-on-the-assembled-data-reml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Random-effects model on the assembled data (REML)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log odds ratio</p></td>
+<td><p>-0.744546</p></td>
+<td><p>-0.744546</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.185685</p></td>
+<td><p>0.185685</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>-1.10848</p></td>
+<td><p>-1.10848</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>-0.380609</p></td>
+<td><p>-0.380609</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2</p></td>
+<td><p>0.336135</p></td>
+<td><p>0.336135</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I2 (percent)</p></td>
+<td><p>92.0744</p></td>
+<td><p>92.0744</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic</p></td>
+<td><p>164.19</p></td>
+<td><p>164.19</p></td>
+<td><p>2.0e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="back-transformed-to-the-odds-ratio-scale">
+<h3>Back-transformed to the odds ratio scale<a class="headerlink" href="#back-transformed-to-the-odds-ratio-scale" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Back-transformed to the odds ratio scale</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled odds ratio</p></td>
+<td><p>0.47495</p></td>
+<td><p>0.47495</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI lower</p></td>
+<td><p>0.33006</p></td>
+<td><p>0.33006</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI upper</p></td>
+<td><p>0.683445</p></td>
+<td><p>0.683445</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval lower</p></td>
+<td><p>0.14403</p></td>
+<td><p>0.14403</p></td>
+<td><p>1.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval upper</p></td>
+<td><p>1.56618</p></td>
+<td><p>1.56618</p></td>
+<td><p>5.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reference-all-13-trials-entered-from-counts">
+<h3>Reference: all 13 trials entered from counts<a class="headerlink" href="#reference-all-13-trials-entered-from-counts" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Reference: all 13 trials entered from counts</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log odds ratio</p></td>
+<td><p>-0.745178</p></td>
+<td><p>-0.745178</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.186028</p></td>
+<td><p>0.186028</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2</p></td>
+<td><p>0.337772</p></td>
+<td><p>0.337772</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="Forest plot from R" src="../../_images/forest-r3.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p>The tables above set the R 5.3-4 value beside the Python value for 21 quantities. The largest absolute difference from R in any of them is 4.5e-13 (Random-effects model on the assembled data (REML)); no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="../examples/rma-reml-confint-predict-bcg.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Random-effects meta-analysis with REML, tau^2 confidence interval and back-transformed prediction</span></a><a class="pn-next" href="assembling-data-smd.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Assembling data for a meta-analysis of standardized mean differences</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Assembling data for a meta-analysis of odds ratios</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#converted-trials-or-and-ci-to-log-or">Converted trials (OR and CI to log OR)</a></li>
+<li><a class="reference internal" href="#random-effects-model-on-the-assembled-data-reml">Random-effects model on the assembled data (REML)</a></li>
+<li><a class="reference internal" href="#back-transformed-to-the-odds-ratio-scale">Back-transformed to the odds ratio scale</a></li>
+<li><a class="reference internal" href="#reference-all-13-trials-entered-from-counts">Reference: all 13 trials entered from counts</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

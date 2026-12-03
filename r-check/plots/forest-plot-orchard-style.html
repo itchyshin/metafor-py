@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures checked against R: Forest plot in orchard style - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/plots/forest-plot-orchard-style.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="figures-checked-against-r-forest-plot-in-orchard-style">
+<h1>Figures checked against R: Forest plot in orchard style<a class="headerlink" href="#figures-checked-against-r-forest-plot-in-orchard-style" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Forest plot in orchard style</p><p><a class="reference internal" href="../../plots/forest-plot-orchard-style.html"><span class="std std-doc">Back to the lesson: Forest plot in orchard style</span></a></p>
+<p class="count-line" data-n="52" data-big="4.2e-10" data-bad="0"><strong>Values listed on this page: 52</strong> (Python beside R, in the tables below). Largest difference 4.2e-10; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:forest_plot_orchard_style">the <code>metafor</code> project page</a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A forest plot with one row per effect size becomes unreadable when a meta-analysis has hundreds or thousands of them. A common alternative shows only the pooled estimate for each level of a
+categorical moderator. The orchard plot (Nakagawa et al., 2021) keeps the individual effect sizes visible as well: they are drawn as scattered points, without their own intervals, and the pooled estimate with its
+confidence interval and prediction interval is laid on top of them. The picture then shows, for each group, both the typical effect and how widely the individual results scatter around it.</p>
+<p>This page builds such a plot from <code class="docutils literal notranslate"><span class="pre">forest()</span></code> and a few low-level drawing calls. The data are correlations between the body size of mating partners (<code class="docutils literal notranslate"><span class="pre">dat.moura2021</span></code>, a data set that is a list in R; the table of
+correlations is the component <code class="docutils literal notranslate"><span class="pre">dat</span></code>). The full table has 1828 correlations from 457 studies. To keep the example quick we use five subphyla, each limited to its first 100 correlations (Teleostei has only 69), which gives
+469 correlations from 115 studies. The correlations are transformed with Fisher’s z, and a multilevel model with a separate variance for every subphylum, both between studies and within studies, is fitted with <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> using <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;DIAG&quot;</span></code>.
+The pooled estimate, confidence interval and prediction interval of each subphylum then come from <code class="docutils literal notranslate"><span class="pre">predict()</span></code> with the matching variance levels (<code class="docutils literal notranslate"><span class="pre">tau2.levels</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma2.levels</span></code>) and are converted back to correlations.
+The page runs in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>. Data: the R package metadat, as shipped with <code>metafor</code> for Python and read with <code class="docutils literal notranslate"><span class="pre">load_dataset</span></code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load the table of correlations and compute Fisher’s z and its sampling variance with <code class="docutils literal notranslate"><span class="pre">escalc(measure</span> <span class="pre">=</span> <span class="pre">&quot;ZCOR&quot;)</span></code>.</p></li>
+<li><p>Keep five subphyla and the first 100 correlations of each.</p></li>
+<li><p>Fit the multilevel model with no intercept and subphylum as the moderator, so each coefficient is a group mean, and with <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">subphylum</span> <span class="pre">|</span> <span class="pre">study</span></code> and <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">subphylum</span> <span class="pre">|</span> <span class="pre">esid</span></code> as random terms, each with a diagonal structure (one variance per group).</p></li>
+<li><p>Predict the group means with their own variance levels, back-transformed with <code class="docutils literal notranslate"><span class="pre">tanh</span></code> (R: <code class="docutils literal notranslate"><span class="pre">transf.ztor</span></code>).</p></li>
+<li><p>Draw the points with <code class="docutils literal notranslate"><span class="pre">forest()</span></code>: one vertical position per point (its group row plus a fixed offset), no labels, and intervals made invisible by giving <code class="docutils literal notranslate"><span class="pre">colci</span></code> a fully transparent colour (an 8-digit hex colour whose last two digits are <code class="docutils literal notranslate"><span class="pre">00</span></code>); the points themselves get a semi-transparent colour in the same way (<code class="docutils literal notranslate"><span class="pre">8C</span></code>, about 55% opaque). Then add the group labels, the separating lines, the prediction interval (thin), the confidence interval (thick) and the pooled estimate (circle) with <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">abline</span></code>, <code class="docutils literal notranslate"><span class="pre">segments</span></code> and <code class="docutils literal notranslate"><span class="pre">points</span></code>.</p></li>
+<li><p>Compare all numbers with R.</p></li>
+</ol>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-forest-plot-orchard-style-1" id="tabs-plots-forest-plot-orchard-style-1-py" checked><label for="tabs-plots-forest-plot-orchard-style-1-py">Python</label><input type="radio" class="t-r" name="tabs-plots-forest-plot-orchard-style-1" id="tabs-plots-forest-plot-orchard-style-1-r"><label for="tabs-plots-forest-plot-orchard-style-1-r">R</label><div class="tabpanel p-py"><pre><code># Orchard-style forest plot: every correlation as a point, pooled estimate with CI and prediction interval for each group
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+import metafor as mf
+from metafor.plot_render import render
+from textstyle import restyle   # small helper: bold headers and tick-label size, which the renderer leaves out
+
+# Correlations between body size of mating partners, many per study (list data set: the table is the element &quot;dat&quot;)
+dat = mf.load_dataset(&quot;dat.moura2021&quot;)[&quot;dat&quot;]
+dat = dat.rename(columns={&quot;study.id&quot;: &quot;study&quot;, &quot;effect.size.id&quot;: &quot;esid&quot;})
+dat = pd.DataFrame(mf.escalc(measure=&quot;ZCOR&quot;, ri=dat[&quot;ri&quot;], ni=dat[&quot;ni&quot;], data=dat).to_dict())   # Fisher z transformation and sampling variance
+
+# To keep the example quick, use five subphyla and the first 100 correlations of each (ordered by effect size id; a smaller group keeps all it has)
+lv = [&quot;Amphibia&quot;, &quot;Aves&quot;, &quot;Insecta&quot;, &quot;Mammalia&quot;, &quot;Teleostei&quot;]
+dat = dat[dat[&quot;subphylum&quot;].isin(lv)].sort_values([&quot;subphylum&quot;, &quot;esid&quot;])
+dat = pd.concat([dat[dat[&quot;subphylum&quot;] == l].head(100) for l in lv]).reset_index(drop=True)
+dat[&quot;subphylum&quot;] = pd.Categorical(dat[&quot;subphylum&quot;], categories=lv)
+p = len(lv)
+
+# Multilevel model with a separate variance for each subphylum at both levels (between and within studies)
+fit = mf.rma_mv(dat[&quot;yi&quot;], dat[&quot;vi&quot;], mods=&quot;~ 0 + subphylum&quot;, random=[&quot;~ subphylum | study&quot;, &quot;~ subphylum | esid&quot;],
+                struct=&quot;DIAG&quot;, data=dat)
+
+# One pooled estimate per subphylum, with its own variances, back-transformed to correlations
+pred = mf.predict(fit, newmods=np.eye(p), tau2_levels=lv, gamma2_levels=lv, transf=np.tanh)
+
+# Vertical position of each point: its group row (the first subphylum at the top) plus a fixed offset (no random numbers, so all languages agree)
+row0 = p - dat[&quot;subphylum&quot;].cat.codes.to_numpy()
+jit = (((np.arange(len(dat)) + 1) * 0.7548777) % 1 - 0.5) * 0.7
+dat[&quot;rowj&quot;] = row0 + jit
+cols = [&quot;#0072B2&quot;, &quot;#D55E00&quot;, &quot;#009E73&quot;, &quot;#CC79A7&quot;, &quot;#E69F00&quot;]
+rws = np.arange(p, 0, -1)                    # row of each group, in the order of lv
+
+# Points are drawn with forest() but their intervals are made fully transparent (8-digit hex colours: red, green, blue, alpha)
+r = mf.forest(np.asarray(dat[&quot;yi&quot;]), np.asarray(dat[&quot;vi&quot;]), rows=np.asarray(dat[&quot;rowj&quot;]), slab=np.nan, annotate=False, header=&quot;Subphylum&quot;,
+              xlim=(-1.5, 1.2), ylim=(0.4, p + 2.5), cex=1, pch=19,
+              col=[cols[p - i] + &quot;8C&quot; for i in row0], colci=&quot;#FFFFFF00&quot;,
+              transf=np.tanh, digits=1, xlab=&quot;Correlation&quot;, draw=False)
+tr = r[&quot;trace&quot;]
+x0, x1 = -1.5, 1.2
+tr.text(x0, list(rws), lv, pos=4)
+tr.abline(h=np.arange(0, p + 1) + 0.5, col=&quot;gray70&quot;, lwd=0.5)
+tr.segments(pred[&quot;pi_lb&quot;], rws, pred[&quot;pi_ub&quot;], rws, lwd=1)
+tr.segments(pred[&quot;ci_lb&quot;], rws, pred[&quot;ci_ub&quot;], rws, lwd=3)
+tr.points(pred[&quot;pred&quot;], rws, pch=21, bg=cols, cex=1.5)
+tr.text(x1, p + 1.5, &quot;k&quot;, pos=2, font=2)
+tr.text(x1, list(rws), [str(int((dat[&quot;subphylum&quot;] == l).sum())) for l in lv], pos=2, cex=0.8)
+fig, ax = render(tr, figsize=(8, 5.5))
+fig.set_size_inches(8, 5.5)
+restyle(ax, tr, cex=1)
+ax.set_xlabel(&quot;Correlation&quot;)   # the renderer does not draw the x axis title of forest(), so it is added here
+fig.savefig(&quot;forest_orchard_Python.png&quot;, dpi=150)
+plt.close(fig)</code></pre></div><div class="tabpanel p-r"><pre><code># Orchard-style forest plot: every correlation as a point, pooled estimate with CI and prediction interval for each group
+library(metafor)
+
+# Correlations between body size of mating partners, many per study (list data set: the table is the component &#x27;dat&#x27;)
+dat &lt;- dat.moura2021$dat
+dat &lt;- escalc(measure = &quot;ZCOR&quot;, ri = ri, ni = ni, data = dat)       # Fisher z transformation and sampling variance
+names(dat)[names(dat) == &quot;study.id&quot;] &lt;- &quot;study&quot;
+names(dat)[names(dat) == &quot;effect.size.id&quot;] &lt;- &quot;esid&quot;
+
+# To keep the example quick, use five subphyla and the first 100 correlations of each (ordered by effect size id; a smaller group keeps all it has)
+lv  &lt;- c(&quot;Amphibia&quot;, &quot;Aves&quot;, &quot;Insecta&quot;, &quot;Mammalia&quot;, &quot;Teleostei&quot;)
+dat &lt;- dat[order(dat$subphylum, dat$esid), ]
+dat &lt;- do.call(rbind, lapply(lv, function(l) head(dat[dat$subphylum == l, ], 100)))
+dat$subphylum &lt;- factor(dat$subphylum, levels = lv)
+p &lt;- length(lv)
+
+# Multilevel model with a separate variance for each subphylum at both levels (between and within studies)
+fit &lt;- rma.mv(yi, vi, mods = ~ 0 + subphylum, random = list(~ subphylum | study, ~ subphylum | esid),
+              struct = &quot;DIAG&quot;, data = dat)
+
+# One pooled estimate per subphylum, with its own variances, back-transformed to correlations
+pred &lt;- predict(fit, newmods = diag(p), tau2.levels = lv, gamma2.levels = lv, transf = transf.ztor)
+
+# Vertical position of each point: its group row (the first subphylum at the top) plus a fixed offset (no random numbers, so all languages agree)
+row0 &lt;- p + 1 - as.numeric(dat$subphylum)
+jit  &lt;- ((seq_len(nrow(dat)) * 0.7548777) %% 1 - 0.5) * 0.7
+dat$rowj &lt;- row0 + jit
+cols &lt;- c(&quot;#0072B2&quot;, &quot;#D55E00&quot;, &quot;#009E73&quot;, &quot;#CC79A7&quot;, &quot;#E69F00&quot;)
+rws  &lt;- p:1                                  # row of each group, in the order of lv
+
+# Points are drawn with forest() but their intervals are made fully transparent (8-digit hex colours: red, green, blue, alpha)
+png(&quot;forest_orchard_R.png&quot;, width = 8, height = 5.5, units = &quot;in&quot;, res = 150)
+sav &lt;- forest(dat$yi, dat$vi, rows = dat$rowj, slab = NA, annotate = FALSE, header = &quot;Subphylum&quot;,
+              xlim = c(-1.5, 1.2), ylim = c(0.4, p + 2.5), cex = 1, pch = 19,
+              col = paste0(cols, &quot;8C&quot;)[p + 1 - row0], colci = &quot;#FFFFFF00&quot;,
+              transf = transf.ztor, digits = 1, xlab = &quot;Correlation&quot;)
+text(sav$xlim[1], rws, lv, pos = 4)
+abline(h = 0:p + 0.5, col = &quot;gray70&quot;, lwd = 0.5)
+segments(pred$pi.lb, rws, pred$pi.ub, rws, lwd = 1)
+segments(pred$ci.lb, rws, pred$ci.ub, rws, lwd = 3)
+points(pred$pred, rws, pch = 21, bg = cols, cex = 1.5)
+text(sav$xlim[2], p + 1.5, &quot;k&quot;, pos = 2, font = 2)
+text(sav$xlim[2], rws, as.integer(table(dat$subphylum)), pos = 2, cex = 0.8)
+dev.off()</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). In Python, <code class="docutils literal notranslate"><span class="pre">textstyle.py</span></code> (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself. The Python snippet also sets the x axis title (<code class="docutils literal notranslate"><span class="pre">Correlation</span></code>) with one extra line, because the renderer does not draw it.
+The first subphylum is drawn at the top. The vertical offsets use a fixed sequence rather than random numbers so that R and Python draw the same positions.
+The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">orchard.R</span></code>, <code class="docutils literal notranslate"><span class="pre">orchard.py</span></code>) run these snippets and additionally write the numbers to a results file.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="the-figures">
+<h3>The figures<a class="headerlink" href="#the-figures" title="Link to this heading">¶</a></h3>
+<p>Python:</p>
+<p><img alt="Orchard-style forest plot drawn in Python" src="../../_images/forest_orchard_Python.png" /></p>
+<p>R:</p>
+<p><img alt="Orchard-style forest plot drawn in R" src="../../_images/forest_orchard_R.png" /></p>
+</section>
+<section id="numbers-behind-the-figure">
+<h3>Numbers behind the figure<a class="headerlink" href="#numbers-behind-the-figure" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data after the Fisher z transformation</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of correlations</p></td>
+<td><p>469</p></td>
+<td><p>469</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of model coefficients</p></td>
+<td><p>5</p></td>
+<td><p>5</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of studies</p></td>
+<td><p>115</p></td>
+<td><p>115</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the z values</p></td>
+<td><p>119.958</p></td>
+<td><p>119.958</p></td>
+<td><p>5.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the sampling variances</p></td>
+<td><p>32.1758</p></td>
+<td><p>32.1758</p></td>
+<td><p>7.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the vertical plot positions</p></td>
+<td><p>1468.54</p></td>
+<td><p>1468.54</p></td>
+<td><p>1.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pooled Fisher z by subphylum</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Amphibia: estimate</p></td>
+<td><p>0.300773</p></td>
+<td><p>0.300773</p></td>
+<td><p>7.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aves: estimate</p></td>
+<td><p>0.136514</p></td>
+<td><p>0.136514</p></td>
+<td><p>5.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Insecta: estimate</p></td>
+<td><p>0.233003</p></td>
+<td><p>0.233003</p></td>
+<td><p>1.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mammalia: estimate</p></td>
+<td><p>0.200723</p></td>
+<td><p>0.200723</p></td>
+<td><p>5.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Teleostei: estimate</p></td>
+<td><p>0.616803</p></td>
+<td><p>0.616803</p></td>
+<td><p>4.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Amphibia: standard error</p></td>
+<td><p>0.0439267</p></td>
+<td><p>0.0439267</p></td>
+<td><p>8.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Aves: standard error</p></td>
+<td><p>0.031844</p></td>
+<td><p>0.031844</p></td>
+<td><p>4.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Insecta: standard error</p></td>
+<td><p>0.0489856</p></td>
+<td><p>0.0489856</p></td>
+<td><p>9.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mammalia: standard error</p></td>
+<td><p>0.0187137</p></td>
+<td><p>0.0187137</p></td>
+<td><p>2.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Teleostei: standard error</p></td>
+<td><p>0.06045</p></td>
+<td><p>0.06045</p></td>
+<td><p>2.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variance components (Fisher z scale)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Amphibia: variance between studies</p></td>
+<td><p>0.017918</p></td>
+<td><p>0.017918</p></td>
+<td><p>1.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aves: variance between studies</p></td>
+<td><p>0.00425273</p></td>
+<td><p>0.00425273</p></td>
+<td><p>7.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Insecta: variance between studies</p></td>
+<td><p>0.0196434</p></td>
+<td><p>0.0196434</p></td>
+<td><p>1.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mammalia: variance between studies</p></td>
+<td><p>0.00540453</p></td>
+<td><p>0.00540453</p></td>
+<td><p>4.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Teleostei: variance between studies</p></td>
+<td><p>0.0610685</p></td>
+<td><p>0.0610685</p></td>
+<td><p>4.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Amphibia: variance within studies</p></td>
+<td><p>0.00953402</p></td>
+<td><p>0.00953402</p></td>
+<td><p>5.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Aves: variance within studies</p></td>
+<td><p>0.0126899</p></td>
+<td><p>0.0126899</p></td>
+<td><p>7.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Insecta: variance within studies</p></td>
+<td><p>0.00382272</p></td>
+<td><p>0.00382272</p></td>
+<td><p>5.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mammalia: variance within studies</p></td>
+<td><p>0.00594589</p></td>
+<td><p>0.00594589</p></td>
+<td><p>3.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Teleostei: variance within studies</p></td>
+<td><p>0.0631523</p></td>
+<td><p>0.0631523</p></td>
+<td><p>7.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Restricted log-likelihood</p></td>
+<td><p>-5.8329</p></td>
+<td><p>-5.8329</p></td>
+<td><p>9.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pooled correlation with intervals (back-transformed)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Amphibia: estimate</p></td>
+<td><p>0.292019</p></td>
+<td><p>0.292019</p></td>
+<td><p>6.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Amphibia: CI lower</p></td>
+<td><p>0.21144</p></td>
+<td><p>0.21144</p></td>
+<td><p>8.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Amphibia: CI upper</p></td>
+<td><p>0.368657</p></td>
+<td><p>0.368657</p></td>
+<td><p>2.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Amphibia: PI lower</p></td>
+<td><p>-0.0351717</p></td>
+<td><p>-0.0351717</p></td>
+<td><p>8.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Amphibia: PI upper</p></td>
+<td><p>0.56267</p></td>
+<td><p>0.56267</p></td>
+<td><p>7.0e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aves: estimate</p></td>
+<td><p>0.135672</p></td>
+<td><p>0.135672</p></td>
+<td><p>5.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Aves: CI lower</p></td>
+<td><p>0.0739657</p></td>
+<td><p>0.0739657</p></td>
+<td><p>6.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aves: CI upper</p></td>
+<td><p>0.196344</p></td>
+<td><p>0.196344</p></td>
+<td><p>4.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Aves: PI lower</p></td>
+<td><p>-0.125461</p></td>
+<td><p>-0.125461</p></td>
+<td><p>5.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aves: PI upper</p></td>
+<td><p>0.379225</p></td>
+<td><p>0.379225</p></td>
+<td><p>3.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Insecta: estimate</p></td>
+<td><p>0.228876</p></td>
+<td><p>0.228876</p></td>
+<td><p>1.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Insecta: CI lower</p></td>
+<td><p>0.136143</p></td>
+<td><p>0.136143</p></td>
+<td><p>4.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Insecta: CI upper</p></td>
+<td><p>0.317634</p></td>
+<td><p>0.317634</p></td>
+<td><p>2.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Insecta: PI lower</p></td>
+<td><p>-0.0820294</p></td>
+<td><p>-0.0820294</p></td>
+<td><p>2.9e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Insecta: PI upper</p></td>
+<td><p>0.499185</p></td>
+<td><p>0.499185</p></td>
+<td><p>4.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mammalia: estimate</p></td>
+<td><p>0.19807</p></td>
+<td><p>0.19807</p></td>
+<td><p>5.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mammalia: CI lower</p></td>
+<td><p>0.162589</p></td>
+<td><p>0.162589</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mammalia: CI upper</p></td>
+<td><p>0.23304</p></td>
+<td><p>0.23304</p></td>
+<td><p>9.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mammalia: PI lower</p></td>
+<td><p>-0.0112845</p></td>
+<td><p>-0.0112845</p></td>
+<td><p>4.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mammalia: PI upper</p></td>
+<td><p>0.390789</p></td>
+<td><p>0.390789</p></td>
+<td><p>9.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Teleostei: estimate</p></td>
+<td><p>0.548898</p></td>
+<td><p>0.548898</p></td>
+<td><p>3.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Teleostei: CI lower</p></td>
+<td><p>0.460798</p></td>
+<td><p>0.460798</p></td>
+<td><p>3.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Teleostei: CI upper</p></td>
+<td><p>0.626287</p></td>
+<td><p>0.626287</p></td>
+<td><p>2.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Teleostei: PI lower</p></td>
+<td><p>-0.0838747</p></td>
+<td><p>-0.0838747</p></td>
+<td><p>3.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Teleostei: PI upper</p></td>
+<td><p>0.866206</p></td>
+<td><p>0.866206</p></td>
+<td><p>7.9e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<p>The tables above set the R 5.3-4 value beside the Python value for 52 quantities. The largest absolute difference from R in any of them is 1.1e-09;
+no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder
+and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>. The variance components come from a numerical optimiser; the largest difference from R in any of the ten is 2.1e-10.
+The two figures were compared by eye: the point positions, the pooled estimates and the intervals agree. Both R and Python accept 8-digit hex colours (red, green, blue, alpha), so the points are semi-transparent in both figures; we viewed both. Two small differences remain: R prints the axis ticks as -1.0, -0.5, 0.0 and so on (it follows <code class="docutils literal notranslate"><span class="pre">digits</span> <span class="pre">=</span> <span class="pre">1</span></code>), while Python prints -1, -0.5, 0, 0.5, 1; and the x axis title in Python is added by hand, as described above. The jitter is deterministic, so the figures can be reproduced exactly.</p>
+</section>
+<section id="how-to-read-it">
+<h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Reading one row.</strong> Each coloured dot is one correlation. The circle is the pooled correlation of the group, the thick line its 95% confidence interval, and the thin line the 95% prediction interval, which also contains the between-study
+and within-study variance of that group, so it says where a new correlation from that group would be expected to fall.</p></li>
+<li><p><strong>Which group differs.</strong> Teleostei has the highest pooled correlation (0.55) and Aves the lowest (0.14). The confidence interval of Aves runs from 0.07 to 0.20.</p></li>
+<li><p><strong>Why the prediction intervals differ in width.</strong> The model lets the variances differ by group. The prediction interval is widest for Teleostei (0.95 wide) and narrowest for Mammalia (0.40). With one common variance for all groups, the prediction intervals would differ only through the standard errors of the group means.</p></li>
+<li><p><strong>Between and within studies.</strong> The variance between studies ranges from 0.004 to 0.061 across the groups and the variance within studies from 0.004 to 0.063 (Fisher z scale). The within-study variance of Teleostei is the largest.
+With only 115 studies in the subset, treat these as rough numbers.</p></li>
+<li><p><strong>Not a result about the full data.</strong> This is a subset chosen for speed, not a sample: it keeps the first correlations of each group in id order. Do not read the group means as findings about assortative mating.</p></li>
+<li><p><strong>The vertical jitter</strong> carries no information; it only spreads points that share a row. Here it is a fixed pattern. <code class="docutils literal notranslate"><span class="pre">forest()</span></code> still draws each symbol with a size that grows with the precision of the correlation, so imprecise correlations appear smaller.</p></li>
+</ul>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Full data set.</strong> The model on all 1828 correlations (11 subphyla, 457 studies, 22 variance components) was not used for the figure. We did run it once in each of R and Python on this machine, with <code class="docutils literal notranslate"><span class="pre">sparse</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> and one run each (single timings, so only a rough guide): R took 92 seconds and Python 267 seconds. R without <code class="docutils literal notranslate"><span class="pre">sparse</span></code> took 361 seconds. Both gave the same 22 variance components to four decimals. Python accepts <code class="docutils literal notranslate"><span class="pre">sparse</span></code> but we did not check whether it uses it internally, so do not read the timings as a comparison of sparse algebra. The subset above keeps every call quick. The phylogenetic tree that comes with the data set is not used on this page.</p></li>
+<li><p><strong>Transparent colours.</strong> These work in both languages: 8-digit hex colours such as <code class="docutils literal notranslate"><span class="pre">#0072B28C</span></code> produced semi-transparent points in R and Python (we ran each one). R’s <code class="docutils literal notranslate"><span class="pre">adjustcolor()</span></code> is not needed.</p></li>
+<li><p><strong>Fonts and axis title.</strong> Bold text in Python needs the helper mentioned above, and so does the axis title (a one-line addition).</p></li>
+<li><p><strong>The orchaRd package.</strong> R’s <code class="docutils literal notranslate"><span class="pre">orchaRd</span></code> package draws orchard plots directly; there is no counterpart in Python here, so the plot is assembled by hand in both languages.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “Forest Plot in Orchard Style” page of the <code>metafor</code> project wiki (https://www.metafor-project.org/doku.php/plots:forest_plot_orchard_style); see the original for the R version.
+The orchard plot is from Nakagawa, Lagisz, O’Dea, Rutkowska, Yang, Noble and Senior (2021), Research Synthesis Methods, 12(1), 4-12, doi 10.1002/jrsm.1424. The data are from the meta-analysis of
+Rios Moura, Oliveira Gonzaga, Silva Pinto, Vasconcellos-Neto and Requena (2021), Ecology Letters, 24(5), 1089-1102, doi 10.1111/ele.13690. The code, text and figures on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="forest-plot-bmj.html"><span class="pn-label">previous</span><span class="pn-title">Figures checked against R: Forest plot in the style of a journal figure</span></a><a class="pn-next" href="forest-plot-revman.html"><span class="pn-label">next</span><span class="pn-title">Figures checked against R: Forest plot in a RevMan-like layout</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Figures checked against R: Forest plot in orchard style</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#the-figures">The figures</a></li>
+<li><a class="reference internal" href="#numbers-behind-the-figure">Numbers behind the figure</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#how-to-read-it">How to read it</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

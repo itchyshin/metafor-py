@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures checked against R: Profile likelihood plots for multilevel models - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/plots/profile-likelihood-multilevel.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="figures-checked-against-r-profile-likelihood-plots-for-multilevel-models">
+<h1>Figures checked against R: Profile likelihood plots for multilevel models<a class="headerlink" href="#figures-checked-against-r-profile-likelihood-plots-for-multilevel-models" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Profile likelihood plots for multilevel models</p><p><a class="reference internal" href="../../plots/profile-likelihood-multilevel.html"><span class="std std-doc">Back to the lesson: Profile likelihood plots for multilevel models</span></a></p>
+<p class="count-line" data-n="99" data-big="3.1e-08" data-bad="0"><strong>Values listed on this page: 99</strong> (Python beside R, in the tables below). Largest difference 3.1e-08; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A profile likelihood plot shows how the log-likelihood of a model changes as one variance component is moved away from its estimate while everything else is re-estimated. The curve says how well
+the data pin down that component: a sharp peak means the component is well determined, a flat or one-sided curve means it is not. The points where the curve falls below the maximum by half the
+95% chi-square quantile (the cut-off line, 1.92 log-likelihood units) are the limits of the profile likelihood confidence interval, which is what <code class="docutils literal notranslate"><span class="pre">confint</span></code> reports for a variance component.</p>
+<p>The single-component case is shown for a random-effects model (<code class="docutils literal notranslate"><span class="pre">rma</span></code>) on the page “Profile likelihood plots” and for the three-level model on the Konstantopoulos (2011) page. This page covers
+what those pages do not: a model with <strong>several</strong> variance components profiled in one call, drawn as one figure with one panel per component, and a multivariate model where the components are variances
+(<code class="docutils literal notranslate"><span class="pre">tau2</span></code>) and a correlation (<code class="docutils literal notranslate"><span class="pre">rho</span></code>) of an unstructured covariance matrix. The two models:</p>
+<ul class="simple">
+<li><p>the three-level model of the <code class="docutils literal notranslate"><span class="pre">dat.konstantopoulos2011</span></code> data set (56 effect sizes from schools nested in 11 districts), <code class="docutils literal notranslate"><span class="pre">random</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">district/school</span></code>, with two variance components (<code class="docutils literal notranslate"><span class="pre">sigma2</span></code>);</p></li>
+<li><p>the multivariate model of the <code class="docutils literal notranslate"><span class="pre">dat.berkey1998</span></code> data set (5 trials, 10 rows, two outcomes per trial, attachment loss AL and probing depth PD, with a known sampling covariance matrix), <code class="docutils literal notranslate"><span class="pre">random</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">outcome</span> <span class="pre">|</span> <span class="pre">trial</span></code>
+with <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code>, fitted by ML, with two variances and one correlation.</p></li>
+</ul>
+<p>The same steps run in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python. The data are read with <code class="docutils literal notranslate"><span class="pre">load_dataset</span></code>, which reads the copy of the data set that ships with <code>metafor</code> for Python; no rows are printed here.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Fit the three-level model with <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code>.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">profile</span></code> without naming a component: every variance component is profiled, and the result holds one profile per component. Draw them with <code class="docutils literal notranslate"><span class="pre">plot</span></code>, with <code class="docutils literal notranslate"><span class="pre">cline</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> for the cut-off line.</p></li>
+<li><p>Get the confidence interval of each component with <code class="docutils literal notranslate"><span class="pre">confint</span></code> and check that it is where the profile crosses the cut-off line.</p></li>
+<li><p>Fit the multivariate model, profile its three components in one call, and draw them.</p></li>
+<li><p>Profile one component alone (the correlation) over a chosen range with <code class="docutils literal notranslate"><span class="pre">xlim</span></code> and <code class="docutils literal notranslate"><span class="pre">steps</span></code>.</p></li>
+<li><p>Compare the numbers behind the curves with R.</p></li>
+</ol>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-profile-likelihood-multilevel-1" id="tabs-plots-profile-likelihood-multilevel-1-py" checked><label for="tabs-plots-profile-likelihood-multilevel-1-py">Python</label><input type="radio" class="t-r" name="tabs-plots-profile-likelihood-multilevel-1" id="tabs-plots-profile-likelihood-multilevel-1-r"><label for="tabs-plots-profile-likelihood-multilevel-1-r">R</label><div class="tabpanel p-py"><pre><code># Profile likelihood plots for multilevel models: schools in districts, and two outcomes per trial
+import numpy as np
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+import metafor as mf
+
+# Part 1: three-level model (56 effect sizes, schools nested in 11 districts)
+dat = mf.load_dataset(&quot;dat.konstantopoulos2011&quot;)
+res = mf.rma_mv(dat[&quot;yi&quot;], dat[&quot;vi&quot;], random=&quot;~ 1 | district/school&quot;, data=dat)
+print(res)
+
+# With no component named, profile() profiles every variance component: here the district and the school variance
+sav = mf.profile(res, progbar=False, plot=False)
+p1 = mf.plot_profile(sav, cline=True)       # cline=True adds the cut-off line used for a profile likelihood confidence interval
+p1[&quot;fig&quot;].set_size_inches(9, 7); p1[&quot;fig&quot;].savefig(&quot;profile_three_level_Python.png&quot;, dpi=200, bbox_inches=&quot;tight&quot;); plt.close(p1[&quot;fig&quot;])
+
+# The confidence interval of each variance component is where the profile crosses that cut-off line
+ci1 = mf.confint(res, sigma2=1)
+ci2 = mf.confint(res, sigma2=2)
+print(ci1); print(ci2)
+
+# Part 2: two outcomes per trial (Berkey et al.), unstructured covariance matrix of the random effects
+datb = mf.load_dataset(&quot;dat.berkey1998&quot;)
+blocks = [np.array(datb.loc[datb[&quot;trial&quot;] == t, [&quot;v1i&quot;, &quot;v2i&quot;]]) for t in datb[&quot;trial&quot;].unique()]
+V = mf.bldiag(*blocks)
+resb = mf.rma_mv(datb[&quot;yi&quot;], V, mods=&quot;~ 0 + outcome&quot;, random=&quot;~ outcome | trial&quot;, struct=&quot;UN&quot;, data=datb, method=&quot;ML&quot;)
+print(resb)
+
+# Three components: the two variances (tau2) and the correlation (rho) of the random effects
+savb = mf.profile(resb, progbar=False, plot=False)
+p2 = mf.plot_profile(savb, cline=True)
+p2[&quot;fig&quot;].set_size_inches(9, 10); p2[&quot;fig&quot;].savefig(&quot;profile_multivariate_Python.png&quot;, dpi=200, bbox_inches=&quot;tight&quot;); plt.close(p2[&quot;fig&quot;])
+
+# Profile one component alone, here the correlation, over a chosen range
+sav_rho = mf.profile(resb, rho=1, xlim=(-0.5, 0.99), steps=15, progbar=False, plot=False)
+p3 = mf.plot_profile(sav_rho, xlim=(-0.5, 0.99), cline=True)   # the same xlim as in the R call
+p3[&quot;fig&quot;].set_size_inches(6, 4.5); p3[&quot;fig&quot;].savefig(&quot;profile_rho_Python.png&quot;, dpi=200, bbox_inches=&quot;tight&quot;); plt.close(p3[&quot;fig&quot;])
+
+# Confidence intervals of the three components of the multivariate model
+ciT1 = mf.confint(resb, tau2=1)
+ciT2 = mf.confint(resb, tau2=2)
+ciR = mf.confint(resb, rho=1)
+print(ciT1); print(ciT2); print(ciR)
+
+# The package&#x27;s panels are plain; a tidier version of the same profiles, drawn with matplotlib from the profile object
+def tidy(sav, labels, file, width):
+    parts = sav[&quot;parts&quot;]
+    fig, axes = plt.subplots(1, len(parts), figsize=(width, 4.2))
+    for ax, part, lab in zip(axes, parts, labels):
+        key = next(k for k in (&quot;sigma2&quot;, &quot;tau2&quot;, &quot;rho&quot;) if k in part)
+        ax.plot(part[key], part[&quot;ll&quot;], &quot;o-&quot;, color=&quot;black&quot;, ms=4, lw=1)
+        ax.axvline(part[&quot;vc&quot;], ls=&quot;:&quot;, color=&quot;gray&quot;)                                   # the estimate
+        ax.axhline(part[&quot;maxll&quot;], ls=&quot;:&quot;, color=&quot;gray&quot;)                                # the maximum
+        ax.axhline(part[&quot;maxll&quot;] - 3.841458820694124 / 2, ls=&quot;:&quot;, color=&quot;gray&quot;)        # cut-off of the 95% interval
+        ax.set(xlabel=lab, ylabel=&quot;Log-likelihood&quot;); ax.spines[[&quot;top&quot;, &quot;right&quot;]].set_visible(False)
+    fig.tight_layout(); fig.savefig(file, dpi=200); plt.close(fig)
+
+tidy(sav, [&quot;district variance&quot;, &quot;school variance&quot;], &quot;profile_three_level_tidy_Python.png&quot;, 9)
+tidy(savb, [&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;], &quot;profile_multivariate_tidy_Python.png&quot;, 12)</code></pre></div><div class="tabpanel p-r"><pre><code># Profile likelihood plots for multilevel models: schools in districts, and two outcomes per trial
+library(metafor)
+
+# Part 1: three-level model (56 effect sizes, schools nested in 11 districts)
+dat &lt;- dat.konstantopoulos2011
+res &lt;- rma.mv(yi, vi, random = ~ 1 | district/school, data = dat)
+res
+
+# With no component named, profile() profiles every variance component: here the district and the school variance
+sav &lt;- profile(res, progbar = FALSE, plot = FALSE)
+png(&quot;profile_three_level_R.png&quot;, width = 9, height = 4.5, units = &quot;in&quot;, res = 200)
+par(mfrow = c(1, 2))
+plot(sav, cline = TRUE)           # cline = TRUE adds the cut-off line used for a profile likelihood confidence interval
+dev.off()
+
+# The confidence interval of each variance component is where the profile crosses that cut-off line
+ci1 &lt;- confint(res, sigma2 = 1)
+ci2 &lt;- confint(res, sigma2 = 2)
+ci1; ci2
+
+# Part 2: two outcomes per trial (Berkey et al.), unstructured covariance matrix of the random effects
+datb &lt;- dat.berkey1998
+V &lt;- bldiag(lapply(split(datb[, c(&quot;v1i&quot;, &quot;v2i&quot;)], datb$trial), as.matrix))
+resb &lt;- rma.mv(yi, V, mods = ~ 0 + outcome, random = ~ outcome | trial, struct = &quot;UN&quot;, data = datb, method = &quot;ML&quot;)
+resb
+
+# Three components: the two variances (tau2) and the correlation (rho) of the random effects
+savb &lt;- profile(resb, progbar = FALSE, plot = FALSE)
+png(&quot;profile_multivariate_R.png&quot;, width = 12, height = 4.5, units = &quot;in&quot;, res = 200)
+par(mfrow = c(1, 3))
+plot(savb, cline = TRUE)
+dev.off()
+
+# Profile one component alone, here the correlation, over a chosen range
+sav_rho &lt;- profile(resb, rho = 1, xlim = c(-0.5, 0.99), steps = 15, progbar = FALSE, plot = FALSE)
+png(&quot;profile_rho_R.png&quot;, width = 6, height = 4.5, units = &quot;in&quot;, res = 200)
+plot(sav_rho, xlim = c(-0.5, 0.99), cline = TRUE)
+dev.off()
+
+# Confidence intervals of the three components of the multivariate model
+ciT1 &lt;- confint(resb, tau2 = 1)
+ciT2 &lt;- confint(resb, tau2 = 2)
+ciR &lt;- confint(resb, rho = 1)
+ciT1; ciT2; ciR
+
+# The same profiles drawn tidily with base graphics, from the profile object
+tidy &lt;- function(sav, labels, file, width) {
+  png(file, width = width, height = 4.2, units = &quot;in&quot;, res = 200)
+  par(mfrow = c(1, length(labels)), mar = c(4.2, 4.2, 1, 1))
+  for (i in seq_along(labels)) {
+    part &lt;- sav[[i]]
+    plot(part[[1]], part$ll, type = &quot;b&quot;, pch = 19, cex = 0.7, xlab = labels[i], ylab = &quot;Log-likelihood&quot;, bty = &quot;l&quot;)
+    abline(v = part$vc, lty = 3, col = &quot;gray50&quot;); abline(h = c(part$maxll, part$maxll - qchisq(0.95, 1) / 2), lty = 3, col = &quot;gray50&quot;)
+  }
+  dev.off()
+}
+tidy(sav, c(&quot;district variance&quot;, &quot;school variance&quot;), &quot;profile_three_level_tidy_R.png&quot;, 9)
+tidy(savb, c(&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;), &quot;profile_multivariate_tidy_R.png&quot;, 12)</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.py</span></code>) run these snippets and
+additionally write the numbers to a results file. In Python the plot function is <code class="docutils literal notranslate"><span class="pre">mf.plot_profile(profile_object)</span></code> (R calls <code class="docutils literal notranslate"><span class="pre">plot</span></code> on the profile object); it
+returns the recorded drawing, and the figure is a matplotlib figure.</p>
+</section>
+<section id="figures">
+<h2>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h2>
+<p>All variance components of the three-level model in one call (R, Python). The dotted horizontal lines are the maximum and the cut-off of the 95% confidence interval; the dotted vertical line is the estimate.</p>
+<p><img alt="Profiles of the two variance components, Python (package output)" src="../../_images/profile_three_level_Python.png" /></p>
+<p><img alt="Profiles of the two variance components, R" src="../../_images/profile_three_level_R.png" /></p>
+<p>The three components of the multivariate model (R, Python):</p>
+<p><img alt="Profiles of tau2 (twice) and rho, Python (package output)" src="../../_images/profile_multivariate_Python.png" /></p>
+<p><img alt="Profiles of tau2 (twice) and rho, R" src="../../_images/profile_multivariate_R.png" /></p>
+<p>The correlation alone, profiled from -0.5 to 0.99 in 15 steps (R, Python):</p>
+<p><img alt="Profile of rho over a chosen range, Python (package output)" src="../../_images/profile_rho_Python.png" /></p>
+<p><img alt="Profile of rho over a chosen range, R" src="../../_images/profile_rho_R.png" /></p>
+<p>The package figure of Python shows the right points and lines but is plain (see What each language provides). The tidier version of the same profiles below is drawn in each language from the profile
+object with that language’s own plotting code (base graphics, matplotlib), one panel per component in a row, with the component named on the axis:</p>
+<p><img alt="Tidy profiles, three-level model, Python" src="../../_images/profile_three_level_tidy_Python.png" /></p>
+<p><img alt="Tidy profiles, three-level model, R" src="../../_images/profile_three_level_tidy_R.png" /></p>
+<p><img alt="Tidy profiles, multivariate model, Python" src="../../_images/profile_multivariate_tidy_Python.png" /></p>
+<p><img alt="Tidy profiles, multivariate model, R" src="../../_images/profile_multivariate_tidy_R.png" /></p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The three-level model has a district variance of 0.0651 and a school variance of 0.0327 (R 5.3-4). The multivariate model has variances of 0.0261 (AL) and 0.0070 (PD) and a correlation of
+0.6992. The tables after this set R and Python side by side; the curves themselves are compared through their grid, their estimate and maximum, their smallest, largest, first and last values and the sum of the log-likelihoods over the grid.</p>
+<section id="three-level-model-districts-and-schools">
+<h3>Three-level model (districts and schools)<a class="headerlink" href="#three-level-model-districts-and-schools" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Three-level model (districts and schools)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of effect sizes</p></td>
+<td><p>56</p></td>
+<td><p>56</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Overall mean</p></td>
+<td><p>0.184713</p></td>
+<td><p>0.184713</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error</p></td>
+<td><p>0.0845559</p></td>
+<td><p>0.0845559</p></td>
+<td><p>1.6e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>District variance (sigma2, first)</p></td>
+<td><p>0.0650619</p></td>
+<td><p>0.0650619</p></td>
+<td><p>3.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>School variance (sigma2, second)</p></td>
+<td><p>0.0327365</p></td>
+<td><p>0.0327365</p></td>
+<td><p>9.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood</p></td>
+<td><p>-7.95872</p></td>
+<td><p>-7.95872</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="multivariate-model-two-outcomes-per-trial-ml">
+<h3>Multivariate model (two outcomes per trial, ML)<a class="headerlink" href="#multivariate-model-two-outcomes-per-trial-ml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Multivariate model (two outcomes per trial, ML)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of rows</p></td>
+<td><p>10</p></td>
+<td><p>10</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean, AL outcome</p></td>
+<td><p>-0.337938</p></td>
+<td><p>-0.337938</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean, PD outcome</p></td>
+<td><p>0.344839</p></td>
+<td><p>0.344839</p></td>
+<td><p>7.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Variance tau2, AL</p></td>
+<td><p>0.0261445</p></td>
+<td><p>0.0261445</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Variance tau2, PD</p></td>
+<td><p>0.007002</p></td>
+<td><p>0.007002</p></td>
+<td><p>7.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Correlation rho</p></td>
+<td><p>0.69923</p></td>
+<td><p>0.69923</p></td>
+<td><p>4.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood</p></td>
+<td><p>5.84066</p></td>
+<td><p>5.84066</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="confidence-intervals-and-the-cut-off-line">
+<h3>Confidence intervals and the cut-off line<a class="headerlink" href="#confidence-intervals-and-the-cut-off-line" title="Link to this heading">¶</a></h3>
+<p>The 95% limits of each component as reported by <code class="docutils literal notranslate"><span class="pre">confint</span></code>, and, for the components whose profile crosses the cut-off line inside the grid, the crossing found by interpolating the grid. The crossing is an approximation
+(the grid has 20 points), so it differs a little from the interval; it is the same approximation in both languages.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Confidence limits from confint() (profile likelihood)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>District variance, estimate</p></td>
+<td><p>0.0650619</p></td>
+<td><p>0.0650619</p></td>
+<td><p>3.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>District variance, lower limit</p></td>
+<td><p>0.0222328</p></td>
+<td><p>0.0222328</p></td>
+<td><p>1.2e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>District variance, upper limit</p></td>
+<td><p>0.207242</p></td>
+<td><p>0.207242</p></td>
+<td><p>3.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>School variance, estimate</p></td>
+<td><p>0.0327365</p></td>
+<td><p>0.0327365</p></td>
+<td><p>9.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>School variance, lower limit</p></td>
+<td><p>0.0162735</p></td>
+<td><p>0.0162735</p></td>
+<td><p>8.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>School variance, upper limit</p></td>
+<td><p>0.0628255</p></td>
+<td><p>0.0628255</p></td>
+<td><p>1.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, AL, estimate</p></td>
+<td><p>0.0261445</p></td>
+<td><p>0.0261445</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, AL, lower limit</p></td>
+<td><p>0.0082854</p></td>
+<td><p>0.0082854</p></td>
+<td><p>4.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, AL, upper limit</p></td>
+<td><p>0.132306</p></td>
+<td><p>0.132306</p></td>
+<td><p>1.5e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, PD, estimate</p></td>
+<td><p>0.007002</p></td>
+<td><p>0.007002</p></td>
+<td><p>7.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, PD, lower limit</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, PD, upper limit</p></td>
+<td><p>0.0635525</p></td>
+<td><p>0.0635525</p></td>
+<td><p>2.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rho, estimate</p></td>
+<td><p>0.69923</p></td>
+<td><p>0.69923</p></td>
+<td><p>4.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rho, lower limit</p></td>
+<td><p>-1</p></td>
+<td><p>-1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rho, upper limit</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Where the profile crosses the cut-off line (linear interpolation between grid points)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>District variance, lower crossing</p></td>
+<td><p>0.0236494</p></td>
+<td><p>0.0236494</p></td>
+<td><p>1.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>District variance, upper crossing</p></td>
+<td><p>0.20726</p></td>
+<td><p>0.20726</p></td>
+<td><p>9.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>School variance, lower crossing</p></td>
+<td><p>0.0168017</p></td>
+<td><p>0.0168017</p></td>
+<td><p>6.0e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>School variance, upper crossing</p></td>
+<td><p>0.0627849</p></td>
+<td><p>0.0627849</p></td>
+<td><p>7.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, AL, lower crossing</p></td>
+<td><p>0.00912277</p></td>
+<td><p>0.00912277</p></td>
+<td><p>1.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, PD, upper crossing</p></td>
+<td><p>0.0635585</p></td>
+<td><p>0.0635585</p></td>
+<td><p>1.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-curves">
+<h3>Profile curves<a class="headerlink" href="#profile-curves" title="Link to this heading">¶</a></h3>
+<section id="profile-district-variance-sigma2-first">
+<h4>Profile: District variance (sigma2, first)<a class="headerlink" href="#profile-district-variance-sigma2-first" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile: District variance (sigma2, first)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grid points</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid points without a fit (NA)</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First value of the grid</p></td>
+<td><p>0.0162655</p></td>
+<td><p>0.0162655</p></td>
+<td><p>7.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last value of the grid</p></td>
+<td><p>0.260248</p></td>
+<td><p>0.260248</p></td>
+<td><p>1.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate (vertical line)</p></td>
+<td><p>0.0650619</p></td>
+<td><p>0.0650619</p></td>
+<td><p>3.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
+<td><p>-7.95872</p></td>
+<td><p>-7.95872</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
+<td><p>-10.9799</p></td>
+<td><p>-10.9799</p></td>
+<td><p>1.7e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
+<td><p>-7.96123</p></td>
+<td><p>-7.96123</p></td>
+<td><p>6.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
+<td><p>-10.9799</p></td>
+<td><p>-10.9799</p></td>
+<td><p>1.7e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
+<td><p>-10.6046</p></td>
+<td><p>-10.6046</p></td>
+<td><p>1.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
+<td><p>-184.017</p></td>
+<td><p>-184.017</p></td>
+<td><p>1.3e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-school-variance-sigma2-second">
+<h4>Profile: School variance (sigma2, second)<a class="headerlink" href="#profile-school-variance-sigma2-second" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile: School variance (sigma2, second)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grid points</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid points without a fit (NA)</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First value of the grid</p></td>
+<td><p>0.00818413</p></td>
+<td><p>0.00818413</p></td>
+<td><p>2.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last value of the grid</p></td>
+<td><p>0.130946</p></td>
+<td><p>0.130946</p></td>
+<td><p>3.9e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate (vertical line)</p></td>
+<td><p>0.0327365</p></td>
+<td><p>0.0327365</p></td>
+<td><p>9.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
+<td><p>-7.95872</p></td>
+<td><p>-7.95872</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
+<td><p>-16.5278</p></td>
+<td><p>-16.5278</p></td>
+<td><p>3.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
+<td><p>-7.96528</p></td>
+<td><p>-7.96528</p></td>
+<td><p>1.0e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
+<td><p>-14.3356</p></td>
+<td><p>-14.3356</p></td>
+<td><p>2.2e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
+<td><p>-16.5278</p></td>
+<td><p>-16.5278</p></td>
+<td><p>3.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
+<td><p>-232.448</p></td>
+<td><p>-232.448</p></td>
+<td><p>3.1e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-variance-of-the-al-effects-tau2-first">
+<h4>Profile: Variance of the AL effects (tau2, first)<a class="headerlink" href="#profile-variance-of-the-al-effects-tau2-first" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile: Variance of the AL effects (tau2, first)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grid points</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid points without a fit (NA)</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First value of the grid</p></td>
+<td><p>0.00653613</p></td>
+<td><p>0.00653613</p></td>
+<td><p>7.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last value of the grid</p></td>
+<td><p>0.104578</p></td>
+<td><p>0.104578</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate (vertical line)</p></td>
+<td><p>0.0261445</p></td>
+<td><p>0.0261445</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
+<td><p>5.84066</p></td>
+<td><p>5.84066</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
+<td><p>2.86078</p></td>
+<td><p>2.86078</p></td>
+<td><p>5.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
+<td><p>5.83905</p></td>
+<td><p>5.83905</p></td>
+<td><p>9.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
+<td><p>2.86078</p></td>
+<td><p>2.86078</p></td>
+<td><p>5.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
+<td><p>4.35947</p></td>
+<td><p>4.35947</p></td>
+<td><p>2.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
+<td><p>101.088</p></td>
+<td><p>101.088</p></td>
+<td><p>1.3e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-variance-of-the-pd-effects-tau2-second">
+<h4>Profile: Variance of the PD effects (tau2, second)<a class="headerlink" href="#profile-variance-of-the-pd-effects-tau2-second" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile: Variance of the PD effects (tau2, second)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grid points</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid points without a fit (NA)</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First value of the grid</p></td>
+<td><p>0.0017505</p></td>
+<td><p>0.0017505</p></td>
+<td><p>1.9e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last value of the grid</p></td>
+<td><p>0.1</p></td>
+<td><p>0.1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate (vertical line)</p></td>
+<td><p>0.007002</p></td>
+<td><p>0.007002</p></td>
+<td><p>7.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
+<td><p>5.84066</p></td>
+<td><p>5.84066</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
+<td><p>3.07711</p></td>
+<td><p>3.07711</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
+<td><p>5.84062</p></td>
+<td><p>5.84062</p></td>
+<td><p>1.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
+<td><p>5.48354</p></td>
+<td><p>5.48354</p></td>
+<td><p>3.9e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
+<td><p>3.07711</p></td>
+<td><p>3.07711</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
+<td><p>87.6935</p></td>
+<td><p>87.6935</p></td>
+<td><p>1.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-correlation-of-the-random-effects-rho">
+<h4>Profile: Correlation of the random effects (rho)<a class="headerlink" href="#profile-correlation-of-the-random-effects-rho" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile: Correlation of the random effects (rho)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grid points</p></td>
+<td><p>20</p></td>
+<td><p>20</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid points without a fit (NA)</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First value of the grid</p></td>
+<td><p>0.19923</p></td>
+<td><p>0.19923</p></td>
+<td><p>4.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last value of the grid</p></td>
+<td><p>0.99999</p></td>
+<td><p>0.99999</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate (vertical line)</p></td>
+<td><p>0.69923</p></td>
+<td><p>0.69923</p></td>
+<td><p>4.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
+<td><p>5.84066</p></td>
+<td><p>5.84066</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
+<td><p>5.45933</p></td>
+<td><p>5.45933</p></td>
+<td><p>5.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
+<td><p>5.84057</p></td>
+<td><p>5.84057</p></td>
+<td><p>4.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
+<td><p>5.45933</p></td>
+<td><p>5.45933</p></td>
+<td><p>5.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
+<td><p>5.56281</p></td>
+<td><p>5.56281</p></td>
+<td><p>2.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the profile log-likelihoods</p></td>
+<td><p>114.134</p></td>
+<td><p>114.134</p></td>
+<td><p>2.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-correlation-over-a-chosen-range-15-steps-from-0-5-to-0-99">
+<h4>Profile: Correlation over a chosen range (15 steps from -0.5 to 0.99)<a class="headerlink" href="#profile-correlation-over-a-chosen-range-15-steps-from-0-5-to-0-99" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile: Correlation over a chosen range (15 steps from -0.5 to 0.99)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grid points</p></td>
+<td><p>15</p></td>
+<td><p>15</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grid points without a fit (NA)</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First value of the grid</p></td>
+<td><p>-0.5</p></td>
+<td><p>-0.5</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last value of the grid</p></td>
+<td><p>0.99</p></td>
+<td><p>0.99</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate (vertical line)</p></td>
+<td><p>0.69923</p></td>
+<td><p>0.69923</p></td>
+<td><p>4.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum log-likelihood (horizontal line)</p></td>
+<td><p>5.84066</p></td>
+<td><p>5.84066</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Smallest profile log-likelihood</p></td>
+<td><p>3.94604</p></td>
+<td><p>3.94604</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest profile log-likelihood</p></td>
+<td><p>5.83869</p></td>
+<td><p>5.83869</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile log-likelihood at the first grid point</p></td>
+<td><p>3.94604</p></td>
+<td><p>3.94604</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile log-likelihood at the last grid point</p></td>
+<td><p>5.57807</p></td>
+<td><p>5.57807</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<p>The corresponding limits from <code class="docutils literal notranslate"><span class="pre">confint</span></code> (0.0222 to 0.2072 for the district variance, 0.0163 to 0.0628 for the school variance) are
+where the curves in the first figure cross the lower dotted line. For the multivariate model, <code class="docutils literal notranslate"><span class="pre">confint</span></code> gives 0.0083 to 0.1323 for the AL variance, 0.0000 to 0.0636 for the PD variance
+and -1 to 1 for the correlation.</p>
+</section>
+</section>
+</section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<p>The tables compare 99 quantities. The largest absolute difference from R in any of them is 3.1e-08; none differs by more than 1e-6. The tolerance for the check column is 1e-6.
+One grid point of the correlation profile over the chosen range (15 steps from -0.5 to 0.99) needs a note: at a correlation of -0.39357 the model fit
+did not give a value in R or in Python (the grid point is <code class="docutils literal notranslate"><span class="pre">NA</span></code>). All other grid points, including the other 14 of this grid, agree. The row for the sum of the log-likelihoods is left out of that table for this reason. Every value was produced by the scripts in this folder and written to
+<code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+</section>
+<section id="what-each-language-provides">
+<h2>What each language provides<a class="headerlink" href="#what-each-language-provides" title="Link to this heading">¶</a></h2>
+<p>Profiling several components in one call, <code class="docutils literal notranslate"><span class="pre">profile(res)</span></code> with no component named, works in R and Python, as does <code class="docutils literal notranslate"><span class="pre">profile(res,</span> <span class="pre">tau2</span> <span class="pre">=</span> <span class="pre">1)</span></code>, <code class="docutils literal notranslate"><span class="pre">profile(res,</span> <span class="pre">rho</span> <span class="pre">=</span> <span class="pre">1)</span></code> and <code class="docutils literal notranslate"><span class="pre">confint</span></code> for the same components (checked by running each). An earlier
+note of ours that said the plot of a profile with several components was missing in Python is out of date. What differs is how it is drawn, and these are differences of finish, found by looking at the figures:</p>
+<ul class="simple">
+<li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">plot_profile</span></code> draws every component of a multi-component profile in one column of panels, R’s default layout (<code class="docutils literal notranslate"><span class="pre">n2mfrow</span></code>); there is no option for one row, so the page gives the Python figures a taller canvas. Each panel has its own typeset title and axis label (sigma squared with a subscript, tau squared with a subscript, rho), the points are joined by a line as in R, and the space between panels is measured from the labels so that no title touches the axis label above it.
+A profile of a single <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> component can be drawn without <code class="docutils literal notranslate"><span class="pre">xlim</span></code> (an earlier build raised <code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">'xlim'</span></code>); the page still passes <code class="docutils literal notranslate"><span class="pre">xlim</span></code> to match the R call.</p></li>
+<li><p><strong>R.</strong> <code class="docutils literal notranslate"><span class="pre">plot</span></code> on a profile of several components draws the panels in the layout set by <code class="docutils literal notranslate"><span class="pre">par(mfrow</span> <span class="pre">=</span> <span class="pre">...)</span></code> (set to one row on this page), with typeset labels.</p></li>
+</ul>
+<p>The numbers behind the plots are the same in R and Python, so the tidy figures above, drawn from the profile objects, are a way round these finishing differences until the package figures are improved.</p>
+</section>
+<section id="how-to-read-it">
+<h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>District variance.</strong> The profile peaks at 0.0651 and falls on both sides; the confidence interval is wide (0.022 to 0.207), and the curve is steeper on the left than on the right, so the data say more about how small
+the district variance can be than about how large it could be. The interval is not symmetric around the estimate, which is why profile intervals are preferred to estimate plus or minus 1.96 standard errors for variances.</p></li>
+<li><p><strong>School variance.</strong> A tighter curve and interval (0.016 to 0.063): the 56 effect sizes within 11 districts say more about the variation among schools than the 11 districts say about the variation among districts.</p></li>
+<li><p><strong>Multivariate model.</strong> The profile for the AL variance has a clear peak. The profile for the PD variance peaks near zero and its lower limit is zero: this variance is small and only bounded from above (0.064).
+The profile of the correlation is the flattest: over the whole grid from 0.2 to 1 the log-likelihood stays within 0.4 of the maximum, never reaching the cut-off, so the interval from <code class="docutils literal notranslate"><span class="pre">confint</span></code> is the full range -1 to 1.
+Five trials cannot tell how strongly the two random effects are correlated; the estimate of 0.6992 should not be given more weight than that.</p></li>
+<li><p><strong>A profile also checks the optimiser.</strong> The vertical dotted line should sit at the top of the curve; if the curve has a higher point away from it, or the log-likelihood somewhere exceeds the maximum (a warning is given), the fitted model is not at the maximum.</p></li>
+</ul>
+<p>Inspired by the plots section of the <code>metafor</code> project website (https://www.metafor-project.org/doku.php/plots) and its page on profile likelihood plots; see the original for the R version. The code, data choice and figures on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="permutation-distribution.html"><span class="pn-label">previous</span><span class="pn-title">Figures checked against R: Plot of a permutation distribution</span></a><a class="pn-next" href="forest.html"><span class="pn-label">next</span><span class="pn-title">Figures checked against R: Forest plot</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Figures checked against R: Profile likelihood plots for multilevel models</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#figures">Figures</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#three-level-model-districts-and-schools">Three-level model (districts and schools)</a></li>
+<li><a class="reference internal" href="#multivariate-model-two-outcomes-per-trial-ml">Multivariate model (two outcomes per trial, ML)</a></li>
+<li><a class="reference internal" href="#confidence-intervals-and-the-cut-off-line">Confidence intervals and the cut-off line</a></li>
+<li><a class="reference internal" href="#profile-curves">Profile curves</a><ul>
+<li><a class="reference internal" href="#profile-district-variance-sigma2-first">Profile: District variance (sigma2, first)</a></li>
+<li><a class="reference internal" href="#profile-school-variance-sigma2-second">Profile: School variance (sigma2, second)</a></li>
+<li><a class="reference internal" href="#profile-variance-of-the-al-effects-tau2-first">Profile: Variance of the AL effects (tau2, first)</a></li>
+<li><a class="reference internal" href="#profile-variance-of-the-pd-effects-tau2-second">Profile: Variance of the PD effects (tau2, second)</a></li>
+<li><a class="reference internal" href="#profile-correlation-of-the-random-effects-rho">Profile: Correlation of the random effects (rho)</a></li>
+<li><a class="reference internal" href="#profile-correlation-over-a-chosen-range-15-steps-from-0-5-to-0-99">Profile: Correlation over a chosen range (15 steps from -0.5 to 0.99)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#what-each-language-provides">What each language provides</a></li>
+<li><a class="reference internal" href="#how-to-read-it">How to read it</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

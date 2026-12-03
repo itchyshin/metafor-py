@@ -1,387 +1,155 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorials &mdash; metafor-py  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/metafor.css?v=23c7db53" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="From counts to log risk ratios" href="bcg-effects.html" />
-    <link rel="prev" title="How should we combine dependent effect estimates?" href="../dependent.html" /> 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/examples/index.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
 </head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            metafor-py
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
-</div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#install">Install</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#run-the-bcg-example">Run the BCG example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#inspect-predictions-and-the-forest-plot">Inspect predictions and the forest plot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#license-and-project-roles">License and project roles</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../compare.html">Compare R and Python</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../compare.html#pairwise-comparison-reports">Pairwise comparison reports</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../compare.html#how-to-read-the-results">How to read the results</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../news.html">News</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../news.html#current-status">Current status</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../citation.html#citing-this-python-port">Citing this Python port</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../citation.html#citing-the-upstream-r-package">Citing the upstream R package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../citation.html#license">License</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../reference/index.html#choose-a-topic">Choose a topic</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/index.html#common-inputs">Common inputs</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../reference/effect-sizes.html">Effect sizes from binary outcomes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../reference/univariate.html">Univariate models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../reference/prediction.html">Predictions and forest summaries</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../reference/dependent.html">Dependent effects and supplied covariance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../reference/phylogeny.html">Supplied phylogenetic correlation</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Articles</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../bcg.html">Does BCG vaccination reduce tuberculosis risk?</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../bcg.html#data">Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bcg.html#models">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bcg.html#interpretation">Interpretation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bcg.html#supplied-phylogenetic-correlation">Supplied phylogenetic correlation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bcg.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../dependent.html">How should we combine dependent effect estimates?</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../dependent.html#data">Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../dependent.html#model">Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../dependent.html#interpretation">Interpretation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../dependent.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="bcg-effects.html">From counts to log risk ratios</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="bcg-effects.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="bcg-effects.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="bcg-models.html">Fixed-effect and random-effects estimates</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="bcg-models.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="bcg-models.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="bcg-moderator.html">Does latitude explain effect variation?</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="bcg-moderator.html#data-and-provenance">Data and provenance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="bcg-moderator.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="bcg-prediction.html">Mean confidence intervals and prediction intervals</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="bcg-prediction.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="bcg-prediction.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="bcg-forest.html">Building forest-plot data</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="bcg-forest.html#provenance">Provenance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="bcg-forest.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="dependent-gls.html">Correlated sampling errors</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="dependent-gls.html#data-and-provenance">Data and provenance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="dependent-gls.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="dependent-nested.html">Nested study and effect variation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="dependent-nested.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="dependent-nested.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="dependent-bivariate.html">Two correlated outcomes per study</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="dependent-bivariate.html#data-and-provenance">Data and provenance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="dependent-bivariate.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="phylogeny.html">Supplied phylogenetic correlation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="phylogeny.html#provenance">Provenance</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylogeny.html#differences-from-r-metafor">Differences from R metafor</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="differences.html">Differences from R metafor</a></li>
-<li class="toctree-l2"><a class="reference internal" href="odds-ratio.html">Odds ratios from 2 × 2 counts</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="risk-difference.html">Risk differences from 2 × 2 counts</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="effect-scale.html">Choosing an effect scale</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="effect-scale.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="effect-scale.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="effect-scale.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="effect-scale.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="zero-cell-policies.html">Zero-cell correction policies</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="zero-cell-policies.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="zero-cell-policies.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="zero-cell-policies.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="zero-cell-policies.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="missing-rows.html">Missing observations and row identity</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="missing-rows.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="missing-rows.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="missing-rows.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="missing-rows.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="table-adapter.html">Turning a formula into a checked design matrix</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="table-adapter.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="table-adapter.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="table-adapter.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="table-adapter.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="odds-ratio-models.html">Pooling log odds ratios</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio-models.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio-models.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio-models.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="odds-ratio-models.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="risk-difference-models.html">Pooling risk differences</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference-models.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference-models.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference-models.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="risk-difference-models.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="phylo-boundary.html">Phylogenetic model at the zero boundary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="phylo-boundary.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-boundary.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-boundary.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-boundary.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="phylo-interior.html">Phylogenetic model with an interior variance</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="phylo-interior.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-interior.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-interior.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-interior.html#scope">Scope</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="phylo-labels.html">Aligning a phylogenetic matrix by species</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="phylo-labels.html#data-and-model">Data and model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-labels.html#run-the-example">Run the example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-labels.html#interpretation">Interpretation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="phylo-labels.html#scope">Scope</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
         </div>
       </div>
     </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">metafor-py</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Tutorials</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/examples/index.md.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section class="tex2jax_ignore mathjax_ignore" id="tutorials">
-<h1>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading"></a></h1>
-<p>Each tutorial asks a question, introduces the fixture and model, then interprets the results. Every runnable stage has a named selector. The Python examples use native Python methods; comparisons use the pinned R reference.</p>
-<p>Install the package first with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>. The comparison artifacts are included in the built site.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Page</p></th>
-<th class="head"><p>Question</p></th>
-<th class="head"><p>Runnable Python command</p></th>
-<th class="head"><p>Comparison</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="bcg-effects.html"><span class="std std-doc">BCG effect sizes</span></a></p></td>
-<td><p>How do raw counts become log risk ratios?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/bcg.py</span> <span class="pre">--case=effects</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="bcg-models.html"><span class="std std-doc">Fixed and random effects</span></a></p></td>
-<td><p>How do FE and REML pooled estimates differ?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/bcg.py</span> <span class="pre">--case=models</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="bcg-moderator.html"><span class="std std-doc">Meta-regression</span></a></p></td>
-<td><p>How does latitude relate to the estimated effect?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/bcg.py</span> <span class="pre">--case=moderator</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="bcg-prediction.html"><span class="std std-doc">Predictions</span></a></p></td>
-<td><p>What are the fitted means and intervals at selected latitudes?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/bcg.py</span> <span class="pre">--case=prediction</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="bcg-forest.html"><span class="std std-doc">Forest plot data</span></a></p></td>
-<td><p>Which quantities feed the forest plot?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/bcg.py</span> <span class="pre">--case=forest</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="dependent-gls.html"><span class="std std-doc">Correlated sampling errors</span></a></p></td>
-<td><p>How does a supplied covariance matrix change GLS inference?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/dependent.py</span> <span class="pre">--case=gls</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="dependent-nested.html"><span class="std std-doc">Nested effects</span></a></p></td>
-<td><p>How are study and effect-level variances represented?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/dependent.py</span> <span class="pre">--case=nested</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="dependent-bivariate.html"><span class="std std-doc">Two outcomes</span></a></p></td>
-<td><p>How are correlated outcomes modeled within studies?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/dependent.py</span> <span class="pre">--case=bivariate</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="phylogeny.html"><span class="std std-doc">Phylogenetic boundary and interior cases</span></a></p></td>
-<td><p>What changes when species share a supplied correlation?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/phylogeny.py</span> <span class="pre">--case=boundary</span></code><br><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/phylogeny.py</span> <span class="pre">--case=interior</span></code></p></td>
-<td><p><a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="differences.html"><span class="std std-doc">Differences from R metafor</span></a></p></td>
-<td><p>Which functions and options are verified or differ?</p></td>
-<td><p>See the tutorials</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">COMPATIBILITY.md</span></code></p></td>
-</tr>
-</tbody>
-</table>
-<p>The table-adapter report checks retained trial IDs, 24 design values, and two coefficients against the pinned R reference, plus formula-to-matrix agreement. Omit <code class="docutils literal notranslate"><span class="pre">--case</span></code> from a BCG or dependent command to run its complete example. The phylogenetic commands exercise separate zero-boundary and interior variance cases.</p>
-<p>| <a class="reference internal" href="odds-ratio.html"><span class="std std-doc">Odds ratios</span></a> | How do counts become a log odds ratio? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/effect-sizes.py</span> <span class="pre">--case=odds-ratio</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="risk-difference.html"><span class="std std-doc">Risk differences</span></a> | How do counts become an absolute probability contrast? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/effect-sizes.py</span> <span class="pre">--case=risk-difference</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="effect-scale.html"><span class="std std-doc">Choosing a scale</span></a> | Why do effect magnitudes differ by scale? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/effect-sizes.py</span> <span class="pre">--case=scale</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="zero-cell-policies.html"><span class="std std-doc">Zero-cell policies</span></a> | How do correction choices change results? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/effect-sizes.py</span> <span class="pre">--case=zero-correction</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="missing-rows.html"><span class="std std-doc">Missing observations</span></a> | Are incomplete studies kept aligned? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">tests/test_effect_sizes.py</span> <span class="pre">tests/test_bcg.py</span> <span class="pre">-k</span> <span class="pre">missing</span></code> (requires the <code class="docutils literal notranslate"><span class="pre">test</span></code> extra) | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="table-adapter.html"><span class="std std-doc">Table and formula adapter</span></a> | Does a missing moderator row stay aligned across inputs? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/bcg.py</span> <span class="pre">--case=table-adapter</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="odds-ratio-models.html"><span class="std std-doc">Pooling log odds ratios</span></a> | How do FE and REML summaries differ? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/effect-sizes.py</span> <span class="pre">--case=odds-ratio</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="risk-difference-models.html"><span class="std std-doc">Pooling risk differences</span></a> | How does heterogeneity look on an absolute scale? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/effect-sizes.py</span> <span class="pre">--case=risk-difference</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="phylo-boundary.html"><span class="std std-doc">Phylogenetic boundary</span></a> | What does a zero variance boundary mean? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/phylogeny.py</span> <span class="pre">--case=boundary</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="phylo-interior.html"><span class="std std-doc">Phylogenetic interior fit</span></a> | What changes when phylogenetic variance is positive? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/phylogeny.py</span> <span class="pre">--case=interior</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |
-| <a class="reference internal" href="phylo-labels.html"><span class="std std-doc">Phylogenetic matrix labels</span></a> | Why check species labels and order? | <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/phylogeny.py</span> <span class="pre">--case=interior</span></code> | <a class="reference internal" href="../compare.html"><span class="doc std std-doc">R and Python comparison guide</span></a> |</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="bcg-effects.html">From counts to log risk ratios</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bcg-models.html">Fixed-effect and random-effects estimates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bcg-moderator.html">Does latitude explain effect variation?</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bcg-prediction.html">Mean confidence intervals and prediction intervals</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bcg-forest.html">Building forest-plot data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dependent-gls.html">Correlated sampling errors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dependent-nested.html">Nested study and effect variation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dependent-bivariate.html">Two correlated outcomes per study</a></li>
-<li class="toctree-l1"><a class="reference internal" href="phylogeny.html">Supplied phylogenetic correlation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="differences.html">Differences from R metafor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="odds-ratio.html">Odds ratios from 2 × 2 counts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="risk-difference.html">Risk differences from 2 × 2 counts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="effect-scale.html">Choosing an effect scale</a></li>
-<li class="toctree-l1"><a class="reference internal" href="zero-cell-policies.html">Zero-cell correction policies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="missing-rows.html">Missing observations and row identity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="table-adapter.html">Turning a formula into a checked design matrix</a></li>
-<li class="toctree-l1"><a class="reference internal" href="odds-ratio-models.html">Pooling log odds ratios</a></li>
-<li class="toctree-l1"><a class="reference internal" href="risk-difference-models.html">Pooling risk differences</a></li>
-<li class="toctree-l1"><a class="reference internal" href="phylo-boundary.html">Phylogenetic model at the zero boundary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="phylo-interior.html">Phylogenetic model with an interior variance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="phylo-labels.html">Aligning a phylogenetic matrix by species</a></li>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="escalc-rr-bcg.html">Log risk ratios from 2x2 counts (escalc, measure RR)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-reml-confint-predict-bcg.html">Random-effects meta-analysis with REML, tau^2 confidence interval and back-transformed prediction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-moderators-bcg.html">Mixed-effects meta-regression with moderators (ablat, year), Wald test and prediction at new moderator values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="escalc-smd-normand.html">Standardized mean differences from group means, SDs and sample sizes (escalc, measure SMD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="leave1out-bcg.html">Leave-one-out sensitivity analysis of the random-effects estimate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regtest-ranktest-bcg.html">Funnel-plot asymmetry tests without a plot: regression test and rank correlation test</a></li>
 </ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="examples">
+<h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h1>
+<p>Each example shows the Python code, what it prints, and a plain note on how to read the numbers. The data sets ship with <code>metafor</code> for Python, so every snippet runs as it stands. The comparison with R <code>metafor</code> 5.3-4 for each example is on its own page, linked in the last column.</p><p><strong>New to <code>metafor</code>?</strong> Start with the random-effects (REML) example, then the meta-regression.</p><table class="ref aidx"><thead><tr><th>Example</th><th>What it shows</th><th>Check against R</th></tr></thead><tbody>
+<tr><td><a href="escalc-rr-bcg.html">Log risk ratios from 2x2 counts (escalc, measure RR)</a></td><td>Each trial reports vaccinated and control counts with and without tuberculosis.</td><td class="small">26 quantities checked against R; <a href="../r-check/examples/escalc-rr-bcg.html">details</a></td></tr>
+<tr><td><a href="rma-reml-confint-predict-bcg.html">Random-effects meta-analysis with REML, tau^2 confidence interval and back-transformed prediction</a></td><td>A random-effects model is fitted to the 13 BCG vaccine trials on the log risk ratio scale with REML, using the fitting control threshold=1e-12 and maxiter=1000 in R and in Python.</td><td class="small">31 quantities checked against R; <a href="../r-check/examples/rma-reml-confint-predict-bcg.html">details</a></td></tr>
+<tr><td><a href="rma-moderators-bcg.html">Mixed-effects meta-regression with moderators (ablat, year), Wald test and prediction at new moderator values</a></td><td>This example fits a mixed-effects meta-regression to the BCG vaccine trials, with absolute latitude (ablat) and publication year as moderators, using REML.</td><td class="small">35 quantities checked against R; <a href="../r-check/examples/rma-moderators-bcg.html">details</a></td></tr>
+<tr><td><a href="escalc-smd-normand.html">Standardized mean differences from group means, SDs and sample sizes (escalc, measure SMD)</a></td><td>Nine studies report a mean, SD and sample size for a treatment group and a control group (dat.normand1999).</td><td class="small">21 quantities checked against R; <a href="../r-check/examples/escalc-smd-normand.html">details</a></td></tr>
+<tr><td><a href="leave1out-bcg.html">Leave-one-out sensitivity analysis of the random-effects estimate</a></td><td>Leave-one-out analysis refits the random-effects model 13 times, each time dropping one BCG vaccine trial, and reports the pooled log risk ratio, its confidence interval, Q, tau2, I2 and H2 for every refit.</td><td class="small">32 quantities checked against R; <a href="../r-check/examples/leave1out-bcg.html">details</a></td></tr>
+<tr><td><a href="regtest-ranktest-bcg.html">Funnel-plot asymmetry tests without a plot: regression test and rank correlation test</a></td><td>A funnel plot is only a picture, so asymmetry is often checked with a test.</td><td class="small">13 quantities checked against R; <a href="../r-check/examples/regtest-ranktest-bcg.html">details</a></td></tr></tbody></table><p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p><div class="toctree-wrapper compound">
 </div>
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../dependent.html" class="btn btn-neutral float-left" title="How should we combine dependent effect estimates?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="bcg-effects.html" class="btn btn-neutral float-right" title="From counts to log risk ratios" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </main>
+  <aside class="toc bd-toc toc-empty" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Examples</a></li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
     </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
   </div>
-
-   
-
 </footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
 </body>
 </html>

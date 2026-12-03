@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I^2 for multilevel and multivariate models - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/i2-multilevel-multivariate.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="i-2-for-multilevel-and-multivariate-models">
+<h1>I^2 for multilevel and multivariate models<a class="headerlink" href="#i-2-for-multilevel-and-multivariate-models" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / I^2 for multilevel and multivariate models</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 35 values, 1 of them above the tolerance of the check (largest difference 1.5e-05). The recorded reason is on the <a class="reference internal" href="../r-check/notes/i2-multilevel-multivariate.html"><span class="std std-doc">details page</span></a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>In a model with one random effect, I^2 is the share of the total variability in the observed effects that is due to heterogeneity rather than sampling error, and <code class="docutils literal notranslate"><span class="pre">rma()</span></code> prints it.
+<code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> does not print an I^2, because with several random effects, or correlated effect sizes, the question has to be made precise: which variance is compared with which, and what is the
+“typical” sampling variance when the studies have different variances and correlated errors? This page computes I^2 for any <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> model from three ingredients that the fitted
+object and the sampling covariance matrix supply, and checks it three ways: against <code class="docutils literal notranslate"><span class="pre">rma()</span></code> on a one-level model, on a three-level model where I^2 is split over the levels, and on a
+multivariate model with a block-diagonal sampling covariance matrix.</p>
+<p>The definition used here: let V be the sampling covariance matrix, W its inverse, X the design matrix of the fixed effects with p columns, and k the number of effect sizes. With
+P = W - W X (X’ W X)^-1 X’ W, the typical sampling variance is s^2 = (k - p) / trace(P). For a model with only a mean and a diagonal V this is the familiar Higgins and Thompson typical variance. The
+random-effects variance is the average, over the k effect sizes, of the part of the model-implied variance that is not sampling variance; with several random-effects terms and an overall mean it is
+the sum of the variance components. Then I^2 (total) = tau^2 / (tau^2 + s^2), and the I^2 for one level is its variance component divided by (tau^2 + s^2), so the levels and the sampling part add up to 100 percent.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Write one function that takes a fitted <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> model and its sampling covariance matrix V and returns s^2, tau^2, I^2 and H^2, overall and optionally per group. It needs the design matrix (<code class="docutils literal notranslate"><span class="pre">model.matrix</span></code>) and the marginal covariance matrix of the observed effects (<code class="docutils literal notranslate"><span class="pre">vcov(res,</span> <span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;obs&quot;)</span></code>).</p></li>
+<li><p>Check it on the BCG data, where <code class="docutils literal notranslate"><span class="pre">rma()</span></code> reports I^2 itself, with and without a moderator (publication year).</p></li>
+<li><p>Apply it to a three-level model and divide I^2 into a district part and a school part.</p></li>
+<li><p>Build a block-diagonal V with <code class="docutils literal notranslate"><span class="pre">bldiag</span></code> for a multivariate model (structure <code class="docutils literal notranslate"><span class="pre">UN</span></code>), compute I^2 overall and for each outcome, and see what dropping the covariances from V does.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># I^2 for multilevel and multivariate models, from the sampling covariance matrix V</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="c1"># Typical sampling variance s2, random-effects variance tau2, I^2 and H^2 for a fitted rma_mv model.</span>
+<span class="c1"># V is the sampling covariance matrix given to rma_mv. With `group` (one label per effect size) the same</span>
+<span class="c1"># quantities are also returned for each group, using the rows of that group only.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">i2_mv</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">p_group</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>             <span class="c1"># inverse of V from its Cholesky factor</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">model_matrix</span><span class="p">(</span><span class="n">res</span><span class="p">),</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">WX</span> <span class="o">=</span> <span class="n">W</span> <span class="o">@</span> <span class="n">X</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">WX</span><span class="p">)</span>                           <span class="c1"># (X' W X)^-1</span>
+    <span class="n">dP</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">W</span><span class="p">)</span> <span class="o">-</span> <span class="p">((</span><span class="n">WX</span> <span class="o">@</span> <span class="n">A</span><span class="p">)</span> <span class="o">*</span> <span class="n">WX</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>         <span class="c1"># diagonal of P, without forming the k x k matrix P</span>
+    <span class="n">ex</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">vcov</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"obs"</span><span class="p">),</span> <span class="nb">float</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>   <span class="c1"># part of each marginal variance that is not sampling variance</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">est</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+        <span class="n">s2</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">/</span> <span class="n">dP</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">();</span> <span class="n">tau2</span> <span class="o">=</span> <span class="n">ex</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">s2</span><span class="o">=</span><span class="n">s2</span><span class="p">,</span> <span class="n">tau2</span><span class="o">=</span><span class="n">tau2</span><span class="p">,</span> <span class="n">I2</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">tau2</span> <span class="o">/</span> <span class="p">(</span><span class="n">tau2</span> <span class="o">+</span> <span class="n">s2</span><span class="p">),</span> <span class="n">H2</span><span class="o">=</span><span class="p">(</span><span class="n">tau2</span> <span class="o">+</span> <span class="n">s2</span><span class="p">)</span> <span class="o">/</span> <span class="n">s2</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">est</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">k</span><span class="p">),</span> <span class="n">res</span><span class="o">.</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"by"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">u</span><span class="p">):</span> <span class="n">est</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g</span> <span class="o">==</span> <span class="n">u</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p_group</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">g</span><span class="p">)}</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="c1"># 1. BCG trials, one random effect: compare with the I^2 that rma() reports</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"tpos"</span><span class="p">],</span> <span class="n">bi</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"tneg"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"cpos"</span><span class="p">],</span> <span class="n">di</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"cneg"</span><span class="p">])</span>
+<span class="n">yi</span><span class="p">,</span> <span class="n">vi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
+<span class="n">trial</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">year</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">uni</span>   <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">)</span>
+<span class="n">mv</span>    <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="p">[</span><span class="s2">"~ 1 | trial"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">trial</span><span class="o">=</span><span class="n">trial</span><span class="p">))</span>
+<span class="n">i2_a</span>  <span class="o">=</span> <span class="n">i2_mv</span><span class="p">(</span><span class="n">mv</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">vi</span><span class="p">))</span>
+<span class="n">uni_m</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="n">year</span><span class="p">)</span>                                    <span class="c1"># moderator: publication year</span>
+<span class="n">mv_m</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">vi</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="n">year</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="p">[</span><span class="s2">"~ 1 | trial"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">trial</span><span class="o">=</span><span class="n">trial</span><span class="p">))</span>
+<span class="n">i2_b</span>  <span class="o">=</span> <span class="n">i2_mv</span><span class="p">(</span><span class="n">mv_m</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">vi</span><span class="p">))</span>
+
+<span class="c1"># 2. Three-level model: schools nested in districts, I^2 divided over the levels</span>
+<span class="n">d2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.konstantopoulos2011"</span><span class="p">)</span>
+<span class="n">mv3</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">d2</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">d2</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">random</span><span class="o">=</span><span class="p">[</span><span class="s2">"~ 1 | district/school"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">d2</span><span class="p">)</span>
+<span class="n">i2_c</span> <span class="o">=</span> <span class="n">i2_mv</span><span class="p">(</span><span class="n">mv3</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">d2</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)))</span>
+<span class="n">tot3</span> <span class="o">=</span> <span class="n">i2_c</span><span class="p">[</span><span class="s2">"tau2"</span><span class="p">]</span> <span class="o">+</span> <span class="n">i2_c</span><span class="p">[</span><span class="s2">"s2"</span><span class="p">]</span>
+<span class="n">I2_level</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mv3</span><span class="o">.</span><span class="n">sigma2</span><span class="p">)</span> <span class="o">/</span> <span class="n">tot3</span>          <span class="c1"># district level, school level</span>
+<span class="n">I2_district</span><span class="p">,</span> <span class="n">I2_school</span> <span class="o">=</span> <span class="n">I2_level</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">I2_level</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># 3. Two outcomes per trial, block-diagonal V (periodontal disease trials), I^2 overall and per outcome</span>
+<span class="n">d3</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.berkey1998"</span><span class="p">)</span>
+<span class="n">tr</span> <span class="o">=</span> <span class="n">d3</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">bldiag</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">d3</span><span class="p">[</span><span class="s2">"v1i"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)[</span><span class="n">tr</span> <span class="o">==</span> <span class="n">t</span><span class="p">],</span> <span class="n">d3</span><span class="p">[</span><span class="s2">"v2i"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)[</span><span class="n">tr</span> <span class="o">==</span> <span class="n">t</span><span class="p">]])</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">tr</span><span class="p">)])</span>
+<span class="n">mv_u</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">d3</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">V</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ outcome - 1"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ outcome | trial"</span><span class="p">,</span> <span class="n">struct</span><span class="o">=</span><span class="s2">"UN"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">d3</span><span class="p">)</span>
+<span class="n">i2_d</span>  <span class="o">=</span> <span class="n">i2_mv</span><span class="p">(</span><span class="n">mv_u</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">d3</span><span class="p">[</span><span class="s2">"outcome"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+<span class="n">i2_d0</span> <span class="o">=</span> <span class="n">i2_mv</span><span class="p">(</span><span class="n">mv_u</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">V</span><span class="p">)))</span>                <span class="c1"># same fit, but the covariances inside V are dropped</span>
+</pre></div>
+</div>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>The code above fits the models and prints nothing. Add these lines at the end to print the results:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"rma():"</span><span class="p">,</span> <span class="n">uni</span><span class="o">.</span><span class="n">I2</span><span class="p">,</span> <span class="s2">" rma_mv + i2_mv:"</span><span class="p">,</span> <span class="n">i2_a</span><span class="p">[</span><span class="s2">"I2"</span><span class="p">],</span> <span class="n">i2_a</span><span class="p">[</span><span class="s2">"H2"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"with year: rma():"</span><span class="p">,</span> <span class="n">uni_m</span><span class="o">.</span><span class="n">I2</span><span class="p">,</span> <span class="s2">" rma_mv + i2_mv:"</span><span class="p">,</span> <span class="n">i2_b</span><span class="p">[</span><span class="s2">"I2"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"three levels: total I2 ="</span><span class="p">,</span> <span class="n">i2_c</span><span class="p">[</span><span class="s2">"I2"</span><span class="p">],</span> <span class="s2">" district ="</span><span class="p">,</span> <span class="n">I2_district</span><span class="p">,</span> <span class="s2">" school ="</span><span class="p">,</span> <span class="n">I2_school</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"two outcomes: overall"</span><span class="p">,</span> <span class="n">i2_d</span><span class="p">[</span><span class="s2">"I2"</span><span class="p">],</span> <span class="s2">" by outcome:"</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="s2">"I2"</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">i2_d</span><span class="p">[</span><span class="s2">"by"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="s2">" covariances dropped:"</span><span class="p">,</span> <span class="n">i2_d0</span><span class="p">[</span><span class="s2">"I2"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>What the code prints with those lines added:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rma(): 92.22138607496557  rma_mv + i2_mv: 92.22139082215564 12.855768648825775
+with year: rma(): 87.69359802575792  rma_mv + i2_mv: 87.6935987681902
+three levels: total I2 = 95.18731372368276  district = 63.324837835877574  school = 31.862475887805196
+two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.85709747147854), 'PD': np.float64(75.18759799063726)}  covariances dropped: 88.41278651616253
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="example-1-bcg-trials-one-random-effect">
+<h3>Example 1: BCG trials, one random effect<a class="headerlink" href="#example-1-bcg-trials-one-random-effect" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example 1: BCG trials, one random effect</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tau^2 from rma() (REML)</p></td>
+<td><p>0.313243</p></td>
+</tr>
+<tr class="row-odd"><td><p>sigma^2 from rma.mv (REML)</p></td>
+<td><p>0.313244</p></td>
+</tr>
+<tr class="row-even"><td><p>I^2 (percent) reported by rma()</p></td>
+<td><p>92.2214</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent) from the P formula after rma.mv</p></td>
+<td><p>92.2214</p></td>
+</tr>
+<tr class="row-even"><td><p>Typical sampling variance s^2</p></td>
+<td><p>0.0264212</p></td>
+</tr>
+<tr class="row-odd"><td><p>H^2 from the P formula</p></td>
+<td><p>12.8558</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-1-with-publication-year-as-a-moderator">
+<h3>Example 1 with publication year as a moderator<a class="headerlink" href="#example-1-with-publication-year-as-a-moderator" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example 1 with publication year as a moderator</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tau^2 from rma() (REML)</p></td>
+<td><p>0.266556</p></td>
+</tr>
+<tr class="row-odd"><td><p>sigma^2 from rma.mv (REML)</p></td>
+<td><p>0.266556</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual I^2 (percent) reported by rma()</p></td>
+<td><p>87.6936</p></td>
+</tr>
+<tr class="row-odd"><td><p>Residual I^2 (percent) from the P formula</p></td>
+<td><p>87.6936</p></td>
+</tr>
+<tr class="row-even"><td><p>Typical sampling variance s^2</p></td>
+<td><p>0.0374069</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-2-schools-within-districts-56-effect-sizes">
+<h3>Example 2: schools within districts (56 effect sizes)<a class="headerlink" href="#example-2-schools-within-districts-56-effect-sizes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example 2: schools within districts (56 effect sizes)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sigma^2, districts</p></td>
+<td><p>0.0650619</p></td>
+</tr>
+<tr class="row-odd"><td><p>sigma^2, schools within districts</p></td>
+<td><p>0.0327365</p></td>
+</tr>
+<tr class="row-even"><td><p>Typical sampling variance s^2</p></td>
+<td><p>0.00494471</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 for districts (percent)</p></td>
+<td><p>63.3248</p></td>
+</tr>
+<tr class="row-even"><td><p>I^2 for schools (percent)</p></td>
+<td><p>31.8625</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total I^2 (percent)</p></td>
+<td><p>95.1873</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-3-two-outcomes-per-trial-10-effect-sizes-block-diagonal-v">
+<h3>Example 3: two outcomes per trial (10 effect sizes, block-diagonal V)<a class="headerlink" href="#example-3-two-outcomes-per-trial-10-effect-sizes-block-diagonal-v" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example 3: two outcomes per trial (10 effect sizes, block-diagonal V)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dimension of V (rows)</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of all elements of V</p></td>
+<td><p>0.1002</p></td>
+</tr>
+<tr class="row-even"><td><p>V[1, 1]</p></td>
+<td><p>0.0075</p></td>
+</tr>
+<tr class="row-odd"><td><p>V[1, 2], covariance within trial 1</p></td>
+<td><p>0.003</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2, first outcome</p></td>
+<td><p>0.0326513</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2, second outcome</p></td>
+<td><p>0.011733</p></td>
+</tr>
+<tr class="row-even"><td><p>Correlation of the random effects</p></td>
+<td><p>0.608799</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean, first outcome</p></td>
+<td><p>-0.339215</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean, second outcome</p></td>
+<td><p>0.353428</p></td>
+</tr>
+<tr class="row-odd"><td><p>Typical sampling variance s^2</p></td>
+<td><p>0.00242968</p></td>
+</tr>
+<tr class="row-even"><td><p>Average random-effects variance</p></td>
+<td><p>0.0221922</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent), averaged over the effect sizes</p></td>
+<td><p>90.132</p></td>
+</tr>
+<tr class="row-even"><td><p>Typical sampling variance, first outcome</p></td>
+<td><p>0.00177027</p></td>
+</tr>
+<tr class="row-odd"><td><p>Typical sampling variance, second outcome</p></td>
+<td><p>0.00387197</p></td>
+</tr>
+<tr class="row-even"><td><p>I^2 (percent), first outcome</p></td>
+<td><p>94.8571</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent), second outcome</p></td>
+<td><p>75.1876</p></td>
+</tr>
+<tr class="row-even"><td><p>Typical sampling variance with the covariances of V set to zero</p></td>
+<td><p>0.00290846</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent) with the covariances of V set to zero</p></td>
+<td><p>88.4128</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>On the BCG data the I^2 from the helper after <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> (92.2214 percent) and the I^2 printed by <code class="docutils literal notranslate"><span class="pre">rma()</span></code> (92.2214 percent) differ by 4.7e-06; with year in the model the residual values differ by 1.6e-05. The gap comes from the two functions estimating tau^2 by different optimisation routes, not from the formula. Sampling error accounts for only 4.8 percent of the variance of an observed effect. The other 95.2 percent is heterogeneity, of which 63.3 percentage points lie between districts and 31.9 between schools of the same district. In the bivariate model the averaged I^2 is 90.1 percent, but the two outcomes differ: 94.9 percent for the first and 75.2 percent for the second, because both their tau^2 and their typical sampling variance differ. Report the per-outcome values when the outcomes are on different footing; the average hides the contrast.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Nothing needed for this page is missing from the Python copy: <code class="docutils literal notranslate"><span class="pre">vcov(type</span> <span class="pre">=</span> <span class="pre">&quot;obs&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">model_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">bldiag</span></code> and <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code> were all run in Python for this page. There is no built-in function that returns this I^2 in R or Python, so the helper above is written out in each script.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “I2 for Multilevel and Multivariate Models” page of the <code>metafor</code> project documentation, <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate</a>; see the original for the R version. The trace-based definition of the typical sampling variance is the one that page uses, and the choice of datasets is shared with it. The helper function, the extra examples (publication year as moderator, per-outcome values, the effect of dropping covariances), the Python version and all text were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="hunter-schmidt-method.html"><span class="pn-label">previous</span><span class="pn-title">Hunter and Schmidt estimator for correlations</span></a><a class="pn-next" href="increasing-tau2-when-adding-moderators.html"><span class="pn-label">next</span><span class="pn-title">When tau^2 goes up after adding a moderator</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">I^2 for multilevel and multivariate models</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#example-1-bcg-trials-one-random-effect">Example 1: BCG trials, one random effect</a></li>
+<li><a class="reference internal" href="#example-1-with-publication-year-as-a-moderator">Example 1 with publication year as a moderator</a></li>
+<li><a class="reference internal" href="#example-2-schools-within-districts-56-effect-sizes">Example 2: schools within districts (56 effect sizes)</a></li>
+<li><a class="reference internal" href="#example-3-two-outcomes-per-trial-10-effect-sizes-block-diagonal-v">Example 3: two outcomes per trial (10 effect sizes, block-diagonal V)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

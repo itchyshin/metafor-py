@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/heterogeneity.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-heterogeneity-q-tau-2-i-2-h-2-confidence-intervals-and-prediction-intervals">
+<h1>Numbers checked against R: Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals<a class="headerlink" href="#numbers-checked-against-r-heterogeneity-q-tau-2-i-2-h-2-confidence-intervals-and-prediction-intervals" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/heterogeneity.html"><span class="std std-doc">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/heterogeneity.html"><span class="std std-doc">Back to the lesson: Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></p>
+<p class="count-line" data-n="98" data-big="3.6e-13" data-bad="0"><strong>Values listed on this page: 98</strong> (Python beside R, in the tables below). Largest difference 3.6e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Heterogeneity in 13 BCG vaccine trials: Q, tau^2, I^2, H^2, intervals</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"RR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tpos</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tneg</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cpos</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cneg</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat.bcg</span><span class="p">)</span>
+
+<span class="c1"># Q test: fit the equal-effects model; Q(df = 12) is printed with its p-value</span>
+<span class="n">ee</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span>
+<span class="n">ee</span>
+
+<span class="c1"># tau^2, I^2 and H^2 from a random-effects model, here with REML</span>
+<span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">res</span>
+
+<span class="c1"># other estimators of tau^2, for comparison</span>
+<span class="n">dl</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DL"</span><span class="p">)</span>
+<span class="n">ml</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">pm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PM"</span><span class="p">)</span>
+
+<span class="c1"># 95% confidence intervals for tau^2, tau, I^2 and H^2: Q-profile (default) and profile likelihood</span>
+<span class="n">ci_qp</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">confint</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="n">ci_pl</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">confint</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PL"</span><span class="p">)</span>
+<span class="n">ci_qp</span>
+<span class="n">ci_pl</span>
+
+<span class="c1"># I^2 by hand: tau^2 against the typical sampling variance</span>
+<span class="n">wi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi</span>
+<span class="n">vt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="n">res</span><span class="o">$</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">wi</span><span class="o">^</span><span class="m">2</span><span class="p">))</span>
+<span class="m">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">res</span><span class="o">$</span><span class="n">tau2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">res</span><span class="o">$</span><span class="n">tau2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vt</span><span class="p">)</span>
+
+<span class="c1"># 95% prediction interval for the true effect in a new trial</span>
+<span class="n">pred</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="n">pred</span>
+
+<span class="c1"># heterogeneity left over after latitude (a moderator), and predictions at three latitudes</span>
+<span class="n">rg</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">ablat</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">rg</span>
+<span class="nf">confint</span><span class="p">(</span><span class="n">rg</span><span class="p">)</span>
+<span class="n">pred_lat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">rg</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">35</span><span class="p">,</span><span class="w"> </span><span class="m">50</span><span class="p">))</span>
+<span class="n">pred_lat</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="q-test">
+<h3>Q test<a class="headerlink" href="#q-test" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Q test (equal-effects model)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Q</p></td>
+<td><p>152.233</p></td>
+<td><p>152.233</p></td>
+<td><p>2.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Degrees of freedom</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value</p></td>
+<td><p>1.99676e-26</p></td>
+<td><p>1.99676e-26</p></td>
+<td><p>8.0e-41</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="four-estimators-of-tau-2">
+<h3>Four estimators of tau^2<a class="headerlink" href="#four-estimators-of-tau-2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Estimators of tau^2</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DerSimonian-Laird: tau^2</p></td>
+<td><p>0.30876</p></td>
+<td><p>0.30876</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DerSimonian-Laird: tau</p></td>
+<td><p>0.555662</p></td>
+<td><p>0.555662</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>DerSimonian-Laird: I^2 (%)</p></td>
+<td><p>92.1173</p></td>
+<td><p>92.1173</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DerSimonian-Laird: H^2</p></td>
+<td><p>12.6861</p></td>
+<td><p>12.6861</p></td>
+<td><p>3.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>DerSimonian-Laird: standard error of tau^2</p></td>
+<td><p>0.22987</p></td>
+<td><p>0.22987</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DerSimonian-Laird: pooled log risk ratio</p></td>
+<td><p>-0.714117</p></td>
+<td><p>-0.714117</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>DerSimonian-Laird: standard error of the pooled log risk ratio</p></td>
+<td><p>0.178742</p></td>
+<td><p>0.178742</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: tau^2</p></td>
+<td><p>0.313243</p></td>
+<td><p>0.313243</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: tau</p></td>
+<td><p>0.559681</p></td>
+<td><p>0.559681</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: I^2 (%)</p></td>
+<td><p>92.2214</p></td>
+<td><p>92.2214</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: H^2</p></td>
+<td><p>12.8558</p></td>
+<td><p>12.8558</p></td>
+<td><p>3.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: standard error of tau^2</p></td>
+<td><p>0.166426</p></td>
+<td><p>0.166426</p></td>
+<td><p>1.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: pooled log risk ratio</p></td>
+<td><p>-0.714532</p></td>
+<td><p>-0.714532</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: standard error of the pooled log risk ratio</p></td>
+<td><p>0.179782</p></td>
+<td><p>0.179782</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: tau^2</p></td>
+<td><p>0.280028</p></td>
+<td><p>0.280028</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: tau</p></td>
+<td><p>0.529177</p></td>
+<td><p>0.529177</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: I^2 (%)</p></td>
+<td><p>91.3783</p></td>
+<td><p>91.3783</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: H^2</p></td>
+<td><p>11.5986</p></td>
+<td><p>11.5986</p></td>
+<td><p>1.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: standard error of tau^2</p></td>
+<td><p>0.144252</p></td>
+<td><p>0.144252</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: pooled log risk ratio</p></td>
+<td><p>-0.711199</p></td>
+<td><p>-0.711199</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: standard error of the pooled log risk ratio</p></td>
+<td><p>0.171897</p></td>
+<td><p>0.171897</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Paule-Mandel: tau^2</p></td>
+<td><p>0.318094</p></td>
+<td><p>0.318094</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Paule-Mandel: tau</p></td>
+<td><p>0.563998</p></td>
+<td><p>0.563998</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Paule-Mandel: I^2 (%)</p></td>
+<td><p>92.3309</p></td>
+<td><p>92.3309</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Paule-Mandel: H^2</p></td>
+<td><p>13.0393</p></td>
+<td><p>13.0393</p></td>
+<td><p>4.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Paule-Mandel: standard error of tau^2</p></td>
+<td><p>0.173674</p></td>
+<td><p>0.173674</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Paule-Mandel: pooled log risk ratio</p></td>
+<td><p>-0.71497</p></td>
+<td><p>-0.71497</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Paule-Mandel: standard error of the pooled log risk ratio</p></td>
+<td><p>0.180898</p></td>
+<td><p>0.180898</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="confidence-intervals-for-tau-2-tau-i-2-and-h-2">
+<h3>Confidence intervals for tau^2, tau, I^2 and H^2<a class="headerlink" href="#confidence-intervals-for-tau-2-tau-i-2-and-h-2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Confidence intervals (REML fit; last eight rows from the DerSimonian-Laird fit)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Q-profile: tau^2 lower</p></td>
+<td><p>0.119695</p></td>
+<td><p>0.119695</p></td>
+<td><p>2.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile: tau^2 upper</p></td>
+<td><p>1.11149</p></td>
+<td><p>1.11149</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile: tau lower</p></td>
+<td><p>0.34597</p></td>
+<td><p>0.34597</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile: tau upper</p></td>
+<td><p>1.05427</p></td>
+<td><p>1.05427</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile: I^2 (%) lower</p></td>
+<td><p>81.9177</p></td>
+<td><p>81.9177</p></td>
+<td><p>7.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile: I^2 (%) upper</p></td>
+<td><p>97.6781</p></td>
+<td><p>97.6781</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile: H^2 lower</p></td>
+<td><p>5.53028</p></td>
+<td><p>5.53028</p></td>
+<td><p>8.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile: H^2 upper</p></td>
+<td><p>43.068</p></td>
+<td><p>43.068</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile likelihood: tau^2 lower</p></td>
+<td><p>0.115239</p></td>
+<td><p>0.115239</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile likelihood: tau^2 upper</p></td>
+<td><p>0.964666</p></td>
+<td><p>0.964666</p></td>
+<td><p>1.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile likelihood: tau lower</p></td>
+<td><p>0.339469</p></td>
+<td><p>0.339469</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile likelihood: tau upper</p></td>
+<td><p>0.982174</p></td>
+<td><p>0.982174</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile likelihood: I^2 (%) lower</p></td>
+<td><p>81.3489</p></td>
+<td><p>81.3489</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile likelihood: I^2 (%) upper</p></td>
+<td><p>97.3341</p></td>
+<td><p>97.3341</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Profile likelihood: H^2 lower</p></td>
+<td><p>5.36163</p></td>
+<td><p>5.36163</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profile likelihood: H^2 upper</p></td>
+<td><p>37.5111</p></td>
+<td><p>37.5111</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile, DerSimonian-Laird fit: tau^2 lower</p></td>
+<td><p>0.119695</p></td>
+<td><p>0.119695</p></td>
+<td><p>2.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile, DerSimonian-Laird fit: tau^2 upper</p></td>
+<td><p>1.11149</p></td>
+<td><p>1.11149</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile, DerSimonian-Laird fit: tau lower</p></td>
+<td><p>0.34597</p></td>
+<td><p>0.34597</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile, DerSimonian-Laird fit: tau upper</p></td>
+<td><p>1.05427</p></td>
+<td><p>1.05427</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile, DerSimonian-Laird fit: I^2 (%) lower</p></td>
+<td><p>81.9177</p></td>
+<td><p>81.9177</p></td>
+<td><p>7.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile, DerSimonian-Laird fit: I^2 (%) upper</p></td>
+<td><p>97.6781</p></td>
+<td><p>97.6781</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile, DerSimonian-Laird fit: H^2 lower</p></td>
+<td><p>5.53028</p></td>
+<td><p>5.53028</p></td>
+<td><p>8.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile, DerSimonian-Laird fit: H^2 upper</p></td>
+<td><p>43.068</p></td>
+<td><p>43.068</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="i-2-by-hand-and-the-prediction-interval">
+<h3>I^2 by hand and the prediction interval<a class="headerlink" href="#i-2-by-hand-and-the-prediction-interval" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>I^2 and the prediction interval, REML</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Typical sampling variance</p></td>
+<td><p>0.0264212</p></td>
+<td><p>0.0264212</p></td>
+<td><p>2.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 by hand (%)</p></td>
+<td><p>92.2214</p></td>
+<td><p>92.2214</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>H^2 by hand</p></td>
+<td><p>12.8558</p></td>
+<td><p>12.8558</p></td>
+<td><p>4.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval by hand: lower</p></td>
+<td><p>-1.86669</p></td>
+<td><p>-1.86669</p></td>
+<td><p>1.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval by hand: upper</p></td>
+<td><p>0.437628</p></td>
+<td><p>0.437628</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>predict: Pooled estimate</p></td>
+<td><p>-0.714532</p></td>
+<td><p>-0.714532</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>predict: Standard error</p></td>
+<td><p>0.179782</p></td>
+<td><p>0.179782</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>predict: Confidence interval lower</p></td>
+<td><p>-1.0669</p></td>
+<td><p>-1.0669</p></td>
+<td><p>2.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>predict: Confidence interval upper</p></td>
+<td><p>-0.362167</p></td>
+<td><p>-0.362167</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>predict: Prediction interval lower</p></td>
+<td><p>-1.86669</p></td>
+<td><p>-1.86669</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>predict: Prediction interval upper</p></td>
+<td><p>0.437628</p></td>
+<td><p>0.437628</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="heterogeneity-left-after-latitude">
+<h3>Heterogeneity left after latitude<a class="headerlink" href="#heterogeneity-left-after-latitude" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Latitude as a moderator, REML</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Residual Q (QE)</p></td>
+<td><p>30.7331</p></td>
+<td><p>30.7331</p></td>
+<td><p>1.7e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Degrees of freedom</p></td>
+<td><p>11</p></td>
+<td><p>11</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value of QE</p></td>
+<td><p>0.00121429</p></td>
+<td><p>0.00121429</p></td>
+<td><p>5.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Test of moderators (QM)</p></td>
+<td><p>16.3571</p></td>
+<td><p>16.3571</p></td>
+<td><p>3.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value of QM</p></td>
+<td><p>5.24586e-05</p></td>
+<td><p>5.24586e-05</p></td>
+<td><p>8.8e-20</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2</p></td>
+<td><p>0.0763547</p></td>
+<td><p>0.0763547</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of tau^2</p></td>
+<td><p>0.059051</p></td>
+<td><p>0.059051</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau</p></td>
+<td><p>0.276324</p></td>
+<td><p>0.276324</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>I^2 (%)</p></td>
+<td><p>68.3931</p></td>
+<td><p>68.3931</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>H^2</p></td>
+<td><p>3.16387</p></td>
+<td><p>3.16387</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>R^2 (%)</p></td>
+<td><p>75.6245</p></td>
+<td><p>75.6245</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile tau^2 lower</p></td>
+<td><p>0.0166878</p></td>
+<td><p>0.0166878</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile tau^2 upper</p></td>
+<td><p>0.784864</p></td>
+<td><p>0.784864</p></td>
+<td><p>1.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-profile I^2 (%) lower</p></td>
+<td><p>32.108</p></td>
+<td><p>32.108</p></td>
+<td><p>3.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q-profile I^2 (%) upper</p></td>
+<td><p>95.6976</p></td>
+<td><p>95.6976</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude 20: confidence interval lower</p></td>
+<td><p>-0.59317</p></td>
+<td><p>-0.59317</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude 20: confidence interval upper</p></td>
+<td><p>-0.0679681</p></td>
+<td><p>-0.0679681</p></td>
+<td><p>7.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude 20: prediction interval lower</p></td>
+<td><p>-0.93246</p></td>
+<td><p>-0.93246</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude 20: prediction interval upper</p></td>
+<td><p>0.271322</p></td>
+<td><p>0.271322</p></td>
+<td><p>1.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude 35: confidence interval lower</p></td>
+<td><p>-0.982313</p></td>
+<td><p>-0.982313</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude 35: confidence interval upper</p></td>
+<td><p>-0.551875</p></td>
+<td><p>-0.551875</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude 35: prediction interval lower</p></td>
+<td><p>-1.34987</p></td>
+<td><p>-1.34987</p></td>
+<td><p>2.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude 35: prediction interval upper</p></td>
+<td><p>-0.184314</p></td>
+<td><p>-0.184314</p></td>
+<td><p>1.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude 50: confidence interval lower</p></td>
+<td><p>-1.54004</p></td>
+<td><p>-1.54004</p></td>
+<td><p>5.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude 50: confidence interval upper</p></td>
+<td><p>-0.867193</p></td>
+<td><p>-0.867193</p></td>
+<td><p>1.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude 50: prediction interval lower</p></td>
+<td><p>-1.84119</p></td>
+<td><p>-1.84119</p></td>
+<td><p>4.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude 50: prediction interval upper</p></td>
+<td><p>-0.566049</p></td>
+<td><p>-0.566049</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 98 values. The text below may count saved quantities that are not all listed in a table (it names 93), so its numbers can differ from the 98 listed here.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 93 quantities. The largest absolute difference from R
+in any of them is 3.6e-13; no quantity differs by more than 1e-6. Every value was produced by the scripts
+in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>. The largest difference per table:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Table</p></th>
+<th class="head"><p>Quantities</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Q test (equal-effects model)</p></td>
+<td><p>3</p></td>
+<td><p>2.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimators of tau^2</p></td>
+<td><p>28</p></td>
+<td><p>5.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Confidence intervals (REML fit; last eight rows from the DerSimonian-Laird fit)</p></td>
+<td><p>24</p></td>
+<td><p>8.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 and the prediction interval, REML</p></td>
+<td><p>11</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude as a moderator, REML</p></td>
+<td><p>27</p></td>
+<td><p>3.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<p>For a very small value an absolute difference says little: the Q-test p value is about 2.0e-26, and its largest relative difference from R is 1e-14.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="henmi2010.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a><a class="pn-next" href="influence.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#q-test">Q test</a></li>
+<li><a class="reference internal" href="#four-estimators-of-tau-2">Four estimators of tau^2</a></li>
+<li><a class="reference internal" href="#confidence-intervals-for-tau-2-tau-i-2-and-h-2">Confidence intervals for tau^2, tau, I^2 and H^2</a></li>
+<li><a class="reference internal" href="#i-2-by-hand-and-the-prediction-interval">I^2 by hand and the prediction interval</a></li>
+<li><a class="reference internal" href="#heterogeneity-left-after-latitude">Heterogeneity left after latitude</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

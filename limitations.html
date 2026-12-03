@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations and documented gaps - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/limitations.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="_static/pydata-like.css">
+<script src="_static/documentation_options.js?v=7f41d439"></script>
+<script src="_static/doctools.js?v=fd6eb6e6"></script>
+<script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="getting-started.html">Getting started</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="analyses/index.html">Analysis examples</a>
+      <a href="plots.html">Plots</a>
+      <a href="function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="tips.html">Tips</a>
+      <a href="notes/index.html">Tips and notes</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="help.html">Help</a>
+      <a href="faq.html">FAQ</a>
+      <a href="features.html">Features</a>
+      <a href="compared-with-r.html">Compared with R</a>
+      <a href="match-r.html">How closely we match R</a>
+      <a href="verification.html">Verification</a>
+      <a href="#" aria-current="page">Limitations</a>
+      <a href="news.html">News</a>
+      <a href="updates.html">Updates</a>
+      <a href="credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-toc">
+  <main id="main" class="content">
+  <section id="limitations-and-documented-gaps">
+<h1>Limitations and documented gaps<a class="headerlink" href="#limitations-and-documented-gaps" title="Link to this heading">¶</a></h1>
+<p>This page lists what <code>metafor</code> for Python does not do yet, or does differently from R, and what that means for you. <strong>NOT VERIFIED</strong> means that function has not yet been compared with R in the project's recorded test reports, so treat its results as unchecked. A few such functions were checked in a worked example or a separate cross-check; their pages say so, and that does not change the label. It does not mean the function is wrong.</p><p>Everything here comes from the project's own recorded comparison reports. A gap listed here is a measured or stated fact in those reports, not a new finding of this site. Each entry has a plain-language lead and a collapsible <em>Details and source</em> section with the exact figures and the source. This list is not exhaustive: anything not listed is not thereby verified.</p><section id="rma-ls-location-scale-models">
+<h2>rma.ls (location-scale models)<a class="headerlink" href="#rma-ls-location-scale-models" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> A location-scale model lets the heterogeneity itself depend on a moderator. For these models <code>metafor</code> for Python uses a different search routine from R&#x27;s, so results can differ noticeably (in one test a scale parameter came out as -37.2 where R gave -24.2). Check rma.ls results against R before relying on them. The other gaps recorded for this group are measure=GEN input and a few options that are still missing (for example R&#x27;s alpha.min/alpha.max and some optimiser names). link=identity, optbeta and randhet are available now and were checked against R.</p><details><summary>Details and source</summary><ul><li>The location-scale (rma.ls) fit uses BFGS plus Newton where R uses nlminb (rma_mv and selmodel use the translated nlminb). ls-norm: alpha2 -37.2 vs R -24.2 (rel 0.54); confint for ls ML/REML upper bound 2.3535 vs 2.3114 (rel 1.8e-2); alpha.min/alpha.max and some optimizer choices not implemented. link=identity, optbeta and randhet were listed here as not implemented when the records were made; they are available now and were checked on fresh R cases (28 cases). confint type=GENQ and GENQM have no R reference (CompQuadForm is absent here). permutest.rma.ls p-values differ up to 14%. The user decided to keep these gaps (the project notes (univariate-model comparison record)).</li><li>Source: <code>the project notes (univariate-model comparison record); the project notes (overall summary)</code></li></ul></details></section>
+<section id="rma-mv-multilevel-models">
+<h2>rma_mv (multilevel models)<a class="headerlink" href="#rma-mv-multilevel-models" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> rma_mv fits models with several effect sizes per study or other nested structure. Its results agree with R only to a relative difference of about 1e-6 to 1e-4 (roughly 4 to 6 significant digits), because R&#x27;s own optimiser stops early, and some model structures (listed in the details) give different answers from R. Printing and summarising an rma_mv fit work and match R&#x27;s text on R-matched fits, and hatvalues and ranef for rma_mv are listed as Done in the 1 December status record.</p><details><summary>Details and source</summary><ul><li>R&#x27;s nlminb stops short on some of these fits; full fits agree with R only to a relative difference of about 1e-6 to 1e-4 where it does. Cases that differed when the records were made: sp-SPGAU, two-UN-HCS, sp-SPLIN, ucminf. The records listed as not done: print and summary text for rma.mv, vccon, optbeta, lambda1/lambda2, nearpd, UNR, PHY*, dist=gcd, real sparse algebra, predict for GEN/GDIAG and hatvalues/ranef for rma.mv. In the 1 December status record print and summary text, hatvalues and ranef are Done, and optbeta, vccon, lambda1/lambda2 and control nearpd were checked on 21 fresh R cases and equal R (parms differs only where R miscounts). Still open: dist=&#x27;gcd&#x27;, a character inner variable in SP*, predict() for GEN/GDIAG, hesspack=&#x27;pracma&#x27; and optim BFGS and Nelder-Mead were not checked by a verifier on fresh R cases; the other optimiser names are stand-ins; sparse=TRUE works with dense arrays.</li><li>Source: <code>the project notes (multivariate-model comparison record); the project notes (overall summary)</code></li></ul></details></section>
+<section id="selmodel-selection-models">
+<h2>selmodel (selection models)<a class="headerlink" href="#selmodel-selection-models" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> Selection models can be fitted, including the step-function model with monotonic constraint (type = &#x27;stepcon&#x27;, fitted with a translation of Rsolnp). The main fit equals R to about 1e-8 in the log-likelihood and 1e-5 in the estimates (checked by an independent reviewer on new data sets); the likelihood-ratio test of tau^2 for stepcon depends on the linear-algebra library, and R itself changes with it, so it can differ from R. The optimisers nloptr and alabama, optimisers other than optim BFGS, Nelder-Mead, nlminb and solnp, and hesspack = &#x27;calculus&#x27; are not available. Confidence intervals for these models are listed as Done in the 1 December status record (profile bounds at 1e-4 absolute).</p><details><summary>Details and source</summary><ul><li>Not available: nloptr, alabama and constrOptim.nl for stepcon, optimizers other than optim BFGS, Nelder-Mead, nlminb and solnp, and hesspack=&#x27;calculus&#x27;. type=&#x27;stepcon&#x27;, Nelder-Mead and nlminb were listed here as missing when the records were made and have been added since (checked by an independent reviewer: stepcon main fit ll 1e-8 and estimates 1e-5 on fresh R cases except in flat directions; the LRT.tau2 refit is platform-fragile and differed from R under both linear-algebra libraries in 2 of 14 new refits; printed output equals R&#x27;s in 24 of 36 new fits, the rest differ in numbers only). confint.rma.uni.selmodel was listed as NOT VERIFIED then; the 1 December status record has it as Done.</li><li>Source: <code>the project notes (diagnostics comparison record)</code></li></ul></details></section>
+<section id="rma-glmm-binomial-and-poisson-models">
+<h2>rma_glmm (binomial and Poisson models)<a class="headerlink" href="#rma-glmm-binomial-and-poisson-models" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> rma_glmm results match R to within 1e-4 in only 136 of the 334 scored test cases (2 further listed cases were not run). In the other 198 the difference is larger, and in some it is very large (for example 1.6e14 for some fixed-effect estimates with the bobyqa and nlm optimisers, and a relative p-value gap of 35, meaning 3500%). These counts come from an older record; a newer check by an independent reviewer on 2 December found that of the 278 listed cases that are fits, 178 are within 1e-4 of R and 105 within 1e-6, and that R&#x27;s errors are reproduced in 52 of 53 cases. Use rma_glmm with caution and compare the result with R.</p><details><summary>Details and source</summary><ul><li>198 of the 334 scored rma.glmm fit cases (336 listed, 2 not run) are above the 1e-4 tolerance and are recorded as measured gaps; 136 are within it. Examples of recorded gaps (not a ranking; the largest are 1.6e14 on bobyqa and nlm FE and a relative p-value gap of 35, meaning a 3500% relative difference from R&#x27;s value): glmerCtrl maxfun UM.FS pval gap 0.73; CM.EL QE.Wld 0.39; scaleX FALSE CM.AL vb 1.02; UM.RS se relative gap up to 0.10 (10%). Of the 336 listed cases, 334 were scored.</li><li>Source: <code>the project notes (overall summary); the project notes (rma.glmm and utilities comparison record)</code></li></ul></details></section>
+<section id="matreg-regression-from-a-correlation-matrix">
+<h2>matreg (regression from a correlation matrix)<a class="headerlink" href="#matreg-regression-from-a-correlation-matrix" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> You can fit a matreg model, print it, summarise it, and get confidence intervals and predictions for it. All four are listed as Done in the 1 December status record (they were not implemented when the first records were made).</p><details><summary>Details and source</summary><ul><li>print, summary, confint and predict were not implemented when the first records were made; they are implemented now (print_matreg, summary_matreg, confint_matreg, predict_matreg) and count as Done. Not separately checked: the nearpd path.</li><li>Source: <code>the project notes (multivariate-model comparison record)</code></li></ul></details></section>
+<section id="plots">
+<h2>Plots<a class="headerlink" href="#plots" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> The recorded tests compared plot data and shapes with R&#x27;s, not images; plots are re-drawn, not pixel copies of R&#x27;s, and the figures in the Plots gallery were looked at, not tested. The gallery figures show the radial plot with its axis and labels; known drawing differences are listed on each plot page. The plot types that the older records listed as missing (qqnorm envelope, gosh random subsets, preddist, plot.permutest, plot.vif) are available now; the details say which others were not re-checked.</p><details><summary>Details and source</summary><ul><li>Figures are re-draws, not pixel copies. Python: radial lacks x-axis, z label and arc tick labels; forest axis ticks cramped and a weight label can overlap a CI line; plot.infl panels lack titles. Listed as not implemented or not covered when the plot records were made: qqnorm envelope=TRUE, gosh random subsets, preddist, plot.permutest and plot.vif. These are Done in the 1 December status record (qqnorm envelope equal to R on 7 fresh cases, gosh random subsets identical to R&#x27;s, preddist checked, plot.vif checked on 3 fresh cases). plot.rma.mv and plot.rma.glmm stop in R as well as in Python. Not re-checked here: funnel of trimfill/selmodel/rma.ls objects, forest of rma.mv/ls/glmm/selmodel, profile computation, forest(order=vector).</li><li>Source: <code>the project notes (plot comparison record)</code></li></ul></details></section>
+<section id="diagnostics">
+<h2>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> The older records listed the functions in the details as not compared with R; most of them are Done in the 1 December status record (vif, weights, profile for rma_mv and the print methods), as the details say. Check the details before treating a result as unchecked.</p><details><summary>Details and source</summary><ul><li>Listed as NOT VERIFIED when the records were made: vif(sim) and vif(reestimate) on rma.mv; print methods for all diagnostic functions; weights.rma.mv; rma.ls and rma.mh IRR/IRD in influence; rma.mv with W/R/sparse/second inner|outer term in influence; profile options pred/blup/time and plots; print.robust.rma; stepcon and Nelder-Mead/nlminb selmodel optimisers. In the 1 December status record vif, weights.rma.mv, profile.rma.mv and the print methods for fsn, hc, infl, gosh, ranktest, regtest and vif are Done; type=&#x27;stepcon&#x27; has been added since and was checked by an independent reviewer (the selmodel status record rows stay partly matching).</li><li>Source: <code>the project notes (diagnostics comparison record)</code></li></ul></details></section>
+<section id="print-and-summary-text">
+<h2>Print and summary text<a class="headerlink" href="#print-and-summary-text" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> For most models the printed summary text matches R&#x27;s (482 of 520 recorded cases). The 38 that do not are mostly location-scale (rma.ls) text. The printed text for rma.mv and matreg is listed as compared with R in the 1 December status record; for robust, selmodel and trimfill no separate comparison is listed.</p><details><summary>Details and source</summary><ul><li>Not covered when the records were made: print and summary text for rma.mv, matreg, robust, selmodel and trimfill (rma.mv and matreg text is Done in the 1 December status record). 482 of 520 recorded print/summary cases match; the 38 unmatched are mostly rma.ls text.</li><li>Source: <code>the project notes (overall summary)</code></li></ul></details></section>
+<section id="utilities">
+<h2>Utilities<a class="headerlink" href="#utilities" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> Turning a report into a PDF needs pdflatex and was not verified. Some emmprep options (joint tests and contrasts) are not covered or not implemented, and conv.fivenum was compared with fresh R runs by an independent reviewer after its four methods were translated (the older record could not check it because the R packages were not installed).</p><details><summary>Details and source</summary><ul><li>reporter to PDF needs pdflatex (not verified); emmprep joint tests and contrasts not covered and 8 emmprep cases not implemented when recorded (emmprep is Done in the 1 December status record); conv.fivenum needed packages absent when recorded; its methods qe, bc, mln and blue are translated and checked against fresh R runs since (qe, bc and mln need the optional add-on <code>metafor</code>-estmeansd, GPL-3.0-or-later).</li><li>Source: <code>the project notes (overall summary); the project notes (rma.glmm and utilities comparison record)</code></li></ul></details></section>
+<section id="platform-dependence">
+<h2>Platform dependence<a class="headerlink" href="#platform-dependence" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> R rounds slightly differently on Apple-silicon Macs. Tetrachoric correlations match R to 2e-9 on such a Mac; the reports do not say how closely they match on other computers, so do not assume 2e-9 there. With SciPy 1.16, 44 tests of the robust-variance code differ from R by about 1.4e-10 (a tiny rounding difference with no practical effect); with SciPy 1.18 all 385 pass.</p><details><summary>Details and source</summary><ul><li>R on arm64 uses fused multiply-adds; the tetrachoric and conv_2x2 code mirror them and match R on arm64 only (RTET to 2e-9). Under SciPy 1.16 the diagnostics robust suite shows 44 rounding failures near 1.4e-10 against a 1e-10 tolerance; SciPy 1.18 passes 385 of 385.</li><li>Source: <code>the project notes (overall summary)</code></li></ul></details></section>
+<section id="numpy-2-5">
+<h2>NumPy 2.5<a class="headerlink" href="#numpy-2-5" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> An incompatibility with NumPy 2.5.5 was found and fixed, and the tests were run again cleanly. This site was built with NumPy 2.5.5.</p><details><summary>Details and source</summary><ul><li>The project notes (overall summary) report that <code>metafor</code> for Python was incompatible with NumPy 2.5.5 (one-element array to scalar conversion). The diagnostics comparison record says that those conversions were replaced in the code of the univariate model methods and of matreg, and that the re-run was clean. This site was built with NumPy 2.5.5.</li><li>Source: <code>the project notes (overall summary); the project notes (diagnostics comparison record)</code></li></ul></details></section>
+<section id="tolerances">
+<h2>Tolerances<a class="headerlink" href="#tolerances" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> A tolerance is how close two numbers must be to count as a match. Where a tolerance is recorded, the default is a relative difference of 1e-10 (about ten significant digits). Several families used looser tolerances, named in the details, because R itself is less precise there. For many groups the reports record no tolerance at all (the status then reads &#x27;Matches R, tolerance not recorded&#x27; or, if anything did not match, &#x27;Partly matches R&#x27;), so do not assume 1e-10 for them.</p><details><summary>Details and source</summary><ul><li>Default relative tolerance, where one is recorded, is 1e-10. Looser tolerances, as the records give them: selmodel: 1e-7 for beta and tau2, 1e-6 for delta and 1e-5 for Hessian-derived quantities, with 19 per-case overrides; profile for rma.mv: rtol 1e-5 (the rma.mv cases only; none is recorded for the rma.uni cases); rma_mv full fits: 163 per-case override entries, almost all between 1e-6 and 1e-4 relative (no single tolerance for the group); rma_mv likelihood: rtol 1e-8, with one override (two-UN-HCS QM, 3.7e-7 against the stated 1e-8); rma_glmm fits: 1e-4. The tetrachoric correlation (RTET) figure of 2e-9 is how closely it agreed with R on Apple-silicon Macs only; the record gives it as an agreement, not as a tolerance. They are listed in the per-file provenance notes and in the tests data folder.</li><li>Source: <code>the project notes (overall summary); per-file provenance notes</code></li></ul></details></section>
+<section id="datasets">
+<h2>Datasets<a class="headerlink" href="#datasets" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> Dataset files from the R package metadat are present in this build (metafor/data), although their licences are unclear; check them before you redistribute them.</p><details><summary>Details and source</summary><ul><li>This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. metadat declares only GPL (&gt;= 2) for the package and no data page states a licence for the underlying data; all 39 datasets are marked unresolved. The loader reads a folder you provide.</li><li>Source: <code>the project notes (overall summary)</code></li></ul></details></section>
+<section id="not-yet-decided">
+<h2>Not yet decided<a class="headerlink" href="#not-yet-decided" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> These are open questions for the developers, such as which of two versions of the influence diagnostics becomes the standard and whether to implement R&#x27;s nlminb optimiser. They do not affect the basic examples.</p><details><summary>Details and source</summary><ul><li>Which influence implementation is the default (the univariate-model suite&#x27;s or the diagnostics suite&#x27;s); the `.default` methods, the `rma` and `rma_uni` alias, base-R links and the dependency policy; whether to implement nlminb; GENQM (farebrother).</li><li>Source: <code>the project notes (overall summary)</code></li></ul></details></section>
+<section id="release-checklist">
+<h2>Release checklist<a class="headerlink" href="#release-checklist" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> This is not a release. The project keeps an internal release checklist that is not shipped with this site, so its state cannot be checked from here, and this site makes no claim about it. Nothing on this site is a checklist pass.</p><details><summary>Details and source</summary><ul><li>The release checklist is internal to the project and is not part of what this site ships; no count from it is given here.</li><li>Source: <code>the project notes (overall summary)</code></li></ul></details></section>
+<section id="r-functions-with-no-exported-python-name">
+<h2>R functions with no exported Python name<a class="headerlink" href="#r-functions-with-no-exported-python-name" title="Link to this heading">¶</a></h2>
+<p><strong>What this means for you.</strong> If an R function you use is in this list, you cannot call it from <code>metafor</code> for Python under its R name; it may exist under a different name or not at all (this list shows exported names only).</p><details><summary>Details and source</summary><p>From the API contract (the project's list of R functions and their Python names), these R functions have no matching exported name in <code>metafor</code> at build time (1 of the contract's function rows).</p><p><code>metafor.news</code></p></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="three-way.html"><span class="pn-label">previous</span><span class="pn-title">R, Python and Julia compared</span></a><a class="pn-next" href="updates.html"><span class="pn-label">next</span><span class="pn-title">Updates: what changed in the Python version, by date</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Limitations and documented gaps</a><ul>
+<li><a class="reference internal" href="#rma-ls-location-scale-models">rma.ls (location-scale models)</a></li>
+<li><a class="reference internal" href="#rma-mv-multilevel-models">rma_mv (multilevel models)</a></li>
+<li><a class="reference internal" href="#selmodel-selection-models">selmodel (selection models)</a></li>
+<li><a class="reference internal" href="#rma-glmm-binomial-and-poisson-models">rma_glmm (binomial and Poisson models)</a></li>
+<li><a class="reference internal" href="#matreg-regression-from-a-correlation-matrix">matreg (regression from a correlation matrix)</a></li>
+<li><a class="reference internal" href="#plots">Plots</a></li>
+<li><a class="reference internal" href="#diagnostics">Diagnostics</a></li>
+<li><a class="reference internal" href="#print-and-summary-text">Print and summary text</a></li>
+<li><a class="reference internal" href="#utilities">Utilities</a></li>
+<li><a class="reference internal" href="#platform-dependence">Platform dependence</a></li>
+<li><a class="reference internal" href="#numpy-2-5">NumPy 2.5</a></li>
+<li><a class="reference internal" href="#tolerances">Tolerances</a></li>
+<li><a class="reference internal" href="#datasets">Datasets</a></li>
+<li><a class="reference internal" href="#not-yet-decided">Not yet decided</a></li>
+<li><a class="reference internal" href="#release-checklist">Release checklist</a></li>
+<li><a class="reference internal" href="#r-functions-with-no-exported-python-name">R functions with no exported Python name</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

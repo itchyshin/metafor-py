@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Network meta-analysis from contrasts: glucose-lowering drugs - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/network-senn2013.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-network-meta-analysis-from-contrasts-glucose-lowering-drugs">
+<h1>Numbers checked against R: Network meta-analysis from contrasts: glucose-lowering drugs<a class="headerlink" href="#numbers-checked-against-r-network-meta-analysis-from-contrasts-glucose-lowering-drugs" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Network meta-analysis from contrasts: glucose-lowering drugs</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/network-senn2013.html"><span class="std std-doc">Network meta-analysis from contrasts: glucose-lowering drugs</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/network-senn2013.html"><span class="std std-doc">Back to the lesson: Network meta-analysis from contrasts: glucose-lowering drugs</span></a></p>
+<p class="count-line" data-n="86" data-big="2.4e-09" data-bad="0"><strong>Values listed on this page: 86</strong> (Python beside R, in the tables below). Largest difference 2.4e-09; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Network meta-analysis from contrasts: 10 glucose-lowering treatments, 26 trials, outcome HbA1c (percentage points)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">arms</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.senn2013</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"study"</span><span class="p">,</span><span class="w"> </span><span class="s">"treatment"</span><span class="p">,</span><span class="w"> </span><span class="s">"mi"</span><span class="p">,</span><span class="w"> </span><span class="s">"sdi"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni"</span><span class="p">)]</span><span class="w">   </span><span class="c1"># one row per trial arm: mean, SD, sample size</span>
+
+<span class="c1"># One row per contrast: every arm of a trial against its reference arm (placebo when the trial has one)</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">to.wide</span><span class="p">(</span><span class="n">arms</span><span class="p">,</span><span class="w"> </span><span class="n">study</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"study"</span><span class="p">,</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"treatment"</span><span class="p">,</span><span class="w"> </span><span class="n">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"placebo"</span><span class="p">,</span><span class="w"> </span><span class="n">grpvars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"mi"</span><span class="p">,</span><span class="w"> </span><span class="s">"sdi"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni"</span><span class="p">))</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"MD"</span><span class="p">,</span><span class="w"> </span><span class="n">m1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi.1</span><span class="p">,</span><span class="w"> </span><span class="n">sd1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sdi.1</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni.1</span><span class="p">,</span><span class="w"> </span><span class="n">m2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi.2</span><span class="p">,</span><span class="w"> </span><span class="n">sd2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sdi.2</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni.2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># Sampling covariance matrix: two contrasts of a multi-arm trial share the reference arm, so they covary by sd^2 / n of that arm</span>
+<span class="n">block</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">s</span><span class="o">$</span><span class="n">sdi.2</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">ni.2</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="w">  </span><span class="nf">diag</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">vi</span>
+<span class="w">  </span><span class="n">b</span>
+<span class="p">}</span>
+<span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">bldiag</span><span class="p">(</span><span class="nf">lapply</span><span class="p">(</span><span class="nf">split</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">unique</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="p">))),</span><span class="w"> </span><span class="n">block</span><span class="p">))</span><span class="w">   </span><span class="c1"># one block per trial, in row order</span>
+<span class="n">V_approx</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vcalc</span><span class="p">(</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">grp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">treatment.1</span><span class="p">,</span><span class="w"> </span><span class="n">grp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">treatment.2</span><span class="p">,</span><span class="w"> </span><span class="n">w1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni.1</span><span class="p">,</span><span class="w"> </span><span class="n">w2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ni.2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span><span class="w">   </span><span class="c1"># the shortcut, for comparison</span>
+
+<span class="c1"># Contrast columns: +1 for the first treatment of a row, -1 for the second, placebo last (the reference of the network)</span>
+<span class="n">dat</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">contrmat</span><span class="p">(</span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">grp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"treatment.1"</span><span class="p">,</span><span class="w"> </span><span class="n">grp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"treatment.2"</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"placebo"</span><span class="p">)</span>
+<span class="n">trts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">setdiff</span><span class="p">(</span><span class="nf">colnames</span><span class="p">(</span><span class="n">dat</span><span class="p">)[(</span><span class="nf">ncol</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">9</span><span class="p">)</span><span class="o">:</span><span class="nf">ncol</span><span class="p">(</span><span class="n">dat</span><span class="p">)],</span><span class="w"> </span><span class="s">"placebo"</span><span class="p">)</span>
+<span class="n">cons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">reformulate</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"0"</span><span class="p">,</span><span class="w"> </span><span class="n">trts</span><span class="p">))</span><span class="w">                    </span><span class="c1"># ~ 0 + acarbose + benfluorex + ...</span>
+
+<span class="c1"># Consistency model with one heterogeneity variance (correlation 1/2 between contrasts of the same trial)</span>
+<span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cons</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
+<span class="n">res</span>
+
+<span class="c1"># League table: all 45 pairwise differences from the 9 basic parameters</span>
+<span class="n">all_trts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">trts</span><span class="p">,</span><span class="w"> </span><span class="s">"placebo"</span><span class="p">)</span>
+<span class="n">pairs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">combn</span><span class="p">(</span><span class="n">all_trts</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">))</span>
+<span class="n">L</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">trts</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="m">1</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">trts</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="m">2</span><span class="p">])))</span>
+<span class="n">league</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">L</span><span class="p">)</span>
+<span class="nf">data.frame</span><span class="p">(</span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pairs</span><span class="p">[,</span><span class="w"> </span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pairs</span><span class="p">[,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="n">diff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">league</span><span class="o">$</span><span class="n">pred</span><span class="p">,</span><span class="w"> </span><span class="n">ci.lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">league</span><span class="o">$</span><span class="n">ci.lb</span><span class="p">,</span><span class="w"> </span><span class="n">ci.ub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">league</span><span class="o">$</span><span class="n">ci.ub</span><span class="p">)</span>
+
+<span class="c1"># Inconsistency, common-effect version: split the total Q into heterogeneity within designs and inconsistency between designs</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">dpar</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">design</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">comp</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">":"</span><span class="p">)</span><span class="w">   </span><span class="c1"># one parameter per design and contrast</span>
+<span class="n">fe_cons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cons</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">fe_des</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dpar</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">q_split</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">fe_des</span><span class="p">,</span><span class="w"> </span><span class="n">fe_cons</span><span class="p">)</span><span class="w">                    </span><span class="c1"># LRT equals Q(total) - Q(within designs)</span>
+<span class="n">q_split</span>
+
+<span class="c1"># Inconsistency, random-effects version: likelihood-ratio test of the design model against the consistency model</span>
+<span class="n">re_cons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cons</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">re_des</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dpar</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">)</span>
+<span class="n">lrt_inc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">re_des</span><span class="p">,</span><span class="w"> </span><span class="n">re_cons</span><span class="p">)</span>
+<span class="n">lrt_inc</span>
+
+<span class="c1"># Forest plot of every treatment against placebo, best (most negative) first</span>
+<span class="n">o</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"forest_R.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1700</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1100</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">)</span>
+<span class="nf">forest</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">res</span><span class="p">)[</span><span class="n">o</span><span class="p">],</span><span class="w"> </span><span class="n">sei</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res</span><span class="o">$</span><span class="n">se</span><span class="p">[</span><span class="n">o</span><span class="p">],</span><span class="w"> </span><span class="n">slab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">trts</span><span class="p">[</span><span class="n">o</span><span class="p">],</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Treatment"</span><span class="p">,</span><span class="w"> </span><span class="s">"Difference from placebo [95% CI]"</span><span class="p">),</span>
+<span class="w">       </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mean difference in HbA1c (percentage points)"</span><span class="p">)</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="data-preparation">
+<h3>Data preparation<a class="headerlink" href="#data-preparation" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data preparation</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of contrasts</p></td>
+<td><p>27</p></td>
+<td><p>27</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of trials</p></td>
+<td><p>26</p></td>
+<td><p>26</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean differences and sampling variances, all rows</p></td>
+<td><p>54 values</p></td>
+<td><p>54 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the mean differences</p></td>
+<td><p>-21.75</p></td>
+<td><p>-21.75</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the sampling variances</p></td>
+<td><p>1.28816</p></td>
+<td><p>1.28816</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Covariance of the two contrasts of the three-arm trial, exact</p></td>
+<td><p>0.115606</p></td>
+<td><p>0.115606</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Same covariance from the vcalc shortcut</p></td>
+<td><p>0.0891908</p></td>
+<td><p>0.0891908</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of all elements of V</p></td>
+<td><p>1.51937</p></td>
+<td><p>1.51937</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Column sums of the contrast matrix (10 treatments)</p></td>
+<td><p>10 values</p></td>
+<td><p>10 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="consistency-model-reml-each-treatment-against-placebo">
+<h3>Consistency model (REML): each treatment against placebo<a class="headerlink" href="#consistency-model-reml-each-treatment-against-placebo" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Consistency model (REML): each treatment against placebo</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>acarbose: estimate</p></td>
+<td><p>-0.841364</p></td>
+<td><p>-0.841364</p></td>
+<td><p>8.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>acarbose: standard error</p></td>
+<td><p>0.238426</p></td>
+<td><p>0.238426</p></td>
+<td><p>1.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>acarbose: CI lower</p></td>
+<td><p>-1.30867</p></td>
+<td><p>-1.30867</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>acarbose: CI upper</p></td>
+<td><p>-0.374057</p></td>
+<td><p>-0.374057</p></td>
+<td><p>2.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>benfluorex: estimate</p></td>
+<td><p>-0.7369</p></td>
+<td><p>-0.7369</p></td>
+<td><p>1.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>benfluorex: standard error</p></td>
+<td><p>0.2776</p></td>
+<td><p>0.2776</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>benfluorex: CI lower</p></td>
+<td><p>-1.28099</p></td>
+<td><p>-1.28099</p></td>
+<td><p>2.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>benfluorex: CI upper</p></td>
+<td><p>-0.192814</p></td>
+<td><p>-0.192814</p></td>
+<td><p>4.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>metformin: estimate</p></td>
+<td><p>-1.1284</p></td>
+<td><p>-1.1284</p></td>
+<td><p>3.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>metformin: standard error</p></td>
+<td><p>0.149402</p></td>
+<td><p>0.149402</p></td>
+<td><p>9.9e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>metformin: CI lower</p></td>
+<td><p>-1.42123</p></td>
+<td><p>-1.42123</p></td>
+<td><p>1.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>metformin: CI upper</p></td>
+<td><p>-0.835582</p></td>
+<td><p>-0.835582</p></td>
+<td><p>2.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>miglitol: estimate</p></td>
+<td><p>-0.949885</p></td>
+<td><p>-0.949885</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>miglitol: standard error</p></td>
+<td><p>0.225253</p></td>
+<td><p>0.225253</p></td>
+<td><p>1.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>miglitol: CI lower</p></td>
+<td><p>-1.39137</p></td>
+<td><p>-1.39137</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>miglitol: CI upper</p></td>
+<td><p>-0.508396</p></td>
+<td><p>-0.508396</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pioglitazone: estimate</p></td>
+<td><p>-1.1294</p></td>
+<td><p>-1.1294</p></td>
+<td><p>6.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pioglitazone: standard error</p></td>
+<td><p>0.211917</p></td>
+<td><p>0.211917</p></td>
+<td><p>1.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pioglitazone: CI lower</p></td>
+<td><p>-1.54476</p></td>
+<td><p>-1.54476</p></td>
+<td><p>3.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pioglitazone: CI upper</p></td>
+<td><p>-0.714054</p></td>
+<td><p>-0.714054</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rosiglitazone: estimate</p></td>
+<td><p>-1.23374</p></td>
+<td><p>-1.23374</p></td>
+<td><p>5.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rosiglitazone: standard error</p></td>
+<td><p>0.123457</p></td>
+<td><p>0.123457</p></td>
+<td><p>8.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rosiglitazone: CI lower</p></td>
+<td><p>-1.47571</p></td>
+<td><p>-1.47571</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rosiglitazone: CI upper</p></td>
+<td><p>-0.991768</p></td>
+<td><p>-0.991768</p></td>
+<td><p>1.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>sitagliptin: estimate</p></td>
+<td><p>-0.57</p></td>
+<td><p>-0.57</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>sitagliptin: standard error</p></td>
+<td><p>0.341447</p></td>
+<td><p>0.341447</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>sitagliptin: CI lower</p></td>
+<td><p>-1.23922</p></td>
+<td><p>-1.23922</p></td>
+<td><p>5.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>sitagliptin: CI upper</p></td>
+<td><p>0.0992244</p></td>
+<td><p>0.0992244</p></td>
+<td><p>5.0e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>sulfonylurea: estimate</p></td>
+<td><p>-0.417528</p></td>
+<td><p>-0.417528</p></td>
+<td><p>2.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>sulfonylurea: standard error</p></td>
+<td><p>0.23261</p></td>
+<td><p>0.23261</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>sulfonylurea: CI lower</p></td>
+<td><p>-0.873435</p></td>
+<td><p>-0.873435</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>sulfonylurea: CI upper</p></td>
+<td><p>0.0383792</p></td>
+<td><p>0.0383792</p></td>
+<td><p>3.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>vildagliptin: estimate</p></td>
+<td><p>-0.7</p></td>
+<td><p>-0.7</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>vildagliptin: standard error</p></td>
+<td><p>0.340755</p></td>
+<td><p>0.340755</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>vildagliptin: CI lower</p></td>
+<td><p>-1.36787</p></td>
+<td><p>-1.36787</p></td>
+<td><p>5.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>vildagliptin: CI upper</p></td>
+<td><p>-0.0321318</p></td>
+<td><p>-0.0321318</p></td>
+<td><p>5.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>z values and p values of the 9 coefficients</p></td>
+<td><p>18 values</p></td>
+<td><p>18 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>Heterogeneity variance tau^2</p></td>
+<td><p>0.0999145</p></td>
+<td><p>0.0999145</p></td>
+<td><p>1.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual heterogeneity QE (18 df)</p></td>
+<td><p>96.9841</p></td>
+<td><p>96.9841</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Omnibus test QM (9 df)</p></td>
+<td><p>167.962</p></td>
+<td><p>167.962</p></td>
+<td><p>2.4e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML log-likelihood</p></td>
+<td><p>-7.65706</p></td>
+<td><p>-7.65706</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="league-table-pairwise-differences-from-the-consistency-model">
+<h3>League table: pairwise differences from the consistency model<a class="headerlink" href="#league-table-pairwise-differences-from-the-consistency-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>League table: pairwise differences from the consistency model</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>metformin vs rosiglitazone: difference</p></td>
+<td><p>0.105335</p></td>
+<td><p>0.105335</p></td>
+<td><p>2.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>metformin vs rosiglitazone: standard error</p></td>
+<td><p>0.159983</p></td>
+<td><p>0.159983</p></td>
+<td><p>1.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>metformin vs rosiglitazone: CI lower</p></td>
+<td><p>-0.208227</p></td>
+<td><p>-0.208227</p></td>
+<td><p>1.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>metformin vs rosiglitazone: CI upper</p></td>
+<td><p>0.418897</p></td>
+<td><p>0.418897</p></td>
+<td><p>2.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>metformin vs sulfonylurea: difference</p></td>
+<td><p>-0.710876</p></td>
+<td><p>-0.710876</p></td>
+<td><p>1.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>metformin vs sulfonylurea: standard error</p></td>
+<td><p>0.227178</p></td>
+<td><p>0.227178</p></td>
+<td><p>1.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>metformin vs sulfonylurea: CI lower</p></td>
+<td><p>-1.15614</p></td>
+<td><p>-1.15614</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>metformin vs sulfonylurea: CI upper</p></td>
+<td><p>-0.265614</p></td>
+<td><p>-0.265614</p></td>
+<td><p>3.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rosiglitazone vs sulfonylurea: difference</p></td>
+<td><p>-0.816211</p></td>
+<td><p>-0.816211</p></td>
+<td><p>1.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rosiglitazone vs sulfonylurea: standard error</p></td>
+<td><p>0.229015</p></td>
+<td><p>0.229015</p></td>
+<td><p>1.7e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rosiglitazone vs sulfonylurea: CI lower</p></td>
+<td><p>-1.26507</p></td>
+<td><p>-1.26507</p></td>
+<td><p>3.4e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rosiglitazone vs sulfonylurea: CI upper</p></td>
+<td><p>-0.36735</p></td>
+<td><p>-0.36735</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pioglitazone vs rosiglitazone: difference</p></td>
+<td><p>0.104334</p></td>
+<td><p>0.104334</p></td>
+<td><p>8.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pioglitazone vs rosiglitazone: standard error</p></td>
+<td><p>0.216296</p></td>
+<td><p>0.216296</p></td>
+<td><p>1.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pioglitazone vs rosiglitazone: CI lower</p></td>
+<td><p>-0.319597</p></td>
+<td><p>-0.319597</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pioglitazone vs rosiglitazone: CI upper</p></td>
+<td><p>0.528266</p></td>
+<td><p>0.528266</p></td>
+<td><p>3.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>acarbose vs metformin: difference</p></td>
+<td><p>0.28704</p></td>
+<td><p>0.28704</p></td>
+<td><p>4.2e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>acarbose vs metformin: standard error</p></td>
+<td><p>0.250395</p></td>
+<td><p>0.250395</p></td>
+<td><p>1.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>acarbose vs metformin: CI lower</p></td>
+<td><p>-0.203725</p></td>
+<td><p>-0.203725</p></td>
+<td><p>3.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>acarbose vs metformin: CI upper</p></td>
+<td><p>0.777804</p></td>
+<td><p>0.777804</p></td>
+<td><p>2.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>sitagliptin vs vildagliptin: difference</p></td>
+<td><p>0.13</p></td>
+<td><p>0.13</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>sitagliptin vs vildagliptin: standard error</p></td>
+<td><p>0.48239</p></td>
+<td><p>0.48239</p></td>
+<td><p>3.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>sitagliptin vs vildagliptin: CI lower</p></td>
+<td><p>-0.815468</p></td>
+<td><p>-0.815468</p></td>
+<td><p>7.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>sitagliptin vs vildagliptin: CI upper</p></td>
+<td><p>1.07547</p></td>
+<td><p>1.07547</p></td>
+<td><p>7.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>All 45 comparisons: difference, standard error, confidence and prediction limits</p></td>
+<td><p>270 values</p></td>
+<td><p>270 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inconsistency-common-effect-split-of-q">
+<h3>Inconsistency: common-effect split of Q<a class="headerlink" href="#inconsistency-common-effect-split-of-q" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inconsistency: common-effect split of Q</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Q total (consistency model, 18 df)</p></td>
+<td><p>96.9841</p></td>
+<td><p>96.9841</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q total: p value</p></td>
+<td><p>7.87628e-13</p></td>
+<td><p>7.87628e-13</p></td>
+<td><p>2.8e-27</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q within designs (design model, 11 df)</p></td>
+<td><p>74.4498</p></td>
+<td><p>74.4498</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q within designs: p value</p></td>
+<td><p>1.72809e-11</p></td>
+<td><p>1.72809e-11</p></td>
+<td><p>3.2e-26</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q between designs = inconsistency (7 df)</p></td>
+<td><p>22.5342</p></td>
+<td><p>22.5342</p></td>
+<td><p>3.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q between designs: p value</p></td>
+<td><p>0.00205377</p></td>
+<td><p>0.00205377</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Degrees of freedom of the inconsistency test</p></td>
+<td><p>7</p></td>
+<td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood, consistency model</p></td>
+<td><p>-25.5733</p></td>
+<td><p>-25.5733</p></td>
+<td><p>3.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood, design model</p></td>
+<td><p>-14.3062</p></td>
+<td><p>-14.3062</p></td>
+<td><p>1.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inconsistency-random-effects-likelihood-ratio-test-ml">
+<h3>Inconsistency: random-effects likelihood-ratio test (ML)<a class="headerlink" href="#inconsistency-random-effects-likelihood-ratio-test-ml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inconsistency: random-effects likelihood-ratio test (ML)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>tau^2, consistency model</p></td>
+<td><p>0.056383</p></td>
+<td><p>0.056383</p></td>
+<td><p>2.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2, design model</p></td>
+<td><p>0.0380847</p></td>
+<td><p>0.0380847</p></td>
+<td><p>3.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood, consistency model</p></td>
+<td><p>-5.7773</p></td>
+<td><p>-5.7773</p></td>
+<td><p>2.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood, design model</p></td>
+<td><p>-2.91384</p></td>
+<td><p>-2.91384</p></td>
+<td><p>1.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Likelihood-ratio statistic (7 df)</p></td>
+<td><p>5.72693</p></td>
+<td><p>5.72693</p></td>
+<td><p>2.2e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.571972</p></td>
+<td><p>0.571972</p></td>
+<td><p>2.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Consistency model (ML): its 9 coefficients and standard errors</p></td>
+<td><p>18 values</p></td>
+<td><p>18 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>Design model: its 16 coefficients and standard errors</p></td>
+<td><p>32 values</p></td>
+<td><p>32 values</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="league-table-r-5-3-4-values">
+<h3>League table (R 5.3-4 values)<a class="headerlink" href="#league-table-r-5-3-4-values" title="Link to this heading">¶</a></h3>
+<p>Each cell is the mean difference in HbA1c, row treatment minus column treatment, with its 95% confidence interval. Negative values favour the row treatment. Treatments are sorted by their estimate against placebo.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row treatment minus column treatment</p></th>
+<th class="head"><p>pioglitazone</p></th>
+<th class="head"><p>metformin</p></th>
+<th class="head"><p>miglitol</p></th>
+<th class="head"><p>acarbose</p></th>
+<th class="head"><p>benfluorex</p></th>
+<th class="head"><p>vildagliptin</p></th>
+<th class="head"><p>sitagliptin</p></th>
+<th class="head"><p>sulfonylurea</p></th>
+<th class="head"><p>placebo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rosiglitazone</p></td>
+<td><p>-0.10 (-0.53, 0.32)</p></td>
+<td><p>-0.11 (-0.42, 0.21)</p></td>
+<td><p>-0.28 (-0.79, 0.22)</p></td>
+<td><p>-0.39 (-0.89, 0.10)</p></td>
+<td><p>-0.50 (-1.09, 0.10)</p></td>
+<td><p>-0.53 (-1.24, 0.18)</p></td>
+<td><p>-0.66 (-1.38, 0.05)</p></td>
+<td><p>-0.82 (-1.27, -0.37)</p></td>
+<td><p>-1.23 (-1.48, -0.99)</p></td>
+</tr>
+<tr class="row-odd"><td><p>pioglitazone</p></td>
+<td><p></p></td>
+<td><p>0.00 (-0.43, 0.43)</p></td>
+<td><p>-0.18 (-0.79, 0.43)</p></td>
+<td><p>-0.29 (-0.89, 0.31)</p></td>
+<td><p>-0.39 (-1.08, 0.29)</p></td>
+<td><p>-0.43 (-1.22, 0.36)</p></td>
+<td><p>-0.56 (-1.35, 0.23)</p></td>
+<td><p>-0.71 (-1.28, -0.14)</p></td>
+<td><p>-1.13 (-1.54, -0.71)</p></td>
+</tr>
+<tr class="row-even"><td><p>metformin</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.18 (-0.71, 0.35)</p></td>
+<td><p>-0.29 (-0.78, 0.20)</p></td>
+<td><p>-0.39 (-1.01, 0.23)</p></td>
+<td><p>-0.43 (-1.16, 0.30)</p></td>
+<td><p>-0.56 (-1.29, 0.17)</p></td>
+<td><p>-0.71 (-1.16, -0.27)</p></td>
+<td><p>-1.13 (-1.42, -0.84)</p></td>
+</tr>
+<tr class="row-odd"><td><p>miglitol</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.11 (-0.75, 0.53)</p></td>
+<td><p>-0.21 (-0.91, 0.49)</p></td>
+<td><p>-0.25 (-1.05, 0.55)</p></td>
+<td><p>-0.38 (-1.18, 0.42)</p></td>
+<td><p>-0.53 (-1.17, 0.10)</p></td>
+<td><p>-0.95 (-1.39, -0.51)</p></td>
+</tr>
+<tr class="row-even"><td><p>acarbose</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.10 (-0.82, 0.61)</p></td>
+<td><p>-0.14 (-0.96, 0.67)</p></td>
+<td><p>-0.27 (-1.09, 0.54)</p></td>
+<td><p>-0.42 (-0.93, 0.08)</p></td>
+<td><p>-0.84 (-1.31, -0.37)</p></td>
+</tr>
+<tr class="row-odd"><td><p>benfluorex</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.04 (-0.90, 0.82)</p></td>
+<td><p>-0.17 (-1.03, 0.70)</p></td>
+<td><p>-0.32 (-1.03, 0.39)</p></td>
+<td><p>-0.74 (-1.28, -0.19)</p></td>
+</tr>
+<tr class="row-even"><td><p>vildagliptin</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.13 (-1.08, 0.82)</p></td>
+<td><p>-0.28 (-1.09, 0.53)</p></td>
+<td><p>-0.70 (-1.37, -0.03)</p></td>
+</tr>
+<tr class="row-odd"><td><p>sitagliptin</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.15 (-0.96, 0.66)</p></td>
+<td><p>-0.57 (-1.24, 0.10)</p></td>
+</tr>
+<tr class="row-even"><td><p>sulfonylurea</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>-0.42 (-0.87, 0.04)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="Each treatment against placebo, R" src="../../_images/forest_R2.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 86 values. The text below may count saved quantities that are not all listed in a table (it names 488), so its numbers can differ from the 86 listed here.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 488 quantities (rows marked “values” stand for many numbers at once). The largest absolute difference from R in any of them is 2.4e-09;
+no quantity differs by more than 1e-6, the tolerance of the check column. The variance components come from a numerical optimiser, so quantities that depend on tau^2 agree to within about eight digits and closed-form ones to machine precision.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="network-hasselblad1998.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Network meta-analysis from arm-level counts: smoking cessation</span></a><a class="pn-next" href="normand1999.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Network meta-analysis from contrasts: glucose-lowering drugs</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#data-preparation">Data preparation</a></li>
+<li><a class="reference internal" href="#consistency-model-reml-each-treatment-against-placebo">Consistency model (REML): each treatment against placebo</a></li>
+<li><a class="reference internal" href="#league-table-pairwise-differences-from-the-consistency-model">League table: pairwise differences from the consistency model</a></li>
+<li><a class="reference internal" href="#inconsistency-common-effect-split-of-q">Inconsistency: common-effect split of Q</a></li>
+<li><a class="reference internal" href="#inconsistency-random-effects-likelihood-ratio-test-ml">Inconsistency: random-effects likelihood-ratio test (ML)</a></li>
+<li><a class="reference internal" href="#league-table-r-5-3-4-values">League table (R 5.3-4 values)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

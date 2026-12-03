@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovering effect sizes from incomplete reports - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/effect-size-conversion.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="recovering-effect-sizes-from-incomplete-reports">
+<h1>Recovering effect sizes from incomplete reports<a class="headerlink" href="#recovering-effect-sizes-from-incomplete-reports" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Recovering effect sizes from incomplete reports</p><p>R functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/conv.2x2.html"><code class="docutils literal notranslate"><span class="pre">conv.2x2</span></code></a> (R has no separate tip on this).</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 10 values, largest difference 3.3e-15. <a class="reference internal" href="../r-check/notes/effect-size-conversion.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Published studies rarely report what a meta-analysis needs. One gives a two-by-two table, another only an odds ratio and the sample margins, a third a confidence interval, a fourth a median with a range. <code>metafor</code> has a family of <code class="docutils literal notranslate"><span class="pre">conv</span></code> functions that turn such partial reports into the inputs of <code class="docutils literal notranslate"><span class="pre">escalc()</span></code> and <code class="docutils literal notranslate"><span class="pre">rma()</span></code>: <code class="docutils literal notranslate"><span class="pre">conv.2x2()</span></code> rebuilds cell counts, <code class="docutils literal notranslate"><span class="pre">conv.wald()</span></code> gets sampling variances from confidence intervals and test statistics, <code class="docutils literal notranslate"><span class="pre">conv.fivenum()</span></code> estimates means and standard deviations from five-number summaries, and <code class="docutils literal notranslate"><span class="pre">conv.delta()</span></code> transforms an estimate and its variance to another scale. All four fill in only what is missing (<code class="docutils literal notranslate"><span class="pre">replace</span> <span class="pre">=</span> <span class="pre">&quot;ifna&quot;</span></code> is the default) and return the data with the new columns appended.</p>
+<p>This page works through each function on small invented tables, so that no real study is misrepresented, and shows how the pieces fit together in a review where every study reports differently. Treat reconstructed values as approximations: they are less certain than values reported directly, and a sensitivity analysis that leaves them out is good practice.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Part 1, <code class="docutils literal notranslate"><span class="pre">conv.2x2()</span></code>: rebuild the cell counts of three studies from an odds ratio, a phi coefficient or a chi-square statistic plus the total and the two margins, and of two diagnostic studies from sensitivity, specificity and predictive values. Check how close the odds ratio of the rebuilt table is to the reported one.</p></li>
+<li><p>Part 2, <code class="docutils literal notranslate"><span class="pre">conv.wald()</span></code>: get log ratios and sampling variances from seven studies that report a ratio with a confidence interval, with only one bound, with a z value or with a p value; change the confidence level; pool the studies that can be used.</p></li>
+<li><p>Part 3, <code class="docutils literal notranslate"><span class="pre">conv.fivenum()</span></code>: estimate means and SDs from minimum, quartiles, median and maximum, in the combinations that studies report; see why the default returns missing values for skewed summaries and how <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">dist</span></code> and <code class="docutils literal notranslate"><span class="pre">transf</span></code> change that. Then run a small two-arm review, build standardised mean differences with <code class="docutils literal notranslate"><span class="pre">escalc()</span></code> and pool them with <code class="docutils literal notranslate"><span class="pre">rma()</span></code>.</p></li>
+<li><p>Part 4, <code class="docutils literal notranslate"><span class="pre">conv.delta()</span></code>: transform Fisher z values to correlations and logits to proportions together with their variances.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Recovering effect sizes from incomplete reports: conv_2x2, conv_wald, conv_fivenum, conv_delta (invented tables)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">nan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+<span class="c1">## Part 1: cell counts of 2x2 tables from summary statistics. The same three studies, reported three ways.</span>
+<span class="n">base</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ni"</span><span class="p">:</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">],</span> <span class="s2">"n1i"</span><span class="p">:</span> <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span> <span class="s2">"n2i"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">25</span><span class="p">]})</span>
+<span class="n">tab_or</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_2x2</span><span class="p">(</span><span class="n">ori</span><span class="o">=</span><span class="s2">"ori"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">ori</span><span class="o">=</span><span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">4.1</span><span class="p">]))</span>
+<span class="n">tab_ri</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_2x2</span><span class="p">(</span><span class="n">ri</span><span class="o">=</span><span class="s2">"ri"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">ri</span><span class="o">=</span><span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">]))</span>
+<span class="n">tab_x2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_2x2</span><span class="p">(</span><span class="n">x2i</span><span class="o">=</span><span class="s2">"x2i"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">x2i</span><span class="o">=</span><span class="p">[</span><span class="mf">9.1</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">]))</span>
+<span class="n">dx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ni"</span><span class="p">:</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">],</span> <span class="s2">"sens"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">],</span> <span class="s2">"spec"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">],</span> <span class="s2">"ppv"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">],</span> <span class="s2">"npv"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">]})</span>
+<span class="n">tab_dx</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_2x2</span><span class="p">(</span><span class="n">sens</span><span class="o">=</span><span class="s2">"sens"</span><span class="p">,</span> <span class="n">spec</span><span class="o">=</span><span class="s2">"spec"</span><span class="p">,</span> <span class="n">ppv</span><span class="o">=</span><span class="s2">"ppv"</span><span class="p">,</span> <span class="n">npv</span><span class="o">=</span><span class="s2">"npv"</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="s2">"ni"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dx</span><span class="p">)</span>
+<span class="n">es_or</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">tab_or</span><span class="p">[</span><span class="s2">"ai"</span><span class="p">],</span> <span class="n">bi</span><span class="o">=</span><span class="n">tab_or</span><span class="p">[</span><span class="s2">"bi"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">tab_or</span><span class="p">[</span><span class="s2">"ci"</span><span class="p">],</span> <span class="n">di</span><span class="o">=</span><span class="n">tab_or</span><span class="p">[</span><span class="s2">"di"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">tab_or</span><span class="p">[</span><span class="s2">"ori"</span><span class="p">]),</span> <span class="n">es_or</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">]]))</span>   <span class="c1"># log odds ratio: reported versus from the rebuilt table</span>
+
+<span class="c1">## Part 2: sampling variances from confidence intervals, z values and p values (ratios reported on the ratio scale)</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"study"</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"est"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.8</span><span class="p">,</span> <span class="mf">0.62</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span>
+                  <span class="s2">"lb"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span> <span class="s2">"ub"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.9</span><span class="p">,</span> <span class="mf">0.96</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span>
+                  <span class="s2">"zv"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span> <span class="s2">"pv"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">]})</span>
+<span class="n">wald</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_wald</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="s2">"est"</span><span class="p">,</span> <span class="n">ci_lb</span><span class="o">=</span><span class="s2">"lb"</span><span class="p">,</span> <span class="n">ci_ub</span><span class="o">=</span><span class="s2">"ub"</span><span class="p">,</span> <span class="n">zval</span><span class="o">=</span><span class="s2">"zv"</span><span class="p">,</span> <span class="n">pval</span><span class="o">=</span><span class="s2">"pv"</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+<span class="n">wald90</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_wald</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="s2">"est"</span><span class="p">,</span> <span class="n">ci_lb</span><span class="o">=</span><span class="s2">"lb"</span><span class="p">,</span> <span class="n">ci_ub</span><span class="o">=</span><span class="s2">"ub"</span><span class="p">,</span> <span class="n">zval</span><span class="o">=</span><span class="s2">"zv"</span><span class="p">,</span> <span class="n">pval</span><span class="o">=</span><span class="s2">"pv"</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+<span class="n">ok</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wald</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">))</span>                  <span class="c1"># study 6 has no estimate: drop it</span>
+<span class="n">fit_w</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wald</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)[</span><span class="n">ok</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wald</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)[</span><span class="n">ok</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">fit_w</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span><span class="o">.</span><span class="n">pred</span><span class="p">)</span>
+
+<span class="c1">## Part 3: means and SDs from five-number summaries</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"min"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"q1"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s2">"med"</span><span class="p">:</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">],</span> <span class="s2">"q3"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span>
+                  <span class="s2">"max"</span><span class="p">:</span> <span class="p">[</span><span class="mi">22</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">33</span><span class="p">],</span> <span class="s2">"n"</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">50</span><span class="p">]})</span>
+<span class="n">fiv</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q1"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"med"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q3"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">f</span><span class="p">)</span>
+<span class="n">fn_def</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_fivenum</span><span class="p">(</span><span class="o">**</span><span class="n">fiv</span><span class="p">)</span>                          <span class="c1"># skewed rows give NaN</span>
+<span class="n">fn_all</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_fivenum</span><span class="p">(</span><span class="o">**</span><span class="n">fiv</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>              <span class="c1"># estimate anyway</span>
+<span class="n">fn_log</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_fivenum</span><span class="p">(</span><span class="o">**</span><span class="n">fiv</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="s2">"lnorm"</span><span class="p">)</span>            <span class="c1"># log-normal data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fn_def</span><span class="o">.</span><span class="n">col_attrs</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">])</span>                          <span class="c1"># the skewness test behind the NaNs</span>
+
+<span class="c1"># A small two-arm review in which every study reports differently</span>
+<span class="n">trial</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"min1"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span>     <span class="s2">"q11"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span> <span class="s2">"med1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">18</span><span class="p">],</span> <span class="s2">"q31"</span><span class="p">:</span> <span class="p">[</span><span class="mi">21</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span>
+    <span class="s2">"max1"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">34</span><span class="p">],</span>  <span class="s2">"n1i"</span><span class="p">:</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
+    <span class="s2">"min2"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>     <span class="s2">"q12"</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span>  <span class="s2">"med2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">13</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="s2">"q32"</span><span class="p">:</span> <span class="p">[</span><span class="mi">19</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">nan</span><span class="p">],</span>
+    <span class="s2">"max2"</span><span class="p">:</span> <span class="p">[</span><span class="n">nan</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">nan</span><span class="p">,</span> <span class="mi">33</span><span class="p">],</span>  <span class="s2">"n2i"</span><span class="p">:</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">22</span><span class="p">]})</span>
+<span class="n">a1</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_fivenum</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min1"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q11"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"med1"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q31"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max1"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">trial</span><span class="p">,</span>
+                     <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="s2">"sd1i"</span><span class="p">))</span>
+<span class="n">a2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_fivenum</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="s2">"min2"</span><span class="p">,</span> <span class="n">q1</span><span class="o">=</span><span class="s2">"q12"</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="s2">"med2"</span><span class="p">,</span> <span class="n">q3</span><span class="o">=</span><span class="s2">"q32"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="s2">"max2"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">a1</span><span class="p">,</span>
+                     <span class="n">var_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="s2">"sd2i"</span><span class="p">))</span>
+<span class="n">smd</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="s2">"SMD"</span><span class="p">,</span> <span class="n">m1i</span><span class="o">=</span><span class="s2">"m1i"</span><span class="p">,</span> <span class="n">sd1i</span><span class="o">=</span><span class="s2">"sd1i"</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="s2">"n1i"</span><span class="p">,</span> <span class="n">m2i</span><span class="o">=</span><span class="s2">"m2i"</span><span class="p">,</span> <span class="n">sd2i</span><span class="o">=</span><span class="s2">"sd2i"</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="s2">"n2i"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">a2</span><span class="p">)</span>
+<span class="n">fit_s</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">smd</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">smd</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="nb">float</span><span class="p">))</span>
+
+<span class="c1">## Part 4: transform estimates and variances with the delta method. replace="all" overwrites existing values.</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">40</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">25</span><span class="p">])</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"yi"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.10</span><span class="p">],</span> <span class="s2">"vi"</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"ni"</span><span class="p">:</span> <span class="n">n</span><span class="p">})</span>
+<span class="n">r_z</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_delta</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="s2">"ni"</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">mf</span><span class="o">.</span><span class="n">transf_ztor</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">z</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>      <span class="c1"># Fisher z to correlation</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"yi"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]))),</span> <span class="s2">"vi"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">]})</span>
+<span class="n">p_t</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">conv_delta</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">mf</span><span class="o">.</span><span class="n">transf_ilogit</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>           <span class="c1"># logit to proportion</span>
+</pre></div>
+</div>
+<p>In Python the arguments name columns of the data frame (<code class="docutils literal notranslate"><span class="pre">ori=&quot;ori&quot;</span></code>), and a conv result is returned as a data frame that can be indexed by column name.</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[[ 0.91629073  0.98082925]
+ [-0.51082562 -0.50554857]
+ [ 1.41098697  1.38629436]]
+[1.23516356]
+{'tval': array([0.4       , 0.11111111, 0.51728004, 0.59483907]), 'crit': array([0.31792478, 0.34044686, 0.50615961, 0.42394407]), 'sig': [True, False, True, True], 'dist': ['norm', 'norm', 'norm', 'norm']}
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p><strong>Part 1.</strong> The three routes use the same margins, yet rebuild different tables, because each statistic carries different information. For the second study (total 200, margins 90 and 120) the odds ratio of 0.6 gives cells [48, 42, 72, 38], the phi coefficient gives [47, 43, 73, 37] and the chi-square statistic gives [61, 29, 59, 51]. The log odds ratio of the rebuilt table is not the reported one: 0.981 against 0.916 for the first study, -0.506 against -0.511 for the second, because counts are whole numbers. The diagnostic route finds the counts by optimisation so that sensitivity, specificity and the predictive values match as well as possible.</p>
+<section id="cell-counts-rebuilt-by-conv-2x2-ai-bi-ci-di-for-each-study">
+<h3>Cell counts rebuilt by conv.2x2 (ai, bi, ci, di for each study)<a class="headerlink" href="#cell-counts-rebuilt-by-conv-2x2-ai-bi-ci-di-for-each-study" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell counts rebuilt by conv.2x2 (ai, bi, ci, di for each study)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>from the odds ratio: ai</p></td>
+<td><p>32, 48, 15</p></td>
+</tr>
+<tr class="row-odd"><td><p>from the odds ratio: bi</p></td>
+<td><p>28, 42, 15</p></td>
+</tr>
+<tr class="row-even"><td><p>from the odds ratio: ci</p></td>
+<td><p>18, 72, 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>from the odds ratio: di</p></td>
+<td><p>42, 38, 40</p></td>
+</tr>
+<tr class="row-even"><td><p>from the phi coefficient: ai</p></td>
+<td><p>32, 47, 15</p></td>
+</tr>
+<tr class="row-odd"><td><p>from the phi coefficient: bi</p></td>
+<td><p>28, 43, 15</p></td>
+</tr>
+<tr class="row-even"><td><p>from the phi coefficient: ci</p></td>
+<td><p>18, 73, 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>from the phi coefficient: di</p></td>
+<td><p>42, 37, 40</p></td>
+</tr>
+<tr class="row-even"><td><p>from the chi-square statistic: ai</p></td>
+<td><p>34, 61, 15</p></td>
+</tr>
+<tr class="row-odd"><td><p>from the chi-square statistic: bi</p></td>
+<td><p>26, 29, 15</p></td>
+</tr>
+<tr class="row-even"><td><p>from the chi-square statistic: ci</p></td>
+<td><p>16, 59, 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>from the chi-square statistic: di</p></td>
+<td><p>44, 51, 40</p></td>
+</tr>
+<tr class="row-even"><td><p>diagnostic accuracy: ai</p></td>
+<td><p>54, 32</p></td>
+</tr>
+<tr class="row-odd"><td><p>diagnostic accuracy: bi</p></td>
+<td><p>14, 21</p></td>
+</tr>
+<tr class="row-even"><td><p>diagnostic accuracy: ci</p></td>
+<td><p>10, 14</p></td>
+</tr>
+<tr class="row-odd"><td><p>diagnostic accuracy: di</p></td>
+<td><p>122, 83</p></td>
+</tr>
+<tr class="row-even"><td><p>odds ratio route with correct = FALSE: ai</p></td>
+<td><p>32, 48, 15</p></td>
+</tr>
+<tr class="row-odd"><td><p>odds ratio route with correct = FALSE: bi</p></td>
+<td><p>28, 42, 15</p></td>
+</tr>
+<tr class="row-even"><td><p>odds ratio route with correct = FALSE: ci</p></td>
+<td><p>18, 72, 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>odds ratio route with correct = FALSE: di</p></td>
+<td><p>42, 38, 40</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="log-odds-ratio-reported-and-from-the-rebuilt-table-odds-ratio-route">
+<h3>Log odds ratio: reported and from the rebuilt table (odds ratio route)<a class="headerlink" href="#log-odds-ratio-reported-and-from-the-rebuilt-table-odds-ratio-route" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Log odds ratio: reported and from the rebuilt table (odds ratio route)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>log of the reported odds ratio</p></td>
+<td><p>0.9163, -0.5108, 1.411</p></td>
+</tr>
+<tr class="row-odd"><td><p>log odds ratio from the rebuilt counts (escalc)</p></td>
+<td><p>0.9808, -0.5055, 1.386</p></td>
+</tr>
+<tr class="row-even"><td><p>Sampling variance from the rebuilt counts</p></td>
+<td><p>0.1463, 0.08485, 0.2583</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Part 2.</strong> The variance comes from whichever information is present, in this order: the interval, then the z value, then the p value. Studies 1, 2 and 4 give both bounds; study 3 gives only the upper bound, so the variance comes from the distance to the estimate; study 5 gives a z value of 2.2, study 7 a p value of 0.03. Study 6 has a z value but no estimate, so nothing can be recovered and its row stays missing. If the same intervals are read as 90% intervals the variances change (for study 1 from 0.0612 to 0.0868): a 90% interval of the same width covers fewer standard errors, so it implies a larger variance. Supplying the sample sizes with <code class="docutils literal notranslate"><span class="pre">n</span></code> made no difference to the variances in either language for this table. The pooled ratio from the six usable studies is 1.235 (95% interval 0.844 to 1.808), with tau^2 = 0.186.</p>
+</section>
+<section id="sampling-variances-from-conv-wald-7-studies-log-scale">
+<h3>Sampling variances from conv.wald (7 studies, log scale)<a class="headerlink" href="#sampling-variances-from-conv-wald-7-studies-log-scale" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sampling variances from conv.wald (7 studies, log scale)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Log ratio, yi</p></td>
+<td><p>0.5878, -0.478, 0.8755, 0.09531, 0.4055, NA, -0.1054</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance, vi (95% intervals)</p></td>
+<td><p>0.06116, 0.04988, 0.06136, 0.05124, 0.03397, NA, 0.002357</p></td>
+</tr>
+<tr class="row-even"><td><p>Sampling variance, vi (level = 90)</p></td>
+<td><p>0.08683, 0.07082, 0.08712, 0.07275, 0.03397, NA, 0.002357</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance, vi (n supplied)</p></td>
+<td><p>0.06116, 0.04988, 0.06136, 0.05124, 0.03397, NA, 0.002357</p></td>
+</tr>
+<tr class="row-even"><td><p>Pooled log ratio (REML, 6 studies)</p></td>
+<td><p>0.2112</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.1944</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.1856</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pooled ratio (predict, transf = exp)</p></td>
+<td><p>1.235</p></td>
+</tr>
+<tr class="row-even"><td><p>Pooled ratio, CI lower</p></td>
+<td><p>0.8438</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pooled ratio, CI upper</p></td>
+<td><p>1.808</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Part 3.</strong> The default of <code class="docutils literal notranslate"><span class="pre">conv.fivenum()</span></code> has a safeguard: with <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> a study is excluded when a skewness test is significant, because the formulas assume roughly normal data. Here the test statistics are 0.400, 0.111, 0.517 and 0.595 against critical values of 0.318, 0.340, 0.506 and 0.424, so three of the four rows are flagged and return missing values. With <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">=</span> <span class="pre">FALSE</span></code> all four rows get estimates (means 8.80, 9.35, 10.43, 11.73); with <code class="docutils literal notranslate"><span class="pre">dist</span> <span class="pre">=</span> <span class="pre">&quot;lnorm&quot;</span></code> they are estimated as log-normal data and are higher (8.91, 11.40, 11.49, 12.23), with larger SDs in every row. Which assumption is right depends on the outcome; the point of the page is that the choice moves the numbers, not that either is correct for these invented data.</p>
+</section>
+<section id="means-and-sds-from-five-number-summaries-4-rows">
+<h3>Means and SDs from five-number summaries (4 rows)<a class="headerlink" href="#means-and-sds-from-five-number-summaries-4-rows" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Means and SDs from five-number summaries (4 rows)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default (test = TRUE): mean</p></td>
+<td><p>NA, 9.353, NA, NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default (test = TRUE): SD</p></td>
+<td><p>NA, 6.836, NA, NA</p></td>
+</tr>
+<tr class="row-even"><td><p>test = FALSE: mean</p></td>
+<td><p>8.804, 9.353, 10.43, 11.73</p></td>
+</tr>
+<tr class="row-odd"><td><p>test = FALSE: SD</p></td>
+<td><p>4.637, 6.836, 7.492, 7.087</p></td>
+</tr>
+<tr class="row-even"><td><p>dist = lnorm: mean</p></td>
+<td><p>8.909, 11.4, 11.49, 12.23</p></td>
+</tr>
+<tr class="row-odd"><td><p>dist = lnorm: SD</p></td>
+<td><p>5.16, 9.67, 11.59, 8.192</p></td>
+</tr>
+<tr class="row-even"><td><p>dist = lnorm, transf = FALSE: mean (log scale)</p></td>
+<td><p>2.042, 2.146, 2.07, 2.316</p></td>
+</tr>
+<tr class="row-odd"><td><p>dist = lnorm, transf = FALSE: SD (log scale)</p></td>
+<td><p>0.5483, 0.772, 0.8781, 0.6193</p></td>
+</tr>
+<tr class="row-even"><td><p>Skewness test statistic</p></td>
+<td><p>0.4, 0.1111, 0.5173, 0.5948</p></td>
+</tr>
+<tr class="row-odd"><td><p>Critical value</p></td>
+<td><p>0.3179, 0.3404, 0.5062, 0.4239</p></td>
+</tr>
+<tr class="row-even"><td><p>Significant (1 = yes)</p></td>
+<td><p>1, 0, 1, 1</p></td>
+</tr>
+</tbody>
+</table>
+<p>The two-arm review has five studies that report a mix of min / median / max, quartiles or all five values for each arm. All of them get means and SDs with <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">=</span> <span class="pre">FALSE</span></code>, giving five standardised mean differences between 0.32 and 0.42; the pooled SMD is 0.353 (standard error 0.110), with tau^2 = 0.000 and I^2 = 0.0%. Estimated means and SDs are more variable than reported ones, so these sampling variances are somewhat too small.</p>
+</section>
+<section id="a-small-two-arm-review-means-and-sds-estimated-then-smd-pooled-5-studies">
+<h3>A small two-arm review: means and SDs estimated, then SMD pooled (5 studies)<a class="headerlink" href="#a-small-two-arm-review-means-and-sds-estimated-then-smd-pooled-5-studies" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A small two-arm review: means and SDs estimated, then SMD pooled (5 studies)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Treatment mean</p></td>
+<td><p>16.36, 15.94, 15.73, 17.71, 18.89</p></td>
+</tr>
+<tr class="row-odd"><td><p>Treatment SD</p></td>
+<td><p>7.006, 6.42, 6.801, 6.09, 6.958</p></td>
+</tr>
+<tr class="row-even"><td><p>Control mean</p></td>
+<td><p>14.07, 13.29, 13.59, 15.35, 16.27</p></td>
+</tr>
+<tr class="row-odd"><td><p>Control SD</p></td>
+<td><p>7.006, 6.058, 6.518, 6.862, 7.069</p></td>
+</tr>
+<tr class="row-even"><td><p>Standardised mean difference</p></td>
+<td><p>0.3222, 0.419, 0.3177, 0.3608, 0.3664</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling variance</p></td>
+<td><p>0.06753, 0.08188, 0.05063, 0.03802, 0.09705</p></td>
+</tr>
+<tr class="row-even"><td><p>Pooled SMD (REML)</p></td>
+<td><p>0.3529</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.1095</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Part 4.</strong> A Fisher z of 0.30 with variance 0.0270 (n = 40) becomes a correlation of 0.2913 with variance 0.0226; the variance is multiplied by the squared derivative, here (1 - r^2)^2. The default <code class="docutils literal notranslate"><span class="pre">replace</span> <span class="pre">=</span> <span class="pre">&quot;ifna&quot;</span></code> would leave yi and vi untouched when they already exist, which is why the snippets pass <code class="docutils literal notranslate"><span class="pre">replace</span> <span class="pre">=</span> <span class="pre">&quot;all&quot;</span></code>.</p>
+</section>
+<section id="conv-delta">
+<h3>conv.delta<a class="headerlink" href="#conv-delta" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>conv.delta</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fisher z to correlation: yi</p></td>
+<td><p>0.2913, 0.5005, -0.09967</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fisher z to correlation: vi</p></td>
+<td><p>0.02263, 0.006457, 0.04456</p></td>
+</tr>
+<tr class="row-even"><td><p>Logit to proportion: yi</p></td>
+<td><p>0.2, 0.5, 0.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logit to proportion: vi</p></td>
+<td><p>0.001024, 0.00125, 0.002205</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The three routes rebuild different 2 x 2 tables from the same margins. For the second study (total 200) the odds ratio gives cells 48, 42, 72, 38, the phi coefficient gives 47, 43, 73, 37 and the chi-square statistic gives 61, 29, 59, 51. Counts are whole numbers, so the log odds ratio of a rebuilt table is close to the reported one but not equal to it (0.981 against 0.916 for the first study). The variance of a converted estimate comes from the interval first, then the z value, then the p value, and a study with only a z value and no estimate cannot be recovered. The pooled ratio from the six usable studies is 1.235.</p>
+<p>Wolfgang Viechtbauer’s reference pages for the functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/conv.2x2.html"><code class="docutils literal notranslate"><span class="pre">conv.2x2</span></code></a>.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the documentation of the <code class="docutils literal notranslate"><span class="pre">conv</span></code> functions in the <code>metafor</code> project (https://www.metafor-project.org/doku.php/metafor, function manual at https://wviechtb.github.io/metafor/); see the original for the R version. The methods follow Bonett (2007), Luo et al. (2016), Wan et al. (2014) and Shi et al. (2020, 2023); the tables on this page are invented.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="blup-ranef-multilevel.html"><span class="pn-label">previous</span><span class="pn-title">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a><a class="pn-next" href="../recipes.html"><span class="pn-label">next</span><span class="pn-title">Frequently needed recipes</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Recovering effect sizes from incomplete reports</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#cell-counts-rebuilt-by-conv-2x2-ai-bi-ci-di-for-each-study">Cell counts rebuilt by conv.2x2 (ai, bi, ci, di for each study)</a></li>
+<li><a class="reference internal" href="#log-odds-ratio-reported-and-from-the-rebuilt-table-odds-ratio-route">Log odds ratio: reported and from the rebuilt table (odds ratio route)</a></li>
+<li><a class="reference internal" href="#sampling-variances-from-conv-wald-7-studies-log-scale">Sampling variances from conv.wald (7 studies, log scale)</a></li>
+<li><a class="reference internal" href="#means-and-sds-from-five-number-summaries-4-rows">Means and SDs from five-number summaries (4 rows)</a></li>
+<li><a class="reference internal" href="#a-small-two-arm-review-means-and-sds-estimated-then-smd-pooled-5-studies">A small two-arm review: means and SDs estimated, then SMD pooled (5 studies)</a></li>
+<li><a class="reference internal" href="#conv-delta">conv.delta</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

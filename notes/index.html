@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips and notes - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/index.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="#" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tips and notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="tips-and-notes">
+<h1>Tips and notes<a class="headerlink" href="#tips-and-notes" title="Link to this heading">¶</a></h1>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>The tips are short notes on single questions that come up when fitting meta-analytic models: how to prepare data, how one function relates to another, how to read a coefficient, what to do
+when a fit does not converge. This page is the index. Each note is written for R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python, with the two outputs side by side where a number is involved.
+This index runs no code and shows no numbers, so there is nothing to compare across the languages here.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
+</section>
+<section id="how-to-use-the-index">
+<h2>How to use the index<a class="headerlink" href="#how-to-use-the-index" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Find the group that matches your question (the groups are by topic, not by difficulty).</p></li>
+<li><p>Open the note; each one states the data it uses, the call in each language and the agreement of the two outputs.</p></li>
+<li><p>For general help (documentation, version checks, how to ask) see the page on documentation and help; for short answers to common questions see the frequently asked questions.</p></li>
+</ol>
+</section>
+<section id="the-notes-30">
+<h2>The notes (30)<a class="headerlink" href="#the-notes-30" title="Link to this heading">¶</a></h2>
+<section id="preparing-data">
+<h3>Preparing data<a class="headerlink" href="#preparing-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="assembling-data-or.html"><span class="std std-doc">Assembling data for a meta-analysis of log odds ratios</span></a>: how to lay out two-by-two counts, compute the effect sizes and check them before fitting.</p></li>
+<li><p><a class="reference internal" href="assembling-data-smd.html"><span class="std std-doc">Assembling data for a meta-analysis of standardized mean differences</span></a>: how to lay out group means, standard deviations and sample sizes.</p></li>
+<li><p><a class="reference internal" href="input-to-rma-function.html"><span class="std std-doc">Giving the right inputs to rma()</span></a>: which combinations of arguments the fitting function accepts and what each one means.</p></li>
+</ul>
+</section>
+<section id="comparing-functions-models-and-software">
+<h3>Comparing functions, models and software<a class="headerlink" href="#comparing-functions-models-and-software" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="regression-with-rma.html"><span class="std std-doc">Ordinary regression and meta-regression</span></a>: when a weighted regression and a mixed-effects meta-regression give the same numbers and when they do not.</p></li>
+<li><p><a class="reference internal" href="rma-uni-vs-rma-mv.html"><span class="std std-doc">The univariate and the multilevel fitting function</span></a>: the same model fitted two ways.</p></li>
+<li><p><a class="reference internal" href="two-stage-analysis.html"><span class="std std-doc">Two-stage analysis against a mixed model for longitudinal data</span></a>: pooling per-study estimates against one joint model (adapted).</p></li>
+<li><p><a class="reference internal" href="comp-mh-different-software.html"><span class="std std-doc">Mantel-Haenszel in different programs</span></a>: why the same tables can give different heterogeneity statistics.</p></li>
+<li><p><a class="reference internal" href="random-effects-mh-method.html"><span class="std std-doc">The random-effects Mantel-Haenszel approach of systematic-review software</span></a>: how to reproduce it with the building blocks of the package.</p></li>
+<li><p><a class="reference internal" href="hunter-schmidt-method.html"><span class="std std-doc">The Hunter-Schmidt method</span></a>: correlations, the HS estimator and the weights it implies.</p></li>
+<li><p><a class="reference internal" href="clogit-paired-binary-data.html"><span class="std std-doc">Conditional logistic regression for paired binary data</span></a>: fitting matched-pair counts with a conditional model (adapted).</p></li>
+</ul>
+</section>
+<section id="meta-regression">
+<h3>Meta-regression<a class="headerlink" href="#meta-regression" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="models-with-or-without-intercept.html"><span class="std std-doc">Models with and without an intercept</span></a>: how the coefficients and the omnibus test change.</p></li>
+<li><p><a class="reference internal" href="meta-regression-with-log-rr.html"><span class="std std-doc">Interpreting coefficients when the outcome is a log risk ratio</span></a>: back-transforming slopes and predictions.</p></li>
+<li><p><a class="reference internal" href="testing-factors-lincoms.html"><span class="std std-doc">Testing factors and linear combinations of parameters</span></a>: contrasts and joint tests.</p></li>
+<li><p><a class="reference internal" href="multiple-factors-interactions.html"><span class="std std-doc">Several factors and their interaction</span></a>: coding, testing and predicting.</p></li>
+<li><p><a class="reference internal" href="computing-adjusted-effects.html"><span class="std std-doc">Adjusted effects from a meta-regression</span></a>: predictions at chosen moderator values and averaging over a factor.</p></li>
+<li><p><a class="reference internal" href="diff-omnibus-vs-individual-tests.html"><span class="std std-doc">Omnibus test against tests of single coefficients</span></a>: why they can disagree.</p></li>
+<li><p><a class="reference internal" href="increasing-tau2-when-adding-moderators.html"><span class="std std-doc">Why tau squared can go up when a moderator is added</span></a>: an effect of estimation, not a software fault.</p></li>
+<li><p><a class="reference internal" href="ci-for-r2.html"><span class="std std-doc">Confidence intervals for R squared</span></a>: a resampling approach (adapted: our own resampling code in place of the R boot package).</p></li>
+<li><p><a class="reference internal" href="comp-two-independent-estimates.html"><span class="std std-doc">Comparing estimates from independent analyses or subgroups</span></a>: a z test for the difference and when it is valid.</p></li>
+<li><p><a class="reference internal" href="different-tau2-across-subgroups.html"><span class="std std-doc">Letting tau squared differ between subgroups</span></a>: separate heterogeneity per group.</p></li>
+<li><p><a class="reference internal" href="non-linear-meta-regression.html"><span class="std std-doc">Non-linear relationships</span></a>: polynomials and splines in the moderator.</p></li>
+</ul>
+</section>
+<section id="working-with-other-packages-adapted">
+<h3>Working with other packages (adapted)<a class="headerlink" href="#working-with-other-packages-adapted" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="bootstrapping-with-ma.html"><span class="std std-doc">Bootstrapping meta-analytic models</span></a>: resampling studies and refitting.</p></li>
+<li><p><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html"><span class="std std-doc">Model selection over many moderators</span></a>: fitting all candidate models and comparing information criteria.</p></li>
+<li><p><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html"><span class="std std-doc">Multiple imputation of missing moderators</span></a>: imputing, fitting and pooling.</p></li>
+</ul>
+</section>
+<section id="multilevel-and-multivariate-models">
+<h3>Multilevel and multivariate models<a class="headerlink" href="#multilevel-and-multivariate-models" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="i2-multilevel-multivariate.html"><span class="std std-doc">I squared for multilevel and multivariate models</span></a>: splitting variability by level.</p></li>
+<li><p><a class="reference internal" href="weights-in-rma-mv-models.html"><span class="std std-doc">How weights work in multilevel models</span></a>: what weights mean when random effects are crossed or nested.</p></li>
+</ul>
+</section>
+<section id="other-topics">
+<h3>Other topics<a class="headerlink" href="#other-topics" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="speeding-up-model-fitting.html"><span class="std std-doc">Speeding up model fitting</span></a>: options that shorten the run time of large models.</p></li>
+<li><p><a class="reference internal" href="convergence-problems-rma.html"><span class="std std-doc">Convergence problems with rma()</span></a>: what to try when the fit does not converge.</p></li>
+<li><p><a class="reference internal" href="convergence-problems-rma-mv.html"><span class="std std-doc">Convergence problems with rma.mv()</span></a>: optimisers, starting values and profile likelihood checks.</p></li>
+</ul>
+<p>Notes marked “adapted” use an R-only package in the original discussion (for example <code class="docutils literal notranslate"><span class="pre">boot</span></code>, <code class="docutils literal notranslate"><span class="pre">glmulti</span></code>, <code class="docutils literal notranslate"><span class="pre">MuMIn</span></code>, <code class="docutils literal notranslate"><span class="pre">mice</span></code>, <code class="docutils literal notranslate"><span class="pre">lme4</span></code>, <code class="docutils literal notranslate"><span class="pre">nlme</span></code>). The adapted notes use our own implementation or the closest Python equivalent and say plainly what differs. Where a note found an option that Python lacks, it says so in a closing section headed “Not yet available”. Most notes have one; a few found nothing missing and have none.</p>
+<p>Two older topics have been folded into current notes: model selection with <code class="docutils literal notranslate"><span class="pre">glmulti</span></code> alone (in the note on model selection above) and the earlier comparison of <code class="docutils literal notranslate"><span class="pre">rma()</span></code> with <code class="docutils literal notranslate"><span class="pre">lm()</span></code> and <code class="docutils literal notranslate"><span class="pre">lme()</span></code> (in the note on <code class="docutils literal notranslate"><span class="pre">rma()</span></code> next to <code class="docutils literal notranslate"><span class="pre">lm()</span></code>, <code class="docutils literal notranslate"><span class="pre">lme()</span></code> and <code class="docutils literal notranslate"><span class="pre">lmer()</span></code>).</p>
+</section>
+</section>
+<section id="related-pages">
+<h2>Related pages<a class="headerlink" href="#related-pages" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../help.html"><span class="std std-doc">Documentation and help</span></a></p></li>
+<li><p><a class="reference internal" href="../faq.html"><span class="std std-doc">Frequently asked questions</span></a></p></li>
+</ul>
+<hr class="docutils" />
+<p>Inspired by the Tips and Notes index of the <code>metafor</code> project; see the <a class="reference external" href="https://www.metafor-project.org/doku.php/tips">original</a> for the R version.</p>
+</section>
+<section id="older-notes-kept-for-their-links">
+<h2>Older notes kept for their links<a class="headerlink" href="#older-notes-kept-for-their-links" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="model-selection-with-glmulti.html"><span class="std std-doc">Model Selection with an All-Subsets Search (replaces the glmulti page)</span></a></p></li>
+<li><p><a class="reference internal" href="deltamethod.html"><span class="std std-doc">Standard Errors of Transformed Estimates: the Delta Method</span></a></p></li>
+<li><p><a class="reference internal" href="blup-ranef-multilevel.html"><span class="std std-doc">Study-Level Predictions from Multilevel Models: ranef(), blup() and predict()</span></a></p></li>
+<li><p><a class="reference internal" href="effect-size-conversion.html"><span class="std std-doc">Recovering Effect Sizes from Incomplete Reports</span></a></p></li>
+</ul>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p><div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Tips and notes</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#how-to-use-the-index">How to use the index</a></li>
+<li><a class="reference internal" href="#the-notes-30">The notes (30)</a><ul>
+<li><a class="reference internal" href="#preparing-data">Preparing data</a></li>
+<li><a class="reference internal" href="#comparing-functions-models-and-software">Comparing functions, models and software</a></li>
+<li><a class="reference internal" href="#meta-regression">Meta-regression</a></li>
+<li><a class="reference internal" href="#working-with-other-packages-adapted">Working with other packages (adapted)</a></li>
+<li><a class="reference internal" href="#multilevel-and-multivariate-models">Multilevel and multivariate models</a></li>
+<li><a class="reference internal" href="#other-topics">Other topics</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#related-pages">Related pages</a></li>
+<li><a class="reference internal" href="#older-notes-kept-for-their-links">Older notes kept for their links</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

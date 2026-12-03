@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Rare events: Mantel-Haenszel, Peto and exact models compared - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/rare-events-nissen2007.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-rare-events-mantel-haenszel-peto-and-exact-models-compared">
+<h1>Numbers checked against R: Rare events: Mantel-Haenszel, Peto and exact models compared<a class="headerlink" href="#numbers-checked-against-r-rare-events-mantel-haenszel-peto-and-exact-models-compared" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Rare events: Mantel-Haenszel, Peto and exact models compared</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/rare-events-nissen2007.html"><span class="std std-doc">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/rare-events-nissen2007.html"><span class="std std-doc">Back to the lesson: Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></p>
+<p class="count-line" data-n="153" data-big="1.0e+00" data-bad="9"><strong>Values listed on this page: 153</strong> (Python beside R, in the tables below). Largest difference 1.0e+00; 9 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Rare events: inverse-variance pooling with corrections, Mantel-Haenszel, Peto and exact models</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.nissen2007</span><span class="w">   </span><span class="c1"># 42 trials of rosiglitazone against a comparator</span>
+<span class="n">mi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">treat.infarction</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">treat.total</span><span class="p">,</span><span class="w">   </span><span class="c1"># myocardial infarctions and patients, rosiglitazone</span>
+<span class="w">                 </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">cont.infarction</span><span class="p">,</span><span class="w">  </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">cont.total</span><span class="p">)</span><span class="w">    </span><span class="c1"># the same in the comparator arm</span>
+
+<span class="c1"># How sparse are the tables?</span>
+<span class="n">both_zero</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mi</span><span class="o">$</span><span class="n">ai</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mi</span><span class="o">$</span><span class="n">ci</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span>
+<span class="n">one_zero</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">xor</span><span class="p">(</span><span class="n">mi</span><span class="o">$</span><span class="n">ai</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">mi</span><span class="o">$</span><span class="n">ci</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">trials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">mi</span><span class="p">),</span><span class="w"> </span><span class="n">both_zero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">both_zero</span><span class="p">),</span><span class="w"> </span><span class="n">one_zero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">one_zero</span><span class="p">),</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">mi</span><span class="o">$</span><span class="n">ai</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mi</span><span class="o">$</span><span class="n">ci</span><span class="p">))</span>
+
+<span class="c1"># 1. Inverse-variance pooling of log odds ratios: the answer depends on the continuity correction</span>
+<span class="n">es_none</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w">          </span><span class="c1"># no correction</span>
+<span class="n">es_default</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">)</span><span class="w">                   </span><span class="c1"># 1/2 where a cell is zero</span>
+<span class="n">es_drop00</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">drop00</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w">    </span><span class="c1"># and no-event trials set aside</span>
+<span class="n">es_all</span><span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"all"</span><span class="p">)</span><span class="w">       </span><span class="c1"># 1/2 in every trial</span>
+<span class="n">iv_none</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">es_none</span><span class="p">,</span><span class="w">    </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span>
+<span class="n">iv_default</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">es_default</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span>
+<span class="n">iv_drop00</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">es_drop00</span><span class="p">,</span><span class="w">  </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span>
+<span class="n">iv_all</span><span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">es_all</span><span class="p">,</span><span class="w">     </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span>
+<span class="n">iv_re</span><span class="w">      </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">es_drop00</span><span class="p">,</span><span class="w">  </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span><span class="w">   </span><span class="c1"># random-effects version</span>
+
+<span class="c1"># 2. Methods that work from the counts and need no correction for the pooled odds ratio</span>
+<span class="n">mh</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mh</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">)</span><span class="w">                    </span><span class="c1"># Mantel-Haenszel odds ratio</span>
+<span class="n">peto</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.peto</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">)</span><span class="w">                  </span><span class="c1"># Peto's one-step odds ratio</span>
+<span class="n">mh_rd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mh</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"RD"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">)</span><span class="w">    </span><span class="c1"># risk difference: no-event trials count</span>
+
+<span class="c1"># 3. Exact within-trial likelihoods</span>
+<span class="n">um_fs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.glmm</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"UM.FS"</span><span class="p">)</span><span class="w">   </span><span class="c1"># fixed trial intercepts</span>
+<span class="n">um_rs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.glmm</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"UM.RS"</span><span class="p">)</span><span class="w">   </span><span class="c1"># random trial intercepts</span>
+<span class="n">cm_al</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.glmm</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CM.AL"</span><span class="p">)</span><span class="w">   </span><span class="c1"># conditional, approximate</span>
+<span class="n">cm_el</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.glmm</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mi</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CM.EL"</span><span class="p">,</span><span class="w">   </span><span class="c1"># conditional, exact,</span>
+<span class="w">                  </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">dnchgcalc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"dnoncenhypergeom"</span><span class="p">))</span><span class="w">                        </span><span class="c1"># without heterogeneity</span>
+
+<span class="n">fits</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">iv_none</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iv_none</span><span class="p">,</span><span class="w"> </span><span class="n">iv_default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iv_default</span><span class="p">,</span><span class="w"> </span><span class="n">iv_drop00</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iv_drop00</span><span class="p">,</span><span class="w"> </span><span class="n">iv_all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iv_all</span><span class="p">,</span><span class="w"> </span><span class="n">iv_re</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iv_re</span><span class="p">,</span>
+<span class="w">             </span><span class="n">mh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mh</span><span class="p">,</span><span class="w"> </span><span class="n">peto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">peto</span><span class="p">,</span><span class="w"> </span><span class="n">um_fs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">um_fs</span><span class="p">,</span><span class="w"> </span><span class="n">um_rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">um_rs</span><span class="p">,</span><span class="w"> </span><span class="n">cm_al</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cm_al</span><span class="p">,</span><span class="w"> </span><span class="n">cm_el</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cm_el</span><span class="p">)</span>
+<span class="n">tab</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">f</span><span class="p">))),</span>
+<span class="w">                  </span><span class="n">lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">f</span><span class="o">$</span><span class="n">ci.lb</span><span class="p">)),</span><span class="w"> </span><span class="n">ub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">f</span><span class="o">$</span><span class="n">ci.ub</span><span class="p">)),</span>
+<span class="w">                  </span><span class="n">pval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">pval</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+
+<span class="c1"># 4. The second outcome, death from cardiovascular causes, with four of the methods</span>
+<span class="n">cv</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">treat.death</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">treat.total</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">cont.death</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">cont.total</span><span class="p">)</span>
+<span class="n">cv_iv</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cv</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">,</span><span class="w"> </span><span class="n">drop00</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="n">cv_mh</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mh</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cv</span><span class="p">)</span>
+<span class="n">cv_peto</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.peto</span><span class="p">(</span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cv</span><span class="p">)</span>
+<span class="n">cv_el</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.glmm</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cv</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CM.EL"</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">dnchgcalc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"dnoncenhypergeom"</span><span class="p">))</span>
+<span class="nf">predict</span><span class="p">(</span><span class="n">cv_peto</span><span class="p">,</span><span class="w"> </span><span class="n">transf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="the-data">
+<h3>The data<a class="headerlink" href="#the-data" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Trials</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Patients, rosiglitazone</p></td>
+<td><p>15556</p></td>
+<td><p>15556</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Patients, comparator</p></td>
+<td><p>12277</p></td>
+<td><p>12277</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Infarctions, rosiglitazone</p></td>
+<td><p>86</p></td>
+<td><p>86</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Infarctions, comparator</p></td>
+<td><p>72</p></td>
+<td><p>72</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trials without an infarction in either arm</p></td>
+<td><p>4</p></td>
+<td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Trials with a zero in one arm only</p></td>
+<td><p>26</p></td>
+<td><p>26</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trials with a finite log odds ratio, no correction</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Trials with a finite log odds ratio, default correction</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trials with a finite log odds ratio, drop00</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Cardiovascular deaths, rosiglitazone</p></td>
+<td><p>39</p></td>
+<td><p>39</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cardiovascular deaths, comparator</p></td>
+<td><p>22</p></td>
+<td><p>22</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Trials without a cardiovascular death in either arm</p></td>
+<td><p>19</p></td>
+<td><p>19</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inverse-variance-pooling-four-corrections-four-answers">
+<h3>Inverse-variance pooling: four corrections, four answers<a class="headerlink" href="#inverse-variance-pooling-four-corrections-four-answers" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No correction: trials used</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No correction: log odds ratio</p></td>
+<td><p>0.251733</p></td>
+<td><p>0.251733</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>No correction: standard error</p></td>
+<td><p>0.184995</p></td>
+<td><p>0.184995</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No correction: odds ratio</p></td>
+<td><p>1.28625</p></td>
+<td><p>1.28625</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>No correction: CI lower</p></td>
+<td><p>0.895072</p></td>
+<td><p>0.895072</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>No correction: CI upper</p></td>
+<td><p>1.84839</p></td>
+<td><p>1.84839</p></td>
+<td><p>2.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>No correction: p value</p></td>
+<td><p>0.173591</p></td>
+<td><p>0.173591</p></td>
+<td><p>4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero: trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero: log odds ratio</p></td>
+<td><p>0.231705</p></td>
+<td><p>0.231705</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero: standard error</p></td>
+<td><p>0.157875</p></td>
+<td><p>0.157875</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero: odds ratio</p></td>
+<td><p>1.26075</p></td>
+<td><p>1.26075</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero: CI lower</p></td>
+<td><p>0.925219</p></td>
+<td><p>0.925219</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero: CI upper</p></td>
+<td><p>1.71796</p></td>
+<td><p>1.71796</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero: p value</p></td>
+<td><p>0.142201</p></td>
+<td><p>0.142201</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero, no-event trials dropped: trials used</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero, no-event trials dropped: log odds ratio</p></td>
+<td><p>0.251215</p></td>
+<td><p>0.251215</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero, no-event trials dropped: standard error</p></td>
+<td><p>0.159873</p></td>
+<td><p>0.159873</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero, no-event trials dropped: odds ratio</p></td>
+<td><p>1.28559</p></td>
+<td><p>1.28559</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero, no-event trials dropped: CI lower</p></td>
+<td><p>0.93976</p></td>
+<td><p>0.93976</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 where a cell is zero, no-event trials dropped: CI upper</p></td>
+<td><p>1.75868</p></td>
+<td><p>1.75868</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 where a cell is zero, no-event trials dropped: p value</p></td>
+<td><p>0.116104</p></td>
+<td><p>0.116104</p></td>
+<td><p>2.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 in every trial: trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 in every trial: log odds ratio</p></td>
+<td><p>0.200876</p></td>
+<td><p>0.200876</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 in every trial: standard error</p></td>
+<td><p>0.152015</p></td>
+<td><p>0.152015</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 in every trial: odds ratio</p></td>
+<td><p>1.22247</p></td>
+<td><p>1.22247</p></td>
+<td><p>2.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 in every trial: CI lower</p></td>
+<td><p>0.907494</p></td>
+<td><p>0.907494</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 in every trial: CI upper</p></td>
+<td><p>1.64678</p></td>
+<td><p>1.64678</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 in every trial: p value</p></td>
+<td><p>0.186362</p></td>
+<td><p>0.186362</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects, no-event trials dropped: trials used</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects, no-event trials dropped: log odds ratio</p></td>
+<td><p>0.251215</p></td>
+<td><p>0.251215</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects, no-event trials dropped: standard error</p></td>
+<td><p>0.159873</p></td>
+<td><p>0.159873</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects, no-event trials dropped: odds ratio</p></td>
+<td><p>1.28559</p></td>
+<td><p>1.28559</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects, no-event trials dropped: CI lower</p></td>
+<td><p>0.93976</p></td>
+<td><p>0.93976</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects, no-event trials dropped: CI upper</p></td>
+<td><p>1.75868</p></td>
+<td><p>1.75868</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects, no-event trials dropped: p value</p></td>
+<td><p>0.116104</p></td>
+<td><p>0.116104</p></td>
+<td><p>2.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects, no-event trials dropped: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mantel-haenszel-and-peto">
+<h3>Mantel-Haenszel and Peto<a class="headerlink" href="#mantel-haenszel-and-peto" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mantel-Haenszel: trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: log odds ratio</p></td>
+<td><p>0.355517</p></td>
+<td><p>0.355517</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: standard error</p></td>
+<td><p>0.166621</p></td>
+<td><p>0.166621</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: odds ratio</p></td>
+<td><p>1.42692</p></td>
+<td><p>1.42692</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: CI lower</p></td>
+<td><p>1.02937</p></td>
+<td><p>1.02937</p></td>
+<td><p>3.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: CI upper</p></td>
+<td><p>1.978</p></td>
+<td><p>1.978</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: p value</p></td>
+<td><p>0.0328683</p></td>
+<td><p>0.0328683</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: log odds ratio</p></td>
+<td><p>0.356489</p></td>
+<td><p>0.356489</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: standard error</p></td>
+<td><p>0.16634</p></td>
+<td><p>0.16634</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: odds ratio</p></td>
+<td><p>1.42831</p></td>
+<td><p>1.42831</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: CI lower</p></td>
+<td><p>1.03094</p></td>
+<td><p>1.03094</p></td>
+<td><p>3.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: CI upper</p></td>
+<td><p>1.97884</p></td>
+<td><p>1.97884</p></td>
+<td><p>2.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: p value</p></td>
+<td><p>0.032102</p></td>
+<td><p>0.032102</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: Cochran-Mantel-Haenszel statistic</p></td>
+<td><p>4.24347</p></td>
+<td><p>4.24347</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: its p value</p></td>
+<td><p>0.0394015</p></td>
+<td><p>0.0394015</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: Tarone heterogeneity statistic</p></td>
+<td><p>32.2588</p></td>
+<td><p>32.2588</p></td>
+<td><p>2.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: its p value (Tarone)</p></td>
+<td><p>0.690819</p></td>
+<td><p>0.690819</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: heterogeneity statistic</p></td>
+<td><p>29.3607</p></td>
+<td><p>29.3607</p></td>
+<td><p>1.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: heterogeneity p value</p></td>
+<td><p>0.810237</p></td>
+<td><p>0.810237</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Risk difference (Mantel-Haenszel): trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Risk difference (Mantel-Haenszel): estimate</p></td>
+<td><p>0.00204422</p></td>
+<td><p>0.00204422</p></td>
+<td><p>4.8e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Risk difference (Mantel-Haenszel): standard error</p></td>
+<td><p>0.000951828</p></td>
+<td><p>0.000951828</p></td>
+<td><p>2.2e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Risk difference (Mantel-Haenszel): CI lower</p></td>
+<td><p>0.000178672</p></td>
+<td><p>0.000178672</p></td>
+<td><p>4.3e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Risk difference (Mantel-Haenszel): CI upper</p></td>
+<td><p>0.00390977</p></td>
+<td><p>0.00390977</p></td>
+<td><p>1.7e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Risk difference (Mantel-Haenszel): p value</p></td>
+<td><p>0.0317393</p></td>
+<td><p>0.0317393</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exact-likelihood-models">
+<h3>Exact likelihood models<a class="headerlink" href="#exact-likelihood-models" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UM.FS: trials used</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.FS: log odds ratio</p></td>
+<td><p>0.35535</p></td>
+<td><p>0.35535</p></td>
+<td><p>1.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.FS: standard error</p></td>
+<td><p>0.166372</p></td>
+<td><p>0.166372</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.FS: odds ratio</p></td>
+<td><p>1.42668</p></td>
+<td><p>1.42668</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.FS: CI lower</p></td>
+<td><p>1.0297</p></td>
+<td><p>1.0297</p></td>
+<td><p>6.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.FS: CI upper</p></td>
+<td><p>1.97671</p></td>
+<td><p>1.97671</p></td>
+<td><p>2.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.FS: p value</p></td>
+<td><p>0.0326894</p></td>
+<td><p>0.0326894</p></td>
+<td><p>5.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.FS: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.FS: log-likelihood</p></td>
+<td><p>-80.4035</p></td>
+<td><p>-80.4035</p></td>
+<td><p>1.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.RS: trials used</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.RS: log odds ratio</p></td>
+<td><p>0.296203</p></td>
+<td><p>0.296203</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.RS: standard error</p></td>
+<td><p>0.168362</p></td>
+<td><p>0.168362</p></td>
+<td><p>3.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.RS: odds ratio</p></td>
+<td><p>1.34474</p></td>
+<td><p>1.34474</p></td>
+<td><p>3.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.RS: CI lower</p></td>
+<td><p>0.966784</p></td>
+<td><p>0.966784</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.RS: CI upper</p></td>
+<td><p>1.87046</p></td>
+<td><p>1.87046</p></td>
+<td><p>4.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.RS: p value</p></td>
+<td><p>0.0785225</p></td>
+<td><p>0.0785225</p></td>
+<td><p>2.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>UM.RS: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>UM.RS: log-likelihood</p></td>
+<td><p>-109.662</p></td>
+<td><p>-109.662</p></td>
+<td><p>2.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.AL: trials used</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.AL: log odds ratio</p></td>
+<td><p>0.351047</p></td>
+<td><p>0.351047</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.AL: standard error</p></td>
+<td><p>0.165315</p></td>
+<td><p>0.165315</p></td>
+<td><p>1.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.AL: odds ratio</p></td>
+<td><p>1.42055</p></td>
+<td><p>1.42055</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.AL: CI lower</p></td>
+<td><p>1.0274</p></td>
+<td><p>1.0274</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.AL: CI upper</p></td>
+<td><p>1.96415</p></td>
+<td><p>1.96415</p></td>
+<td><p>4.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.AL: p value</p></td>
+<td><p>0.033712</p></td>
+<td><p>0.033712</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.AL: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.AL: log-likelihood</p></td>
+<td><p>-32.1137</p></td>
+<td><p>-32.1137</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: trials used</p></td>
+<td><p>38</p></td>
+<td><p>38</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: log odds ratio</p></td>
+<td><p>0.35484</p></td>
+<td><p>0.354841</p></td>
+<td><p>7.0e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: standard error</p></td>
+<td><p>0.166261</p></td>
+<td><p>0.166245</p></td>
+<td><p>1.6e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: odds ratio</p></td>
+<td><p>1.42595</p></td>
+<td><p>1.42595</p></td>
+<td><p>1.0e-06</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: CI lower</p></td>
+<td><p>1.0294</p></td>
+<td><p>1.02943</p></td>
+<td><p>3.4e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: CI upper</p></td>
+<td><p>1.97527</p></td>
+<td><p>1.97521</p></td>
+<td><p>6.2e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: p value</p></td>
+<td><p>0.0328236</p></td>
+<td><p>0.0328062</p></td>
+<td><p>1.7e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: log-likelihood</p></td>
+<td><p>-32.0778</p></td>
+<td><p>-32.0778</p></td>
+<td><p>5.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-second-outcome-cardiovascular-death">
+<h3>The second outcome: cardiovascular death<a class="headerlink" href="#the-second-outcome-cardiovascular-death" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: trials used</p></td>
+<td><p>23</p></td>
+<td><p>23</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: log odds ratio</p></td>
+<td><p>0.268648</p></td>
+<td><p>0.268648</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: standard error</p></td>
+<td><p>0.247796</p></td>
+<td><p>0.247796</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: odds ratio</p></td>
+<td><p>1.30819</p></td>
+<td><p>1.30819</p></td>
+<td><p>2.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: CI lower</p></td>
+<td><p>0.804911</p></td>
+<td><p>0.804911</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: CI upper</p></td>
+<td><p>2.12616</p></td>
+<td><p>2.12616</p></td>
+<td><p>2.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverse-variance, 1/2 where a cell is zero, no-event trials dropped: p value</p></td>
+<td><p>0.278299</p></td>
+<td><p>0.278299</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: log odds ratio</p></td>
+<td><p>0.529404</p></td>
+<td><p>0.529404</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: standard error</p></td>
+<td><p>0.278358</p></td>
+<td><p>0.278358</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: odds ratio</p></td>
+<td><p>1.69792</p></td>
+<td><p>1.69792</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: CI lower</p></td>
+<td><p>0.983963</p></td>
+<td><p>0.983963</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: CI upper</p></td>
+<td><p>2.92992</p></td>
+<td><p>2.92992</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: p value</p></td>
+<td><p>0.0571865</p></td>
+<td><p>0.0571865</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: trials used</p></td>
+<td><p>42</p></td>
+<td><p>42</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: log odds ratio</p></td>
+<td><p>0.494705</p></td>
+<td><p>0.494705</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: standard error</p></td>
+<td><p>0.262667</p></td>
+<td><p>0.262667</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: odds ratio</p></td>
+<td><p>1.64001</p></td>
+<td><p>1.64001</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: CI lower</p></td>
+<td><p>0.980088</p></td>
+<td><p>0.980088</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peto: CI upper</p></td>
+<td><p>2.74429</p></td>
+<td><p>2.74429</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Peto: p value</p></td>
+<td><p>0.0596471</p></td>
+<td><p>0.0596471</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: trials used</p></td>
+<td><p>23</p></td>
+<td><p>23</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: log odds ratio</p></td>
+<td><p>0.508467</p></td>
+<td><p>0.508467</p></td>
+<td><p>5.0e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: standard error</p></td>
+<td><p>0.272547</p></td>
+<td><p>0.272568</p></td>
+<td><p>2.0e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: odds ratio</p></td>
+<td><p>1.66274</p></td>
+<td><p>1.66274</p></td>
+<td><p>8.3e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: CI lower</p></td>
+<td><p>0.974612</p></td>
+<td><p>0.974573</p></td>
+<td><p>3.9e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: CI upper</p></td>
+<td><p>2.83672</p></td>
+<td><p>2.83684</p></td>
+<td><p>1.1e-04</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: p value</p></td>
+<td><p>0.0620959</p></td>
+<td><p>0.0621157</p></td>
+<td><p>2.0e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>CM.EL, no heterogeneity: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL, no heterogeneity: log-likelihood</p></td>
+<td><p>-14.7348</p></td>
+<td><p>-14.7348</p></td>
+<td><p>1.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="R: pooled odds ratio by method" src="../../_images/fig_methods_r.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 153 values. The text below may count saved quantities that are not all listed in a table (it names 143), so its numbers can differ from the 153 listed here.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 143 quantities. 133 of them agree with R to within 1e-6. 10 differ by more than 1e-6 (the odds ratio for infarction only just, by 1.0e-06); the largest difference is 1.0e+00. The quantities that differ:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python minus R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Exact likelihood models</p></td>
+<td><p>CM.EL, no heterogeneity: standard error</p></td>
+<td><p>1.6e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exact likelihood models</p></td>
+<td><p>CM.EL, no heterogeneity: odds ratio</p></td>
+<td><p>-1.0e-06</p></td>
+</tr>
+<tr class="row-even"><td><p>Exact likelihood models</p></td>
+<td><p>CM.EL, no heterogeneity: CI lower</p></td>
+<td><p>-3.4e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exact likelihood models</p></td>
+<td><p>CM.EL, no heterogeneity: CI upper</p></td>
+<td><p>6.2e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>Exact likelihood models</p></td>
+<td><p>CM.EL, no heterogeneity: p value</p></td>
+<td><p>1.7e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cardiovascular death</p></td>
+<td><p>CM.EL, no heterogeneity: standard error</p></td>
+<td><p>-2.0e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>Cardiovascular death</p></td>
+<td><p>CM.EL, no heterogeneity: CI lower</p></td>
+<td><p>3.9e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cardiovascular death</p></td>
+<td><p>CM.EL, no heterogeneity: CI upper</p></td>
+<td><p>-1.1e-04</p></td>
+</tr>
+<tr class="row-even"><td><p>Cardiovascular death</p></td>
+<td><p>CM.EL, no heterogeneity: p value</p></td>
+<td><p>-2.0e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>CM.EL with heterogeneity</p></td>
+<td><p>Default optimizer stops with an error (1 = yes)</p></td>
+<td><p>-1.0e+00</p></td>
+</tr>
+</tbody>
+</table>
+<p>What lies behind this:</p>
+<ul class="simple">
+<li><p><strong>Closed-form methods agree.</strong> <code class="docutils literal notranslate"><span class="pre">escalc</span></code> with <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code> and <code class="docutils literal notranslate"><span class="pre">drop00</span></code>, the inverse-variance fits, <code class="docutils literal notranslate"><span class="pre">rma.mh</span></code> (odds ratio and risk difference, with the Cochran-Mantel-Haenszel and Tarone statistics) and <code class="docutils literal notranslate"><span class="pre">rma.peto</span></code> agree with R to 1e-6 or better in Python.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">UM.FS</span></code>, <code class="docutils literal notranslate"><span class="pre">UM.RS</span></code> and <code class="docutils literal notranslate"><span class="pre">CM.AL</span></code> agree</strong> with R to 1e-6 or better for these data, although Python does not use lme4.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> without heterogeneity: the estimate agrees to about 1e-6, the standard error does not agree as closely.</strong> The standard error differs from R by 1.6e-05 for infarction. For this model the answer can be worked out without numerical derivatives: the score is the sum of observed minus expected treated-arm counts under the noncentral hypergeometric distribution, and the information is the sum of its variances. <code class="docutils literal notranslate"><span class="pre">check_cmel_se.py</span></code> does this with numpy and scipy only:</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Outcome</p></th>
+<th class="head"><p>Quantity</p></th>
+<th class="head"><p>Analytic value</p></th>
+<th class="head"><p>Python minus analytic</p></th>
+<th class="head"><p>R minus analytic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Myocardial infarction</p></td>
+<td><p>log odds ratio</p></td>
+<td><p>0.3548399831</p></td>
+<td><p>-1.3e-14</p></td>
+<td><p>7.0e-07</p></td>
+</tr>
+<tr class="row-odd"><td><p>Myocardial infarction</p></td>
+<td><p>standard error</p></td>
+<td><p>0.1662610527</p></td>
+<td><p>3.2e-14</p></td>
+<td><p>-1.6e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>Cardiovascular death</p></td>
+<td><p>log odds ratio</p></td>
+<td><p>0.5084670604</p></td>
+<td><p>-2.7e-14</p></td>
+<td><p>-5.0e-07</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cardiovascular death</p></td>
+<td><p>standard error</p></td>
+<td><p>0.2725472904</p></td>
+<td><p>1.1e-14</p></td>
+<td><p>2.0e-05</p></td>
+</tr>
+</tbody>
+</table>
+<p>Python reproduces the analytic values. R finds the estimate to about 7e-7 and its standard error differs from the analytic value by about 2e-5. R obtains the standard error from a numerically differentiated Hessian, which is a plausible source of such a difference, but I did not test that attribution. For R there is a second possible source: the fit here uses the non-default density setting described above, and the estimate itself is off by 7e-7, which could come from that density or from the optimizer tolerance. So the statement that R is slightly off is established only for R under this setting. The confidence limits and p values inherit these differences. None of them is visible at the precision at which results are reported.</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> with heterogeneity behaves differently in R and Python.</strong> The maximum likelihood estimate of tau^2 is zero, on the edge of the parameter space, and the optimizers react to that in different ways. <code class="docutils literal notranslate"><span class="pre">check_cmel_re.R</span></code> and <code class="docutils literal notranslate"><span class="pre">.py</span></code> try four optimizers each (<code class="docutils literal notranslate"><span class="pre">control</span> <span class="pre">=</span> <span class="pre">list(optimizer</span> <span class="pre">=</span> <span class="pre">&quot;optim&quot;,</span> <span class="pre">optmethod</span> <span class="pre">=</span> <span class="pre">...)</span></code>; in R always with the density setting described above):</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Optimizer</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>nlminb (default)</p></td>
+<td><p>estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960</p></td>
+<td><p>stops: Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nelder-Mead</p></td>
+<td><p>estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960</p></td>
+<td><p>estimate 0.35481390 se 0.16624944 tau2 3.1e-05 logLik -32.078202</p></td>
+</tr>
+<tr class="row-even"><td><p>BFGS</p></td>
+<td><p>estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960</p></td>
+<td><p>estimate 0.35483998 se 0.16616864 tau2 5.85e-05 logLik -32.078465</p></td>
+</tr>
+<tr class="row-odd"><td><p>L-BFGS-B</p></td>
+<td><p>estimate 0.35483998 se 0.16626105 tau2 1.06e-06 logLik -18.877960</p></td>
+<td><p>stops: Cannot fit ML model (set ‘verbose=TRUE’ to obtain further details).</p></td>
+</tr>
+</tbody>
+</table>
+<p>The rows “stops with an error” in the tables record the first two lines of this as 1 or 0, and they differ between R and Python for that reason. Where a fit is returned, the log odds ratio and its standard error equal those of the model without heterogeneity to about 4 decimals and tau^2 is zero for practical purposes. Two things do not line up, and I did not trace the cause of either: Python returns the same numbers whichever optimizer is requested, and the log-likelihood that Python reports for this fit (-32.078 in R, see the table for Python) differs from R by about 13, while for the model without heterogeneity R and Python report the same log-likelihood. For these data, use <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;EE&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">CM.EL</span></code>, or <code class="docutils literal notranslate"><span class="pre">CM.AL</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default optimizer stops with an error (1 = yes)</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>1.0e+00</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nelder-Mead stops with an error (1 = yes)</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First fit that runs: log odds ratio</p></td>
+<td><p>0.35484</p></td>
+<td><p>0.354814</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>First fit that runs: standard error</p></td>
+<td><p>0.166261</p></td>
+<td><p>0.166249</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>First fit that runs: tau^2</p></td>
+<td><p>1.0555e-06</p></td>
+<td><p>3.09751e-05</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>First fit that runs: log-likelihood</p></td>
+<td><p>-18.878</p></td>
+<td><p>-32.0782</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="pubbias.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Is the pooled effect inflated by publication bias?</span></a><a class="pn-next" href="raudenbush1985.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Rare events: Mantel-Haenszel, Peto and exact models compared</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#the-data">The data</a></li>
+<li><a class="reference internal" href="#inverse-variance-pooling-four-corrections-four-answers">Inverse-variance pooling: four corrections, four answers</a></li>
+<li><a class="reference internal" href="#mantel-haenszel-and-peto">Mantel-Haenszel and Peto</a></li>
+<li><a class="reference internal" href="#exact-likelihood-models">Exact likelihood models</a></li>
+<li><a class="reference internal" href="#the-second-outcome-cardiovascular-death">The second outcome: cardiovascular death</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

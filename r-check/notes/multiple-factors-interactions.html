@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Models with multiple factors and their interactions - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/notes/multiple-factors-interactions.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-models-with-multiple-factors-and-their-interactions">
+<h1>Numbers checked against R: Models with multiple factors and their interactions<a class="headerlink" href="#numbers-checked-against-r-models-with-multiple-factors-and-their-interactions" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Models with multiple factors and their interactions</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/multiple-factors-interactions.html"><span class="std std-doc">Models with multiple factors and their interactions</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../notes/multiple-factors-interactions.html"><span class="std std-doc">Back to the lesson: Models with multiple factors and their interactions</span></a></p>
+<p class="count-line" data-n="80" data-big="8.5e-14" data-bad="0"><strong>Values listed on this page: 80</strong> (Python beside R, in the tables below). Largest difference 8.5e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Two factors and their interaction in a meta-regression: the teacher-expectancy trials</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.raudenbush1985</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">contact</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ifelse</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">weeks</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="s">"long"</span><span class="p">,</span><span class="w"> </span><span class="s">"short"</span><span class="p">)</span><span class="w">   </span><span class="c1"># prior contact: three weeks or more, or less</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">cell</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">contact</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/"</span><span class="p">)</span><span class="w">      </span><span class="c1"># the four combinations of the two factors</span>
+
+<span class="nf">table</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">contact</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">tester</span><span class="p">)</span><span class="w">                             </span><span class="c1"># every combination is observed</span>
+
+<span class="c1"># Main effects only, and main effects plus the interaction (REML)</span>
+<span class="n">res_add</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">contact</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">res_int</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">contact</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">res_int</span>
+
+<span class="c1"># Is the interaction needed? Wald test of its coefficient, and a likelihood ratio test (needs ML)</span>
+<span class="nf">anova</span><span class="p">(</span><span class="n">res_int</span><span class="p">,</span><span class="w"> </span><span class="n">btt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+<span class="nf">anova</span><span class="p">(</span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">contact</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">),</span>
+<span class="w">      </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">contact</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ML"</span><span class="p">))</span>
+
+<span class="c1"># Cell means: one coefficient per combination of the factors</span>
+<span class="n">res_cell</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cell</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">res_cell</span>
+
+<span class="c1"># All pairwise comparisons of the four cells, with Holm adjustment</span>
+<span class="n">X</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">pairmat</span><span class="p">(</span><span class="n">res_cell</span><span class="p">,</span><span class="w"> </span><span class="n">btt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">)</span>
+<span class="nf">anova</span><span class="p">(</span><span class="n">res_cell</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">adjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"holm"</span><span class="p">)</span>
+
+<span class="c1"># Predicted effect in each combination from the interaction model (columns: short, blind, short x blind)</span>
+<span class="nf">predict</span><span class="p">(</span><span class="n">res_int</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">rbind</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)))</span>
+
+<span class="c1"># A factor crossed with a continuous moderator: separate slopes of weeks for each tester type</span>
+<span class="n">res_wt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">weeks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tester</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">res_wt</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="number-of-trials-in-each-combination">
+<h3>Number of trials in each combination<a class="headerlink" href="#number-of-trials-in-each-combination" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Number of trials in each combination</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Contact / tester: long/aware</p></td>
+<td><p>6</p></td>
+<td><p>6</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact / tester: long/blind</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact / tester: short/aware</p></td>
+<td><p>4</p></td>
+<td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact / tester: short/blind</p></td>
+<td><p>7</p></td>
+<td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="interaction-model-reml-contact-tester">
+<h3>Interaction model (REML): contact * tester<a class="headerlink" href="#interaction-model-reml-contact-tester" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interaction model (REML): contact * tester</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept (long contact, aware tester): estimate</p></td>
+<td><p>-0.0845731</p></td>
+<td><p>-0.0845731</p></td>
+<td><p>1.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Intercept (long contact, aware tester): standard error</p></td>
+<td><p>0.0730271</p></td>
+<td><p>0.0730271</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Intercept (long contact, aware tester): p value</p></td>
+<td><p>0.246821</p></td>
+<td><p>0.246821</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Short minus long contact, aware testers: estimate</p></td>
+<td><p>0.329944</p></td>
+<td><p>0.329944</p></td>
+<td><p>9.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Short minus long contact, aware testers: standard error</p></td>
+<td><p>0.118958</p></td>
+<td><p>0.118958</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Short minus long contact, aware testers: p value</p></td>
+<td><p>0.00554381</p></td>
+<td><p>0.00554381</p></td>
+<td><p>4.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Blind minus aware testers, long contact: estimate</p></td>
+<td><p>0.0508605</p></td>
+<td><p>0.0508605</p></td>
+<td><p>2.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blind minus aware testers, long contact: standard error</p></td>
+<td><p>0.133157</p></td>
+<td><p>0.133157</p></td>
+<td><p>1.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Blind minus aware testers, long contact: p value</p></td>
+<td><p>0.702492</p></td>
+<td><p>0.702492</p></td>
+<td><p>1.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interaction coefficient: estimate</p></td>
+<td><p>-0.0789867</p></td>
+<td><p>-0.0789867</p></td>
+<td><p>4.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Interaction coefficient: standard error</p></td>
+<td><p>0.185273</p></td>
+<td><p>0.185273</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interaction coefficient: p value</p></td>
+<td><p>0.66987</p></td>
+<td><p>0.66987</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual tau^2</p></td>
+<td><p>0.0082651</p></td>
+<td><p>0.0082651</p></td>
+<td><p>5.2e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>QE (15 df)</p></td>
+<td><p>22.4624</p></td>
+<td><p>22.4624</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>QM (3 df)</p></td>
+<td><p>11.6191</p></td>
+<td><p>11.6191</p></td>
+<td><p>4.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of QM</p></td>
+<td><p>0.00880881</p></td>
+<td><p>0.00880881</p></td>
+<td><p>2.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>R^2</p></td>
+<td><p>56.0982</p></td>
+<td><p>56.0982</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="main-effects-only-and-tests-of-the-interaction">
+<h3>Main effects only, and tests of the interaction<a class="headerlink" href="#main-effects-only-and-tests-of-the-interaction" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Main effects only, and tests of the interaction</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Additive model: residual tau^2</p></td>
+<td><p>0.00551856</p></td>
+<td><p>0.00551856</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Additive model: QM (2 df)</p></td>
+<td><p>11.9105</p></td>
+<td><p>11.9105</p></td>
+<td><p>4.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Additive model: R^2</p></td>
+<td><p>70.687</p></td>
+<td><p>70.687</p></td>
+<td><p>8.5e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wald test of the interaction (REML): QM</p></td>
+<td><p>0.181754</p></td>
+<td><p>0.181754</p></td>
+<td><p>2.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Wald test of the interaction (REML): p value</p></td>
+<td><p>0.66987</p></td>
+<td><p>0.66987</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Likelihood ratio test, ML fits: LRT</p></td>
+<td><p>0.366794</p></td>
+<td><p>0.366794</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Likelihood ratio test, ML fits: p value</p></td>
+<td><p>0.544757</p></td>
+<td><p>0.544757</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cell-means-model-reml-one-coefficient-per-combination">
+<h3>Cell means model (REML): one coefficient per combination<a class="headerlink" href="#cell-means-model-reml-one-coefficient-per-combination" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell means model (REML): one coefficient per combination</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean, long/aware: estimate</p></td>
+<td><p>-0.0845731</p></td>
+<td><p>-0.0845731</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean, long/aware: standard error</p></td>
+<td><p>0.0730271</p></td>
+<td><p>0.0730271</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean, long/blind: estimate</p></td>
+<td><p>-0.0337125</p></td>
+<td><p>-0.0337125</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean, long/blind: standard error</p></td>
+<td><p>0.111346</p></td>
+<td><p>0.111346</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean, short/aware: estimate</p></td>
+<td><p>0.245371</p></td>
+<td><p>0.245371</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean, short/aware: standard error</p></td>
+<td><p>0.0939047</p></td>
+<td><p>0.0939047</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean, short/blind: estimate</p></td>
+<td><p>0.217244</p></td>
+<td><p>0.217244</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean, short/blind: standard error</p></td>
+<td><p>0.0881878</p></td>
+<td><p>0.0881878</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual tau^2</p></td>
+<td><p>0.0082651</p></td>
+<td><p>0.0082651</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>QE (15 df)</p></td>
+<td><p>22.4624</p></td>
+<td><p>22.4624</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pairwise-comparisons-of-the-four-cells-holm-adjusted-p-values">
+<h3>Pairwise comparisons of the four cells (Holm-adjusted p values)<a class="headerlink" href="#pairwise-comparisons-of-the-four-cells-holm-adjusted-p-values" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pairwise comparisons of the four cells (Holm-adjusted p values)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>long/blind - long/aware: estimate</p></td>
+<td><p>0.0508605</p></td>
+<td><p>0.0508605</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>long/blind - long/aware: standard error</p></td>
+<td><p>0.133157</p></td>
+<td><p>0.133157</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>long/blind - long/aware: adjusted p value</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/aware - long/aware: estimate</p></td>
+<td><p>0.329944</p></td>
+<td><p>0.329944</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/aware - long/aware: standard error</p></td>
+<td><p>0.118958</p></td>
+<td><p>0.118958</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/aware - long/aware: adjusted p value</p></td>
+<td><p>0.0332629</p></td>
+<td><p>0.0332629</p></td>
+<td><p>4.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/blind - long/aware: estimate</p></td>
+<td><p>0.301817</p></td>
+<td><p>0.301817</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/blind - long/aware: standard error</p></td>
+<td><p>0.114499</p></td>
+<td><p>0.114499</p></td>
+<td><p>4.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/blind - long/aware: adjusted p value</p></td>
+<td><p>0.0419472</p></td>
+<td><p>0.0419472</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/aware - long/blind: estimate</p></td>
+<td><p>0.279083</p></td>
+<td><p>0.279083</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/aware - long/blind: standard error</p></td>
+<td><p>0.145657</p></td>
+<td><p>0.145657</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/aware - long/blind: adjusted p value</p></td>
+<td><p>0.221446</p></td>
+<td><p>0.221446</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/blind - long/blind: estimate</p></td>
+<td><p>0.250957</p></td>
+<td><p>0.250957</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/blind - long/blind: standard error</p></td>
+<td><p>0.142039</p></td>
+<td><p>0.142039</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/blind - long/blind: adjusted p value</p></td>
+<td><p>0.231774</p></td>
+<td><p>0.231774</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/blind - short/aware: estimate</p></td>
+<td><p>-0.0281262</p></td>
+<td><p>-0.0281262</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/blind - short/aware: standard error</p></td>
+<td><p>0.128822</p></td>
+<td><p>0.128822</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/blind - short/aware: adjusted p value</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="predicted-effect-in-each-combination-interaction-model">
+<h3>Predicted effect in each combination (interaction model)<a class="headerlink" href="#predicted-effect-in-each-combination-interaction-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Predicted effect in each combination (interaction model)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>long/aware: predicted effect</p></td>
+<td><p>-0.0845731</p></td>
+<td><p>-0.0845731</p></td>
+<td><p>1.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>long/aware: standard error</p></td>
+<td><p>0.0730271</p></td>
+<td><p>0.0730271</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>long/blind: predicted effect</p></td>
+<td><p>-0.0337125</p></td>
+<td><p>-0.0337125</p></td>
+<td><p>2.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>long/blind: standard error</p></td>
+<td><p>0.111346</p></td>
+<td><p>0.111346</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/aware: predicted effect</p></td>
+<td><p>0.245371</p></td>
+<td><p>0.245371</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/aware: standard error</p></td>
+<td><p>0.0939047</p></td>
+<td><p>0.0939047</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>short/blind: predicted effect</p></td>
+<td><p>0.217244</p></td>
+<td><p>0.217244</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>short/blind: standard error</p></td>
+<td><p>0.0881878</p></td>
+<td><p>0.0881878</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="weeks-of-contact-crossed-with-tester-type">
+<h3>Weeks of contact crossed with tester type<a class="headerlink" href="#weeks-of-contact-crossed-with-tester-type" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weeks of contact crossed with tester type</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept: estimate</p></td>
+<td><p>0.189724</p></td>
+<td><p>0.189724</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Intercept: standard error</p></td>
+<td><p>0.0979504</p></td>
+<td><p>0.0979504</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Intercept: p value</p></td>
+<td><p>0.0527531</p></td>
+<td><p>0.0527531</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope of weeks for aware testers: estimate</p></td>
+<td><p>-0.0160288</p></td>
+<td><p>-0.0160288</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope of weeks for aware testers: standard error</p></td>
+<td><p>0.00775206</p></td>
+<td><p>0.00775206</p></td>
+<td><p>2.6e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope of weeks for aware testers: p value</p></td>
+<td><p>0.0386699</p></td>
+<td><p>0.0386699</p></td>
+<td><p>4.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Blind minus aware testers at 0 weeks: estimate</p></td>
+<td><p>0.0435128</p></td>
+<td><p>0.0435128</p></td>
+<td><p>1.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blind minus aware testers at 0 weeks: standard error</p></td>
+<td><p>0.143698</p></td>
+<td><p>0.143698</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Blind minus aware testers at 0 weeks: p value</p></td>
+<td><p>0.762036</p></td>
+<td><p>0.762036</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Difference in slopes (interaction): estimate</p></td>
+<td><p>-0.00151604</p></td>
+<td><p>-0.00151604</p></td>
+<td><p>9.5e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Difference in slopes (interaction): standard error</p></td>
+<td><p>0.0149314</p></td>
+<td><p>0.0149314</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Difference in slopes (interaction): p value</p></td>
+<td><p>0.919127</p></td>
+<td><p>0.919127</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual tau^2</p></td>
+<td><p>0.020296</p></td>
+<td><p>0.020296</p></td>
+<td><p>3.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>QM (3 df)</p></td>
+<td><p>7.01017</p></td>
+<td><p>7.01017</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value of QM</p></td>
+<td><p>0.0715743</p></td>
+<td><p>0.0715743</p></td>
+<td><p>9.7e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>R^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p>The tables above set the R 5.3-4 value beside the Python value for 80 quantities. The largest absolute difference from R in any of them is 8.5e-14; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="models-with-or-without-intercept.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Meta-regression models with or without an intercept</span></a><a class="pn-next" href="multiple-imputation-with-mice-and-metafor.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Multiple imputation for missing moderators</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Models with multiple factors and their interactions</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#number-of-trials-in-each-combination">Number of trials in each combination</a></li>
+<li><a class="reference internal" href="#interaction-model-reml-contact-tester">Interaction model (REML): contact * tester</a></li>
+<li><a class="reference internal" href="#main-effects-only-and-tests-of-the-interaction">Main effects only, and tests of the interaction</a></li>
+<li><a class="reference internal" href="#cell-means-model-reml-one-coefficient-per-combination">Cell means model (REML): one coefficient per combination</a></li>
+<li><a class="reference internal" href="#pairwise-comparisons-of-the-four-cells-holm-adjusted-p-values">Pairwise comparisons of the four cells (Holm-adjusted p values)</a></li>
+<li><a class="reference internal" href="#predicted-effect-in-each-combination-interaction-model">Predicted effect in each combination (interaction model)</a></li>
+<li><a class="reference internal" href="#weeks-of-contact-crossed-with-tester-type">Weeks of contact crossed with tester type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

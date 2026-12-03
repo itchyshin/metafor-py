@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odds ratios from 2x2 tables: the exact conditional likelihood - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/vanhouwelingen1993.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007b.html">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crede2010.html">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location-scale.html">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="odds-ratios-from-2x2-tables-the-exact-conditional-likelihood">
+<h1>Odds ratios from 2x2 tables: the exact conditional likelihood<a class="headerlink" href="#odds-ratios-from-2x2-tables-the-exact-conditional-likelihood" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Odds ratios from 2x2 tables: the exact conditional likelihood</p><p>R version of this analysis: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:vanhouwelingen1993">the <code>metafor</code> project page</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 61 values, 10 of them above the tolerance of the check (largest difference 3.7e-04). The recorded reason is on the <a class="reference internal" href="../r-check/analyses/vanhouwelingen1993.html"><span class="std std-doc">details page</span></a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A 2x2 table from one trial does not have to be reduced to a log odds ratio and a standard error before it can be pooled.
+If the total number of events in the trial is treated as fixed, the number of events in the treated arm follows a
+noncentral hypergeometric distribution that depends on one parameter only, the log odds ratio. This gives an exact
+likelihood for each trial. It needs no continuity correction, and a trial with few events simply has a flat, wide likelihood.
+van Houwelingen, Zwinderman and Stijnen (1993, Statistics in Medicine, 12, 2273 to 2284) built a random-effects meta-analysis on
+these exact likelihoods, with either a normal distribution for the true log odds ratios or a distribution that is left
+unspecified and estimated as a discrete mixture.</p>
+<p>This page works through that idea with <code class="docutils literal notranslate"><span class="pre">dat.collins1985a</span></code> from the metadat collection: 27 randomized trials of a histamine H2
+antagonist (cimetidine or ranitidine) against control in patients with upper gastrointestinal bleeding. The outcome used here is persistent
+or recurrent bleeding, which 25 of the 27 trials give for both arms.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load the data and keep the trials that give the bleeding outcome in both arms.</p></li>
+<li><p>For comparison, run the usual two-step analysis: log odds ratios with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>, then an equal-effects and a random-effects model (maximum likelihood) with <code class="docutils literal notranslate"><span class="pre">rma</span></code>.</p></li>
+<li><p>Compute the Mantel-Haenszel pooled odds ratio with <code class="docutils literal notranslate"><span class="pre">rma.mh</span></code>.</p></li>
+<li><p>Fit the exact conditional likelihood with one common odds ratio: <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> with <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;CM.EL&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;EE&quot;</span></code>.</p></li>
+<li><p>Fit the exact conditional likelihood with normally distributed true log odds ratios: the same call with <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;ML&quot;</span></code>.</p></li>
+<li><p>Draw the likelihood of each trial with <code class="docutils literal notranslate"><span class="pre">llplot</span></code>.</p></li>
+<li><p>Replace the normal distribution by a discrete mixture on a grid (own code, described below).</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exact conditional likelihood for odds ratios from 2x2 tables (H2 blocker trials, outcome: persistent or recurrent bleeding)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.collins1985a"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xti"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"b.xci"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># trials that report the bleeding outcome</span>
+<span class="n">tabs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xti"</span><span class="p">],</span> <span class="n">n1i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"nti"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xci"</span><span class="p">],</span> <span class="n">n2i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"nci"</span><span class="p">])</span>
+
+<span class="c1"># Usual two-step analysis: log odds ratios with normal sampling errors</span>
+<span class="n">es</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="o">**</span><span class="n">tabs</span><span class="p">)</span>
+<span class="n">nn_ee</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">es</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">es</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="n">nn_ml</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">es</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">es</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+
+<span class="c1"># Mantel-Haenszel pooled odds ratio</span>
+<span class="n">mh</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="o">**</span><span class="n">tabs</span><span class="p">)</span>
+
+<span class="c1"># Exact conditional likelihood (noncentral hypergeometric), one common odds ratio</span>
+<span class="n">el_ee</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_glmm</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"CM.EL"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">,</span> <span class="o">**</span><span class="n">tabs</span><span class="p">)</span>
+
+<span class="c1"># Exact conditional likelihood with normally distributed true log odds ratios</span>
+<span class="n">el_ml</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_glmm</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"CM.EL"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">,</span> <span class="o">**</span><span class="n">tabs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">el_ml</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>
+
+<span class="c1"># Nonparametric alternative to the normal distribution: a discrete mixture on a fixed grid of log odds ratios.</span>
+<span class="c1"># Own code: conditional likelihood of each table at each grid point, then EM updates of the grid weights only.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">lgamma</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lchoose</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">lgamma</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">lgamma</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">lgamma</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">condlik</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n2</span><span class="p">,</span> <span class="n">theta</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">c</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="n">n2</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>   <span class="c1"># possible numbers of events in the treated arm</span>
+    <span class="n">lw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">lchoose</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="n">lchoose</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="p">])</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">theta</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">lw</span><span class="p">[</span><span class="n">s</span> <span class="o">==</span> <span class="n">a</span><span class="p">]</span> <span class="o">-</span> <span class="n">lw</span><span class="o">.</span><span class="n">max</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">lw</span> <span class="o">-</span> <span class="n">lw</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="n">cells</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xti"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"nti"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"b.xci"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"nci"</span><span class="p">])]</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">121</span><span class="p">)</span>
+<span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">condlik</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span> <span class="k">for</span> <span class="n">theta</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">]</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">])</span>   <span class="c1"># trials x grid points</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="mi">1</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5000</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="p">(</span><span class="n">L</span> <span class="o">/</span> <span class="p">(</span><span class="n">L</span> <span class="o">@</span> <span class="n">w</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">mix_ll</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">L</span> <span class="o">@</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">mix_mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">mix_var</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="p">(</span><span class="n">grid</span> <span class="o">-</span> <span class="n">mix_mean</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">ll_common</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">condlik</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">el_ee</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">])))</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">)</span>   <span class="c1"># check against el_ee</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+<p>In R the default for <code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> takes the noncentral hypergeometric density from the BiasedUrn package. That package was not
+installed here, so the R snippet asks for the density that <code>metafor</code> computes itself (<code class="docutils literal notranslate"><span class="pre">control</span> <span class="pre">=</span> <span class="pre">list(dnchgcalc</span> <span class="pre">=</span> <span class="pre">&quot;dnoncenhypergeom&quot;)</span></code>).
+This is the same model.</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.8400 0.6430 1.0973 0.4058 1.7388 
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The exact-likelihood fits use one trial fewer than the other methods. One trial has no bleeding in either arm. Its table says nothing about the odds ratio, and <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> leaves it out
+(<code class="docutils literal notranslate"><span class="pre">drop00</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>); the two-step analysis keeps it, with a continuity correction.</p>
+<section id="two-step-analysis-and-mantel-haenszel">
+<h3>Two-step analysis and Mantel-Haenszel<a class="headerlink" href="#two-step-analysis-and-mantel-haenszel" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Normal model, equal effects: estimate (log odds ratio)</p></td>
+<td><p>-0.104749</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, equal effects: standard error</p></td>
+<td><p>0.102532</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, equal effects: CI lower</p></td>
+<td><p>-0.305708</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, equal effects: CI upper</p></td>
+<td><p>0.0962096</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, equal effects: odds ratio</p></td>
+<td><p>0.90055</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, equal effects: tau^2</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, equal effects: log-likelihood</p></td>
+<td><p>-29.8085</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, equal effects: trials used</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, random effects (ML): estimate (log odds ratio)</p></td>
+<td><p>-0.135031</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, random effects (ML): standard error</p></td>
+<td><p>0.118689</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, random effects (ML): CI lower</p></td>
+<td><p>-0.367657</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, random effects (ML): CI upper</p></td>
+<td><p>0.0975946</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, random effects (ML): odds ratio</p></td>
+<td><p>0.873689</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, random effects (ML): tau^2</p></td>
+<td><p>0.0463352</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal model, random effects (ML): log-likelihood</p></td>
+<td><p>-29.6848</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal model, random effects (ML): trials used</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: estimate (log odds ratio)</p></td>
+<td><p>-0.121113</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: standard error</p></td>
+<td><p>0.0993563</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: CI lower</p></td>
+<td><p>-0.315848</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: CI upper</p></td>
+<td><p>0.0736215</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: odds ratio</p></td>
+<td><p>0.885934</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: tau^2</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>Mantel-Haenszel: log-likelihood</p></td>
+<td><p>-28.1905</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mantel-Haenszel: trials used</p></td>
+<td><p>25</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exact-conditional-likelihood">
+<h3>Exact conditional likelihood<a class="headerlink" href="#exact-conditional-likelihood" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Common odds ratio: estimate (log odds ratio)</p></td>
+<td><p>-0.121589</p></td>
+</tr>
+<tr class="row-odd"><td><p>Common odds ratio: standard error</p></td>
+<td><p>0.0995579</p></td>
+</tr>
+<tr class="row-even"><td><p>Common odds ratio: CI lower</p></td>
+<td><p>-0.316719</p></td>
+</tr>
+<tr class="row-odd"><td><p>Common odds ratio: CI upper</p></td>
+<td><p>0.0735408</p></td>
+</tr>
+<tr class="row-even"><td><p>Common odds ratio: odds ratio</p></td>
+<td><p>0.885512</p></td>
+</tr>
+<tr class="row-odd"><td><p>Common odds ratio: tau^2</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>Common odds ratio: log-likelihood</p></td>
+<td><p>-53.6789</p></td>
+</tr>
+<tr class="row-odd"><td><p>Common odds ratio: trials used</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal random effects (ML): estimate (log odds ratio)</p></td>
+<td><p>-0.174406</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal random effects (ML): standard error</p></td>
+<td><p>0.136459</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal random effects (ML): CI lower</p></td>
+<td><p>-0.441861</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal random effects (ML): CI upper</p></td>
+<td><p>0.0930485</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal random effects (ML): odds ratio</p></td>
+<td><p>0.839956</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal random effects (ML): tau^2</p></td>
+<td><p>0.11921</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal random effects (ML): log-likelihood</p></td>
+<td><p>-52.9901</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal random effects (ML): trials used</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal random effects (ML): prediction interval lower (odds ratio)</p></td>
+<td><p>0.405736</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal random effects (ML): prediction interval upper (odds ratio)</p></td>
+<td><p>1.73888</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="likelihood-of-each-trial">
+<h3>Likelihood of each trial<a class="headerlink" href="#likelihood-of-each-trial" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">llplot</span></code> with <code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">=</span> <span class="pre">&quot;OR&quot;</span></code> draws the exact conditional likelihood of the log odds ratio for each trial, scaled to the same
+area. Thick dark curves belong to precise trials, thin pale curves to small ones.</p>
+<p>Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Likelihood of the log odds ratio in each trial (exact conditional likelihood). Writes fig_llplot_py.png.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor.plot_render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.collins1985a"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xti"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"b.xci"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">llplot</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xti"</span><span class="p">],</span> <span class="n">n1i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"nti"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"b.xci"</span><span class="p">],</span> <span class="n">n2i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"nci"</span><span class="p">],</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+                 <span class="n">xlab</span><span class="o">=</span><span class="s2">"Log odds ratio"</span><span class="p">,</span> <span class="n">ylab</span><span class="o">=</span><span class="s2">"Scaled likelihood"</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">plot</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig_llplot_py.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Python: likelihood of the log odds ratio in each trial" src="../_images/fig_llplot_py.png" /></p>
+<p>R (shown for reference, not run here).</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Likelihood of the log odds ratio in each trial (exact conditional likelihood).</span>
+<span class="c1"># Not run for this page: llplot() with measure = "OR" needs the BiasedUrn package in R, which was not installed.</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.collins1985a</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat</span><span class="p">[</span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">b.xti</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">b.xci</span><span class="p">),</span><span class="w"> </span><span class="p">]</span>
+<span class="nf">png</span><span class="p">(</span><span class="s">"fig_llplot_r.png"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"in"</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">150</span><span class="p">)</span>
+<span class="nf">llplot</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b.xti</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nti</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b.xci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nci</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">xlim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">-4</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">),</span>
+<span class="w">       </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Log odds ratio"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Scaled likelihood"</span><span class="p">)</span>
+<span class="nf">dev.off</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="a-mixture-in-place-of-the-normal-distribution">
+<h3>A mixture in place of the normal distribution<a class="headerlink" href="#a-mixture-in-place-of-the-normal-distribution" title="Link to this heading">¶</a></h3>
+<p>The 1993 paper also estimates the distribution of the true log odds ratios without assuming a shape. The estimate is a discrete distribution: a few support points with weights.</p>
+<ol class="arabic simple">
+<li><p>Lay a fixed grid over the log odds ratio, from -3 to 3 in steps of 0.05 (121 points).</p></li>
+<li><p>Compute the exact conditional likelihood of every trial at every grid point.</p></li>
+<li><p>Start with equal weights and update only the weights with the EM algorithm, 5000 times. Weights of grid points that the data do not favour shrink toward zero.</p></li>
+</ol>
+<p>What differs from CAMAN: the support points here can only sit on the grid, the number of components is not chosen by a
+separate step, and there is no test of the number of components. The result is the nonparametric maximum likelihood estimate restricted to the grid, to the accuracy that
+5000 EM steps give. The first row of the table recomputes the log-likelihood of the common odds ratio model with the same
+own code, as a check that this code and <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> use the same likelihood.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Log-likelihood at the common odds ratio, recomputed</p></td>
+<td><p>-53.6789</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mixture log-likelihood</p></td>
+<td><p>-51.7675</p></td>
+</tr>
+<tr class="row-even"><td><p>Mixture mean (log odds ratio)</p></td>
+<td><p>-0.213802</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mixture variance</p></td>
+<td><p>0.2209</p></td>
+</tr>
+<tr class="row-even"><td><p>Grid point with the largest weight</p></td>
+<td><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest single weight</p></td>
+<td><p>0.479011</p></td>
+</tr>
+<tr class="row-even"><td><p>Total weight on grid points below 0</p></td>
+<td><p>0.213183</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight within 0.1 of a log odds ratio of 0</p></td>
+<td><p>0.786818</p></td>
+</tr>
+<tr class="row-even"><td><p>Weight within 0.2 of a log odds ratio of -1.1</p></td>
+<td><p>0.213182</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>Every pooled odds ratio lies between 0.84 and 0.90, and every 95% interval includes 1. The data do not show a clear effect of the treatment on bleeding. Both avoid the continuity correction; their odds ratios are 0.8859 and 0.8855. The two-step equal-effects estimate (0.9006) is a little closer to 1. tau^2 is 0.046 in the two-step random-effects model and 0.119 with the exact likelihood. The prediction interval for the odds ratio in a new trial runs from 0.41 to 1.74. <strong>Is the heterogeneity needed?</strong> The log-likelihood rises from -53.679 (common odds ratio) to -52.990 (normal random effects), a gain of about 0.69 for one extra parameter. Twice that gain is about 1.4, which is weak evidence for heterogeneity.</p>
+<p>Wolfgang Viechtbauer’s own explanation: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:vanhouwelingen1993">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>In R, <code class="docutils literal notranslate"><span class="pre">llplot</span></code> with <code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">=</span> <span class="pre">&quot;OR&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> with its default settings need the BiasedUrn package, which was not installed. The R figure was therefore not produced; the R numbers for <code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> use <code>metafor</code>’s own density, as noted above.</p></li>
+<li><p>A nonparametric mixture model is not part of <code>metafor</code> in R or in Python. The grid method on this page is a stand-in written for this page, not a package function.</p></li>
+<li><p>In Python, <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> is fitted by the package’s own engine, with the numerical differences listed above.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the van Houwelingen et al. (1993) page of the <code>metafor</code> project wiki (https://www.metafor-project.org/doku.php/analyses:vanhouwelingen1993); see the original for the R version. The code, the figures and the text on this page were written for this project. The method is that of van Houwelingen, Zwinderman and Stijnen (1993), Statistics in Medicine, 12, 2273 to 2284.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="stijnen2010.html"><span class="pn-label">previous</span><span class="pn-title">Sparse event data: exact likelihoods in place of the normal approximation</span></a><a class="pn-next" href="vanhouwelingen2002.html"><span class="pn-label">next</span><span class="pn-title">From one effect size per trial to a bivariate model of the two arms</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Odds ratios from 2x2 tables: the exact conditional likelihood</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#two-step-analysis-and-mantel-haenszel">Two-step analysis and Mantel-Haenszel</a></li>
+<li><a class="reference internal" href="#exact-conditional-likelihood">Exact conditional likelihood</a></li>
+<li><a class="reference internal" href="#likelihood-of-each-trial">Likelihood of each trial</a></li>
+<li><a class="reference internal" href="#a-mixture-in-place-of-the-normal-distribution">A mixture in place of the normal distribution</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

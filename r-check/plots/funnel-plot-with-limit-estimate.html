@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures checked against R: Funnel plot with a limit estimate - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/plots/funnel-plot-with-limit-estimate.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="figures-checked-against-r-funnel-plot-with-a-limit-estimate">
+<h1>Figures checked against R: Funnel plot with a limit estimate<a class="headerlink" href="#figures-checked-against-r-funnel-plot-with-a-limit-estimate" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Funnel plot with a limit estimate</p><p><a class="reference internal" href="../../plots/funnel-plot-with-limit-estimate.html"><span class="std std-doc">Back to the lesson: Funnel plot with a limit estimate</span></a></p>
+<p class="count-line" data-n="25" data-big="1.8e-14" data-bad="0"><strong>Values listed on this page: 25</strong> (Python beside R, in the tables below). Largest difference 1.8e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><p>R version of this plot: <a class="reference external" href="https://www.metafor-project.org/doku.php/plots:funnel_plot_with_limit_estimate">the <code>metafor</code> project page</a>.</p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>In a funnel plot each study is a point: its effect size on the horizontal axis and its standard error on the vertical axis, with the most precise studies at the top. With no
+small-study effects the points scatter symmetrically around the pooled estimate and form a funnel. When small studies report larger effects than large ones the funnel leans.
+A regression of the effect sizes on their standard errors measures that lean. The intercept of this regression, the value at a standard error of zero,
+is called the limit estimate: the effect that a hypothetical study of infinite size would show if the lean is taken at face value. <code class="docutils literal notranslate"><span class="pre">regtest</span></code> reports it together with the test of the slope.</p>
+<p>This page uses the 37 studies of the <code class="docutils literal notranslate"><span class="pre">dat.hackshaw1998</span></code> data set of the metadat package (log odds ratios <code class="docutils literal notranslate"><span class="pre">yi</span></code> and sampling variances <code class="docutils literal notranslate"><span class="pre">vi</span></code>, from studies of lung cancer risk in
+women exposed to environmental tobacco smoke). It fits a random-effects model, runs <code class="docutils literal notranslate"><span class="pre">regtest</span></code> three ways, and draws a funnel plot to which the regression line and the limit
+estimate are added. The same steps run in R <code>metafor</code> 5.3-4 and <code>metafor</code> for Python. The data are read with <code class="docutils literal notranslate"><span class="pre">load_dataset</span></code>, which reads the copy of the data set that ships with <code>metafor</code> for Python; no rows are printed here.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load <code class="docutils literal notranslate"><span class="pre">dat.hackshaw1998</span></code> (37 studies).</p></li>
+<li><p>Fit a random-effects model with REML.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">regtest</span></code> with the standard error as predictor (a meta-regression with the standard error as moderator), then with the sampling variance, then the weighted-regression version (<code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;lm&quot;</span></code>).</p></li>
+<li><p>Refit the meta-regression to get the line: effect = intercept + slope x standard error.</p></li>
+<li><p>Draw the funnel plot and add the dashed line from standard error 0 to the largest standard error, a triangle at the limit estimate and a legend.</p></li>
+<li><p>Compare the numbers across languages.</p></li>
+</ol>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-funnel-plot-with-limit-estimate-1" id="tabs-plots-funnel-plot-with-limit-estimate-1-py" checked><label for="tabs-plots-funnel-plot-with-limit-estimate-1-py">Python</label><input type="radio" class="t-r" name="tabs-plots-funnel-plot-with-limit-estimate-1" id="tabs-plots-funnel-plot-with-limit-estimate-1-r"><label for="tabs-plots-funnel-plot-with-limit-estimate-1-r">R</label><div class="tabpanel p-py"><pre><code># Funnel plot with a regression-based limit estimate: what the pooled effect would be for a study with no sampling error
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+import metafor as mf
+from metafor.plot_render import render
+
+dat = pd.DataFrame(mf.load_dataset(&quot;dat.hackshaw1998&quot;))   # 37 studies, log odds ratios (yi) and sampling variances (vi)
+
+# Random-effects model for all studies
+res = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;REML&quot;)
+
+# Regression test for funnel plot asymmetry: the standard error as a moderator of the effect size
+reg = mf.regtest(res, predictor=&quot;sei&quot;)
+print(reg)
+
+# The same test with the sampling variance as the predictor, and the classical weighted-regression version
+reg_vi = mf.regtest(res, predictor=&quot;vi&quot;)
+reg_lm = mf.regtest(res, model=&quot;lm&quot;, predictor=&quot;sei&quot;)
+
+# Line of the meta-regression: effect = limit estimate + slope * standard error, drawn from se = 0 to the largest se
+fit = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], mods=np.sqrt(np.asarray(dat[&quot;vi&quot;], dtype=float)).reshape(-1, 1), method=&quot;REML&quot;)
+b = np.asarray(fit.beta, dtype=float)    # limit estimate (intercept) and slope
+semax = float(np.sqrt(dat[&quot;vi&quot;]).max())
+
+r = mf.funnel(res, yaxis=&quot;sei&quot;, xlab=&quot;Log odds ratio&quot;, draw=False)       # pseudo confidence region around the pooled estimate
+tr = r[&quot;trace&quot;]
+tr.lines([b[0], b[0] + b[1] * semax], [0, semax], lty=&quot;dashed&quot;, lwd=2)    # regression line
+tr.points(b[0], 0, pch=17, cex=1.4)                                       # limit estimate
+tr.legend(&quot;topright&quot;, legend=[&quot;Regression line&quot;, &quot;Limit estimate&quot;], lty=[&quot;dashed&quot;, None], pch=[None, 17], lwd=2, bty=&quot;n&quot;)
+fig, ax = render(tr, figsize=(8, 6.5)); fig.set_size_inches(8, 6.5)
+fig.savefig(&quot;funnel_Python.png&quot;, dpi=200); plt.close(fig)</code></pre></div><div class="tabpanel p-r"><pre><code># Funnel plot with a regression-based limit estimate: what the pooled effect would be for a study with no sampling error
+library(metafor)
+
+dat &lt;- dat.hackshaw1998   # 37 studies, log odds ratios (yi) and sampling variances (vi)
+
+# Random-effects model for all studies
+res &lt;- rma(yi, vi, data = dat, method = &quot;REML&quot;)
+
+# Regression test for funnel plot asymmetry: the standard error as a moderator of the effect size
+reg &lt;- regtest(res, predictor = &quot;sei&quot;)
+reg
+
+# The same test with the sampling variance as the predictor, and the classical weighted-regression version
+reg_vi &lt;- regtest(res, predictor = &quot;vi&quot;)
+reg_lm &lt;- regtest(res, model = &quot;lm&quot;, predictor = &quot;sei&quot;)
+
+# Line of the meta-regression: effect = limit estimate + slope * standard error, drawn from se = 0 to the largest se
+fit  &lt;- rma(yi, vi, mods = ~ sqrt(vi), data = dat, method = &quot;REML&quot;)
+b    &lt;- unname(coef(fit))        # limit estimate (intercept) and slope
+semax &lt;- max(sqrt(dat$vi))
+
+png(&quot;funnel_R.png&quot;, width = 8, height = 6.5, units = &quot;in&quot;, res = 200)
+funnel(res, yaxis = &quot;sei&quot;, xlab = &quot;Log odds ratio&quot;)                      # pseudo confidence region around the pooled estimate
+lines(c(b[1], b[1] + b[2] * semax), c(0, semax), lty = 2, lwd = 2)       # regression line
+points(b[1], 0, pch = 17, cex = 1.4)                                     # limit estimate
+legend(&quot;topright&quot;, legend = c(&quot;Regression line&quot;, &quot;Limit estimate&quot;), lty = c(2, NA), pch = c(NA, 17), lwd = 2, bty = &quot;n&quot;)
+dev.off()</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-funnel-plot-with-limit-estimate.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-funnel-plot-with-limit-estimate.py</span></code>)
+run these snippets and additionally write the numbers to a results file.</p>
+</section>
+<section id="figures">
+<h2>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h2>
+<p><code>metafor</code> for Python:</p>
+<p><img alt="Funnel plot with the regression line and limit estimate, drawn in Python" src="../../_images/funnel_Python1.png" /></p>
+<p>R <code>metafor</code> 5.3-4:</p>
+<p><img alt="Funnel plot with the regression line and limit estimate, drawn in R" src="../../_images/funnel_R1.png" /></p>
+<p>The two figures show the same points, the same pseudo confidence region (grey outside the 95% limits around the pooled estimate), the same dashed line and the same triangle.
+They differ in styling only: fonts, the legend box and the fill of the legend triangle come from each language’s own drawing code.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The summary shows the R 5.3-4 values. The tables after it set R and Python side by side.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>R <code>metafor</code> 5.3-4</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log odds ratio (SE)</p></td>
+<td><p>0.2189 (0.0494); odds ratio 1.24</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau^2, I^2</p></td>
+<td><p>0.0224, 29.6%</p></td>
+</tr>
+<tr class="row-even"><td><p>Asymmetry test, standard error as predictor</p></td>
+<td><p>z = 2.106, p = 0.0352</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit estimate (standard error as predictor)</p></td>
+<td><p>0.0216 (95% CI -0.1774 to 0.2207); odds ratio 1.02</p></td>
+</tr>
+<tr class="row-even"><td><p>Asymmetry test, sampling variance as predictor</p></td>
+<td><p>z = 1.840, p = 0.0658</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit estimate (sampling variance as predictor)</p></td>
+<td><p>0.1405 (95% CI 0.0195 to 0.2616)</p></td>
+</tr>
+<tr class="row-even"><td><p>Weighted-regression test, standard error</p></td>
+<td><p>t = 2.382, df = 35, p = 0.0228</p></td>
+</tr>
+</tbody>
+</table>
+<section id="random-effects-model-all-37-studies-reml">
+<h3>Random-effects model (all 37 studies, REML)<a class="headerlink" href="#random-effects-model-all-37-studies-reml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Random-effects model (all 37 studies, REML)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pooled log odds ratio</p></td>
+<td><p>0.21889</p></td>
+<td><p>0.21889</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0493958</p></td>
+<td><p>0.0493958</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.122076</p></td>
+<td><p>0.122076</p></td>
+<td><p>1.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.315704</p></td>
+<td><p>0.315704</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.0223952</p></td>
+<td><p>0.0223952</p></td>
+<td><p>1.7e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent)</p></td>
+<td><p>29.57</p></td>
+<td><p>29.57</p></td>
+<td><p>1.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="regression-test-standard-error-as-predictor-meta-regression">
+<h3>Regression test, standard error as predictor (meta-regression)<a class="headerlink" href="#regression-test-standard-error-as-predictor-meta-regression" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Regression test, standard error as predictor (meta-regression)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>2.10551</p></td>
+<td><p>2.10551</p></td>
+<td><p>4.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.0352472</p></td>
+<td><p>0.0352472</p></td>
+<td><p>2.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Limit estimate</p></td>
+<td><p>0.0216097</p></td>
+<td><p>0.0216097</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit estimate, CI lower</p></td>
+<td><p>-0.177442</p></td>
+<td><p>-0.177442</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Limit estimate, CI upper</p></td>
+<td><p>0.220661</p></td>
+<td><p>0.220661</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="regression-test-sampling-variance-as-predictor-meta-regression">
+<h3>Regression test, sampling variance as predictor (meta-regression)<a class="headerlink" href="#regression-test-sampling-variance-as-predictor-meta-regression" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Regression test, sampling variance as predictor (meta-regression)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>1.83961</p></td>
+<td><p>1.83961</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.0658259</p></td>
+<td><p>0.0658259</p></td>
+<td><p>4.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Limit estimate</p></td>
+<td><p>0.140547</p></td>
+<td><p>0.140547</p></td>
+<td><p>1.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit estimate, CI lower</p></td>
+<td><p>0.0194981</p></td>
+<td><p>0.0194981</p></td>
+<td><p>1.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Limit estimate, CI upper</p></td>
+<td><p>0.261596</p></td>
+<td><p>0.261596</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="regression-test-standard-error-as-predictor-weighted-regression">
+<h3>Regression test, standard error as predictor (weighted regression)<a class="headerlink" href="#regression-test-standard-error-as-predictor-weighted-regression" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Regression test, standard error as predictor (weighted regression)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>t value</p></td>
+<td><p>2.38241</p></td>
+<td><p>2.38241</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.0227642</p></td>
+<td><p>0.0227642</p></td>
+<td><p>1.0e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Degrees of freedom</p></td>
+<td><p>35</p></td>
+<td><p>35</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit estimate</p></td>
+<td><p>0.00503732</p></td>
+<td><p>0.00503732</p></td>
+<td><p>9.7e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Limit estimate, CI lower</p></td>
+<td><p>-0.169354</p></td>
+<td><p>-0.169354</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit estimate, CI upper</p></td>
+<td><p>0.179428</p></td>
+<td><p>0.179428</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="line-drawn-in-the-figure">
+<h3>Line drawn in the figure<a class="headerlink" href="#line-drawn-in-the-figure" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Line drawn in the figure</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept (limit estimate)</p></td>
+<td><p>0.0216097</p></td>
+<td><p>0.0216097</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope on the standard error</p></td>
+<td><p>0.844685</p></td>
+<td><p>0.844685</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Largest standard error (end of the line)</p></td>
+<td><p>0.73498</p></td>
+<td><p>0.73498</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<p>The tables set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 1.8e-14;
+no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The tau^2 estimate and the meta-regression come from an iterative REML fit, so they agree less tightly than closed-form
+quantities (tau^2: 1.7e-17 for Python). Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Nothing needed on this page is missing. One small note on plotting: the line, triangle and legend are added to the finished funnel plot by calling the plot recorder of the package
+(<code class="docutils literal notranslate"><span class="pre">lines</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code>, <code class="docutils literal notranslate"><span class="pre">legend</span></code> on the recorded figure in Python), which stands in for R’s base-graphics calls of the same names.</p>
+</section>
+<section id="how-to-read-it">
+<h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Pooled effect.</strong> The random-effects estimate is 0.219 on the log odds ratio scale (odds ratio 1.24), with moderate heterogeneity (I^2 = 30%).</p></li>
+<li><p><strong>Asymmetry.</strong> With the standard error as predictor, the slope test gives z = 2.11 (p = 0.035): the smaller studies lean towards larger odds ratios. In the figure the dashed line tilts to the right as the standard error grows,
+and the lower part of the funnel has more points on the right than on the left.</p></li>
+<li><p><strong>Limit estimate.</strong> Where the line meets a standard error of zero the effect is 0.022 (odds ratio 1.02, 95% CI -0.177 to 0.221), well below the pooled 0.219 and with an interval that includes 0.
+If the small-study lean were entirely due to bias, little effect would remain.</p></li>
+<li><p><strong>The answer depends on the predictor.</strong> With the sampling variance as predictor the test is weaker (p = 0.066) and the limit estimate is 0.141 (95% CI 0.019 to 0.262), which excludes 0. The two predictors extrapolate
+to zero differently, so report which one was used. The weighted-regression version (<code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;lm&quot;</span></code>) gives a limit estimate of 0.005 and p = 0.023.</p></li>
+<li><p><strong>Caution.</strong> Funnel asymmetry has other causes than selective publication: heterogeneity linked to study size, differences in study quality or design, and chance. The limit estimate is an extrapolation to a standard error of zero, far from where most of the data lie.
+Treat it as a sensitivity check, not as a corrected effect.</p></li>
+<li><p><strong>Credit.</strong> The idea of marking the regression line and the limit estimate on a funnel plot follows the topic of the page named below. The code and figures on this page were written for this project.</p></li>
+</ul>
+<p>Inspired by the page “Funnel Plot with Limit Estimate” on the <code>metafor</code> project website (https://www.metafor-project.org/doku.php/plots:funnel_plot_with_limit_estimate); see the original for the R version.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="forest-plot-revman.html"><span class="pn-label">previous</span><span class="pn-title">Figures checked against R: Forest plot in a RevMan-like layout</span></a><a class="pn-next" href="gosh-plot.html"><span class="pn-label">next</span><span class="pn-title">Figures checked against R: GOSH plot</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Figures checked against R: Funnel plot with a limit estimate</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#figures">Figures</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#random-effects-model-all-37-studies-reml">Random-effects model (all 37 studies, REML)</a></li>
+<li><a class="reference internal" href="#regression-test-standard-error-as-predictor-meta-regression">Regression test, standard error as predictor (meta-regression)</a></li>
+<li><a class="reference internal" href="#regression-test-sampling-variance-as-predictor-meta-regression">Regression test, sampling variance as predictor (meta-regression)</a></li>
+<li><a class="reference internal" href="#regression-test-standard-error-as-predictor-weighted-regression">Regression test, standard error as predictor (weighted regression)</a></li>
+<li><a class="reference internal" href="#line-drawn-in-the-figure">Line drawn in the figure</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#how-to-read-it">How to read it</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

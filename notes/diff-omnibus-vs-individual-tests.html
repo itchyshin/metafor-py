@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the omnibus test and the tests of single coefficients can disagree - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/diff-omnibus-vs-individual-tests.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="why-the-omnibus-test-and-the-tests-of-single-coefficients-can-disagree">
+<h1>Why the omnibus test and the tests of single coefficients can disagree<a class="headerlink" href="#why-the-omnibus-test-and-the-tests-of-single-coefficients-can-disagree" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Why the omnibus test and the tests of single coefficients can disagree</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:diff_omnibus_vs_individual_tests">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 41 values, largest difference 1.1e-11. <a class="reference internal" href="../r-check/notes/diff-omnibus-vs-individual-tests.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>In a meta-regression with several coefficients, two kinds of tests are reported. The omnibus test asks whether all the moderator coefficients are zero at once (a Wald-type chi-square test with as many degrees of freedom as coefficients). The individual tests ask the same about one coefficient at a time. The two can disagree: an omnibus test that is not significant next to one significant coefficient, or an omnibus test that is significant with no significant coefficient. Neither is a software fault. This page shows one example of each, using the metadat data sets <code class="docutils literal notranslate"><span class="pre">dat.bangertdrowns2004</span></code> (writing-to-learn interventions, effect size is a standardised mean gain) and <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code> (BCG vaccine trials, log risk ratio), and uses <code class="docutils literal notranslate"><span class="pre">anova()</span></code> for the joint and contrast tests and <code class="docutils literal notranslate"><span class="pre">vif()</span></code> to look at overlap between predictors.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Fit a meta-regression with grade (four levels) as a factor; compare the omnibus test of the three grade coefficients with each coefficient test and with one contrast.</p></li>
+<li><p>Fit a meta-regression of the BCG trials on year, absolute latitude and allocation method; compare the omnibus test with the coefficient tests, and test groups of coefficients with <code class="docutils literal notranslate"><span class="pre">anova(btt</span> <span class="pre">=</span> <span class="pre">...)</span></code>.</p></li>
+<li><p>Check the overlap between predictors with <code class="docutils literal notranslate"><span class="pre">vif()</span></code> and the correlation of year and latitude, and refit latitude alone.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Omnibus test versus tests of individual coefficients in meta-regression (dat.bangertdrowns2004 and dat.bcg)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="c1">## Example 1: school grade as a categorical moderator (4 levels, so 3 coefficients next to the intercept)</span>
+<span class="n">bd</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bangertdrowns2004"</span><span class="p">)</span>
+<span class="n">fit1</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ factor(grade)"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">bd</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit1</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">fit1</span><span class="o">.</span><span class="n">pval</span><span class="p">,</span> <span class="n">fit1</span><span class="o">.</span><span class="n">QM</span><span class="p">,</span> <span class="n">fit1</span><span class="o">.</span><span class="n">QMp</span><span class="p">)</span>
+<span class="n">an1</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit1</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>             <span class="c1"># omnibus test of the three grade coefficients</span>
+<span class="n">an1c</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit1</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>        <span class="c1"># one contrast: grade 3 versus grade 2</span>
+
+<span class="c1">## Example 2: three moderators for the BCG trials (log risk ratios)</span>
+<span class="n">bcg</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"tpos"</span><span class="p">],</span> <span class="n">bi</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"tneg"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"cpos"</span><span class="p">],</span> <span class="n">di</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"cneg"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">bcg</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">yi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">]),</span> <span class="n">vi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]),</span> <span class="n">year</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"year"</span><span class="p">],</span> <span class="n">ablat</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"ablat"</span><span class="p">],</span> <span class="n">alloc</span><span class="o">=</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"alloc"</span><span class="p">])</span>
+<span class="n">fit2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ year + ablat + alloc"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit2</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">fit2</span><span class="o">.</span><span class="n">pval</span><span class="p">,</span> <span class="n">fit2</span><span class="o">.</span><span class="n">QM</span><span class="p">,</span> <span class="n">fit2</span><span class="o">.</span><span class="n">QMp</span><span class="p">)</span>
+<span class="n">an2</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit2</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>          <span class="c1"># omnibus test of all moderators</span>
+<span class="n">an2_yl</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit2</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>             <span class="c1"># year and latitude together</span>
+<span class="n">an2_al</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">fit2</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>             <span class="c1"># allocation method together</span>
+
+<span class="c1"># Is the omnibus result explained by overlap between predictors?</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">vif</span><span class="p">(</span><span class="n">fit2</span><span class="p">)</span>                                <span class="c1"># variance inflation factor of each coefficient</span>
+<span class="n">v_al</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">vif</span><span class="p">(</span><span class="n">fit2</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>                 <span class="c1"># generalised VIF for the allocation block</span>
+<span class="n">r_ya</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"year"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"ablat"</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">fit_lat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>   <span class="c1"># latitude on its own</span>
+</pre></div>
+</div>
+<p>The data come from the metadat collection (<code class="docutils literal notranslate"><span class="pre">dat.bangertdrowns2004</span></code> and <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code>); no rows are shown here. These snippets run on their own from a clone of the repository (see Getting started).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ 0.26390547 -0.37269264  0.02484665 -0.0155272 ] [0.00328956 0.02884186 0.85548659 0.89352562] 5.974777216579485 0.11284383747591531
+[-1.44983569e+01  7.48061547e-03 -2.35577464e-02 -3.42068520e-01
+  1.00978547e-02] [0.70571499 0.70032054 0.07481946 0.4131615  0.98196532] 9.525397178247607 0.04922799963561591
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="example-1-omnibus-test-not-significant-one-coefficient-significant">
+<h3>Example 1: omnibus test not significant, one coefficient significant<a class="headerlink" href="#example-1-omnibus-test-not-significant-one-coefficient-significant" title="Link to this heading">¶</a></h3>
+<p>With grade as a factor the omnibus test of the three grade coefficients gives QM(3) = 5.975, p = 0.1128, so there is no clear evidence that the grade levels differ. Yet the coefficient of grade 2 against grade 1 has p = 0.0288, and the contrast between grade 3 and grade 2 has p = 0.0253.</p>
+</section>
+<section id="example-2-omnibus-test-just-significant-no-coefficient-significant">
+<h3>Example 2: omnibus test just significant, no coefficient significant<a class="headerlink" href="#example-2-omnibus-test-just-significant-no-coefficient-significant" title="Link to this heading">¶</a></h3>
+<p>For the 13 BCG trials the omnibus test of year, latitude and allocation method gives QM(4) = 9.525, p = 0.0492, while the p values of the four moderator coefficients are 0.700, 0.075, 0.413 and 0.982.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example 2: three moderators (BCG data, 13 trials)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Estimate, Intercept</p></td>
+<td><p>-14.4984</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimate, year</p></td>
+<td><p>0.00748062</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate, ablat (absolute latitude)</p></td>
+<td><p>-0.0235577</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimate, alloc: random versus alternate</p></td>
+<td><p>-0.342069</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate, alloc: systematic versus alternate</p></td>
+<td><p>0.0100979</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, Intercept</p></td>
+<td><p>0.705715</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, year</p></td>
+<td><p>0.700321</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, ablat (absolute latitude)</p></td>
+<td><p>0.0748195</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, alloc: random versus alternate</p></td>
+<td><p>0.413161</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, alloc: systematic versus alternate</p></td>
+<td><p>0.981965</p></td>
+</tr>
+<tr class="row-even"><td><p>Omnibus QM (4 df)</p></td>
+<td><p>9.5254</p></td>
+</tr>
+<tr class="row-odd"><td><p>Omnibus p value</p></td>
+<td><p>0.049228</p></td>
+</tr>
+<tr class="row-even"><td><p>Year and latitude together: QM (2 df)</p></td>
+<td><p>7.33331</p></td>
+</tr>
+<tr class="row-odd"><td><p>Year and latitude together: p value</p></td>
+<td><p>0.0255618</p></td>
+</tr>
+<tr class="row-even"><td><p>Allocation method together: QM (2 df)</p></td>
+<td><p>1.36628</p></td>
+</tr>
+<tr class="row-odd"><td><p>Allocation method together: p value</p></td>
+<td><p>0.505028</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.179594</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="overlap-between-the-predictors">
+<h3>Overlap between the predictors<a class="headerlink" href="#overlap-between-the-predictors" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Overlap between the predictors (BCG data)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VIF, year</p></td>
+<td><p>1.91482</p></td>
+</tr>
+<tr class="row-odd"><td><p>VIF, ablat</p></td>
+<td><p>1.76973</p></td>
+</tr>
+<tr class="row-even"><td><p>VIF, alloc random</p></td>
+<td><p>2.08577</p></td>
+</tr>
+<tr class="row-odd"><td><p>VIF, alloc systematic</p></td>
+<td><p>2.01932</p></td>
+</tr>
+<tr class="row-even"><td><p>Generalised VIF, the two allocation coefficients</p></td>
+<td><p>1.23392</p></td>
+</tr>
+<tr class="row-odd"><td><p>Correlation of year and latitude</p></td>
+<td><p>-0.663057</p></td>
+</tr>
+<tr class="row-even"><td><p>Latitude alone: slope</p></td>
+<td><p>-0.0291017</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latitude alone: p value of the slope</p></td>
+<td><p>5.24586e-05</p></td>
+</tr>
+</tbody>
+</table>
+<p>The correlation between year and latitude is -0.66, and the variance inflation factors of year and latitude are about 1.9 and 1.8. Latitude on its own has a slope with p = 0.00005.
+The figure shows that single-predictor regression.</p>
+<p><img alt="Log risk ratio against latitude, Python" src="../_images/fig-regplot-Python.png" /></p>
+<p>The R version of this note, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:diff_omnibus_vs_individual_tests">the <code>metafor</code> project page</a>.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The omnibus test spreads its power over all coefficients. If only one of three coefficients is away from zero, a 3-df test is less powerful against that one alternative than a 1-df test of that coefficient. The single test can also be a chance finding: with several coefficients, or several possible contrasts (here six pairs of grade levels), the chance that at least one is nominally significant is well above 5 percent. The data cannot say which explanation holds. When predictors overlap, the data cannot say which predictor carries the effect, so each coefficient has a large standard error, while the model as a whole still explains something. Here year and latitude are correlated (-0.66); tested together they give QM(2) = 7.33, p = 0.0256, and latitude alone is clearly significant.</p>
+</section>
+<section id="not-run-on-this-page">
+<h2>Not run on this page<a class="headerlink" href="#not-run-on-this-page" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vif(sim</span> <span class="pre">=</span> <span class="pre">TRUE)</span></code> (simulated VIFs) is not run here: it relies on random simulation, and the page compares only deterministic quantities. The models on this page are <code class="docutils literal notranslate"><span class="pre">rma.uni</span></code> fits.</p></li>
+</ul>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the page “Difference Between the Omnibus Test and Individual Tests” on the <code>metafor</code> project site; see the original for the R version:
+<a class="reference external" href="https://www.metafor-project.org/doku.php/tips:diff_omnibus_vs_individual_tests">https://www.metafor-project.org/doku.php/tips:diff_omnibus_vs_individual_tests</a>. The code and figures on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="comp-mh-different-software.html"><span class="pn-label">previous</span><span class="pn-title">Comparing the Mantel-Haenszel method across programs</span></a><a class="pn-next" href="hunter-schmidt-method.html"><span class="pn-label">next</span><span class="pn-title">Hunter and Schmidt estimator for correlations</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Why the omnibus test and the tests of single coefficients can disagree</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#example-1-omnibus-test-not-significant-one-coefficient-significant">Example 1: omnibus test not significant, one coefficient significant</a></li>
+<li><a class="reference internal" href="#example-2-omnibus-test-just-significant-no-coefficient-significant">Example 2: omnibus test just significant, no coefficient significant</a></li>
+<li><a class="reference internal" href="#overlap-between-the-predictors">Overlap between the predictors</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-run-on-this-page">Not run on this page</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

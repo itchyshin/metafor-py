@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random-effects models and moderators: St. John’s wort for depression - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/viechtbauer2007b.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crede2010.html">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location-scale.html">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="random-effects-models-and-moderators-st-john-s-wort-for-depression">
+<h1>Random-effects models and moderators: St. John’s wort for depression<a class="headerlink" href="#random-effects-models-and-moderators-st-john-s-wort-for-depression" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Random-effects models and moderators: St. John&#x27;s wort for depression</p><p>R version of this analysis: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2007b">the <code>metafor</code> project page</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 64 values, largest difference 2.2e-13. <a class="reference internal" href="../r-check/analyses/viechtbauer2007b.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A random-effects model for a meta-analysis estimates an average effect and the variance of the true effects around it (tau2). If the studies differ in
+measurable ways, those differences can be added to the model as moderators, which turns it into a mixed-effects meta-regression: the average effect
+becomes a function of the moderators, and tau2 now describes the heterogeneity that is left over. This page works through the sequence on a real data
+set, <code class="docutils literal notranslate"><span class="pre">dat.linde2005</span></code> from the metadat package (<code>metafor</code> for Python ships the same data): 26 randomised trials of
+extracts of St. John’s wort (Hypericum perforatum) against placebo, with response to treatment as the outcome.</p>
+<p>The effect size is the log risk ratio of response (treatment against placebo), computed with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>. The page fits an equal-effects model and a random-effects model with the DerSimonian-Laird estimator, then mixed-effects models with publication year and with a binary indicator of whether the trial sample was restricted to patients with major depression, obtains predictions for new moderator values with <code class="docutils literal notranslate"><span class="pre">predict(newmods</span> <span class="pre">=</span> <span class="pre">...)</span></code>, and draws a regression plot with <code class="docutils literal notranslate"><span class="pre">regplot</span></code>.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Compute log risk ratios and sampling variances with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>; centre the publication year at 1990.</p></li>
+<li><p>Fit the equal-effects model and the random-effects model (DL) and look at heterogeneity.</p></li>
+<li><p>Fit mixed-effects models with year, with the major-depression indicator, and with both (REML).</p></li>
+<li><p>Predict risk ratios for the years 1980, 1990 and 2000 with <code class="docutils literal notranslate"><span class="pre">predict</span></code> and <code class="docutils literal notranslate"><span class="pre">newmods</span></code>, back-transformed with <code class="docutils literal notranslate"><span class="pre">exp</span></code>.</p></li>
+<li><p>Draw the regression plot from a grid of predictions passed to <code class="docutils literal notranslate"><span class="pre">regplot</span></code>.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Random-effects models and moderators: St. John's wort for depression (risk ratios)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Log risk ratios of response, treatment versus placebo (studies with missing counts get NA)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.linde2005"</span><span class="p">))</span>
+<span class="n">es</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ai"</span><span class="p">],</span> <span class="n">n1i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n1i"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"ci"</span><span class="p">],</span> <span class="n">n2i</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"n2i"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">es</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">es</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">])</span>
+<span class="n">dat</span><span class="p">[</span><span class="s2">"yearc"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1990</span>   <span class="c1"># publication year centred at 1990</span>
+
+<span class="c1"># Equal-effects and random-effects (DerSimonian-Laird) models</span>
+<span class="n">res_ee</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>
+<span class="n">res_dl</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"DL"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_dl</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res_dl</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>
+
+<span class="c1"># Mixed-effects models with one moderator each, and with both (REML)</span>
+<span class="n">res_year</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ yearc"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"DL"</span><span class="p">)</span>
+<span class="n">res_major</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ major"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"DL"</span><span class="p">)</span>
+<span class="n">res_both</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ yearc + major"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_year</span><span class="p">)</span>
+
+<span class="c1"># Predicted risk ratios at chosen publication years</span>
+<span class="n">pred</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res_year</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">1980</span> <span class="o">-</span> <span class="mi">1990</span><span class="p">,</span> <span class="mi">1990</span> <span class="o">-</span> <span class="mi">1990</span><span class="p">,</span> <span class="mi">2000</span> <span class="o">-</span> <span class="mi">1990</span><span class="p">],</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+
+<span class="c1"># Regression plot: log risk ratio against publication year with confidence and prediction bands</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">))</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">23</span><span class="p">)</span>                             <span class="c1"># grid of centred years</span>
+<span class="n">pred_grid</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res_year</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="n">xs</span><span class="p">)</span>               <span class="c1"># predictions on the log scale, passed to regplot</span>
+<span class="n">mf</span><span class="o">.</span><span class="n">regplot</span><span class="p">(</span><span class="n">res_year</span><span class="p">,</span> <span class="n">mod</span><span class="o">=</span><span class="s2">"yearc"</span><span class="p">,</span> <span class="n">pred</span><span class="o">=</span><span class="n">pred_grid</span><span class="p">,</span> <span class="n">xvals</span><span class="o">=</span><span class="n">xs</span><span class="p">,</span> <span class="n">pi</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+           <span class="n">xlab</span><span class="o">=</span><span class="s2">"Year (centred at 1990)"</span><span class="p">,</span> <span class="n">ylab</span><span class="o">=</span><span class="s2">"Log risk ratio"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"regplot-Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 24; tau^2 estimator: DL)
+
+tau^2 (estimated amount of total heterogeneity): 0.1390 (SE = 0.0688)
+tau (square root of estimated tau^2 value):      0.3729
+I^2 (total heterogeneity / total variability):   72.76%
+H^2 (total variability / sampling variability):  3.67
+
+Test for Heterogeneity:
+Q(df = 23) = 84.4380, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5547  0.0995  5.5759  &lt;.0001  0.3597  0.7497  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 1.7415 1.4330 2.1164 0.8174 3.7102 
+
+
+Mixed-Effects Model (k = 24; tau^2 estimator: DL)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0969 (SE = 0.0529)
+tau (square root of estimated tau^2 value):             0.3112
+I^2 (residual heterogeneity / unaccounted variability): 64.52%
+H^2 (unaccounted variability / sampling variability):   2.82
+R^2 (amount of heterogeneity accounted for):            30.33%
+
+Test for Residual Heterogeneity:
+QE(df = 22) = 62.0152, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 12.4832, p-val = 0.0004
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.9935  0.1591   6.2430  &lt;.0001   0.6816   1.3054  *** 
+yearc     -0.0679  0.0192  -3.5332  0.0004  -0.1056  -0.0302  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+    pred  ci.lb   ci.ub  pi.lb   pi.ub 
+1 5.3255 2.7540 10.2982 2.1689 13.0767 
+2 2.7007 1.9771  3.6893 1.3613  5.3582 
+3 1.3696 1.1120  1.6870 0.7189  2.6095 
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="models-with-moderators">
+<h3>Models with moderators<a class="headerlink" href="#models-with-moderators" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mixed-effects model with major depression sample (DL)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Residual tau2</p></td>
+<td><p>0.123636</p></td>
+</tr>
+<tr class="row-odd"><td><p>R2 (%)</p></td>
+<td><p>11.0682</p></td>
+</tr>
+<tr class="row-even"><td><p>QM (1 df)</p></td>
+<td><p>5.62788</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of QM</p></td>
+<td><p>0.017677</p></td>
+</tr>
+<tr class="row-even"><td><p>Intercept</p></td>
+<td><p>0.837455</p></td>
+</tr>
+<tr class="row-odd"><td><p>Coefficient of major</p></td>
+<td><p>-0.46799</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of coefficient</p></td>
+<td><p>0.197271</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of coefficient</p></td>
+<td><p>0.017677</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mixed-effects model with both moderators (REML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Residual tau2</p></td>
+<td><p>0.12535</p></td>
+</tr>
+<tr class="row-odd"><td><p>R2 (%)</p></td>
+<td><p>34.8655</p></td>
+</tr>
+<tr class="row-even"><td><p>QM (2 df)</p></td>
+<td><p>11.3277</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of QM</p></td>
+<td><p>0.00346918</p></td>
+</tr>
+<tr class="row-even"><td><p>Intercept</p></td>
+<td><p>1.01342</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope of year</p></td>
+<td><p>-0.0684057</p></td>
+</tr>
+<tr class="row-even"><td><p>Coefficient of major</p></td>
+<td><p>-0.00929432</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error of year slope</p></td>
+<td><p>0.0285879</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error of major</p></td>
+<td><p>0.275978</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood</p></td>
+<td><p>-16.8082</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="predictions-from-the-year-model">
+<h3>Predictions from the year model<a class="headerlink" href="#predictions-from-the-year-model" title="Link to this heading">¶</a></h3>
+<p>The values are risk ratios (the exponential of the predicted log risk ratio) with 95% confidence and prediction intervals.</p>
+</section>
+<section id="figures">
+<h3>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h3>
+<p>Regression plot of the log risk ratio on publication year (centred at 1990) from the DL mixed-effects model, with the 95% confidence band (dashed) and the 95% prediction band (dotted);
+the area of each point is proportional to the study’s weight.</p>
+<p><img alt="Python regression plot" src="../_images/regplot-Python.png" /></p>
+<p>The R version of this analysis, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2007b">the <code>metafor</code> project page</a>.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The random-effects model pools the 24 usable trials to a risk ratio of 1.74 (95% CI 1.43 to 2.12), so on average the extract does better than placebo. But tau2 = 0.139 and I2 = 73% say the trials differ by more than chance, and the prediction interval of 0.82 to 3.71 means a new trial could show anything from a small harm to a large benefit. Publication year explains part of that spread: the log risk ratio falls by 0.068 per year (p = 0.0004), R2 is 30%, and the residual tau2 drops from 0.139 to 0.097, although the residual Q test (QE) still points to heterogeneity that year does not explain. The predicted risk ratio goes from 5.33 in 1980 to 2.70 in 1990 and 1.37 in 2000, and the 1980 value rests on very few trials. The major-depression indicator on its own has a coefficient of -0.47 (p = 0.018, R2 = 11%), but next to year it shrinks to -0.009, so it adds little once year is in the model. These are comparisons between trials, not effects of time or of the sample type.</p>
+<p>Wolfgang Viechtbauer’s own explanation: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2007b">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="viechtbauer2007a.html"><span class="pn-label">previous</span><span class="pn-title">Confidence intervals for the between-study variance</span></a><a class="pn-next" href="stijnen2010.html"><span class="pn-label">next</span><span class="pn-title">Sparse event data: exact likelihoods in place of the normal approximation</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Random-effects models and moderators: St. John’s wort for depression</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#models-with-moderators">Models with moderators</a></li>
+<li><a class="reference internal" href="#predictions-from-the-year-model">Predictions from the year model</a></li>
+<li><a class="reference internal" href="#figures">Figures</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

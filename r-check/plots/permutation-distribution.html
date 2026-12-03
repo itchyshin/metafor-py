@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures checked against R: Plot of a permutation distribution - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/plots/permutation-distribution.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="figures-checked-against-r-plot-of-a-permutation-distribution">
+<h1>Figures checked against R: Plot of a permutation distribution<a class="headerlink" href="#figures-checked-against-r-plot-of-a-permutation-distribution" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Plot of a permutation distribution</p><p><a class="reference internal" href="../../plots/permutation-distribution.html"><span class="std std-doc">Back to the lesson: Plot of a permutation distribution</span></a></p>
+<p class="count-line" data-n="58" data-big="9.1e-15" data-bad="0"><strong>Values listed on this page: 58</strong> (Python beside R, in the tables below). Largest difference 9.1e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A permutation test asks how unusual the observed test statistic is among the values it would take if the data were rearranged in every way the null hypothesis allows. For an
+intercept-only meta-analysis the null hypothesis says the effects are symmetric around zero, so the rearrangements are all the ways of flipping the signs of the effects; for a meta-regression
+the moderator values are shuffled among the studies. <code class="docutils literal notranslate"><span class="pre">permutest</span></code> fits the model to each rearrangement and keeps the test statistics, and <code class="docutils literal notranslate"><span class="pre">plot</span></code> draws that permutation distribution as a histogram,
+marks the observed value with a dashed line, and shades the part of the distribution at least as extreme as the observed value. The p value is the share of that distribution that is shaded.</p>
+<p>This page uses the six trials of <code class="docutils literal notranslate"><span class="pre">dat.hine1989</span></code> of the metadat package (events and group sizes in a treatment and a control group). With six trials every rearrangement can be listed
+(<code class="docutils literal notranslate"><span class="pre">exact</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>): 2^6 = 64 sign patterns for the intercept-only model and 6! = 720 orderings for a meta-regression, so no random numbers are involved and R and Python run exactly the same permutations.
+Part 1 draws the distribution of the z value of the pooled estimate. Part 2 regresses the log odds ratios on the standard error (an Egger-type small-study regression) and draws the distributions of the slope’s z value
+and of the omnibus QM test. A further figure shows the distribution of the slope itself (<code class="docutils literal notranslate"><span class="pre">stat</span> <span class="pre">=</span> <span class="pre">&quot;coef&quot;</span></code>). Part 3 uses the 13 BCG trials, where there are far too many rearrangements to list, and draws the random version
+with 2000 draws, which is the one case here where R and Python cannot give the same numbers.</p>
+<p>Versions: R <code>metafor</code> 5.3-4, Python <code>metafor</code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load <code class="docutils literal notranslate"><span class="pre">dat.hine1989</span></code> and compute log odds ratios with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>; add the standard error as a column.</p></li>
+<li><p>Fit the random-effects model (REML) and run <code class="docutils literal notranslate"><span class="pre">permutest</span></code> with <code class="docutils literal notranslate"><span class="pre">exact</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>; draw the permutation distribution of the z value.</p></li>
+<li><p>Fit the meta-regression on the standard error, run the exact test, and draw the distributions of the slope’s z value and of QM; draw the distribution of the slope itself with <code class="docutils literal notranslate"><span class="pre">stat</span> <span class="pre">=</span> <span class="pre">&quot;coef&quot;</span></code>.</p></li>
+<li><p>Compare the numbers behind the plots (observed value, p values, the quantiles of each permutation distribution) with R.</p></li>
+<li><p>Run the random version on a case with too many rearrangements (BCG trials) and draw it.</p></li>
+</ol>
+<div class="tabs" role="group" aria-label="Code in Python and R"><input type="radio" class="t-py" name="tabs-plots-permutation-distribution-1" id="tabs-plots-permutation-distribution-1-py" checked><label for="tabs-plots-permutation-distribution-1-py">Python</label><input type="radio" class="t-r" name="tabs-plots-permutation-distribution-1" id="tabs-plots-permutation-distribution-1-r"><label for="tabs-plots-permutation-distribution-1-r">R</label><div class="tabpanel p-py"><pre><code># Permutation distribution of a test statistic: the six trials of dat.hine1989
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+import metafor as mf
+
+# Log odds ratios of the six trials (events and group sizes in a treatment and a control arm)
+dat = pd.DataFrame(mf.load_dataset(&quot;dat.hine1989&quot;))
+dat = mf.escalc(measure=&quot;OR&quot;, ai=dat[&quot;ai&quot;], n1i=dat[&quot;n1i&quot;], ci=dat[&quot;ci&quot;], n2i=dat[&quot;n2i&quot;], data=dat)
+dat[&quot;sei&quot;] = np.sqrt(dat[&quot;vi&quot;])
+
+# Part 1: random-effects model with an intercept only; permutest() flips the signs of the effects
+res = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;REML&quot;)
+perm = mf.permutest(res, exact=True, progbar=False)          # all 2^6 = 64 sign patterns
+print(perm)
+
+p1 = mf.plot_permutest(perm, breaks=16, lwd=(2, 2, 0, 4), legend=True)  # histogram of the 64 z values, with the standard normal curve
+p1[&quot;fig&quot;].set_size_inches(7, 4.5); p1[&quot;fig&quot;].savefig(&quot;perm_Python.png&quot;, dpi=200); plt.close(p1[&quot;fig&quot;])
+
+# Part 2: meta-regression on the standard error; permutest() permutes the rows of the model matrix
+res2 = mf.rma(dat[&quot;yi&quot;], dat[&quot;vi&quot;], mods=&quot;~ sei&quot;, data=dat, method=&quot;REML&quot;)
+perm2 = mf.permutest(res2, exact=True, progbar=False)        # all 6! = 720 orderings
+print(perm2)
+
+p2 = mf.plot_permutest(perm2, QM=True)                            # slope and omnibus test (the intercept is skipped by default)
+p2[&quot;fig&quot;].set_size_inches(7, 7); p2[&quot;fig&quot;].savefig(&quot;perm_mods_Python.png&quot;, dpi=200); plt.close(p2[&quot;fig&quot;])
+
+# The same distribution of the coefficient itself instead of the test statistic
+perm3 = mf.permutest(res2, exact=True, progbar=False, control={&quot;stat&quot;: &quot;coef&quot;})
+p3 = mf.plot_permutest(perm3, beta=2)
+p3[&quot;fig&quot;].set_size_inches(7, 4.5); p3[&quot;fig&quot;].savefig(&quot;perm_coef_Python.png&quot;, dpi=200); plt.close(p3[&quot;fig&quot;])
+
+# The random version: iter = 1000 random rearrangements instead of all of them (a Monte Carlo approximation of the exact test)
+permr = mf.permutest(res2, iter=1000, seed=1234, progbar=False)
+print(permr)
+
+# Part 3: too many rearrangements to list (13 BCG trials, latitude): the random version is then a real Monte Carlo approximation
+dat3 = pd.DataFrame(mf.load_dataset(&quot;dat.bcg&quot;))
+dat3 = mf.escalc(measure=&quot;RR&quot;, ai=dat3[&quot;tpos&quot;], bi=dat3[&quot;tneg&quot;], ci=dat3[&quot;cpos&quot;], di=dat3[&quot;cneg&quot;], data=dat3)
+res3 = mf.rma(dat3[&quot;yi&quot;], dat3[&quot;vi&quot;], mods=&quot;~ ablat&quot;, data=dat3, method=&quot;REML&quot;)
+permr3 = mf.permutest(res3, iter=2000, seed=1234, progbar=False)
+print(permr3)
+p4 = mf.plot_permutest(permr3, lwd=(2, 2, 0, 4), legend=True)
+p4[&quot;fig&quot;].set_size_inches(7, 4.5); p4[&quot;fig&quot;].savefig(&quot;perm_bcg_Python.png&quot;, dpi=200); plt.close(p4[&quot;fig&quot;])</code></pre></div><div class="tabpanel p-r"><pre><code># Permutation distribution of a test statistic: the six trials of dat.hine1989
+library(metafor)
+
+# Log odds ratios of the six trials (events and group sizes in a treatment and a control arm)
+dat &lt;- escalc(measure = &quot;OR&quot;, ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = dat.hine1989)
+dat$sei &lt;- sqrt(dat$vi)
+
+# Part 1: random-effects model with an intercept only; permutest() flips the signs of the effects
+res &lt;- rma(yi, vi, data = dat, method = &quot;REML&quot;)
+perm &lt;- permutest(res, exact = TRUE, progbar = FALSE)       # all 2^6 = 64 sign patterns
+perm
+
+png(&quot;perm_R.png&quot;, width = 7, height = 4.5, units = &quot;in&quot;, res = 200)
+plot(perm, breaks = 16, lwd = c(2, 2, 0, 4), legend = TRUE)               # histogram of the 64 z values, with the standard normal curve
+dev.off()
+
+# Part 2: meta-regression on the standard error; permutest() permutes the rows of the model matrix
+res2 &lt;- rma(yi, vi, mods = ~ sei, data = dat, method = &quot;REML&quot;)
+perm2 &lt;- permutest(res2, exact = TRUE, progbar = FALSE)     # all 6! = 720 orderings
+perm2
+
+png(&quot;perm_mods_R.png&quot;, width = 7, height = 7, units = &quot;in&quot;, res = 200)
+plot(perm2, QM = TRUE)                                      # slope and omnibus test (the intercept is skipped by default)
+dev.off()
+
+# The same distribution of the coefficient itself instead of the test statistic
+perm3 &lt;- permutest(res2, exact = TRUE, progbar = FALSE, control = list(stat = &quot;coef&quot;))
+png(&quot;perm_coef_R.png&quot;, width = 7, height = 4.5, units = &quot;in&quot;, res = 200)
+plot(perm3, beta = 2)
+dev.off()
+
+# The random version: iter = 1000 random rearrangements instead of all of them (a Monte Carlo approximation of the exact test)
+set.seed(1234)
+permr &lt;- permutest(res2, iter = 1000, progbar = FALSE)
+permr
+
+# Part 3: too many rearrangements to list (13 BCG trials, latitude): the random version is then a real Monte Carlo approximation
+dat3 &lt;- escalc(measure = &quot;RR&quot;, ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+res3 &lt;- rma(yi, vi, mods = ~ ablat, data = dat3, method = &quot;REML&quot;)
+set.seed(1234)
+permr3 &lt;- permutest(res3, iter = 2000, progbar = FALSE)
+permr3
+png(&quot;perm_bcg_R.png&quot;, width = 7, height = 4.5, units = &quot;in&quot;, res = 200)
+plot(permr3, lwd = c(2, 2, 0, 4), legend = TRUE)
+dev.off()</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.py</span></code>) run these snippets and
+additionally write the numbers to a results file. In Python the arguments are <code class="docutils literal notranslate"><span class="pre">mf.permutest(res,</span> <span class="pre">exact=True)</span></code> and <code class="docutils literal notranslate"><span class="pre">mf.plot_permutest(perm)</span></code> (R’s <code class="docutils literal notranslate"><span class="pre">plot</span></code> method is a function of its own there).</p>
+</section>
+<section id="figures">
+<h2>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h2>
+<p>The permutation distribution of the z value, intercept-only model, drawn with 16 bins; the dashed lines mark the observed value and its mirror image, the solid line is zero and the curve is the standard normal distribution
+that normal theory would use. R, Python:</p>
+<p><img alt="Permutation distribution, intercept-only model, Python" src="../../_images/perm_Python.png" /></p>
+<p><img alt="Permutation distribution, intercept-only model, R" src="../../_images/perm_R.png" /></p>
+<p>Meta-regression on the standard error: the omnibus test (top) and the slope (bottom). R, Python:</p>
+<p><img alt="Permutation distributions, meta-regression, Python" src="../../_images/perm_mods_Python.png" /></p>
+<p><img alt="Permutation distributions, meta-regression, R" src="../../_images/perm_mods_R.png" /></p>
+<p>The permutation distribution of the slope itself (<code class="docutils literal notranslate"><span class="pre">stat</span> <span class="pre">=</span> <span class="pre">&quot;coef&quot;</span></code>). R, Python:</p>
+<p><img alt="Permutation distribution of the slope, Python" src="../../_images/perm_coef_Python.png" /></p>
+<p><img alt="Permutation distribution of the slope, R" src="../../_images/perm_coef_R.png" /></p>
+<p>The random version for the BCG trials (latitude as the moderator, 2000 random rearrangements). R, Python:</p>
+<p><img alt="Random permutation distribution, BCG trials, Python" src="../../_images/perm_bcg_Python.png" /></p>
+<p><img alt="Random permutation distribution, BCG trials, R" src="../../_images/perm_bcg_R.png" /></p>
+<p>Both languages draw the same histograms with the same bins and the same marked lines, because the permutation distributions are the same. They differ in styling: fonts, line widths, the colour of the shaded tail and the
+shape of the figure, which is each language’s own drawing code (R base graphics, matplotlib). The R and Python figures follow the sizes asked for (1400 by 900, and 1400 by 1400 for the meta-regression).
+One further visible difference is in the meta-regression figure, in the title of the coefficient panel: R titles it “Coefficient: sei” (the name of the moderator), Python “Coefficient: X2”. Python falls back to a generic label “X” plus a number when the result carries no coefficient names, and counts the intercept in that number. Why the name is missing in Python was not investigated, so the cause is untested; the slope itself is the same coefficient in both.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The tables set R and Python side by side. For the exact tests every value, including the 64 and 720 permuted statistics summarised by their quantiles, comes from enumerating all rearrangements, so the languages agree to rounding error.</p>
+<section id="intercept-only-model-exact-permutation-test-64-sign-patterns">
+<h3>Intercept-only model, exact permutation test (64 sign patterns)<a class="headerlink" href="#intercept-only-model-exact-permutation-test-64-sign-patterns" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Intercept-only model, exact permutation test (64 sign patterns)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Estimated tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pooled log odds ratio</p></td>
+<td><p>0.567683</p></td>
+<td><p>0.567683</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>1.99421</p></td>
+<td><p>1.99421</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, normal theory</p></td>
+<td><p>0.0461293</p></td>
+<td><p>0.0461293</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of permutations</p></td>
+<td><p>64</p></td>
+<td><p>64</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, permutation</p></td>
+<td><p>0.0625</p></td>
+<td><p>0.0625</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutations with |z| at least the observed |z|</p></td>
+<td><p>4</p></td>
+<td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="permutation-distribution-of-the-z-value-64-values">
+<h3>Permutation distribution of the z value (64 values)<a class="headerlink" href="#permutation-distribution-of-the-z-value-64-values" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Permutation distribution of the z value (64 values)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean</p></td>
+<td><p>0</p></td>
+<td><p>-4.16334e-17</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard deviation</p></td>
+<td><p>1.02833</p></td>
+<td><p>1.02833</p></td>
+<td><p>3.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Minimum</p></td>
+<td><p>-1.99421</p></td>
+<td><p>-1.99421</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>5th percentile</p></td>
+<td><p>-1.66184</p></td>
+<td><p>-1.66184</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First quartile</p></td>
+<td><p>-0.721939</p></td>
+<td><p>-0.721939</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Median</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Third quartile</p></td>
+<td><p>0.721939</p></td>
+<td><p>0.721939</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>95th percentile</p></td>
+<td><p>1.66184</p></td>
+<td><p>1.66184</p></td>
+<td><p>2.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum</p></td>
+<td><p>1.99421</p></td>
+<td><p>1.99421</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="meta-regression-on-the-standard-error-exact-test-720-orderings">
+<h3>Meta-regression on the standard error, exact test (720 orderings)<a class="headerlink" href="#meta-regression-on-the-standard-error-exact-test-720-orderings" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Meta-regression on the standard error, exact test (720 orderings)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Estimated tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Intercept</p></td>
+<td><p>0.582918</p></td>
+<td><p>0.582918</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope</p></td>
+<td><p>-0.0223213</p></td>
+<td><p>-0.0223213</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>z value of the slope</p></td>
+<td><p>-0.0111868</p></td>
+<td><p>-0.0111868</p></td>
+<td><p>7.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>QM statistic</p></td>
+<td><p>0.000125144</p></td>
+<td><p>0.000125144</p></td>
+<td><p>1.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of QM, normal theory (chi-square)</p></td>
+<td><p>0.991074</p></td>
+<td><p>0.991074</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of permutations</p></td>
+<td><p>720</p></td>
+<td><p>720</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value, intercept</p></td>
+<td><p>0.536111</p></td>
+<td><p>0.536111</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutation p value, slope</p></td>
+<td><p>0.9875</p></td>
+<td><p>0.9875</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value, QM</p></td>
+<td><p>0.9875</p></td>
+<td><p>0.9875</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutations with |z| of the slope at least the observed</p></td>
+<td><p>711</p></td>
+<td><p>711</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutations with QM at least the observed</p></td>
+<td><p>711</p></td>
+<td><p>711</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="permutation-distribution-of-the-slope-s-z-value-720-values">
+<h3>Permutation distribution of the slope’s z value (720 values)<a class="headerlink" href="#permutation-distribution-of-the-slope-s-z-value-720-values" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Permutation distribution of the slope’s z value (720 values)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean</p></td>
+<td><p>-0.000362338</p></td>
+<td><p>-0.000362338</p></td>
+<td><p>2.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard deviation</p></td>
+<td><p>0.563096</p></td>
+<td><p>0.563096</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Minimum</p></td>
+<td><p>-1.03727</p></td>
+<td><p>-1.03727</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>5th percentile</p></td>
+<td><p>-0.883207</p></td>
+<td><p>-0.883207</p></td>
+<td><p>4.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First quartile</p></td>
+<td><p>-0.44555</p></td>
+<td><p>-0.44555</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Median</p></td>
+<td><p>-0.0372726</p></td>
+<td><p>-0.0372726</p></td>
+<td><p>6.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Third quartile</p></td>
+<td><p>0.49782</p></td>
+<td><p>0.49782</p></td>
+<td><p>7.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>95th percentile</p></td>
+<td><p>0.869802</p></td>
+<td><p>0.869802</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum</p></td>
+<td><p>0.983326</p></td>
+<td><p>0.983326</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="permutation-distribution-of-the-qm-statistic-720-values">
+<h3>Permutation distribution of the QM statistic (720 values)<a class="headerlink" href="#permutation-distribution-of-the-qm-statistic-720-values" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Permutation distribution of the QM statistic (720 values)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean</p></td>
+<td><p>0.316637</p></td>
+<td><p>0.316637</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard deviation</p></td>
+<td><p>0.287856</p></td>
+<td><p>0.287856</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Minimum</p></td>
+<td><p>5.94712e-07</p></td>
+<td><p>5.94712e-07</p></td>
+<td><p>3.3e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>5th percentile</p></td>
+<td><p>0.00344488</p></td>
+<td><p>0.00344488</p></td>
+<td><p>7.0e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>First quartile</p></td>
+<td><p>0.0679415</p></td>
+<td><p>0.0679415</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Median</p></td>
+<td><p>0.212611</p></td>
+<td><p>0.212611</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Third quartile</p></td>
+<td><p>0.534502</p></td>
+<td><p>0.534502</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>95th percentile</p></td>
+<td><p>0.870899</p></td>
+<td><p>0.870899</p></td>
+<td><p>1.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum</p></td>
+<td><p>1.07594</p></td>
+<td><p>1.07594</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="distribution-of-the-slope-itself-stat-coef">
+<h3>Distribution of the slope itself (stat = coef)<a class="headerlink" href="#distribution-of-the-slope-itself-stat-coef" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Distribution of the slope itself (stat = coef)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of permutations</p></td>
+<td><p>720</p></td>
+<td><p>720</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Permutation p value, slope</p></td>
+<td><p>0.983333</p></td>
+<td><p>0.983333</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Permutations with |slope| at least the observed</p></td>
+<td><p>708</p></td>
+<td><p>708</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean of the permuted slopes</p></td>
+<td><p>0.00869848</p></td>
+<td><p>0.00869848</p></td>
+<td><p>2.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard deviation of the permuted slopes</p></td>
+<td><p>0.722414</p></td>
+<td><p>0.722414</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Minimum of the permuted slopes</p></td>
+<td><p>-1.38326</p></td>
+<td><p>-1.38326</p></td>
+<td><p>3.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>5th percentile of the permuted slopes</p></td>
+<td><p>-1.17265</p></td>
+<td><p>-1.17265</p></td>
+<td><p>6.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>First quartile of the permuted slopes</p></td>
+<td><p>-0.522161</p></td>
+<td><p>-0.522161</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Median of the permuted slopes</p></td>
+<td><p>-0.0522303</p></td>
+<td><p>-0.0522303</p></td>
+<td><p>3.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Third quartile of the permuted slopes</p></td>
+<td><p>0.713112</p></td>
+<td><p>0.713112</p></td>
+<td><p>1.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>95th percentile of the permuted slopes</p></td>
+<td><p>1.0276</p></td>
+<td><p>1.0276</p></td>
+<td><p>9.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum of the permuted slopes</p></td>
+<td><p>1.32205</p></td>
+<td><p>1.32205</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-random-version-not-compared-draw-for-draw">
+<h3>The random version (not compared draw for draw)<a class="headerlink" href="#the-random-version-not-compared-draw-for-draw" title="Link to this heading">¶</a></h3>
+<p>The random version fits the model to randomly chosen rearrangements, so its p value is an estimate that depends on the random numbers. R and Python each use their own generator, so their draws, and therefore
+their p values, are expected to differ by Monte Carlo error; the other rows (the data and the fit) are the same. Each language was run once with its own seed (1234); the values are single runs, not averages.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Slope on latitude (BCG trials)</p></td>
+<td><p>-0.0291017</p></td>
+<td><p>-0.0291017</p></td>
+</tr>
+<tr class="row-odd"><td><p>z value</p></td>
+<td><p>-4.04439</p></td>
+<td><p>-4.04439</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, normal theory</p></td>
+<td><p>5.24586e-05</p></td>
+<td><p>5.24586e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of random rearrangements</p></td>
+<td><p>2000</p></td>
+<td><p>2000</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, 2000 random rearrangements</p></td>
+<td><p>0.004</p></td>
+<td><p>0.011</p></td>
+</tr>
+</tbody>
+</table>
+<p>With only six trials the number of rearrangements (64 or 720) is below <code class="docutils literal notranslate"><span class="pre">iter</span> <span class="pre">=</span> <span class="pre">1000</span></code>, and <code class="docutils literal notranslate"><span class="pre">permutest</span></code> then lists all of them instead of drawing: asking for <code class="docutils literal notranslate"><span class="pre">iter</span> <span class="pre">=</span> <span class="pre">1000</span></code> on the six-trial meta-regression gave the exact p values
+(0.536111 for the intercept and 0.9875 for the slope in R, and the same in Python). That is why the random-version section uses the BCG trials, with about 3.9e8 distinct rearrangements.</p>
+</section>
+</section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<p>The tables compare 58 quantities for the exact tests. The largest absolute difference from R in any of them is 2.2e-14; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The random version is excluded from this
+statement, for the reason given above. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+</section>
+<section id="what-each-language-provides">
+<h2>What each language provides<a class="headerlink" href="#what-each-language-provides" title="Link to this heading">¶</a></h2>
+<p>Everything this page uses runs in both languages: exact and random <code class="docutils literal notranslate"><span class="pre">permutest</span></code> on <code class="docutils literal notranslate"><span class="pre">rma.uni</span></code> fits, the plot of the permutation distribution of the z value, of the coefficient (<code class="docutils literal notranslate"><span class="pre">stat</span> <span class="pre">=</span> <span class="pre">&quot;coef&quot;</span></code>) and of the omnibus test, and
+the switch from random to exact enumeration when the number of rearrangements is below <code class="docutils literal notranslate"><span class="pre">iter</span></code>. Checked by running each option above. What cannot match R is the random version, as explained above: Python does not reproduce R’s <code class="docutils literal notranslate"><span class="pre">set.seed()</span></code> stream.
+If you need the same random rearrangements in R and Python, one way is to generate the permutation indices once, save them to a file and read them in both; this page does not do that.</p>
+</section>
+<section id="how-to-read-it">
+<h2>How to read it<a class="headerlink" href="#how-to-read-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>The smallest possible p value.</strong> With 64 sign patterns the smallest permutation p value is 2/64 = 0.03125, and here the observed z of 1.994 gives 0.0625: normal theory says 0.0461, the permutation test says the result is not significant at the 5% level. With six trials the permutation test simply has little resolution.</p></li>
+<li><p><strong>Why four patterns, not two, are as extreme as the observed.</strong> The z value is largest when every effect is positive, and equally large (with the opposite sign) when every effect is negative. The data also contain a trial with a log odds ratio of exactly zero (trial 2, 4 events in 44 and 4 in 44), whose sign flip changes nothing,
+so each of those two patterns occurs twice: 4 of 64 patterns, p = 0.0625. This is also why the histogram has gaps and spikes rather than a smooth shape.</p></li>
+<li><p><strong>Shape.</strong> The permutation distribution of the z value is symmetric around zero by construction, and its spread (1.03) is close to the 1 of the standard normal curve drawn for comparison. With a small number of trials the permutation distribution is lumpy, and a smooth reference curve is only a rough guide.</p></li>
+<li><p><strong>Meta-regression.</strong> The slope on the standard error is -0.022, essentially zero, and the observed slope sits in the middle of its permutation distribution: 711 of 720 orderings give a z value at least as extreme, p = 0.9875. There is no sign of small-study asymmetry in these six trials, but with six trials there is little power to see it.</p></li>
+<li><p><strong>Test statistic or coefficient.</strong> Plotting the permutation distribution of the z value and that of the coefficient answer the same question in different units; the p values can differ slightly (0.9875 against 0.983333 here) and one possible reason is that the two statistics order the permutations differently; that explanation was not tested here.</p></li>
+<li><p><strong>A tail that matters.</strong> In the BCG example the observed z value (-4.04) lies far outside the bulk of the random permutation distribution, and the p values from 2000 draws are small in both languages (see the table), well above the resolution limit of 1/2000; the exact p value is not known without listing about 3.9e8 rearrangements.</p></li>
+<li><p><strong>Use.</strong> The permutation test needs no normal approximation, which is why it is recommended when there are few studies; the plot shows how much of the evidence rests on a handful of rearrangements.</p></li>
+</ul>
+<p>Inspired by the help page of <code class="docutils literal notranslate"><span class="pre">plot.permutest.rma.uni</span></code> (https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html); see it for the R version. The plots section of the <code>metafor</code> project website has no page on this topic. The code, data choice and figures on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="labbe-plot.html"><span class="pn-label">previous</span><span class="pn-title">Figures checked against R: The L’Abbe plot for binary outcomes</span></a><a class="pn-next" href="profile-likelihood-multilevel.html"><span class="pn-label">next</span><span class="pn-title">Figures checked against R: Profile likelihood plots for multilevel models</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Figures checked against R: Plot of a permutation distribution</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#figures">Figures</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#intercept-only-model-exact-permutation-test-64-sign-patterns">Intercept-only model, exact permutation test (64 sign patterns)</a></li>
+<li><a class="reference internal" href="#permutation-distribution-of-the-z-value-64-values">Permutation distribution of the z value (64 values)</a></li>
+<li><a class="reference internal" href="#meta-regression-on-the-standard-error-exact-test-720-orderings">Meta-regression on the standard error, exact test (720 orderings)</a></li>
+<li><a class="reference internal" href="#permutation-distribution-of-the-slope-s-z-value-720-values">Permutation distribution of the slope’s z value (720 values)</a></li>
+<li><a class="reference internal" href="#permutation-distribution-of-the-qm-statistic-720-values">Permutation distribution of the QM statistic (720 values)</a></li>
+<li><a class="reference internal" href="#distribution-of-the-slope-itself-stat-coef">Distribution of the slope itself (stat = coef)</a></li>
+<li><a class="reference internal" href="#the-random-version-not-compared-draw-for-draw">The random version (not compared draw for draw)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#what-each-language-provides">What each language provides</a></li>
+<li><a class="reference internal" href="#how-to-read-it">How to read it</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

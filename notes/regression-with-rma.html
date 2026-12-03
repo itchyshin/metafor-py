@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear regression and the mixed-effects meta-regression model - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/regression-with-rma.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="linear-regression-and-the-mixed-effects-meta-regression-model">
+<h1>Linear regression and the mixed-effects meta-regression model<a class="headerlink" href="#linear-regression-and-the-mixed-effects-meta-regression-model" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Linear regression and the mixed-effects meta-regression model</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:regression_with_rma">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 37 values, largest difference 4.6e-14. <a class="reference internal" href="../r-check/notes/regression-with-rma.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A meta-regression looks like an ordinary regression of the effect sizes on a moderator, but the observations have known and unequal sampling
+variances, and the mixed-effects version adds a random effect for between-study heterogeneity. It is often asked whether <code class="docutils literal notranslate"><span class="pre">lm()</span></code> can do the
+same job, and where exactly the two differ. The short answer: with the right weights <code class="docutils literal notranslate"><span class="pre">lm()</span></code> gives the same coefficients as <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, and the
+difference sits in the standard errors. <code class="docutils literal notranslate"><span class="pre">lm()</span></code> treats the weights as relative and estimates a residual variance from the data, while <code class="docutils literal notranslate"><span class="pre">rma()</span></code>
+treats the sampling variances as known. Dividing the <code class="docutils literal notranslate"><span class="pre">lm()</span></code> standard errors by the residual standard error removes the difference, and the
+Knapp-Hartung adjustment of <code class="docutils literal notranslate"><span class="pre">rma()</span></code> is the version of the model that behaves like <code class="docutils literal notranslate"><span class="pre">lm()</span></code> on purpose.</p>
+<p>This page works through that relation on 12 effect sizes with one moderator <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Fit the fixed-effects meta-regression with <code class="docutils literal notranslate"><span class="pre">rma(...,</span> <span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;FE&quot;)</span></code> and the weighted regression with <code class="docutils literal notranslate"><span class="pre">lm(...,</span> <span class="pre">weights</span> <span class="pre">=</span> <span class="pre">1/vi)</span></code>. Compare coefficients, standard errors and the QE statistic.</p></li>
+<li><p>Fit the mixed-effects meta-regression by REML, then refit <code class="docutils literal notranslate"><span class="pre">lm()</span></code> with weights <code class="docutils literal notranslate"><span class="pre">1/(vi</span> <span class="pre">+</span> <span class="pre">tau^2)</span></code>, using the <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> estimate from <code class="docutils literal notranslate"><span class="pre">rma()</span></code>.</p></li>
+<li><p>Refit <code class="docutils literal notranslate"><span class="pre">rma()</span></code> with the Knapp-Hartung adjustment and compare with the <code class="docutils literal notranslate"><span class="pre">lm()</span></code> standard errors and p values.</p></li>
+<li><p>Fit the unweighted regression, to see what ignoring the sampling variances does.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ordinary weighted regression versus the meta-regression model of rma(): 12 invented effects with one moderator</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="c1"># Our own small data set: effect size yi, known sampling variance vi, and a moderator x (invented for this page)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"yi"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.78</span><span class="p">,</span> <span class="mf">0.31</span><span class="p">,</span> <span class="mf">1.02</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">1.18</span><span class="p">,</span> <span class="mf">0.46</span><span class="p">,</span> <span class="mf">0.88</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">],</span>
+    <span class="s2">"vi"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.040</span><span class="p">,</span> <span class="mf">0.055</span><span class="p">,</span> <span class="mf">0.030</span><span class="p">,</span> <span class="mf">0.062</span><span class="p">,</span> <span class="mf">0.045</span><span class="p">,</span> <span class="mf">0.038</span><span class="p">,</span> <span class="mf">0.070</span><span class="p">,</span> <span class="mf">0.033</span><span class="p">,</span> <span class="mf">0.052</span><span class="p">,</span> <span class="mf">0.041</span><span class="p">,</span> <span class="mf">0.065</span><span class="p">,</span> <span class="mf">0.036</span><span class="p">],</span>
+    <span class="s2">"x"</span><span class="p">:</span>  <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">19</span><span class="p">]})</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+
+<span class="c1"># 1. Fixed-effects meta-regression, and weighted least squares with inverse-variance weights</span>
+<span class="n">fe</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ x"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"FE"</span><span class="p">)</span>
+<span class="n">lm_fe</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">WLS</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">sigma_fe</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">lm_fe</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span>                       <span class="c1"># residual standard error</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fe</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">lm_fe</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>                   <span class="c1"># same coefficients</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fe</span><span class="o">.</span><span class="n">se</span><span class="p">,</span> <span class="n">lm_fe</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>                        <span class="c1"># different standard errors</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lm_fe</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">values</span> <span class="o">/</span> <span class="n">sigma_fe</span><span class="p">)</span>                    <span class="c1"># lm standard errors divided by sigma: the rma() ones</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fe</span><span class="o">.</span><span class="n">QE</span><span class="p">,</span> <span class="n">lm_fe</span><span class="o">.</span><span class="n">scale</span> <span class="o">*</span> <span class="n">lm_fe</span><span class="o">.</span><span class="n">df_resid</span><span class="p">)</span>            <span class="c1"># the residual sum of squares is the QE statistic</span>
+
+<span class="c1"># 2. Mixed-effects meta-regression: estimate tau^2, then weight by 1/(vi + tau^2)</span>
+<span class="n">re</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ x"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="n">lm_re</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">WLS</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]</span> <span class="o">+</span> <span class="n">re</span><span class="o">.</span><span class="n">tau2</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">sigma_re</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">lm_re</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">tau2</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">lm_re</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">se</span><span class="p">,</span> <span class="n">lm_re</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">values</span> <span class="o">/</span> <span class="n">sigma_re</span><span class="p">)</span>
+
+<span class="c1"># 3. The Knapp-Hartung adjustment rescales the standard errors in the way lm does</span>
+<span class="n">kh</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ x"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"knha"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kh</span><span class="o">.</span><span class="n">se</span><span class="p">,</span> <span class="n">lm_re</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">kh</span><span class="o">.</span><span class="n">pval</span><span class="p">,</span> <span class="n">lm_re</span><span class="o">.</span><span class="n">pvalues</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+<span class="c1"># 4. Ordinary least squares ignores the sampling variances</span>
+<span class="n">lm_ols</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">OLS</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lm_ols</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">lm_ols</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started) (<code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> for the Python regression).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>This code imports statsmodels, which <code>metafor</code> for Python does not install and which is not in the environment that builds this site. Install it yourself first (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">statsmodels</span></code>) to run the code. The output below was printed by a run in a separate Python 3.13 environment that already had statsmodels 0.15.0 (NumPy 2.3.3, SciPy 1.16.2, pandas 2.3.3); nothing was installed to make it. What the code prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0.17974175 0.03505988] [0.17974175 0.03505988]
+[0.13309133 0.01136083] [0.23127128 0.01974159]
+[0.13309133 0.01136083]
+30.195617099141245 30.195617099141245
+0.09142701989206559 [0.1398417 0.0395491] [0.1398417 0.0395491]
+[0.23846985 0.02033782] [0.23846985 0.02033782]
+[0.23955987 0.02043078] [0.23955987 0.02043078]
+[0.57232309 0.08165221] [0.57232309 0.08165221]
+[0.11877676 0.0419419 ] [0.24394694 0.02080386]
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>With the invented data, the fixed-effects slope for <code class="docutils literal notranslate"><span class="pre">x</span></code> is 0.0351 (standard error 0.0114 from <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, 0.0197 from <code class="docutils literal notranslate"><span class="pre">lm()</span></code>). The REML estimate of <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> is 0.0914, and the mixed-effects slope is 0.0395 (standard error 0.0203).</p>
+<section id="fixed-effects-model-rma-against-lm-with-weights-1-vi">
+<h3>Fixed-effects model: rma() against lm() with weights 1/vi<a class="headerlink" href="#fixed-effects-model-rma-against-lm-with-weights-1-vi" title="Link to this heading">¶</a></h3>
+<p>The coefficients are identical. The <code class="docutils literal notranslate"><span class="pre">lm()</span></code> standard errors are larger than the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> ones by the factor 1.7377, the residual standard error of the weighted fit; dividing by it gives the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> values to the last digit.
+The weighted residual sum of squares of the <code class="docutils literal notranslate"><span class="pre">lm()</span></code> fit is the QE statistic of <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, the test of residual heterogeneity. If QE is near its degrees of freedom (here 10), the weights
+<code class="docutils literal notranslate"><span class="pre">1/vi</span></code> are about right and <code class="docutils literal notranslate"><span class="pre">lm()</span></code> and <code class="docutils literal notranslate"><span class="pre">rma()</span></code> give similar standard errors; here QE is 30.20, much larger than 10, so the data are more variable than the sampling variances allow and <code class="docutils literal notranslate"><span class="pre">lm()</span></code> reports the wider interval.</p>
+</section>
+<section id="mixed-effects-model-rma-against-lm-with-weights-1-vi-tau-2">
+<h3>Mixed-effects model: rma() against lm() with weights 1/(vi + tau^2)<a class="headerlink" href="#mixed-effects-model-rma-against-lm-with-weights-1-vi-tau-2" title="Link to this heading">¶</a></h3>
+<p>Once <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> is added to the sampling variances, the weighted regression has the same coefficients as the mixed-effects meta-regression. The remaining residual standard error of <code class="docutils literal notranslate"><span class="pre">lm()</span></code> is
+1.0046: close to 1 when <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> has taken up the extra variation, which is what the random effect is for. The <code class="docutils literal notranslate"><span class="pre">rma()</span></code> standard error is again the <code class="docutils literal notranslate"><span class="pre">lm()</span></code> one divided by that value.</p>
+</section>
+<section id="knapp-hartung-adjustment-rma-against-lm">
+<h3>Knapp-Hartung adjustment: rma() against lm()<a class="headerlink" href="#knapp-hartung-adjustment-rma-against-lm" title="Link to this heading">¶</a></h3>
+<p>The Knapp-Hartung adjustment multiplies the covariance matrix of the coefficients by the same residual variance and uses a t distribution, so <code class="docutils literal notranslate"><span class="pre">rma(...,</span> <span class="pre">test</span> <span class="pre">=</span> <span class="pre">&quot;knha&quot;)</span></code> reproduces the <code class="docutils literal notranslate"><span class="pre">lm()</span></code> standard errors and p values exactly.
+This is the sense in which <code class="docutils literal notranslate"><span class="pre">lm()</span></code> with weights <code class="docutils literal notranslate"><span class="pre">1/(vi</span> <span class="pre">+</span> <span class="pre">tau^2)</span></code> is a meta-regression with an adjusted test. It is not a way to estimate <code class="docutils literal notranslate"><span class="pre">tau^2</span></code>, which <code class="docutils literal notranslate"><span class="pre">lm()</span></code> cannot do.</p>
+</section>
+<section id="ordinary-least-squares-no-weights">
+<h3>Ordinary least squares (no weights)<a class="headerlink" href="#ordinary-least-squares-no-weights" title="Link to this heading">¶</a></h3>
+<p>Without weights the intercept and slope change, because precise and imprecise studies count equally. The unweighted fit is not an inverse-variance analysis and should not be reported as a meta-regression.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>The tables show the same regression fitted in two ways: an ordinary weighted regression and a meta-regression with rma(). The coefficients agree when the weights are the inverse sampling variances. The standard errors differ, because rma() treats the sampling variances as known and ordinary regression estimates a residual variance from the data.</p>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lm()</span></code> gives the same point estimates as <code class="docutils literal notranslate"><span class="pre">rma()</span></code> only if <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> is plugged in, and the standard errors only after the rescaling or the Knapp-Hartung adjustment shown above.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lm()</span></code> and <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> do not estimate <code class="docutils literal notranslate"><span class="pre">tau^2</span></code>, and their confidence intervals do not account for the uncertainty of the <code class="docutils literal notranslate"><span class="pre">tau^2</span></code> estimate in the weights.</p></li>
+</ul>
+</section>
+<section id="source-of-the-idea">
+<h2>Source of the idea<a class="headerlink" href="#source-of-the-idea" title="Link to this heading">¶</a></h2>
+<p>Inspired by the <code>metafor</code> project page on linear regression and the mixed-effects meta-regression model (https://www.metafor-project.org/doku.php/tips:regression_with_rma); see the original for the R version. The data, code and text here are our own.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="random-effects-mh-method.html"><span class="pn-label">previous</span><span class="pn-title">The random-effects Mantel-Haenszel method</span></a><a class="pn-next" href="comp-two-independent-estimates.html"><span class="pn-label">next</span><span class="pn-title">Comparing estimates of independent meta-analyses</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Linear regression and the mixed-effects meta-regression model</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#fixed-effects-model-rma-against-lm-with-weights-1-vi">Fixed-effects model: rma() against lm() with weights 1/vi</a></li>
+<li><a class="reference internal" href="#mixed-effects-model-rma-against-lm-with-weights-1-vi-tau-2">Mixed-effects model: rma() against lm() with weights 1/(vi + tau^2)</a></li>
+<li><a class="reference internal" href="#knapp-hartung-adjustment-rma-against-lm">Knapp-Hartung adjustment: rma() against lm()</a></li>
+<li><a class="reference internal" href="#ordinary-least-squares-no-weights">Ordinary least squares (no weights)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#notes">Notes</a></li>
+<li><a class="reference internal" href="#source-of-the-idea">Source of the idea</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

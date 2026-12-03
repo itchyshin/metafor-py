@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Bootstrapping with meta-analytic models - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/notes/bootstrapping-with-ma.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-bootstrapping-with-meta-analytic-models">
+<h1>Numbers checked against R: Bootstrapping with meta-analytic models<a class="headerlink" href="#numbers-checked-against-r-bootstrapping-with-meta-analytic-models" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Bootstrapping with meta-analytic models</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/bootstrapping-with-ma.html"><span class="std std-doc">Bootstrapping with meta-analytic models</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../notes/bootstrapping-with-ma.html"><span class="std std-doc">Back to the lesson: Bootstrapping with meta-analytic models</span></a></p>
+<p class="count-line" data-n="17" data-big="2.7e-15" data-bad="0"><strong>Values listed on this page: 17</strong> (Python beside R, in the tables below). Largest difference 2.7e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Bootstrapping a random-effects model: case resampling of studies and a parametric bootstrap</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+<span class="n">B</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">500</span><span class="w">   </span><span class="c1"># number of bootstrap replicates; the resamples come from files so that all languages use the same ones</span>
+
+<span class="n">fit1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1"># REML fit; NA if the fit fails</span>
+<span class="w">  </span><span class="n">fit</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">try</span><span class="p">(</span><span class="nf">suppressWarnings</span><span class="p">(</span><span class="nf">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)),</span><span class="w"> </span><span class="n">silent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="w">  </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">inherits</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span><span class="w"> </span><span class="s">"try-error"</span><span class="p">))</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">)</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">fit</span><span class="o">$</span><span class="n">beta</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">fit</span><span class="o">$</span><span class="n">tau2</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">## A. Nonparametric bootstrap: resample whole studies with replacement (dat.bangertdrowns2004, 48 studies)</span>
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.bangertdrowns2004</span>
+<span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">idx</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.matrix</span><span class="p">(</span><span class="nf">read.csv</span><span class="p">(</span><span class="s">"boot_idx.csv"</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">))</span><span class="w">          </span><span class="c1"># B x 48 resampled study numbers</span>
+<span class="n">boot_np</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">sapply</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="nf">fit1</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">yi</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="p">]],</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="p">]])))</span>
+<span class="nf">colnames</span><span class="p">(</span><span class="n">boot_np</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"mu"</span><span class="p">,</span><span class="w"> </span><span class="s">"tau2"</span><span class="p">)</span>
+
+<span class="nf">apply</span><span class="p">(</span><span class="n">boot_np</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">quantile</span><span class="p">,</span><span class="w"> </span><span class="n">probs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="m">0.975</span><span class="p">),</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># percentile intervals</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">boot_se</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sd</span><span class="p">(</span><span class="n">boot_np</span><span class="p">[,</span><span class="w"> </span><span class="s">"mu"</span><span class="p">],</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span><span class="w"> </span><span class="n">model_se</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res</span><span class="o">$</span><span class="n">se</span><span class="p">)</span><span class="w">   </span><span class="c1"># bootstrap vs model-based standard error</span>
+<span class="nf">confint</span><span class="p">(</span><span class="n">res</span><span class="p">)</span><span class="o">$</span><span class="n">random</span><span class="p">[</span><span class="s">"tau^2"</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w">                                      </span><span class="c1"># Q-profile interval for tau2, for comparison</span>
+
+<span class="c1">## B. Parametric bootstrap: simulate effects from the fitted model, keeping the observed sampling variances (dat.collins1985b)</span>
+<span class="n">dat2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">escalc</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pre.xti</span><span class="p">,</span><span class="w"> </span><span class="n">bi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pre.nti</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pre.xti</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pre.xci</span><span class="p">,</span><span class="w"> </span><span class="n">di</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pre.nci</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pre.xci</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat.collins1985b</span><span class="p">)</span>
+<span class="n">res2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat2</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.matrix</span><span class="p">(</span><span class="nf">read.csv</span><span class="p">(</span><span class="s">"boot_z.csv"</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">))</span><span class="w">              </span><span class="c1"># B x 9 standard normal draws</span>
+<span class="n">boot_p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">sapply</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="nf">fit1</span><span class="p">(</span><span class="n">res2</span><span class="o">$</span><span class="n">beta</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">res2</span><span class="o">$</span><span class="n">tau2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dat2</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="p">[</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">dat2</span><span class="o">$</span><span class="n">vi</span><span class="p">)))</span>
+<span class="nf">colnames</span><span class="p">(</span><span class="n">boot_p</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"mu"</span><span class="p">,</span><span class="w"> </span><span class="s">"tau2"</span><span class="p">)</span>
+
+<span class="nf">apply</span><span class="p">(</span><span class="n">boot_p</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">quantile</span><span class="p">,</span><span class="w"> </span><span class="n">probs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="m">0.975</span><span class="p">),</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="nf">confint</span><span class="p">(</span><span class="n">res2</span><span class="p">)</span><span class="o">$</span><span class="n">random</span><span class="p">[</span><span class="s">"tau^2"</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="a-case-resampling-48-studies-dat-bangertdrowns2004-model-fitted-to-the-original-data">
+<h3>A. Case resampling, 48 studies (dat.bangertdrowns2004): model fitted to the original data<a class="headerlink" href="#a-case-resampling-48-studies-dat-bangertdrowns2004-model-fitted-to-the-original-data" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A. Case resampling, 48 studies (dat.bangertdrowns2004): model fitted to the original data</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overall mean</p></td>
+<td><p>0.22193</p></td>
+<td><p>0.22193</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0460345</p></td>
+<td><p>0.0460345</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2</p></td>
+<td><p>0.0499411</p></td>
+<td><p>0.0499411</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI lower (Wald)</p></td>
+<td><p>0.131704</p></td>
+<td><p>0.131704</p></td>
+<td><p>1.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI upper (Wald)</p></td>
+<td><p>0.312156</p></td>
+<td><p>0.312156</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, Q-profile CI lower</p></td>
+<td><p>0.0274119</p></td>
+<td><p>0.0274119</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, Q-profile CI upper</p></td>
+<td><p>0.152521</p></td>
+<td><p>0.152521</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-case-resampling-48-studies-dat-bangertdrowns2004-bootstrap-summaries-500-replicates">
+<h3>A. Case resampling, 48 studies (dat.bangertdrowns2004): bootstrap summaries (500 replicates)<a class="headerlink" href="#a-case-resampling-48-studies-dat-bangertdrowns2004-bootstrap-summaries-500-replicates" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A. Case resampling, 48 studies (dat.bangertdrowns2004): bootstrap summaries (500 replicates)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Replicates that converged</p></td>
+<td><p>500</p></td>
+<td><p>500</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bootstrap mean of overall mean</p></td>
+<td><p>0.219636</p></td>
+<td><p>0.219636</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Bootstrap SD of overall mean</p></td>
+<td><p>0.0537589</p></td>
+<td><p>0.0537589</p></td>
+<td><p>≤ 1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Percentile limit, 2.5%, overall mean</p></td>
+<td><p>0.11959</p></td>
+<td><p>0.11959</p></td>
+<td><p>≤ 6.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Percentile limit, 97.5%, overall mean</p></td>
+<td><p>0.331921</p></td>
+<td><p>0.331921</p></td>
+<td><p>≤ 1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bootstrap mean of tau2</p></td>
+<td><p>0.0503415</p></td>
+<td><p>0.0503415</p></td>
+<td><p>≤ 6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Bootstrap SD of tau2</p></td>
+<td><p>0.0260974</p></td>
+<td><p>0.0260974</p></td>
+<td><p>≤ 3.5e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Percentile limit, 2.5%, tau2</p></td>
+<td><p>0.00675404</p></td>
+<td><p>0.00675404</p></td>
+<td><p>≤ 1.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Percentile limit, 97.5%, tau2</p></td>
+<td><p>0.108157</p></td>
+<td><p>0.108157</p></td>
+<td><p>≤ 2.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b-parametric-bootstrap-9-studies-dat-collins1985b-model-fitted-to-the-original-data">
+<h3>B. Parametric bootstrap, 9 studies (dat.collins1985b): model fitted to the original data<a class="headerlink" href="#b-parametric-bootstrap-9-studies-dat-collins1985b-model-fitted-to-the-original-data" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>B. Parametric bootstrap, 9 studies (dat.collins1985b): model fitted to the original data</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overall mean</p></td>
+<td><p>-0.518103</p></td>
+<td><p>-0.518103</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.223636</p></td>
+<td><p>0.223636</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2</p></td>
+<td><p>0.300796</p></td>
+<td><p>0.300796</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI lower (Wald)</p></td>
+<td><p>-0.956422</p></td>
+<td><p>-0.956422</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>CI upper (Wald)</p></td>
+<td><p>-0.0797842</p></td>
+<td><p>-0.0797842</p></td>
+<td><p>1.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, Q-profile CI lower</p></td>
+<td><p>0.0723132</p></td>
+<td><p>0.0723132</p></td>
+<td><p>9.7e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, Q-profile CI upper</p></td>
+<td><p>2.20273</p></td>
+<td><p>2.20273</p></td>
+<td><p>2.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b-parametric-bootstrap-9-studies-dat-collins1985b-bootstrap-summaries-500-replicates">
+<h3>B. Parametric bootstrap, 9 studies (dat.collins1985b): bootstrap summaries (500 replicates)<a class="headerlink" href="#b-parametric-bootstrap-9-studies-dat-collins1985b-bootstrap-summaries-500-replicates" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>B. Parametric bootstrap, 9 studies (dat.collins1985b): bootstrap summaries (500 replicates)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Replicates that converged</p></td>
+<td><p>499</p></td>
+<td><p>499</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bootstrap mean of overall mean</p></td>
+<td><p>-0.522803</p></td>
+<td><p>-0.522803</p></td>
+<td><p>≤ 2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Bootstrap SD of overall mean</p></td>
+<td><p>0.222587</p></td>
+<td><p>0.222587</p></td>
+<td><p>≤ 5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Percentile limit, 2.5%, overall mean</p></td>
+<td><p>-0.923889</p></td>
+<td><p>-0.923889</p></td>
+<td><p>≤ 4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Percentile limit, 97.5%, overall mean</p></td>
+<td><p>-0.0791286</p></td>
+<td><p>-0.0791286</p></td>
+<td><p>≤ 1.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bootstrap mean of tau2</p></td>
+<td><p>0.284548</p></td>
+<td><p>0.284548</p></td>
+<td><p>≤ 1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Bootstrap SD of tau2</p></td>
+<td><p>0.207838</p></td>
+<td><p>0.207838</p></td>
+<td><p>≤ 1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Percentile limit, 2.5%, tau2</p></td>
+<td><p>6.97491e-07</p></td>
+<td><p>6.97491e-07</p></td>
+<td><p>≤ 5.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Percentile limit, 97.5%, tau2</p></td>
+<td><p>0.774596</p></td>
+<td><p>0.774596</p></td>
+<td><p>≤ 6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-case-resampling-48-studies-dat-bangertdrowns2004-replicate-by-replicate-largest-absolute-difference-from-r-over-the-500-replicates">
+<h3>A. Case resampling, 48 studies (dat.bangertdrowns2004): replicate by replicate (largest absolute difference from R over the 500 replicates)<a class="headerlink" href="#a-case-resampling-48-studies-dat-bangertdrowns2004-replicate-by-replicate-largest-absolute-difference-from-r-over-the-500-replicates" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Largest difference from R, Python</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overall mean in each replicate</p></td>
+<td><p>6.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2 in each replicate</p></td>
+<td><p>4.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b-parametric-bootstrap-9-studies-dat-collins1985b-replicate-by-replicate-largest-absolute-difference-from-r-over-the-500-replicates">
+<h3>B. Parametric bootstrap, 9 studies (dat.collins1985b): replicate by replicate (largest absolute difference from R over the 500 replicates)<a class="headerlink" href="#b-parametric-bootstrap-9-studies-dat-collins1985b-replicate-by-replicate-largest-absolute-difference-from-r-over-the-500-replicates" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Largest difference from R, Python</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overall mean in each replicate</p></td>
+<td><p>4.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2 in each replicate</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="Bootstrap distributions from R" src="../../_images/hist-r.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 17 values. The text below may count saved quantities that are not all listed in a table (it names 40), so its numbers can differ from the 17 listed here.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 40 quantities. The largest absolute difference from R in any of them is at most 4.7e-15; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6.
+Because R and Python read the same resamples, the individual replicates agree as well, not only the summaries; the same replicate failed to converge in both languages in the parametric part. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.
+The percentile limits use linear interpolation between order statistics, which is the default of <code class="docutils literal notranslate"><span class="pre">quantile</span></code> in R and of <code class="docutils literal notranslate"><span class="pre">numpy.percentile</span></code>; other definitions would shift them slightly.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="blup-ranef-multilevel.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a><a class="pn-next" href="ci-for-r2.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Confidence intervals for R2 in a meta-regression</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Bootstrapping with meta-analytic models</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#a-case-resampling-48-studies-dat-bangertdrowns2004-model-fitted-to-the-original-data">A. Case resampling, 48 studies (dat.bangertdrowns2004): model fitted to the original data</a></li>
+<li><a class="reference internal" href="#a-case-resampling-48-studies-dat-bangertdrowns2004-bootstrap-summaries-500-replicates">A. Case resampling, 48 studies (dat.bangertdrowns2004): bootstrap summaries (500 replicates)</a></li>
+<li><a class="reference internal" href="#b-parametric-bootstrap-9-studies-dat-collins1985b-model-fitted-to-the-original-data">B. Parametric bootstrap, 9 studies (dat.collins1985b): model fitted to the original data</a></li>
+<li><a class="reference internal" href="#b-parametric-bootstrap-9-studies-dat-collins1985b-bootstrap-summaries-500-replicates">B. Parametric bootstrap, 9 studies (dat.collins1985b): bootstrap summaries (500 replicates)</a></li>
+<li><a class="reference internal" href="#a-case-resampling-48-studies-dat-bangertdrowns2004-replicate-by-replicate-largest-absolute-difference-from-r-over-the-500-replicates">A. Case resampling, 48 studies (dat.bangertdrowns2004): replicate by replicate (largest absolute difference from R over the 500 replicates)</a></li>
+<li><a class="reference internal" href="#b-parametric-bootstrap-9-studies-dat-collins1985b-replicate-by-replicate-largest-absolute-difference-from-r-over-the-500-replicates">B. Parametric bootstrap, 9 studies (dat.collins1985b): replicate by replicate (largest absolute difference from R over the 500 replicates)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

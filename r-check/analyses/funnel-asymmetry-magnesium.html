@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Funnel asymmetry tests and their options: the magnesium trials - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/funnel-asymmetry-magnesium.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-funnel-asymmetry-tests-and-their-options-the-magnesium-trials">
+<h1>Numbers checked against R: Funnel asymmetry tests and their options: the magnesium trials<a class="headerlink" href="#numbers-checked-against-r-funnel-asymmetry-tests-and-their-options-the-magnesium-trials" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Funnel asymmetry tests and their options: the magnesium trials</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/funnel-asymmetry-magnesium.html"><span class="std std-doc">Funnel asymmetry tests and their options: the magnesium trials</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/funnel-asymmetry-magnesium.html"><span class="std std-doc">Back to the lesson: Funnel asymmetry tests and their options: the magnesium trials</span></a></p>
+<p class="count-line" data-n="234" data-big="1.1e-12" data-bad="0"><strong>Values listed on this page: 234</strong> (Python beside R, in the tables below). Largest difference 1.1e-12; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Funnel plot asymmetry in the magnesium trials: how much the answer depends on the options</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.egger2001</span><span class="w">   </span><span class="c1"># 16 trials of intravenous magnesium after a heart attack: deaths and patients per arm</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">label</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">year</span><span class="p">)</span>
+
+<span class="c1"># Log odds ratios pooled with an equal-effects and a random-effects model</span>
+<span class="n">ee</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">slab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span>
+<span class="n">re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OR"</span><span class="p">,</span><span class="w"> </span><span class="n">ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">,</span><span class="w"> </span><span class="n">n1i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n1i</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ci</span><span class="p">,</span><span class="w"> </span><span class="n">n2i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n2i</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">slab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+
+<span class="c1"># 1. Regression tests: two models times six predictors</span>
+<span class="n">grid</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">expand.grid</span><span class="p">(</span><span class="n">predictor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"sei"</span><span class="p">,</span><span class="w"> </span><span class="s">"vi"</span><span class="p">,</span><span class="w"> </span><span class="s">"ni"</span><span class="p">,</span><span class="w"> </span><span class="s">"ninv"</span><span class="p">,</span><span class="w"> </span><span class="s">"sqrtni"</span><span class="p">,</span><span class="w"> </span><span class="s">"sqrtninv"</span><span class="p">),</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"rma"</span><span class="p">,</span><span class="w"> </span><span class="s">"lm"</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">stringsAsFactors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<span class="n">reg</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">grid</span><span class="p">)),</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="nf">regtest</span><span class="p">(</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grid</span><span class="o">$</span><span class="n">model</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">predictor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grid</span><span class="o">$</span><span class="n">predictor</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+<span class="n">grid</span><span class="o">$</span><span class="n">statistic</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="n">r</span><span class="o">$</span><span class="n">zval</span><span class="p">)</span>
+<span class="n">grid</span><span class="o">$</span><span class="n">pval</span><span class="w">      </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="n">r</span><span class="o">$</span><span class="n">pval</span><span class="p">)</span>
+<span class="n">grid</span><span class="o">$</span><span class="n">limit</span><span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">is.null</span><span class="p">(</span><span class="n">r</span><span class="o">$</span><span class="n">est</span><span class="p">))</span><span class="w"> </span><span class="kc">NA</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">r</span><span class="o">$</span><span class="n">est</span><span class="p">)</span><span class="w">   </span><span class="c1"># estimate for an infinitely large trial</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="n">digits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+
+<span class="c1"># 2. Rank correlation test</span>
+<span class="n">rank</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ranktest</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">rank</span><span class="p">)</span>
+
+<span class="c1"># 3. Trim and fill: two estimators, both sides, both models</span>
+<span class="n">tf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">expand.grid</span><span class="p">(</span><span class="n">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"left"</span><span class="p">,</span><span class="w"> </span><span class="s">"right"</span><span class="p">),</span><span class="w"> </span><span class="n">estimator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"L0"</span><span class="p">,</span><span class="w"> </span><span class="s">"R0"</span><span class="p">),</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"EE"</span><span class="p">,</span><span class="w"> </span><span class="s">"RE"</span><span class="p">),</span><span class="w"> </span><span class="n">stringsAsFactors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<span class="n">fills</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">tf</span><span class="p">)),</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">   </span><span class="nf">trimfill</span><span class="p">(</span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">tf</span><span class="o">$</span><span class="n">model</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"EE"</span><span class="p">)</span><span class="w"> </span><span class="n">ee</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">estimator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tf</span><span class="o">$</span><span class="n">estimator</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tf</span><span class="o">$</span><span class="n">side</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+<span class="n">tf</span><span class="o">$</span><span class="n">k0</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fills</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">k0</span><span class="p">)</span>
+<span class="n">tf</span><span class="o">$</span><span class="n">or</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fills</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">f</span><span class="p">)))</span>
+<span class="n">tf</span><span class="o">$</span><span class="n">lb</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fills</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">f</span><span class="o">$</span><span class="n">ci.lb</span><span class="p">))</span>
+<span class="n">tf</span><span class="o">$</span><span class="n">ub</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fills</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">f</span><span class="o">$</span><span class="n">ci.ub</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">tf</span><span class="p">,</span><span class="w"> </span><span class="n">digits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="n">tf_default</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">trimfill</span><span class="p">(</span><span class="n">re</span><span class="p">)</span><span class="w">   </span><span class="c1"># side chosen by the function, estimator L0</span>
+
+<span class="c1"># 4. Fail-safe N: four definitions</span>
+<span class="n">fs_rosenthal</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fsn</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span><span class="w">                                        </span><span class="c1"># Rosenthal: how many null trials until p &gt; 0.05</span>
+<span class="n">fs_orwin</span><span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fsn</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Orwin"</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="m">0.9</span><span class="p">))</span><span class="w">            </span><span class="c1"># Orwin: until the plain mean reaches OR = 0.9</span>
+<span class="n">fs_rosenberg</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fsn</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Rosenberg"</span><span class="p">)</span><span class="w">                    </span><span class="c1"># Rosenberg: weighted, equal-effects version</span>
+<span class="n">fs_general</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fsn</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"General"</span><span class="p">)</span><span class="w">                      </span><span class="c1"># General: random-effects version</span>
+<span class="n">fs_general_t</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fsn</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"General"</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="m">0.9</span><span class="p">))</span><span class="w">   </span><span class="c1"># General with an effect size target</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">fs_rosenthal</span><span class="o">$</span><span class="n">fsnum</span><span class="p">,</span><span class="w"> </span><span class="n">fs_orwin</span><span class="o">$</span><span class="n">fsnum</span><span class="p">,</span><span class="w"> </span><span class="n">fs_rosenberg</span><span class="o">$</span><span class="n">fsnum</span><span class="p">,</span><span class="w"> </span><span class="n">fs_general</span><span class="o">$</span><span class="n">fsnum</span><span class="p">,</span><span class="w"> </span><span class="n">fs_general_t</span><span class="o">$</span><span class="n">fsnum</span><span class="p">))</span>
+
+<span class="c1"># 5. Cumulative meta-analysis, adding trials from the most to the least precise, and in order of publication</span>
+<span class="n">cum_precision</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumul</span><span class="p">(</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">vi</span><span class="p">)</span>
+<span class="n">cum_year</span><span class="w">      </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumul</span><span class="p">(</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">year</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">cum_precision</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="the-two-pooled-estimates-already-disagree">
+<h3>The two pooled estimates already disagree<a class="headerlink" href="#the-two-pooled-estimates-already-disagree" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Trials</p></td>
+<td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Equal-effects: estimate</p></td>
+<td><p>0.0147545</p></td>
+<td><p>0.0147545</p></td>
+<td><p>1.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Equal-effects: standard error</p></td>
+<td><p>0.0305129</p></td>
+<td><p>0.0305129</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Equal-effects: odds ratio</p></td>
+<td><p>1.01486</p></td>
+<td><p>1.01486</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Equal-effects: odds ratio CI lower</p></td>
+<td><p>0.95595</p></td>
+<td><p>0.95595</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Equal-effects: odds ratio CI upper</p></td>
+<td><p>1.07741</p></td>
+<td><p>1.07741</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects: estimate</p></td>
+<td><p>-0.766589</p></td>
+<td><p>-0.766589</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects: standard error</p></td>
+<td><p>0.211801</p></td>
+<td><p>0.211801</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects: odds ratio</p></td>
+<td><p>0.464595</p></td>
+<td><p>0.464595</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects: odds ratio CI lower</p></td>
+<td><p>0.306753</p></td>
+<td><p>0.306753</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects: odds ratio CI upper</p></td>
+<td><p>0.703655</p></td>
+<td><p>0.703655</p></td>
+<td><p>≤ 1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random-effects: tau^2</p></td>
+<td><p>0.292636</p></td>
+<td><p>0.292636</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Random-effects: I^2</p></td>
+<td><p>73.6401</p></td>
+<td><p>73.6401</p></td>
+<td><p>9.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q statistic</p></td>
+<td><p>47.0593</p></td>
+<td><p>47.0593</p></td>
+<td><p>1.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q test p value</p></td>
+<td><p>3.60222e-05</p></td>
+<td><p>3.60222e-05</p></td>
+<td><p>1.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="regression-tests-twelve-versions">
+<h3>Regression tests: twelve versions<a class="headerlink" href="#regression-tests-twelve-versions" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma, sei: statistic</p></td>
+<td><p>-4.66865</p></td>
+<td><p>-4.66865</p></td>
+<td><p>6.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, sei: p value</p></td>
+<td><p>3.03186e-06</p></td>
+<td><p>3.03186e-06</p></td>
+<td><p>2.3e-20</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, sei: limit estimate</p></td>
+<td><p>0.0419181</p></td>
+<td><p>0.0419181</p></td>
+<td><p>1.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, sei: limit CI lower</p></td>
+<td><p>-0.160445</p></td>
+<td><p>-0.160445</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, sei: limit CI upper</p></td>
+<td><p>0.244281</p></td>
+<td><p>0.244281</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, vi: statistic</p></td>
+<td><p>-2.09136</p></td>
+<td><p>-2.09136</p></td>
+<td><p>6.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, vi: p value</p></td>
+<td><p>0.036496</p></td>
+<td><p>0.036496</p></td>
+<td><p>1.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, vi: limit estimate</p></td>
+<td><p>-0.400077</p></td>
+<td><p>-0.400077</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, vi: limit CI lower</p></td>
+<td><p>-0.809619</p></td>
+<td><p>-0.809619</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, vi: limit CI upper</p></td>
+<td><p>0.00946619</p></td>
+<td><p>0.00946619</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, ni: statistic</p></td>
+<td><p>2.01175</p></td>
+<td><p>2.01175</p></td>
+<td><p>4.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, ni: p value</p></td>
+<td><p>0.0442468</p></td>
+<td><p>0.0442468</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, ninv: statistic</p></td>
+<td><p>-2.11246</p></td>
+<td><p>-2.11246</p></td>
+<td><p>5.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, ninv: p value</p></td>
+<td><p>0.0346472</p></td>
+<td><p>0.0346472</p></td>
+<td><p>1.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, ninv: limit estimate</p></td>
+<td><p>-0.359101</p></td>
+<td><p>-0.359101</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, ninv: limit CI lower</p></td>
+<td><p>-0.79154</p></td>
+<td><p>-0.79154</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, ninv: limit CI upper</p></td>
+<td><p>0.073337</p></td>
+<td><p>0.073337</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, sqrtni: statistic</p></td>
+<td><p>2.346</p></td>
+<td><p>2.346</p></td>
+<td><p>7.5e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, sqrtni: p value</p></td>
+<td><p>0.0189762</p></td>
+<td><p>0.0189762</p></td>
+<td><p>1.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, sqrtninv: statistic</p></td>
+<td><p>-4.97725</p></td>
+<td><p>-4.97725</p></td>
+<td><p>9.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, sqrtninv: p value</p></td>
+<td><p>6.44948e-07</p></td>
+<td><p>6.44948e-07</p></td>
+<td><p>2.6e-20</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, sqrtninv: limit estimate</p></td>
+<td><p>0.0735084</p></td>
+<td><p>0.0735084</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>rma, sqrtninv: limit CI lower</p></td>
+<td><p>-0.0867101</p></td>
+<td><p>-0.0867101</p></td>
+<td><p>1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma, sqrtninv: limit CI upper</p></td>
+<td><p>0.233727</p></td>
+<td><p>0.233727</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, sei: statistic</p></td>
+<td><p>-5.78462</p></td>
+<td><p>-5.78462</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, sei: p value</p></td>
+<td><p>4.72866e-05</p></td>
+<td><p>4.72866e-05</p></td>
+<td><p>1.0e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, sei: limit estimate</p></td>
+<td><p>0.0996171</p></td>
+<td><p>0.0996171</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, sei: limit CI lower</p></td>
+<td><p>0.0272528</p></td>
+<td><p>0.0272528</p></td>
+<td><p>3.0e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, sei: limit CI upper</p></td>
+<td><p>0.171981</p></td>
+<td><p>0.171981</p></td>
+<td><p>2.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, vi: statistic</p></td>
+<td><p>-3.34729</p></td>
+<td><p>-3.34729</p></td>
+<td><p>4.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, vi: p value</p></td>
+<td><p>0.00478974</p></td>
+<td><p>0.00478974</p></td>
+<td><p>8.7e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, vi: limit estimate</p></td>
+<td><p>0.033642</p></td>
+<td><p>0.033642</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, vi: limit CI lower</p></td>
+<td><p>-0.056597</p></td>
+<td><p>-0.056597</p></td>
+<td><p>3.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, vi: limit CI upper</p></td>
+<td><p>0.123881</p></td>
+<td><p>0.123881</p></td>
+<td><p>3.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, ni: statistic</p></td>
+<td><p>4.28219</p></td>
+<td><p>4.28219</p></td>
+<td><p>9.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, ni: p value</p></td>
+<td><p>0.000759276</p></td>
+<td><p>0.000759276</p></td>
+<td><p>8.8e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, ninv: statistic</p></td>
+<td><p>-3.61617</p></td>
+<td><p>-3.61617</p></td>
+<td><p>1.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, ninv: p value</p></td>
+<td><p>0.00280697</p></td>
+<td><p>0.00280697</p></td>
+<td><p>1.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, ninv: limit estimate</p></td>
+<td><p>0.0371727</p></td>
+<td><p>0.0371727</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, ninv: limit CI lower</p></td>
+<td><p>-0.0501224</p></td>
+<td><p>-0.0501224</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, ninv: limit CI upper</p></td>
+<td><p>0.124468</p></td>
+<td><p>0.124468</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, sqrtni: statistic</p></td>
+<td><p>4.64104</p></td>
+<td><p>4.64104</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, sqrtni: p value</p></td>
+<td><p>0.000381514</p></td>
+<td><p>0.000381514</p></td>
+<td><p>2.1e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, sqrtninv: statistic</p></td>
+<td><p>-5.60829</p></td>
+<td><p>-5.60829</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, sqrtninv: p value</p></td>
+<td><p>6.45087e-05</p></td>
+<td><p>6.45087e-05</p></td>
+<td><p>5.4e-20</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, sqrtninv: limit estimate</p></td>
+<td><p>0.105015</p></td>
+<td><p>0.105015</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>lm, sqrtninv: limit CI lower</p></td>
+<td><p>0.0300096</p></td>
+<td><p>0.0300096</p></td>
+<td><p>3.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>lm, sqrtninv: limit CI upper</p></td>
+<td><p>0.18002</p></td>
+<td><p>0.18002</p></td>
+<td><p>3.1e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>equal-effects fit, rma, sei: statistic</p></td>
+<td><p>-5.76004</p></td>
+<td><p>-5.76004</p></td>
+<td><p>7.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>equal-effects fit, rma, sei: p value</p></td>
+<td><p>8.40934e-09</p></td>
+<td><p>8.40934e-09</p></td>
+<td><p>1.7e-22</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rank-correlation-test-no-signal-at-all">
+<h3>Rank correlation test: no signal at all<a class="headerlink" href="#rank-correlation-test-no-signal-at-all" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kendall tau</p></td>
+<td><p>0.15</p></td>
+<td><p>0.15</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.450285</p></td>
+<td><p>0.450285</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="trim-and-fill-side-estimator-and-model-all-matter">
+<h3>Trim and fill: side, estimator and model all matter<a class="headerlink" href="#trim-and-fill-side-estimator-and-model-all-matter" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EE, L0, left: k0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, left: estimate</p></td>
+<td><p>0.0147545</p></td>
+<td><p>0.0147545</p></td>
+<td><p>1.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, L0, left: standard error</p></td>
+<td><p>0.0305129</p></td>
+<td><p>0.0305129</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, left: odds ratio</p></td>
+<td><p>1.01486</p></td>
+<td><p>1.01486</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, L0, left: odds ratio CI lower</p></td>
+<td><p>0.95595</p></td>
+<td><p>0.95595</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, left: odds ratio CI upper</p></td>
+<td><p>1.07741</p></td>
+<td><p>1.07741</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, L0, left: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, right: k0</p></td>
+<td><p>8</p></td>
+<td><p>8</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, L0, right: estimate</p></td>
+<td><p>0.0352058</p></td>
+<td><p>0.0352058</p></td>
+<td><p>4.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, right: standard error</p></td>
+<td><p>0.030305</p></td>
+<td><p>0.030305</p></td>
+<td><p>3.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, L0, right: odds ratio</p></td>
+<td><p>1.03583</p></td>
+<td><p>1.03583</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, right: odds ratio CI lower</p></td>
+<td><p>0.976099</p></td>
+<td><p>0.976099</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, L0, right: odds ratio CI upper</p></td>
+<td><p>1.09922</p></td>
+<td><p>1.09922</p></td>
+<td><p>2.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, L0, right: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, left: k0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, left: estimate</p></td>
+<td><p>0.0147545</p></td>
+<td><p>0.0147545</p></td>
+<td><p>1.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, left: standard error</p></td>
+<td><p>0.0305129</p></td>
+<td><p>0.0305129</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, left: odds ratio</p></td>
+<td><p>1.01486</p></td>
+<td><p>1.01486</p></td>
+<td><p>3.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, left: odds ratio CI lower</p></td>
+<td><p>0.95595</p></td>
+<td><p>0.95595</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, left: odds ratio CI upper</p></td>
+<td><p>1.07741</p></td>
+<td><p>1.07741</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, left: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, right: k0</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, right: estimate</p></td>
+<td><p>0.0423762</p></td>
+<td><p>0.0423762</p></td>
+<td><p>4.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, right: standard error</p></td>
+<td><p>0.0301766</p></td>
+<td><p>0.0301766</p></td>
+<td><p>3.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, right: odds ratio</p></td>
+<td><p>1.04329</p></td>
+<td><p>1.04329</p></td>
+<td><p>2.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, right: odds ratio CI lower</p></td>
+<td><p>0.983371</p></td>
+<td><p>0.983371</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, right: odds ratio CI upper</p></td>
+<td><p>1.10685</p></td>
+<td><p>1.10685</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE, R0, right: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, left: k0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, left: estimate</p></td>
+<td><p>-0.766589</p></td>
+<td><p>-0.766589</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, left: standard error</p></td>
+<td><p>0.211801</p></td>
+<td><p>0.211801</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, left: odds ratio</p></td>
+<td><p>0.464595</p></td>
+<td><p>0.464595</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, left: odds ratio CI lower</p></td>
+<td><p>0.306753</p></td>
+<td><p>0.306753</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, left: odds ratio CI upper</p></td>
+<td><p>0.703655</p></td>
+<td><p>0.703655</p></td>
+<td><p>≤ 1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, left: tau^2</p></td>
+<td><p>0.292636</p></td>
+<td><p>0.292636</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, right: k0</p></td>
+<td><p>7</p></td>
+<td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, right: estimate</p></td>
+<td><p>-0.391534</p></td>
+<td><p>-0.391534</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, right: standard error</p></td>
+<td><p>0.215389</p></td>
+<td><p>0.215389</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, right: odds ratio</p></td>
+<td><p>0.676019</p></td>
+<td><p>0.676019</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, right: odds ratio CI lower</p></td>
+<td><p>0.443221</p></td>
+<td><p>0.443221</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, L0, right: odds ratio CI upper</p></td>
+<td><p>1.03109</p></td>
+<td><p>1.03109</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, L0, right: tau^2</p></td>
+<td><p>0.482907</p></td>
+<td><p>0.482907</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, left: k0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, left: estimate</p></td>
+<td><p>-0.766589</p></td>
+<td><p>-0.766589</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, left: standard error</p></td>
+<td><p>0.211801</p></td>
+<td><p>0.211801</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, left: odds ratio</p></td>
+<td><p>0.464595</p></td>
+<td><p>0.464595</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, left: odds ratio CI lower</p></td>
+<td><p>0.306753</p></td>
+<td><p>0.306753</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, left: odds ratio CI upper</p></td>
+<td><p>0.703655</p></td>
+<td><p>0.703655</p></td>
+<td><p>≤ 1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, left: tau^2</p></td>
+<td><p>0.292636</p></td>
+<td><p>0.292636</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, right: k0</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, right: estimate</p></td>
+<td><p>-0.586889</p></td>
+<td><p>-0.586889</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, right: standard error</p></td>
+<td><p>0.205679</p></td>
+<td><p>0.205679</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, right: odds ratio</p></td>
+<td><p>0.556055</p></td>
+<td><p>0.556055</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, right: odds ratio CI lower</p></td>
+<td><p>0.371572</p></td>
+<td><p>0.371572</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>RE, R0, right: odds ratio CI upper</p></td>
+<td><p>0.832131</p></td>
+<td><p>0.832131</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, right: tau^2</p></td>
+<td><p>0.318185</p></td>
+<td><p>0.318185</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Default call: side is right (1 = yes)</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default call: k0</p></td>
+<td><p>7</p></td>
+<td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Default call: standard error of k0</p></td>
+<td><p>2.44522</p></td>
+<td><p>2.44522</p></td>
+<td><p>1.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>RE, R0, right: p value for k0</p></td>
+<td><p>0.0625</p></td>
+<td><p>0.0625</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE, R0, right: p value for k0</p></td>
+<td><p>0.00012207</p></td>
+<td><p>0.00012207</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q0, right, RE: stops with an error (1 = yes)</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Q0, right, EE: stops with an error (1 = yes)</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q0, left, RE: k0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fail-safe-n-four-numbers-that-answer-four-questions">
+<h3>Fail-safe N: four numbers that answer four questions<a class="headerlink" href="#fail-safe-n-four-numbers-that-answer-four-questions" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rosenthal: N</p></td>
+<td><p>131</p></td>
+<td><p>131</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rosenthal: observed p value</p></td>
+<td><p>3.23243e-07</p></td>
+<td><p>3.23243e-07</p></td>
+<td><p>1.5e-21</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Orwin (target OR 0.9): N</p></td>
+<td><p>139</p></td>
+<td><p>139</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Orwin: unweighted mean log odds ratio</p></td>
+<td><p>-1.01646</p></td>
+<td><p>-1.01646</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Rosenberg: N</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rosenberg: observed p value</p></td>
+<td><p>0.628707</p></td>
+<td><p>0.628707</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>General: N</p></td>
+<td><p>17</p></td>
+<td><p>17</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>General: estimate with the added trials</p></td>
+<td><p>-0.260263</p></td>
+<td><p>-0.260263</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>General: tau^2 with the added trials</p></td>
+<td><p>0.434858</p></td>
+<td><p>0.434858</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>General: p value with the added trials</p></td>
+<td><p>0.0527094</p></td>
+<td><p>0.0527094</p></td>
+<td><p>9.0e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>General (target OR 0.9): N</p></td>
+<td><p>52</p></td>
+<td><p>52</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>General (target OR 0.9): estimate with the added trials</p></td>
+<td><p>-0.10359</p></td>
+<td><p>-0.10359</p></td>
+<td><p>6.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cumulative-meta-analysis-the-order-tells-the-story">
+<h3>Cumulative meta-analysis: the order tells the story<a class="headerlink" href="#cumulative-meta-analysis-the-order-tells-the-story" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>after 1 trial: odds ratio</p></td>
+<td><p>1.05928</p></td>
+<td><p>1.05928</p></td>
+<td><p>3.8e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 1 trial: CI lower</p></td>
+<td><p>0.99558</p></td>
+<td><p>0.99558</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 1 trial: CI upper</p></td>
+<td><p>1.12705</p></td>
+<td><p>1.12705</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 2 trials: odds ratio</p></td>
+<td><p>0.911938</p></td>
+<td><p>0.911938</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 2 trials: CI lower</p></td>
+<td><p>0.645703</p></td>
+<td><p>0.645703</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 2 trials: CI upper</p></td>
+<td><p>1.28795</p></td>
+<td><p>1.28795</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 3 trials: odds ratio</p></td>
+<td><p>0.730465</p></td>
+<td><p>0.730465</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 3 trials: CI lower</p></td>
+<td><p>0.425572</p></td>
+<td><p>0.425572</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 3 trials: CI upper</p></td>
+<td><p>1.25379</p></td>
+<td><p>1.25379</p></td>
+<td><p>4.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 4 trials: odds ratio</p></td>
+<td><p>0.805693</p></td>
+<td><p>0.805693</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 4 trials: CI lower</p></td>
+<td><p>0.527013</p></td>
+<td><p>0.527013</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 4 trials: CI upper</p></td>
+<td><p>1.23174</p></td>
+<td><p>1.23174</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 5 trials: odds ratio</p></td>
+<td><p>0.770149</p></td>
+<td><p>0.770149</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 5 trials: CI lower</p></td>
+<td><p>0.52028</p></td>
+<td><p>0.52028</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 5 trials: CI upper</p></td>
+<td><p>1.14002</p></td>
+<td><p>1.14002</p></td>
+<td><p>1.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 6 trials: odds ratio</p></td>
+<td><p>0.64654</p></td>
+<td><p>0.64654</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 6 trials: CI lower</p></td>
+<td><p>0.399299</p></td>
+<td><p>0.399299</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 6 trials: CI upper</p></td>
+<td><p>1.04687</p></td>
+<td><p>1.04687</p></td>
+<td><p>4.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 7 trials: odds ratio</p></td>
+<td><p>0.6284</p></td>
+<td><p>0.6284</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 7 trials: CI lower</p></td>
+<td><p>0.402868</p></td>
+<td><p>0.402868</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 7 trials: CI upper</p></td>
+<td><p>0.980191</p></td>
+<td><p>0.980191</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 8 trials: odds ratio</p></td>
+<td><p>0.61773</p></td>
+<td><p>0.61773</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 8 trials: CI lower</p></td>
+<td><p>0.408433</p></td>
+<td><p>0.408433</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 8 trials: CI upper</p></td>
+<td><p>0.934281</p></td>
+<td><p>0.934281</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 9 trials: odds ratio</p></td>
+<td><p>0.548895</p></td>
+<td><p>0.548895</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 9 trials: CI lower</p></td>
+<td><p>0.351667</p></td>
+<td><p>0.351667</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 9 trials: CI upper</p></td>
+<td><p>0.856736</p></td>
+<td><p>0.856736</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 10 trials: odds ratio</p></td>
+<td><p>0.52951</p></td>
+<td><p>0.52951</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 10 trials: CI lower</p></td>
+<td><p>0.343469</p></td>
+<td><p>0.343469</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 10 trials: CI upper</p></td>
+<td><p>0.816321</p></td>
+<td><p>0.816321</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 11 trials: odds ratio</p></td>
+<td><p>0.488761</p></td>
+<td><p>0.488761</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 11 trials: CI lower</p></td>
+<td><p>0.312669</p></td>
+<td><p>0.312669</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 11 trials: CI upper</p></td>
+<td><p>0.764028</p></td>
+<td><p>0.764028</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 12 trials: odds ratio</p></td>
+<td><p>0.459172</p></td>
+<td><p>0.459172</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 12 trials: CI lower</p></td>
+<td><p>0.292106</p></td>
+<td><p>0.292106</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 12 trials: CI upper</p></td>
+<td><p>0.721791</p></td>
+<td><p>0.721791</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 13 trials: odds ratio</p></td>
+<td><p>0.454085</p></td>
+<td><p>0.454085</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 13 trials: CI lower</p></td>
+<td><p>0.291787</p></td>
+<td><p>0.291787</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 13 trials: CI upper</p></td>
+<td><p>0.706656</p></td>
+<td><p>0.706656</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 14 trials: odds ratio</p></td>
+<td><p>0.456568</p></td>
+<td><p>0.456568</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 14 trials: CI lower</p></td>
+<td><p>0.29684</p></td>
+<td><p>0.29684</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 14 trials: CI upper</p></td>
+<td><p>0.702247</p></td>
+<td><p>0.702247</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 15 trials: odds ratio</p></td>
+<td><p>0.466601</p></td>
+<td><p>0.466601</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 15 trials: CI lower</p></td>
+<td><p>0.306579</p></td>
+<td><p>0.306579</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 15 trials: CI upper</p></td>
+<td><p>0.710148</p></td>
+<td><p>0.710148</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 16 trials: odds ratio</p></td>
+<td><p>0.464595</p></td>
+<td><p>0.464595</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 16 trials: CI lower</p></td>
+<td><p>0.306753</p></td>
+<td><p>0.306753</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 16 trials: CI upper</p></td>
+<td><p>0.703655</p></td>
+<td><p>0.703655</p></td>
+<td><p>≤ 1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>after 1 trial: odds ratio</p></td>
+<td><p>0.435897</p></td>
+<td><p>0.435897</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 1 trial: CI lower</p></td>
+<td><p>0.0378374</p></td>
+<td><p>0.0378374</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 1 trial: CI upper</p></td>
+<td><p>5.02166</p></td>
+<td><p>5.02166</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 2 trials: odds ratio</p></td>
+<td><p>0.35571</p></td>
+<td><p>0.35571</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 2 trials: CI lower</p></td>
+<td><p>0.164663</p></td>
+<td><p>0.164663</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 2 trials: CI upper</p></td>
+<td><p>0.768415</p></td>
+<td><p>0.768415</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 3 trials: odds ratio</p></td>
+<td><p>0.339448</p></td>
+<td><p>0.339448</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 3 trials: CI lower</p></td>
+<td><p>0.169806</p></td>
+<td><p>0.169806</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 3 trials: CI upper</p></td>
+<td><p>0.678566</p></td>
+<td><p>0.678566</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 4 trials: odds ratio</p></td>
+<td><p>0.36034</p></td>
+<td><p>0.36034</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 4 trials: CI lower</p></td>
+<td><p>0.183944</p></td>
+<td><p>0.183944</p></td>
+<td><p>5.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 4 trials: CI upper</p></td>
+<td><p>0.705894</p></td>
+<td><p>0.705894</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 5 trials: odds ratio</p></td>
+<td><p>0.545902</p></td>
+<td><p>0.545902</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 5 trials: CI lower</p></td>
+<td><p>0.254837</p></td>
+<td><p>0.254837</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 5 trials: CI upper</p></td>
+<td><p>1.16941</p></td>
+<td><p>1.16941</p></td>
+<td><p>4.0e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 6 trials: odds ratio</p></td>
+<td><p>0.450307</p></td>
+<td><p>0.450307</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 6 trials: CI lower</p></td>
+<td><p>0.207195</p></td>
+<td><p>0.207195</p></td>
+<td><p>4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 6 trials: CI upper</p></td>
+<td><p>0.978677</p></td>
+<td><p>0.978677</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 7 trials: odds ratio</p></td>
+<td><p>0.437069</p></td>
+<td><p>0.437069</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 7 trials: CI lower</p></td>
+<td><p>0.213415</p></td>
+<td><p>0.213415</p></td>
+<td><p>1.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 7 trials: CI upper</p></td>
+<td><p>0.895108</p></td>
+<td><p>0.895108</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 8 trials: odds ratio</p></td>
+<td><p>0.432866</p></td>
+<td><p>0.432866</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 8 trials: CI lower</p></td>
+<td><p>0.217579</p></td>
+<td><p>0.217579</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 8 trials: CI upper</p></td>
+<td><p>0.861173</p></td>
+<td><p>0.861173</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 9 trials: odds ratio</p></td>
+<td><p>0.45528</p></td>
+<td><p>0.45528</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 9 trials: CI lower</p></td>
+<td><p>0.260378</p></td>
+<td><p>0.260378</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 9 trials: CI upper</p></td>
+<td><p>0.796073</p></td>
+<td><p>0.796073</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 10 trials: odds ratio</p></td>
+<td><p>0.416286</p></td>
+<td><p>0.416286</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 10 trials: CI lower</p></td>
+<td><p>0.237832</p></td>
+<td><p>0.237832</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 10 trials: CI upper</p></td>
+<td><p>0.728642</p></td>
+<td><p>0.728642</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 11 trials: odds ratio</p></td>
+<td><p>0.365452</p></td>
+<td><p>0.365452</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 11 trials: CI lower</p></td>
+<td><p>0.208132</p></td>
+<td><p>0.208132</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 11 trials: CI upper</p></td>
+<td><p>0.641684</p></td>
+<td><p>0.641684</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 12 trials: odds ratio</p></td>
+<td><p>0.380245</p></td>
+<td><p>0.380245</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 12 trials: CI lower</p></td>
+<td><p>0.231817</p></td>
+<td><p>0.231817</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 12 trials: CI upper</p></td>
+<td><p>0.623706</p></td>
+<td><p>0.623706</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 13 trials: odds ratio</p></td>
+<td><p>0.393936</p></td>
+<td><p>0.393936</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 13 trials: CI lower</p></td>
+<td><p>0.253285</p></td>
+<td><p>0.253285</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 13 trials: CI upper</p></td>
+<td><p>0.612693</p></td>
+<td><p>0.612693</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 14 trials: odds ratio</p></td>
+<td><p>0.45174</p></td>
+<td><p>0.45174</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 14 trials: CI lower</p></td>
+<td><p>0.299702</p></td>
+<td><p>0.299702</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 14 trials: CI upper</p></td>
+<td><p>0.680905</p></td>
+<td><p>0.680905</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 15 trials: odds ratio</p></td>
+<td><p>0.41705</p></td>
+<td><p>0.41705</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 15 trials: CI lower</p></td>
+<td><p>0.27743</p></td>
+<td><p>0.27743</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 15 trials: CI upper</p></td>
+<td><p>0.626938</p></td>
+<td><p>0.626938</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 16 trials: odds ratio</p></td>
+<td><p>0.464595</p></td>
+<td><p>0.464595</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>after 16 trials: CI lower</p></td>
+<td><p>0.306753</p></td>
+<td><p>0.306753</p></td>
+<td><p>5.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>after 16 trials: CI upper</p></td>
+<td><p>0.703655</p></td>
+<td><p>0.703655</p></td>
+<td><p>≤ 1.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="R: funnel plot after trim and fill" src="../../_images/fig_funnel_r.png" /></p>
+<p><img alt="R: cumulative forest plot by precision" src="../../_images/fig_cumul_r.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 234 values. The text below may count saved quantities that are not all listed in a table (it names 239), so its numbers can differ from the 234 listed here.</p>
+<p>The tables set the R 5.3-4 value beside the Python value for 239 quantities. 239 of them agree with R to within 1e-6. The largest difference is 1.1e-12.</p>
+<p>All of these methods are closed-form or use the same one-dimensional REML fit, so agreement to many digits is expected. The three rows “stops with an error” and the row
+“side is right” are yes or no checks coded as 1 or 0; they agree because Python stops where R stops and picks the side that R picks.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="dersimonian2007.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Comparing estimators of the between-study variance</span></a><a class="pn-next" href="gleser2009.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Funnel asymmetry tests and their options: the magnesium trials</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#the-two-pooled-estimates-already-disagree">The two pooled estimates already disagree</a></li>
+<li><a class="reference internal" href="#regression-tests-twelve-versions">Regression tests: twelve versions</a></li>
+<li><a class="reference internal" href="#rank-correlation-test-no-signal-at-all">Rank correlation test: no signal at all</a></li>
+<li><a class="reference internal" href="#trim-and-fill-side-estimator-and-model-all-matter">Trim and fill: side, estimator and model all matter</a></li>
+<li><a class="reference internal" href="#fail-safe-n-four-numbers-that-answer-four-questions">Fail-safe N: four numbers that answer four questions</a></li>
+<li><a class="reference internal" href="#cumulative-meta-analysis-the-order-tells-the-story">Cumulative meta-analysis: the order tells the story</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

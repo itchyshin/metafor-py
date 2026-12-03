@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Multiple imputation for missing moderators - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/notes/multiple-imputation-with-mice-and-metafor.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-multiple-imputation-for-missing-moderators">
+<h1>Numbers checked against R: Multiple imputation for missing moderators<a class="headerlink" href="#numbers-checked-against-r-multiple-imputation-for-missing-moderators" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Multiple imputation for missing moderators</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/multiple-imputation-with-mice-and-metafor.html"><span class="std std-doc">Multiple imputation for missing moderators</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../notes/multiple-imputation-with-mice-and-metafor.html"><span class="std std-doc">Back to the lesson: Multiple imputation for missing moderators</span></a></p>
+<p class="count-line" data-n="41" data-big="3.2e-15" data-bad="0"><strong>Values listed on this page: 41</strong> (Python beside R, in the tables below). Largest difference 3.2e-15; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Multiple imputation of missing moderators, written out in full, then meta-regression and Rubin's rules</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metadat</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.bangertdrowns2004</span><span class="w">   </span><span class="c1"># 48 studies of writing-to-learn interventions</span>
+<span class="n">mods</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"length"</span><span class="p">,</span><span class="w"> </span><span class="s">"wic"</span><span class="p">,</span><span class="w"> </span><span class="s">"feedback"</span><span class="p">,</span><span class="w"> </span><span class="s">"info"</span><span class="p">,</span><span class="w"> </span><span class="s">"pers"</span><span class="p">,</span><span class="w"> </span><span class="s">"imag"</span><span class="p">,</span><span class="w"> </span><span class="s">"meta"</span><span class="p">)</span>
+<span class="n">k</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># Complete-case analysis: only the studies with all seven moderators observed</span>
+<span class="n">cc</span><span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">complete.cases</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">mods</span><span class="p">])</span>
+<span class="n">res_cc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">yi</span><span class="p">[</span><span class="n">cc</span><span class="p">],</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi</span><span class="p">[</span><span class="n">cc</span><span class="p">],</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">as.matrix</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">cc</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="p">]))</span>
+
+<span class="c1"># A small random number generator that gives the same stream in R and Python</span>
+<span class="n">state</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">20261130</span>
+<span class="n">runif1</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">&lt;&lt;-</span><span class="w"> </span><span class="p">(</span><span class="m">16807</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="o">%%</span><span class="w"> </span><span class="m">2147483647</span><span class="p">;</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2147483647</span><span class="w"> </span><span class="p">}</span>
+<span class="n">randint</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="nf">runif1</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+
+<span class="c1"># Least squares with a very small ridge term, so that a resample in which a moderator is constant still has a solution</span>
+<span class="n">ols</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">crossprod</span><span class="p">(</span><span class="n">X</span><span class="p">);</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">A</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diag</span><span class="p">(</span><span class="m">1e-5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">diag</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1e-8</span><span class="p">),</span><span class="w"> </span><span class="nf">crossprod</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1"># One completed copy of the moderators: chained predictive mean matching with a bootstrap step</span>
+<span class="n">impute_once</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">n_iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">n_donors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="n">Z</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.matrix</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">mods</span><span class="p">])</span>
+<span class="w">   </span><span class="n">miss</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">is.na</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+<span class="w">   </span><span class="n">inc</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mods</span><span class="p">[</span><span class="nf">colSums</span><span class="p">(</span><span class="n">miss</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">]</span>
+<span class="w">   </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="n">inc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                  </span><span class="c1"># starting values: random observed values</span>
+<span class="w">      </span><span class="n">obs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">which</span><span class="p">(</span><span class="o">!</span><span class="n">miss</span><span class="p">[,</span><span class="w"> </span><span class="n">v</span><span class="p">])</span>
+<span class="w">      </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">which</span><span class="p">(</span><span class="n">miss</span><span class="p">[,</span><span class="w"> </span><span class="n">v</span><span class="p">]))</span><span class="w"> </span><span class="n">Z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">Z</span><span class="p">[</span><span class="n">obs</span><span class="p">[</span><span class="nf">randint</span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">obs</span><span class="p">))],</span><span class="w"> </span><span class="n">v</span><span class="p">]</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">   </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">iter</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="n">n_iter</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="n">inc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="n">obs</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">which</span><span class="p">(</span><span class="o">!</span><span class="n">miss</span><span class="p">[,</span><span class="w"> </span><span class="n">v</span><span class="p">])</span>
+<span class="w">         </span><span class="n">X</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cbind</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">Z</span><span class="p">[,</span><span class="w"> </span><span class="nf">setdiff</span><span class="p">(</span><span class="n">mods</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)])</span><span class="w">            </span><span class="c1"># predictors: effect size and the other moderators</span>
+<span class="w">         </span><span class="n">boot</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">obs</span><span class="p">[</span><span class="nf">sapply</span><span class="p">(</span><span class="nf">seq_along</span><span class="p">(</span><span class="n">obs</span><span class="p">),</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="nf">randint</span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">obs</span><span class="p">)))]</span>
+<span class="w">         </span><span class="n">b_hat</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ols</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">Z</span><span class="p">[</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">])</span><span class="w">                         </span><span class="c1"># coefficients from the observed studies</span>
+<span class="w">         </span><span class="n">b_star</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ols</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">boot</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">Z</span><span class="p">[</span><span class="n">boot</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">])</span><span class="w">                       </span><span class="c1"># coefficients from a bootstrap resample of them</span>
+<span class="w">         </span><span class="n">fit_obs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">b_hat</span><span class="p">)</span>
+<span class="w">         </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">which</span><span class="p">(</span><span class="n">miss</span><span class="p">[,</span><span class="w"> </span><span class="n">v</span><span class="p">]))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">d</span><span class="w">      </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="n">fit_obs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b_star</span><span class="p">)),</span><span class="w"> </span><span class="m">8</span><span class="p">)</span>
+<span class="w">            </span><span class="n">donors</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">obs</span><span class="p">[</span><span class="nf">order</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">obs</span><span class="p">)[</span><span class="nf">seq_len</span><span class="p">(</span><span class="n">n_donors</span><span class="p">)]]</span><span class="w">         </span><span class="c1"># the studies with the closest predicted values</span>
+<span class="w">            </span><span class="n">Z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">Z</span><span class="p">[</span><span class="n">donors</span><span class="p">[</span><span class="nf">randint</span><span class="p">(</span><span class="n">n_donors</span><span class="p">)],</span><span class="w"> </span><span class="n">v</span><span class="p">]</span><span class="w">              </span><span class="c1"># copy the observed value of one of them</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">   </span><span class="n">Z</span>
+<span class="p">}</span>
+
+<span class="c1"># Twenty completed data sets, one meta-regression per data set</span>
+<span class="n">M</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">20</span>
+<span class="n">imps</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="nf">seq_len</span><span class="p">(</span><span class="n">M</span><span class="p">),</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="nf">impute_once</span><span class="p">())</span>
+<span class="n">fits</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">imps</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">dat</span><span class="o">$</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Z</span><span class="p">))</span>
+
+<span class="c1"># Rubin's rules</span>
+<span class="n">Q</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">f</span><span class="p">))</span><span class="w">            </span><span class="c1"># coefficients, one column per imputation</span>
+<span class="n">U</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">se</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w">             </span><span class="c1"># their squared standard errors</span>
+<span class="n">qbar</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rowMeans</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span><span class="w">                                  </span><span class="c1"># pooled coefficients</span>
+<span class="n">ubar</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rowMeans</span><span class="p">(</span><span class="n">U</span><span class="p">)</span><span class="w">                                  </span><span class="c1"># within-imputation variance</span>
+<span class="n">b</span><span class="w">    </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">var</span><span class="p">)</span><span class="w">                             </span><span class="c1"># between-imputation variance</span>
+<span class="n">tot</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ubar</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">M</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w">                       </span><span class="c1"># total variance</span>
+<span class="n">se</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">tot</span><span class="p">)</span>
+<span class="n">lambda</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">M</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">tot</span><span class="w">                      </span><span class="c1"># share of the variance that is due to the missing values</span>
+<span class="n">df_com</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">qbar</span><span class="p">)</span><span class="w">                           </span><span class="c1"># residual degrees of freedom with complete data</span>
+<span class="n">df_old</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">lambda</span><span class="o">^</span><span class="m">2</span>
+<span class="n">df_obs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="n">df_com</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">df_com</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">df_com</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lambda</span><span class="p">)</span>
+<span class="n">df</span><span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">df_old</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">df_obs</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">df_old</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">df_obs</span><span class="p">)</span><span class="w">        </span><span class="c1"># Barnard and Rubin (1999) small-sample degrees of freedom</span>
+<span class="n">tval</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">qbar</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">se</span>
+<span class="n">pval</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">pt</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="n">tval</span><span class="p">),</span><span class="w"> </span><span class="n">df</span><span class="p">,</span><span class="w"> </span><span class="n">lower.tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span>
+<span class="n">ci_lb</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">qbar</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">qt</span><span class="p">(</span><span class="m">0.975</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">se</span>
+<span class="n">ci_ub</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">qbar</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">qt</span><span class="p">(</span><span class="m">0.975</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">se</span>
+<span class="n">tau2_mean</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">tau2</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="data-and-complete-case-fit">
+<h3>Data and complete-case fit<a class="headerlink" href="#data-and-complete-case-fit" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data and complete-case fit</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>number of studies</p></td>
+<td><p>48</p></td>
+<td><p>48</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>studies with all moderators observed</p></td>
+<td><p>41</p></td>
+<td><p>41</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>missing values per moderator (length, wic, feedback, info, pers, imag, meta)</p></td>
+<td><p>2, 2, 1, … (7 values)</p></td>
+<td><p>2, 2, 1, … (7 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>complete-case coefficient, intercept</p></td>
+<td><p>0.268887</p></td>
+<td><p>0.268887</p></td>
+<td><p>3.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>complete-case coefficient, length</p></td>
+<td><p>0.00721753</p></td>
+<td><p>0.00721753</p></td>
+<td><p>2.0e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>complete-case coefficient, wic</p></td>
+<td><p>-0.0472427</p></td>
+<td><p>-0.0472427</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>complete-case coefficient, feedback</p></td>
+<td><p>0.0676564</p></td>
+<td><p>0.0676564</p></td>
+<td><p>2.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>complete-case coefficient, info</p></td>
+<td><p>-0.223323</p></td>
+<td><p>-0.223323</p></td>
+<td><p>2.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>complete-case coefficient, pers</p></td>
+<td><p>-0.113714</p></td>
+<td><p>-0.113714</p></td>
+<td><p>4.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>complete-case coefficient, imag</p></td>
+<td><p>0.410624</p></td>
+<td><p>0.410624</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>complete-case coefficient, meta</p></td>
+<td><p>0.200961</p></td>
+<td><p>0.200961</p></td>
+<td><p>6.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>complete-case standard errors</p></td>
+<td><p>0.215384, 0.00781157, 0.109663, … (8 values)</p></td>
+<td><p>0.215384, 0.00781157, 0.109663, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>complete-case p values</p></td>
+<td><p>0.211883, 0.35551, 0.666614, … (8 values)</p></td>
+<td><p>0.211883, 0.35551, 0.666614, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>complete-case tau2</p></td>
+<td><p>0.0223318</p></td>
+<td><p>0.0223318</p></td>
+<td><p>3.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="imputations">
+<h3>Imputations<a class="headerlink" href="#imputations" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Imputations</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>imputed values in the first completed data set (11 values)</p></td>
+<td><p>9, 15, 1, … (11 values)</p></td>
+<td><p>9, 15, 1, … (11 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>sum of the imputed values, per imputation</p></td>
+<td><p>31, 20, 31, … (20 values)</p></td>
+<td><p>31, 20, 31, … (20 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>sum of all imputed values</p></td>
+<td><p>575</p></td>
+<td><p>575</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>state of the generator after the last draw</p></td>
+<td><p>1.26075e+09</p></td>
+<td><p>1.26075e+09</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>coefficients of the fit to the first completed data set</p></td>
+<td><p>0.388016, 0.0138133, -0.0542134, … (8 values)</p></td>
+<td><p>0.388016, 0.0138133, -0.0542134, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2 of that fit</p></td>
+<td><p>0.043482</p></td>
+<td><p>0.043482</p></td>
+<td><p>9.7e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pooled-results">
+<h3>Pooled results<a class="headerlink" href="#pooled-results" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pooled results (Rubin’s rules)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>pooled coefficient, intercept</p></td>
+<td><p>0.397457</p></td>
+<td><p>0.397457</p></td>
+<td><p>6.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled coefficient, length</p></td>
+<td><p>0.013134</p></td>
+<td><p>0.013134</p></td>
+<td><p>3.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled coefficient, wic</p></td>
+<td><p>-0.0621588</p></td>
+<td><p>-0.0621588</p></td>
+<td><p>9.0e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled coefficient, feedback</p></td>
+<td><p>-0.00834934</p></td>
+<td><p>-0.00834934</p></td>
+<td><p>1.0e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled coefficient, info</p></td>
+<td><p>-0.310593</p></td>
+<td><p>-0.310593</p></td>
+<td><p>1.2e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled coefficient, pers</p></td>
+<td><p>-0.326828</p></td>
+<td><p>-0.326828</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled coefficient, imag</p></td>
+<td><p>0.209655</p></td>
+<td><p>0.209655</p></td>
+<td><p>1.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled coefficient, meta</p></td>
+<td><p>0.465938</p></td>
+<td><p>0.465938</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled standard error, intercept</p></td>
+<td><p>0.244737</p></td>
+<td><p>0.244737</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled standard error, length</p></td>
+<td><p>0.00881897</p></td>
+<td><p>0.00881897</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled standard error, wic</p></td>
+<td><p>0.131422</p></td>
+<td><p>0.131422</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled standard error, feedback</p></td>
+<td><p>0.121638</p></td>
+<td><p>0.121638</p></td>
+<td><p>3.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled standard error, info</p></td>
+<td><p>0.235483</p></td>
+<td><p>0.235483</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled standard error, pers</p></td>
+<td><p>0.199436</p></td>
+<td><p>0.199436</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>pooled standard error, imag</p></td>
+<td><p>0.211663</p></td>
+<td><p>0.211663</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>pooled standard error, meta</p></td>
+<td><p>0.178099</p></td>
+<td><p>0.178099</p></td>
+<td><p>3.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, intercept</p></td>
+<td><p>0.112823</p></td>
+<td><p>0.112823</p></td>
+<td><p>6.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, length</p></td>
+<td><p>0.144854</p></td>
+<td><p>0.144854</p></td>
+<td><p>5.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, wic</p></td>
+<td><p>0.639207</p></td>
+<td><p>0.639207</p></td>
+<td><p>3.3e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, feedback</p></td>
+<td><p>0.945674</p></td>
+<td><p>0.945674</p></td>
+<td><p>7.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, info</p></td>
+<td><p>0.195146</p></td>
+<td><p>0.195146</p></td>
+<td><p>1.5e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, pers</p></td>
+<td><p>0.10985</p></td>
+<td><p>0.10985</p></td>
+<td><p>1.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>p value, imag</p></td>
+<td><p>0.328238</p></td>
+<td><p>0.328238</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value, meta</p></td>
+<td><p>0.0128173</p></td>
+<td><p>0.0128173</p></td>
+<td><p>4.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>within-imputation variances</p></td>
+<td><p>0.0584452, 7.58197e-05, 0.0158543, … (8 values)</p></td>
+<td><p>0.0584452, 7.58197e-05, 0.0158543, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>between-imputation variances</p></td>
+<td><p>0.00138175, 1.86145e-06, 0.00135004, … (8 values)</p></td>
+<td><p>0.00138175, 1.86145e-06, 0.00135004, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>share of variance due to missing values (lambda)</p></td>
+<td><p>0.0242225, 0.0251308, 0.0820723, … (8 values)</p></td>
+<td><p>0.0242225, 0.0251308, 0.0820723, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>degrees of freedom</p></td>
+<td><p>37.173, 37.1352, 34.5801, … (8 values)</p></td>
+<td><p>37.173, 37.1352, 34.5801, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>t values</p></td>
+<td><p>1.62402, 1.48929, -0.472969, … (8 values)</p></td>
+<td><p>1.62402, 1.48929, -0.472969, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI lower bounds</p></td>
+<td><p>-0.098349, -0.00473269, -0.329076, … (8 values)</p></td>
+<td><p>-0.098349, -0.00473269, -0.329076, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-even"><td><p>CI upper bounds</p></td>
+<td><p>0.893263, 0.0310008, 0.204759, … (8 values)</p></td>
+<td><p>0.893263, 0.0310008, 0.204759, … (8 values)</p></td>
+<td><p></p></td>
+<td><p>not compared</p></td>
+</tr>
+<tr class="row-odd"><td><p>mean tau2 over the imputations</p></td>
+<td><p>0.0468941</p></td>
+<td><p>0.0468941</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>smallest tau2</p></td>
+<td><p>0.0417756</p></td>
+<td><p>0.0417756</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>largest tau2</p></td>
+<td><p>0.053519</p></td>
+<td><p>0.053519</p></td>
+<td><p>4.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plausibility-check-against-mice-r-only">
+<h3>Plausibility check against mice (R only)<a class="headerlink" href="#plausibility-check-against-mice-r-only" title="Link to this heading">¶</a></h3>
+<p>The imputation code on this page is our own and is deliberately small. As a check that it behaves like an established implementation, the script <code class="docutils literal notranslate"><span class="pre">mice_reference.R</span></code> draws 20
+imputations with mice 3.19.0 (predictive mean matching for every incomplete moderator, default settings otherwise) and pools the 20 <code class="docutils literal notranslate"><span class="pre">rma</span></code> fits with the same Rubin’s
+rules code. The two procedures use different algorithms and different random numbers, so the results are expected to be close, not equal. This comparison exists in R only.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Coefficient</p></th>
+<th class="head"><p>This page: estimate (SE)</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>mice imputations: estimate (SE)</p></th>
+<th class="head"><p>p</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>intercept</p></td>
+<td><p>0.3975 (0.2447)</p></td>
+<td><p>0.1128</p></td>
+<td><p>0.3955 (0.2442)</p></td>
+<td><p>0.1136</p></td>
+</tr>
+<tr class="row-odd"><td><p>length</p></td>
+<td><p>0.0131 (0.0088)</p></td>
+<td><p>0.1449</p></td>
+<td><p>0.0132 (0.0088)</p></td>
+<td><p>0.1404</p></td>
+</tr>
+<tr class="row-even"><td><p>wic</p></td>
+<td><p>-0.0622 (0.1314)</p></td>
+<td><p>0.6392</p></td>
+<td><p>-0.0562 (0.1322)</p></td>
+<td><p>0.6734</p></td>
+</tr>
+<tr class="row-odd"><td><p>feedback</p></td>
+<td><p>-0.0083 (0.1216)</p></td>
+<td><p>0.9457</p></td>
+<td><p>-0.0025 (0.1200)</p></td>
+<td><p>0.9833</p></td>
+</tr>
+<tr class="row-even"><td><p>info</p></td>
+<td><p>-0.3106 (0.2355)</p></td>
+<td><p>0.1951</p></td>
+<td><p>-0.3175 (0.2362)</p></td>
+<td><p>0.1869</p></td>
+</tr>
+<tr class="row-odd"><td><p>pers</p></td>
+<td><p>-0.3268 (0.1994)</p></td>
+<td><p>0.1098</p></td>
+<td><p>-0.3307 (0.1977)</p></td>
+<td><p>0.1026</p></td>
+</tr>
+<tr class="row-even"><td><p>imag</p></td>
+<td><p>0.2097 (0.2117)</p></td>
+<td><p>0.3282</p></td>
+<td><p>0.2106 (0.2106)</p></td>
+<td><p>0.3237</p></td>
+</tr>
+<tr class="row-odd"><td><p>meta</p></td>
+<td><p>0.4659 (0.1781)</p></td>
+<td><p>0.0128</p></td>
+<td><p>0.4677 (0.1770)</p></td>
+<td><p>0.0119</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 41 values. The text below may count saved quantities that are not all listed in a table (it names 54), so its numbers can differ from the 41 listed here.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 54 quantities (a vector counts as one quantity, and the difference shown is the largest over its elements). The largest absolute difference from R is 8.5e-14. No quantity differs by more than 1e-6, the tolerance of the check column. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>Imputation is a random procedure, so agreement to this level needs two things that the scripts provide. The random numbers come from the same hand-written generator
+in each language, so no language-specific generator is involved. And the choice of donors must not depend on rounding error, so the distances between predicted
+values are rounded to eight decimals and ties are broken by study order. The identical imputed values in the table above show that both conditions hold for these data.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="multiple-factors-interactions.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Models with multiple factors and their interactions</span></a><a class="pn-next" href="non-linear-meta-regression.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Curved relationships in meta-regression</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Multiple imputation for missing moderators</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#data-and-complete-case-fit">Data and complete-case fit</a></li>
+<li><a class="reference internal" href="#imputations">Imputations</a></li>
+<li><a class="reference internal" href="#pooled-results">Pooled results</a></li>
+<li><a class="reference internal" href="#plausibility-check-against-mice-r-only">Plausibility check against mice (R only)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

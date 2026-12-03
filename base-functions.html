@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base functions - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/base-functions.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="_static/pydata-like.css">
+<script src="_static/documentation_options.js?v=7f41d439"></script>
+<script src="_static/doctools.js?v=fd6eb6e6"></script>
+<script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="getting-started.html">Getting started</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="analyses/index.html">Analysis examples</a>
+      <a href="plots.html">Plots</a>
+      <a href="function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="tips.html">Tips</a>
+      <a href="notes/index.html">Tips and notes</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="help.html">Help</a>
+      <a href="faq.html">FAQ</a>
+      <a href="features.html">Features</a>
+      <a href="compared-with-r.html">Compared with R</a>
+      <a href="match-r.html">How closely we match R</a>
+      <a href="verification.html">Verification</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="news.html">News</a>
+      <a href="updates.html">Updates</a>
+      <a href="credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-toc">
+  <main id="main" class="content">
+  <section id="base-functions">
+<h1>Base functions<a class="headerlink" href="#base-functions" title="Link to this heading">¶</a></h1>
+<p class="small">This page is for developers and auditors; you do not need it to use <code>metafor</code>.</p><p>R's own functions (<code>qnorm</code>, <code>optim</code>, <code>solve</code> and so on) are not available in Python. <code>metafor</code> for Python therefore calls a Python function instead. In most rows below that is a function that already exists in NumPy or SciPy, so R's own code is not copied. Where the result depends on the exact steps R takes (the root finder <code>uniroot</code>, the one-dimensional minimiser <code>optimize</code> and R's random numbers), the code has its own translation of the R method. The table lists 57 rows, grouped by theme.</p><p>Three kinds of difference matter most for users:</p><ul><li><strong>Index start.</strong> R counts from 1; Python counts from 0. Rows such as <code>which.min</code> and <code>seq_len</code> return 0-based positions.</li><li><strong>Missing values (NA).</strong> Python has no separate NA for whole numbers or logical values. The code stores a missing value as NaN, and NA and NaN are not told apart.</li><li><strong>Random numbers.</strong> The code carries its own copy of R's generator, which reproduces R's <code>set.seed</code> streams. It is used by <code>permutest</code> (for <code>rma.uni</code> and <code>rma.ls</code>), by the bootstrap in <code>hettest</code>, by the envelope of <code>qqnorm</code> and by the random subsets of <code>gosh</code>. NumPy's generator is used in only two places: when you pass <code>rng=</code> to <code>permutest</code> (those draws do not match R), and to pick a seed when you give <code>hettest</code> none. Both of those last two equal R's output on fresh cases with the same seed. See the last theme.</li></ul><p>Minimisers differ too: <code>optim</code>, <code>nlminb</code> and <code>nlm</code> are replaced by SciPy or by the code's own minimiser, so estimates agree only up to the optimiser's tolerance and the iteration paths differ.</p><p class="note"><strong>How to read the last column.</strong> <em>confirmed</em> (53 rows): the project's search of the source code found the call. <em>confirmed (pattern)</em> (1 row): there is no single function; the code uses loops and list comprehensions. <em>not confirmed yet</em> (3 rows): the search did not find a clear counterpart, so the entry is a lead, not a fact. These rows describe what the code calls; they say nothing about whether results match R (see Compared with R for that).</p><section id="distributions">
+<h2>Distributions<a class="headerlink" href="#distributions" title="Link to this heading">¶</a></h2>
+<table class="ref base"><thead><tr><th>R base function</th><th>Python function the code uses</th><th>What differs</th><th>Status</th></tr></thead><tbody>
+<tr id="b-qnorm"><td><code>qnorm</code></td><td>scipy.stats.norm.isf(p/2) (CI/critical values); scipy.special.ndtri via _rhelp.qnorm<br><span class="small">In the source: <code>src/metafor/_funnel.py:155; src/metafor/_rhelp.py:576</code></span></td><td>R qnorm(1-level/2) is written as isf(level/2) in places; out-of-range p gives NaN (R: NaN with warning). Vectorised, no recycling check.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-pnorm"><td><code>pnorm</code></td><td>scipy.stats.norm.sf (two-sided p); scipy.special.ndtr via _rhelp.pnorm<br><span class="small">In the source: <code>src/metafor/rma_glmm.py:531; src/metafor/_selmodel.py:179; src/metafor/_rhelp.py:572</code></span></td><td>R pnorm(abs(z), lower.tail=FALSE) maps to sf. NaN propagates like NA; there is no separate NA type.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-dnorm"><td><code>dnorm</code></td><td>scipy.stats.norm.logpdf (likelihoods); own translation of nmath dnorm in _rhelp.dnorm<br><span class="small">In the source: <code>src/metafor/_selmodel.py:342; src/metafor/_rhelp.py:532</code></span></td><td>R dnorm(log=TRUE) corresponds to logpdf; argument order is (x, mean, sd) in both.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-qt"><td><code>qt</code></td><td>scipy.stats.t.isf(p/2, df)<br><span class="small">In the source: <code>src/metafor/rma_mv.py:1063; src/metafor/rma_glmm.py:527; src/metafor/escalc.py:286</code></span></td><td>df&lt;=0 is guarded explicitly and returns NaN, as in R.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-pt"><td><code>pt</code></td><td>scipy.stats.t.sf(abs(z), df)<br><span class="small">In the source: <code>src/metafor/rma_uni.py:825; src/metafor/rma_mv.py:1062</code></span></td><td>Two-sided p written as 2*sf(abs(z)); R uses pt(abs(z), df, lower.tail=FALSE).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-dt"><td><code>dt</code></td><td>scipy.stats.t.pdf(x, df=)<br><span class="small">In the source: <code>src/metafor/forest_plot.py:118; src/metafor/addpoly_plot.py:367</code></span></td><td>Used for the prediction-interval polygon shape; keyword is df=.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-pchisq"><td><code>pchisq</code></td><td>scipy.stats.chi2.sf<br><span class="small">In the source: <code>src/metafor/rma_uni.py:829; src/metafor/rma_mv.py:1066</code></span></td><td>R pchisq(lower.tail=FALSE) maps to sf.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-qchisq"><td><code>qchisq</code></td><td>scipy.stats.chi2.ppf / isf<br><span class="small">In the source: <code>src/metafor/confint_ls_methods.py:90; src/metafor/uni_methods.py:163</code></span></td><td>Same argument meaning; vectorised.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-pf-qf"><td><code>pf / qf</code></td><td>scipy.stats.f.sf / f.isf<br><span class="small">In the source: <code>src/metafor/rma_mv.py:1061; src/metafor/escalc.py:296</code></span></td><td>df2&lt;=0 guarded to NaN.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-lgamma"><td><code>lgamma</code></td><td>scipy.special.gammaln<br><span class="small">In the source: <code>src/metafor/_glmm.py:61</code></span></td><td>Used for binomial and Poisson log-likelihood terms.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-pbinom-dbinom-dpois-choose"><td><code>pbinom / dbinom / dpois / choose</code></td><td>scipy.special / own log-likelihood terms<br><span class="small">In the source: <code>src/metafor/_glmm.py:61</code></span></td><td>No direct scipy.stats.binom call found by grep; terms are written with gammaln and logaddexp. Treat as partly unconfirmed.</td><td><span class="badge nv">not confirmed yet</span></td></tr>
+</tbody></table></section>
+<section id="optimisation-and-root-finding">
+<h2>Optimisation and root finding<a class="headerlink" href="#optimisation-and-root-finding" title="Link to this heading">¶</a></h2>
+<table class="ref base"><thead><tr><th>R base function</th><th>Python function the code uses</th><th>What differs</th><th>Status</th></tr></thead><tbody>
+<tr id="b-optim"><td><code>optim</code></td><td>scipy.optimize.minimize (BFGS, CG, L-BFGS-B) with analytic gradient; Nelder-Mead via own _simplex (this is Python&#x27;s general-purpose optimiser; R&#x27;s Nelder-Mead option for selection models is a different thing and is not implemented)<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:444; src/metafor/_glmm.py:310; src/metafor/_rhelp.py:799 (optim_bfgs implementation)</code></span></td><td>Not R&#x27;s optim() code: scipy iterates and tolerances differ, so estimates match only to optimiser tolerance. R control list is partly mapped. optim_bfgs in _rhelp.py is a translation of R&#x27;s BFGS for some paths.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-nlminb"><td><code>nlminb</code></td><td>own minimize_newton (BFGS + Newton); NOT a translation of <code>PORT</code><br><span class="small">In the source: <code>src/metafor/_optim.py:166; src/metafor/_mv_optim.py:412</code></span></td><td>The default <code>metafor</code> optimiser is replaced. Warning is emitted if another optimizer is requested (rma_uni.py:724). Converged values agree to tolerance; iteration paths and convergence codes differ.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-nlm"><td><code>nlm</code></td><td>scipy BFGS stand-in<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:447</code></span></td><td>Stand-in only; the engine string records this.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-uniroot"><td><code>uniroot</code></td><td>own translation of R zeroin2/uniroot (Brent)<br><span class="small">In the source: <code>src/metafor/_optim.py:73; src/metafor/_rhelp.py:742; src/metafor/bias_tests.py:150</code></span></td><td>Translated from R&#x27;s method (Brent) so that it follows R&#x27;s steps. The steps (iterates) were not compared with R. extendInt is handled only in bias_tests.uniroot_ext. Not scipy.brentq.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-optimize"><td><code>optimize</code></td><td>own translation of Brent_fmin<br><span class="small">In the source: <code>src/metafor/_rhelp.py:592; _rhelp.py:670</code></span></td><td>Not scipy.optimize.minimize_scalar; translated from R&#x27;s Brent_fmin. The steps (iterates) were not compared with R.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-integrate"><td><code>integrate</code></td><td>scipy.integrate.quad wrapped as r_integrate<br><span class="small">In the source: <code>src/metafor/_rhelp.py:775</code></span></td><td>R uses QUADPACK dqags with rel.tol=eps^0.25; scipy quad is also QUADPACK but error estimates and subdivision limits may differ slightly.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-numderiv-hessian"><td><code>numDeriv::hessian</code></td><td>own translation (Richardson)<br><span class="small">In the source: <code>src/metafor/_optim.py:116</code></span></td><td>Package function, not base R; listed because it replaces optimHess-like use.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-optimhess-numderiv"><td><code>optimHess / numDeriv</code></td><td>numderiv_hessian (own)<br><span class="small">In the source: <code>src/metafor/_optim.py:116</code></span></td><td>See numDeriv::hessian above.</td><td><span class="badge ok">confirmed</span></td></tr>
+</tbody></table></section>
+<section id="linear-algebra">
+<h2>Linear algebra<a class="headerlink" href="#linear-algebra" title="Link to this heading">¶</a></h2>
+<table class="ref base"><thead><tr><th>R base function</th><th>Python function the code uses</th><th>What differs</th><th>Status</th></tr></thead><tbody>
+<tr id="b-solve"><td><code>solve</code></td><td>numpy.linalg.solve / numpy.linalg.inv<br><span class="small">In the source: <code>src/metafor/_optim.py:189; src/metafor/_glmm.py:123</code></span></td><td>Singular matrix raises LinAlgError (R: error). Inverse of a matrix with tiny pivots may differ from LAPACK in R by rounding.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-chol"><td><code>chol</code></td><td>numpy.linalg.cholesky (lower triangle)<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:265; src/metafor/escalc_methods.py:1450</code></span></td><td>numpy returns the LOWER factor L (A=LL&#x27;); R chol() returns the UPPER factor R (A=R&#x27;R). Code transposes where needed.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-chol2inv-chol-a"><td><code>chol2inv(chol(A))</code></td><td>own _chol2inv: inv(L).T @ inv(L)<br><span class="small">In the source: <code>src/metafor/influence_diagnostics.py:62; src/metafor/rma_uni.py:132</code></span></td><td>No native function; non-PD input raises, caller maps to NaN where R used try().</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-qr-rankmatrix"><td><code>qr / rankMatrix</code></td><td>numpy.linalg.qr(mode=&#x27;r&#x27;); numpy.linalg.matrix_rank<br><span class="small">In the source: <code>src/metafor/rma_uni.py:48; src/metafor/rma_uni.py:167</code></span></td><td>R qr() uses LINPACK Householder with pivoting by default; numpy uses LAPACK without pivoting, so R matrices may differ in sign. Rank tolerances differ.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-crossprod-tcrossprod"><td><code>crossprod / tcrossprod</code></td><td>matrix operators: X.T @ W @ X<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:282</code></span></td><td>No dedicated function; @ on 2-D arrays. 1-D arrays behave as vectors, not column matrices as in R.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-outer"><td><code>outer</code></td><td>numpy.outer; numpy.subtract.outer<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:68; src/metafor/_mv_optim.py:149</code></span></td><td>R outer(x, y, FUN) with a function maps to ufunc.outer or broadcasting.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-kronecker"><td><code>kronecker</code></td><td>numpy.kron<br><span class="small">In the source: <code>src/metafor/rma_glmm.py:674</code></span></td><td>Same semantics.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-diag"><td><code>diag</code></td><td>numpy.diag<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:51</code></span></td><td>R diag(n) with a scalar builds an identity; numpy.diag(n) does not (numpy.eye used instead).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-det-determinant"><td><code>det / determinant</code></td><td>numpy.linalg.slogdet<br><span class="small">In the source: <code>src/metafor/_glmm.py:238; src/metafor/_mv_optim.py:296</code></span></td><td>Log-determinant used; sign is checked separately where relevant.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-eigen"><td><code>eigen</code></td><td>numpy.linalg.eigvalsh / eigh<br><span class="small">In the source: <code>src/metafor/robust_methods.py:411</code></span></td><td>Symmetric only; eigenvalues returned ascending, R returns descending (code reverses with [::-1]). Eigenvector signs may differ.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-cov2cor"><td><code>cov2cor</code></td><td>own _cov2cor<br><span class="small">In the source: <code>src/metafor/_mv_optim.py:66</code></span></td><td>No native function.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-model-matrix-model-frame"><td><code>model.matrix / model.frame</code></td><td>own model_matrix (formula parser), no patsy/formulaic<br><span class="small">In the source: <code>src/metafor/formula_utils.py:202; src/metafor/rma_uni.py:200</code></span></td><td>Not a native library call: custom implementation of treatment contrasts and interactions; only the formula features translated are supported. Kept hand-written: patsy/formulaic use different column names (C(b)[T.B] vs factor(b)B), term order and coding for 0 +, I() and interactions without main effects.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-rbind-cbind"><td><code>rbind / cbind</code></td><td>numpy.vstack / concatenate; numpy.column_stack / hstack<br><span class="small">In the source: <code>src/metafor/escalc.py:993; src/metafor/escalc_methods.py:1378</code></span></td><td>No dimnames; colnames are tracked separately.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-rowsums-colsums-rowmeans"><td><code>rowSums / colSums / rowMeans</code></td><td>ndarray.sum(axis=) / np.any(axis=) / np.mean(axis=)<br><span class="small">In the source: <code>src/metafor/_glmm.py:176</code></span></td><td>axis=1 is rows; NaN propagates like R with na.rm=FALSE. Only .sum(axis=1) is at the cited line (_glmm.py:176); the line does not call np.any or np.mean, so those uses are not confirmed there.</td><td><span class="badge nv">not confirmed yet</span></td></tr>
+</tbody></table></section>
+<section id="vectors-indexing-and-missing-values">
+<h2>Vectors, indexing and missing values<a class="headerlink" href="#vectors-indexing-and-missing-values" title="Link to this heading">¶</a></h2>
+<table class="ref base"><thead><tr><th>R base function</th><th>Python function the code uses</th><th>What differs</th><th>Status</th></tr></thead><tbody>
+<tr id="b-order"><td><code>order</code></td><td>numpy.argsort(kind=&#x27;stable&#x27;); numpy.lexsort<br><span class="small">In the source: <code>src/metafor/plot_trace.py:76 (r_order); src/metafor/_forest.py:251</code></span></td><td>0-BASED indices (R is 1-based). Stable sort to match R ties. NaN is sorted last by numpy, as with na.last=TRUE. lexsort keys are given in reverse order to R order(a, b).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-rank"><td><code>rank</code></td><td>scipy.stats.rankdata(method=&#x27;average&#x27;)<br><span class="small">In the source: <code>src/metafor/plot_trace.py:84</code></span></td><td>Returns 1-based ranks (like R). Missing values: R&#x27;s rank() default is na.last=TRUE, which gives an NA the last rank (rank(c(3, NA, 1)) is 2 3 1); na.last=&quot;keep&quot; keeps it NA. scipy rankdata propagates NaN in recent SciPy, which is neither. How the Python code handles a missing value in a rank was not checked against R.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-cumsum"><td><code>cumsum</code></td><td>numpy.cumsum; numpy.maximum.accumulate / minimum.accumulate (cummax/cummin)<br><span class="small">In the source: <code>src/metafor/likelihood_plot.py:46; src/metafor/rma_util.py:84</code></span></td><td>R cumsum propagates NA after first NA; numpy cumsum propagates NaN likewise.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-p-adjust"><td><code>p.adjust</code></td><td>own p_adjust (holm, hochberg, hommel, BH, BY, fdr, bonferroni)<br><span class="small">In the source: <code>src/metafor/rma_util.py:61</code></span></td><td>n is the number of non-NA p-values, as in R.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-round"><td><code>round</code></td><td>numpy.round (round half to even); own r_round for digits vectors<br><span class="small">In the source: <code>src/metafor/_rhelp.py:465; src/metafor/_rhelp.py:502</code></span></td><td>R 4.0.0+ round() is not plain half-even for digits&gt;0; r_round implements R&#x27;s algorithm. numpy.round with decimals can differ at representable ties.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-rep-rep-len"><td><code>rep / rep_len</code></td><td>numpy.repeat; numpy.tile; numpy.resize<br><span class="small">In the source: <code>src/metafor/escalc.py:226; src/metafor/escalc.py:968; src/metafor/escalc_methods.py:538</code></span></td><td>R recycling is explicit in Python: expand1 (_rhelp.py:309) and np.resize. numpy broadcasting silently differs from R recycling for non-multiple lengths (no warning).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-ifelse"><td><code>ifelse</code></td><td>numpy.where<br><span class="small">In the source: <code>src/metafor/_forest.py:35</code></span></td><td>numpy.where evaluates both branches (warnings suppressed with errstate); NA in the test gives False, whereas R yields NA.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-is-na"><td><code>is.na</code></td><td>numpy.isnan; own is_r_na / is_na_arr<br><span class="small">In the source: <code>src/metafor/_rhelp.py:28; src/metafor/_rhelp.py:438</code></span></td><td>Python has no integer or logical NA: int columns are promoted to float so NaN stands for NA (escalc_methods.py:244). NA vs NaN is not distinguished.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-na-omit-complete-cases"><td><code>na.omit / complete.cases</code></td><td>boolean masks: np.isnan(...) | ...; own _na_omit<br><span class="small">In the source: <code>src/metafor/_forest.py:298; src/metafor/bias_tests.py:120</code></span></td><td>No na.action attribute object; the masks are tracked manually. Row dropping order follows R.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-seq-len-seq-along"><td><code>seq_len / seq_along</code></td><td>numpy.arange (0-based)<br><span class="small">In the source: <code>src/metafor/_forest.py:249</code></span></td><td>R sequences start at 1; numpy.arange(k) starts at 0. The Python code shifts explicitly (e.g. arange(k, 0, -1)).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-which-min-which-max-which"><td><code>which.min / which.max / which</code></td><td>numpy.argmin / argmax / flatnonzero / where<br><span class="small">In the source: <code>src/metafor/_selmodel.py:231; src/metafor/profile_plot.py:55</code></span></td><td>Returns 0-BASED index (R 1-based). argmax on a boolean array returns the first True, as which.max does.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-unique-duplicated-match"><td><code>unique / duplicated / match</code></td><td>numpy.unique (sorted, return_index/return_inverse); numpy.isin; list.index<br><span class="small">In the source: <code>src/metafor/_forest.py:375; src/metafor/_permutest.py:82</code></span></td><td>numpy.unique SORTS the output, R unique keeps first-seen order; code uses return_index and re-sorts where order matters.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-factor-levels"><td><code>factor / levels</code></td><td>own RFactor; numpy.unique(return_inverse=True)<br><span class="small">In the source: <code>src/metafor/_rhelp.py:71; src/metafor/rma_mv.py:67</code></span></td><td>Codes are 0-based; level order is sorted unique values as in R default.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-median-var-mean-quantile"><td><code>median / var / mean / quantile</code></td><td>numpy.median, numpy.var(ddof=1), numpy.mean, numpy.quantile / numpy.nanquantile (quantile(..., na.rm=TRUE))<br><span class="small">In the source: <code>src/metafor/rma_uni.py:144; src/metafor/rma_uni.py:1055; src/metafor/mf_options.py:388; src/metafor/tr_missing_plot_methods.py:510; src/metafor/tr_print_permutest_gosh_profile_selmodel.py:243</code></span></td><td>numpy.var defaults to ddof=0, R var() is ddof=1: code passes ddof=1 explicitly. R quantile() type 7 uses fuzz = 0 and is the same method as numpy&#x27;s default &#x27;linear&#x27;, but the arithmetic differs (R: (1-h)*x[lo] + h*x[hi]; numpy: x[lo] + h*(x[hi]-x[lo]), switched at h &gt;= 0.5), so results are not bit-identical: on 1,320 simulated cases (a recorded test of R&#x27;s base functions) numpy differed from R in 207, by at most 54 ulp (relative 6.2e-15). The four hand-written _quantile7 copies (plot.permutest/plot.vif trim, print.gosh) were replaced by np.nanquantile. Checked against R 5.3-4 to 1e-13 in tests/test_base_functions_r.py.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-sapply-lapply-vapply-mapply-reduce-do-call"><td><code>sapply / lapply / vapply / mapply / Reduce / do.call</code></td><td>Python list comprehensions and loops; no wrapper functions<br><span class="small">In the source: <code>src/metafor/transf.py:158 (_mapply_integrate); src/metafor/rma_mv.py:1063</code></span></td><td>No single native function; vectorised numpy is used where possible. Confirmed only as a pattern, not as one call.</td><td><span class="badge partial">confirmed (pattern)</span></td></tr>
+<tr id="b-pmin-pmax"><td><code>pmin / pmax</code></td><td>numpy.minimum / numpy.maximum<br><span class="small">In the source: <code>src/metafor/robust_methods.py:411</code></span></td><td>Elementwise; NaN propagates (R pmin has na.rm=FALSE and also returns NA).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-binom-test"><td><code>binom.test</code></td><td>scipy.stats.binomtest(x, n, p, alternative).pvalue via _binom_test<br><span class="small">In the source: <code>src/metafor/bias_tests.py:1206; src/metafor/bias_tests.py:1092 (fsn Binomial); src/metafor/bias_tests.py:1460 (tes)</code></span></td><td>SciPy uses R&#x27;s two-sided rule (relErr = 1 + 1e-7). All three alternatives match R 5.3-4 to ~1e-16 (tests/test_base_functions_r.py). A non-integer x is an error, as in R; fsn only passes integer-valued counts.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-cor-test-method-kendall"><td><code>cor.test(method = &quot;kendall&quot;)</code></td><td>own _kendall_test with a translation of R&#x27;s ckendall exact distribution<br><span class="small">In the source: <code>src/metafor/bias_tests.py:723</code></span></td><td>Kept hand-written: scipy.stats.kendalltau gives the same p-values (5e-13), but chooses exact versus normal approximation by a different rule than R (exact when n &lt; 50 and no ties), so it would need R&#x27;s rule re-coded around it.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-lm-coefficient-na-pattern"><td><code>lm (coefficient NA pattern)</code></td><td>own _lm_coef_na (Gram-Schmidt reproducing LINPACK dqrdc2, tol 1e-7)<br><span class="small">In the source: <code>src/metafor/rma_uni.py:147; src/metafor/rma_uni.py:677; src/metafor/rma_mv.py:718</code></span></td><td>Kept hand-written: R&#x27;s qr() uses dqrdc2 with limited column pivoting, which decides which redundant predictors <code>metafor</code> drops. numpy.linalg.qr has no pivoting and scipy.linalg.qr(pivoting=True) (LAPACK dgeqp3) picks different columns. Matches R on the audit cases.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-glm-binomial-poisson"><td><code>glm (binomial / poisson)</code></td><td>own glm_fit (IRLS)<br><span class="small">In the source: <code>src/metafor/_glmm.py:69</code></span></td><td>Kept hand-written: reproduces glm.fit&#x27;s mustart start values, the |dev - devold|/(|dev| + 0.1) &lt; 1e-8 stopping rule (maxit 25) and NA for aliased coefficients. statsmodels GLM starts, stops and reports aliased columns differently; it is not a dependency.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-density"><td><code>density</code></td><td>own r_density (Gaussian kernel, bw.nrd0, binning onto 2n points with FFT)<br><span class="small">In the source: <code>src/metafor/r_graphics_funs.py:199</code></span></td><td>Kept hand-written: matches R to ~1e-15. scipy.stats.gaussian_kde evaluates the kernel sum exactly and differs from R by up to 3e-3 (relative).</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-nearpd-matrix"><td><code>nearPD (Matrix)</code></td><td>own _nearpd_corr<br><span class="small">In the source: <code>src/metafor/vcalc.py:45</code></span></td><td>Kept hand-written: no NumPy/SciPy equivalent; statsmodels corr_nearest uses a different algorithm.</td><td><span class="badge ok">confirmed</span></td></tr>
+<tr id="b-aggregate-tapply-split-rowsum"><td><code>aggregate / tapply / split / rowsum</code></td><td>not found as a single call</td><td>grep found no dedicated counterpart; group operations appear to use numpy masks or loops. Needs per-function check.</td><td><span class="badge nv">not confirmed yet</span></td></tr>
+</tbody></table></section>
+<section id="random-numbers">
+<h2>Random numbers<a class="headerlink" href="#random-numbers" title="Link to this heading">¶</a></h2>
+<table class="ref base"><thead><tr><th>R base function</th><th>Python function the code uses</th><th>What differs</th><th>Status</th></tr></thead><tbody>
+<tr id="b-set-seed-rnorm-runif-sample"><td><code>set.seed / rnorm / runif / sample</code></td><td>own copy of R&#x27;s generator (Mersenne-Twister with R&#x27;s seeding, sample(), inversion normals); NumPy only where stated in the note<br><span class="small">In the source: <code>src/metafor/bias_tests.py:234; src/metafor/_permutest.py:144</code></span></td><td>Used by permutest (rma.uni and rma.ls: seed, then draws as R does) and by the hettest bootstrap, so a given seed reproduces R&#x27;s draws. NumPy&#x27;s generator is used only when permutest is given rng=, and to choose a seed when hettest is given none; those draws do not match R&#x27;s.</td><td><span class="badge ok">confirmed</span></td></tr>
+</tbody></table></section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Base functions</a><ul>
+<li><a class="reference internal" href="#distributions">Distributions</a></li>
+<li><a class="reference internal" href="#optimisation-and-root-finding">Optimisation and root finding</a></li>
+<li><a class="reference internal" href="#linear-algebra">Linear algebra</a></li>
+<li><a class="reference internal" href="#vectors-indexing-and-missing-values">Vectors, indexing and missing values</a></li>
+<li><a class="reference internal" href="#random-numbers">Random numbers</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+
+/* ---- analysis examples, function map, features, tips ---- */
+.fmap { overflow-x: auto; border: 1px solid var(--border); border-radius: .4rem; background: #fff; margin: 1rem 0 1.5rem; }
+.fmap svg { display: block; max-width: none; height: auto; }
+table.ref.aidx { display: table; width: 100%; table-layout: fixed; }
+table.ref.aidx th:first-child { width: 42%; }
+table.ref.aidx td:first-child { white-space: normal; }
+table.ref.aidx td { overflow-wrap: break-word; }
+#features-and-r-parity td code, #tips td code, #r-to-python-cheat-sheet td code, #python-cheat-sheet td code { overflow-wrap: normal; word-break: keep-all; }
+table.ref.aidx td { vertical-align: top; }
+.content section img { max-width: 100%; height: auto; }
+.content table:has(td img) { display: table; width: 100%; table-layout: fixed; }
+.content td img { display: block; width: 100%; height: auto; background: #fff; }
+/* ---- links to R metafor and to the Julia version ---- */
+.same-elsewhere, .also-available { border: 1px solid var(--border); border-radius: .5rem; padding: .6rem 1rem; margin: 1rem 0 1.5rem; background: var(--surface); }
+.same-elsewhere p, .also-available p { margin: .2rem 0; }
+.same-elsewhere ul, .also-available ul { margin: .3rem 0 .2rem 1.2rem; padding: 0; }
+.same-elsewhere li, .also-available li { overflow-wrap: anywhere; }
+table.fn3 code { white-space: normal; overflow-wrap: anywhere; }

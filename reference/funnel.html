@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>funnel - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/funnel.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="index.html" aria-current="page">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="escalc.html"><code>escalc</code></a></li>
+          <li><a href="conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="rma.html"><code>rma</code></a></li>
+          <li><a href="rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group" open><summary>Plots / Figures</summary><ul>
+          <li><a href="forest.html"><code>forest</code></a></li>
+          <li><a href="#" aria-current="page"><code>funnel</code></a></li>
+          <li><a href="radial.html"><code>radial</code></a></li>
+          <li><a href="labbe.html"><code>labbe</code></a></li>
+          <li><a href="baujat.html"><code>baujat</code></a></li>
+          <li><a href="llplot.html"><code>llplot</code></a></li>
+          <li><a href="qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="regplot.html"><code>regplot</code></a></li>
+          <li><a href="addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="gosh.html"><code>gosh</code></a></li>
+          <li><a href="plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="profile.html"><code>profile</code></a></li>
+          <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot.html"><code>plot</code></a></li>
+          <li><a href="points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="regtest.html"><code>regtest</code></a></li>
+          <li><a href="ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="fsn.html"><code>fsn</code></a></li>
+          <li><a href="tes.html"><code>tes</code></a></li>
+          <li><a href="hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="anova.html"><code>anova</code></a></li>
+          <li><a href="blup.html"><code>blup</code></a></li>
+          <li><a href="confint.html"><code>confint</code></a></li>
+          <li><a href="fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="predict.html"><code>predict</code></a></li>
+          <li><a href="ranef.html"><code>ranef</code></a></li>
+          <li><a href="robust.html"><code>robust</code></a></li>
+          <li><a href="permutest.html"><code>permutest</code></a></li>
+          <li><a href="df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="nobs.html"><code>nobs</code></a></li>
+          <li><a href="fitted.html"><code>fitted</code></a></li>
+          <li><a href="deviance.html"><code>deviance</code></a></li>
+          <li><a href="cumul.html"><code>cumul</code></a></li>
+          <li><a href="hettest.html"><code>hettest</code></a></li>
+          <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update.html"><code>update</code></a></li>
+          <li><a href="simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="influence.html"><code>influence</code></a></li>
+          <li><a href="leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="weights.html"><code>weights</code></a></li>
+          <li><a href="residuals.html"><code>residuals</code></a></li>
+          <li><a href="dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="vcov.html"><code>vcov</code></a></li>
+          <li><a href="coef.html"><code>coef</code></a></li>
+          <li><a href="logLik.html"><code>logLik</code></a></li>
+          <li><a href="AIC.html"><code>AIC</code></a></li>
+          <li><a href="BIC.html"><code>BIC</code></a></li>
+          <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="sigma.html"><code>sigma</code></a></li>
+          <li><a href="formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="dfround.html"><code>dfround</code></a></li>
+          <li><a href="to_long.html"><code>to_long</code></a></li>
+          <li><a href="to_table.html"><code>to_table</code></a></li>
+          <li><a href="to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="matreg.html"><code>matreg</code></a></li>
+          <li><a href="getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="reporter.html"><code>reporter</code></a></li>
+          <li><a href="contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="topics/transf.html"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="head.html"><code>head</code></a></li>
+          <li><a href="tail.html"><code>tail</code></a></li>
+          <li><a href="cbind.html"><code>cbind</code></a></li>
+          <li><a href="rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="NA.html"><code>NA</code></a></li>
+          <li><a href="IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="space_on.html"><code>space_on</code></a></li>
+          <li><a href="reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="se_default.html"><code>se_default</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="format_real.html"><code>format_real</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="Factor.html"><code>Factor</code></a></li>
+          <li><a href="RArray.html"><code>RArray</code></a></li>
+          <li><a href="RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="RList.html"><code>RList</code></a></li>
+          <li><a href="RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="funnel">
+<h1><code class="docutils literal notranslate"><span class="pre">funnel</span></code><a class="headerlink" href="#funnel" title="Link to this heading">¶</a></h1>
+<p class="rd-title sig-summary">Funnel Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.funnel(x, *args, **kw)</span></pre><p class="src-link">Defined in <code>_funnel.py</code>, lines 18 to 29.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/funnel.html"><code>funnel</code></a> on the R <code>metafor</code> site.</p><p class="small site-pointers">Drawn on the <a href="../plots/funnel.html">plot page <code>funnel</code></a>.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: funnel().  Dispatches on ``x`` like R (funnel.rma, funnel.default); see the module docstring.
+``draw=False`` only records the plot.</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>Plotting objects returned by trimfill is not available in Python yet.</li><li>In Python, None means the default color for back, shade, and hlines, and R&#x27;s refline=NULL has no working equivalent yet.</li><li>The Python funnel() accepts the legend argument but does not draw a legend yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A dict with the plotted data (in R, the data frame of the coordinates). The matplotlib figure and axes are available as .fig and .ax when draw=True.</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>refline</code></td><td><code></code></td><td>The reference line that was used (not returned by R).</td></tr></tbody></table><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <code>funnel.rma</code> (used when x is a fitted model; passed through <code>funnel</code>)</h4></summary><pre class="py-sig">funnel(x, yaxis=&quot;sei&quot;, xlim=None, ylim=None, xlab=None, ylab=None, slab=None, steps=5, at=None, atransf=None, targs=None, digits=None, level=None, addtau2=False, type=&quot;rstandard&quot;, back=None, shade=None, hlines=None, refline=None, lty=3, pch=None, pch_fill=None, col=None, bg=None, label=False, offset=0.4, legend=False, trace=None, draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model (from rma_uni, rma_mh, rma_peto, or an intercept-only rma_mv model) for funnel.rma; a vector (list or numpy array) with the effect size estimates for funnel.default.</td></tr><tr data-args="" data-r="vi"><td><em>not an argument of funnel</em></td><td><code>vi</code></td><td><code>n/a</code></td><td>Vector with the corresponding sampling variances (needed if x is a vector with estimates).<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="" data-r="sei"><td><em>not an argument of funnel</em></td><td><code>sei</code></td><td><code>n/a</code></td><td>Vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="" data-r="ni"><td><em>not an argument of funnel</em></td><td><code>ni</code></td><td><code>n/a</code></td><td>Vector with the corresponding sample sizes. Only relevant when passing a vector via x.<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="" data-r="subset"><td><em>not an argument of funnel</em></td><td><code>subset</code></td><td><code>n/a</code></td><td>Optional (boolean or numeric) vector to specify the subset of studies that should be included in the plot. Only relevant when passing a vector via x.<br><span class="small">Python: Only for numbers passed as x (funnel.default); numeric values are 1-based indices, as in R.</span></td></tr><tr data-args="yaxis" data-r="yaxis"><td><code>yaxis</code></td><td><code>yaxis</code></td><td><code>&quot;sei&quot;</code></td><td>Either &quot;sei&quot;, &quot;vi&quot;, &quot;seinv&quot;, &quot;vinv&quot;, &quot;ni&quot;, &quot;ninv&quot;, &quot;sqrtni&quot;, &quot;sqrtninv&quot;, &quot;lni&quot;, or &quot;wi&quot; to specify what values should be placed on the y-axis. See Details.</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits (a pair of numbers). If unspecified, the function sets the x-axis limits to some sensible values.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits (a pair of numbers). If unspecified, the function sets the y-axis limits to some sensible values.</td></tr><tr data-args="xlab" data-r="xlab"><td><code>xlab</code></td><td><code>xlab</code></td><td><code>None</code></td><td>Title for the x-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="ylab" data-r="ylab"><td><code>ylab</code></td><td><code>ylab</code></td><td><code>None</code></td><td>Title for the y-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="slab" data-r="slab"><td><code>slab</code></td><td><code>slab</code></td><td><code>None</code></td><td>Optional vector with labels for the k studies. If unspecified, the function tries to extract study labels from x.</td></tr><tr data-args="steps" data-r="steps"><td><code>steps</code></td><td><code>steps</code></td><td><code>5</code></td><td>The number of tick marks for the y-axis.</td></tr><tr data-args="at" data-r="at"><td><code>at</code></td><td><code>at</code></td><td><code>None</code></td><td>Position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions and labels to some sensible values.</td></tr><tr data-args="atransf" data-r="atransf"><td><code>atransf</code></td><td><code>atransf</code></td><td><code>None</code></td><td>Optional function to transform the x-axis labels (e.g., atransf=numpy.exp; see also the transf_* functions). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function specified via atransf.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the tick mark labels of the x- and y-axis should be rounded. Can also be a pair of integers, the first for the x-axis, the second for the y-axis labels (e.g., digits=(2, 3)). If unspecified, the function tries to set the argument to some sensible values.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>Numeric value between 0 and 100 to specify the level of the pseudo confidence interval region. For a fitted model (funnel.rma), None takes the value from the object (R: level=x$level). May also be a list of values to obtain multiple regions (for contour-enhanced funnel plots).</td></tr><tr data-args="addtau2" data-r="addtau2"><td><code>addtau2</code></td><td><code>addtau2</code></td><td><code>False</code></td><td>Whether the amount of heterogeneity should be accounted for when drawing the pseudo confidence interval region. Ignored when x is a meta-regression model and residuals are plotted. See Details.</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;rstandard&quot;</code></td><td>Either &quot;rstandard&quot; or &quot;rstudent&quot; to specify whether the usual or deleted residuals should be used in creating the funnel plot when x is a meta-regression model.</td></tr><tr data-args="back" data-r="back"><td><code>back</code></td><td><code>back</code></td><td><code>None</code></td><td>Optional color of the plotting region background. None uses the default light gray.<br><span class="small">Python: R&#x27;s back=NULL (no background) has no Python equivalent yet.</span></td></tr><tr data-args="shade" data-r="shade"><td><code>shade</code></td><td><code>shade</code></td><td><code>None</code></td><td>Optional color of the pseudo confidence interval region. When level is a list of values, different shading colors can be specified for each region (a list of colors).</td></tr><tr data-args="hlines" data-r="hlines"><td><code>hlines</code></td><td><code>hlines</code></td><td><code>None</code></td><td>Optional color of the horizontal reference lines. None uses the default (white).</td></tr><tr data-args="refline" data-r="refline"><td><code>refline</code></td><td><code>refline</code></td><td><code>None</code></td><td>Numeric value to specify the location of the vertical reference line and where the pseudo confidence interval should be centered. None (the default) draws the line at the pooled estimate from an equal- or random-effects model and at zero for meta-regression models (in which case the residuals are plotted).<br><span class="small">Python: R&#x27;s refline=NULL (which suppresses the funnel) has no working Python equivalent yet; refline=float(&quot;nan&quot;) raises an error.</span></td></tr><tr data-args="lty" data-r="lty"><td><code>lty</code></td><td><code>lty</code></td><td><code>3</code></td><td>Line type for the pseudo confidence interval region and the reference line, using R&#x27;s line type codes (3 = dotted). Can be a single value or a pair to specify the two line types separately.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>None</code></td><td>Plotting symbol for the estimates (R&#x27;s symbol codes). Can also be a vector of values.<br><span class="small">Python: funnel() accepts the argument, but the drawing always uses circles.</span></td></tr><tr data-args="pch_fill" data-r="pch.fill"><td><code>pch_fill</code></td><td><code>pch.fill</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> Plotting symbol for estimates filled in by the trim and fill method.<br><span class="small">Python: Not available in Python yet: objects created by trimfill cannot be plotted with funnel() yet.</span></td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>Border color of the points. Can also be a vector.</td></tr><tr data-args="bg" data-r="bg"><td><code>bg</code></td><td><code>bg</code></td><td><code>None</code></td><td>Background color of open plot symbols. Can also be a vector. None uses a light gray.</td></tr><tr data-args="label" data-r="label"><td><code>label</code></td><td><code>label</code></td><td><code>False</code></td><td>Controls the labeling of the points: True or &quot;all&quot; labels all points, &quot;out&quot; labels points outside the pseudo confidence region, an integer n labels the n most extreme points. See Details.</td></tr><tr data-args="offset" data-r="offset"><td><code>offset</code></td><td><code>offset</code></td><td><code>0.4</code></td><td>Distance between the points and the corresponding labels.<br><span class="small">Python: funnel() accepts the argument; labels are placed at a fixed small distance from the points.</span></td></tr><tr data-args="legend" data-r="legend"><td><code>legend</code></td><td><code>legend</code></td><td><code>False</code></td><td>Whether a legend should be added to the plot (R also accepts a position keyword or a list).<br><span class="small">Python: Accepted, but funnel() does not draw a legend yet.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Extra keywords: refline2 (a second reference line with its own funnel), level2 (level for the second funnel), lty2 (its line type, default 3), and ci_res (number of points used to draw a curved region, default 1000). Other names raise an error.<br><span class="small">Python: also accepted here: <code>measure</code> (The effect size measure of the estimates (R takes it from attr(yi, &quot;measure&quot;)); used for the x-axis title.)</span></td></tr><tr data-args="trace" data-r=""><td><code>trace</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A recorder object that stores the graphics calls.</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> If False, nothing is drawn and only the plot data are computed and returned (matplotlib is then not needed).</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A matplotlib Axes to draw into. If None, a new figure is created.</td></tr></tbody></table></details><details class="py-method"><summary><h4 class="py-notes-h rd-method">Arguments of <code>funnel.default</code> (used when x holds the estimates; passed through <code>funnel</code>)</h4></summary><pre class="py-sig">funnel(x, vi=None, sei=None, ni=None, subset=None, yaxis=&quot;sei&quot;, xlim=None, ylim=None, xlab=None, ylab=None, slab=None, steps=5, at=None, atransf=None, targs=None, digits=None, level=95, back=None, shade=None, hlines=None, refline=0, lty=3, pch=None, col=None, bg=None, label=False, offset=0.4, legend=False, measure=None, trace=None, draw=True, ax=None, **ddd)</pre><table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model (from rma_uni, rma_mh, rma_peto, or an intercept-only rma_mv model) for funnel.rma; a vector (list or numpy array) with the effect size estimates for funnel.default.</td></tr><tr data-args="vi" data-r="vi"><td><code>vi</code></td><td><code>vi</code></td><td><code>None</code></td><td>Vector with the corresponding sampling variances (needed if x is a vector with estimates).<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="sei" data-r="sei"><td><code>sei</code></td><td><code>sei</code></td><td><code>None</code></td><td>Vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="ni" data-r="ni"><td><code>ni</code></td><td><code>ni</code></td><td><code>None</code></td><td>Vector with the corresponding sample sizes. Only relevant when passing a vector via x.<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td>Optional (boolean or numeric) vector to specify the subset of studies that should be included in the plot. Only relevant when passing a vector via x.<br><span class="small">Python: Only for numbers passed as x (funnel.default); numeric values are 1-based indices, as in R.</span></td></tr><tr data-args="yaxis" data-r="yaxis"><td><code>yaxis</code></td><td><code>yaxis</code></td><td><code>&quot;sei&quot;</code></td><td>Either &quot;sei&quot;, &quot;vi&quot;, &quot;seinv&quot;, &quot;vinv&quot;, &quot;ni&quot;, &quot;ninv&quot;, &quot;sqrtni&quot;, &quot;sqrtninv&quot;, &quot;lni&quot;, or &quot;wi&quot; to specify what values should be placed on the y-axis. See Details.</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits (a pair of numbers). If unspecified, the function sets the x-axis limits to some sensible values.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits (a pair of numbers). If unspecified, the function sets the y-axis limits to some sensible values.</td></tr><tr data-args="xlab" data-r="xlab"><td><code>xlab</code></td><td><code>xlab</code></td><td><code>None</code></td><td>Title for the x-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="ylab" data-r="ylab"><td><code>ylab</code></td><td><code>ylab</code></td><td><code>None</code></td><td>Title for the y-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="slab" data-r="slab"><td><code>slab</code></td><td><code>slab</code></td><td><code>None</code></td><td>Optional vector with labels for the k studies. If unspecified, the function tries to extract study labels from x.</td></tr><tr data-args="steps" data-r="steps"><td><code>steps</code></td><td><code>steps</code></td><td><code>5</code></td><td>The number of tick marks for the y-axis.</td></tr><tr data-args="at" data-r="at"><td><code>at</code></td><td><code>at</code></td><td><code>None</code></td><td>Position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions and labels to some sensible values.</td></tr><tr data-args="atransf" data-r="atransf"><td><code>atransf</code></td><td><code>atransf</code></td><td><code>None</code></td><td>Optional function to transform the x-axis labels (e.g., atransf=numpy.exp; see also the transf_* functions). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function specified via atransf.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the tick mark labels of the x- and y-axis should be rounded. Can also be a pair of integers, the first for the x-axis, the second for the y-axis labels (e.g., digits=(2, 3)). If unspecified, the function tries to set the argument to some sensible values.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>95</code></td><td>Numeric value between 0 and 100 to specify the level of the pseudo confidence interval region. For a fitted model (funnel.rma), None takes the value from the object (R: level=x$level). May also be a list of values to obtain multiple regions (for contour-enhanced funnel plots).</td></tr><tr data-args="" data-r="addtau2"><td><em>not an argument of funnel</em></td><td><code>addtau2</code></td><td><code>n/a</code></td><td>Whether the amount of heterogeneity should be accounted for when drawing the pseudo confidence interval region. Ignored when x is a meta-regression model and residuals are plotted. See Details.</td></tr><tr data-args="" data-r="type"><td><em>not an argument of funnel</em></td><td><code>type</code></td><td><code>n/a</code></td><td>Either &quot;rstandard&quot; or &quot;rstudent&quot; to specify whether the usual or deleted residuals should be used in creating the funnel plot when x is a meta-regression model.</td></tr><tr data-args="back" data-r="back"><td><code>back</code></td><td><code>back</code></td><td><code>None</code></td><td>Optional color of the plotting region background. None uses the default light gray.<br><span class="small">Python: R&#x27;s back=NULL (no background) has no Python equivalent yet.</span></td></tr><tr data-args="shade" data-r="shade"><td><code>shade</code></td><td><code>shade</code></td><td><code>None</code></td><td>Optional color of the pseudo confidence interval region. When level is a list of values, different shading colors can be specified for each region (a list of colors).</td></tr><tr data-args="hlines" data-r="hlines"><td><code>hlines</code></td><td><code>hlines</code></td><td><code>None</code></td><td>Optional color of the horizontal reference lines. None uses the default (white).</td></tr><tr data-args="refline" data-r="refline"><td><code>refline</code></td><td><code>refline</code></td><td><code>0</code></td><td>Numeric value to specify the location of the vertical reference line and where the pseudo confidence interval should be centered. None (the default) draws the line at the pooled estimate from an equal- or random-effects model and at zero for meta-regression models (in which case the residuals are plotted).<br><span class="small">Python: R&#x27;s refline=NULL (which suppresses the funnel) has no working Python equivalent yet; refline=float(&quot;nan&quot;) raises an error.</span></td></tr><tr data-args="lty" data-r="lty"><td><code>lty</code></td><td><code>lty</code></td><td><code>3</code></td><td>Line type for the pseudo confidence interval region and the reference line, using R&#x27;s line type codes (3 = dotted). Can be a single value or a pair to specify the two line types separately.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>None</code></td><td>Plotting symbol for the estimates (R&#x27;s symbol codes). Can also be a vector of values.<br><span class="small">Python: funnel() accepts the argument, but the drawing always uses circles.</span></td></tr><tr data-args="" data-r="pch.fill"><td><em>not available</em></td><td><code>pch.fill</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Plotting symbol for estimates filled in by the trim and fill method.<br><span class="small">Python: Not available in Python yet: objects created by trimfill cannot be plotted with funnel() yet.</span></td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>Border color of the points. Can also be a vector.</td></tr><tr data-args="bg" data-r="bg"><td><code>bg</code></td><td><code>bg</code></td><td><code>None</code></td><td>Background color of open plot symbols. Can also be a vector. None uses a light gray.</td></tr><tr data-args="label" data-r="label"><td><code>label</code></td><td><code>label</code></td><td><code>False</code></td><td>Controls the labeling of the points: True or &quot;all&quot; labels all points, &quot;out&quot; labels points outside the pseudo confidence region, an integer n labels the n most extreme points. See Details.</td></tr><tr data-args="offset" data-r="offset"><td><code>offset</code></td><td><code>offset</code></td><td><code>0.4</code></td><td>Distance between the points and the corresponding labels.<br><span class="small">Python: funnel() accepts the argument; labels are placed at a fixed small distance from the points.</span></td></tr><tr data-args="legend" data-r="legend"><td><code>legend</code></td><td><code>legend</code></td><td><code>False</code></td><td>Whether a legend should be added to the plot (R also accepts a position keyword or a list).<br><span class="small">Python: Accepted, but funnel() does not draw a legend yet.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Extra keywords: refline2 (a second reference line with its own funnel), level2 (level for the second funnel), lty2 (its line type, default 3), and ci_res (number of points used to draw a curved region, default 1000). Other names raise an error.</td></tr><tr data-args="measure" data-r=""><td><code>measure</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> The effect size measure of the estimates (R takes it from attr(yi, &quot;measure&quot;)); used for the x-axis title. <span class="small">Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="trace" data-r=""><td><code>trace</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A recorder object that stores the graphics calls.</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> If False, nothing is drawn and only the plot data are computed and returned (matplotlib is then not needed).</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A matplotlib Axes to draw into. If None, a new figure is created.</td></tr></tbody></table></details></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Function to create funnel plots.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">funnel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="c1"># S3 method for class 'rma'</span>
+<span class="n">funnel</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">yaxis</span><span class="o">=</span><span class="s2">"sei"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">steps</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">addtau2</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"rstandard"</span><span class="p">,</span> <span class="n">back</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shade</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">hlines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">refline</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lty</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">pch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pch_fill</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+<span class="c1"># Default S3 method</span>
+<span class="n">funnel</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">vi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sei</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">yaxis</span><span class="o">=</span><span class="s2">"sei"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">ylim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span> <span class="n">back</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shade</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">hlines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">lty</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">pch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">draw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">ddd</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model (from rma_uni, rma_mh, rma_peto, or an intercept-only rma_mv model) for funnel.rma; a vector (list or numpy array) with the effect size estimates for funnel.default.</td></tr><tr data-args="vi" data-r="vi"><td><code>vi</code></td><td><code>vi</code></td><td><code>funnel.default: None</code></td><td><strong>Only for <code>funnel.default</code>.</strong> Vector with the corresponding sampling variances (needed if x is a vector with estimates).<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="sei" data-r="sei"><td><code>sei</code></td><td><code>sei</code></td><td><code>funnel.default: None</code></td><td><strong>Only for <code>funnel.default</code>.</strong> Vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="ni" data-r="ni"><td><code>ni</code></td><td><code>ni</code></td><td><code>funnel.default: None</code></td><td><strong>Only for <code>funnel.default</code>.</strong> Vector with the corresponding sample sizes. Only relevant when passing a vector via x.<br><span class="small">Python: Only for numbers passed as x (funnel.default).</span></td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>funnel.default: None</code></td><td><strong>Only for <code>funnel.default</code>.</strong> Optional (boolean or numeric) vector to specify the subset of studies that should be included in the plot. Only relevant when passing a vector via x.<br><span class="small">Python: Only for numbers passed as x (funnel.default); numeric values are 1-based indices, as in R.</span></td></tr><tr data-args="yaxis" data-r="yaxis"><td><code>yaxis</code></td><td><code>yaxis</code></td><td><code>&quot;sei&quot;</code></td><td>Either &quot;sei&quot;, &quot;vi&quot;, &quot;seinv&quot;, &quot;vinv&quot;, &quot;ni&quot;, &quot;ninv&quot;, &quot;sqrtni&quot;, &quot;sqrtninv&quot;, &quot;lni&quot;, or &quot;wi&quot; to specify what values should be placed on the y-axis. See Details.</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits (a pair of numbers). If unspecified, the function sets the x-axis limits to some sensible values.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits (a pair of numbers). If unspecified, the function sets the y-axis limits to some sensible values.</td></tr><tr data-args="xlab" data-r="xlab"><td><code>xlab</code></td><td><code>xlab</code></td><td><code>None</code></td><td>Title for the x-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="ylab" data-r="ylab"><td><code>ylab</code></td><td><code>ylab</code></td><td><code>None</code></td><td>Title for the y-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="slab" data-r="slab"><td><code>slab</code></td><td><code>slab</code></td><td><code>None</code></td><td>Optional vector with labels for the k studies. If unspecified, the function tries to extract study labels from x.</td></tr><tr data-args="steps" data-r="steps"><td><code>steps</code></td><td><code>steps</code></td><td><code>5</code></td><td>The number of tick marks for the y-axis.</td></tr><tr data-args="at" data-r="at"><td><code>at</code></td><td><code>at</code></td><td><code>None</code></td><td>Position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions and labels to some sensible values.</td></tr><tr data-args="atransf" data-r="atransf"><td><code>atransf</code></td><td><code>atransf</code></td><td><code>None</code></td><td>Optional function to transform the x-axis labels (e.g., atransf=numpy.exp; see also the transf_* functions). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function specified via atransf.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the tick mark labels of the x- and y-axis should be rounded. Can also be a pair of integers, the first for the x-axis, the second for the y-axis labels (e.g., digits=(2, 3)). If unspecified, the function tries to set the argument to some sensible values.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>funnel.rma: None; funnel.default: 95</code></td><td>Numeric value between 0 and 100 to specify the level of the pseudo confidence interval region. For a fitted model (funnel.rma), None takes the value from the object (R: level=x$level). May also be a list of values to obtain multiple regions (for contour-enhanced funnel plots).</td></tr><tr data-args="addtau2" data-r="addtau2"><td><code>addtau2</code></td><td><code>addtau2</code></td><td><code>funnel.rma: False</code></td><td><strong>Only for <code>funnel.rma</code>.</strong> Whether the amount of heterogeneity should be accounted for when drawing the pseudo confidence interval region. Ignored when x is a meta-regression model and residuals are plotted. See Details.</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>funnel.rma: &quot;rstandard&quot;</code></td><td><strong>Only for <code>funnel.rma</code>.</strong> Either &quot;rstandard&quot; or &quot;rstudent&quot; to specify whether the usual or deleted residuals should be used in creating the funnel plot when x is a meta-regression model.</td></tr><tr data-args="back" data-r="back"><td><code>back</code></td><td><code>back</code></td><td><code>None</code></td><td>Optional color of the plotting region background. None uses the default light gray.<br><span class="small">Python: R&#x27;s back=NULL (no background) has no Python equivalent yet.</span></td></tr><tr data-args="shade" data-r="shade"><td><code>shade</code></td><td><code>shade</code></td><td><code>None</code></td><td>Optional color of the pseudo confidence interval region. When level is a list of values, different shading colors can be specified for each region (a list of colors).</td></tr><tr data-args="hlines" data-r="hlines"><td><code>hlines</code></td><td><code>hlines</code></td><td><code>None</code></td><td>Optional color of the horizontal reference lines. None uses the default (white).</td></tr><tr data-args="refline" data-r="refline"><td><code>refline</code></td><td><code>refline</code></td><td><code>funnel.rma: None; funnel.default: 0</code></td><td>Numeric value to specify the location of the vertical reference line and where the pseudo confidence interval should be centered. None (the default) draws the line at the pooled estimate from an equal- or random-effects model and at zero for meta-regression models (in which case the residuals are plotted).<br><span class="small">Python: R&#x27;s refline=NULL (which suppresses the funnel) has no working Python equivalent yet; refline=float(&quot;nan&quot;) raises an error.</span></td></tr><tr data-args="lty" data-r="lty"><td><code>lty</code></td><td><code>lty</code></td><td><code>3</code></td><td>Line type for the pseudo confidence interval region and the reference line, using R&#x27;s line type codes (3 = dotted). Can be a single value or a pair to specify the two line types separately.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>None</code></td><td>Plotting symbol for the estimates (R&#x27;s symbol codes). Can also be a vector of values.<br><span class="small">Python: funnel() accepts the argument, but the drawing always uses circles.</span></td></tr><tr data-args="pch_fill" data-r="pch.fill"><td><code>pch_fill</code></td><td><code>pch.fill</code></td><td><code>funnel.rma: None</code></td><td><strong>Only for <code>funnel.rma</code>.</strong> <strong>Not available yet.</strong> Plotting symbol for estimates filled in by the trim and fill method.<br><span class="small">Python: Not available in Python yet: objects created by trimfill cannot be plotted with funnel() yet.</span></td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>Border color of the points. Can also be a vector.</td></tr><tr data-args="bg" data-r="bg"><td><code>bg</code></td><td><code>bg</code></td><td><code>None</code></td><td>Background color of open plot symbols. Can also be a vector. None uses a light gray.</td></tr><tr data-args="label" data-r="label"><td><code>label</code></td><td><code>label</code></td><td><code>False</code></td><td>Controls the labeling of the points: True or &quot;all&quot; labels all points, &quot;out&quot; labels points outside the pseudo confidence region, an integer n labels the n most extreme points. See Details.</td></tr><tr data-args="offset" data-r="offset"><td><code>offset</code></td><td><code>offset</code></td><td><code>0.4</code></td><td>Distance between the points and the corresponding labels.<br><span class="small">Python: funnel() accepts the argument; labels are placed at a fixed small distance from the points.</span></td></tr><tr data-args="legend" data-r="legend"><td><code>legend</code></td><td><code>legend</code></td><td><code>False</code></td><td>Whether a legend should be added to the plot (R also accepts a position keyword or a list).<br><span class="small">Python: Accepted, but funnel() does not draw a legend yet.</span></td></tr><tr data-args="args kw ddd" data-r="..."><td><code>*args</code>, <code>**kw</code>, <code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Extra keywords: refline2 (a second reference line with its own funnel), level2 (level for the second funnel), lty2 (its line type, default 3), and ci_res (number of points used to draw a curved region, default 1000). Other names raise an error.</td></tr><tr data-args="trace" data-r=""><td><code>trace</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A recorder object that stores the graphics calls.</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> If False, nothing is drawn and only the plot data are computed and returned (matplotlib is then not needed).</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> A matplotlib Axes to draw into. If None, a new figure is created.</td></tr><tr data-args="measure" data-r=""><td><code>measure</code></td><td><em>not in R</em></td><td><code>funnel.default: None</code></td><td><strong>Python only.</strong> <strong>Only for <code>funnel.default</code>.</strong> The effect size measure of the estimates (R takes it from attr(yi, &quot;measure&quot;)); used for the x-axis title. <span class="small">Only for numbers passed as x (funnel.default).</span></td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>For equal- and random-effects models (i.e., models not involving moderators), the plot shows the effect size estimates on the x-axis against the corresponding standard errors (i.e., the square root of the sampling variances) on the y-axis. A vertical line indicates the pooled estimate based on the model (or at the value specified via the refline argument). A pseudo confidence interval region is drawn around this value with bounds equal to $\pm 1.96 \text{SE}$ (assuming level=95), where SE is the standard error value from the y-axis. If addtau2=True (only for models fitted with rma_uni), then the bounds of the pseudo confidence interval region are equal to $\pm 1.96 \sqrt{\text{SE}^2 + \hat{\tau}^2}$, where $\hat{\tau}^2$ is the amount of heterogeneity as estimated by the model.</p><p>The level argument can be an entire vector to highlight multiple pseudo confidence interval regions in the plot. The shade argument can be used to specify the corresponding colors (if unspecified, default colors are chosen). This way, one can draw contour-enhanced funnel plots (Peters et al., 2008).</p><p>For (mixed-effects) meta-regression models (i.e., models involving moderators), the plot shows the residuals on the x-axis against their corresponding standard errors. Either the usual or deleted residuals can be used for that purpose (set via the type argument). See rstandard and rstudent for more details on the different types of residuals.</p><p>With the atransf argument, the labels on the x-axis can be transformed with some suitable function. For example, when plotting log odds ratios, one could use atransf=numpy.exp to obtain a funnel plot with the values on the x-axis corresponding to the odds ratios. See also the transf_* functions for some other useful transformation functions in the context of a meta-analysis.</p><p>Instead of placing the standard errors on the y-axis, several other options are available by setting the yaxis argument to: &quot;vi&quot; for the sampling variances, &quot;seinv&quot; for the inverse of the standard errors, &quot;vinv&quot; for the inverse of the sampling variances, &quot;ni&quot; for the sample sizes, &quot;ninv&quot; for the inverse of the sample sizes, &quot;sqrtni&quot; for the square root of the sample sizes, &quot;sqrtninv&quot; for the inverse square root of the sample sizes, &quot;lni&quot; for the log of the sample sizes, and &quot;wi&quot; for the weights.</p><p>However, only when yaxis=&quot;sei&quot; (the default) will the pseudo confidence region have the expected (upside-down) funnel shape with straight lines. Also, when placing (a function of) the sample sizes or the weights on the y-axis, then the pseudo confidence region cannot be drawn. See Sterne and Egger (2001) for more details on the choice of the y-axis.</p><p>If the object passed to the function comes from the trimfill function, the studies that are filled in by the trim and fill method are also added to the funnel plot (in R, the symbol for these studies is set via pch.fill).</p><p>One can also directly pass a vector with estimates (via x) and the corresponding sampling variances (via vi), standard errors (via sei), and/or sample sizes (via ni) to funnel (the funnel.default method). By default, the vertical reference line is then drawn at zero.</p><p>The arguments back, shade, and hlines can be set to NULL to suppress the shading and the horizontal reference lines, and refline=NULL suppresses the funnel. Using the extra keyword refline2, one can also add a second reference line with a funnel to the plot (see the examples).</p><p>With the label argument, one can control whether points in the plot will be labeled. If label=&quot;all&quot; (or label=True), all points in the plot will be labeled. If label=&quot;out&quot;, points falling outside of the pseudo confidence region will be labeled. Finally, one can also set this argument to a numeric value (between 1 and k) to specify how many of the most extreme points should be labeled (e.g., with label=1 only the most extreme point is labeled, while with label=3, the most extreme, and the second and third most extreme points are labeled). With the offset argument, one can adjust the distance between the labels and the corresponding points.</p><p>Setting legend=TRUE adds a legend to the plot (a position keyword or a list with elements x, y, inset, bty, bg, studies, and show can also be given).</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>Placing (a function of) the sample sizes on the y-axis (i.e., using yaxis=&quot;ni&quot;, &quot;ninv&quot;, &quot;sqrtni&quot;, &quot;sqrtninv&quot;, or &quot;lni&quot;) is only possible when information about the sample sizes is actually stored within the object passed to the function. That should automatically be the case when the estimates were computed with escalc or within the model fitting function. Otherwise, pass the sample sizes to rma_uni (for example rma_uni(yi, vi, ni=&quot;ni&quot;, data=dat)).</p><p>When using unweighted estimation, using yaxis=&quot;wi&quot; will place all points on a horizontal line. When directly passing a vector with the estimates to the function, yaxis=&quot;wi&quot; is equivalent to yaxis=&quot;vinv&quot;, except that the weights are expressed in percent.</p><p>For argument slab and when specifying vectors for arguments pch, col, and/or bg and when x is a fitted model, the variables specified are assumed to be of the same length as the data passed to the model fitting function. Any subsetting and removal of studies with missing values is automatically applied to the variables specified via these arguments.</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>A data frame with components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>x</code></td><td>The x-axis coordinates of the points that were plotted.</td></tr><tr><td><code>y</code></td><td><code>y</code></td><td>The y-axis coordinates of the points that were plotted.</td></tr><tr><td><code>slab</code></td><td><code>slab</code></td><td>The study labels.</td></tr></tbody></table><p>Note that the data frame is returned invisibly.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Light, R. J., &amp; Pillemer, D. B. (1984). Summing up: The science of reviewing research. Cambridge, MA: Harvard University Press.</li><li>Peters, J. L., Sutton, A. J., Jones, D. R., Abrams, K. R., &amp; Rushton, L. (2008). Contour-enhanced meta-analysis funnel plots help distinguish publication bias from other causes of asymmetry. Journal of Clinical Epidemiology, 61(10), 991–996. <a href="https://doi.org/10.1016/j.jclinepi.2007.11.010">https://doi.org/10.1016/j.jclinepi.2007.11.010</a></li><li>Sterne, J. A. C., &amp; Egger, M. (2001). Funnel plots for detecting bias in meta-analysis: Guidelines on choice of axis. Journal of Clinical Epidemiology, 54(10), 1046–1055. <a href="https://doi.org/10.1016/s0895-4356(01)00377-8">https://doi.org/10.1016/s0895-4356(01)00377-8</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul></section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<ul class="see-also"><li><a href="rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="rma_mh.html"><code>rma_mh</code></a>: pool 2x2 tables or person-time data with the Mantel-Haenszel method</li><li><a href="rma_peto.html"><code>rma_peto</code></a>: pool 2x2 tables with Peto&#x27;s one-step method for odds ratios</li><li><a href="rma_glmm.html"><code>rma_glmm</code></a>: fit a generalized linear mixed model directly to counts</li><li><a href="rma_mv.html"><code>rma_mv</code></a>: fit multilevel and multivariate models with several random effects</li><li><a href="trimfill.html"><code>trimfill</code></a>: trim and fill method to estimate the number of missing studies</li><li><a href="regtest.html"><code>regtest</code></a>: regression test for funnel plot asymmetry</li><li><a href="ranktest.html"><code>ranktest</code></a>: rank correlation test for funnel plot asymmetry</li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/funnel.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1">### copy BCG vaccine data into 'dat'</span>
+<span class="n">bcg</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">bcg</span><span class="p">)</span>
+
+<span class="c1">### fit random-effects model</span>
+<span class="n">slab</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"</span><span class="si">%s</span><span class="s2">, </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bcg</span><span class="p">[</span><span class="s2">"author"</span><span class="p">],</span> <span class="n">bcg</span><span class="p">[</span><span class="s2">"year"</span><span class="p">])]</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">slab</span><span class="o">=</span><span class="n">slab</span><span class="p">)</span>
+<span class="n">D</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">draw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1">### draw a standard funnel plot</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### show risk ratio values on x-axis (log scale)</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### label points outside of the pseudo confidence interval region</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"out"</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### passing log risk ratios and sampling variances directly to the function</span>
+<span class="c1">### note: same plot, except that the reference line is centered at zero</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+<span class="c1"># Python: funnel() on plain vectors is funnel()</span>
+
+<span class="c1">### the with() function can be used to avoid having to retype dat$... over and over</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+<span class="c1"># Python: with() is not needed, the columns are passed directly</span>
+
+<span class="c1">### can accomplish the same thing by setting refline=0</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### adjust the position of the x-axis labels, number of digits, and y-axis limits</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### contour-enhanced funnel plot centered at 0 (see Peters et al., 2008)</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">shade</span><span class="o">=</span><span class="p">[</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"gray55"</span><span class="p">,</span> <span class="s2">"gray75"</span><span class="p">],</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### default shades are chosen if the argument is not specified</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### same, but show risk ratio values on the x-axis and some further adjustments</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### same, but show confidence interval levels in the legend</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]),</span> <span class="n">refline</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="s2">"cis"</span><span class="p">),</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### illustrate the use of vectors for 'pch' and 'col'</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>   <span class="c1"># R: subset=2:10 (numeric subsets are 1-based, as in R)</span>
+<span class="n">yi_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">);</span> <span class="n">vi_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>   <span class="c1"># all 13 studies, as R does</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">pch</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">yi_</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="n">col</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">vi_</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"red"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">),</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### can add a second funnel via (undocumented) argument refline2</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">atransf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]),</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="n">refline2</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### mixed-effects model with absolute latitude in the model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="c1">### funnel plot of the residuals</span>
+<span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+
+<span class="c1">### simulate a large meta-analytic dataset (correlations with rho = 0.2)</span>
+<span class="c1">### with no heterogeneity or publication bias; then try out different</span>
+<span class="c1">### versions of the funnel plot</span>
+
+<span class="c1"># Python: the package's R-compatible RNG (r_rng.py) only has runif/sample, no rnorm/rchisq, so numpy's generator is used;</span>
+<span class="c1"># the simulated values cannot match R's (nothing numeric was recorded for these lines anyway)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1234</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">gencor</span><span class="p">(</span><span class="n">rhoi</span><span class="p">,</span> <span class="n">ni</span><span class="p">):</span>
+    <span class="n">x1</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ni</span><span class="p">);</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ni</span><span class="p">)</span>
+    <span class="n">x3</span> <span class="o">=</span> <span class="n">rhoi</span> <span class="o">*</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">rhoi</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">x2</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x3</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="n">k</span> <span class="o">=</span> <span class="mi">200</span>   <span class="c1"># number of studies to simulate</span>
+<span class="n">ni</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">chisquare</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>   <span class="c1"># simulate sample sizes (skewed distribution)</span>
+<span class="n">ri</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">gencor</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">ni</span><span class="p">])</span>   <span class="c1"># simulate correlations</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"ZCOR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="n">ri</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="n">ni</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">)</span>   <span class="c1"># use r-to-z transformed correlations</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">ya</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"L84"</span><span class="p">,</span> <span class="s2">"L85"</span><span class="p">,</span> <span class="s2">"L86"</span><span class="p">,</span> <span class="s2">"L87"</span><span class="p">,</span> <span class="s2">"L88"</span><span class="p">,</span> <span class="s2">"L89"</span><span class="p">,</span> <span class="s2">"L90"</span><span class="p">,</span> <span class="s2">"L91"</span><span class="p">,</span> <span class="s2">"L92"</span><span class="p">,</span> <span class="s2">"L93"</span><span class="p">),</span>
+                   <span class="p">(</span><span class="s2">"sei"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="s2">"seinv"</span><span class="p">,</span> <span class="s2">"vinv"</span><span class="p">,</span> <span class="s2">"ni"</span><span class="p">,</span> <span class="s2">"ninv"</span><span class="p">,</span> <span class="s2">"sqrtni"</span><span class="p">,</span> <span class="s2">"sqrtninv"</span><span class="p">,</span> <span class="s2">"lni"</span><span class="p">,</span> <span class="s2">"wi"</span><span class="p">)):</span>
+    <span class="n">funnel</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">yaxis</span><span class="o">=</span><span class="n">ya</span><span class="p">,</span> <span class="o">**</span><span class="n">D</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/funnel.html#examples">the examples of the R help page <code>funnel</code></a>.</p></section>
+<section id="compared-with-r">
+<h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 28 of 28 recorded R cases; the record lists gaps (see the gap line); no tolerance is recorded.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>funnel.rma / funnel.default</dd>
+<dt>R reference cases</dt><dd>28</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>28 (recorded test report only (the plot suite re-ran its own suites; the authors did not))</dd>
+<dt>Unmatched, measured gap</dt><dd>funnel.mv only matches with R&#x27;s sigma2 (0.313243533, not the REML optimum) held fixed; free fit differs 2.5e-8. So 28 of 28 does not mean every option matched R without that setting, and the free-fit difference (2.5e-8) is above 1e-10.</dd>
+<dt>Source</dt><dd><code>project notes (plot comparison record)</code></dd>
+</dl>
+<p class="note">Rendering is a re-draw, not a pixel copy (plot record): the figure data and shapes were compared as recorded graphics primitives, not as pixels.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#p_funnel">this group on the Verification page</a>.</p></section>
+<section id="same-function-elsewhere">
+<h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.funnel(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/funnel.html"><code>funnel</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/funnel.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/funnel.html"><code>funnel</code></a></li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/funnel_default_trace.html"><code>funnel_default_trace</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> funnel() of a trim-and-fill result with no study filled in loses studies when the fit has missing studies</p><p class="note-on-r"><strong>Note on R:</strong> funnel(yaxis=&quot;wi&quot;) of an rma.mh / rma.peto fit draws the studies at the weights of other studies when a study has no estimate</p><p class="note-on-r"><strong>Note on R:</strong> funnel(yi, vi, yaxis=&quot;wi&quot;) stops with &quot;missing value where TRUE/FALSE needed&quot; when a sampling variance is missing</p></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/funnel.html"><code>funnel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/funnel.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>funnel</code>, <code>funnel.default</code>, <code>funnel.rma</code>.</p>
+<p>R help page: <a href="topics/funnel.html"><code>funnel</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="forest.html"><span class="pn-label">previous</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">forest</span></code></span></a><a class="pn-next" href="permutest.html"><span class="pn-label">next</span><span class="pn-title"><code class="docutils literal notranslate"><span class="pre">permutest</span></code></span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">funnel</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#see-also">See Also</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#compared-with-r">Compared with R</a></li>
+<li><a class="reference internal" href="#same-function-elsewhere">Same function elsewhere</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

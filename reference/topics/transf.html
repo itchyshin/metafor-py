@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>transf - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/reference/topics/transf.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../index.html" aria-current="page">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <p class="ref-home"><a href="../index.html">Reference index</a></p>
+      <ul class="ref-groups">
+        <li><details class="ref-group"><summary>Effect Sizes / Outcome Measures / Data Prep</summary><ul>
+          <li><a href="../escalc.html"><code>escalc</code></a></li>
+          <li><a href="../conv_2x2.html"><code>conv_2x2</code></a></li>
+          <li><a href="../conv_delta.html"><code>conv_delta</code></a></li>
+          <li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a></li>
+          <li><a href="../conv_wald.html"><code>conv_wald</code></a></li>
+          <li><a href="../rcalc.html"><code>rcalc</code></a></li>
+          <li><a href="../vcalc.html"><code>vcalc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Fitting</summary><ul>
+          <li><a href="../rma.html"><code>rma</code></a></li>
+          <li><a href="../rma_uni.html"><code>rma_uni</code></a></li>
+          <li><a href="../rma_mh.html"><code>rma_mh</code></a></li>
+          <li><a href="../rma_peto.html"><code>rma_peto</code></a></li>
+          <li><a href="../rma_mv.html"><code>rma_mv</code></a></li>
+          <li><a href="../rma_glmm.html"><code>rma_glmm</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Plots / Figures</summary><ul>
+          <li><a href="../forest.html"><code>forest</code></a></li>
+          <li><a href="../funnel.html"><code>funnel</code></a></li>
+          <li><a href="../radial.html"><code>radial</code></a></li>
+          <li><a href="../labbe.html"><code>labbe</code></a></li>
+          <li><a href="../baujat.html"><code>baujat</code></a></li>
+          <li><a href="../llplot.html"><code>llplot</code></a></li>
+          <li><a href="../qqnorm.html"><code>qqnorm</code></a></li>
+          <li><a href="../regplot.html"><code>regplot</code></a></li>
+          <li><a href="../addpoly.html"><code>addpoly</code></a></li>
+          <li><a href="../gosh.html"><code>gosh</code></a></li>
+          <li><a href="../plot_gosh.html"><code>plot_gosh</code></a></li>
+          <li><a href="../plot_rma.html"><code>plot_rma</code></a></li>
+          <li><a href="../plot_infl.html"><code>plot_infl</code></a></li>
+          <li><a href="../plot_cumul.html"><code>plot_cumul</code></a></li>
+          <li><a href="../plot_profile.html"><code>plot_profile</code></a></li>
+          <li><a href="../profile.html"><code>profile</code></a></li>
+          <li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
+          <li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="../plot.html"><code>plot</code></a></li>
+          <li><a href="../points.html"><code>points</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Publication Bias</summary><ul>
+          <li><a href="../selmodel.html"><code>selmodel</code></a></li>
+          <li><a href="../trimfill.html"><code>trimfill</code></a></li>
+          <li><a href="../regtest.html"><code>regtest</code></a></li>
+          <li><a href="../ranktest.html"><code>ranktest</code></a></li>
+          <li><a href="../fsn.html"><code>fsn</code></a></li>
+          <li><a href="../tes.html"><code>tes</code></a></li>
+          <li><a href="../hc.html"><code>hc</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Inference Methods</summary><ul>
+          <li><a href="../anova.html"><code>anova</code></a></li>
+          <li><a href="../blup.html"><code>blup</code></a></li>
+          <li><a href="../confint.html"><code>confint</code></a></li>
+          <li><a href="../fitstats.html"><code>fitstats</code></a></li>
+          <li><a href="../predict.html"><code>predict</code></a></li>
+          <li><a href="../ranef.html"><code>ranef</code></a></li>
+          <li><a href="../robust.html"><code>robust</code></a></li>
+          <li><a href="../permutest.html"><code>permutest</code></a></li>
+          <li><a href="../df_residual.html"><code>df_residual</code></a></li>
+          <li><a href="../nobs.html"><code>nobs</code></a></li>
+          <li><a href="../fitted.html"><code>fitted</code></a></li>
+          <li><a href="../deviance.html"><code>deviance</code></a></li>
+          <li><a href="../cumul.html"><code>cumul</code></a></li>
+          <li><a href="../hettest.html"><code>hettest</code></a></li>
+          <li><a href="../permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="../update.html"><code>update</code></a></li>
+          <li><a href="../simulate.html"><code>simulate</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Model Diagnostics</summary><ul>
+          <li><a href="../cooks_distance.html"><code>cooks_distance</code></a></li>
+          <li><a href="../hatvalues.html"><code>hatvalues</code></a></li>
+          <li><a href="../influence.html"><code>influence</code></a></li>
+          <li><a href="../leave1out.html"><code>leave1out</code></a></li>
+          <li><a href="../rstandard.html"><code>rstandard</code></a></li>
+          <li><a href="../rstudent.html"><code>rstudent</code></a></li>
+          <li><a href="../weights.html"><code>weights</code></a></li>
+          <li><a href="../residuals.html"><code>residuals</code></a></li>
+          <li><a href="../dfbetas.html"><code>dfbetas</code></a></li>
+          <li><a href="../vif.html"><code>vif</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Print Methods</summary><ul>
+          <li><a href="../summary_escalc.html"><code>summary_escalc</code></a></li>
+          <li><a href="../print_escalc.html"><code>print_escalc</code></a></li>
+          <li><a href="../format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="../summary.html"><code>summary</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
+          <li><a href="../vcov.html"><code>vcov</code></a></li>
+          <li><a href="../coef.html"><code>coef</code></a></li>
+          <li><a href="../logLik.html"><code>logLik</code></a></li>
+          <li><a href="../AIC.html"><code>AIC</code></a></li>
+          <li><a href="../BIC.html"><code>BIC</code></a></li>
+          <li><a href="../model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="../se.html"><code>se</code></a></li>
+          <li><a href="../sigma.html"><code>sigma</code></a></li>
+          <li><a href="../formula.html"><code>formula</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Convenience Functions</summary><ul>
+          <li><a href="../aggregate_escalc.html"><code>aggregate_escalc</code></a></li>
+          <li><a href="../fmtp.html"><code>fmtp</code></a></li>
+          <li><a href="../fmtp2.html"><code>fmtp2</code></a></li>
+          <li><a href="../fmtt.html"><code>fmtt</code></a></li>
+          <li><a href="../fmtx.html"><code>fmtx</code></a></li>
+          <li><a href="../replmiss.html"><code>replmiss</code></a></li>
+          <li><a href="../dfround.html"><code>dfround</code></a></li>
+          <li><a href="../to_long.html"><code>to_long</code></a></li>
+          <li><a href="../to_table.html"><code>to_table</code></a></li>
+          <li><a href="../to_wide.html"><code>to_wide</code></a></li>
+          <li><a href="../blsplit.html"><code>blsplit</code></a></li>
+          <li><a href="../bldiag.html"><code>bldiag</code></a></li>
+          <li><a href="../matreg.html"><code>matreg</code></a></li>
+          <li><a href="../getmfopt.html"><code>getmfopt</code></a></li>
+          <li><a href="../setmfopt.html"><code>setmfopt</code></a></li>
+          <li><a href="../emmprep.html"><code>emmprep</code></a></li>
+          <li><a href="../reporter.html"><code>reporter</code></a></li>
+          <li><a href="../contrmat.html"><code>contrmat</code></a></li>
+          <li><a href="../pairmat.html"><code>pairmat</code></a></li>
+          <li><a href="../vec2mat.html"><code>vec2mat</code></a></li>
+          <li><a href="../cmicalc.html"><code>cmicalc</code></a></li>
+          <li><a href="../deltamethod.html"><code>deltamethod</code></a></li>
+          <li><a href="../aggregate.html"><code>aggregate</code></a></li>
+          <li><a href="#"><code>transf_* (58 functions)</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Other Methods</summary><ul>
+          <li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a></li>
+          <li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a></li>
+          <li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a></li>
+          <li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a></li>
+          <li><a href="../head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="../as_data_frame.html"><code>as_data_frame</code></a></li>
+          <li><a href="../as_matrix.html"><code>as_matrix</code></a></li>
+          <li><a href="../head.html"><code>head</code></a></li>
+          <li><a href="../tail.html"><code>tail</code></a></li>
+          <li><a href="../cbind.html"><code>cbind</code></a></li>
+          <li><a href="../rbind.html"><code>rbind</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Python-side types and helpers</summary><ul>
+          <li><a href="../NA.html"><code>NA</code></a></li>
+          <li><a href="../IMPLEMENTED.html"><code>IMPLEMENTED</code></a></li>
+          <li><a href="../new_escalc.html"><code>new_escalc</code></a></li>
+          <li><a href="../default_digits.html"><code>default_digits</code></a></li>
+          <li><a href="../copy_escalc.html"><code>copy_escalc</code></a></li>
+          <li><a href="../escalc_info.html"><code>escalc_info</code></a></li>
+          <li><a href="../register_escalc_methods.html"><code>register_escalc_methods</code></a></li>
+          <li><a href="../unregister_escalc_methods.html"><code>unregister_escalc_methods</code></a></li>
+          <li><a href="../get_digits.html"><code>get_digits</code></a></li>
+          <li><a href="../space_on.html"><code>space_on</code></a></li>
+          <li><a href="../reporter_rmd.html"><code>reporter_rmd</code></a></li>
+          <li><a href="../load_metadat.html"><code>load_metadat</code></a></li>
+          <li><a href="../list_metadat.html"><code>list_metadat</code></a></li>
+          <li><a href="../load_dataset.html"><code>load_dataset</code></a></li>
+          <li><a href="../list_datasets.html"><code>list_datasets</code></a></li>
+          <li><a href="../dataset_info.html"><code>dataset_info</code></a></li>
+          <li><a href="../vcv_phylo.html"><code>vcv_phylo</code></a></li>
+          <li><a href="../coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="../vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
+          <li><a href="../render_deltamethod.html"><code>render_deltamethod</code></a></li>
+          <li><a href="../print_deltamethod.html"><code>print_deltamethod</code></a></li>
+          <li><a href="../se_default.html"><code>se_default</code></a></li>
+          <li><a href="../se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="../formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
+          <li><a href="../update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="../simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="../update_formula.html"><code>update_formula</code></a></li>
+          <li><a href="../deparse_formula.html"><code>deparse_formula</code></a></li>
+          <li><a href="../fit_call.html"><code>fit_call</code></a></li>
+          <li><a href="../rnorm.html"><code>rnorm</code></a></li>
+          <li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="../set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="../head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a></li>
+          <li><a href="../vcov_mat.html"><code>vcov_mat</code></a></li>
+          <li><a href="../subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="../format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="../format_list_anova.html"><code>format_list_anova</code></a></li>
+          <li><a href="../print_list_anova.html"><code>print_list_anova</code></a></li>
+          <li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
+          <li><a href="../summary_matreg.html"><code>summary_matreg</code></a></li>
+          <li><a href="../format_matreg.html"><code>format_matreg</code></a></li>
+          <li><a href="../format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
+          <li><a href="../print_matreg.html"><code>print_matreg</code></a></li>
+          <li><a href="../confint_matreg.html"><code>confint_matreg</code></a></li>
+          <li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a></li>
+          <li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a></li>
+          <li><a href="../predict_matreg.html"><code>predict_matreg</code></a></li>
+          <li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a></li>
+          <li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a></li>
+          <li><a href="../render_rma_mv.html"><code>render_rma_mv</code></a></li>
+          <li><a href="../render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
+          <li><a href="../abbreviate.html"><code>abbreviate</code></a></li>
+          <li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="../ranef_mv.html"><code>ranef_mv</code></a></li>
+          <li><a href="../weights_mv.html"><code>weights_mv</code></a></li>
+          <li><a href="../residuals_mv.html"><code>residuals_mv</code></a></li>
+          <li><a href="../anova_mv.html"><code>anova_mv</code></a></li>
+          <li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a></li>
+          <li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a></li>
+          <li><a href="../render_fsn.html"><code>render_fsn</code></a></li>
+          <li><a href="../render_regtest.html"><code>render_regtest</code></a></li>
+          <li><a href="../render_ranktest.html"><code>render_ranktest</code></a></li>
+          <li><a href="../render_tes.html"><code>render_tes</code></a></li>
+          <li><a href="../render_hc.html"><code>render_hc</code></a></li>
+          <li><a href="../render_hettest.html"><code>render_hettest</code></a></li>
+          <li><a href="../render_vif.html"><code>render_vif</code></a></li>
+          <li><a href="../render_infl.html"><code>render_infl</code></a></li>
+          <li><a href="../render_bias_result.html"><code>render_bias_result</code></a></li>
+          <li><a href="../render_permutest.html"><code>render_permutest</code></a></li>
+          <li><a href="../render_gosh.html"><code>render_gosh</code></a></li>
+          <li><a href="../render_profile.html"><code>render_profile</code></a></li>
+          <li><a href="../render_selmodel.html"><code>render_selmodel</code></a></li>
+          <li><a href="../format_real.html"><code>format_real</code></a></li>
+          <li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a></li>
+          <li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="../plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="../plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="../points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="../plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="../plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="../qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="../qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="../model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
+        </ul></details></li>
+        <li><details class="ref-group"><summary>Data types</summary><ul>
+          <li><a href="../Escalc-class.html"><code>Escalc</code></a></li>
+          <li><a href="../AttrArray.html"><code>AttrArray</code></a></li>
+          <li><a href="../NamedVector.html"><code>NamedVector</code></a></li>
+          <li><a href="../RDataFrame.html"><code>RDataFrame</code></a></li>
+          <li><a href="../RStrVec.html"><code>RStrVec</code></a></li>
+          <li><a href="../RFactor.html"><code>RFactor</code></a></li>
+          <li><a href="../RMatrix.html"><code>RMatrix</code></a></li>
+          <li><a href="../RFrame.html"><code>RFrame</code></a></li>
+          <li><a href="../Factor.html"><code>Factor</code></a></li>
+          <li><a href="../RArray.html"><code>RArray</code></a></li>
+          <li><a href="../RSparse.html"><code>RSparse</code></a></li>
+          <li><a href="../RList.html"><code>RList</code></a></li>
+          <li><a href="../RmaLs.html"><code>RmaLs</code></a></li>
+          <li><a href="../RmaUni.html"><code>RmaUni</code></a></li>
+          <li><a href="../RmaMv.html"><code>RmaMv</code></a></li>
+          <li><a href="../RmaGlmm.html"><code>RmaGlmm</code></a></li>
+          <li><a href="../ListRma.html"><code>ListRma</code></a></li>
+          <li><a href="../NamedVec.html"><code>NamedVec</code></a></li>
+          <li><a href="../RmaMh.html"><code>RmaMh</code></a></li>
+          <li><a href="../RmaPeto.html"><code>RmaPeto</code></a></li>
+          <li><a href="../Matreg-class.html"><code>Matreg</code></a></li>
+          <li><a href="../EmmGrid.html"><code>EmmGrid</code></a></li>
+          <li><a href="../MetaforWarning.html"><code>MetaforWarning</code></a></li>
+          <li><a href="../DeltaMethod-class.html"><code>DeltaMethod</code></a></li>
+          <li><a href="../RmaCall.html"><code>RmaCall</code></a></li>
+          <li><a href="../SummaryMatreg.html"><code>SummaryMatreg</code></a></li>
+          <li><a href="../ConfintMatreg.html"><code>ConfintMatreg</code></a></li>
+          <li><a href="../PredictMatreg.html"><code>PredictMatreg</code></a></li>
+          <li><a href="../ConfintMvError.html"><code>ConfintMvError</code></a></li>
+          <li><a href="../SelmodelCIError.html"><code>SelmodelCIError</code></a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="transf">
+<h1><code class="docutils literal notranslate"><span class="pre">transf</span></code><a class="headerlink" href="#transf" title="Link to this heading">¶</a></h1>
+<p class="rd-title">Transformation Functions</p><p class="small">R help page <a href="transf.html"><code>transf</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/transf.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>transf.rtoz</code>, <code>transf.ztor</code>, <code>transf.logit</code>, <code>transf.ilogit</code>, <code>transf.probit</code>, <code>transf.iprobit</code>, <code>transf.arcsin</code>, <code>transf.iarcsin</code>, <code>transf.pft</code>, <code>transf.ipft</code>, <code>transf.ipft.hm</code>, <code>transf.isqrt</code>, <code>transf.irft</code>, <code>transf.iirft</code>, <code>transf.ahw</code>, <code>transf.iahw</code>, <code>transf.abt</code>, <code>transf.iabt</code>, <code>transf.r2toz</code>, <code>transf.ztor2</code>, <code>transf.ztor.int</code>, <code>transf.exp.int</code>, <code>transf.ilogit.int</code>, <code>transf.iprobit.int</code>, <code>transf.iarcsin.int</code>, <code>transf.iahw.int</code>, <code>transf.iabt.int</code>, <code>transf.ztor.mode</code>, <code>transf.exp.mode</code>, <code>transf.ilogit.mode</code>, <code>transf.iprobit.mode</code>, <code>transf.iarcsin.mode</code>, <code>transf.iahw.mode</code>, <code>transf.iabt.mode</code>, <code>transf.dtou1</code>, <code>transf.dtou2</code>, <code>transf.dtou3</code>, <code>transf.dtoovl</code>, <code>transf.dtocles</code>, <code>transf.clestod</code>, <code>transf.dtocles.int</code>, <code>transf.dtocliffd</code>, <code>transf.dtobesd</code>, <code>transf.dtomd</code>, <code>transf.dtorpb</code>, <code>transf.dtorbis</code>, <code>transf.rpbtorbis</code>, <code>transf.rtorpb</code>, <code>transf.rtod</code>, <code>transf.rpbtod</code>, <code>transf.lnortord</code>, <code>transf.lnortorr</code>, <code>transf.lnortod.norm</code>, <code>transf.lnortod.logis</code>, <code>transf.dtolnor.norm</code>, <code>transf.dtolnor.logis</code>, <code>transf.lnortortet.pearson</code>, <code>transf.lnortortet.digby</code>.</p><p>Python functions documented here, one entry each (each also has a short reference page with its arguments, example and status against R):</p><table class="ref transf-stubs"><thead><tr><th>Python</th><th>R</th><th>What it does</th><th>Status</th></tr></thead><tbody><tr id="transf_abt"><td><a href="../transf_abt.html"><code>transf_abt</code></a></td><td><code>transf.abt</code></td><td>Bonett transformation of coefficient alpha.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ahw"><td><a href="../transf_ahw.html"><code>transf_ahw</code></a></td><td><code>transf.ahw</code></td><td>Hakstian-Whalen transformation of coefficient alpha.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_arcsin"><td><a href="../transf_arcsin.html"><code>transf_arcsin</code></a></td><td><code>transf.arcsin</code></td><td>Arcsine square root transformation for proportions.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_clestod"><td><a href="../transf_clestod.html"><code>transf_clestod</code></a></td><td><code>transf.clestod</code></td><td>Common language effect size to standardized mean difference.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtobesd"><td><a href="../transf_dtobesd.html"><code>transf_dtobesd</code></a></td><td><code>transf.dtobesd</code></td><td>Standardized mean difference to the binomial effect size display.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtocles"><td><a href="../transf_dtocles.html"><code>transf_dtocles</code></a></td><td><code>transf.dtocles</code></td><td>Standardized mean difference to the common language effect size.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtocles_int"><td><a href="../transf_dtocles_int.html"><code>transf_dtocles_int</code></a></td><td><code>transf.dtocles.int</code></td><td>Integral transformation of standardized mean differences to the common language effect size.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtocliffd"><td><a href="../transf_dtocliffd.html"><code>transf_dtocliffd</code></a></td><td><code>transf.dtocliffd</code></td><td>Standardized mean difference to Cliff&#x27;s delta.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtolnor_logis"><td><a href="../transf_dtolnor_logis.html"><code>transf_dtolnor_logis</code></a></td><td><code>transf.dtolnor.logis</code></td><td>Standardized mean difference to log odds ratio (logistic distributions).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtolnor_norm"><td><a href="../transf_dtolnor_norm.html"><code>transf_dtolnor_norm</code></a></td><td><code>transf.dtolnor.norm</code></td><td>Standardized mean difference to log odds ratio (normal distributions).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtomd"><td><a href="../transf_dtomd.html"><code>transf_dtomd</code></a></td><td><code>transf.dtomd</code></td><td>Standardized mean difference to raw mean difference.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtoovl"><td><a href="../transf_dtoovl.html"><code>transf_dtoovl</code></a></td><td><code>transf.dtoovl</code></td><td>Standardized mean difference to the overlapping coefficient.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtorbis"><td><a href="../transf_dtorbis.html"><code>transf_dtorbis</code></a></td><td><code>transf.dtorbis</code></td><td>Standardized mean difference to biserial correlation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtorpb"><td><a href="../transf_dtorpb.html"><code>transf_dtorpb</code></a></td><td><code>transf.dtorpb</code></td><td>Standardized mean difference to point-biserial correlation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtou1"><td><a href="../transf_dtou1.html"><code>transf_dtou1</code></a></td><td><code>transf.dtou1</code></td><td>Standardized mean difference to Cohen&#x27;s U1 (proportion of non-overlap).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtou2"><td><a href="../transf_dtou2.html"><code>transf_dtou2</code></a></td><td><code>transf.dtou2</code></td><td>Standardized mean difference to Cohen&#x27;s U2.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_dtou3"><td><a href="../transf_dtou3.html"><code>transf_dtou3</code></a></td><td><code>transf.dtou3</code></td><td>Standardized mean difference to Cohen&#x27;s U3.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_exp_int"><td><a href="../transf_exp_int.html"><code>transf_exp_int</code></a></td><td><code>transf.exp.int</code></td><td>Integral back-transformation for the exponential (log) transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_exp_mode"><td><a href="../transf_exp_mode.html"><code>transf_exp_mode</code></a></td><td><code>transf.exp.mode</code></td><td>Mode of a log-normal variable.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iabt"><td><a href="../transf_iabt.html"><code>transf_iabt</code></a></td><td><code>transf.iabt</code></td><td>Inverse of the Bonett transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iabt_int"><td><a href="../transf_iabt_int.html"><code>transf_iabt_int</code></a></td><td><code>transf.iabt.int</code></td><td>Integral back-transformation for the Bonett transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iabt_mode"><td><a href="../transf_iabt_mode.html"><code>transf_iabt_mode</code></a></td><td><code>transf.iabt.mode</code></td><td>Mode of a Bonett-transformed normal variable.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iahw"><td><a href="../transf_iahw.html"><code>transf_iahw</code></a></td><td><code>transf.iahw</code></td><td>Inverse of the Hakstian-Whalen transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iahw_int"><td><a href="../transf_iahw_int.html"><code>transf_iahw_int</code></a></td><td><code>transf.iahw.int</code></td><td>Integral back-transformation for the Hakstian-Whalen transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iahw_mode"><td><a href="../transf_iahw_mode.html"><code>transf_iahw_mode</code></a></td><td><code>transf.iahw.mode</code></td><td>Mode of a Hakstian-Whalen-transformed normal variable.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iarcsin"><td><a href="../transf_iarcsin.html"><code>transf_iarcsin</code></a></td><td><code>transf.iarcsin</code></td><td>Inverse of the arcsine square root transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iarcsin_int"><td><a href="../transf_iarcsin_int.html"><code>transf_iarcsin_int</code></a></td><td><code>transf.iarcsin.int</code></td><td>Integral back-transformation for the inverse arcsine square root transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iarcsin_mode"><td><a href="../transf_iarcsin_mode.html"><code>transf_iarcsin_mode</code></a></td><td><code>transf.iarcsin.mode</code></td><td>Mode of an arcsine-square-root-normal variable.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iirft"><td><a href="../transf_iirft.html"><code>transf_iirft</code></a></td><td><code>transf.iirft</code></td><td>Inverse of the Freeman-Tukey transformation for incidence rates.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ilogit"><td><a href="../transf_ilogit.html"><code>transf_ilogit</code></a></td><td><code>transf.ilogit</code></td><td>Inverse logit transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ilogit_int"><td><a href="../transf_ilogit_int.html"><code>transf_ilogit_int</code></a></td><td><code>transf.ilogit.int</code></td><td>Integral back-transformation for the inverse logit transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ilogit_mode"><td><a href="../transf_ilogit_mode.html"><code>transf_ilogit_mode</code></a></td><td><code>transf.ilogit.mode</code></td><td>Mode of a logit-normal variable.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ipft"><td><a href="../transf_ipft.html"><code>transf_ipft</code></a></td><td><code>transf.ipft</code></td><td>Inverse of the Freeman-Tukey transformation for proportions.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ipft_hm"><td><a href="../transf_ipft_hm.html"><code>transf_ipft_hm</code></a></td><td><code>transf.ipft.hm</code></td><td>Inverse Freeman-Tukey transformation using the harmonic mean sample size.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iprobit"><td><a href="../transf_iprobit.html"><code>transf_iprobit</code></a></td><td><code>transf.iprobit</code></td><td>Inverse probit transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iprobit_int"><td><a href="../transf_iprobit_int.html"><code>transf_iprobit_int</code></a></td><td><code>transf.iprobit.int</code></td><td>Integral back-transformation for the inverse probit transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_iprobit_mode"><td><a href="../transf_iprobit_mode.html"><code>transf_iprobit_mode</code></a></td><td><code>transf.iprobit.mode</code></td><td>Mode of a probit-normal variable.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_irft"><td><a href="../transf_irft.html"><code>transf_irft</code></a></td><td><code>transf.irft</code></td><td>Freeman-Tukey transformation for incidence rates.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_isqrt"><td><a href="../transf_isqrt.html"><code>transf_isqrt</code></a></td><td><code>transf.isqrt</code></td><td>Inverse of the square root transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_lnortod_logis"><td><a href="../transf_lnortod_logis.html"><code>transf_lnortod_logis</code></a></td><td><code>transf.lnortod.logis</code></td><td>Log odds ratio to standardized mean difference (logistic distributions).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_lnortod_norm"><td><a href="../transf_lnortod_norm.html"><code>transf_lnortod_norm</code></a></td><td><code>transf.lnortod.norm</code></td><td>Log odds ratio to standardized mean difference (normal distributions).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_lnortord"><td><a href="../transf_lnortord.html"><code>transf_lnortord</code></a></td><td><code>transf.lnortord</code></td><td>Log odds ratio to risk difference.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_lnortorr"><td><a href="../transf_lnortorr.html"><code>transf_lnortorr</code></a></td><td><code>transf.lnortorr</code></td><td>Log odds ratio to risk ratio.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_lnortortet_digby"><td><a href="../transf_lnortortet_digby.html"><code>transf_lnortortet_digby</code></a></td><td><code>transf.lnortortet.digby</code></td><td>Log odds ratio to tetrachoric correlation (Digby&#x27;s approximation).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_lnortortet_pearson"><td><a href="../transf_lnortortet_pearson.html"><code>transf_lnortortet_pearson</code></a></td><td><code>transf.lnortortet.pearson</code></td><td>Log odds ratio to tetrachoric correlation (Pearson&#x27;s approximation).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_logit"><td><a href="../transf_logit.html"><code>transf_logit</code></a></td><td><code>transf.logit</code></td><td>Logit (log odds) transformation for proportions.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_pft"><td><a href="../transf_pft.html"><code>transf_pft</code></a></td><td><code>transf.pft</code></td><td>Freeman-Tukey (double arcsine) transformation for proportions.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_probit"><td><a href="../transf_probit.html"><code>transf_probit</code></a></td><td><code>transf.probit</code></td><td>Probit transformation for proportions.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_r2toz"><td><a href="../transf_r2toz.html"><code>transf_r2toz</code></a></td><td><code>transf.r2toz</code></td><td>Variance stabilizing transformation for the coefficient of determination.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_rpbtod"><td><a href="../transf_rpbtod.html"><code>transf_rpbtod</code></a></td><td><code>transf.rpbtod</code></td><td>Point-biserial correlation to standardized mean difference.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_rpbtorbis"><td><a href="../transf_rpbtorbis.html"><code>transf_rpbtorbis</code></a></td><td><code>transf.rpbtorbis</code></td><td>Point-biserial correlation to biserial correlation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_rtod"><td><a href="../transf_rtod.html"><code>transf_rtod</code></a></td><td><code>transf.rtod</code></td><td>Pearson correlation to standardized mean difference.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_rtorpb"><td><a href="../transf_rtorpb.html"><code>transf_rtorpb</code></a></td><td><code>transf.rtorpb</code></td><td>Pearson correlation to point-biserial correlation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_rtoz"><td><a href="../transf_rtoz.html"><code>transf_rtoz</code></a></td><td><code>transf.rtoz</code></td><td>Fisher&#x27;s r-to-z transformation for correlation coefficients.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ztor"><td><a href="../transf_ztor.html"><code>transf_ztor</code></a></td><td><code>transf.ztor</code></td><td>Inverse of Fisher&#x27;s r-to-z transformation (z-to-r).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ztor2"><td><a href="../transf_ztor2.html"><code>transf_ztor2</code></a></td><td><code>transf.ztor2</code></td><td>Inverse of the R-squared variance stabilizing transformation.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ztor_int"><td><a href="../transf_ztor_int.html"><code>transf_ztor_int</code></a></td><td><code>transf.ztor.int</code></td><td>Integral back-transformation from Fisher&#x27;s z to r.</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr><tr id="transf_ztor_mode"><td><a href="../transf_ztor_mode.html"><code>transf_ztor_mode</code></a></td><td><code>transf.ztor.mode</code></td><td>Mode of an atanh-normal variable (Fisher&#x27;s z-to-r scale).</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr></tbody></table><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="../predict.html"><code>predict</code></a>: predicted values with confidence and prediction intervals, also for chosen moderator values</li><li><a href="../escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A numpy array (or a number for scalar input) with the transformed values.</p><h4 class="py-notes-h">Examples</h4><p>Back-transforms the pooled log risk ratio of the BCG data with exp and with the integral transformation transf_exp_int.</p></div><section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Functions to carry out various types of transformations that are useful for meta-analyses.</p></section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">transf_rtoz</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_ztor</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_logit</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_ilogit</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_probit</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_iprobit</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_arcsin</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_iarcsin</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_pft</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_ipft</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_ipft_hm</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_isqrt</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_irft</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">ti</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iirft</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">ti</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_ahw</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_iahw</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_abt</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_iabt</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_r2toz</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_ztor2</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_ztor_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_exp_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_ilogit_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iprobit_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iarcsin_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iahw_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iabt_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_ztor_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_exp_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_ilogit_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iprobit_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iarcsin_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iahw_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_iabt_mode</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_dtou1</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtou2</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtou3</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtoovl</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtocles</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_clestod</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtocles_int</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_dtocliffd</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtobesd</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtomd</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_dtorpb</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_dtorbis</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_rpbtorbis</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">pi</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_rtorpb</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">pi</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_rtod</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_rpbtod</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">n1i</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n2i</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_lnortord</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">pc</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_lnortorr</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">pc</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">transf_lnortod_norm</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_lnortod_logis</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtolnor_norm</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_dtolnor_logis</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_lnortortet_pearson</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+<span class="n">transf_lnortortet_digby</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">¶</a></h2>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="xi" data-r="xi"><td><code>xi</code></td><td><code>xi</code></td><td><code>required</code></td><td>vector of values to be transformed (a number, list or numpy array).</td></tr><tr data-args="ni" data-r="ni"><td><code>ni</code></td><td><code>ni</code></td><td><code>None</code></td><td>vector of sample sizes (for transf_pft and transf_ipft).</td></tr><tr data-args="n1i" data-r="n1i"><td><code>n1i</code></td><td><code>n1i</code></td><td><code>None</code></td><td>vector of sample sizes for the first group.</td></tr><tr data-args="n2i" data-r="n2i"><td><code>n2i</code></td><td><code>n2i</code></td><td><code>None</code></td><td>vector of sample sizes for the second group.</td></tr><tr data-args="ti" data-r="ti"><td><code>ti</code></td><td><code>ti</code></td><td><code>None</code></td><td>vector of person-times at risk (for transf_irft and transf_iirft).</td></tr><tr data-args="pc" data-r="pc"><td><code>pc</code></td><td><code>pc</code></td><td><code>None</code></td><td>control group risk (either a single value or a vector).</td></tr><tr data-args="pi" data-r="pi"><td><code>pi</code></td><td><code>pi</code></td><td><code>None</code></td><td>proportion of individuals falling into the first of the two groups that is created by the dichotomization. If not given, 0.5 is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>dict with additional arguments for the transformation function (for example {&quot;tau2&quot;: 0.1, &quot;lower&quot;: -4, &quot;upper&quot;: 4}, or {&quot;ni&quot;: [...]} for transf_ipft_hm). For transf_dtomd a single number (the standard deviation) can be given. See &#x27;Details&#x27;.</td></tr></tbody></table></section>
+<section id="details">
+<h2>Details<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
+<p>The following transformation functions are currently implemented:</p><p>transf_rtoz: Fisher&#x27;s r-to-z transformation for correlation coefficients (same as atanh(x)).</p><p>transf_ztor: inverse of the former (i.e., the z-to-r transformation; same as tanh(x)).</p><p>transf_logit: logit (log odds) transformation for proportions (same as qlogis(x) in R).</p><p>transf_ilogit: inverse of the former (same as plogis(x) in R).</p><p>transf_probit: probit transformation for proportions (the standard normal quantile function).</p><p>transf_iprobit: inverse of the former (the standard normal cumulative distribution function).</p><p>transf_arcsin: arcsine square root transformation for proportions.</p><p>transf_iarcsin: inverse of the former.</p><p>transf_pft: Freeman-Tukey (double arcsine) transformation for proportions. See Freeman and Tukey (1950). The xi argument is used to specify the proportions and the ni argument the corresponding sample sizes.</p><p>transf_ipft: inverse of the former. See Miller (1978).</p><p>transf_ipft_hm: inverse of the former, using the harmonic mean of the sample sizes for the back-transformation. See Miller (1978). The sample sizes are specified via the targs argument (the element should be called ni).</p><p>transf_isqrt: inverse of the square root transformation (i.e., function to square a number).</p><p>transf_irft: Freeman-Tukey transformation for incidence rates. See Freeman and Tukey (1950). The xi argument is used to specify the incidence rates and the ti argument the corresponding person-times at risk.</p><p>transf_iirft: inverse of the former.</p><p>transf_ahw: transformation of coefficient alpha as suggested by Hakstian and Whalen (1976), except that $1-(1-\alpha)^{1/3}$ is used (so that the transformed values are a monotonically increasing function of the α values).</p><p>transf_iahw: inverse of the former.</p><p>transf_abt: transformation of coefficient alpha as suggested by Bonett (2002), except that $-\log(1-\alpha)$ is used (so that the transformed values are a monotonically increasing function of the α values).</p><p>transf_iabt: inverse of the former.</p><p>transf_r2toz: variance stabilizing transformation for the coefficient of determination, given by $z_i = \frac{1}{2} \log\left(\frac{1+\sqrt{R_i^2}}{1-\sqrt{R_i^2}}\right)$ (see Olkin &amp; Finn, 1995, but with the additional 1/2 factor for consistency with the usual r-to-z transformation).</p><p>transf_ztor2: inverse of the former.</p><p>transf_ztor_int: integral transformation function for the z-to-r transformation. See &#x27;Note&#x27;.</p><p>transf_exp_int: integral transformation function for the exponential transformation. See &#x27;Note&#x27;.</p><p>transf_ilogit_int: integral transformation function for the inverse logit transformation. See &#x27;Note&#x27;.</p><p>transf_iprobit_int: integral transformation function for the inverse probit transformation. See &#x27;Note&#x27;.</p><p>transf_iarcsin_int: integral transformation function for the inverse arcsine square root transformation. See &#x27;Note&#x27;.</p><p>transf_iahw_int: integral transformation function for the transf_iahw transformation. See &#x27;Note&#x27;.</p><p>transf_iabt_int: integral transformation function for the transf_iabt transformation. See &#x27;Note&#x27;.</p><p>transf_ztor_mode: function to determine the mode of an atanh-normal variable.</p><p>transf_exp_mode: function to determine the mode of a log-normal variable.</p><p>transf_ilogit_mode: function to determine the mode of a logit-normal variable.</p><p>transf_iprobit_mode: function to determine the mode of a probit-normal variable.</p><p>transf_iarcsin_mode: function to determine the mode of an arcsine-square-root-normal variable.</p><p>transf_iahw_mode: function to determine the mode of a transf_ahw-normal variable.</p><p>transf_iabt_mode: function to determine the mode of a transf_abt-normal variable.</p><p>transf_dtou1: transformation of standardized mean differences to Cohen&#x27;s U₁ values (Cohen, 1988). Under the assumption that the data for those in the first (say, treated) and second (say, control) group are normally distributed with equal variances but potentially different means, Cohen&#x27;s U₁ indicates the proportion of non-overlap between the two distributions (i.e., when d = 0, then U₁ is equal to 0, which goes to 1 as d increases).</p><p>transf_dtou2: transformation of standardized mean differences to Cohen&#x27;s U₂ values (Cohen, 1988). Under the same assumptions as above, Cohen&#x27;s U₂ indicates the proportion in the first group that exceeds the same proportion in the second group (i.e., when d = 0, then U₂ is equal to 0.5, which goes to 1 as d increases).</p><p>transf_dtou3: transformation of standardized mean differences to Cohen&#x27;s U₃ values (Cohen, 1988). Under the same assumptions as above, Cohen&#x27;s U₃ indicates the proportion of individuals in the first group that have a higher value than the mean of those in the second group (i.e., when d = 0, then U₃ is equal to 0.5, which goes to 1 as d increases).</p><p>transf_dtoovl: transformation of standardized mean differences to overlapping coefficient values under the same assumptions as above (Inman &amp; Bradley, 1989). Note that 1 - U₁ is not the same as the overlapping coefficient (see Grice &amp; Barrett, 2014).</p><p>transf_dtocles: transformation of standardized mean differences to common language effect size (CLES) values (McGraw &amp; Wong, 1992) (also called the probability of superiority). A CLES value indicates the probability that a randomly sampled individual from the first group has a higher value than a randomly sampled individual from the second group (i.e., when d = 0, then the CLES is equal to 0.5, which goes to 1 as d increases).</p><p>transf_clestod: inverse of the former.</p><p>transf_dtocles_int: integral transformation function for the transf_dtocles transformation. See &#x27;Note&#x27;.</p><p>transf_dtocliffd: transformation of standardized mean differences to Cliff&#x27;s delta values.</p><p>transf_dtobesd: transformation of standardized mean differences to binomial effect size display values (Rosenthal &amp; Rubin, 1982). Note that the function only provides the proportion of individuals in the first group scoring above the median (of the scores of the two groups combined). The proportion of individuals in the second group scoring above the median is simply one minus this value.</p><p>transf_dtomd: transformation of standardized mean differences to mean differences given a known standard deviation (which needs to be specified via the targs argument). For example: transf_dtomd(0.5, targs=15).</p><p>transf_dtorpb: transformation of standardized mean differences to point-biserial correlations. Arguments n1i and n2i denote the number of individuals in the first and second group, respectively. If n1i and n2i are not specified, the function assumes n1i = n2i and uses the approximate formula $r_{pb} = \frac{d}{\sqrt{d^2 + 4}}$. If n1i and n2i are specified, the function uses the exact transformation formula $r_{pb} = \frac{d}{\sqrt{d^2 + h}}$, where $h = \frac{m}{n_1} + \frac{m}{n_2}$ and $m = n_1 + n_2 - 2$ (Jacobs &amp; Viechtbauer, 2017).</p><p>transf_dtorbis: transformation of standardized mean differences to biserial correlations. Like transf_dtorpb, but the point-biserial correlations are then transformed to biserial correlations with $r_{bis} = \frac{\sqrt{p(1-p)}}{f(z_p)} r_{pb}$, where $p = \frac{n_1}{n_1+n_2}$ and $f(z_p)$ denotes the density of the standard normal distribution at value $z_p$, which is the point for which $P(Z &gt; z_p) = p$, with Z denoting a random variable following a standard normal distribution (Jacobs &amp; Viechtbauer, 2017).</p><p>transf_rpbtorbis: transformation of point-biserial correlations to biserial correlations. Argument pi denotes the proportion of individuals falling into the first of the two groups that is created by the dichotomization (hence, 1 - pi falls into the second group). If pi is not specified, the function assumes pi = 0.5, which corresponds to dichotomization at the median. The transformation is carried out as described for transf_dtorbis.</p><p>transf_rtorpb: transformation of Pearson product-moment correlations to the corresponding point-biserial correlations, when one of the two variables is dichotomized. Argument pi can be used to denote the proportion of individuals falling into the first of the two groups that is created by the dichotomization (hence, 1 - pi falls into the second group). If pi is not specified, the function assumes pi = 0.5, which corresponds to dichotomization at the median. This function is simply the inverse of transf_rpbtorbis.</p><p>transf_rtod: transformation of Pearson product-moment correlations to the corresponding standardized mean differences, when one of the two variables is dichotomized. Arguments n1i and n2i can be used to denote the number of individuals in the first and second group created by the dichotomization. If n1i and n2i are not specified, the function assumes n1i = n2i. This function is simply the inverse of transf_dtorbis.</p><p>transf_rpbtod: transformation of point-biserial correlations to standardized mean differences. This is simply the inverse of transf_dtorpb.</p><p>transf_lnortord: transformation of log odds ratios to risk differences, assuming a particular value for the control group risk (which needs to be specified via the pc argument).</p><p>transf_lnortorr: transformation of log odds ratios to risk ratios, assuming a particular value for the control group risk (which needs to be specified via the pc argument). Note that this function transforms to risk ratios, not log risk ratios.</p><p>transf_lnortod_norm: transformation of log odds ratios to standardized mean differences (assuming normal distributions) (Cox &amp; Snell, 1989).</p><p>transf_lnortod_logis: transformation of log odds ratios to standardized mean differences (assuming logistic distributions) (Chinn, 2000).</p><p>transf_dtolnor_norm: transformation of standardized mean differences to log odds ratios (assuming normal distributions) (Cox &amp; Snell, 1989).</p><p>transf_dtolnor_logis: transformation of standardized mean differences to log odds ratios (assuming logistic distributions) (Chinn, 2000).</p><p>transf_lnortortet_pearson: transformation of log odds ratios to tetrachoric correlations as suggested by Pearson (1900).</p><p>transf_lnortortet_digby: transformation of log odds ratios to tetrachoric correlations as suggested by Digby (1983).</p></section>
+<section id="value">
+<h2>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h2>
+<p>A vector with the transformed values.</p></section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
+<p>The integral transformation method (Igelmann et al., in press) for a transformation function h(z) is given by $\int_{\text{lower}}^{\text{upper}} h(z) f(z) \, dz$ using the limits targs[&quot;lower&quot;] and targs[&quot;upper&quot;], where f(z) is the density of a normal distribution with mean equal to xi and variance equal to targs[&quot;tau2&quot;]. By default, lower and upper are set to reasonable values and, if possible, tau2 is extracted from the model object in functions where such transformation functions are typically applied (e.g., predict). An example is provided in the example script.</p></section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="refs"><li>Bonett, D. G. (2002). Sample size requirements for testing and estimating coefficient alpha. Journal of Educational and Behavioral Statistics, 27(4), 335–340. <a href="https://doi.org/10.3102/10769986027004335">https://doi.org/10.3102/10769986027004335</a></li><li>Chinn, S. (2000). A simple method for converting an odds ratio to effect size for use in meta-analysis. Statistics in Medicine, 19(22), 3127–3131. <a href="https://doi.org/10.1002/1097-0258(20001130)19:22&lt;3127::aid-sim784&gt;3.0.co;2-m">https://doi.org/10.1002/1097-0258(20001130)19:22&lt;3127::aid-sim784&gt;3.0.co;2-m</a></li><li>Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.</li><li>Cox, D. R., &amp; Snell, E. J. (1989). Analysis of binary data (2nd ed.). London: Chapman &amp; Hall.</li><li>Digby, P. G. N. (1983). Approximating the tetrachoric correlation coefficient. Biometrics, 39(3), 753–757. <a href="https://doi.org/10.2307/2531104">https://doi.org/10.2307/2531104</a></li><li>Fisher, R. A. (1921). On the &quot;probable error&quot; of a coefficient of correlation deduced from a small sample. Metron, 1, 1–32. <a href="https://hdl.handle.net/2440/15169">https://hdl.handle.net/2440/15169</a></li><li>Freeman, M. F., &amp; Tukey, J. W. (1950). Transformations related to the angular and the square root. Annals of Mathematical Statistics, 21(4), 607–611. <a href="https://doi.org/10.1214/aoms/1177729756">https://doi.org/10.1214/aoms/1177729756</a></li><li>Grice, J. W., &amp; Barrett, P. T. (2014). A note on Cohen&#x27;s overlapping proportions of normal distributions. Psychological Reports, 115(3), 741–747. <a href="https://doi.org/10.2466/03.pr0.115c29z4">https://doi.org/10.2466/03.pr0.115c29z4</a></li><li>Hakstian, A. R., &amp; Whalen, T. E. (1976). A k-sample significance test for independent alpha coefficients. Psychometrika, 41(2), 219–231. <a href="https://doi.org/10.1007/BF02291840">https://doi.org/10.1007/BF02291840</a></li><li>Igelmann, J.-B., Pauly, M., &amp; Viechtbauer, W. (in press). Back-transformations in random-effects meta-analysis – Impact and interpretation. Research Synthesis Methods. <a href="https://doi.org/10.1017/rsm.2026.10096">https://doi.org/10.1017/rsm.2026.10096</a></li><li>Inman, H. F., &amp; Bradley Jr, E. L. (1989). The overlapping coefficient as a measure of agreement between probability distributions and point estimation of the overlap of two normal densities. Communications in Statistics, Theory and Methods, 18(10), 3851–3874. <a href="https://doi.org/10.1080/03610928908830127">https://doi.org/10.1080/03610928908830127</a></li><li>Jacobs, P., &amp; Viechtbauer, W. (2017). Estimation of the biserial correlation and its sampling variance for use in meta-analysis. Research Synthesis Methods, 8(2), 161–180. <a href="https://doi.org/10.1002/jrsm.1218">https://doi.org/10.1002/jrsm.1218</a></li><li>McGraw, K. O., &amp; Wong, S. P. (1992). A common language effect size statistic. Psychological Bulletin, 111(2), 361–365. <a href="https://doi.org/10.1037/0033-2909.111.2.361">https://doi.org/10.1037/0033-2909.111.2.361</a></li><li>Miller, J. J. (1978). The inverse of the Freeman-Tukey double arcsine transformation. American Statistician, 32(4), 138. <a href="https://doi.org/10.1080/00031305.1978.10479283">https://doi.org/10.1080/00031305.1978.10479283</a></li><li>Olkin, I., &amp; Finn, J. D. (1995). Correlations redux. Psychological Bulletin, 118(1), 155–164. <a href="https://doi.org/10.1037/0033-2909.118.1.155">https://doi.org/10.1037/0033-2909.118.1.155</a></li><li>Pearson, K. (1900). Mathematical contributions to the theory of evolution. VII. On the correlation of characters not quantitatively measurable. Philosophical Transactions of the Royal Society of London, Series A, 195, 1–47. <a href="https://doi.org/10.1098/rsta.1900.0022">https://doi.org/10.1098/rsta.1900.0022</a></li><li>Rosenthal, R., &amp; Rubin, D. B. (1982). A simple, general purpose display of magnitude of experimental effect. Journal of Educational Psychology, 74(2), 166–169. <a href="https://doi.org/10.1037/0022-0663.74.2.166">https://doi.org/10.1037/0022-0663.74.2.166</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul></section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p class="small">R's examples translated to Python (from <code>examples/rd/transf.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">predict</span><span class="p">,</span> <span class="n">transf_exp_int</span>
+
+<span class="c1">### calculate log risk ratios and corresponding sampling variances</span>
+<span class="n">dat_bcg</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_bcg</span><span class="p">)</span>
+<span class="c1">### fit random-effects model</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1">### average risk ratio with 95% CI (but technically, this provides an</span>
+<span class="c1">### estimate of the median risk ratio, not the mean risk ratio!)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>
+
+<span class="c1">### average risk ratio with 95% CI using the integral transformation</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_exp_int</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="p">{</span><span class="s2">"tau2"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">tau2</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">:</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}))</span>
+<span class="c1">### this also works</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_exp_int</span><span class="p">,</span> <span class="n">targs</span><span class="o">=</span><span class="p">{</span><span class="s2">"tau2"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">tau2</span><span class="p">}))</span>
+<span class="c1">### this as well</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_exp_int</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4894 0.3441 0.6962 0.1546 1.5490 
+
+
+   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 
+
+
+   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 
+
+
+   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142
+</pre></div>
+</div>
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/transf.html#examples">the examples of the R help page <code>transf</code></a>.</p></section>
+</section>
+
+
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">transf</span></code></a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+<li><a class="reference internal" href="#arguments">Arguments</a></li>
+<li><a class="reference internal" href="#details">Details</a></li>
+<li><a class="reference internal" href="#value">Value</a></li>
+<li><a class="reference internal" href="#note">Note</a></li>
+<li><a class="reference internal" href="#author">Author</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing the Mantel-Haenszel method across programs - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/comp-mh-different-software.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="comparing-the-mantel-haenszel-method-across-programs">
+<h1>Comparing the Mantel-Haenszel method across programs<a class="headerlink" href="#comparing-the-mantel-haenszel-method-across-programs" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Comparing the Mantel-Haenszel method across programs</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:comp_mh_different_software">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 75 values, largest difference 5.0e-14. <a class="reference internal" href="../r-check/notes/comp-mh-different-software.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>The Mantel-Haenszel (MH) method pools 2 x 2 tables from several studies without estimating a between-study variance, and it keeps working when some tables contain zero cells. Because the point estimate is a ratio of simple sums over studies, it is easy to reproduce in any program. Differences between programs therefore usually come from three choices rather than from the method itself: which variance formula is used for the standard error, whether and where a continuity correction (the “1/2”) is added, and whether studies with no events in either arm are kept.</p>
+<p>The data are the 18 trials of the data set <code class="docutils literal notranslate"><span class="pre">dat.nielweise2007</span></code> from the metadat collection (events <code class="docutils literal notranslate"><span class="pre">ai</span></code> and <code class="docutils literal notranslate"><span class="pre">ci</span></code>, group sizes <code class="docutils literal notranslate"><span class="pre">n1i</span></code> and <code class="docutils literal notranslate"><span class="pre">n2i</span></code>).
+Six trials have a zero cell and one trial has no events in either arm, so the choices above matter here (the odds ratio moves from 0.299 to between 0.317 and 0.360 when 1/2 is added inside the sums). The data rows are not printed on this page.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load the data set and compute the non-event counts <code class="docutils literal notranslate"><span class="pre">bi</span></code> and <code class="docutils literal notranslate"><span class="pre">di</span></code>.</p></li>
+<li><p>Fit the MH model for the odds ratio, the risk ratio and the risk difference.</p></li>
+<li><p>Refit the odds ratio model with scalar settings (which move only Q) and with length-two settings that put the 1/2 inside the sums (which move the estimate).</p></li>
+<li><p>Compute the same pooled estimates and standard errors by hand from the sums over studies.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mantel-Haenszel pooling: rma_mh against a hand calculation (18 trials, treatment versus control, binary outcome)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.nielweise2007"</span><span class="p">)</span>                  <span class="c1"># columns: ai, n1i, ci, n2i, ...</span>
+<span class="n">ai</span><span class="p">,</span> <span class="n">n1i</span><span class="p">,</span> <span class="n">ci</span><span class="p">,</span> <span class="n">n2i</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"n1i"</span><span class="p">,</span> <span class="s2">"ci"</span><span class="p">,</span> <span class="s2">"n2i"</span><span class="p">))</span>
+<span class="n">bi</span><span class="p">,</span> <span class="n">di</span> <span class="o">=</span> <span class="n">n1i</span> <span class="o">-</span> <span class="n">ai</span><span class="p">,</span> <span class="n">n2i</span> <span class="o">-</span> <span class="n">ci</span>                              <span class="c1"># non-events in the two arms</span>
+
+<span class="c1"># Built-in Mantel-Haenszel fits for the three common measures</span>
+<span class="n">fit_or</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">)</span>
+<span class="n">fit_rr</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">)</span>
+<span class="n">fit_rd</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"RD"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit_or</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">fit_or</span><span class="o">.</span><span class="n">se</span><span class="p">,</span> <span class="n">fit_or</span><span class="o">.</span><span class="n">QE</span><span class="p">)</span>
+
+<span class="c1"># Scalar settings change only the study-level effect sizes and sampling variances, so they move Q but not the pooled estimate</span>
+<span class="n">fit_or_all</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+<span class="n">fit_or_none</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">add</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fit_or_keep</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">drop00</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># A list of length two sends the second element to the Mantel-Haenszel sums themselves</span>
+<span class="c1"># (first element: study-level effects and Q). Vary where the 1/2 goes in the sums and whether double-zero studies are kept there.</span>
+<span class="n">sums_grid</span> <span class="o">=</span> <span class="p">[(</span><span class="n">to2</span><span class="p">,</span> <span class="n">keep2</span><span class="p">)</span> <span class="k">for</span> <span class="n">keep2</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">to2</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"only0"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)]</span>
+<span class="n">sums_name</span> <span class="o">=</span> <span class="p">[</span><span class="n">to2</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"_keep"</span> <span class="k">if</span> <span class="n">keep2</span> <span class="k">else</span> <span class="s2">"_drop"</span><span class="p">)</span> <span class="k">for</span> <span class="n">to2</span><span class="p">,</span> <span class="n">keep2</span> <span class="ow">in</span> <span class="n">sums_grid</span><span class="p">]</span>
+<span class="n">fits_sums</span> <span class="o">=</span> <span class="p">{</span><span class="n">nm</span><span class="p">:</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="n">di</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span>
+                           <span class="n">add</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="n">to</span><span class="o">=</span><span class="p">[</span><span class="s2">"only0"</span><span class="p">,</span> <span class="n">to2</span><span class="p">],</span> <span class="n">drop00</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="ow">not</span> <span class="n">keep2</span><span class="p">])</span>
+             <span class="k">for</span> <span class="n">nm</span><span class="p">,</span> <span class="p">(</span><span class="n">to2</span><span class="p">,</span> <span class="n">keep2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sums_name</span><span class="p">,</span> <span class="n">sums_grid</span><span class="p">)}</span>
+<span class="k">for</span> <span class="n">nm</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fits_sums</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">nm</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">beta</span><span class="p">)[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">se</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">f</span><span class="o">.</span><span class="n">QE</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+
+<span class="c1"># The same estimates by hand from the sums over studies (Mantel-Haenszel point estimate;</span>
+<span class="c1"># Robins-Breslow-Greenland variance for OR and RR, Sato's variance for RD)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mh_hand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">measure</span><span class="p">):</span>
+    <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n1</span> <span class="o">+</span> <span class="n">n2</span>
+    <span class="k">if</span> <span class="n">measure</span> <span class="o">==</span> <span class="s2">"OR"</span><span class="p">:</span>
+        <span class="n">Ri</span><span class="p">,</span> <span class="n">Si</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="n">b</span> <span class="o">*</span> <span class="n">c</span> <span class="o">/</span> <span class="n">n</span>
+        <span class="n">R</span><span class="p">,</span> <span class="n">S</span> <span class="o">=</span> <span class="n">Ri</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">Si</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">P</span><span class="p">,</span> <span class="n">Q</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">d</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">*</span> <span class="n">Ri</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">R</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">P</span> <span class="o">*</span> <span class="n">Si</span> <span class="o">+</span> <span class="n">Q</span> <span class="o">*</span> <span class="n">Ri</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">R</span> <span class="o">*</span> <span class="n">S</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">Q</span> <span class="o">*</span> <span class="n">Si</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">S</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">est</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">R</span> <span class="o">/</span> <span class="n">S</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">measure</span> <span class="o">==</span> <span class="s2">"RR"</span><span class="p">:</span>
+        <span class="n">R</span><span class="p">,</span> <span class="n">S</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">n2</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">n1</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="p">((</span><span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">R</span> <span class="o">*</span> <span class="n">S</span><span class="p">)</span>
+        <span class="n">est</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">R</span> <span class="o">/</span> <span class="n">S</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">est</span> <span class="o">=</span> <span class="p">((</span><span class="n">a</span> <span class="o">*</span> <span class="n">n2</span> <span class="o">-</span> <span class="n">c</span> <span class="o">*</span> <span class="n">n1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">w</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">-</span> <span class="n">n2</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">a</span> <span class="o">+</span> <span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span> <span class="o">*</span> <span class="p">(</span><span class="n">n2</span> <span class="o">-</span> <span class="n">n1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="n">n2</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="n">n1</span> <span class="o">-</span> <span class="n">a</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">est</span> <span class="o">*</span> <span class="n">P</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">Q</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">/</span> <span class="n">w</span><span class="o">**</span><span class="mi">2</span>
+    <span class="k">return</span> <span class="n">est</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+<span class="n">hand_or</span> <span class="o">=</span> <span class="n">mh_hand</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="p">,</span> <span class="s2">"OR"</span><span class="p">)</span>
+<span class="n">hand_rr</span> <span class="o">=</span> <span class="n">mh_hand</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="p">,</span> <span class="s2">"RR"</span><span class="p">)</span>
+<span class="n">hand_rd</span> <span class="o">=</span> <span class="n">mh_hand</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="p">,</span> <span class="n">di</span><span class="p">,</span> <span class="s2">"RD"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hand_or</span><span class="p">,</span> <span class="n">hand_rr</span><span class="p">,</span> <span class="n">hand_rd</span><span class="p">)</span>
+
+<span class="c1"># Cochran-Mantel-Haenszel test and Tarone's test (odds ratio fit)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit_or</span><span class="o">.</span><span class="n">CO</span><span class="p">,</span> <span class="n">fit_or</span><span class="o">.</span><span class="n">COp</span><span class="p">,</span> <span class="n">fit_or</span><span class="o">.</span><span class="n">TA</span><span class="p">,</span> <span class="n">fit_or</span><span class="o">.</span><span class="n">TAp</span><span class="p">)</span>
+
+<span class="c1"># The same sums by hand after adding 1/2 to the cells ourselves: to2 is "none", "only0" (any zero cell) or "all"</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">hand_sums</span><span class="p">(</span><span class="n">to2</span><span class="p">,</span> <span class="n">keep2</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">ai</span><span class="p">,</span> <span class="n">bi</span><span class="p">,</span> <span class="n">ci</span><span class="p">,</span> <span class="n">di</span>
+    <span class="n">dbl</span> <span class="o">=</span> <span class="p">((</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span> <span class="o">|</span> <span class="p">((</span><span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">keep2</span> <span class="k">else</span> <span class="o">~</span><span class="n">dbl</span>     <span class="c1"># the double-zero test uses the uncorrected counts</span>
+    <span class="n">zero</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">inc</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">{</span><span class="s2">"none"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)),</span> <span class="s2">"only0"</span><span class="p">:</span> <span class="n">zero</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="s2">"all"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">))}[</span><span class="n">to2</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">mh_hand</span><span class="p">((</span><span class="n">a</span> <span class="o">+</span> <span class="n">inc</span><span class="p">)[</span><span class="n">keep</span><span class="p">],</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">inc</span><span class="p">)[</span><span class="n">keep</span><span class="p">],</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="n">inc</span><span class="p">)[</span><span class="n">keep</span><span class="p">],</span> <span class="p">(</span><span class="n">d</span> <span class="o">+</span> <span class="n">inc</span><span class="p">)[</span><span class="n">keep</span><span class="p">],</span> <span class="s2">"OR"</span><span class="p">)</span>
+
+<span class="n">hand_grid</span> <span class="o">=</span> <span class="p">{</span><span class="n">nm</span><span class="p">:</span> <span class="n">hand_sums</span><span class="p">(</span><span class="n">to2</span><span class="p">,</span> <span class="n">keep2</span><span class="p">)</span> <span class="k">for</span> <span class="n">nm</span><span class="p">,</span> <span class="p">(</span><span class="n">to2</span><span class="p">,</span> <span class="n">keep2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sums_name</span><span class="p">,</span> <span class="n">sums_grid</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hand_grid</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[-1.20870483] 0.22244542134160086 16.863657291123364
+none_drop 0.29858374499983914 0.22244542134160086 16.863657291123364 17
+only0_drop 0.3170875925943492 0.21443043583612878 16.406397980499875 17
+all_drop 0.35655919490146104 0.199135390719277 15.887211916433035 17
+none_keep 0.29858374499983914 0.22244542134160086 16.863657291123364 18
+only0_keep 0.32048579239346686 0.21293318524090699 16.33885202836967 18
+all_keep 0.35953366248991764 0.19797585657000805 15.86914892638598 18
+(np.float64(-1.2087048327337666), np.float64(0.2224454213416008)) (np.float64(-1.1777719441845285), np.float64(0.21816794389561894)) (np.float64(-0.0242621874447245), np.float64(0.004224309156665365))
+32.35445932648121 1.2846206826038351e-08 25.67948893450905 0.058708173247758254
+{'none_drop': (np.float64(-1.2087048327337666), np.float64(0.2224454213416008)), 'only0_drop': (np.float64(-1.1485772259411273), np.float64(0.21443043583612872)), 'all_drop': (np.float64(-1.031255008307287), np.float64(0.19913539071927702)), 'none_keep': (np.float64(-1.2087048327337666), np.float64(0.2224454213416008)), 'only0_keep': (np.float64(-1.1379173331095576), np.float64(0.21293318524090696)), 'all_keep': (np.float64(-1.0229474692369205), np.float64(0.19797585657000805))}
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>For the odds ratio the pooled estimate is 0.299 (95% interval 0.193 to 0.462), so the odds of an event are roughly 70 percent lower in the treatment arm.</p>
+<section id="odds-ratio-default-settings-log-scale">
+<h3>Odds ratio, default settings (log scale)<a class="headerlink" href="#odds-ratio-default-settings-log-scale" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Odds ratio, default settings (log scale)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Estimate</p></td>
+<td><p>-1.2087</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.222445</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>-5.43371</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>5.5193e-08</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>-1.64469</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>-0.77272</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic</p></td>
+<td><p>16.8637</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of Q</p></td>
+<td><p>0.394472</p></td>
+</tr>
+<tr class="row-even"><td><p>Cochran-Mantel-Haenszel chi-square</p></td>
+<td><p>32.3545</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tarone chi-square</p></td>
+<td><p>25.6795</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risk-ratio-default-settings-log-scale">
+<h3>Risk ratio, default settings (log scale)<a class="headerlink" href="#risk-ratio-default-settings-log-scale" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Risk ratio, default settings (log scale)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Estimate</p></td>
+<td><p>-1.17777</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.218168</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>-5.39846</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>6.72136e-08</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>-1.60537</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>-0.750171</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic</p></td>
+<td><p>16.3881</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of Q</p></td>
+<td><p>0.426215</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="risk-difference-default-settings">
+<h3>Risk difference, default settings<a class="headerlink" href="#risk-difference-default-settings" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Risk difference, default settings</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Estimate</p></td>
+<td><p>-0.0242622</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.00422431</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>-5.74347</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>9.27565e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>-0.0325417</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>-0.0159827</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic</p></td>
+<td><p>56.2514</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value of Q</p></td>
+<td><p>2.21151e-06</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-the-continuity-correction-and-the-double-zero-rule-change">
+<h3>What the continuity correction and the double-zero rule change<a class="headerlink" href="#what-the-continuity-correction-and-the-double-zero-rule-change" title="Link to this heading">¶</a></h3>
+<p>There are two places where a program can add 1/2 to the cells, and they have different consequences. In <code class="docutils literal notranslate"><span class="pre">rma.mh</span></code>, a single value of <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code> or <code class="docutils literal notranslate"><span class="pre">drop00</span></code>
+(the scalar form) acts only on the study-level effect sizes and sampling variances, which feed the Q statistic. The pooled MH estimate is built from the raw counts, because a
+study with a zero cell still adds a valid term to both sums and a study with no events in either arm adds zero to both. So under the scalar settings the pooled estimate cannot change
+(first table below) and only Q moves (second table).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Odds ratio, other settings: Q statistic</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default (1/2 added where a cell is zero, double-zero studies dropped)</p></td>
+<td><p>16.8637</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 added to every study (to = all)</p></td>
+<td><p>18.701</p></td>
+</tr>
+<tr class="row-even"><td><p>No correction (add = 0)</p></td>
+<td><p>14.2992</p></td>
+</tr>
+<tr class="row-odd"><td><p>Double-zero studies kept (drop00 = FALSE)</p></td>
+<td><p>17.1607</p></td>
+</tr>
+</tbody>
+</table>
+<p>The second place is inside the MH sums. Giving <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code> and <code class="docutils literal notranslate"><span class="pre">drop00</span></code> as vectors of length two sends the second element to the sums themselves (the first stays with the study-level effects).
+This is the version that matters when you compare with a program that corrects the cells before pooling, and it does change the pooled odds ratio. Here the odds ratio is
+0.2986 with no correction in the sums, 0.3171 with 1/2 added to studies with a zero cell (double-zero studies dropped, k = 17),
+and 0.3566 with 1/2 added to every study. The standard error falls from 0.2224 to 0.2144 and 0.1991 along the same sequence.
+Keeping the double-zero study makes no difference without a correction (it adds 0 to both sums), but it does once 1/2 is added, as the rows with double-zero studies kept show.
+Q and the Cochran-Mantel-Haenszel statistic move with the correction as well.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Correction inside the MH sums: Cochran-Mantel-Haenszel chi-square</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>no 1/2 in the sums; double-zero studies dropped (k = 17)</p></td>
+<td><p>32.3545</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 in the sums for studies with a zero cell; double-zero studies dropped (k = 17)</p></td>
+<td><p>31.0544</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 in the sums for every study; double-zero studies dropped (k = 17)</p></td>
+<td><p>28.4406</p></td>
+</tr>
+<tr class="row-odd"><td><p>no 1/2 in the sums; double-zero studies kept (k = 18)</p></td>
+<td><p>32.3545</p></td>
+</tr>
+<tr class="row-even"><td><p>1/2 in the sums for studies with a zero cell; double-zero studies kept (k = 18)</p></td>
+<td><p>30.8447</p></td>
+</tr>
+<tr class="row-odd"><td><p>1/2 in the sums for every study; double-zero studies kept (k = 18)</p></td>
+<td><p>28.2704</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-same-numbers-by-hand">
+<h3>The same numbers by hand<a class="headerlink" href="#the-same-numbers-by-hand" title="Link to this heading">¶</a></h3>
+<p>The point estimates are ratios of sums over studies. With cell counts a, b (treated events, non-events) and c, d (control), group sizes n1 = a + b and n2 = c + d, and
+n = n1 + n2, the odds ratio is the sum of a d / n divided by the sum of b c / n; the risk ratio is the sum of a n2 / n divided by the sum of c n1 / n; the risk difference is the sum of (a n2 - c n1) / n divided by the sum of n1 n2 / n.
+The standard errors use the Robins-Breslow-Greenland variance for the two log ratios and the Sato variance for the risk difference. The code above implements all three in a few lines per measure.</p>
+<p>The same function also reproduces every correction-inside-the-sums fit: add 1/2 to the chosen cells yourself, drop the double-zero studies if wanted, and apply the sums to the corrected counts.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>If a program reports the same pooled odds ratio to several decimals but a different standard error, it is almost certainly using another variance formula; if the standard error also matches, look at the heterogeneity statistics. If the program adds it to the study-level effect sizes only, the pooled MH estimate stays at the raw-count value and only Q and the study-level display change. If it adds it to the cells before the sums are formed, the pooled estimate itself moves (here from 0.2986 to 0.3171 for studies with a zero cell with double-zero studies dropped, and to 0.3566 for every study). Match the setting before comparing numbers; <code class="docutils literal notranslate"><span class="pre">rma.mh</span></code> can reproduce either with length-two <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code> and <code class="docutils literal notranslate"><span class="pre">drop00</span></code>. Whether a particular external program does one or the other was not checked here. A study with no events in either arm carries no information about the odds ratio or the risk ratio in the MH sums, but it does carry weight in the risk difference.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Nothing needed for this page is missing in Python: <code class="docutils literal notranslate"><span class="pre">rma_mh</span></code> supports the three measures and the options used above. Output from Stata, RevMan or other R packages is not reproduced here, because those programs were not run.</p>
+</section>
+<section id="source">
+<h2>Source<a class="headerlink" href="#source" title="Link to this heading">¶</a></h2>
+<p>Inspired by the page “Comparison of the Mantel-Haenszel method in different software” on the <code>metafor</code> project website (https://www.metafor-project.org/doku.php/tips:comp_mh_different_software); see the original for the R version. This page is written independently, with its own text, code and analysis.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="convergence-problems-rma.html"><span class="pn-label">previous</span><span class="pn-title">Convergence problems with the rma() function</span></a><a class="pn-next" href="diff-omnibus-vs-individual-tests.html"><span class="pn-label">next</span><span class="pn-title">Why the omnibus test and the tests of single coefficients can disagree</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Comparing the Mantel-Haenszel method across programs</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#odds-ratio-default-settings-log-scale">Odds ratio, default settings (log scale)</a></li>
+<li><a class="reference internal" href="#risk-ratio-default-settings-log-scale">Risk ratio, default settings (log scale)</a></li>
+<li><a class="reference internal" href="#risk-difference-default-settings">Risk difference, default settings</a></li>
+<li><a class="reference internal" href="#what-the-continuity-correction-and-the-double-zero-rule-change">What the continuity correction and the double-zero rule change</a></li>
+<li><a class="reference internal" href="#the-same-numbers-by-hand">The same numbers by hand</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#source">Source</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

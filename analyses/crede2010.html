@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crede et al. (2010): class attendance and grades - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/crede2010.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="index.html" aria-current="page">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="../notes/index.html">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morris2008.html">Standardized mean change in pre-post studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dersimonian2007.html">Comparing estimators of the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007a.html">Confidence intervals for the between-study variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viechtbauer2007b.html">Random-effects models and moderators: St. John’s wort for depression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cumulative-lau1992.html">Cumulative meta-analysis over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matreg-craft2003.html">Regression from pooled correlation matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ishak2007.html">Repeated measurements over time: autoregressive structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Crede et al. (2010): class attendance and grades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="selection-models.html">Selection models: step functions and smooth weight functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location-scale.html">Location-scale models: predictors of heterogeneity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="crede-et-al-2010-class-attendance-and-grades">
+<h1>Crede et al. (2010): class attendance and grades<a class="headerlink" href="#crede-et-al-2010-class-attendance-and-grades" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Crede et al. (2010): class attendance and grades</p><p>R version of this analysis: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:crede2010">the <code>metafor</code> project page</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 71 values, largest difference 1.6e-08. <a class="reference internal" href="../r-check/analyses/crede2010.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>Do students who attend class more often get better grades? Crede, Roch and Kieszczynka (2010) collected correlations between class attendance
+and two outcomes in college students: the grade in the class concerned, and the grade point average (GPA). The data set <code class="docutils literal notranslate"><span class="pre">dat.crede2010</span></code>
+(in the metadat collection; the source is a personal communication, so it is not shipped with <code>metafor</code> for Python and you export it from R, see the code) has 97 correlations, one per sample: 67 with a class grade (54 studies) and 30 with GPA (24 studies).</p>
+<p>Two things make this more than a one-line meta-analysis. First, the effect size is a correlation, so there is a choice of scale: Fisher’s z
+(variance stabilising, back-transformed at the end) or the raw correlation with sample-size weights, which is the Hunter and Schmidt tradition the
+original authors worked in. Second, some studies report several samples, and samples from one study tend to resemble each other. A model with samples
+nested in studies allows for that.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Load the data and keep the samples with a class grade as the criterion. Compute Fisher’s z and its sampling variance, <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(n</span> <span class="pre">-</span> <span class="pre">3)</span></code>, with <code class="docutils literal notranslate"><span class="pre">escalc</span></code> (<code class="docutils literal notranslate"><span class="pre">ZCOR</span></code>).</p></li>
+<li><p>Fit a random-effects model that treats all samples as independent, and express the result as a correlation with <code class="docutils literal notranslate"><span class="pre">predict</span></code> and the <code class="docutils literal notranslate"><span class="pre">transf.ztor</span></code> transformation
+(<code class="docutils literal notranslate"><span class="pre">transf_ztor</span></code> in Python).</p></li>
+<li><p>Fit the three-level model with <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> (<code class="docutils literal notranslate"><span class="pre">rma_mv</span></code>): a random effect for studies and one for samples within studies. Test whether the study level is needed.</p></li>
+<li><p>Fit the Hunter-Schmidt version: raw correlations (<code class="docutils literal notranslate"><span class="pre">COR</span></code>) whose variances use the average correlation (<code class="docutils literal notranslate"><span class="pre">vtype</span> <span class="pre">=</span> <span class="pre">&quot;AV&quot;</span></code>), weights equal to the sample sizes, and the <code class="docutils literal notranslate"><span class="pre">HS</span></code> estimator of the heterogeneity variance.</p></li>
+<li><p>Add one moderator at a time to the three-level model: the type of class, and the year of the study.</p></li>
+<li><p>Repeat the two- and three-level models for GPA.</p></li>
+<li><p>Draw all 67 correlations in order with their intervals and the pooled value.</p></li>
+</ol>
+<p>In Python the data are a pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> (<code class="docutils literal notranslate"><span class="pre">query</span></code>, <code class="docutils literal notranslate"><span class="pre">groupby</span></code>, <code class="docutils literal notranslate"><span class="pre">assign</span></code>). The figure is drawn with base R graphics and matplotlib.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Class attendance and grades in college: correlations from Crede, Roch and Kieszczynka (2010)</span>
+<span class="c1"># dat.crede2010 is not bundled (its source is a personal communication): export it once from R with</span>
+<span class="c1">#   write.csv(metadat::dat.crede2010, "export/dat.crede2010.csv", row.names = FALSE)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">load_metadat</span><span class="p">(</span><span class="s2">"dat.crede2010"</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="s2">"export"</span><span class="p">))</span>   <span class="c1"># one row per sample: studyid, year, source, sampleid, criterion, class, ni, ri</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"criterion"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+
+<span class="c1"># Correlations between attendance and the grade in that class, on Fisher's z scale</span>
+<span class="n">grade</span> <span class="o">=</span> <span class="n">dat</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"criterion == 'grade'"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">grade</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"ZCOR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="n">grade</span><span class="p">[</span><span class="s2">"ri"</span><span class="p">],</span> <span class="n">ni</span><span class="o">=</span><span class="n">grade</span><span class="p">[</span><span class="s2">"ni"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">grade</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grade</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"studyid"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>   <span class="c1"># how many samples each study contributes</span>
+
+<span class="c1"># 1. Random-effects model that treats the 67 samples as independent</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">grade</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">mf</span><span class="o">.</span><span class="n">transf_ztor</span><span class="p">))</span>   <span class="c1"># back to the correlation scale</span>
+
+<span class="c1"># 2. Three-level model: samples nested in studies</span>
+<span class="n">res3</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | studyid/sampleid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">grade</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">mf</span><span class="o">.</span><span class="n">transf_ztor</span><span class="p">))</span>
+<span class="n">icc</span> <span class="o">=</span> <span class="n">res3</span><span class="o">.</span><span class="n">sigma2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">res3</span><span class="o">.</span><span class="n">sigma2</span><span class="p">)</span>      <span class="c1"># share of the heterogeneity that lies between studies</span>
+
+<span class="c1"># Is the study level needed? Likelihood ratio test against a model without it (None means "estimate this one")</span>
+<span class="n">res3_nostudy</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | studyid/sampleid"</span><span class="p">,</span> <span class="n">sigma2</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">grade</span><span class="p">)</span>
+<span class="n">lrt</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">anova</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span> <span class="n">res3_nostudy</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lrt</span><span class="p">)</span>
+
+<span class="c1"># 3. The Hunter-Schmidt way: raw correlations, sample-size weights</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">dat</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"criterion == 'grade'"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"COR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="s2">"ri"</span><span class="p">],</span> <span class="n">ni</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="s2">"ni"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">raw</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"AV"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<span class="n">res_hs</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">raw</span><span class="p">[</span><span class="s2">"ni"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">raw</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"HS"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_hs</span><span class="p">)</span>
+
+<span class="c1"># 4. Moderators in the three-level model: type of class, and year of the study (in decades from 2000)</span>
+<span class="n">grade</span> <span class="o">=</span> <span class="n">grade</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">decade</span><span class="o">=</span><span class="p">(</span><span class="n">grade</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">res_class</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ class"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | studyid/sampleid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">grade</span><span class="p">)</span>
+<span class="n">res_year</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ decade"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | studyid/sampleid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">grade</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_class</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_year</span><span class="p">)</span>
+
+<span class="c1"># 5. The second criterion: attendance and grade point average</span>
+<span class="n">gpa</span> <span class="o">=</span> <span class="n">dat</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"criterion == 'gpa'"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gpa</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"ZCOR"</span><span class="p">,</span> <span class="n">ri</span><span class="o">=</span><span class="n">gpa</span><span class="p">[</span><span class="s2">"ri"</span><span class="p">],</span> <span class="n">ni</span><span class="o">=</span><span class="n">gpa</span><span class="p">[</span><span class="s2">"ni"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">gpa</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<span class="n">res_gpa</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">gpa</span><span class="p">)</span>
+<span class="n">res3_gpa</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | studyid/sampleid"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">gpa</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res3_gpa</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">mf</span><span class="o">.</span><span class="n">transf_ztor</span><span class="p">))</span>
+
+<span class="c1"># Figure: the 67 correlations in order, with their 95% intervals and the pooled value</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">grade</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"ri"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">half</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">])</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">]</span> <span class="o">-</span> <span class="n">half</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">]</span> <span class="o">+</span> <span class="n">half</span><span class="p">)</span>
+<span class="n">colour</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s2">"science"</span><span class="p">:</span> <span class="s2">"#d95f02"</span><span class="p">,</span> <span class="s2">"nonscience"</span><span class="p">:</span> <span class="s2">"#1b6ca8"</span><span class="p">})</span>
+<span class="n">pooled</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">res3</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">mf</span><span class="o">.</span><span class="n">transf_ztor</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pooled</span><span class="o">.</span><span class="n">ci_lb</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">pooled</span><span class="o">.</span><span class="n">ci_ub</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.85"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pooled</span><span class="o">.</span><span class="n">pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"three-level estimate"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hlines</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">lab</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"nonscience"</span><span class="p">,</span> <span class="s2">"non-science class"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"science"</span><span class="p">,</span> <span class="s2">"science class"</span><span class="p">)):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span> <span class="o">==</span> <span class="bp">cls</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s2">"ri"</span><span class="p">],</span> <span class="n">rows</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colour</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="n">lab</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.45</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Correlation between attendance and class grade"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Sample (ordered by correlation)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"correlations_Python.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>Attendance and class grades are clearly related. With samples nested in studies the mean correlation is 0.446 (95% interval 0.393 to 0.496);
+treating the samples as independent gives 0.426 (0.376 to 0.473), and the Hunter-Schmidt analysis of raw correlations gives 0.442 (0.372 to 0.511).
+The studies disagree a great deal: the 95% prediction interval for the correlation in a new sample runs from 0.02 to 0.73.
+For GPA the three-level mean correlation is 0.346 (0.250 to 0.435).</p>
+<section id="data-check">
+<h3>Data check<a class="headerlink" href="#data-check" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data check</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Samples with a class grade</p></td>
+<td><p>67</p></td>
+</tr>
+<tr class="row-odd"><td><p>Studies they come from</p></td>
+<td><p>54</p></td>
+</tr>
+<tr class="row-even"><td><p>Samples from science classes</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>Samples with a grade point average</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>Studies they come from (GPA)</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the 67 z values</p></td>
+<td><p>30.203</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of their sampling variances</p></td>
+<td><p>0.731315</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of the raw-correlation variances</p></td>
+<td><p>0.453978</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-1-samples-treated-as-independent-reml">
+<h3>Model 1: samples treated as independent (REML)<a class="headerlink" href="#model-1-samples-treated-as-independent-reml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model 1: samples treated as independent (REML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean z</p></td>
+<td><p>0.454688</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0300436</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.395804</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.513572</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.0511159</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent)</p></td>
+<td><p>93.8306</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic (66 df)</p></td>
+<td><p>1068.72</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean correlation</p></td>
+<td><p>0.425745</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower (r)</p></td>
+<td><p>0.376353</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper (r)</p></td>
+<td><p>0.472724</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval lower (r)</p></td>
+<td><p>0.00766775</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval upper (r)</p></td>
+<td><p>0.717129</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-2-samples-nested-in-studies-reml">
+<h3>Model 2: samples nested in studies (REML)<a class="headerlink" href="#model-2-samples-nested-in-studies-reml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model 2: samples nested in studies (REML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean z</p></td>
+<td><p>0.479838</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0330541</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>14.5167</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI lower</p></td>
+<td><p>0.415053</p></td>
+</tr>
+<tr class="row-even"><td><p>CI upper</p></td>
+<td><p>0.544623</p></td>
+</tr>
+<tr class="row-odd"><td><p>Variance between studies</p></td>
+<td><p>0.0375993</p></td>
+</tr>
+<tr class="row-even"><td><p>Variance between samples within studies</p></td>
+<td><p>0.0158608</p></td>
+</tr>
+<tr class="row-odd"><td><p>Share of heterogeneity between studies</p></td>
+<td><p>0.703315</p></td>
+</tr>
+<tr class="row-even"><td><p>Restricted log-likelihood</p></td>
+<td><p>1.30445</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean correlation</p></td>
+<td><p>0.446114</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower (r)</p></td>
+<td><p>0.392755</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper (r)</p></td>
+<td><p>0.49648</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval lower (r)</p></td>
+<td><p>0.0220555</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval upper (r)</p></td>
+<td><p>0.734126</p></td>
+</tr>
+<tr class="row-even"><td><p>Test of the study level: likelihood ratio</p></td>
+<td><p>5.11485</p></td>
+</tr>
+<tr class="row-odd"><td><p>Test of the study level: p value</p></td>
+<td><p>0.0237219</p></td>
+</tr>
+<tr class="row-even"><td><p>Model without the study level: log-likelihood</p></td>
+<td><p>-1.25298</p></td>
+</tr>
+<tr class="row-odd"><td><p>Model without the study level: sample variance</p></td>
+<td><p>0.051116</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-3-hunter-schmidt-raw-correlations-weights-n">
+<h3>Model 3: Hunter-Schmidt (raw correlations, weights n)<a class="headerlink" href="#model-3-hunter-schmidt-raw-correlations-weights-n" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model 3: Hunter-Schmidt (raw correlations, weights n)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean correlation</p></td>
+<td><p>0.441903</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0355021</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.37232</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.511486</p></td>
+</tr>
+<tr class="row-even"><td><p>tau^2</p></td>
+<td><p>0.0207621</p></td>
+</tr>
+<tr class="row-odd"><td><p>I^2 (percent)</p></td>
+<td><p>90.5719</p></td>
+</tr>
+<tr class="row-even"><td><p>Q statistic (66 df)</p></td>
+<td><p>741.152</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="moderators-in-the-three-level-model">
+<h3>Moderators in the three-level model<a class="headerlink" href="#moderators-in-the-three-level-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Moderators in the three-level model</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intercept (non-science)</p></td>
+<td><p>0.473182</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope: science against non-science</p></td>
+<td><p>0.0347613</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope: standard error</p></td>
+<td><p>0.0843124</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope: CI lower</p></td>
+<td><p>-0.130488</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope: CI upper</p></td>
+<td><p>0.200011</p></td>
+</tr>
+<tr class="row-odd"><td><p>Test of the moderator (QM, 1 df)</p></td>
+<td><p>0.169984</p></td>
+</tr>
+<tr class="row-even"><td><p>Test of the moderator: p value</p></td>
+<td><p>0.680126</p></td>
+</tr>
+<tr class="row-odd"><td><p>Intercept (year 2000)</p></td>
+<td><p>0.491935</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope: per decade</p></td>
+<td><p>0.0439501</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope: standard error</p></td>
+<td><p>0.0329401</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope: CI lower</p></td>
+<td><p>-0.0206112</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope: CI upper</p></td>
+<td><p>0.108511</p></td>
+</tr>
+<tr class="row-even"><td><p>Test of the moderator (QM, 1 df)</p></td>
+<td><p>1.78021</p></td>
+</tr>
+<tr class="row-odd"><td><p>Test of the moderator: p value</p></td>
+<td><p>0.182123</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="grade-point-average-as-the-criterion-30-samples">
+<h3>Grade point average as the criterion (30 samples)<a class="headerlink" href="#grade-point-average-as-the-criterion-30-samples" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Grade point average as the criterion (30 samples)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Two-level model: mean z</p></td>
+<td><p>0.372403</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two-level model: tau^2</p></td>
+<td><p>0.0555264</p></td>
+</tr>
+<tr class="row-even"><td><p>Two-level model: mean correlation</p></td>
+<td><p>0.356092</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three-level model: mean z</p></td>
+<td><p>0.361053</p></td>
+</tr>
+<tr class="row-even"><td><p>Three-level model: standard error</p></td>
+<td><p>0.053806</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three-level model: variance between studies</p></td>
+<td><p>0.0572197</p></td>
+</tr>
+<tr class="row-even"><td><p>Three-level model: variance within studies</p></td>
+<td><p>0.00632888</p></td>
+</tr>
+<tr class="row-odd"><td><p>Three-level model: mean correlation</p></td>
+<td><p>0.346141</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower (r)</p></td>
+<td><p>0.25017</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper (r)</p></td>
+<td><p>0.435375</p></td>
+</tr>
+<tr class="row-even"><td><p>Prediction interval lower (r)</p></td>
+<td><p>-0.14317</p></td>
+</tr>
+<tr class="row-odd"><td><p>Prediction interval upper (r)</p></td>
+<td><p>0.699472</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="figure-the-67-correlations-with-class-grade-in-order">
+<h3>Figure: The 67 correlations with class grade, in order<a class="headerlink" href="#figure-the-67-correlations-with-class-grade-in-order" title="Link to this heading">¶</a></h3>
+<p><img alt="The 67 correlations with class grade, in order, Python" src="../_images/correlations_Python.png" /></p>
+<p>Each line is one sample: the correlation with its 95% interval (computed on the z scale and back-transformed). The vertical line and grey band are the three-level estimate and its interval. Orange marks samples from science classes.</p>
+<p>The R version of this analysis, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:crede2010">the <code>metafor</code> project page</a>.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>A correlation near 0.45 is large for a predictor of college grades. It describes an association: students who attend more may differ in motivation and ability, so it does not say what would happen if a given student attended more. One study contributes 9 samples and five contribute 2 each. In the independent-samples model those 19 samples count as much as 19 separate studies. The three-level model recognises that they share a study, gives each less weight, and the mean moves from z = 0.4547 to z = 0.4798. The standard error also grows, from 0.0300 to 0.0331.</p>
+<p>Wolfgang Viechtbauer’s own explanation: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:crede2010">the <code>metafor</code> project page</a>.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<p>Nothing needed for this page is missing in Python. One difference in handling, tested while writing the page: the result of <code class="docutils literal notranslate"><span class="pre">escalc</span></code> converts to a pandas table with <code class="docutils literal notranslate"><span class="pre">.to_pandas()</span></code>.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the Crede et al. (2010) analysis page of the <code>metafor</code> project (https://www.metafor-project.org/doku.php/analyses:crede2010); see the original for the R version. Reference: Crede, M., Roch, S. G. and Kieszczynka, U. M. (2010). Class attendance in college: a meta-analytic review of the relationship of class attendance with grades and student characteristics. Review of Educational Research, 80, 272-295.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="rare-events-nissen2007.html"><span class="pn-label">previous</span><span class="pn-title">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a><a class="pn-next" href="selection-models.html"><span class="pn-label">next</span><span class="pn-title">Selection models: step functions and smooth weight functions</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Crede et al. (2010): class attendance and grades</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#data-check">Data check</a></li>
+<li><a class="reference internal" href="#model-1-samples-treated-as-independent-reml">Model 1: samples treated as independent (REML)</a></li>
+<li><a class="reference internal" href="#model-2-samples-nested-in-studies-reml">Model 2: samples nested in studies (REML)</a></li>
+<li><a class="reference internal" href="#model-3-hunter-schmidt-raw-correlations-weights-n">Model 3: Hunter-Schmidt (raw correlations, weights n)</a></li>
+<li><a class="reference internal" href="#moderators-in-the-three-level-model">Moderators in the three-level model</a></li>
+<li><a class="reference internal" href="#grade-point-average-as-the-criterion-30-samples">Grade point average as the criterion (30 samples)</a></li>
+<li><a class="reference internal" href="#figure-the-67-correlations-with-class-grade-in-order">Figure: The 67 correlations with class grade, in order</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

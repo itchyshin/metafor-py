@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Estimators of between-study variance, Knapp-Hartung and robust inference - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/raudenbush2009.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-estimators-of-between-study-variance-knapp-hartung-and-robust-inference">
+<h1>Numbers checked against R: Estimators of between-study variance, Knapp-Hartung and robust inference<a class="headerlink" href="#numbers-checked-against-r-estimators-of-between-study-variance-knapp-hartung-and-robust-inference" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Estimators of between-study variance, Knapp-Hartung and robust inference</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/raudenbush2009.html"><span class="std std-doc">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/raudenbush2009.html"><span class="std std-doc">Back to the lesson: Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></p>
+<p class="count-line" data-n="94" data-big="4.3e-14" data-bad="0"><strong>Values listed on this page: 94</strong> (Python beside R, in the tables below). Largest difference 4.3e-14; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Teacher expectancy data (19 studies): estimators of tau^2, Knapp-Hartung test, robust inference, prediction</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+
+<span class="n">dat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.raudenbush1985</span><span class="w">   </span><span class="c1"># yi, vi, weeks of prior contact</span>
+<span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">dat</span><span class="p">))</span><span class="w">   </span><span class="c1"># one row per study: use the row number as the cluster id</span>
+
+<span class="c1"># Intercept-only models with five estimators: equal-effects (no tau^2), DerSimonian-Laird, Hedges, maximum likelihood, REML</span>
+<span class="n">methods</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"EE"</span><span class="p">,</span><span class="w"> </span><span class="s">"DL"</span><span class="p">,</span><span class="w"> </span><span class="s">"HE"</span><span class="p">,</span><span class="w"> </span><span class="s">"ML"</span><span class="p">,</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">fits</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">methods</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">))</span>
+<span class="nf">names</span><span class="p">(</span><span class="n">fits</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">methods</span>
+<span class="nf">sapply</span><span class="p">(</span><span class="n">fits</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">estimate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">beta</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">se</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">se</span><span class="p">,</span><span class="w"> </span><span class="n">tau2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="o">$</span><span class="n">tau2</span><span class="p">))</span>
+
+<span class="c1"># Meta-regression on weeks (REML): the usual z-test and the Knapp-Hartung adjustment</span>
+<span class="n">fit_z</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">weeks</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">)</span>
+<span class="n">fit_kh</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">weeks</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"REML"</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"knha"</span><span class="p">)</span>
+<span class="n">fit_kh</span>
+
+<span class="c1"># The same model with sandwich standard errors, clusters = studies</span>
+<span class="n">fit_rob</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">robust</span><span class="p">(</span><span class="n">fit_z</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dat</span><span class="o">$</span><span class="n">study</span><span class="p">)</span>
+<span class="n">fit_rob</span>
+
+<span class="c1"># Prediction intervals at 0, 4, 10 and 20 weeks, with the Knapp-Hartung model (t-based)</span>
+<span class="n">pr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">fit_kh</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">))</span>
+<span class="n">pr</span>
+
+<span class="c1"># BLUPs of the first three studies under the DerSimonian-Laird model</span>
+<span class="nf">head</span><span class="p">(</span><span class="nf">blup</span><span class="p">(</span><span class="n">fits</span><span class="p">[[</span><span class="s">"DL"</span><span class="p">]]),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="estimators-of-tau-2-intercept-only-model">
+<h3>Estimators of tau^2, intercept-only model<a class="headerlink" href="#estimators-of-tau-2-intercept-only-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EE: estimate</p></td>
+<td><p>0.0603656</p></td>
+<td><p>0.0603656</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE: SE</p></td>
+<td><p>0.0364679</p></td>
+<td><p>0.0364679</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE: p value</p></td>
+<td><p>0.0978618</p></td>
+<td><p>0.0978618</p></td>
+<td><p>2.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE: CI lower</p></td>
+<td><p>-0.0111101</p></td>
+<td><p>-0.0111101</p></td>
+<td><p>4.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE: CI upper</p></td>
+<td><p>0.131841</p></td>
+<td><p>0.131841</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>EE: tau^2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>EE: I^2 (%)</p></td>
+<td><p>49.7621</p></td>
+<td><p>49.7621</p></td>
+<td><p>2.8e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL: estimate</p></td>
+<td><p>0.0893221</p></td>
+<td><p>0.0893221</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>DL: SE</p></td>
+<td><p>0.0557939</p></td>
+<td><p>0.0557939</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL: p value</p></td>
+<td><p>0.109393</p></td>
+<td><p>0.109393</p></td>
+<td><p>3.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>DL: CI lower</p></td>
+<td><p>-0.020032</p></td>
+<td><p>-0.020032</p></td>
+<td><p>2.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL: CI upper</p></td>
+<td><p>0.198676</p></td>
+<td><p>0.198676</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>DL: tau^2</p></td>
+<td><p>0.0259037</p></td>
+<td><p>0.0259037</p></td>
+<td><p>3.5e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL: I^2 (%)</p></td>
+<td><p>49.7621</p></td>
+<td><p>49.7621</p></td>
+<td><p>3.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>HE: estimate</p></td>
+<td><p>0.114318</p></td>
+<td><p>0.114318</p></td>
+<td><p>4.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>HE: SE</p></td>
+<td><p>0.0792138</p></td>
+<td><p>0.0792138</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>HE: p value</p></td>
+<td><p>0.148977</p></td>
+<td><p>0.148977</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>HE: CI lower</p></td>
+<td><p>-0.0409384</p></td>
+<td><p>-0.0409384</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>HE: CI upper</p></td>
+<td><p>0.269574</p></td>
+<td><p>0.269574</p></td>
+<td><p>2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>HE: tau^2</p></td>
+<td><p>0.0803702</p></td>
+<td><p>0.0803702</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>HE: I^2 (%)</p></td>
+<td><p>75.4497</p></td>
+<td><p>75.4497</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: estimate</p></td>
+<td><p>0.0777472</p></td>
+<td><p>0.0777472</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: SE</p></td>
+<td><p>0.0474983</p></td>
+<td><p>0.0474983</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: p value</p></td>
+<td><p>0.101663</p></td>
+<td><p>0.101663</p></td>
+<td><p>≤ 2.8e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: CI lower</p></td>
+<td><p>-0.0153477</p></td>
+<td><p>-0.0153477</p></td>
+<td><p>4.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: CI upper</p></td>
+<td><p>0.170842</p></td>
+<td><p>0.170842</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>ML: tau^2</p></td>
+<td><p>0.0125621</p></td>
+<td><p>0.0125621</p></td>
+<td><p>1.7e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>ML: I^2 (%)</p></td>
+<td><p>32.4489</p></td>
+<td><p>32.4489</p></td>
+<td><p>4.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: estimate</p></td>
+<td><p>0.0837082</p></td>
+<td><p>0.0837082</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: SE</p></td>
+<td><p>0.0516457</p></td>
+<td><p>0.0516457</p></td>
+<td><p>1.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: p value</p></td>
+<td><p>0.105057</p></td>
+<td><p>0.105057</p></td>
+<td><p>2.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: CI lower</p></td>
+<td><p>-0.0175154</p></td>
+<td><p>-0.0175154</p></td>
+<td><p>6.9e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: CI upper</p></td>
+<td><p>0.184932</p></td>
+<td><p>0.184932</p></td>
+<td><p>1.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>REML: tau^2</p></td>
+<td><p>0.0188263</p></td>
+<td><p>0.0188263</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>REML: I^2 (%)</p></td>
+<td><p>41.8571</p></td>
+<td><p>41.8571</p></td>
+<td><p>1.4e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="slope-on-weeks-z-test-knapp-hartung-and-sandwich">
+<h3>Slope on weeks: z-test, Knapp-Hartung and sandwich<a class="headerlink" href="#slope-on-weeks-z-test-knapp-hartung-and-sandwich" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>z-test: intercept</p></td>
+<td><p>0.19416</p></td>
+<td><p>0.19416</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>z-test: slope</p></td>
+<td><p>-0.015743</p></td>
+<td><p>-0.015743</p></td>
+<td><p>2.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>z-test: SE of slope</p></td>
+<td><p>0.00574492</p></td>
+<td><p>0.00574492</p></td>
+<td><p>8.7e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>z-test: test statistic of slope</p></td>
+<td><p>-2.74034</p></td>
+<td><p>-2.74034</p></td>
+<td><p>3.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>z-test: p value of slope</p></td>
+<td><p>0.00613762</p></td>
+<td><p>0.00613762</p></td>
+<td><p>7.8e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>z-test: slope CI lower</p></td>
+<td><p>-0.0270029</p></td>
+<td><p>-0.0270029</p></td>
+<td><p>2.1e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>z-test: slope CI upper</p></td>
+<td><p>-0.00448318</p></td>
+<td><p>-0.00448318</p></td>
+<td><p>8.7e-19</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>z-test: p value of moderator test</p></td>
+<td><p>0.00613762</p></td>
+<td><p>0.00613762</p></td>
+<td><p>9.5e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Knapp-Hartung: intercept</p></td>
+<td><p>0.19416</p></td>
+<td><p>0.19416</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Knapp-Hartung: slope</p></td>
+<td><p>-0.015743</p></td>
+<td><p>-0.015743</p></td>
+<td><p>2.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Knapp-Hartung: SE of slope</p></td>
+<td><p>0.00641267</p></td>
+<td><p>0.00641267</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Knapp-Hartung: test statistic of slope</p></td>
+<td><p>-2.45499</p></td>
+<td><p>-2.45499</p></td>
+<td><p>3.1e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Knapp-Hartung: p value of slope</p></td>
+<td><p>0.0251564</p></td>
+<td><p>0.0251564</p></td>
+<td><p>6.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Knapp-Hartung: slope CI lower</p></td>
+<td><p>-0.0292726</p></td>
+<td><p>-0.0292726</p></td>
+<td><p>8.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Knapp-Hartung: slope CI upper</p></td>
+<td><p>-0.00221348</p></td>
+<td><p>-0.00221348</p></td>
+<td><p>8.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Knapp-Hartung: p value of moderator test</p></td>
+<td><p>0.0251564</p></td>
+<td><p>0.0251564</p></td>
+<td><p>4.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sandwich (CR1): intercept</p></td>
+<td><p>0.19416</p></td>
+<td><p>0.19416</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sandwich (CR1): slope</p></td>
+<td><p>-0.015743</p></td>
+<td><p>-0.015743</p></td>
+<td><p>2.4e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sandwich (CR1): SE of slope</p></td>
+<td><p>0.00545902</p></td>
+<td><p>0.00545902</p></td>
+<td><p>6.1e-18</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sandwich (CR1): test statistic of slope</p></td>
+<td><p>-2.88385</p></td>
+<td><p>-2.88385</p></td>
+<td><p>5.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sandwich (CR1): p value of slope</p></td>
+<td><p>0.0103092</p></td>
+<td><p>0.0103092</p></td>
+<td><p>1.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sandwich (CR1): slope CI lower</p></td>
+<td><p>-0.0272606</p></td>
+<td><p>-0.0272606</p></td>
+<td><p>7.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sandwich (CR1): slope CI upper</p></td>
+<td><p>-0.00422549</p></td>
+<td><p>-0.00422549</p></td>
+<td><p>7.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sandwich (CR1): p value of moderator test</p></td>
+<td><p>0.0103092</p></td>
+<td><p>0.0103092</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="predictions-knapp-hartung-model">
+<h3>Predictions, Knapp-Hartung model<a class="headerlink" href="#predictions-knapp-hartung-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 weeks: predicted effect</p></td>
+<td><p>0.19416</p></td>
+<td><p>0.19416</p></td>
+<td><p>2.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>0 weeks: SE</p></td>
+<td><p>0.0707131</p></td>
+<td><p>0.0707131</p></td>
+<td><p>8.3e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>0 weeks: CI lower</p></td>
+<td><p>0.0449684</p></td>
+<td><p>0.0449684</p></td>
+<td><p>9.6e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>0 weeks: CI upper</p></td>
+<td><p>0.343352</p></td>
+<td><p>0.343352</p></td>
+<td><p>9.3e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>0 weeks: PI lower</p></td>
+<td><p>-0.0741841</p></td>
+<td><p>-0.0741841</p></td>
+<td><p>1.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>0 weeks: PI upper</p></td>
+<td><p>0.462504</p></td>
+<td><p>0.462504</p></td>
+<td><p>1.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>4 weeks: predicted effect</p></td>
+<td><p>0.131188</p></td>
+<td><p>0.131188</p></td>
+<td><p>4.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>4 weeks: SE</p></td>
+<td><p>0.0565208</p></td>
+<td><p>0.0565208</p></td>
+<td><p>6.9e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>4 weeks: CI lower</p></td>
+<td><p>0.0119396</p></td>
+<td><p>0.0119396</p></td>
+<td><p>7.7e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>4 weeks: CI upper</p></td>
+<td><p>0.250436</p></td>
+<td><p>0.250436</p></td>
+<td><p>7.5e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>4 weeks: PI lower</p></td>
+<td><p>-0.121736</p></td>
+<td><p>-0.121736</p></td>
+<td><p>1.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>4 weeks: PI upper</p></td>
+<td><p>0.384112</p></td>
+<td><p>0.384112</p></td>
+<td><p>1.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>10 weeks: predicted effect</p></td>
+<td><p>0.0367299</p></td>
+<td><p>0.0367299</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>10 weeks: SE</p></td>
+<td><p>0.0543443</p></td>
+<td><p>0.0543443</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>10 weeks: CI lower</p></td>
+<td><p>-0.0779266</p></td>
+<td><p>-0.0779266</p></td>
+<td><p>7.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>10 weeks: CI upper</p></td>
+<td><p>0.151386</p></td>
+<td><p>0.151386</p></td>
+<td><p>6.9e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>10 weeks: PI lower</p></td>
+<td><p>-0.214062</p></td>
+<td><p>-0.214062</p></td>
+<td><p>1.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>10 weeks: PI upper</p></td>
+<td><p>0.287522</p></td>
+<td><p>0.287522</p></td>
+<td><p>1.6e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>20 weeks: predicted effect</p></td>
+<td><p>-0.1207</p></td>
+<td><p>-0.1207</p></td>
+<td><p>2.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>20 weeks: SE</p></td>
+<td><p>0.0955548</p></td>
+<td><p>0.0955548</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>20 weeks: CI lower</p></td>
+<td><p>-0.322303</p></td>
+<td><p>-0.322303</p></td>
+<td><p>1.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>20 weeks: CI upper</p></td>
+<td><p>0.0809027</p></td>
+<td><p>0.0809027</p></td>
+<td><p>1.3e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>20 weeks: PI lower</p></td>
+<td><p>-0.421357</p></td>
+<td><p>-0.421357</p></td>
+<td><p>1.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>20 weeks: PI upper</p></td>
+<td><p>0.179956</p></td>
+<td><p>0.179956</p></td>
+<td><p>1.9e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="blups-under-the-dersimonian-laird-model">
+<h3>BLUPs under the DerSimonian-Laird model<a class="headerlink" href="#blups-under-the-dersimonian-laird-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Study 1: BLUP</p></td>
+<td><p>0.0522974</p></td>
+<td><p>0.0522974</p></td>
+<td><p>3.5e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Study 1: SE</p></td>
+<td><p>0.100877</p></td>
+<td><p>0.100877</p></td>
+<td><p>1.7e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Study 1: PI lower</p></td>
+<td><p>-0.145418</p></td>
+<td><p>-0.145418</p></td>
+<td><p>4.2e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Study 1: PI upper</p></td>
+<td><p>0.250013</p></td>
+<td><p>0.250013</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Study 2: BLUP</p></td>
+<td><p>0.106051</p></td>
+<td><p>0.106051</p></td>
+<td><p>2.4e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Study 2: SE</p></td>
+<td><p>0.111454</p></td>
+<td><p>0.111454</p></td>
+<td><p>2.8e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Study 2: PI lower</p></td>
+<td><p>-0.112396</p></td>
+<td><p>-0.112396</p></td>
+<td><p>1.1e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Study 2: PI upper</p></td>
+<td><p>0.324497</p></td>
+<td><p>0.324497</p></td>
+<td><p>3.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Study 3: BLUP</p></td>
+<td><p>-0.0210846</p></td>
+<td><p>-0.0210846</p></td>
+<td><p>4.2e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Study 3: SE</p></td>
+<td><p>0.119455</p></td>
+<td><p>0.119455</p></td>
+<td><p>3.6e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Study 3: PI lower</p></td>
+<td><p>-0.255212</p></td>
+<td><p>-0.255212</p></td>
+<td><p>5.6e-17</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Study 3: PI upper</p></td>
+<td><p>0.213043</p></td>
+<td><p>0.213043</p></td>
+<td><p>2.5e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 94 values. The text below may count saved quantities that are not all listed in a table (it names 95), so its numbers can differ from the 94 listed here.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 95 quantities. The largest absolute difference from R in any of them is 5.7e-14 (for: ML: I^2 (%)); no quantity differs by more than 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>tau^2 for DL, HE and EE is closed-form; ML and REML come from an iterative search, which is why their agreement is a little looser than that of closed-form quantities.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="raudenbush1985.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a><a class="pn-next" href="rothman2008.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Estimators of between-study variance, Knapp-Hartung and robust inference</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#estimators-of-tau-2-intercept-only-model">Estimators of tau^2, intercept-only model</a></li>
+<li><a class="reference internal" href="#slope-on-weeks-z-test-knapp-hartung-and-sandwich">Slope on weeks: z-test, Knapp-Hartung and sandwich</a></li>
+<li><a class="reference internal" href="#predictions-knapp-hartung-model">Predictions, Knapp-Hartung model</a></li>
+<li><a class="reference internal" href="#blups-under-the-dersimonian-laird-model">BLUPs under the DerSimonian-Laird model</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

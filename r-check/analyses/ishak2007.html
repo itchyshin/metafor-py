@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Repeated measurements over time: autoregressive structures - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/analyses/ishak2007.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../../_static/pydata-like.css">
+<script src="../../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../../getting-started.html">Getting started</a>
+      <a href="../../reference/index.html">Reference</a>
+      <a href="../../analyses/index.html">Analysis examples</a>
+      <a href="../../plots.html">Plots</a>
+      <a href="../../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../../tips.html">Tips</a>
+      <a href="../../notes/index.html">Tips and notes</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../datasets.html">Datasets</a>
+      <a href="../../help.html">Help</a>
+      <a href="../../faq.html">FAQ</a>
+      <a href="../../features.html">Features</a>
+      <a href="../../compared-with-r.html">Compared with R</a>
+      <a href="../../match-r.html">How closely we match R</a>
+      <a href="../../verification.html">Verification</a>
+      <a href="../../limitations.html">Limitations</a>
+      <a href="../../news.html">News</a>
+      <a href="../../updates.html">Updates</a>
+      <a href="../../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tips.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notes/index.html">Tips and notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../match-r.html">How closely we match R</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">R checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="numbers-checked-against-r-repeated-measurements-over-time-autoregressive-structures">
+<h1>Numbers checked against R: Repeated measurements over time: autoregressive structures<a class="headerlink" href="#numbers-checked-against-r-repeated-measurements-over-time-autoregressive-structures" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / Repeated measurements over time: autoregressive structures</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../analyses/ishak2007.html"><span class="std std-doc">Repeated measurements over time: autoregressive structures</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../analyses/ishak2007.html"><span class="std std-doc">Back to the lesson: Repeated measurements over time: autoregressive structures</span></a></p>
+<p class="count-line" data-n="128" data-big="8.3e-05" data-bad="16"><strong>Values listed on this page: 128</strong> (Python beside R, in the tables below). Largest difference 8.3e-05; 16 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
+<h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Repeated measurements over time: deep-brain stimulation and motor scores in Parkinson's disease</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metafor</span><span class="p">)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">metadat</span><span class="p">)</span>
+
+<span class="n">wide</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">dat.ishak2007</span><span class="w">                        </span><span class="c1"># one row per study; y1i..y4i and v1i..v4i are the four occasions</span>
+<span class="n">wide</span><span class="o">$</span><span class="n">id</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">wide</span><span class="p">))</span>
+
+<span class="c1"># Long format: one row per study and occasion, occasions that were not measured are dropped</span>
+<span class="n">long</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">do.call</span><span class="p">(</span><span class="n">rbind</span><span class="p">,</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="w">   </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wide</span><span class="o">$</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">study</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wide</span><span class="o">$</span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">yi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wide</span><span class="p">[[</span><span class="nf">paste0</span><span class="p">(</span><span class="s">"y"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s">"i"</span><span class="p">)]],</span><span class="w"> </span><span class="n">vi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wide</span><span class="p">[[</span><span class="nf">paste0</span><span class="p">(</span><span class="s">"v"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s">"i"</span><span class="p">)]])))</span>
+<span class="n">long</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">long</span><span class="p">[</span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">long</span><span class="o">$</span><span class="n">yi</span><span class="p">),</span><span class="w"> </span><span class="p">]</span>
+<span class="n">long</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">long</span><span class="p">[</span><span class="nf">order</span><span class="p">(</span><span class="n">long</span><span class="o">$</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">long</span><span class="o">$</span><span class="n">time</span><span class="p">),</span><span class="w"> </span><span class="p">]</span>
+<span class="n">long</span><span class="o">$</span><span class="n">occasion</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="s">"t"</span><span class="p">,</span><span class="w"> </span><span class="n">long</span><span class="o">$</span><span class="n">time</span><span class="p">)</span><span class="w">      </span><span class="c1"># t1 = 3 months, t2 = 6 months, t3 = 12 months, t4 = long term</span>
+<span class="n">long</span><span class="o">$</span><span class="n">months</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="m">24</span><span class="p">)[</span><span class="n">long</span><span class="o">$</span><span class="n">time</span><span class="p">]</span><span class="w">    </span><span class="c1"># 24 is a stand-in: the data only say "long term"</span>
+
+<span class="c1"># Sampling covariance matrix: same patients at every occasion, autocorrelation 0.97 between neighbouring occasions</span>
+<span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vcalc</span><span class="p">(</span><span class="n">vi</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">time1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">phi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.97</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">long</span><span class="p">)</span>
+
+<span class="c1"># One mean per occasion; true effects follow a first-order autoregressive structure within a study</span>
+<span class="n">res_har</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">occasion</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">time</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HAR"</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">long</span><span class="p">)</span><span class="w">   </span><span class="c1"># one variance per occasion</span>
+<span class="n">res_ar</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">occasion</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">time</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AR"</span><span class="p">,</span><span class="w">  </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">long</span><span class="p">)</span><span class="w">   </span><span class="c1"># one common variance</span>
+<span class="n">res_car</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rma.mv</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">mods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">occasion</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">months</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">study</span><span class="p">,</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CAR"</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">long</span><span class="p">)</span><span class="w"> </span><span class="c1"># correlation decays with the months apart</span>
+
+<span class="c1"># Does the model need a separate variance per occasion?</span>
+<span class="n">lrt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">res_har</span><span class="p">,</span><span class="w"> </span><span class="n">res_ar</span><span class="p">)</span>
+
+<span class="c1"># Do the four occasion means differ, and is the long-term effect different from the effect at 3 months?</span>
+<span class="n">omni</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">res_ar</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">rbind</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)))</span>
+<span class="n">late</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">anova</span><span class="p">(</span><span class="n">res_ar</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+
+<span class="c1"># Mean at each occasion with confidence and prediction intervals</span>
+<span class="n">pr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">res_ar</span><span class="p">,</span><span class="w"> </span><span class="n">newmods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">diag</span><span class="p">(</span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="n">tau2.levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="python-beside-r">
+<h2>Python beside R<a class="headerlink" href="#python-beside-r" title="Link to this heading">¶</a></h2>
+<section id="data-and-sampling-covariance-matrix-v-82-x-82">
+<h3>Data and sampling covariance matrix V (82 x 82)<a class="headerlink" href="#data-and-sampling-covariance-matrix-v-82-x-82" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data and sampling covariance matrix V (82 x 82)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rows in long format</p></td>
+<td><p>82</p></td>
+<td><p>82</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Studies</p></td>
+<td><p>46</p></td>
+<td><p>46</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Studies measured at 3 months</p></td>
+<td><p>24</p></td>
+<td><p>24</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Studies measured at 6 months</p></td>
+<td><p>22</p></td>
+<td><p>22</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Studies measured at 12 months</p></td>
+<td><p>25</p></td>
+<td><p>25</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Studies measured at long term</p></td>
+<td><p>11</p></td>
+<td><p>11</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Sum of the diagonal</p></td>
+<td><p>1980.6</p></td>
+<td><p>1980.6</p></td>
+<td><p>0</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sum of all elements</p></td>
+<td><p>3882.95</p></td>
+<td><p>3882.95</p></td>
+<td><p>4.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Burchiel (1999): covariance, 3 and 6 months</p></td>
+<td><p>7.76</p></td>
+<td><p>7.76</p></td>
+<td><p>8.9e-16</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Burchiel (1999): covariance, 3 and 12 months</p></td>
+<td><p>5.95077</p></td>
+<td><p>5.95077</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Burchiel (1999): covariance, 6 and 12 months</p></td>
+<td><p>6.13482</p></td>
+<td><p>6.13482</p></td>
+<td><p>4.4e-15</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="har-autoregressive-one-variance-per-occasion">
+<h3>HAR: autoregressive, one variance per occasion<a class="headerlink" href="#har-autoregressive-one-variance-per-occasion" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>HAR: autoregressive, one variance per occasion</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean at 3 months: estimate</p></td>
+<td><p>-25.9047</p></td>
+<td><p>-25.9047</p></td>
+<td><p>7.0e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 3 months: standard error</p></td>
+<td><p>1.01182</p></td>
+<td><p>1.01182</p></td>
+<td><p>7.3e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 3 months: z value</p></td>
+<td><p>-25.6022</p></td>
+<td><p>-25.6021</p></td>
+<td><p>1.8e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 3 months: CI lower</p></td>
+<td><p>-27.8879</p></td>
+<td><p>-27.8879</p></td>
+<td><p>2.1e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 3 months: CI upper</p></td>
+<td><p>-23.9216</p></td>
+<td><p>-23.9216</p></td>
+<td><p>7.3e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: estimate</p></td>
+<td><p>-27.4608</p></td>
+<td><p>-27.4608</p></td>
+<td><p>4.0e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 6 months: standard error</p></td>
+<td><p>1.14055</p></td>
+<td><p>1.14055</p></td>
+<td><p>9.4e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: z value</p></td>
+<td><p>-24.0768</p></td>
+<td><p>-24.0768</p></td>
+<td><p>2.0e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 6 months: CI lower</p></td>
+<td><p>-29.6963</p></td>
+<td><p>-29.6963</p></td>
+<td><p>2.2e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: CI upper</p></td>
+<td><p>-25.2254</p></td>
+<td><p>-25.2254</p></td>
+<td><p>1.5e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: estimate</p></td>
+<td><p>-28.6559</p></td>
+<td><p>-28.6559</p></td>
+<td><p>3.7e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 12 months: standard error</p></td>
+<td><p>1.03215</p></td>
+<td><p>1.03215</p></td>
+<td><p>3.1e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: z value</p></td>
+<td><p>-27.7634</p></td>
+<td><p>-27.7634</p></td>
+<td><p>8.6e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 12 months: CI lower</p></td>
+<td><p>-30.6789</p></td>
+<td><p>-30.6789</p></td>
+<td><p>2.3e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: CI upper</p></td>
+<td><p>-26.633</p></td>
+<td><p>-26.633</p></td>
+<td><p>9.7e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: estimate</p></td>
+<td><p>-26.4934</p></td>
+<td><p>-26.4934</p></td>
+<td><p>2.0e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at long term: standard error</p></td>
+<td><p>1.38171</p></td>
+<td><p>1.38172</p></td>
+<td><p>1.6e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: z value</p></td>
+<td><p>-19.1743</p></td>
+<td><p>-19.1743</p></td>
+<td><p>2.1e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at long term: CI lower</p></td>
+<td><p>-29.2015</p></td>
+<td><p>-29.2015</p></td>
+<td><p>5.1e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: CI upper</p></td>
+<td><p>-23.7853</p></td>
+<td><p>-23.7853</p></td>
+<td><p>1.1e-06</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, 3 months</p></td>
+<td><p>22.7258</p></td>
+<td><p>22.7258</p></td>
+<td><p>3.6e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, 6 months</p></td>
+<td><p>33.7295</p></td>
+<td><p>33.7294</p></td>
+<td><p>8.3e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2, 12 months</p></td>
+<td><p>26.1426</p></td>
+<td><p>26.1425</p></td>
+<td><p>3.1e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>tau2, long term</p></td>
+<td><p>31.1803</p></td>
+<td><p>31.1804</p></td>
+<td><p>7.4e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-even"><td><p>rho (autocorrelation of the true effects)</p></td>
+<td><p>0.883153</p></td>
+<td><p>0.883153</p></td>
+<td><p>2.7e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>QE</p></td>
+<td><p>856.164</p></td>
+<td><p>856.164</p></td>
+<td><p>3.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>QM</p></td>
+<td><p>873.157</p></td>
+<td><p>873.157</p></td>
+<td><p>3.6e-05</p></td>
+<td><p>DIFFERENCE over 1e-6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood (REML)</p></td>
+<td><p>-231.362</p></td>
+<td><p>-231.362</p></td>
+<td><p>1.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AIC</p></td>
+<td><p>480.725</p></td>
+<td><p>480.725</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>BIC</p></td>
+<td><p>501.935</p></td>
+<td><p>501.935</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ar-autoregressive-one-common-variance">
+<h3>AR: autoregressive, one common variance<a class="headerlink" href="#ar-autoregressive-one-common-variance" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>AR: autoregressive, one common variance</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean at 3 months: estimate</p></td>
+<td><p>-25.9418</p></td>
+<td><p>-25.9418</p></td>
+<td><p>2.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 3 months: standard error</p></td>
+<td><p>1.0836</p></td>
+<td><p>1.0836</p></td>
+<td><p>4.2e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 3 months: z value</p></td>
+<td><p>-23.9404</p></td>
+<td><p>-23.9404</p></td>
+<td><p>9.0e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 3 months: CI lower</p></td>
+<td><p>-28.0656</p></td>
+<td><p>-28.0656</p></td>
+<td><p>1.1e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 3 months: CI upper</p></td>
+<td><p>-23.818</p></td>
+<td><p>-23.818</p></td>
+<td><p>5.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: estimate</p></td>
+<td><p>-27.3937</p></td>
+<td><p>-27.3937</p></td>
+<td><p>3.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 6 months: standard error</p></td>
+<td><p>1.05193</p></td>
+<td><p>1.05193</p></td>
+<td><p>4.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: z value</p></td>
+<td><p>-26.0414</p></td>
+<td><p>-26.0414</p></td>
+<td><p>1.0e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 6 months: CI lower</p></td>
+<td><p>-29.4554</p></td>
+<td><p>-29.4554</p></td>
+<td><p>8.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: CI upper</p></td>
+<td><p>-25.3319</p></td>
+<td><p>-25.3319</p></td>
+<td><p>7.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: estimate</p></td>
+<td><p>-28.7054</p></td>
+<td><p>-28.7054</p></td>
+<td><p>9.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 12 months: standard error</p></td>
+<td><p>1.04979</p></td>
+<td><p>1.04979</p></td>
+<td><p>4.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: z value</p></td>
+<td><p>-27.3438</p></td>
+<td><p>-27.3438</p></td>
+<td><p>1.1e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 12 months: CI lower</p></td>
+<td><p>-30.7629</p></td>
+<td><p>-30.7629</p></td>
+<td><p>9.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: CI upper</p></td>
+<td><p>-26.6478</p></td>
+<td><p>-26.6478</p></td>
+<td><p>7.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: estimate</p></td>
+<td><p>-26.397</p></td>
+<td><p>-26.397</p></td>
+<td><p>1.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at long term: standard error</p></td>
+<td><p>1.34208</p></td>
+<td><p>1.34208</p></td>
+<td><p>3.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: z value</p></td>
+<td><p>-19.6687</p></td>
+<td><p>-19.6687</p></td>
+<td><p>5.4e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at long term: CI lower</p></td>
+<td><p>-29.0274</p></td>
+<td><p>-29.0274</p></td>
+<td><p>9.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: CI upper</p></td>
+<td><p>-23.7666</p></td>
+<td><p>-23.7666</p></td>
+<td><p>5.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2 (common to all occasions)</p></td>
+<td><p>26.6874</p></td>
+<td><p>26.6874</p></td>
+<td><p>3.5e-08</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rho (autocorrelation of the true effects)</p></td>
+<td><p>0.865613</p></td>
+<td><p>0.865613</p></td>
+<td><p>1.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>QE</p></td>
+<td><p>856.164</p></td>
+<td><p>856.164</p></td>
+<td><p>3.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>QM</p></td>
+<td><p>848.063</p></td>
+<td><p>848.063</p></td>
+<td><p>7.9e-07</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood (REML)</p></td>
+<td><p>-232.27</p></td>
+<td><p>-232.27</p></td>
+<td><p>4.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AIC</p></td>
+<td><p>476.54</p></td>
+<td><p>476.54</p></td>
+<td><p>1.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>BIC</p></td>
+<td><p>490.681</p></td>
+<td><p>490.681</p></td>
+<td><p>4.5e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="car-correlation-decays-with-the-months-apart">
+<h3>CAR: correlation decays with the months apart<a class="headerlink" href="#car-correlation-decays-with-the-months-apart" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>CAR: correlation decays with the months apart</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mean at 3 months: estimate</p></td>
+<td><p>-26.0293</p></td>
+<td><p>-26.0293</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 3 months: standard error</p></td>
+<td><p>1.06957</p></td>
+<td><p>1.06957</p></td>
+<td><p>8.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 3 months: z value</p></td>
+<td><p>-24.3361</p></td>
+<td><p>-24.3361</p></td>
+<td><p>8.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 3 months: CI lower</p></td>
+<td><p>-28.1256</p></td>
+<td><p>-28.1256</p></td>
+<td><p>1.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 3 months: CI upper</p></td>
+<td><p>-23.9329</p></td>
+<td><p>-23.9329</p></td>
+<td><p>9.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: estimate</p></td>
+<td><p>-27.3838</p></td>
+<td><p>-27.3838</p></td>
+<td><p>3.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 6 months: standard error</p></td>
+<td><p>1.05045</p></td>
+<td><p>1.05045</p></td>
+<td><p>7.3e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: z value</p></td>
+<td><p>-26.0686</p></td>
+<td><p>-26.0686</p></td>
+<td><p>1.8e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 6 months: CI lower</p></td>
+<td><p>-29.4426</p></td>
+<td><p>-29.4426</p></td>
+<td><p>1.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 6 months: CI upper</p></td>
+<td><p>-25.3249</p></td>
+<td><p>-25.3249</p></td>
+<td><p>1.2e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: estimate</p></td>
+<td><p>-28.7339</p></td>
+<td><p>-28.7339</p></td>
+<td><p>5.5e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 12 months: standard error</p></td>
+<td><p>1.06366</p></td>
+<td><p>1.06366</p></td>
+<td><p>8.6e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: z value</p></td>
+<td><p>-27.0143</p></td>
+<td><p>-27.0143</p></td>
+<td><p>1.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at 12 months: CI lower</p></td>
+<td><p>-30.8186</p></td>
+<td><p>-30.8186</p></td>
+<td><p>7.1e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at 12 months: CI upper</p></td>
+<td><p>-26.6491</p></td>
+<td><p>-26.6491</p></td>
+<td><p>3.9e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: estimate</p></td>
+<td><p>-26.0515</p></td>
+<td><p>-26.0515</p></td>
+<td><p>3.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at long term: standard error</p></td>
+<td><p>1.53722</p></td>
+<td><p>1.53722</p></td>
+<td><p>9.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: z value</p></td>
+<td><p>-16.9472</p></td>
+<td><p>-16.9472</p></td>
+<td><p>1.3e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean at long term: CI lower</p></td>
+<td><p>-29.0644</p></td>
+<td><p>-29.0644</p></td>
+<td><p>1.3e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean at long term: CI upper</p></td>
+<td><p>-23.0387</p></td>
+<td><p>-23.0387</p></td>
+<td><p>5.1e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>tau2 (common to all occasions)</p></td>
+<td><p>26.9825</p></td>
+<td><p>26.9825</p></td>
+<td><p>3.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>rho (autocorrelation of the true effects)</p></td>
+<td><p>0.971571</p></td>
+<td><p>0.971571</p></td>
+<td><p>1.8e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>QE</p></td>
+<td><p>856.164</p></td>
+<td><p>856.164</p></td>
+<td><p>3.4e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>QM</p></td>
+<td><p>844.867</p></td>
+<td><p>844.867</p></td>
+<td><p>9.0e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood (REML)</p></td>
+<td><p>-233.294</p></td>
+<td><p>-233.294</p></td>
+<td><p>4.8e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AIC</p></td>
+<td><p>478.587</p></td>
+<td><p>478.587</p></td>
+<td><p>5.7e-14</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>BIC</p></td>
+<td><p>492.728</p></td>
+<td><p>492.728</p></td>
+<td><p>5.1e-13</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tests">
+<h3>Tests<a class="headerlink" href="#tests" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tests</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HAR against AR: likelihood ratio statistic (3 df)</p></td>
+<td><p>1.81563</p></td>
+<td><p>1.81563</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>HAR against AR: p value</p></td>
+<td><p>0.611539</p></td>
+<td><p>0.611539</p></td>
+<td><p>5.7e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AR: omnibus test that the four means are equal, QM (3 df)</p></td>
+<td><p>13.4842</p></td>
+<td><p>13.4842</p></td>
+<td><p>3.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AR: omnibus test, p value</p></td>
+<td><p>0.00369829</p></td>
+<td><p>0.00369829</p></td>
+<td><p>6.3e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AR: 6 months minus 3 months</p></td>
+<td><p>-1.45191</p></td>
+<td><p>-1.45191</p></td>
+<td><p>2.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AR: 6 months minus 3 months, p value</p></td>
+<td><p>0.0558787</p></td>
+<td><p>0.0558787</p></td>
+<td><p>5.8e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AR: 12 months minus 6 months</p></td>
+<td><p>-1.31167</p></td>
+<td><p>-1.31167</p></td>
+<td><p>6.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AR: 12 months minus 6 months, p value</p></td>
+<td><p>0.0819369</p></td>
+<td><p>0.0819369</p></td>
+<td><p>9.6e-12</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AR: long term minus 12 months</p></td>
+<td><p>2.30837</p></td>
+<td><p>2.30837</p></td>
+<td><p>8.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AR: long term minus 12 months, p value</p></td>
+<td><p>0.0181559</p></td>
+<td><p>0.0181559</p></td>
+<td><p>1.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AR: long term minus 3 months</p></td>
+<td><p>-0.455212</p></td>
+<td><p>-0.455212</p></td>
+<td><p>9.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>AR: long term minus 3 months, standard error</p></td>
+<td><p>1.30633</p></td>
+<td><p>1.30633</p></td>
+<td><p>1.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>AR: long term minus 3 months, p value</p></td>
+<td><p>0.727489</p></td>
+<td><p>0.727489</p></td>
+<td><p>8.5e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="predicted-mean-per-occasion-ar-model">
+<h3>Predicted mean per occasion (AR model)<a class="headerlink" href="#predicted-mean-per-occasion-ar-model" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Predicted mean per occasion (AR model)</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python minus R</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3 months: prediction</p></td>
+<td><p>-25.9418</p></td>
+<td><p>-25.9418</p></td>
+<td><p>2.7e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>3 months: CI lower</p></td>
+<td><p>-28.0656</p></td>
+<td><p>-28.0656</p></td>
+<td><p>1.1e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>3 months: CI upper</p></td>
+<td><p>-23.818</p></td>
+<td><p>-23.818</p></td>
+<td><p>5.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>3 months: prediction interval lower</p></td>
+<td><p>-36.2873</p></td>
+<td><p>-36.2873</p></td>
+<td><p>7.0e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>3 months: prediction interval upper</p></td>
+<td><p>-15.5963</p></td>
+<td><p>-15.5963</p></td>
+<td><p>6.5e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>6 months: prediction</p></td>
+<td><p>-27.3937</p></td>
+<td><p>-27.3937</p></td>
+<td><p>3.2e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>6 months: CI lower</p></td>
+<td><p>-29.4554</p></td>
+<td><p>-29.4554</p></td>
+<td><p>8.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>6 months: CI upper</p></td>
+<td><p>-25.3319</p></td>
+<td><p>-25.3319</p></td>
+<td><p>7.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>6 months: prediction interval lower</p></td>
+<td><p>-37.7266</p></td>
+<td><p>-37.7266</p></td>
+<td><p>6.8e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>6 months: prediction interval upper</p></td>
+<td><p>-17.0608</p></td>
+<td><p>-17.0608</p></td>
+<td><p>6.7e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>12 months: prediction</p></td>
+<td><p>-28.7054</p></td>
+<td><p>-28.7054</p></td>
+<td><p>9.4e-11</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>12 months: CI lower</p></td>
+<td><p>-30.7629</p></td>
+<td><p>-30.7629</p></td>
+<td><p>9.4e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>12 months: CI upper</p></td>
+<td><p>-26.6478</p></td>
+<td><p>-26.6478</p></td>
+<td><p>7.5e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>12 months: prediction interval lower</p></td>
+<td><p>-39.0375</p></td>
+<td><p>-39.0375</p></td>
+<td><p>6.8e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>12 months: prediction interval upper</p></td>
+<td><p>-18.3733</p></td>
+<td><p>-18.3733</p></td>
+<td><p>6.6e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>long term: prediction</p></td>
+<td><p>-26.397</p></td>
+<td><p>-26.397</p></td>
+<td><p>1.8e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>long term: CI lower</p></td>
+<td><p>-29.0274</p></td>
+<td><p>-29.0274</p></td>
+<td><p>9.1e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>long term: CI upper</p></td>
+<td><p>-23.7666</p></td>
+<td><p>-23.7666</p></td>
+<td><p>5.6e-10</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-even"><td><p>long term: prediction interval lower</p></td>
+<td><p>-36.8582</p></td>
+<td><p>-36.8582</p></td>
+<td><p>6.8e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+<tr class="row-odd"><td><p>long term: prediction interval upper</p></td>
+<td><p>-15.9357</p></td>
+<td><p>-15.9357</p></td>
+<td><p>6.5e-09</p></td>
+<td><p>ok</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="figures-drawn-in-r">
+<h2>Figures drawn in R<a class="headerlink" href="#figures-drawn-in-r" title="Link to this heading">¶</a></h2>
+<p>The lesson shows the Python figure. The same figure drawn by R:</p>
+<p><img alt="Study trajectories over the four occasions with the pooled means, R" src="../../_images/fig_ishak2007_R.png" /></p>
+</section>
+<section id="summary-of-the-check">
+<h2>Summary of the check<a class="headerlink" href="#summary-of-the-check" title="Link to this heading">¶</a></h2>
+<p><em>About the counts.</em> The tables on this page list 128 values. The text below may count saved quantities that are not all listed in a table (it names 16, 128), so its numbers can differ from the 128 listed here.</p>
+<p>The tables above set the R value beside the Python value for 128 quantities. The largest absolute difference from R in any of them is 8.3e-05;
+16 quantities differ by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was written by the scripts in this folder to
+<code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>All 16 flagged rows belong to the HAR model. The differences show up in the sixth significant digit at most. The between-study variances of the HAR model are numbers between 22 and 34, and they differ from R by at most 8.3e-05 in absolute terms,
+which is 2.5e-06 in relative terms. The differences in the z values, the interval limits and QM of that model follow from these. In the data table, the AR table, the CAR table and the prediction table the largest difference is 7.9e-07.</p>
+<p>The cause is the stopping point of the optimiser, not the model. The HAR likelihood is flat near its maximum (five variance parameters, and only 11 studies with a long-term value), and R’s default optimiser stops a little
+earlier than Python’s optimiser (and than R’s other optimisers). This was measured by refitting the HAR model in R with other optimisers (script <code class="docutils literal notranslate"><span class="pre">check_har_optimum.R</span></code>, results in <code class="docutils literal notranslate"><span class="pre">check_har_optimum.json</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>HAR fit</p></th>
+<th class="head"><p>tau2, 3 months</p></th>
+<th class="head"><p>tau2, 6 months</p></th>
+<th class="head"><p>tau2, 12 months</p></th>
+<th class="head"><p>tau2, long term</p></th>
+<th class="head"><p>rho</p></th>
+<th class="head"><p>Restricted log-likelihood</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R, default optimiser (nlminb)</p></td>
+<td><p>22.72579</p></td>
+<td><p>33.72937</p></td>
+<td><p>26.14254</p></td>
+<td><p>31.18040</p></td>
+<td><p>0.8831529</p></td>
+<td><p>-231.36235921116</p></td>
+</tr>
+<tr class="row-odd"><td><p>R, nlminb with rel.tol = 1e-12</p></td>
+<td><p>did not converge</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>R, optimizer = “BFGS”</p></td>
+<td><p>22.72575</p></td>
+<td><p>33.72945</p></td>
+<td><p>26.14257</p></td>
+<td><p>31.18032</p></td>
+<td><p>0.8831531</p></td>
+<td><p>-231.36235921103</p></td>
+</tr>
+<tr class="row-odd"><td><p>R, optimizer = “Nelder-Mead”</p></td>
+<td><p>22.72576</p></td>
+<td><p>33.72946</p></td>
+<td><p>26.14257</p></td>
+<td><p>31.18033</p></td>
+<td><p>0.8831532</p></td>
+<td><p>-231.36235921103</p></td>
+</tr>
+<tr class="row-even"><td><p>Python, default</p></td>
+<td><p>22.72575</p></td>
+<td><p>33.72945</p></td>
+<td><p>26.14257</p></td>
+<td><p>31.18033</p></td>
+<td><p>0.8831531</p></td>
+<td><p>-231.36235921103</p></td>
+</tr>
+</tbody>
+</table>
+<p>The restricted log-likelihood reached by Python is higher than the one reached by R’s default by about 1.3e-10, and it equals the value R itself reaches with <code class="docutils literal notranslate"><span class="pre">optimizer</span> <span class="pre">=</span> <span class="pre">&quot;BFGS&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;Nelder-Mead&quot;</span></code>.
+So the Python value sits a hair closer to the maximum. Asking R’s default optimiser for a tighter tolerance (<code class="docutils literal notranslate"><span class="pre">rel.tol</span> <span class="pre">=</span> <span class="pre">1e-12</span></code>) ends with a convergence error. None of this matters for interpretation: every version of the fit gives the same estimates to five significant digits.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="influence.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</span></a><a class="pn-next" href="kalaian1996.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Two outcomes per study with missing outcomes: coaching for the SAT</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Numbers checked against R: Repeated measurements over time: autoregressive structures</a><ul>
+<li><a class="reference internal" href="#r-code">R code</a></li>
+<li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
+<li><a class="reference internal" href="#data-and-sampling-covariance-matrix-v-82-x-82">Data and sampling covariance matrix V (82 x 82)</a></li>
+<li><a class="reference internal" href="#har-autoregressive-one-variance-per-occasion">HAR: autoregressive, one variance per occasion</a></li>
+<li><a class="reference internal" href="#ar-autoregressive-one-common-variance">AR: autoregressive, one common variance</a></li>
+<li><a class="reference internal" href="#car-correlation-decays-with-the-months-apart">CAR: correlation decays with the months apart</a></li>
+<li><a class="reference internal" href="#tests">Tests</a></li>
+<li><a class="reference internal" href="#predicted-mean-per-occasion-ar-model">Predicted mean per occasion (AR model)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#figures-drawn-in-r">Figures drawn in R</a></li>
+<li><a class="reference internal" href="#summary-of-the-check">Summary of the check</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

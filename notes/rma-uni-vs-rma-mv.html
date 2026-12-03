@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A comparison of rma() and rma.mv() - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/rma-uni-vs-rma-mv.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="a-comparison-of-rma-and-rma-mv">
+<h1>A comparison of rma() and rma.mv()<a class="headerlink" href="#a-comparison-of-rma-and-rma-mv" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / A comparison of rma() and rma.mv()</p><p>R functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.uni.html"><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></a>, <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.mv.html"><code class="docutils literal notranslate"><span class="pre">rma.mv</span></code></a> (R has no separate tip on this).</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 81 values, largest difference 1.4e-09. <a class="reference internal" href="../r-check/notes/rma-uni-vs-rma-mv.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rma()</span></code> fits the standard meta-analytic models (equal-effects, random-effects and mixed-effects meta-regression) with one heterogeneity parameter, tau^2. <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> fits the much wider family of multilevel and multivariate models. The two overlap: a standard random-effects model can be written as a model for the effect sizes with one random effect per study, and <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> then has to return the same answer. This page checks that overlap on the BCG vaccine trials (13 trials, log odds ratios) and points out where the two functions legitimately differ: the heterogeneity estimator (a dedicated routine against a general optimiser), the available tests, and what each function reports.</p>
+<p>The data come from <code class="docutils literal notranslate"><span class="pre">dat.bcg</span></code> (Python: <code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;dat.bcg&quot;)</span></code>). Log risk ratios and their sampling variances are computed with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>. The rows are not shown here.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Fit the equal-effects model with <code class="docutils literal notranslate"><span class="pre">rma(method</span> <span class="pre">=</span> <span class="pre">&quot;FE&quot;)</span></code> and with <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> without random effects.</p></li>
+<li><p>Fit the random-effects model by REML with <code class="docutils literal notranslate"><span class="pre">rma()</span></code> and with <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> using a random intercept for each trial (<code class="docutils literal notranslate"><span class="pre">random</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">trial</span></code>); then the same by ML.</p></li>
+<li><p>Fit a meta-regression on absolute latitude both ways.</p></li>
+<li><p>Compare the tests available: z tests, t tests with k - p degrees of freedom, and the Knapp and Hartung adjustment (<code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">=</span> <span class="pre">&quot;knha&quot;</span></code>), which both functions accept.</p></li>
+<li><p>Compare the log-likelihood and AIC.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The same meta-analysis with rma() and with rma_mv(): the BCG vaccine trials (log odds ratios)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"dat.bcg"</span><span class="p">)</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"OR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"tpos"</span><span class="p">],</span> <span class="n">bi</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"tneg"</span><span class="p">],</span> <span class="n">ci</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"cpos"</span><span class="p">],</span> <span class="n">di</span><span class="o">=</span><span class="n">dat</span><span class="p">[</span><span class="s2">"cneg"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+<span class="n">dat</span><span class="p">[</span><span class="s2">"study"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dat</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>   <span class="c1"># one random effect per trial</span>
+<span class="n">y</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]</span>
+
+<span class="c1"># 1. Equal-effects model: no random effects in rma_mv</span>
+<span class="n">fe_uni</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"FE"</span><span class="p">)</span>
+<span class="n">fe_mv</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">)</span>
+
+<span class="c1"># 2. Random-effects model: tau^2 in rma() is sigma^2 of a trial-level random effect in rma_mv()</span>
+<span class="n">re_uni</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="n">re_mv</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+
+<span class="c1"># 3. Same, estimated by maximum likelihood</span>
+<span class="n">ml_uni</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="n">ml_mv</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+
+<span class="c1"># 4. Meta-regression on absolute latitude</span>
+<span class="n">mr_uni</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="n">mr_mv</span>  <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+
+<span class="c1"># 5. Tests: z (default), t with k - p degrees of freedom, and the Knapp and Hartung adjustment</span>
+<span class="n">t_mv</span>    <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"t"</span><span class="p">)</span>
+<span class="n">knha</span>    <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"knha"</span><span class="p">)</span>
+<span class="n">knha_mv</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"knha"</span><span class="p">)</span>
+<span class="n">knha_mr</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"knha"</span><span class="p">)</span>
+<span class="n">knha_mr_mv</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_mv</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">mods</span><span class="o">=</span><span class="s2">"~ ablat"</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="s2">"~ 1 | study"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s2">"knha"</span><span class="p">)</span>
+
+<span class="c1"># 6. Log-likelihood and information criteria</span>
+<span class="n">ll_uni</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">re_uni</span><span class="p">);</span> <span class="n">ll_mv</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">re_mv</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re_mv</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Multivariate Meta-Analysis Model (k = 13; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.3378  0.5812     13     no   study 
+
+Test for Heterogeneity:
+Q(df = 12) = 163.1649, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7452  0.1860  -4.0057  &lt;.0001  -1.1098  -0.3806  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<section id="the-two-functions-give-the-same-model">
+<h3>The two functions give the same model<a class="headerlink" href="#the-two-functions-give-the-same-model" title="Link to this heading">¶</a></h3>
+<p>The random-effects estimate of the mean log risk ratio is -0.7452 with <code class="docutils literal notranslate"><span class="pre">rma()</span></code> and -0.7452 with <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> (REML), and the heterogeneity is 0.3378 (tau^2) and 0.3378 (the variance of the trial random effect).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Equal-effects model</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma(): estimate</p></td>
+<td><p>-0.436139</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): estimate</p></td>
+<td><p>-0.436139</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): standard error</p></td>
+<td><p>0.0422655</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): standard error</p></td>
+<td><p>0.0422655</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): p value</p></td>
+<td><p>5.77962e-25</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): p value</p></td>
+<td><p>5.77962e-25</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): QE</p></td>
+<td><p>163.165</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): QE</p></td>
+<td><p>163.165</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Meta-regression on absolute latitude (REML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma(): intercept</p></td>
+<td><p>0.301034</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): intercept</p></td>
+<td><p>0.301045</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): intercept standard error</p></td>
+<td><p>0.214649</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): intercept standard error</p></td>
+<td><p>0.214628</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): intercept p value</p></td>
+<td><p>0.16078</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): intercept p value</p></td>
+<td><p>0.160725</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): slope</p></td>
+<td><p>-0.0315336</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): slope</p></td>
+<td><p>-0.0315338</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): slope standard error</p></td>
+<td><p>0.00627637</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): slope standard error</p></td>
+<td><p>0.0062758</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): slope p value</p></td>
+<td><p>5.05589e-07</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): slope p value</p></td>
+<td><p>5.04308e-07</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): residual tau^2</p></td>
+<td><p>0.0504467</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): residual sigma^2</p></td>
+<td><p>0.0504331</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): QM</p></td>
+<td><p>25.2424</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): QM</p></td>
+<td><p>25.2473</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): QE</p></td>
+<td><p>25.0954</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): QE</p></td>
+<td><p>25.0954</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tests-and-intervals">
+<h3>Tests and intervals<a class="headerlink" href="#tests-and-intervals" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> defaults to z tests; <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">=</span> <span class="pre">&quot;t&quot;</span></code> gives t tests with k - p degrees of freedom (12 here), which widens the interval to (-1.1505, -0.3399) but leaves the standard error unchanged (0.1860). The Knapp and Hartung adjustment goes further: it rescales the variance of the estimate, so the standard error changes to 0.1867 and the interval to (-1.1520, -0.3383) with <code class="docutils literal notranslate"><span class="pre">rma(test</span> <span class="pre">=</span> <span class="pre">&quot;knha&quot;)</span></code>. In the meta-regression the adjusted standard errors of the two functions also match, and the t reference distribution uses k - p = 11 degrees of freedom.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tests and confidence intervals for the mean (random-effects, REML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma.mv() with test = “z”: standard error</p></td>
+<td><p>0.186028</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv() with test = “z”: p value</p></td>
+<td><p>6.18263e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>rma.mv() with test = “z”: lower confidence bound</p></td>
+<td><p>-1.10979</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv() with test = “t”: p value</p></td>
+<td><p>0.00174363</p></td>
+</tr>
+<tr class="row-even"><td><p>rma.mv() with test = “t”: lower confidence bound</p></td>
+<td><p>-1.1505</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv() with test = “t”: upper confidence bound</p></td>
+<td><p>-0.339858</p></td>
+</tr>
+<tr class="row-even"><td><p>rma.mv() with test = “t”: degrees of freedom</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma() with test = “knha”: standard error</p></td>
+<td><p>0.186726</p></td>
+</tr>
+<tr class="row-even"><td><p>rma() with test = “knha”: p value</p></td>
+<td><p>0.00179127</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma() with test = “knha”: lower confidence bound</p></td>
+<td><p>-1.15202</p></td>
+</tr>
+<tr class="row-even"><td><p>rma() with test = “knha”: upper confidence bound</p></td>
+<td><p>-0.338336</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma() with test = “knha”: degrees of freedom</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>rma.mv() with test = “knha”: standard error</p></td>
+<td><p>0.186726</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv() with test = “knha”: p value</p></td>
+<td><p>0.00179127</p></td>
+</tr>
+<tr class="row-even"><td><p>rma.mv() with test = “knha”: lower confidence bound</p></td>
+<td><p>-1.15202</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv() with test = “knha”: upper confidence bound</p></td>
+<td><p>-0.338336</p></td>
+</tr>
+<tr class="row-even"><td><p>rma.mv() with test = “knha”: degrees of freedom</p></td>
+<td><p>12</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Knapp and Hartung adjustment in the meta-regression on absolute latitude</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma(): intercept standard error</p></td>
+<td><p>0.257092</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): intercept standard error</p></td>
+<td><p>0.257077</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): intercept p value</p></td>
+<td><p>0.266372</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): intercept p value</p></td>
+<td><p>0.26633</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): slope standard error</p></td>
+<td><p>0.00751743</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): slope standard error</p></td>
+<td><p>0.00751704</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): slope p value</p></td>
+<td><p>0.00149884</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): slope p value</p></td>
+<td><p>0.00149822</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): degrees of freedom</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): degrees of freedom</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): QM (F-scaled)</p></td>
+<td><p>17.5958</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): QM (F-scaled)</p></td>
+<td><p>17.5978</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="likelihood">
+<h3>Likelihood<a class="headerlink" href="#likelihood" title="Link to this heading">¶</a></h3>
+<p>The REML log-likelihood is -12.5757 in both functions, so models fitted by the two can be compared with the same information criteria (AIC 29.151).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Likelihood-based quantities (REML fits)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma(): log-likelihood</p></td>
+<td><p>-12.5757</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): log-likelihood</p></td>
+<td><p>-12.5757</p></td>
+</tr>
+<tr class="row-even"><td><p>rma(): AIC</p></td>
+<td><p>29.1513</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.mv(): AIC</p></td>
+<td><p>29.1513</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>For these data rma() and rma_mv() fit the same model: the mean log risk ratio is -0.7452 and the heterogeneity 0.3378 in both, and the REML log-likelihood is -12.5757. With t tests, rma_mv widens the interval to (-1.1505, -0.3399) and leaves the standard error at 0.1860. The Knapp and Hartung adjustment changes the standard error to 0.1867. Because the log-likelihoods agree, models from the two functions can be compared with the same information criteria.</p>
+<p>Wolfgang Viechtbauer’s reference pages for the functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.uni.html"><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></a>, <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.mv.html"><code class="docutils literal notranslate"><span class="pre">rma.mv</span></code></a>.</p>
+</section>
+<section id="reproducibility">
+<h2>Reproducibility<a class="headerlink" href="#reproducibility" title="Link to this heading">¶</a></h2>
+<p>All values on this page come from one run of each script.</p>
+</section>
+<section id="credit">
+<h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
+<p>Inspired by the “A Comparison of rma.uni() and rma.mv()” page of the <code>metafor</code> project documentation, <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:rma.uni_vs_rma.mv">https://www.metafor-project.org/doku.php/tips:rma.uni_vs_rma.mv</a>; see the original for the R version. The text, code and examples on this page were written for this project.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="different-tau2-across-subgroups.html"><span class="pn-label">previous</span><span class="pn-title">Letting tau^2 differ across subgroups</span></a><a class="pn-next" href="speeding-up-model-fitting.html"><span class="pn-label">next</span><span class="pn-title">Speeding up model fitting</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">A comparison of rma() and rma.mv()</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#the-two-functions-give-the-same-model">The two functions give the same model</a></li>
+<li><a class="reference internal" href="#tests-and-intervals">Tests and intervals</a></li>
+<li><a class="reference internal" href="#likelihood">Likelihood</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#reproducibility">Reproducibility</a></li>
+<li><a class="reference internal" href="#credit">Credit</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

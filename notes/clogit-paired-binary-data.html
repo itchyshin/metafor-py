@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matched-pair binary data: conditional logistic regression in a meta-analysis - metafor-py (Python)</title>
+<link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/clogit-paired-binary-data.html">
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+<link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
+<link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
+<link rel="stylesheet" href="../_static/pydata-like.css">
+<script src="../_static/documentation_options.js?v=7f41d439"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/mathjax-config.js?v=9dff3c10"></script>
+<script defer="defer" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../_static/pydata-like.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<header class="navbar bd-header">
+  <div class="navbar-inner">
+    <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="../index.html"><span class="brand-name">metafor-py</span></a>
+    <div class="navbar-menu" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <a href="../getting-started.html">Getting started</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../analyses/index.html">Analysis examples</a>
+      <a href="../plots.html">Plots</a>
+      <a href="../function-map.html">Function map</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true">More<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-more-menu">
+      <a href="../tips.html">Tips</a>
+      <a href="index.html" aria-current="page">Tips and notes</a>
+      <a href="../recipes.html">Recipes</a>
+      <a href="../datasets.html">Datasets</a>
+      <a href="../help.html">Help</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../features.html">Features</a>
+      <a href="../compared-with-r.html">Compared with R</a>
+      <a href="../match-r.html">How closely we match R</a>
+      <a href="../verification.html">Verification</a>
+      <a href="../limitations.html">Limitations</a>
+      <a href="../news.html">News</a>
+      <a href="../updates.html">Updates</a>
+      <a href="../credits-and-links.html">Credits and links</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <div class="navbar-end">
+      <form class="search" action="../search.html" method="get" role="search">
+        <label class="visually-hidden" for="nav-search">Search the docs</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+      </form>
+      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"
+        onclick="(function(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c){c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('mf-theme',n);}catch(e){}})()">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="page bd-container has-sidebar has-toc">
+  <nav class="bd-sidebar" aria-label="Section navigation">
+    <details class="sec-nav" open>
+      <summary>Section navigation</summary>
+      <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analyses/index.html">Analysis examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification against R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plots.html">Plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function-map.html">Function map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">Features and R parity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tips.html">Tips</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tips and notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma.html">Convergence problems with the rma() function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-factors-interactions.html">Models with multiple factors and their interactions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="non-linear-meta-regression.html">Curved relationships in meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deltamethod.html">Standard errors of transformed estimates: the delta method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes.html">Frequently needed recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Datasets: the metadat data in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Documentation and help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cheat-sheet.html">Python cheat sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../match-r.html">How closely we match R</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../three-way.html">R, Python and Julia compared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations and documented gaps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates.html">Updates: what changed in the Python version, by date</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits-and-links.html">Credits, licences and further reading</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="main" class="content">
+  <section id="matched-pair-binary-data-conditional-logistic-regression-in-a-meta-analysis">
+<h1>Matched-pair binary data: conditional logistic regression in a meta-analysis<a class="headerlink" href="#matched-pair-binary-data-conditional-logistic-regression-in-a-meta-analysis" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Matched-pair binary data: conditional logistic regression in a meta-analysis</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:clogit_paired_binary_data">the <code>metafor</code> project tip</a>.</p>
+<p>Checked against R <code>metafor</code> 5.3-4: 24 values, largest difference 6.9e-08. <a class="reference internal" href="../r-check/notes/clogit-paired-binary-data.html"><span class="std std-doc">Details</span></a></p>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>In a matched-pair design each case is paired with a control (or each person is measured twice) and a binary exposure is recorded for both members. Within a study the data reduce to four counts of pairs: both exposed (n11), only the case exposed (n10), only the control exposed (n01) and neither (n00). Only the discordant pairs, n10 and n01, carry information about the odds ratio. Conditional on the number of discordant pairs m = n10 + n01, n10 is binomial with probability p = OR / (1 + OR), so logit(p) is the log odds ratio.</p>
+<p>In <code>metafor</code> this is <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> with <code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">=</span> <span class="pre">&quot;PLO&quot;</span></code> (the logit of a proportion), <code class="docutils literal notranslate"><span class="pre">xi</span> <span class="pre">=</span> <span class="pre">n10</span></code> and <code class="docutils literal notranslate"><span class="pre">ni</span> <span class="pre">=</span> <span class="pre">n10</span> <span class="pre">+</span> <span class="pre">n01</span></code>; the intercept is the pooled log odds ratio. The common-effect version
+(<code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;FE&quot;</span></code>) reproduces the pooled conditional logistic regression, which in closed form is log(sum of n10 / sum of n01). The random-effects version (<code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;ML&quot;</span></code>) is the mixed-effects logistic regression that <code class="docutils literal notranslate"><span class="pre">lme4::glmer</span></code> fits.
+This page fits both, adds a two-stage analysis for comparison, and checks them against implementations outside <code>metafor</code>.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Read the study tables and form m = n10 + n01 for each study.</p></li>
+<li><p>Fit the common-effect binomial model, which is the pooled conditional logistic regression.</p></li>
+<li><p>Fit the random-effects binomial model with a study-level random intercept.</p></li>
+<li><p>Fit the two-stage alternative: the logit of n10 / m and its sampling variance, then <code class="docutils literal notranslate"><span class="pre">rma</span></code> with REML.</p></li>
+<li><p>Reproduce the common-effect estimate by hand, and compare with implementations outside <code>metafor</code>.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Meta-analysis of matched-pair binary data: conditional logistic regression through rma_glmm (12 simulated studies)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mf</span>
+
+<span class="n">tab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">genfromtxt</span><span class="p">(</span><span class="s2">"tables-sim.csv"</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># study, n11, n10, n01, n00: counts of pairs by (case exposed?, control exposed?)</span>
+<span class="n">n10</span><span class="p">,</span> <span class="n">n01</span> <span class="o">=</span> <span class="n">tab</span><span class="p">[</span><span class="s2">"n10"</span><span class="p">],</span> <span class="n">tab</span><span class="p">[</span><span class="s2">"n01"</span><span class="p">]</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">n10</span> <span class="o">+</span> <span class="n">n01</span>                      <span class="c1"># discordant pairs: the only pairs that carry information about the odds ratio</span>
+
+<span class="c1"># Given m discordant pairs, the number n10 in which only the case is exposed is binomial with</span>
+<span class="c1"># logit(p) = log odds ratio, so the conditional analysis is a logistic model for n10 out of m ("PLO", logit of a proportion).</span>
+<span class="c1"># (For this outcome measure rma_glmm fits a binomial logit model; its model argument is not needed.)</span>
+<span class="c1"># Common log odds ratio: binomial model with one intercept (this is what clogit gives)</span>
+<span class="n">fit_fe</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_glmm</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PLO"</span><span class="p">,</span> <span class="n">xi</span><span class="o">=</span><span class="n">n10</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"FE"</span><span class="p">)</span>
+<span class="c1"># Random log odds ratio: the same model with a study-level random intercept (what glmer gives)</span>
+<span class="n">fit_re</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_glmm</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PLO"</span><span class="p">,</span> <span class="n">xi</span><span class="o">=</span><span class="n">n10</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"ML"</span><span class="p">)</span>
+<span class="c1"># Two-stage alternative: logit(n10 / m) with its known sampling variance, then an ordinary random-effects model</span>
+<span class="n">dat</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">escalc</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PLO"</span><span class="p">,</span> <span class="n">xi</span><span class="o">=</span><span class="n">n10</span><span class="p">,</span> <span class="n">ni</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
+<span class="n">fit_ts</span> <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_uni</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"REML"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit_fe</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">fit_fe</span><span class="o">.</span><span class="n">se</span><span class="p">,</span> <span class="n">fit_re</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">fit_re</span><span class="o">.</span><span class="n">se</span><span class="p">,</span> <span class="n">fit_re</span><span class="o">.</span><span class="n">tau2</span><span class="p">)</span>
+
+<span class="c1"># The common-effect estimate by hand: log of (all type-10 pairs) / (all type-01 pairs)</span>
+<span class="n">hand</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">n10</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n01</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">n10</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">n01</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hand</span><span class="p">)</span>
+
+<span class="c1"># Cross-check outside metafor: conditional logistic regression on the pair-level data with statsmodels (the Python counterpart of survival::clogit)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.discrete.conditional_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConditionalLogit</span>
+
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">genfromtxt</span><span class="p">(</span><span class="s2">"pairs-sim.csv"</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># study, pair, ctrl, case (0/1 exposure of the control and of the case)</span>
+<span class="n">npair</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">npair</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">npair</span><span class="p">)]</span>                           <span class="c1"># first member of each pair is the case</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="s2">"case"</span><span class="p">],</span> <span class="n">pairs</span><span class="p">[</span><span class="s2">"ctrl"</span><span class="p">]]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">npair</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">npair</span><span class="p">)]</span>                   <span class="c1"># one stratum per pair</span>
+<span class="n">fit_cl</span> <span class="o">=</span> <span class="n">ConditionalLogit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"newton"</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">disp</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit_cl</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="n">fit_cl</span><span class="o">.</span><span class="n">bse</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Cross-check outside <code>metafor</code>, with statsmodels:</p>
+<p>These snippets run on their own from a clone of the repository (see Getting started) and the files in this folder are in the working directory.</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0.48169247] [0.0894902] [0.50109197] [0.19757904] 0.3373261526559922
+(np.float64(0.4816924734960487), np.float64(0.08949077620090307))
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p>The pooled odds ratio under the random-effects model is 1.65 (95% interval 1.12 to 2.43); the common-effect log odds ratio is 0.482 (standard error 0.089), and the estimated among-study variance is 0.337.
+Allowing the odds ratio to vary between studies roughly doubles the standard error (0.089 to 0.198), because the simulated studies differ substantially.</p>
+<section id="common-log-odds-ratio-rma-glmm-method-fe">
+<h3>Common log odds ratio (rma.glmm, method FE)<a class="headerlink" href="#common-log-odds-ratio-rma-glmm-method-fe" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Common log odds ratio (rma.glmm, method FE)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Log odds ratio (estimate)</p></td>
+<td><p>0.481692</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.0894902</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>5.38263</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>7.3406e-08</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.306295</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.65709</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-likelihood</p></td>
+<td><p>-46.8841</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="random-log-odds-ratio-rma-glmm-ml-random-study-intercept">
+<h3>Random log odds ratio (rma.glmm, ML, random study intercept)<a class="headerlink" href="#random-log-odds-ratio-rma-glmm-ml-random-study-intercept" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Random log odds ratio (rma.glmm, ML, random study intercept)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Log odds ratio (estimate)</p></td>
+<td><p>0.501092</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.197579</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>2.53616</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.0112076</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.113844</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.88834</p></td>
+</tr>
+<tr class="row-even"><td><p>Among-study variance (tau^2)</p></td>
+<td><p>0.337326</p></td>
+</tr>
+<tr class="row-odd"><td><p>Log-likelihood</p></td>
+<td><p>-25.4851</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="two-stage-random-effects-model-on-the-logit-of-n10-m-reml">
+<h3>Two-stage random-effects model on the logit of n10 / m (REML)<a class="headerlink" href="#two-stage-random-effects-model-on-the-logit-of-n10-m-reml" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Two-stage random-effects model on the logit of n10 / m (REML)</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Log odds ratio (estimate)</p></td>
+<td><p>0.494372</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard error</p></td>
+<td><p>0.198184</p></td>
+</tr>
+<tr class="row-even"><td><p>z value</p></td>
+<td><p>2.49451</p></td>
+</tr>
+<tr class="row-odd"><td><p>p value</p></td>
+<td><p>0.012613</p></td>
+</tr>
+<tr class="row-even"><td><p>CI lower</p></td>
+<td><p>0.105939</p></td>
+</tr>
+<tr class="row-odd"><td><p>CI upper</p></td>
+<td><p>0.882805</p></td>
+</tr>
+<tr class="row-even"><td><p>Among-study variance (tau^2)</p></td>
+<td><p>0.333406</p></td>
+</tr>
+</tbody>
+</table>
+<p>The two-stage estimate is close to the binomial mixed model but not identical: it treats the logit of n10 / m and its variance 1 / n10 + 1 / n01 as known quantities, while the binomial model works with the exact likelihood.</p>
+</section>
+<section id="against-implementations-outside-metafor">
+<h3>Against implementations outside <code>metafor</code><a class="headerlink" href="#against-implementations-outside-metafor" title="Link to this heading">¶</a></h3>
+<p>These rows are not part of the agreement count above. The common-effect analysis (all estimates should coincide; the standard error of <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> comes from a numerical Hessian, the one from the closed form is exact):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Implementation</p></th>
+<th class="head"><p>Log odds ratio</p></th>
+<th class="head"><p>Standard error</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma.glmm FE, R</p></td>
+<td><p>0.481692</p></td>
+<td><p>0.0894902</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma.glmm FE, Python</p></td>
+<td><p>0.481692</p></td>
+<td><p>0.0894902</p></td>
+</tr>
+<tr class="row-even"><td><p>survival::clogit on the pairs, R</p></td>
+<td><p>0.481692</p></td>
+<td><p>0.0894908</p></td>
+</tr>
+<tr class="row-odd"><td><p>statsmodels ConditionalLogit on the pairs, Python</p></td>
+<td><p>0.481692</p></td>
+<td><p>0.0894908</p></td>
+</tr>
+</tbody>
+</table>
+<p>The random-effects analysis (<code class="docutils literal notranslate"><span class="pre">glmer</span></code> is given the same number of quadrature points as <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> uses; the log-likelihoods are not compared because the two programs drop different constants):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Implementation</p></th>
+<th class="head"><p>Log odds ratio</p></th>
+<th class="head"><p>Standard error</p></th>
+<th class="head"><p>tau^2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rma.glmm ML, R</p></td>
+<td><p>0.501092</p></td>
+<td><p>0.197579</p></td>
+<td><p>0.337326</p></td>
+</tr>
+<tr class="row-odd"><td><p>rma_glmm ML, Python</p></td>
+<td><p>0.501092</p></td>
+<td><p>0.197579</p></td>
+<td><p>0.337326</p></td>
+</tr>
+<tr class="row-even"><td><p>lme4::glmer, 7 quadrature points, R</p></td>
+<td><p>0.501092</p></td>
+<td><p>0.197579</p></td>
+<td><p>0.337326</p></td>
+</tr>
+</tbody>
+</table>
+<p>Largest difference from the first row: common effect 3.6e-10 in the estimate and 5.8e-07 in the standard error; random effects 3.2e-10 in the estimate, 1.8e-09 in the standard error and 1.2e-08 in tau^2.</p>
+</section>
+</section>
+<section id="how-to-read-this">
+<h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
+<p>A pair in which both members are exposed (or neither) has the same conditional likelihood whatever the odds ratio is, so it drops out of the conditional analysis. Studies with few discordant pairs get little weight. The common-effect fit answers “what single odds ratio fits all studies best”; its interval is only valid if the studies share one odds ratio. With the simulated heterogeneity, the random-effects interval is the one to report. When some studies have very few discordant pairs, the two-stage approach (which relies on large-sample variances) is less trustworthy than the binomial model, and a study with n10 = 0 or n01 = 0 would need a continuity correction in the two-stage approach but not in the binomial model. <code class="docutils literal notranslate"><span class="pre">clogit</span></code> and <code class="docutils literal notranslate"><span class="pre">ConditionalLogit</span></code> work on the pair-level data; <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> works on the 2 x 2 summary of discordant pairs.</p>
+</section>
+<section id="not-yet-available">
+<h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The <code>metafor</code> <code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> for Python is a partial copy of the R function: it fits the measure used here (PLO), but several other measures and options are not matched to R at 1e-4 in the existing test suite (for example the incidence rate ratio with random effects, and <code class="docutils literal notranslate"><span class="pre">cor</span> <span class="pre">=</span> <span class="pre">TRUE</span></code>); nothing used on this page is affected, as the table shows.</p></li>
+</ul>
+</section>
+<section id="source">
+<h2>Source<a class="headerlink" href="#source" title="Link to this heading">¶</a></h2>
+<p>Inspired by the page “Conditional logistic regression for paired binary data” on the <code>metafor</code> project website (https://www.metafor-project.org/doku.php/tips:clogit_paired_binary_data); see the original for the R version. This page is written independently, with its own text, code and simulated data.</p>
+</section>
+<section id="licence-and-credit">
+<h2>Licence and credit<a class="headerlink" href="#licence-and-credit" title="Link to this heading">¶</a></h2>
+<p class="note"><code>metafor</code> for Python is translated from R <code>metafor</code> by <strong>Wolfgang Viechtbauer</strong> (<code>metafor</code> 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong>. R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p></section>
+</section>
+
+
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="multiple-factors-interactions.html"><span class="pn-label">previous</span><span class="pn-title">Models with multiple factors and their interactions</span></a><a class="pn-next" href="multiple-imputation-with-mice-and-metafor.html"><span class="pn-label">next</span><span class="pn-title">Multiple imputation for missing moderators</span></a>
+</nav>
+  </main>
+  <aside class="toc bd-toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+<li><a class="reference internal" href="#">Matched-pair binary data: conditional logistic regression in a meta-analysis</a><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li><a class="reference internal" href="#common-log-odds-ratio-rma-glmm-method-fe">Common log odds ratio (rma.glmm, method FE)</a></li>
+<li><a class="reference internal" href="#random-log-odds-ratio-rma-glmm-ml-random-study-intercept">Random log odds ratio (rma.glmm, ML, random study intercept)</a></li>
+<li><a class="reference internal" href="#two-stage-random-effects-model-on-the-logit-of-n10-m-reml">Two-stage random-effects model on the logit of n10 / m (REML)</a></li>
+<li><a class="reference internal" href="#against-implementations-outside-metafor">Against implementations outside <code>metafor</code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>
+<li><a class="reference internal" href="#not-yet-available">Not yet available</a></li>
+<li><a class="reference internal" href="#source">Source</a></li>
+<li><a class="reference internal" href="#licence-and-credit">Licence and credit</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+</div>
+<footer class="site-footer bd-footer">
+  <div class="footer-inner">
+    <div class="footer-start">
+<p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+    </div>
+    <div class="footer-end">
+<p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
+<p>Page layout modelled on the <a href="https://pydata-sphinx-theme.readthedocs.io/">PyData Sphinx Theme</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
