@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -84,7 +84,7 @@
   <section id="getting-started">
 <h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h1>
 <p>In R: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.uni.html"><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></a> is the model-fitting function used here, and the metafor project has <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses">worked analyses</a>.</p>
-<div class="status-ok"><p><strong>Under development.</strong> <code>metafor</code> for Python is <strong>not</strong> on PyPI yet, so <code>pip install metafor</code> will not find it. You run it from a copy of the repository, which is open to read at <code>github.com/itchyshin/metafor-py</code>.</p></div><h2>Try it in four steps</h2><ol><li>Get the repository (<code>git clone https://github.com/itchyshin/metafor-py.git</code>) and open a terminal in it. It is the folder that contains <code>src/</code> and <code>pyproject.toml</code>.</li><li>Use Python 3.10 or newer. The package itself needs <code>numpy</code> and <code>scipy</code> (the two packages the project declares as dependencies). The code on this page also imports <code>pandas</code> (the meta-regression block) and uses <code>matplotlib</code> (the forest-plot block, through <code>metafor.plot_render</code>), so make sure all four are available, for example with <code>python -m pip install numpy scipy pandas matplotlib</code>.</li><li>Copy the code blocks below, in order, into one file called <code>try_metafor.py</code>.</li><li>Run it with <code>PYTHONPATH=src python try_metafor.py</code>. <code>PYTHONPATH=src</code> tells Python where to find the package, because it is not installed. On Windows PowerShell use <code>$env:PYTHONPATH = "src"; python try_metafor.py</code>.</li></ol><p class="small">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with <code>PYTHONPATH=src</code> and was not tested with an install.</p><p>Every block below was run by the generator when this page was built (2026-12-02, Python 3.13.2, NumPy 2.5.5, SciPy 1.18.1, package commit <code></code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p><section id="load-the-module">
+<div class="status-ok"><p><strong>Under development.</strong> <code>metafor</code> for Python is <strong>not</strong> on PyPI yet, so <code>pip install metafor</code> will not find it. You run it from a copy of the repository, which is open to read at <code>github.com/itchyshin/metafor-py</code>.</p></div><h2>Try it in four steps</h2><ol><li>Get the repository (<code>git clone https://github.com/itchyshin/metafor-py.git</code>) and open a terminal in it. It is the folder that contains <code>src/</code> and <code>pyproject.toml</code>.</li><li>Use Python 3.10 or newer. The package itself needs <code>numpy</code> and <code>scipy</code> (the two packages the project declares as dependencies). The code on this page also imports <code>pandas</code> (the meta-regression block) and uses <code>matplotlib</code> (the forest-plot block, through <code>metafor.plot_render</code>), so make sure all four are available, for example with <code>python -m pip install numpy scipy pandas matplotlib</code>.</li><li>Copy the code blocks below, in order, into one file called <code>try_metafor.py</code>.</li><li>Run it with <code>PYTHONPATH=src python try_metafor.py</code>. <code>PYTHONPATH=src</code> tells Python where to find the package, because it is not installed. On Windows PowerShell use <code>$env:PYTHONPATH = "src"; python try_metafor.py</code>.</li></ol><p class="small">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with <code>PYTHONPATH=src</code> and was not tested with an install.</p><p>Every block below was run by the generator when this page was built (2026-12-03, Python 3.13.2, NumPy 2.5.5, SciPy 1.18.1, package commit <code>c3d8df9</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p><section id="load-the-module">
 <h2>Load the module<a class="headerlink" href="#load-the-module" title="Link to this heading">¶</a></h2>
 <p>The Python package is imported as <code>metafor</code> (import <code>metafor</code>). numpy is the standard Python array library; the examples below use it to type small tables of numbers.</p><pre class="code">import numpy as np
 import metafor as mp</pre><p class="small">Output:</p><pre class="out">(no output)</pre></section>
@@ -103,7 +103,7 @@ print(dat)</pre><p class="small">Output:</p><pre class="out">
 6 -0.7985 0.1401</pre><p class="note"><strong>Reading this.</strong> Each row is one study. A negative yi means fewer events in the first group than in the second; study 1 has 6 of 100 against 14 of 100, so its log risk ratio is negative (-0.8473). Studies 2, 4 and 5 are positive (0.1823, 0.3365 and 0.3285).</p></section>
 <section id="random-effects-model">
 <h2>Random-effects model<a class="headerlink" href="#random-effects-model" title="Link to this heading">¶</a></h2>
-<p>rma_uni with the REML estimator. REML (restricted maximum likelihood) is the default way of estimating tau^2, the between-study variance. The printed text follows R&#x27;s layout.</p><pre class="code">fit = mp.rma_uni(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;REML&quot;)
+<p>rma_uni with the REML estimator. REML (restricted maximum likelihood) is the default way of estimating τ², the between-study variance. The printed text follows R&#x27;s layout.</p><pre class="code">fit = mp.rma_uni(dat[&quot;yi&quot;], dat[&quot;vi&quot;], method=&quot;REML&quot;)
 print(fit)</pre><p class="small">Output:</p><pre class="out">
 Random-Effects Model (k = 6; tau^2 estimator: REML)
 
@@ -121,10 +121,10 @@ estimate      se     zval    pval    ci.lb   ci.ub
  -0.2635  0.2782  -0.9471  0.3436  -0.8087  0.2818    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="note"><strong>Reading this.</strong> The pooled (average) effect is -0.26 on the log risk ratio scale, 95% confidence interval -0.81 to 0.28, p = 0.34. The interval includes 0, so these invented data show no clear overall effect. tau^2 (0.30) is the between-study variance: how much the true effects differ from study to study. I^2 = 66.85% means an estimated two thirds of the total variability is due to between-study heterogeneity rather than sampling error; H^2 = 3.02 says the total variability is about three times what sampling alone would give. Q tests whether the studies differ more than chance would allow: Q(df = 5) = 14.35, p = 0.0135, so they do. (df = degrees of freedom.)</p></section>
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="note"><strong>Reading this.</strong> The pooled (average) effect is -0.26 on the log risk ratio scale, 95% confidence interval -0.81 to 0.28, p = 0.34. The interval includes 0, so these invented data show no clear overall effect. τ² (0.30) is the between-study variance: how much the true effects differ from study to study. I² = 66.85% means an estimated two thirds of the total variability is due to between-study heterogeneity rather than sampling error; H² = 3.02 says the total variability is about three times what sampling alone would give. Q tests whether the studies differ more than chance would allow: Q(df = 5) = 14.35, p = 0.0135, so they do. (df = degrees of freedom.)</p></section>
 <section id="confidence-intervals-and-predictions">
 <h2>Confidence intervals and predictions<a class="headerlink" href="#confidence-intervals-and-predictions" title="Link to this heading">¶</a></h2>
-<p>confint gives 95% confidence intervals for tau^2, tau, I^2 and H^2. predict gives the pooled effect with a confidence interval (ci) and a prediction interval (pi); transf=np.exp converts the log risk ratio back to a risk ratio.</p><pre class="code">print(mp.confint(fit))
+<p>confint gives 95% confidence intervals for τ², tau, I² and H². predict gives the pooled effect with a confidence interval (ci) and a prediction interval (pi); transf=np.exp converts the log risk ratio back to a risk ratio.</p><pre class="code">print(mp.confint(fit))
 print(mp.predict(fit, transf=np.exp))</pre><p class="small">Output:</p><pre class="out">
        estimate   ci.lb   ci.ub 
 tau^2    0.2996  0.0191  3.0619 
@@ -134,7 +134,7 @@ H^2      3.0170  1.1287 21.6166
 
 
    pred  ci.lb  ci.ub  pi.lb  pi.ub 
- 0.7684 0.4454 1.3255 0.2307 2.5596</pre><p class="note"><strong>Reading this.</strong> The interval for tau^2 runs from 0.0191 to 3.0619: with only six studies the between-study variance is estimated very imprecisely. predict returns the pooled risk ratio 0.77 (95% CI 0.45 to 1.33). The prediction interval 0.23 to 2.56 is where the true effect of a new study is expected to fall; it is much wider than the confidence interval because it also includes the differences between studies.</p></section>
+ 0.7684 0.4454 1.3255 0.2307 2.5596</pre><p class="note"><strong>Reading this.</strong> The interval for τ² runs from 0.0191 to 3.0619: with only six studies the between-study variance is estimated very imprecisely. predict returns the pooled risk ratio 0.77 (95% CI 0.45 to 1.33). The prediction interval 0.23 to 2.56 is where the true effect of a new study is expected to fall; it is much wider than the confidence interval because it also includes the differences between studies.</p></section>
 <section id="a-meta-regression">
 <h2>A meta-regression<a class="headerlink" href="#a-meta-regression" title="Link to this heading">¶</a></h2>
 <p>One invented moderator (a study-level variable that might explain differences between studies), passed as a one-column table so that its coefficient is named X1 in the printout.</p><pre class="code">import pandas as pd
@@ -162,7 +162,7 @@ intrcpt   -0.4736  0.7275  -0.6510  0.5150  -1.8995  0.9523
 X1         0.0053  0.0183   0.2917  0.7705  -0.0305  0.0411    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="note"><strong>Reading this.</strong> QM tests whether the moderator explains any of the differences between studies: QM(df = 1) = 0.0851, p = 0.77, so the test finds no clear evidence that X1 is related to the effect. With only six studies this test has little power, so that is not proof of no effect. R^2 (the share of heterogeneity the moderator accounts for) is printed as 0.00% because the residual tau^2 after adding X1 (0.4276) is larger than the total tau^2 without it (0.2996): the estimate would be negative, and it is set to 0. &quot;Coefficient 2&quot; is the slope of X1; coefficient 1 is the intercept, the predicted effect when X1 = 0. QE tests whether variation is left over after the moderator is included: QE(df = 4) = 14.28, p = 0.0065, so some is.</p></section>
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="note"><strong>Reading this.</strong> QM tests whether the moderator explains any of the differences between studies: QM(df = 1) = 0.0851, p = 0.77, so the test finds no clear evidence that X1 is related to the effect. With only six studies this test has little power, so that is not proof of no effect. R² (the share of heterogeneity the moderator accounts for) is printed as 0.00% because the residual τ² after adding X1 (0.4276) is larger than the total τ² without it (0.2996): the estimate would be negative, and it is set to 0. &quot;Coefficient 2&quot; is the slope of X1; coefficient 1 is the intercept, the predicted effect when X1 = 0. QE tests whether variation is left over after the moderator is included: QE(df = 4) = 14.28, p = 0.0065, so some is.</p></section>
 <section id="publication-bias-and-sensitivity-helpers">
 <h2>Publication-bias and sensitivity helpers<a class="headerlink" href="#publication-bias-and-sensitivity-helpers" title="Link to this heading">¶</a></h2>
 <p>regtest is an Egger-type regression test for funnel-plot asymmetry, a possible sign of publication bias. It returns an object indexed by R&#x27;s element names; here we print two of its entries.</p><pre class="code">rt = mp.regtest(fit)
@@ -201,7 +201,7 @@ fig.savefig(&quot;forest.png&quot;, dpi=130)</pre><p class="small">Output:</p><p
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

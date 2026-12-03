@@ -36,3 +36,33 @@ ul.cols { columns: 3 12rem; list-style: none; padding-left: 0; }
 /* the table of transformation functions on the help page: keep the R name on one line */
 .transf-stubs td:nth-child(2) { min-width: 11em; }
 .transf-stubs td:nth-child(2) code { overflow-wrap: normal; word-break: keep-all; }
+
+/* ---- phone width (MOBILE-REVIEW, 3 December 2026): scroll cue on wide code and prose tables, tighter table padding, tap targets ---- */
+/* the same soft edge shadow as for .content table, on the boxes that really scroll: code blocks and the box around the wide prose tables */
+.content pre, .content div.highlight pre {
+  background:
+    linear-gradient(to right, var(--code-bg) 30%, rgba(0,0,0,0)) 0 0 / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--code-bg) 30%, rgba(0,0,0,0)) 100% 0 / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(127,127,127,.45), rgba(0,0,0,0)) 0 0 / .9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(127,127,127,.45), rgba(0,0,0,0)) 100% 0 / .9rem 100% no-repeat scroll,
+    var(--code-bg);
+}
+div.table-scroll {
+  background:
+    linear-gradient(to right, var(--bg) 30%, rgba(0,0,0,0)) 0 0 / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, rgba(0,0,0,0)) 100% 0 / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(127,127,127,.45), rgba(0,0,0,0)) 0 0 / .9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(127,127,127,.45), rgba(0,0,0,0)) 100% 0 / .9rem 100% no-repeat scroll;
+}
+div.table-scroll > table.prose-table { background: none; }       /* the box scrolls, not the table inside it */
+@media (max-width: 40rem) {
+  th, td { padding: .35rem .5rem .35rem 0; }
+  th + th, td + td { padding-left: .5rem; }
+  table:has(th:nth-child(4)) th, table:has(th:nth-child(4)) td { min-width: 5rem; }
+}
+/* tap targets of at least 24 px: top navigation, menu entries, the anchor beside a heading */
+@media (max-width: 59.99rem) {
+  .navbar .nav a, .nav-more-menu a { display: inline-flex; align-items: center; min-height: 24px; }
+  .navbar.menu-open .nav a, .nav-more-menu a { display: flex; min-height: 44px; }
+}
+a.headerlink { display: inline-block; min-width: 24px; min-height: 24px; text-align: center; vertical-align: middle; }

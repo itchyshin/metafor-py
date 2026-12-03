@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -306,8 +306,8 @@ ird &lt;- sapply(c(&quot;IRD&quot;, &quot;IRSD&quot;), function(m) {
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <p>R <code>metafor</code> 5.3-4 gives a pooled log risk ratio of -0.8644 (standard error 0.1228), that is a risk ratio of 0.421, with
-tau^2 = 0.1183, Q = 35.88 on 15 degrees of freedom and I^2 = 64.7%. For the odds ratio the pooled log odds ratio is -1.3001
-(standard error 0.1700), tau^2 = 0.2337. In the figures the points lie below the diagonal: the treated group had a lower risk in nearly every trial. The dashed line
+τ² = 0.1183, Q = 35.88 on 15 degrees of freedom and I² = 64.7%. For the odds ratio the pooled log odds ratio is -1.3001
+(standard error 0.1700), τ² = 0.2337. In the figures the points lie below the diagonal: the treated group had a lower risk in nearly every trial. The dashed line
 is the pooled effect, and the prediction band is much wider than the confidence band because the trials differ more than sampling error alone explains.</p>
 <section id="figures">
 <h3>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h3>
@@ -390,7 +390,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <td><p>5.1e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2</p></td>
+<tr class="row-even"><td><p>τ²</p></td>
 <td><p>0.118259</p></td>
 <td><p>0.118259</p></td>
 <td><p>3.1e-16</p></td>
@@ -402,7 +402,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <td><p>2.8e-14</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (%)</p></td>
+<tr class="row-even"><td><p>I² (%)</p></td>
 <td><p>64.7122</p></td>
 <td><p>64.7122</p></td>
 <td><p>2.8e-14</p></td>
@@ -492,7 +492,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <td><p>1.7e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2</p></td>
+<tr class="row-even"><td><p>τ²</p></td>
 <td><p>0.23373</p></td>
 <td><p>0.23373</p></td>
 <td><p>3.9e-16</p></td>
@@ -504,7 +504,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <td><p>5.7e-14</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (%)</p></td>
+<tr class="row-even"><td><p>I² (%)</p></td>
 <td><p>61.8122</p></td>
 <td><p>61.8122</p></td>
 <td><p>4.3e-14</p></td>
@@ -660,7 +660,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <td><p>1.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2</p></td>
+<tr class="row-even"><td><p>τ²</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
@@ -672,7 +672,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <td><p>8.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (%)</p></td>
+<tr class="row-even"><td><p>I² (%)</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
@@ -775,7 +775,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
 <li><p>The reference line is the line of equal risk. The dashed line is the pooled effect: for the risk ratio it is a straight line through the origin of the risk scale (slope 0.421); on the log-risk scale it is parallel to the diagonal.</p></li>
 <li><p>With <code class="docutils literal notranslate"><span class="pre">transf</span> <span class="pre">=</span> <span class="pre">exp</span></code> the axes show risks. The bands then fan out from the origin, which shows that the same relative effect gives a larger absolute difference at a higher control risk.</p></li>
 <li><p>Plot 3 is drawn on the log-odds scale, where the pooled effect is again a line parallel to the diagonal, shifted by the pooled log odds ratio. With <code class="docutils literal notranslate"><span class="pre">flip</span></code> the line lies on the other side, because the treated group is now on the horizontal axis.</p></li>
-<li><p>Plot 4 uses six trials, so the prediction band is based on very little information about heterogeneity (the estimated tau^2 is 0 for this model, so the two bands coincide).</p></li>
+<li><p>Plot 4 uses six trials, so the prediction band is based on very little information about heterogeneity (the estimated τ² is 0 for this model, so the two bands coincide).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">labbe()</span></code> only works for models without moderators. Models fitted from <code class="docutils literal notranslate"><span class="pre">yi</span></code> and <code class="docutils literal notranslate"><span class="pre">vi</span></code> alone cannot be used, since the original counts are not stored.</p></li>
 </ul>
 </section>
@@ -824,7 +824,7 @@ is the pooled effect, and the prediction band is much wider than the confidence 
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

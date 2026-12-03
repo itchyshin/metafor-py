@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I^2 for multilevel and multivariate models - metafor-py (Python)</title>
+<title>I² for multilevel and multivariate models - metafor-py (Python)</title>
 <link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/i2-multilevel-multivariate.html">
 <script>
 (function () {
@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -98,8 +98,8 @@
 <li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">I^2 for multilevel and multivariate models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">I² for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When τ² goes up after adding a moderator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
-<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting τ² differ across subgroups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
@@ -145,28 +145,28 @@
   </nav>
   <main id="main" class="content">
   <section id="i-2-for-multilevel-and-multivariate-models">
-<h1>I^2 for multilevel and multivariate models<a class="headerlink" href="#i-2-for-multilevel-and-multivariate-models" title="Link to this heading">¶</a></h1>
-<p class="crumb"><a href="index.html">Tips and notes</a> / I^2 for multilevel and multivariate models</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">the <code>metafor</code> project tip</a>.</p>
+<h1>I² for multilevel and multivariate models<a class="headerlink" href="#i-2-for-multilevel-and-multivariate-models" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / I² for multilevel and multivariate models</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">the <code>metafor</code> project tip</a>.</p>
 <p>Checked against R <code>metafor</code> 5.3-4: 35 values, 1 of them above the tolerance of the check (largest difference 1.5e-05). The recorded reason is on the <a class="reference internal" href="../r-check/notes/i2-multilevel-multivariate.html"><span class="std std-doc">details page</span></a>.</p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>In a model with one random effect, I^2 is the share of the total variability in the observed effects that is due to heterogeneity rather than sampling error, and <code class="docutils literal notranslate"><span class="pre">rma()</span></code> prints it.
-<code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> does not print an I^2, because with several random effects, or correlated effect sizes, the question has to be made precise: which variance is compared with which, and what is the
-“typical” sampling variance when the studies have different variances and correlated errors? This page computes I^2 for any <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> model from three ingredients that the fitted
-object and the sampling covariance matrix supply, and checks it three ways: against <code class="docutils literal notranslate"><span class="pre">rma()</span></code> on a one-level model, on a three-level model where I^2 is split over the levels, and on a
+<p>In a model with one random effect, I² is the share of the total variability in the observed effects that is due to heterogeneity rather than sampling error, and <code class="docutils literal notranslate"><span class="pre">rma()</span></code> prints it.
+<code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> does not print an I², because with several random effects, or correlated effect sizes, the question has to be made precise: which variance is compared with which, and what is the
+“typical” sampling variance when the studies have different variances and correlated errors? This page computes I² for any <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> model from three ingredients that the fitted
+object and the sampling covariance matrix supply, and checks it three ways: against <code class="docutils literal notranslate"><span class="pre">rma()</span></code> on a one-level model, on a three-level model where I² is split over the levels, and on a
 multivariate model with a block-diagonal sampling covariance matrix.</p>
 <p>The definition used here: let V be the sampling covariance matrix, W its inverse, X the design matrix of the fixed effects with p columns, and k the number of effect sizes. With
 P = W - W X (X’ W X)^-1 X’ W, the typical sampling variance is s^2 = (k - p) / trace(P). For a model with only a mean and a diagonal V this is the familiar Higgins and Thompson typical variance. The
 random-effects variance is the average, over the k effect sizes, of the part of the model-implied variance that is not sampling variance; with several random-effects terms and an overall mean it is
-the sum of the variance components. Then I^2 (total) = tau^2 / (tau^2 + s^2), and the I^2 for one level is its variance component divided by (tau^2 + s^2), so the levels and the sampling part add up to 100 percent.</p>
+the sum of the variance components. Then I² (total) = τ² / (τ² + s^2), and the I² for one level is its variance component divided by (τ² + s^2), so the levels and the sampling part add up to 100 percent.</p>
 </section>
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Write one function that takes a fitted <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> model and its sampling covariance matrix V and returns s^2, tau^2, I^2 and H^2, overall and optionally per group. It needs the design matrix (<code class="docutils literal notranslate"><span class="pre">model.matrix</span></code>) and the marginal covariance matrix of the observed effects (<code class="docutils literal notranslate"><span class="pre">vcov(res,</span> <span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;obs&quot;)</span></code>).</p></li>
-<li><p>Check it on the BCG data, where <code class="docutils literal notranslate"><span class="pre">rma()</span></code> reports I^2 itself, with and without a moderator (publication year).</p></li>
-<li><p>Apply it to a three-level model and divide I^2 into a district part and a school part.</p></li>
-<li><p>Build a block-diagonal V with <code class="docutils literal notranslate"><span class="pre">bldiag</span></code> for a multivariate model (structure <code class="docutils literal notranslate"><span class="pre">UN</span></code>), compute I^2 overall and for each outcome, and see what dropping the covariances from V does.</p></li>
+<li><p>Write one function that takes a fitted <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> model and its sampling covariance matrix V and returns s^2, τ², I² and H², overall and optionally per group. It needs the design matrix (<code class="docutils literal notranslate"><span class="pre">model.matrix</span></code>) and the marginal covariance matrix of the observed effects (<code class="docutils literal notranslate"><span class="pre">vcov(res,</span> <span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;obs&quot;)</span></code>).</p></li>
+<li><p>Check it on the BCG data, where <code class="docutils literal notranslate"><span class="pre">rma()</span></code> reports I² itself, with and without a moderator (publication year).</p></li>
+<li><p>Apply it to a three-level model and divide I² into a district part and a school part.</p></li>
+<li><p>Build a block-diagonal V with <code class="docutils literal notranslate"><span class="pre">bldiag</span></code> for a multivariate model (structure <code class="docutils literal notranslate"><span class="pre">UN</span></code>), compute I² overall and for each outcome, and see what dropping the covariances from V does.</p></li>
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># I^2 for multilevel and multivariate models, from the sampling covariance matrix V</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -252,22 +252,22 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2 from rma() (REML)</p></td>
+<tr class="row-even"><td><p>τ² from rma() (REML)</p></td>
 <td><p>0.313243</p></td>
 </tr>
-<tr class="row-odd"><td><p>sigma^2 from rma.mv (REML)</p></td>
+<tr class="row-odd"><td><p>σ² from rma.mv (REML)</p></td>
 <td><p>0.313244</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (percent) reported by rma()</p></td>
+<tr class="row-even"><td><p>I² (percent) reported by rma()</p></td>
 <td><p>92.2214</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent) from the P formula after rma.mv</p></td>
+<tr class="row-odd"><td><p>I² (percent) from the P formula after rma.mv</p></td>
 <td><p>92.2214</p></td>
 </tr>
 <tr class="row-even"><td><p>Typical sampling variance s^2</p></td>
 <td><p>0.0264212</p></td>
 </tr>
-<tr class="row-odd"><td><p>H^2 from the P formula</p></td>
+<tr class="row-odd"><td><p>H² from the P formula</p></td>
 <td><p>12.8558</p></td>
 </tr>
 </tbody>
@@ -282,16 +282,16 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2 from rma() (REML)</p></td>
+<tr class="row-even"><td><p>τ² from rma() (REML)</p></td>
 <td><p>0.266556</p></td>
 </tr>
-<tr class="row-odd"><td><p>sigma^2 from rma.mv (REML)</p></td>
+<tr class="row-odd"><td><p>σ² from rma.mv (REML)</p></td>
 <td><p>0.266556</p></td>
 </tr>
-<tr class="row-even"><td><p>Residual I^2 (percent) reported by rma()</p></td>
+<tr class="row-even"><td><p>Residual I² (percent) reported by rma()</p></td>
 <td><p>87.6936</p></td>
 </tr>
-<tr class="row-odd"><td><p>Residual I^2 (percent) from the P formula</p></td>
+<tr class="row-odd"><td><p>Residual I² (percent) from the P formula</p></td>
 <td><p>87.6936</p></td>
 </tr>
 <tr class="row-even"><td><p>Typical sampling variance s^2</p></td>
@@ -309,22 +309,22 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>sigma^2, districts</p></td>
+<tr class="row-even"><td><p>σ², districts</p></td>
 <td><p>0.0650619</p></td>
 </tr>
-<tr class="row-odd"><td><p>sigma^2, schools within districts</p></td>
+<tr class="row-odd"><td><p>σ², schools within districts</p></td>
 <td><p>0.0327365</p></td>
 </tr>
 <tr class="row-even"><td><p>Typical sampling variance s^2</p></td>
 <td><p>0.00494471</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 for districts (percent)</p></td>
+<tr class="row-odd"><td><p>I² for districts (percent)</p></td>
 <td><p>63.3248</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 for schools (percent)</p></td>
+<tr class="row-even"><td><p>I² for schools (percent)</p></td>
 <td><p>31.8625</p></td>
 </tr>
-<tr class="row-odd"><td><p>Total I^2 (percent)</p></td>
+<tr class="row-odd"><td><p>Total I² (percent)</p></td>
 <td><p>95.1873</p></td>
 </tr>
 </tbody>
@@ -351,10 +351,10 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 <tr class="row-odd"><td><p>V[1, 2], covariance within trial 1</p></td>
 <td><p>0.003</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2, first outcome</p></td>
+<tr class="row-even"><td><p>τ², first outcome</p></td>
 <td><p>0.0326513</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, second outcome</p></td>
+<tr class="row-odd"><td><p>τ², second outcome</p></td>
 <td><p>0.011733</p></td>
 </tr>
 <tr class="row-even"><td><p>Correlation of the random effects</p></td>
@@ -372,7 +372,7 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 <tr class="row-even"><td><p>Average random-effects variance</p></td>
 <td><p>0.0221922</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent), averaged over the effect sizes</p></td>
+<tr class="row-odd"><td><p>I² (percent), averaged over the effect sizes</p></td>
 <td><p>90.132</p></td>
 </tr>
 <tr class="row-even"><td><p>Typical sampling variance, first outcome</p></td>
@@ -381,16 +381,16 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 <tr class="row-odd"><td><p>Typical sampling variance, second outcome</p></td>
 <td><p>0.00387197</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (percent), first outcome</p></td>
+<tr class="row-even"><td><p>I² (percent), first outcome</p></td>
 <td><p>94.8571</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent), second outcome</p></td>
+<tr class="row-odd"><td><p>I² (percent), second outcome</p></td>
 <td><p>75.1876</p></td>
 </tr>
 <tr class="row-even"><td><p>Typical sampling variance with the covariances of V set to zero</p></td>
 <td><p>0.00290846</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent) with the covariances of V set to zero</p></td>
+<tr class="row-odd"><td><p>I² (percent) with the covariances of V set to zero</p></td>
 <td><p>88.4128</p></td>
 </tr>
 </tbody>
@@ -399,11 +399,11 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 </section>
 <section id="how-to-read-this">
 <h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
-<p>On the BCG data the I^2 from the helper after <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> (92.2214 percent) and the I^2 printed by <code class="docutils literal notranslate"><span class="pre">rma()</span></code> (92.2214 percent) differ by 4.7e-06; with year in the model the residual values differ by 1.6e-05. The gap comes from the two functions estimating tau^2 by different optimisation routes, not from the formula. Sampling error accounts for only 4.8 percent of the variance of an observed effect. The other 95.2 percent is heterogeneity, of which 63.3 percentage points lie between districts and 31.9 between schools of the same district. In the bivariate model the averaged I^2 is 90.1 percent, but the two outcomes differ: 94.9 percent for the first and 75.2 percent for the second, because both their tau^2 and their typical sampling variance differ. Report the per-outcome values when the outcomes are on different footing; the average hides the contrast.</p>
+<p>On the BCG data the I² from the helper after <code class="docutils literal notranslate"><span class="pre">rma.mv</span></code> (92.2214 percent) and the I² printed by <code class="docutils literal notranslate"><span class="pre">rma()</span></code> (92.2214 percent) differ by 4.7e-06; with year in the model the residual values differ by 1.6e-05. The gap comes from the two functions estimating τ² by different optimisation routes, not from the formula. Sampling error accounts for only 4.8 percent of the variance of an observed effect. The other 95.2 percent is heterogeneity, of which 63.3 percentage points lie between districts and 31.9 between schools of the same district. In the bivariate model the averaged I² is 90.1 percent, but the two outcomes differ: 94.9 percent for the first and 75.2 percent for the second, because both their τ² and their typical sampling variance differ. Report the per-outcome values when the outcomes are on different footing; the average hides the contrast.</p>
 </section>
 <section id="not-yet-available">
 <h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
-<p>Nothing needed for this page is missing from the Python copy: <code class="docutils literal notranslate"><span class="pre">vcov(type</span> <span class="pre">=</span> <span class="pre">&quot;obs&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">model_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">bldiag</span></code> and <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code> were all run in Python for this page. There is no built-in function that returns this I^2 in R or Python, so the helper above is written out in each script.</p>
+<p>Nothing needed for this page is missing from the Python copy: <code class="docutils literal notranslate"><span class="pre">vcov(type</span> <span class="pre">=</span> <span class="pre">&quot;obs&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">model_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">bldiag</span></code> and <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;UN&quot;</span></code> were all run in Python for this page. There is no built-in function that returns this I² in R or Python, so the helper above is written out in each script.</p>
 </section>
 <section id="credit">
 <h2>Credit<a class="headerlink" href="#credit" title="Link to this heading">¶</a></h2>
@@ -415,13 +415,13 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
 </section>
 
 
-<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="hunter-schmidt-method.html"><span class="pn-label">previous</span><span class="pn-title">Hunter and Schmidt estimator for correlations</span></a><a class="pn-next" href="increasing-tau2-when-adding-moderators.html"><span class="pn-label">next</span><span class="pn-title">When tau^2 goes up after adding a moderator</span></a>
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="hunter-schmidt-method.html"><span class="pn-label">previous</span><span class="pn-title">Hunter and Schmidt estimator for correlations</span></a><a class="pn-next" href="increasing-tau2-when-adding-moderators.html"><span class="pn-label">next</span><span class="pn-title">When τ² goes up after adding a moderator</span></a>
 </nav>
   </main>
   <aside class="toc bd-toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
     <ul>
-<li><a class="reference internal" href="#">I^2 for multilevel and multivariate models</a><ul>
+<li><a class="reference internal" href="#">I² for multilevel and multivariate models</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
 <li><a class="reference internal" href="#output">Output</a></li>
@@ -446,7 +446,7 @@ two outcomes: overall 90.13200082123868  by outcome: {'AL': np.float64(94.857097
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Numbers checked against R: When tau^2 goes up after adding a moderator - metafor-py (Python)</title>
+<title>Numbers checked against R: When τ² goes up after adding a moderator - metafor-py (Python)</title>
 <link rel="canonical" href="https://itchyshin.github.io/metafor-py/r-check/notes/increasing-tau2-when-adding-moderators.html">
 <script>
 (function () {
@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -113,9 +113,9 @@
   </nav>
   <main id="main" class="content">
   <section id="numbers-checked-against-r-when-tau-2-goes-up-after-adding-a-moderator">
-<h1>Numbers checked against R: When tau^2 goes up after adding a moderator<a class="headerlink" href="#numbers-checked-against-r-when-tau-2-goes-up-after-adding-a-moderator" title="Link to this heading">¶</a></h1>
-<p class="crumb"><a href="../index.html">R checks</a> / When tau^2 goes up after adding a moderator</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/increasing-tau2-when-adding-moderators.html"><span class="std std-doc">When tau^2 goes up after adding a moderator</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
-<p><a class="reference internal" href="../../notes/increasing-tau2-when-adding-moderators.html"><span class="std std-doc">Back to the lesson: When tau^2 goes up after adding a moderator</span></a></p>
+<h1>Numbers checked against R: When τ² goes up after adding a moderator<a class="headerlink" href="#numbers-checked-against-r-when-tau-2-goes-up-after-adding-a-moderator" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="../index.html">R checks</a> / When τ² goes up after adding a moderator</p><p>This page is for readers who want to see how closely the numbers of <a class="reference internal" href="../../notes/increasing-tau2-when-adding-moderators.html"><span class="std std-doc">When τ² goes up after adding a moderator</span></a> match R <code class="docutils literal notranslate"><span class="pre">metafor</span></code> 5.3-4. The lesson itself shows only the Python results. Each table below gives the Python value, the R value, the difference and whether the difference is within the tolerance of the check.</p>
+<p><a class="reference internal" href="../../notes/increasing-tau2-when-adding-moderators.html"><span class="std std-doc">Back to the lesson: When τ² goes up after adding a moderator</span></a></p>
 <p class="count-line" data-n="29" data-big="1.7e-13" data-bad="0"><strong>Values listed on this page: 29</strong> (Python beside R, in the tables below). Largest difference 1.7e-13; 0 above the tolerance of the check. The badge on the lesson shows these same numbers.</p><section id="r-code">
 <h2>R code<a class="headerlink" href="#r-code" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Why the residual tau^2 can go up when a moderator is added</span>
@@ -165,25 +165,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2, REML, no moderator</p></td>
+<tr class="row-even"><td><p>τ², REML, no moderator</p></td>
 <td><p>0.0499411</p></td>
 <td><p>0.0499411</p></td>
 <td><p>6.9e-18</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, REML, grade</p></td>
+<tr class="row-odd"><td><p>τ², REML, grade</p></td>
 <td><p>0.0537789</p></td>
 <td><p>0.0537789</p></td>
 <td><p>3.5e-17</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (percent), REML, no moderator</p></td>
+<tr class="row-even"><td><p>I² (percent), REML, no moderator</p></td>
 <td><p>58.374</p></td>
 <td><p>58.374</p></td>
 <td><p>1.4e-14</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent), REML, grade</p></td>
+<tr class="row-odd"><td><p>I² (percent), REML, grade</p></td>
 <td><p>59.4096</p></td>
 <td><p>59.4096</p></td>
 <td><p>3.6e-14</p></td>
@@ -231,7 +231,7 @@
 <td><p>1.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>R^2 reported for the model with grade</p></td>
+<tr class="row-odd"><td><p>R² reported for the model with grade</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
@@ -252,13 +252,13 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2, ML, no moderator</p></td>
+<tr class="row-even"><td><p>τ², ML, no moderator</p></td>
 <td><p>0.0470467</p></td>
 <td><p>0.0470467</p></td>
 <td><p>7.6e-17</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, ML, grade</p></td>
+<tr class="row-odd"><td><p>τ², ML, grade</p></td>
 <td><p>0.0476242</p></td>
 <td><p>0.0476242</p></td>
 <td><p>6.2e-17</p></td>
@@ -303,37 +303,37 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2, REML, no moderator</p></td>
+<tr class="row-even"><td><p>τ², REML, no moderator</p></td>
 <td><p>0.107949</p></td>
 <td><p>0.107949</p></td>
 <td><p>3.9e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, REML, group</p></td>
+<tr class="row-odd"><td><p>τ², REML, group</p></td>
 <td><p>0.142721</p></td>
 <td><p>0.142721</p></td>
 <td><p>2.8e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2, ML, no moderator</p></td>
+<tr class="row-even"><td><p>τ², ML, no moderator</p></td>
 <td><p>0.0796267</p></td>
 <td><p>0.0796267</p></td>
 <td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, ML, group</p></td>
+<tr class="row-odd"><td><p>τ², ML, group</p></td>
 <td><p>0.0775494</p></td>
 <td><p>0.0775494</p></td>
 <td><p>1.4e-17</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (percent), REML, no moderator</p></td>
+<tr class="row-even"><td><p>I² (percent), REML, no moderator</p></td>
 <td><p>54.7183</p></td>
 <td><p>54.7183</p></td>
 <td><p>5.0e-14</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent), REML, group</p></td>
+<tr class="row-odd"><td><p>I² (percent), REML, group</p></td>
 <td><p>59.7855</p></td>
 <td><p>59.7855</p></td>
 <td><p>5.7e-14</p></td>
@@ -363,7 +363,7 @@
 <td><p>2.2e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>R^2 reported</p></td>
+<tr class="row-even"><td><p>R² reported</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
 <td><p>0</p></td>
@@ -389,13 +389,13 @@ no quantity differs by more than 1e-6. The tolerance used in the check column is
 </section>
 
 
-<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="i2-multilevel-multivariate.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: I^2 for multilevel and multivariate models</span></a><a class="pn-next" href="input-to-rma-function.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Giving effect sizes to rma(): variances or standard errors</span></a>
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="i2-multilevel-multivariate.html"><span class="pn-label">previous</span><span class="pn-title">Numbers checked against R: I² for multilevel and multivariate models</span></a><a class="pn-next" href="input-to-rma-function.html"><span class="pn-label">next</span><span class="pn-title">Numbers checked against R: Giving effect sizes to rma(): variances or standard errors</span></a>
 </nav>
   </main>
   <aside class="toc bd-toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
     <ul>
-<li><a class="reference internal" href="#">Numbers checked against R: When tau^2 goes up after adding a moderator</a><ul>
+<li><a class="reference internal" href="#">Numbers checked against R: When τ² goes up after adding a moderator</a><ul>
 <li><a class="reference internal" href="#r-code">R code</a></li>
 <li><a class="reference internal" href="#python-beside-r">Python beside R</a><ul>
 <li><a class="reference internal" href="#writing-intervention-trials-k-48-without-and-with-grade-level">Writing-intervention trials (k = 48): without and with grade level</a></li>
@@ -416,7 +416,7 @@ no quantity differs by more than 1e-6. The tolerance used in the check column is
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

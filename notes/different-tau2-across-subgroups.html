@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Letting tau^2 differ across subgroups - metafor-py (Python)</title>
+<title>Letting τ² differ across subgroups - metafor-py (Python)</title>
 <link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/different-tau2-across-subgroups.html">
 <script>
 (function () {
@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -98,8 +98,8 @@
 <li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I² for multilevel and multivariate models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="increasing-tau2-when-adding-moderators.html">When τ² goes up after adding a moderator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Letting τ² differ across subgroups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
@@ -145,20 +145,20 @@
   </nav>
   <main id="main" class="content">
   <section id="letting-tau-2-differ-across-subgroups">
-<h1>Letting tau^2 differ across subgroups<a class="headerlink" href="#letting-tau-2-differ-across-subgroups" title="Link to this heading">¶</a></h1>
-<p class="crumb"><a href="index.html">Tips and notes</a> / Letting tau^2 differ across subgroups</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:different_tau2_across_subgroups">the <code>metafor</code> project tip</a>.</p>
+<h1>Letting τ² differ across subgroups<a class="headerlink" href="#letting-tau-2-differ-across-subgroups" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Letting τ² differ across subgroups</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:different_tau2_across_subgroups">the <code>metafor</code> project tip</a>.</p>
 <p>Checked against R <code>metafor</code> 5.3-4: 70 values, 4 of them above the tolerance of the check (largest difference 5.0e-03). The recorded reason is on the <a class="reference internal" href="../r-check/notes/different-tau2-across-subgroups.html"><span class="std std-doc">details page</span></a>.</p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>A random-effects meta-regression with a categorical moderator assumes that the between-study variance (tau^2) is the same in every subgroup. When that is doubtful, the model can give each subgroup its own tau^2. This page does that for the grade level in the <code class="docutils literal notranslate"><span class="pre">dat.bangertdrowns2004</span></code> data (48 studies of writing-to-learn interventions in four school levels) in four equivalent ways: separate random-effects models per grade, one <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> model with a diagonal random-effects structure (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;DIAG&quot;</span></code>), a location-scale model that puts the grade on the log of tau^2, and its permutation test. It then tests whether the heterogeneity differs across grades with a likelihood ratio test and a permutation test, which are better behaved than a Wald test on variance estimates (variance components have skewed sampling distributions).</p>
+<p>A random-effects meta-regression with a categorical moderator assumes that the between-study variance (τ²) is the same in every subgroup. When that is doubtful, the model can give each subgroup its own τ². This page does that for the grade level in the <code class="docutils literal notranslate"><span class="pre">dat.bangertdrowns2004</span></code> data (48 studies of writing-to-learn interventions in four school levels) in four equivalent ways: separate random-effects models per grade, one <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> model with a diagonal random-effects structure (<code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">=</span> <span class="pre">&quot;DIAG&quot;</span></code>), a location-scale model that puts the grade on the log of τ², and its permutation test. It then tests whether the heterogeneity differs across grades with a likelihood ratio test and a permutation test, which are better behaved than a Wald test on variance estimates (variance components have skewed sampling distributions).</p>
 </section>
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Fit the meta-regression with one common tau^2.</p></li>
+<li><p>Fit the meta-regression with one common τ².</p></li>
 <li><p>Fit a random-effects model separately in each grade.</p></li>
 <li><p>Fit one <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> model with a diagonal structure over the grades, and predict the four subgroup means.</p></li>
-<li><p>Test one tau^2 against four by a likelihood ratio test.</p></li>
+<li><p>Test one τ² against four by a likelihood ratio test.</p></li>
 <li><p>Fit location-scale models with the grade on the scale part (log link) and test the scale coefficients by the Wald test and by permutation.</p></li>
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Letting tau^2 differ across subgroups (dat.bangertdrowns2004, grade level as the subgroup, 48 studies)</span>
@@ -279,7 +279,7 @@ tau2 by grade (location-scale model): [0.04117552 0.04208403 0.11501077 0.043374
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
-<p>Grade 3 is about 2.8 times the smallest, but it rests on 10 studies and has a large standard error (0.079). The likelihood ratio test of one tau^2 against four gives 1.116 on 3 df, p = 0.7733: no evidence that the heterogeneity differs by grade.</p>
+<p>Grade 3 is about 2.8 times the smallest, but it rests on 10 studies and has a large standard error (0.079). The likelihood ratio test of one τ² against four gives 1.116 on 3 df, p = 0.7733: no evidence that the heterogeneity differs by grade.</p>
 <section id="one-model-with-a-diagonal-structure-rma-mv-struct-diag">
 <h3>One model with a diagonal structure (rma.mv, struct DIAG)<a class="headerlink" href="#one-model-with-a-diagonal-structure-rma-mv-struct-diag" title="Link to this heading">¶</a></h3>
 <p>The four means and four variances equal those of the separate fits (the restricted likelihood of the joint model is the sum of the per-grade restricted likelihoods), apart from the
@@ -296,40 +296,40 @@ precision of the optimiser. The figure draws the four means with their intervals
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>alpha (log tau^2), grade 1</p></td>
+<tr class="row-even"><td><p>alpha (log τ²), grade 1</p></td>
 <td><p>-3.18991</p></td>
 </tr>
-<tr class="row-odd"><td><p>alpha (log tau^2), grade 2</p></td>
+<tr class="row-odd"><td><p>alpha (log τ²), grade 2</p></td>
 <td><p>-3.16809</p></td>
 </tr>
-<tr class="row-even"><td><p>alpha (log tau^2), grade 3</p></td>
+<tr class="row-even"><td><p>alpha (log τ²), grade 3</p></td>
 <td><p>-2.16273</p></td>
 </tr>
-<tr class="row-odd"><td><p>alpha (log tau^2), grade 4</p></td>
+<tr class="row-odd"><td><p>alpha (log τ²), grade 4</p></td>
 <td><p>-3.13789</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2 = exp(alpha), grade 1</p></td>
+<tr class="row-even"><td><p>τ² = exp(alpha), grade 1</p></td>
 <td><p>0.0411755</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2 = exp(alpha), grade 2</p></td>
+<tr class="row-odd"><td><p>τ² = exp(alpha), grade 2</p></td>
 <td><p>0.042084</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2 = exp(alpha), grade 3</p></td>
+<tr class="row-even"><td><p>τ² = exp(alpha), grade 3</p></td>
 <td><p>0.115011</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2 = exp(alpha), grade 4</p></td>
+<tr class="row-odd"><td><p>τ² = exp(alpha), grade 4</p></td>
 <td><p>0.0433743</p></td>
 </tr>
 <tr class="row-even"><td><p>Log-likelihood</p></td>
 <td><p>-15.5456</p></td>
 </tr>
-<tr class="row-odd"><td><p>Scale coefficient 2 (log ratio of tau^2 to grade 1): estimate</p></td>
+<tr class="row-odd"><td><p>Scale coefficient 2 (log ratio of τ² to grade 1): estimate</p></td>
 <td><p>0.0218325</p></td>
 </tr>
-<tr class="row-even"><td><p>Scale coefficient 3 (log ratio of tau^2 to grade 1): estimate</p></td>
+<tr class="row-even"><td><p>Scale coefficient 3 (log ratio of τ² to grade 1): estimate</p></td>
 <td><p>1.02718</p></td>
 </tr>
-<tr class="row-odd"><td><p>Scale coefficient 4 (log ratio of tau^2 to grade 1): estimate</p></td>
+<tr class="row-odd"><td><p>Scale coefficient 4 (log ratio of τ² to grade 1): estimate</p></td>
 <td><p>0.0520254</p></td>
 </tr>
 <tr class="row-even"><td><p>Scale coefficient 2: standard error</p></td>
@@ -358,7 +358,7 @@ precision of the optimiser. The figure draws the four means with their intervals
 </tr>
 </tbody>
 </table>
-<p>With the intercept coding, the scale coefficients are log ratios of each grade’s tau^2 to the tau^2 of grade 1, so the Wald p values test “same tau^2 as grade 1”. The first scale coefficient (the intercept) is not a comparison and is not tabulated.</p>
+<p>With the intercept coding, the scale coefficients are log ratios of each grade’s τ² to the τ² of grade 1, so the Wald p values test “same τ² as grade 1”. The first scale coefficient (the intercept) is not a comparison and is not tabulated.</p>
 </section>
 </section>
 <section id="how-to-read-this">
@@ -369,7 +369,7 @@ precision of the optimiser. The figure draws the four means with their intervals
 <h2>Not yet available<a class="headerlink" href="#not-yet-available" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>The location-scale model with an identity link (<code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code>) was not available in Python when this page was written; it is available now (compared with R on fresh cases). Only the log link is used on this page. In R the identity link is a second parameterisation of the same variances.</p></li>
-<li><p>On this page the grade is passed to the <code class="docutils literal notranslate"><span class="pre">random</span></code> formula of <code class="docutils literal notranslate"><span class="pre">rma_mv()</span></code> as a plain numeric column rather than with <code class="docutils literal notranslate"><span class="pre">factor()</span></code>, so the order of the tau^2 vector is the same as in R. <code class="docutils literal notranslate"><span class="pre">factor()</span></code> inside the formula is accepted (a test with <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">factor(g)</span></code> and <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">factor(g)</span> <span class="pre">|</span> <span class="pre">st</span></code> ran).</p></li>
+<li><p>On this page the grade is passed to the <code class="docutils literal notranslate"><span class="pre">random</span></code> formula of <code class="docutils literal notranslate"><span class="pre">rma_mv()</span></code> as a plain numeric column rather than with <code class="docutils literal notranslate"><span class="pre">factor()</span></code>, so the order of the τ² vector is the same as in R. <code class="docutils literal notranslate"><span class="pre">factor()</span></code> inside the formula is accepted (a test with <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">1</span> <span class="pre">|</span> <span class="pre">factor(g)</span></code> and <code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">factor(g)</span> <span class="pre">|</span> <span class="pre">st</span></code> ran).</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">update()</span></code> shortcut for refitting a model is not used here; each model is refitted explicitly.</p></li>
 </ul>
 </section>
@@ -390,7 +390,7 @@ precision of the optimiser. The figure draws the four means with their intervals
   <aside class="toc bd-toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
     <ul>
-<li><a class="reference internal" href="#">Letting tau^2 differ across subgroups</a><ul>
+<li><a class="reference internal" href="#">Letting τ² differ across subgroups</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
 <li><a class="reference internal" href="#output">Output</a></li>
@@ -413,7 +413,7 @@ precision of the optimiser. The figure draws the four means with their intervals
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

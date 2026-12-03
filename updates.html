@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -102,7 +102,7 @@ The last section lists what is planned next.</p>
 <li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">gosh</span></code> now works for Mantel-Haenszel fits of incidence rate ratios and differences (it agrees with R to 1e-10 on <code class="docutils literal notranslate"><span class="pre">dat.nielweise2008</span></code>), failed subset fits are reported and not hidden, and the histogram break rules “Scott” and “FD” are available.</p></li>
 <li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">cumul</span></code> and <code class="docutils literal notranslate"><span class="pre">leave1out</span></code>: confidence limits with 1 to 3 degrees of freedom now use a t quantile computed to full precision (the library value was off by up to 4e-11 in relative terms, enough to fail a strict comparison with R). Both functions also take the <code class="docutils literal notranslate"><span class="pre">time</span></code> argument.</p></li>
 <li><p><strong>Python.</strong> <code class="docutils literal notranslate"><span class="pre">vif</span></code> for <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> models with a known correlation matrix: refits were wrong when the row names of the matrix were not in the order of the factor levels. Fixed, with tests against R.</p></li>
-<li><p><strong>Data.</strong> The data package (<code class="docutils literal notranslate"><span class="pre">metadat</span></code>) holds all 114 datasets of R metadat 1.6-0. Every value was compared with a fresh export from R. Facts that a CSV file cannot carry are now kept as well: which factors are ordered, the per-row sample sizes attached to effect sizes, row names, and the names of the <code class="docutils literal notranslate"><span class="pre">digits</span></code> settings. Re-run for this page (check 6 below): 114 datasets counted in R and Python.</p></li>
+<li><p><strong>Data.</strong> The Python package ships 110 of the 114 datasets of the metadat collection (R metadat 1.6-0) and reads them with <code class="docutils literal notranslate"><span class="pre">load_dataset</span></code>. The checks below describe all 114 datasets of the collection; they were made with a separate Python data package named metadat, which is not part of <code>metafor</code> for Python and is not described on this site.  Every value was compared with a fresh export from R. Facts that a CSV file cannot carry are now kept as well: which factors are ordered, the per-row sample sizes attached to effect sizes, row names, and the names of the <code class="docutils literal notranslate"><span class="pre">digits</span></code> settings. Re-run for this page (check 6 below): 114 datasets counted in R and Python.</p></li>
 <li><p><strong>Python.</strong> New tests for hard <code class="docutils literal notranslate"><span class="pre">rma_mv</span></code> cases: a phylogenetic model with a nearly singular correlation matrix and a variance component at zero, and a three-outcome multivariate model with correlations near 1 and missing outcomes. The results agree with R 5.3-4 to about 1e-6 or better (the worst case recorded is a between-study variance in the unstructured model, at 1.1e-6 in relative terms).</p></li>
 <li><p><strong>Python.</strong> Results that had first been checked against R <code>metafor</code> 5.0-1 (fit statistics, helper functions, result containers, reporting text) were checked again with 5.3-4. No case differed between the two R versions, so every earlier comparison holds for 5.3-4.</p></li>
 <li><p><strong>Sites.</strong> 61 new pages modelled on the <code>metafor</code> project website, each with our own text, code and figures in R and Python: 19 analyses of published datasets, 7 plot pages, 32 tips and notes with their index, a help page and a list of frequently asked questions. A new page, “How closely we match R”, collects the measured differences. An independent check re-ran three analysis pages and found every number on them equal to the re-run value.</p></li>
@@ -207,7 +207,7 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
 <td><p>4.4e-16</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2 (REML)</p></td>
+<tr class="row-even"><td><p>τ² (REML)</p></td>
 <td><p>0.313243</p></td>
 <td><p>0.313243</p></td>
 <td><p>1.7e-16</p></td>
@@ -336,7 +336,7 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
 <td><p>2.8e-06</p></td>
 <td><p>DIFFERENCE over 1e-6</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2 (ML)</p></td>
+<tr class="row-even"><td><p>τ² (ML)</p></td>
 <td><p>0.294894</p></td>
 <td><p>0.294903</p></td>
 <td><p>9.0e-06</p></td>
@@ -369,7 +369,7 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
 <td><p>1.6e-11</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2 (ML)</p></td>
+<tr class="row-even"><td><p>τ² (ML)</p></td>
 <td><p>0.291245</p></td>
 <td><p>0.291245</p></td>
 <td><p>2.5e-14</p></td>
@@ -414,7 +414,7 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Number of datasets in the data package</p></td>
+<tr class="row-even"><td><p>Number of datasets in the metadat collection (110 of them ship with <code>metafor</code> for Python)</p></td>
 <td><p>114</p></td>
 <td><p>114</p></td>
 <td><p>0</p></td>
@@ -425,7 +425,7 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
 </section>
 <section id="agreement-across-languages">
 <h3>Agreement across languages<a class="headerlink" href="#agreement-across-languages" title="Link to this heading">¶</a></h3>
-<p>The tables above set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 9.9e-06; 4 quantities differ by more than 1e-6: Standard error of the scale intercept (1.5e-06); Pooled log odds ratio (9.9e-06); Standard error (2.8e-06); tau^2 (ML) (9.0e-06). The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
+<p>The tables above set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 9.9e-06; 4 quantities differ by more than 1e-6: Standard error of the scale intercept (1.5e-06); Pooled log odds ratio (9.9e-06); Standard error (2.8e-06); τ² (ML) (9.0e-06). The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code class="docutils literal notranslate"><span class="pre">results_R.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results_Python.json</span></code>.</p>
 <p>Two groups of differences are larger than the tolerance, and both are known:</p>
 <ul class="simple">
 <li><p>Location-scale model: the estimates agree, but the standard errors of the scale coefficients come from a numerical second derivative of the likelihood, which magnifies rounding differences. In relative terms the Python values are within 6.3e-07 of R.</p></li>
@@ -438,8 +438,8 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
 <ul class="simple">
 <li><p>Generalized linear mixed models: close the remaining differences from R (see the entry of 30 November and check 4 above).</p></li>
 <li><p>Location-scale models: bring the standard errors of the scale coefficients to the same accuracy as the estimates (check 3 above).</p></li>
-<li><p>Not yet available in Python when this entry was written: the step-function selection model with monotonic constraint (<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;stepcon&quot;</span></code>; Python stopped with a “not implemented” error, and R needs the additional package Rsolnp for it). Since then Python fits it with a translation of Rsolnp, and an independent reviewer compared it with R: the main fit agrees to about 1e-8 in the log-likelihood, while the test of tau^2 for <code class="docutils literal notranslate"><span class="pre">stepcon</span></code> is decided by rounding and can differ from R (see the Limitations page). The identity link for location-scale models (<code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code>), which Python still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by an independent reviewer.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">load_dataset</span></code> inside the Python package offers 110 of the 114 datasets; the other four load from the data package (see the Datasets page). One loader for all 114 is an open item.</p></li>
+<li><p>Not yet available in Python when this entry was written: the step-function selection model with monotonic constraint (<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;stepcon&quot;</span></code>; Python stopped with a “not implemented” error, and R needs the additional package Rsolnp for it). Since then Python fits it with a translation of Rsolnp, and an independent reviewer compared it with R: the main fit agrees to about 1e-8 in the log-likelihood, while the test of τ² for <code class="docutils literal notranslate"><span class="pre">stepcon</span></code> is decided by rounding and can differ from R (see the Limitations page). The identity link for location-scale models (<code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code>), which Python still refused when the first version of this entry was written, is available now and was compared with R on fresh cases by an independent reviewer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load_dataset</span></code> inside the Python package offers 110 of the 114 datasets; the other four (<code class="docutils literal notranslate"><span class="pre">dat.crede2010</span></code>, <code class="docutils literal notranslate"><span class="pre">dat.hannum2020</span></code>, <code class="docutils literal notranslate"><span class="pre">dat.landenberger2005</span></code>, <code class="docutils literal notranslate"><span class="pre">dat.lopez2019</span></code>) are not shipped; the Datasets page says why and how to use one. One loader for all 114 is an open item.</p></li>
 <li><p>Releases: the package has not been published to a package registry yet. Before that, the licence terms of the Fortran optimisation routines behind R’s <code class="docutils literal notranslate"><span class="pre">nlminb()</span></code> have to be confirmed, since the translation mentioned in the entry of 30 November is based on them.</p></li>
 <li><p>More pages in the style of this one and of the 61 pages added on 30 November: worked analyses of selection models, location-scale models, cluster-robust inference, network meta-analysis, rare events, and phylogenetic and spatial models.</p></li>
 </ul>
@@ -501,7 +501,7 @@ res; mv; ls; glmm; sel</code></pre></div></div><p>The scripts that produced the 
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

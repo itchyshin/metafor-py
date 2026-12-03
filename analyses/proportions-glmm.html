@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -89,13 +89,13 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for τ²</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
-<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
@@ -328,7 +328,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 </section>
 <section id="four-scales-one-normal-model">
 <h3>Four scales, one normal model<a class="headerlink" href="#four-scales-one-normal-model" title="Link to this heading">¶</a></h3>
-<p>Estimates, standard errors and tau^2 are on the scale of the measure and cannot be compared between measures. The rows
+<p>Estimates, standard errors and τ² are on the scale of the measure and cannot be compared between measures. The rows
 “proportion”, “CI” and “prediction interval” are back-transformed and can.</p>
 <table class="docutils align-default">
 <thead>
@@ -376,10 +376,10 @@ that need it (<code class="docutils literal notranslate"><span class="pre">add</
 <tr class="row-odd"><td><p>1/2 where needed (default): standard error</p></td>
 <td><p>0.241478</p></td>
 </tr>
-<tr class="row-even"><td><p>1/2 where needed (default): tau^2</p></td>
+<tr class="row-even"><td><p>1/2 where needed (default): τ²</p></td>
 <td><p>0.364588</p></td>
 </tr>
-<tr class="row-odd"><td><p>1/2 where needed (default): I^2</p></td>
+<tr class="row-odd"><td><p>1/2 where needed (default): I²</p></td>
 <td><p>56.5596</p></td>
 </tr>
 <tr class="row-even"><td><p>1/2 where needed (default): proportion</p></td>
@@ -403,10 +403,10 @@ that need it (<code class="docutils literal notranslate"><span class="pre">add</
 <tr class="row-even"><td><p>1/2 in every study: standard error</p></td>
 <td><p>0.222013</p></td>
 </tr>
-<tr class="row-odd"><td><p>1/2 in every study: tau^2</p></td>
+<tr class="row-odd"><td><p>1/2 in every study: τ²</p></td>
 <td><p>0.305247</p></td>
 </tr>
-<tr class="row-even"><td><p>1/2 in every study: I^2</p></td>
+<tr class="row-even"><td><p>1/2 in every study: I²</p></td>
 <td><p>54.1452</p></td>
 </tr>
 <tr class="row-odd"><td><p>1/2 in every study: proportion</p></td>
@@ -430,10 +430,10 @@ that need it (<code class="docutils literal notranslate"><span class="pre">add</
 <tr class="row-odd"><td><p>0.1 where needed: standard error</p></td>
 <td><p>0.237171</p></td>
 </tr>
-<tr class="row-even"><td><p>0.1 where needed: tau^2</p></td>
+<tr class="row-even"><td><p>0.1 where needed: τ²</p></td>
 <td><p>0.32175</p></td>
 </tr>
-<tr class="row-odd"><td><p>0.1 where needed: I^2</p></td>
+<tr class="row-odd"><td><p>0.1 where needed: I²</p></td>
 <td><p>52.9992</p></td>
 </tr>
 <tr class="row-even"><td><p>0.1 where needed: proportion</p></td>
@@ -461,9 +461,9 @@ The differences are modest here, but none of the three numbers has a better clai
 <p>Both models below are fitted by maximum likelihood on the logit scale, so they differ only in the within-study model.</p>
 <ul class="simple">
 <li><p>The binomial model gives a pooled proportion of 0.798 (0.692 to 0.875); the normal model on the logit scale gives 0.754 (0.661 to 0.827).</p></li>
-<li><p>The binomial model sees about twice the heterogeneity: tau^2 is 0.59 against 0.30. Its prediction interval is wider at both ends (0.44 to 0.95 against 0.49 to 0.91).</p></li>
+<li><p>The binomial model sees about twice the heterogeneity: τ² is 0.59 against 0.30. Its prediction interval is wider at both ends (0.44 to 0.95 against 0.49 to 0.91).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rma.glmm</span></code> reports two heterogeneity tests. The Wald-type test gives 25.1 (p = 0.022) and the likelihood ratio test 42.2 (p = 0.00006). With sparse studies the two can be far apart, as here.</p></li>
-<li><p>The default uses adaptive Gauss-Hermite quadrature with 7 points. The Laplace approximation (<code class="docutils literal notranslate"><span class="pre">nAGQ</span> <span class="pre">=</span> <span class="pre">1</span></code>) gives almost the same proportion (0.7981 against 0.7984) and a slightly smaller tau^2 (0.573 against 0.589).</p></li>
+<li><p>The default uses adaptive Gauss-Hermite quadrature with 7 points. The Laplace approximation (<code class="docutils literal notranslate"><span class="pre">nAGQ</span> <span class="pre">=</span> <span class="pre">1</span></code>) gives almost the same proportion (0.7981 against 0.7984) and a slightly smaller τ² (0.573 against 0.589).</p></li>
 <li><p>Without heterogeneity (<code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;EE&quot;</span></code>) the binomial model returns 0.7546, which is the proportion from the summed counts. This is a useful check that the model does what it says.</p></li>
 </ul>
 </section>
@@ -555,7 +555,7 @@ that call with the two-step route used above.</p>
 <tr class="row-even"><td><p>PR: estimate from rma(measure = …)</p></td>
 <td><p>0.796752</p></td>
 </tr>
-<tr class="row-odd"><td><p>PR: tau^2 from rma(measure = …)</p></td>
+<tr class="row-odd"><td><p>PR: τ² from rma(measure = …)</p></td>
 <td><p>0.0166498</p></td>
 </tr>
 <tr class="row-even"><td><p>PR: estimate from escalc() then rma()</p></td>
@@ -564,7 +564,7 @@ that call with the two-step route used above.</p>
 <tr class="row-odd"><td><p>PLO: estimate from rma(measure = …)</p></td>
 <td><p>1.13891</p></td>
 </tr>
-<tr class="row-even"><td><p>PLO: tau^2 from rma(measure = …)</p></td>
+<tr class="row-even"><td><p>PLO: τ² from rma(measure = …)</p></td>
 <td><p>0.364588</p></td>
 </tr>
 <tr class="row-odd"><td><p>PLO: estimate from escalc() then rma()</p></td>
@@ -573,7 +573,7 @@ that call with the two-step route used above.</p>
 <tr class="row-even"><td><p>PAS: estimate from rma(measure = …)</p></td>
 <td><p>1.09444</p></td>
 </tr>
-<tr class="row-odd"><td><p>PAS: tau^2 from rma(measure = …)</p></td>
+<tr class="row-odd"><td><p>PAS: τ² from rma(measure = …)</p></td>
 <td><p>0.0247495</p></td>
 </tr>
 <tr class="row-even"><td><p>PAS: estimate from escalc() then rma()</p></td>
@@ -582,7 +582,7 @@ that call with the two-step route used above.</p>
 <tr class="row-odd"><td><p>PFT: estimate from rma(measure = …)</p></td>
 <td><p>1.06842</p></td>
 </tr>
-<tr class="row-even"><td><p>PFT: tau^2 from rma(measure = …)</p></td>
+<tr class="row-even"><td><p>PFT: τ² from rma(measure = …)</p></td>
 <td><p>0.0183172</p></td>
 </tr>
 <tr class="row-odd"><td><p>PFT: estimate from escalc() then rma()</p></td>
@@ -650,7 +650,7 @@ that call with the two-step route used above.</p>
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

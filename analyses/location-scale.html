@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -89,13 +89,13 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for τ²</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
-<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
@@ -382,8 +382,8 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
-<p>The usual model gives a mean effect of 0.222 and one heterogeneity variance, tau^2 = 0.0499. With the log of the sample size in the scale part, the slope is -0.966
-(standard error 0.528): the estimated tau^2 falls from 0.203 for a study of 25 participants to 0.053 for 100 and 0.014 for 400. The evidence for this trend is weak.
+<p>The usual model gives a mean effect of 0.222 and one heterogeneity variance, τ² = 0.0499. With the log of the sample size in the scale part, the slope is -0.966
+(standard error 0.528): the estimated τ² falls from 0.203 for a study of 25 participants to 0.053 for 100 and 0.014 for 400. The evidence for this trend is weak.
 The Wald-type test gives p = 0.067, the likelihood ratio test p = 0.077, the permutation test p = 0.056, and the profile likelihood interval for the slope
 (-2.18 to 0.12) includes zero. The mean effect drops to 0.171, because the model now treats large studies as more consistent and gives them more weight.</p>
 <section id="profile-likelihood-and-permutation-test-for-the-scale-part">
@@ -438,9 +438,9 @@ The Wald-type test gives p = 0.067, the likelihood ratio test p = 0.077, the per
 </table>
 </section>
 <section id="figure-estimated-tau-2-against-sample-size">
-<h3>Figure: Estimated tau^2 against sample size<a class="headerlink" href="#figure-estimated-tau-2-against-sample-size" title="Link to this heading">¶</a></h3>
+<h3>Figure: Estimated τ² against sample size<a class="headerlink" href="#figure-estimated-tau-2-against-sample-size" title="Link to this heading">¶</a></h3>
 <p><img alt="Estimated tau^2 against sample size, Python" src="../_images/tau2_by_n_Python.png" /></p>
-<p>The line is the tau^2 implied by the location-scale model, the grey band its 95% interval, and the dashed line the single tau^2 of the usual model. The ticks mark the sample sizes of the 48 studies.</p>
+<p>The line is the τ² implied by the location-scale model, the grey band its 95% interval, and the dashed line the single τ² of the usual model. The ticks mark the sample sizes of the 48 studies.</p>
 </section>
 <section id="figure-profile-likelihood-of-the-scale-slope">
 <h3>Figure: Profile likelihood of the scale slope<a class="headerlink" href="#figure-profile-likelihood-of-the-scale-slope" title="Link to this heading">¶</a></h3>
@@ -450,7 +450,7 @@ The Wald-type test gives p = 0.067, the likelihood ratio test p = 0.077, the per
 </section>
 <section id="how-to-read-this">
 <h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
-<p>With <code class="docutils literal notranslate"><span class="pre">log(tau^2)</span> <span class="pre">=</span> <span class="pre">a1</span> <span class="pre">+</span> <span class="pre">a2</span> <span class="pre">*</span> <span class="pre">log(n)</span></code>, tau^2 is proportional to <code class="docutils literal notranslate"><span class="pre">n</span></code> raised to the power <code class="docutils literal notranslate"><span class="pre">a2</span></code>. The estimate, -0.97, is close to -1, the value at which tau^2 is inversely proportional to the sample size, as the sampling variance already is. Small studies would then be more variable in their true effects as well as in their sampling error. The interval is wide (-2.18 to 0.12), so this is a suggestion. The weight of a study is <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(v_i</span> <span class="pre">+</span> <span class="pre">tau^2_i)</span></code>. Under the usual model every study gets the same tau^2 added; under the location-scale model large studies get a smaller one and so relatively more weight.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">log(tau^2)</span> <span class="pre">=</span> <span class="pre">a1</span> <span class="pre">+</span> <span class="pre">a2</span> <span class="pre">*</span> <span class="pre">log(n)</span></code>, τ² is proportional to <code class="docutils literal notranslate"><span class="pre">n</span></code> raised to the power <code class="docutils literal notranslate"><span class="pre">a2</span></code>. The estimate, -0.97, is close to -1, the value at which τ² is inversely proportional to the sample size, as the sampling variance already is. Small studies would then be more variable in their true effects as well as in their sampling error. The interval is wide (-2.18 to 0.12), so this is a suggestion. The weight of a study is <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(v_i</span> <span class="pre">+</span> <span class="pre">tau^2_i)</span></code>. Under the usual model every study gets the same τ² added; under the location-scale model large studies get a smaller one and so relatively more weight.</p>
 <p>Wolfgang Viechtbauer’s reference pages for the functions used here: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/rma.uni.html"><code class="docutils literal notranslate"><span class="pre">rma.uni</span></code></a>.</p>
 </section>
 <section id="not-yet-available">
@@ -466,7 +466,7 @@ The Wald-type test gives p = 0.067, the likelihood ratio test p = 0.077, the per
 <tr class="row-even"><td><p>a transformation inside the formula, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">=</span> <span class="pre">~</span> <span class="pre">log(ni)</span></code></p></td>
 <td><p>runs</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code> (tau^2 linear in the predictors)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">=</span> <span class="pre">&quot;identity&quot;</span></code> (τ² linear in the predictors)</p></td>
 <td><p>not implemented when run (available since)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">optbeta</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> (undocumented R option)</p></td>
@@ -508,7 +508,7 @@ Bangert-Drowns, R. L., Hurley, M. M. and Wilkinson, B. (2004). The effects of sc
 <li><a class="reference internal" href="#output">Output</a></li>
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#profile-likelihood-and-permutation-test-for-the-scale-part">Profile likelihood and permutation test for the scale part</a></li>
-<li><a class="reference internal" href="#figure-estimated-tau-2-against-sample-size">Figure: Estimated tau^2 against sample size</a></li>
+<li><a class="reference internal" href="#figure-estimated-tau-2-against-sample-size">Figure: Estimated τ² against sample size</a></li>
 <li><a class="reference internal" href="#figure-profile-likelihood-of-the-scale-slope">Figure: Profile likelihood of the scale slope</a></li>
 </ul>
 </li>
@@ -526,7 +526,7 @@ Bangert-Drowns, R. L., Hurley, M. M. and Wilkinson, B. (2004). The effects of sc
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals - metafor-py (Python)</title>
+<title>Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals - metafor-py (Python)</title>
 <link rel="canonical" href="https://itchyshin.github.io/metafor-py/analyses/heterogeneity.html">
 <script>
 (function () {
@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -89,13 +89,13 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for τ²</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
@@ -157,8 +157,8 @@
   </nav>
   <main id="main" class="content">
   <section id="heterogeneity-q-tau-2-i-2-h-2-confidence-intervals-and-prediction-intervals">
-<h1>Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals<a class="headerlink" href="#heterogeneity-q-tau-2-i-2-h-2-confidence-intervals-and-prediction-intervals" title="Link to this heading">¶</a></h1>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</p><p>Related R write-up: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">the <code>metafor</code> project page</a>.</p>
+<h1>Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals<a class="headerlink" href="#heterogeneity-q-tau-2-i-2-h-2-confidence-intervals-and-prediction-intervals" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</p><p>Related R write-up: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">the <code>metafor</code> project page</a>.</p>
 <p>Checked against R <code>metafor</code> 5.3-4: 98 values, largest difference 3.6e-13. <a class="reference internal" href="../r-check/analyses/heterogeneity.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
@@ -166,10 +166,10 @@
 how sure we are about that amount, and what it means for the next trial. These are different questions and they have different statistics:</p>
 <ul class="simple">
 <li><p><strong>Q</strong> tests whether the trials differ more than sampling error alone would produce.</p></li>
-<li><p><strong>tau^2</strong> is the variance of the true effects among the trials, in squared units of the effect size; its square root <strong>tau</strong> is their standard deviation, in the units of the effect size.</p></li>
-<li><p><strong>I^2</strong> and <strong>H^2</strong> compare that variation with the sampling variation of a typical trial. They have no unit and are easy to quote,
-but each one is a function of tau^2 and of the size of the trials.</p></li>
-<li><p><strong>Confidence intervals</strong> for tau^2, tau, I^2 and H^2 show how little a set of 13 trials can say about the amount of heterogeneity.</p></li>
+<li><p><strong>τ²</strong> is the variance of the true effects among the trials, in squared units of the effect size; its square root <strong>tau</strong> is their standard deviation, in the units of the effect size.</p></li>
+<li><p><strong>I²</strong> and <strong>H²</strong> compare that variation with the sampling variation of a typical trial. They have no unit and are easy to quote,
+but each one is a function of τ² and of the size of the trials.</p></li>
+<li><p><strong>Confidence intervals</strong> for τ², tau, I² and H² show how little a set of 13 trials can say about the amount of heterogeneity.</p></li>
 <li><p>A <strong>prediction interval</strong> turns the heterogeneity into a statement about where the true effect of a new trial is likely to lie.</p></li>
 </ul>
 </section>
@@ -178,13 +178,13 @@ but each one is a function of tau^2 and of the size of the trials.</p></li>
 <ol class="arabic simple">
 <li><p>Compute the log risk ratio and its sampling variance of each trial with <code class="docutils literal notranslate"><span class="pre">escalc</span></code>.</p></li>
 <li><p>Fit the equal-effects model (<code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;EE&quot;</span></code>). Its heterogeneity statistic Q, with k - 1 = 12 degrees of freedom, is the test for heterogeneity.</p></li>
-<li><p>Fit the random-effects model with REML, the default estimator of tau^2, and read tau^2, tau, I^2 and H^2. Fit three other estimators
+<li><p>Fit the random-effects model with REML, the default estimator of τ², and read τ², tau, I² and H². Fit three other estimators
 (DerSimonian-Laird, maximum likelihood, Paule-Mandel) to see how much the estimator matters.</p></li>
 <li><p>Call <code class="docutils literal notranslate"><span class="pre">confint</span></code> for the confidence intervals. The default is the Q-profile method; <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;PL&quot;</span></code> gives the profile-likelihood interval.
-The interval for I^2 and H^2 comes from the interval for tau^2 by the same formulas that turn tau^2 into I^2 and H^2.</p></li>
-<li><p>Compute I^2 once by hand, from tau^2 and the typical sampling variance, to see what it measures.</p></li>
+The interval for I² and H² comes from the interval for τ² by the same formulas that turn τ² into I² and H².</p></li>
+<li><p>Compute I² once by hand, from τ² and the typical sampling variance, to see what it measures.</p></li>
 <li><p>Call <code class="docutils literal notranslate"><span class="pre">predict</span></code> for the prediction interval of a new trial.</p></li>
-<li><p>Add latitude as a moderator and repeat: residual heterogeneity, R^2 and prediction intervals at three latitudes.</p></li>
+<li><p>Add latitude as a moderator and repeat: residual heterogeneity, R² and prediction intervals at three latitudes.</p></li>
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Heterogeneity in 13 BCG vaccine trials: Q, tau^2, I^2, H^2, intervals</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -334,7 +334,7 @@ H^2      3.1639  1.4729 23.2428
 </section>
 <section id="how-to-read-this">
 <h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
-<p>Q = 152.2 on 12 degrees of freedom, p &lt; 0.0001, so chance alone does not explain the spread. Q is the same whichever estimator of tau^2 is used. It grows with the number of trials and with their size, so a significant Q in a large meta-analysis can describe a trivial spread, and a non-significant Q in a small one is weak evidence of homogeneity. tau = 0.56 is a standard deviation on the log risk ratio scale. Taken at face value, true risk ratios vary by a factor of about 1.8 (that is exp(tau)) for a one-standard-deviation step either side of the average. Of the four statistics, only tau is in the units of the effect size; tau^2 is in squared units, and I^2 and H^2 have no unit. I^2 = 92.2% means that true variation makes up an estimated 92% of the total, where the total is tau^2 plus the sampling variance of a typical trial; the rest is sampling error.</p>
+<p>Q = 152.2 on 12 degrees of freedom, p &lt; 0.0001, so chance alone does not explain the spread. Q is the same whichever estimator of τ² is used. It grows with the number of trials and with their size, so a significant Q in a large meta-analysis can describe a trivial spread, and a non-significant Q in a small one is weak evidence of homogeneity. tau = 0.56 is a standard deviation on the log risk ratio scale. Taken at face value, true risk ratios vary by a factor of about 1.8 (that is exp(tau)) for a one-standard-deviation step either side of the average. Of the four statistics, only tau is in the units of the effect size; τ² is in squared units, and I² and H² have no unit. I² = 92.2% means that true variation makes up an estimated 92% of the total, where the total is τ² plus the sampling variance of a typical trial; the rest is sampling error.</p>
 <p>A related write-up by Wolfgang Viechtbauer: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate">the <code>metafor</code> project page</a>.</p>
 </section>
 <section id="licence-and-credit">
@@ -349,7 +349,7 @@ H^2      3.1639  1.4729 23.2428
   <aside class="toc bd-toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
     <ul>
-<li><a class="reference internal" href="#">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a><ul>
+<li><a class="reference internal" href="#">Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
 <li><a class="reference internal" href="#output">Output</a></li>
@@ -366,7 +366,7 @@ H^2      3.1639  1.4729 23.2428
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

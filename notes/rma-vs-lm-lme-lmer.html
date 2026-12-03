@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -184,7 +184,7 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
-<p>The REML random-effects model gives a mean Fisher z of 0.1499 (standard error 0.0316) with tau^2 = 0.00811; these are the R 5.3-4 values.</p>
+<p>The REML random-effects model gives a mean Fisher z of 0.1499 (standard error 0.0316) with τ² = 0.00811; these are the R 5.3-4 values.</p>
 <section id="random-effects-model-with-rma">
 <h3>Random-effects model with rma()<a class="headerlink" href="#random-effects-model-with-rma" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
@@ -197,7 +197,7 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2, REML</p></td>
+<tr class="row-even"><td><p>τ², REML</p></td>
 <td><p>0.0081105</p></td>
 <td><p>0.0081105</p></td>
 <td><p>5.2e-18</p></td>
@@ -221,7 +221,7 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 <td><p>3.6e-15</p></td>
 <td><p>ok</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2, ML</p></td>
+<tr class="row-even"><td><p>τ², ML</p></td>
 <td><p>0.00692678</p></td>
 <td><p>0.00692678</p></td>
 <td><p>6.1e-18</p></td>
@@ -280,13 +280,13 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 </tr>
 </tbody>
 </table>
-<p>The mixed-model formulation is the same model. The small difference in tau^2 between <code class="docutils literal notranslate"><span class="pre">rma()</span></code> and <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> (9.3e-07 in R) comes from the different search routines (Fisher scoring in <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, a general optimiser in <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code>), and it is already there in R.</p>
+<p>The mixed-model formulation is the same model. The small difference in τ² between <code class="docutils literal notranslate"><span class="pre">rma()</span></code> and <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code> (9.3e-07 in R) comes from the different search routines (Fisher scoring in <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, a general optimiser in <code class="docutils literal notranslate"><span class="pre">rma.mv()</span></code>), and it is already there in R.</p>
 </section>
 <section id="weighted-regression-with-weights-1-vi-tau-2-and-the-knapp-hartung-adjustment">
-<h3>Weighted regression with weights 1/(vi + tau^2) and the Knapp-Hartung adjustment<a class="headerlink" href="#weighted-regression-with-weights-1-vi-tau-2-and-the-knapp-hartung-adjustment" title="Link to this heading">¶</a></h3>
+<h3>Weighted regression with weights 1/(vi + τ²) and the Knapp-Hartung adjustment<a class="headerlink" href="#weighted-regression-with-weights-1-vi-tau-2-and-the-knapp-hartung-adjustment" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Weighted regression with weights 1/(vi + tau^2) and the Knapp-Hartung adjustment</p></th>
+<tr class="row-odd"><th class="head"><p>Weighted regression with weights 1/(vi + τ²) and the Knapp-Hartung adjustment</p></th>
 <th class="head"><p>Python</p></th>
 <th class="head"><p>R</p></th>
 <th class="head"><p>Python minus R</p></th>
@@ -326,7 +326,7 @@ coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on the
 </tr>
 </tbody>
 </table>
-<p>With the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> estimate of tau^2 as plug-in, <code class="docutils literal notranslate"><span class="pre">lm()</span></code> returns the same mean. Its standard error is 0.03277 against 0.03156 for <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, because <code class="docutils literal notranslate"><span class="pre">lm()</span></code> estimates a residual variance (residual standard error 1.0383) instead of taking the weights as exact.
+<p>With the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> estimate of τ² as plug-in, <code class="docutils literal notranslate"><span class="pre">lm()</span></code> returns the same mean. Its standard error is 0.03277 against 0.03156 for <code class="docutils literal notranslate"><span class="pre">rma()</span></code>, because <code class="docutils literal notranslate"><span class="pre">lm()</span></code> estimates a residual variance (residual standard error 1.0383) instead of taking the weights as exact.
 Dividing by that value gives the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> standard error, and the Knapp-Hartung adjustment of <code class="docutils literal notranslate"><span class="pre">rma()</span></code> reproduces the <code class="docutils literal notranslate"><span class="pre">lm()</span></code> one.</p>
 </section>
 <section id="with-the-moderator-mean-age">
@@ -341,7 +341,7 @@ Dividing by that value gives the <code class="docutils literal notranslate"><spa
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2 (residual)</p></td>
+<tr class="row-even"><td><p>τ² (residual)</p></td>
 <td><p>0.00715676</p></td>
 <td><p>0.00715676</p></td>
 <td><p>0</p></td>
@@ -404,7 +404,7 @@ Dividing by that value gives the <code class="docutils literal notranslate"><spa
 <td><p>0.032720</p></td>
 <td><p>0.030719</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2 (variance of the random intercept)</p></td>
+<tr class="row-odd"><td><p>τ² (variance of the random intercept)</p></td>
 <td><p>0.008111</p></td>
 <td><p>0.008110</p></td>
 <td><p>0.009156</p></td>
@@ -442,7 +442,7 @@ Dividing by that value gives the <code class="docutils literal notranslate"><spa
 <td><p>0.030167</p></td>
 <td><p>0.029297</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2 (variance of the random intercept)</p></td>
+<tr class="row-odd"><td><p>τ² (variance of the random intercept)</p></td>
 <td><p>0.006927</p></td>
 <td><p>0.006926</p></td>
 <td><p>0.003675</p></td>
@@ -455,12 +455,12 @@ Dividing by that value gives the <code class="docutils literal notranslate"><spa
 </tbody>
 </table>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">lme()</span></code> with <code class="docutils literal notranslate"><span class="pre">weights</span> <span class="pre">=</span> <span class="pre">varFixed(~</span> <span class="pre">vi)</span></code> and the residual standard deviation fixed at 1 is meant to be the same model as <code class="docutils literal notranslate"><span class="pre">rma()</span></code>. With ML it is: mean 0.148742 against 0.148742, tau^2 0.006926 against 0.006927; the last digits differ by the optimiser tolerance.</p></li>
-<li><p>With REML <code class="docutils literal notranslate"><span class="pre">lme()</span></code> does not agree with <code class="docutils literal notranslate"><span class="pre">rma()</span></code> on these data: tau^2 = 0.009156 against 0.008111, and a mean of 0.1508 against 0.1499. The restricted log-likelihood of <code class="docutils literal notranslate"><span class="pre">rma()</span></code> evaluated at the <code class="docutils literal notranslate"><span class="pre">lme()</span></code> value of tau^2 is 8.5955,
+<li><p><code class="docutils literal notranslate"><span class="pre">lme()</span></code> with <code class="docutils literal notranslate"><span class="pre">weights</span> <span class="pre">=</span> <span class="pre">varFixed(~</span> <span class="pre">vi)</span></code> and the residual standard deviation fixed at 1 is meant to be the same model as <code class="docutils literal notranslate"><span class="pre">rma()</span></code>. With ML it is: mean 0.148742 against 0.148742, τ² 0.006926 against 0.006927; the last digits differ by the optimiser tolerance.</p></li>
+<li><p>With REML <code class="docutils literal notranslate"><span class="pre">lme()</span></code> does not agree with <code class="docutils literal notranslate"><span class="pre">rma()</span></code> on these data: τ² = 0.009156 against 0.008111, and a mean of 0.1508 against 0.1499. The restricted log-likelihood of <code class="docutils literal notranslate"><span class="pre">rma()</span></code> evaluated at the <code class="docutils literal notranslate"><span class="pre">lme()</span></code> value of τ² is 8.5955,
 below its maximum 8.6096, so the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> value is the maximiser of the restricted likelihood as <code class="docutils literal notranslate"><span class="pre">rma()</span></code> defines it.  We did not trace why <code class="docutils literal notranslate"><span class="pre">lme()</span></code> behaves this way; the log-likelihoods
 that <code class="docutils literal notranslate"><span class="pre">lme()</span></code> and <code class="docutils literal notranslate"><span class="pre">rma()</span></code> report are not on the same scale and should not be compared with each other.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lmer()</span></code> has no argument that fixes the residual variance. With one row per study the random intercept and the residual can only be separated through the weights, <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> refuses to fit unless its checks on the number of levels are switched off, and the fit then
-estimates a residual variance of 1.586 next to tau^2 = 0.00465 (REML) or 1.591 next to tau^2 = 0.00367 (ML). This is a different model, with variances <code class="docutils literal notranslate"><span class="pre">sigma^2</span> <span class="pre">*</span> <span class="pre">vi</span> <span class="pre">+</span> <span class="pre">tau^2</span></code>, and its REML mean 0.1416 differs from the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> mean 0.1499.
+estimates a residual variance of 1.586 next to τ² = 0.00465 (REML) or 1.591 next to τ² = 0.00367 (ML). This is a different model, with variances <code class="docutils literal notranslate"><span class="pre">sigma^2</span> <span class="pre">*</span> <span class="pre">vi</span> <span class="pre">+</span> <span class="pre">tau^2</span></code>, and its REML mean 0.1416 differs from the <code class="docutils literal notranslate"><span class="pre">rma()</span></code> mean 0.1499.
 For a random-effects meta-analysis <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> is not a substitute for <code class="docutils literal notranslate"><span class="pre">rma()</span></code>.</p></li>
 </ul>
 </section>
@@ -501,7 +501,7 @@ For a random-effects meta-analysis <code class="docutils literal notranslate"><s
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#random-effects-model-with-rma">Random-effects model with rma()</a></li>
 <li><a class="reference internal" href="#the-same-model-as-a-mixed-model-with-rma-mv-random-intercept-per-study-known-sampling-variances">The same model as a mixed model with rma.mv() (random intercept per study, known sampling variances)</a></li>
-<li><a class="reference internal" href="#weighted-regression-with-weights-1-vi-tau-2-and-the-knapp-hartung-adjustment">Weighted regression with weights 1/(vi + tau^2) and the Knapp-Hartung adjustment</a></li>
+<li><a class="reference internal" href="#weighted-regression-with-weights-1-vi-tau-2-and-the-knapp-hartung-adjustment">Weighted regression with weights 1/(vi + τ²) and the Knapp-Hartung adjustment</a></li>
 <li><a class="reference internal" href="#with-the-moderator-mean-age">With the moderator mean age</a></li>
 <li><a class="reference internal" href="#mixed-model-functions-with-the-known-variances">Mixed-model functions with the known variances</a></li>
 <li><a class="reference internal" href="#run-to-run-stability">Run-to-run stability</a></li>
@@ -521,7 +521,7 @@ For a random-effects meta-analysis <code class="docutils literal notranslate"><s
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

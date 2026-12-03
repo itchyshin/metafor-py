@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -89,13 +89,13 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Analysis examples</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Equal-effects or random-effects? Standardised mean differences in nine trials</a></li>
-<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for τ²</a></li>
 <li class="toctree-l2"><a class="reference internal" href="p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel.html">Multilevel model: schools nested in districts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate model with a given sampling covariance matrix</a></li>
-<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heterogeneity.html">Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pubbias.html">Is the pooled effect inflated by publication bias?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="influence.html">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="yusuf1985.html">Peto’s method for sparse trials: beta blockers after a heart attack</a></li>
@@ -169,7 +169,7 @@
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
 <p><strong>Step 1. Compute the effect sizes</strong> with <code class="docutils literal notranslate"><span class="pre">escalc</span></code> and <code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">=</span> <span class="pre">&quot;SMD&quot;</span></code>. Each trial gives a standardised difference <code class="docutils literal notranslate"><span class="pre">yi</span></code> (stroke unit minus conventional care, so negative means a shorter stay) and its variance <code class="docutils literal notranslate"><span class="pre">vi</span></code>. That warning is generic: it asks you to check that standard errors were not entered as standard deviations. Here one trial has a standardised difference of about -2.3 (the others lie between about -1.9 and 0.3), so the warning is triggered by one large effect. We keep all nine trials.</p>
 <p><strong>Step 2. Fit <code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;EE&quot;</span></code></strong> (equal effects) and <strong><code class="docutils literal notranslate"><span class="pre">method</span> <span class="pre">=</span> <span class="pre">&quot;REML&quot;</span></code></strong> (random effects). Both use the same <code class="docutils literal notranslate"><span class="pre">yi</span></code> and <code class="docutils literal notranslate"><span class="pre">vi</span></code>.</p>
-<p><strong>Step 3. Compare weights.</strong> Under equal effects each trial is weighted by 1/<code class="docutils literal notranslate"><span class="pre">vi</span></code>; under random effects by 1/(<code class="docutils literal notranslate"><span class="pre">vi</span></code> + tau^2).</p>
+<p><strong>Step 3. Compare weights.</strong> Under equal effects each trial is weighted by 1/<code class="docutils literal notranslate"><span class="pre">vi</span></code>; under random effects by 1/(<code class="docutils literal notranslate"><span class="pre">vi</span></code> + τ²).</p>
 <p><strong>Step 4. Look at the prediction interval</strong> of the random-effects model, the range in which the true effect of a new trial would fall.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">m</span>
@@ -251,13 +251,13 @@ pred pi.ub [1.30787783]
 <tr class="row-odd"><td><p>Equal-effects: CI upper</p></td>
 <td><p>-0.289872</p></td>
 </tr>
-<tr class="row-even"><td><p>Equal-effects: tau^2</p></td>
+<tr class="row-even"><td><p>Equal-effects: τ²</p></td>
 <td><p>0</p></td>
 </tr>
-<tr class="row-odd"><td><p>Equal-effects: I^2 (%)</p></td>
+<tr class="row-odd"><td><p>Equal-effects: I² (%)</p></td>
 <td><p>93.5343</p></td>
 </tr>
-<tr class="row-even"><td><p>Equal-effects: H^2</p></td>
+<tr class="row-even"><td><p>Equal-effects: H²</p></td>
 <td><p>15.4662</p></td>
 </tr>
 <tr class="row-odd"><td><p>Equal-effects: Q (df = 8)</p></td>
@@ -284,13 +284,13 @@ pred pi.ub [1.30787783]
 <tr class="row-even"><td><p>Random-effects (REML): CI upper</p></td>
 <td><p>0.0678571</p></td>
 </tr>
-<tr class="row-odd"><td><p>Random-effects (REML): tau^2</p></td>
+<tr class="row-odd"><td><p>Random-effects (REML): τ²</p></td>
 <td><p>0.790843</p></td>
 </tr>
-<tr class="row-even"><td><p>Random-effects (REML): I^2 (%)</p></td>
+<tr class="row-even"><td><p>Random-effects (REML): I² (%)</p></td>
 <td><p>95.4949</p></td>
 </tr>
-<tr class="row-odd"><td><p>Random-effects (REML): H^2</p></td>
+<tr class="row-odd"><td><p>Random-effects (REML): H²</p></td>
 <td><p>22.1972</p></td>
 </tr>
 <tr class="row-even"><td><p>Random-effects (REML): Q (df = 8)</p></td>
@@ -304,7 +304,7 @@ pred pi.ub [1.30787783]
 </section>
 <section id="how-to-read-this">
 <h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
-<p>Both models report the same Q statistic, QE = 123.7 on 8 degrees of freedom (p &lt; 1e-20). The trials differ far more than sampling error allows (I^2 is 94% in the equal-effects fit and 95% under REML, because I^2 is computed with a different “typical variance” once tau^2 is in the model). So the assumption of one common effect does not hold. The equal-effects estimate is -0.411 (standard error 0.062); the random-effects estimate is -0.537 (standard error 0.309). The random-effects standard error is about 5 times larger because it now includes tau^2 = 0.79. The equal-effects interval (-0.53 to -0.29) excludes zero; the random-effects interval (-1.14 to 0.07) does not (p = 0.082).</p>
+<p>Both models report the same Q statistic, QE = 123.7 on 8 degrees of freedom (p &lt; 1e-20). The trials differ far more than sampling error allows (I² is 94% in the equal-effects fit and 95% under REML, because I² is computed with a different “typical variance” once τ² is in the model). So the assumption of one common effect does not hold. The equal-effects estimate is -0.411 (standard error 0.062); the random-effects estimate is -0.537 (standard error 0.309). The random-effects standard error is about 5 times larger because it now includes τ² = 0.79. The equal-effects interval (-0.53 to -0.29) excludes zero; the random-effects interval (-1.14 to 0.07) does not (p = 0.082).</p>
 <p>Wolfgang Viechtbauer’s write-up on the same data: <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:normand1999">the <code>metafor</code> project page</a>.</p>
 </section>
 <section id="licence-and-credit">
@@ -313,7 +313,7 @@ pred pi.ub [1.30787783]
 </section>
 
 
-<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="p1-bcg-metaregression.html"><span class="pn-label">previous</span><span class="pn-title">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a><a class="pn-next" href="p3-tau2-estimators.html"><span class="pn-label">next</span><span class="pn-title">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a>
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="p1-bcg-metaregression.html"><span class="pn-label">previous</span><span class="pn-title">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a><a class="pn-next" href="p3-tau2-estimators.html"><span class="pn-label">next</span><span class="pn-title">Seven ways to estimate between-trial variance, with confidence intervals for τ²</span></a>
 </nav>
   </main>
   <aside class="toc bd-toc" aria-label="On this page">
@@ -336,7 +336,7 @@ pred pi.ub [1.30787783]
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When tau^2 goes up after adding a moderator - metafor-py (Python)</title>
+<title>When τ² goes up after adding a moderator - metafor-py (Python)</title>
 <link rel="canonical" href="https://itchyshin.github.io/metafor-py/notes/increasing-tau2-when-adding-moderators.html">
 <script>
 (function () {
@@ -12,7 +12,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
 <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=29da98fa" />
-<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2182003c" />
+<link rel="stylesheet" type="text/css" href="../_static/extra.css?v=7b342ef5" />
 <link rel="stylesheet" type="text/css" href="../_static/plots.css?v=ce31345a" />
 <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=94d87291" />
 <link rel="stylesheet" href="../_static/pydata-like.css">
@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-02, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-02">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -98,8 +98,8 @@
 <li class="toctree-l2"><a class="reference internal" href="comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">When tau^2 goes up after adding a moderator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2-multilevel-multivariate.html">I² for multilevel and multivariate models</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">When τ² goes up after adding a moderator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></li>
 <li class="toctree-l2"><a class="reference internal" href="assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></li>
@@ -118,7 +118,7 @@
 <li class="toctree-l2"><a class="reference internal" href="comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></li>
-<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="different-tau2-across-subgroups.html">Letting τ² differ across subgroups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></li>
 <li class="toctree-l2"><a class="reference internal" href="speeding-up-model-fitting.html">Speeding up model fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></li>
@@ -145,12 +145,12 @@
   </nav>
   <main id="main" class="content">
   <section id="when-tau-2-goes-up-after-adding-a-moderator">
-<h1>When tau^2 goes up after adding a moderator<a class="headerlink" href="#when-tau-2-goes-up-after-adding-a-moderator" title="Link to this heading">¶</a></h1>
-<p class="crumb"><a href="index.html">Tips and notes</a> / When tau^2 goes up after adding a moderator</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:increasing_tau2_when_adding_moderators">the <code>metafor</code> project tip</a>.</p>
+<h1>When τ² goes up after adding a moderator<a class="headerlink" href="#when-tau-2-goes-up-after-adding-a-moderator" title="Link to this heading">¶</a></h1>
+<p class="crumb"><a href="index.html">Tips and notes</a> / When τ² goes up after adding a moderator</p><p>R version of this note: <a class="reference external" href="https://www.metafor-project.org/doku.php/tips:increasing_tau2_when_adding_moderators">the <code>metafor</code> project tip</a>.</p>
 <p>Checked against R <code>metafor</code> 5.3-4: 29 values, largest difference 1.7e-13. <a class="reference internal" href="../r-check/notes/increasing-tau2-when-adding-moderators.html"><span class="std std-doc">Details</span></a></p>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>In a meta-regression the estimate of tau^2 is the leftover, residual heterogeneity after the moderators have been accounted for. People often expect that adding a
+<p>In a meta-regression the estimate of τ² is the leftover, residual heterogeneity after the moderators have been accounted for. People often expect that adding a
 moderator can only lower it, and are surprised, sometimes alarmed, when it goes up. This page shows that this can happen with perfectly ordinary data, explains why it is not a
 bug, and gives the numbers that tell you what the moderator did. We use two examples: 48 trials of writing-to-learn interventions with school grade level as the moderator
 (data set <code class="docutils literal notranslate"><span class="pre">dat.bangertdrowns2004</span></code> from the metadat collection; rows not shown) and a table of eight invented studies written out in the scripts, where the effect is easy to see.</p>
@@ -158,10 +158,10 @@ bug, and gives the numbers that tell you what the moderator did. We use two exam
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Fit the random-effects model without moderator and the meta-regression with the moderator, both by REML, and compare tau^2.</p></li>
+<li><p>Fit the random-effects model without moderator and the meta-regression with the moderator, both by REML, and compare τ².</p></li>
 <li><p>Fit the same two models by maximum likelihood and compare them with a likelihood ratio test (full model first, reduced model second).</p></li>
-<li><p>Test the moderator with an omnibus Wald test (<code class="docutils literal notranslate"><span class="pre">anova</span></code> with <code class="docutils literal notranslate"><span class="pre">btt</span></code>); read the pseudo-R^2.</p></li>
-<li><p>Repeat with the eight-study example, where tau^2 rises a lot under REML.</p></li>
+<li><p>Test the moderator with an omnibus Wald test (<code class="docutils literal notranslate"><span class="pre">anova</span></code> with <code class="docutils literal notranslate"><span class="pre">btt</span></code>); read the pseudo-R².</p></li>
+<li><p>Repeat with the eight-study example, where τ² rises a lot under REML.</p></li>
 <li><p>Plot the meta-regression.</p></li>
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Why the residual tau^2 can go up when a moderator is added</span>
@@ -241,22 +241,22 @@ toy data, REML tau2: 0.10794918888077838 0.14272087967336528  ML tau2: 0.0796266
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>tau^2, REML, no moderator</p></td>
+<tr class="row-even"><td><p>τ², REML, no moderator</p></td>
 <td><p>0.107949</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, REML, group</p></td>
+<tr class="row-odd"><td><p>τ², REML, group</p></td>
 <td><p>0.142721</p></td>
 </tr>
-<tr class="row-even"><td><p>tau^2, ML, no moderator</p></td>
+<tr class="row-even"><td><p>τ², ML, no moderator</p></td>
 <td><p>0.0796267</p></td>
 </tr>
-<tr class="row-odd"><td><p>tau^2, ML, group</p></td>
+<tr class="row-odd"><td><p>τ², ML, group</p></td>
 <td><p>0.0775494</p></td>
 </tr>
-<tr class="row-even"><td><p>I^2 (percent), REML, no moderator</p></td>
+<tr class="row-even"><td><p>I² (percent), REML, no moderator</p></td>
 <td><p>54.7183</p></td>
 </tr>
-<tr class="row-odd"><td><p>I^2 (percent), REML, group</p></td>
+<tr class="row-odd"><td><p>I² (percent), REML, group</p></td>
 <td><p>59.7855</p></td>
 </tr>
 <tr class="row-even"><td><p>Group difference (slope), REML</p></td>
@@ -271,7 +271,7 @@ toy data, REML tau2: 0.10794918888077838 0.14272087967336528  ML tau2: 0.0796266
 <tr class="row-odd"><td><p>p value of QM</p></td>
 <td><p>0.764925</p></td>
 </tr>
-<tr class="row-even"><td><p>R^2 reported</p></td>
+<tr class="row-even"><td><p>R² reported</p></td>
 <td><p>0</p></td>
 </tr>
 </tbody>
@@ -302,13 +302,13 @@ toy data, REML tau2: 0.10794918888077838 0.14272087967336528  ML tau2: 0.0796266
 </section>
 
 
-<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="i2-multilevel-multivariate.html"><span class="pn-label">previous</span><span class="pn-title">I^2 for multilevel and multivariate models</span></a><a class="pn-next" href="assembling-data-or.html"><span class="pn-label">next</span><span class="pn-title">Assembling data for a meta-analysis of odds ratios</span></a>
+<nav class="prev-next" aria-label="Previous and next page"><a class="pn-prev" href="i2-multilevel-multivariate.html"><span class="pn-label">previous</span><span class="pn-title">I² for multilevel and multivariate models</span></a><a class="pn-next" href="assembling-data-or.html"><span class="pn-label">next</span><span class="pn-title">Assembling data for a meta-analysis of odds ratios</span></a>
 </nav>
   </main>
   <aside class="toc bd-toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
     <ul>
-<li><a class="reference internal" href="#">When tau^2 goes up after adding a moderator</a><ul>
+<li><a class="reference internal" href="#">When τ² goes up after adding a moderator</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
 <li><a class="reference internal" href="#output">Output</a></li>
@@ -331,7 +331,7 @@ toy data, REML tau2: 0.10794918888077838 0.14272087967336528  ML tau2: 0.0796266
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-02.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
