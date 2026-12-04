@@ -1,0 +1,13 @@
+# api-contract name | python callable | julia callable | file
+trimfill | metafor_port.bias_tests.trimfill | MetaforPort(w4_bias.jl via include).|trimfill | bias_tests.py / w4_bias.jl
+trimfill_rma_uni | metafor_port.bias_tests.trimfill | MetaforPort(w4_bias.jl via include).|trimfill | bias_tests.py / w4_bias.jl
+regtest | metafor_port.bias_tests.regtest | MetaforPort(w4_bias.jl via include).|regtest | bias_tests.py / w4_bias.jl
+ranktest | metafor_port.bias_tests.ranktest | MetaforPort(w4_bias.jl via include).|ranktest | bias_tests.py / w4_bias.jl
+fsn | metafor_port.bias_tests.fsn | MetaforPort(w4_bias.jl via include).|fsn | bias_tests.py / w4_bias.jl
+tes | metafor_port.bias_tests.tes | MetaforPort(w4_bias.jl via include).|tes | bias_tests.py / w4_bias.jl
+hc | metafor_port.bias_tests.hc | MetaforPort(w4_bias.jl via include).|hc | bias_tests.py / w4_bias.jl
+hettest | metafor_port.bias_tests.hettest | MetaforPort(w4_bias.jl via include).|hettest | bias_tests.py / w4_bias.jl
+vif | metafor_port.bias_tests.vif | MetaforPort(w4_bias.jl via include).|vif | bias_tests.py / w4_bias.jl
+vif_rma | metafor_port.bias_tests.vif | MetaforPort(w4_bias.jl via include).|vif | bias_tests.py / w4_bias.jl
+as_data_frame_vif_rma | metafor_port.bias_tests.as_data_frame_vif | (not ported in Julia; vif(table=true) gives the table) | bias_tests.py / w4_bias.jl
+# helpers also public: RRng (R Mersenne-Twister + inversion normals), uniroot_ext

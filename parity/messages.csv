@@ -1,0 +1,1270 @@
+kind,message,r_locations,n_r_calls,python,python_fragments,julia,julia_fragments
+warning,Models not all fitted to the same data.,AIC.rma.r:45 BIC.rma.r:40 fitstats.rma.r:53,3,present,1/1,present,1/1
+stop,Unknown 'na.action' specified under options().,addpoly.default.r:12 baujat.rma.r:11 blup.rma.uni.r:10 cooks.distance.rma.mv.r:13 cumul.rma.mh.r:10 cumul.rma.peto.r:10,60,present,1/1,present,1/1
+stop,Must specify the 'x' argument.,addpoly.default.r:15,1,absent,0/1,absent,0/1
+stop,Argument 'alim' must be of length 2.,addpoly.default.r:30 forest.rma.r:751,2,present,1/1,present,1/1
+stop,Argument 'alim' cannot contain NAs.,addpoly.default.r:32 forest.cumul.rma.r:477 forest.default.r:615 forest.rma.r:757,4,present,1/1,present,1/1
+stop,Argument 'olim' must be of length 2.,addpoly.default.r:40 forest.cumul.rma.r:210 forest.default.r:200 forest.rma.r:310 regplot.rma.r:517 simulate.rma.r:61,7,present,1/1,present,1/1
+stop,Argument 'olim' cannot contain NAs.,addpoly.default.r:42 forest.cumul.rma.r:212 forest.default.r:202 forest.rma.r:312,4,present,1/1,present,1/1
+stop,Use either 'transf' or 'atransf' to specify a transformation (not both).,addpoly.default.r:94 forest.cumul.rma.r:33 forest.default.r:28 forest.rma.r:34 plot.cumul.rma.r:47 regplot.rma.r:33,6,present,1/1,present,1/1
+stop,Can only use 'preddist' when plotting a single estimate.,addpoly.default.r:111,1,absent,0/1,absent,0/1
+stop,Argument 'preddist' must be a list of length >= 2.,addpoly.default.r:115 forest.rma.r:130,2,absent,0/1,absent,0/1
+stop,Length of 'preddist[[1]]' does not match the length of 'preddist[[2]]'.,addpoly.default.r:117 forest.rma.r:132,2,absent,0/1,absent,0/1
+stop,Argument 'preddist' must be a numeric vector.,addpoly.default.r:122 forest.rma.r:137,2,absent,0/1,absent,0/1
+stop,Could not construct the density from the 'preddist' values.,addpoly.default.r:125 forest.rma.r:140,2,absent,0/1,absent,0/1
+stop,Argument 'annosym' must be a vector of length 3 (or 4 or 5).,addpoly.default.r:199 forest.cumul.rma.r:154 forest.default.r:138 forest.rma.r:246,4,present,1/1,present,1/1
+stop,Can only use predstyle='…' when plotting a single polygon.,addpoly.default.r:242,1,present,2/2,present,2/2
+stop,Length of the 'mlab' argument (…) does not correspond to the number of polygons to be plotted (…).,addpoly.default.r:277,1,present,2/2,present,2/2
+stop,Cannot find variable specified for the 'vi' argument.,addpoly.default.r:311 forest.default.r:259 funnel.default.r:82,3,absent,0/1,absent,0/1
+stop,Length of 'ci.lb' and 'ci.ub' are not the same.,addpoly.default.r:318 forest.default.r:264,2,present,1/1,present,1/1
+stop,"Length of ('ci.lb','ci.ub') does not match the length of 'x'.",addpoly.default.r:321,1,present,1/1,present,1/1
+stop,"Must specify either 'vi', 'sei', or ('ci.lb','ci.ub').",addpoly.default.r:331 forest.default.r:280,2,present,1/1,present,1/1
+stop,Length of 'vi' (or 'sei') does not match the length of 'x'.,addpoly.default.r:338,1,present,1/1,present,1/1
+stop,Length of 'pi.lb' and 'pi.ub' are not the same.,addpoly.default.r:356,1,present,1/1,present,1/1
+stop,"Length of ('pi.lb', 'pi.ub') does not match the length of 'x'.",addpoly.default.r:359,1,present,1/1,present,1/1
+stop,Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified.,addpoly.default.r:364,1,present,1/1,present,1/1
+stop,Length of the 'rows' argument (…) does not correspond to the number of polygons to be plotted (…).,addpoly.default.r:408,1,present,2/2,present,2/2
+stop,Missing values in results.,addpoly.default.r:451 blup.rma.uni.r:123 cooks.distance.rma.mv.r:161 dfbetas.rma.mv.r:152 fitted.rma.r:29 fitted.rma.r:45,34,present,1/1,present,1/1
+stop,Processing terminated since k = 0.,addpoly.default.r:458 llplot.r:269 rma.glmm.r:504 rma.mh.r:233 rma.mh.r:437 rma.peto.r:220,29,present,1/1,present,1/1
+stop,Function specified via 'transf' does not appear to have an argument for 'targs'.,addpoly.default.r:473 blup.rma.uni.r:95 confint.rma.ls.r:364 confint.rma.mh.r:55 confint.rma.mv.r:591 confint.rma.peto.r:55,28,present,1/1,present,1/1
+stop,Argument 'textpos' must be of length 2.,addpoly.default.r:520 forest.cumul.rma.r:587 forest.default.r:729 forest.rma.r:871,4,present,1/1,present,1/1
+stop,Cannot extract the SE of the prediction interval.,addpoly.default.r:679,1,present,1/1,present,1/1
+stop,Chosen transformation not (currently) possible with this 'predstyle'.,addpoly.default.r:685 forest.rma.r:1182,2,present,1/1,absent,0/1
+stop,Cannot draw/shade the predictive distribution when df <= 1.,addpoly.default.r:689 forest.rma.r:1186,2,present,1/1,present,1/1
+stop,Argument 'predlim' must be of length 2.,addpoly.default.r:714 addpoly.default.r:750 forest.rma.r:1211 forest.rma.r:1247 regplot.rma.r:409,5,present,1/1,present,1/1
+stop,Cannot add polygons based on predicted scale values.,addpoly.predict.rma.r:12,1,absent,0/1,absent,0/1
+warning,Could not extract prediction interval bounds.,addpoly.predict.rma.r:67 addpoly.rma.r:80,2,absent,0/1,absent,0/1
+stop,Fitted model should not contain moderators.,addpoly.rma.r:12,1,present,1/1,present,1/1
+stop,Unknown 'struct' specified.,aggregate.escalc.r:10 rma.mv.r:47,2,present,1/1,present,1/1
+stop,Must specify the 'cluster' variable.,aggregate.escalc.r:13 blsplit.r:6 robust.rma.mv.r:11 robust.rma.uni.r:11 vcalc.r:12,5,present,1/1,present,1/1
+stop,No missing values allowed in 'cluster' variable.,aggregate.escalc.r:36 cooks.distance.rma.mv.r:89 dfbetas.rma.mv.r:83 leave1out.rma.mh.r:69 leave1out.rma.peto.r:69 leave1out.rma.uni.r:74,11,present,1/1,present,1/1
+stop,Length of the variable specified via 'cluster' (…) does not match the length of the data (…).,aggregate.escalc.r:39 cooks.distance.rma.mv.r:78 dfbetas.rma.mv.r:72 leave1out.rma.mh.r:58 leave1out.rma.peto.r:58 leave1out.rma.uni.r:63,8,present,2/2,present,2/2
+stop,Cannot determine the name of the 'yi' variable.,aggregate.escalc.r:52 conv.delta.r:47 conv.wald.r:55 rma.uni.r:251 summary.escalc.r:35,5,present,1/1,present,1/1
+stop,Cannot determine the name of the 'vi' variable.,aggregate.escalc.r:60 conv.delta.r:55 conv.wald.r:63 rma.uni.r:259 summary.escalc.r:43,5,present,1/1,present,1/1
+stop,Argument 'var.names' must be of length 2.,aggregate.escalc.r:67 conv.delta.r:69 conv.fivenum.r:50 conv.wald.r:77 escalc.r:69 summary.escalc.r:50,6,present,1/1,present,1/1
+stop,Cannot find variable '…' in the data frame.,aggregate.escalc.r:78 aggregate.escalc.r:80 summary.escalc.r:66 summary.escalc.r:68,4,present,2/2,present,2/2
+stop,Variable '…' is not numeric.,aggregate.escalc.r:83 aggregate.escalc.r:86,2,present,2/2,present,2/2
+stop,Must specify 'rho' for this var-cov structure.,aggregate.escalc.r:102,1,present,1/1,present,1/1
+stop,Length of 'rho' (…) does not match the number of clusters (…).,aggregate.escalc.r:107,1,present,2/2,present,2/2
+stop,"Value(s) of 'rho' must be in [-1,1].",aggregate.escalc.r:110,1,present,1/1,present,1/1
+stop,Must specify 'phi' for this var-cov structure.,aggregate.escalc.r:117,1,present,1/1,present,1/1
+stop,Length of 'phi' (…) does not match the number of clusters (…).,aggregate.escalc.r:122,1,present,2/2,present,2/2
+stop,"Value(s) of 'phi' must be in [0,1].",aggregate.escalc.r:125,1,present,1/1,present,1/1
+stop,Must specify a 'time' variable for this var-cov structure.,aggregate.escalc.r:130,1,present,1/1,present,1/1
+stop,Length of the variable specified via 'time' (…) does not match the length of the data (…).,aggregate.escalc.r:133,1,present,2/2,present,2/2
+stop,Must specify an 'obs' variable for this var-cov structure.,aggregate.escalc.r:140,1,present,1/1,present,1/1
+stop,Length of the variable specified via 'obs' (…) does not match the length of the data (…).,aggregate.escalc.r:143,1,present,2/2,present,2/2
+stop,Length of 'V' (…) does not match the length of the data frame (…).,aggregate.escalc.r:198,1,present,2/2,present,2/2
+stop,'V' must be a square matrix.,aggregate.escalc.r:211 rma.mv.r:418,2,present,1/1,present,1/1
+stop,'V' must be a symmetric matrix.,aggregate.escalc.r:214 rma.mv.r:421,2,present,1/1,present,1/1
+stop,Dimensions of 'V' (…x…) do not match the length of the data frame (…).,aggregate.escalc.r:217,1,present,2/2,present,2/2
+warning,Estimates in cluster '…' appear to have non-zero covariances with estimates belonging to different clusters.,aggregate.escalc.r:224,1,present,2/2,present,2/2
+stop,Processing terminated since k == 0.,aggregate.escalc.r:245 aggregate.escalc.r:270,2,present,1/1,present,1/1
+warning,'V' appears to be not positive definite in cluster ….,aggregate.escalc.r:286,1,present,1/1,present,1/1
+stop,Cannot aggregate estimates with a non-positive-definite 'V' matrix.,aggregate.escalc.r:292,1,present,1/1,present,1/1
+stop,Cannot take inverse of 'V' in cluster ….,aggregate.escalc.r:310,1,present,1/1,present,1/1
+stop,Argument 'fun' must be a list of functions of length 3.,aggregate.escalc.r:329,1,present,1/1,present,1/1
+stop,Can only specify 'att' for location-scale models.,anova.rma.r:23,1,present,1/1,present,1/1
+stop,Can only specify 'Z' for location-scale models.,anova.rma.r:26,1,present,1/1,present,1/1
+stop,Unknown 'adjust' method specified (see 'help(p.adjust)' for options).,anova.rma.r:40,1,present,1/1,present,1/1
+stop,"Can only specify either 'btt' or 'att', but not both.",anova.rma.r:66,1,present,1/1,present,1/1
+stop,Cannot use 'rhs' argument when specifying a list for 'att'.,anova.rma.r:77,1,present,1/1,absent,0/1
+stop,Length of 'rhs' (…) does not match the number of coefficients tested (…).,anova.rma.r:98 anova.rma.r:154,2,partial,1/2,present,2/2
+stop,Cannot use 'rhs' argument when specifying a list for 'btt'.,anova.rma.r:133,1,present,1/1,absent,0/1
+stop,Could not obtain the cluster-robust Wald test (use verbose=TRUE for more details).,anova.rma.r:164,1,absent,0/1,absent,0/1
+stop,"Can only specify either 'X' or 'Z', but not both.",anova.rma.r:203,1,present,1/1,present,1/1
+stop,Argument 'Z' must be a numeric vector/matrix.,anova.rma.r:212,1,absent,0/1,absent,0/1
+stop,Length or number of columns of 'Z' (…) does not match the number of scale coefficients (…).,anova.rma.r:220,1,absent,0/2,present,2/2
+stop,Length of 'rhs' (…) does not match the number of linear combinations (…).,anova.rma.r:231 anova.rma.r:392,2,partial,1/2,present,2/2
+stop,Argument 'X' must be a numeric vector/matrix.,anova.rma.r:317,1,present,1/1,absent,0/1
+stop,Length or number of columns of 'X' (…) does not match the number of …rma.lslocationmodel coefficients (…).,anova.rma.r:325,1,present,6/6,present,6/6
+stop,Could not obtain the cluster-robust test(s) (use verbose=TRUE for more details).,anova.rma.r:334,1,absent,0/1,absent,0/1
+warning,Cannot use 'rhs' argument for 'robust.rma' objects based on 'clubSandwich'.,anova.rma.r:339,1,absent,0/1,absent,0/1
+stop,Could not obtain the cluster-robust omnibus Wald test (use verbose=TRUE for more details).,anova.rma.r:359,1,present,1/1,present,1/1
+stop,"Argument 'object2' must be an object of class ""rma"".",anova.rma.r:485,1,present,1/1,absent,0/1
+stop,"Function not applicable to objects of class ""rma.mh"" or ""rma.peto"".",anova.rma.r:488,1,present,1/1,present,1/1
+stop,"Method not available for objects of class ""rma.glmm"".",anova.rma.r:491,1,present,1/1,present,1/1
+stop,Class of 'object' must be the same as class of 'object2'.,anova.rma.r:494,1,present,1/1,present,1/1
+stop,Models have the same number of parameters.,anova.rma.r:516,1,present,1/1,present,1/1
+stop,The observed outcomes and/or sampling variances are not equal in the full and reduced model.,anova.rma.r:531,1,present,1/1,present,1/1
+stop,The observed outcomes and/or sampling variances/covariances are not equal in the full and reduced model.,anova.rma.r:538,1,present,1/1,present,1/1
+stop,The observed outcomes are not equal in the full and reduced model.,anova.rma.r:545,1,present,1/1,present,1/1
+stop,Full and reduced model must use the same 'method' for the model fitting.,anova.rma.r:553,1,present,1/1,present,1/1
+stop,Full model uses a fixed- and reduced model uses a random/mixed-effects model.,anova.rma.r:558,1,present,1/1,present,1/1
+stop,Mismatch between the use of … and … estimation in the full versus reduced model.,anova.rma.r:563,1,present,3/3,present,3/3
+warning,LRTs should be based on ML/REML estimation.,anova.rma.r:568,1,present,1/1,present,1/1
+stop,Refitting the full model with ML estimation failed.,anova.rma.r:585,1,present,1/1,present,1/1
+stop,Refitting the reduced model with ML estimation failed.,anova.rma.r:595,1,present,1/1,present,1/1
+warning,REML comparisons not meaningful for models with different fixed effects (use 'refit=TRUE' to refit both models based on ML estimation).,anova.rma.r:599,1,present,1/1,present,1/1
+warning,The models being compared appear not to be nested.,anova.rma.r:608,1,present,1/1,present,1/1
+stop,Full and reduced models appear to contain the same moderators.,anova.rma.r:698,1,present,1/1,present,1/1
+stop,There are coefficients in the reduced model that are not in the full model.,anova.rma.r:701,1,present,1/1,present,1/1
+stop,Cannot identify coefficients to test.,anova.rma.r:706,1,absent,0/1,absent,0/1
+stop,Stopped because k = 1.,baujat.rma.r:14 confint.rma.uni.r:91 fsn.r:209 gosh.rma.r:16 hc.rma.uni.r:37 influence.rma.uni.r:19,13,present,1/1,present,1/1
+stop,Information needed to construct the plot is not available in the model object.,baujat.rma.r:17 forest.rma.r:22 funnel.rma.r:17 gosh.rma.r:13 labbe.rma.r:16 radial.rma.r:12,6,present,1/1,absent,0/1
+stop,Length of the 'symbol' argument (…) does not correspond to the size of the original dataset (…).,baujat.rma.r:160,1,present,2/2,present,2/2
+stop,Can only use 'order' argument for square matrices.,bldiag.r:47,1,present,1/1,present,1/1
+stop,Length of the 'order' argument (…) does not correspond to the dimensions of the matrix (…x…).,bldiag.r:49,1,present,2/2,present,2/2
+stop,Argument 'x' must be a matrix.,blsplit.r:9 rcalc.r:210,2,present,1/1,present,1/1
+stop,Argument 'x' must be a symmetric matrix.,blsplit.r:12,1,present,1/1,present,1/1
+stop,Length of the variable specified via 'cluster' (…) does not correspond to the dimensions of the matrix (…x…).,blsplit.r:17,1,present,2/2,present,2/2
+stop,Information needed to compute the BLUPs is not available in the model object.,blup.rma.uni.r:13 ranef.rma.mv.r:15 ranef.rma.uni.r:15,3,present,1/1,absent,0/1
+stop,Extraction of random effects not available for models with non-standard weights.,blup.rma.uni.r:41 ranef.rma.mv.r:40 ranef.rma.uni.r:43,3,present,1/1,present,1/1
+stop,Correction method must be either 'exact' or 'approx'.,cmicalc.r:19,1,present,1/1,present,1/1
+warning,Argument 'parm' (currently) ignored.,confint.rma.ls.r:8 confint.rma.mh.r:8 confint.rma.mv.r:8 confint.rma.peto.r:8 confint.rma.uni.r:17 confint.rma.uni.selmodel.r:8,7,present,1/1,present,1/1
+stop,Argument 'xlim' should be a vector of length 2.,confint.rma.ls.r:44 confint.rma.mv.r:44 confint.rma.uni.selmodel.r:55 plot.rma.uni.selmodel.r:49 profile.rma.ls.r:211 profile.rma.mv.r:417,8,present,1/1,present,1/1
+stop,CI calculation not yet implemented for models fitted with 'optbeta=TRUE'.,confint.rma.ls.r:50,1,present,1/1,absent,0/1
+stop,No components for which a CI can be obtained.,confint.rma.ls.r:67 confint.rma.mv.r:66 confint.rma.uni.selmodel.r:75,3,present,1/1,present,1/1
+mstyle$verbose,Obtaining CI for alpha =…,confint.rma.ls.r:86,1,absent,0/1,absent,0/1
+stop,Model does not contain any estimated 'alpha' components.,confint.rma.ls.r:119 profile.rma.ls.r:140,2,present,1/1,present,1/1
+stop,Can only specify one 'alpha' component.,confint.rma.ls.r:124 profile.rma.ls.r:145,2,present,1/1,present,1/1
+stop,Must specify a number for the 'alpha' component.,confint.rma.ls.r:129 profile.rma.ls.r:150,2,present,1/1,present,1/1
+stop,No such 'alpha' component in the model.,confint.rma.ls.r:134 profile.rma.ls.r:155,2,present,1/1,present,1/1
+stop,Specified 'alpha' component was fixed.,confint.rma.ls.r:139 profile.rma.ls.r:160,2,present,1/1,present,1/1
+stop,Lower bound of interval to be searched must be <= estimated value of component.,confint.rma.ls.r:209 confint.rma.mv.r:387 confint.rma.uni.selmodel.r:247,3,present,1/1,present,1/1
+stop,Upper bound of interval to be searched must be >= estimated value of component.,confint.rma.ls.r:211 confint.rma.mv.r:389 confint.rma.uni.selmodel.r:249,3,present,1/1,present,1/1
+warning,Cannot obtain lower bound of profile likelihood CI due to convergence problems.,confint.rma.ls.r:319 confint.rma.mv.r:513 confint.rma.uni.selmodel.r:367,3,present,1/1,present,1/1
+warning,Cannot obtain upper bound of profile likelihood CI due to convergence problems.,confint.rma.ls.r:322 confint.rma.mv.r:516 confint.rma.uni.selmodel.r:370,3,present,1/1,present,1/1
+mstyle$verbose,Obtaining CI for sigma2 =…,confint.rma.mv.r:85,1,absent,0/1,absent,0/1
+mstyle$verbose,Obtaining CI for tau2 =…,confint.rma.mv.r:102,1,absent,0/1,absent,0/1
+mstyle$verbose,Obtaining CI for rho =…,confint.rma.mv.r:117,1,absent,0/1,absent,0/1
+mstyle$verbose,Obtaining CI for gamma2 =…,confint.rma.mv.r:135,1,absent,0/1,absent,0/1
+mstyle$verbose,Obtaining CI for phi =…,confint.rma.mv.r:150,1,absent,0/1,absent,0/1
+stop,"Must specify only one of the arguments 'sigma2', 'tau2', 'rho', 'gamma2', or 'phi'.",confint.rma.mv.r:184 profile.rma.mv.r:221,2,present,1/1,present,1/1
+stop,Model does not contain any (estimated) 'sigma2' components.,confint.rma.mv.r:190 profile.rma.mv.r:227,2,absent,0/1,absent,0/1
+stop,Model does not contain any (estimated) 'tau2' components.,confint.rma.mv.r:193 profile.rma.mv.r:230,2,absent,0/1,absent,0/1
+stop,Model does not contain any (estimated) 'rho' components.,confint.rma.mv.r:196 profile.rma.mv.r:233,2,absent,0/1,absent,0/1
+stop,Model does not contain any (estimated) 'gamma2' components.,confint.rma.mv.r:199 profile.rma.mv.r:236,2,absent,0/1,absent,0/1
+stop,Model does not contain any (estimated) 'phi' components.,confint.rma.mv.r:202 profile.rma.mv.r:239,2,absent,0/1,absent,0/1
+stop,Can only specify one 'sigma2' component.,confint.rma.mv.r:207 profile.rma.mv.r:244,2,absent,0/1,absent,0/1
+stop,Can only specify one 'tau2' component.,confint.rma.mv.r:210 confint.rma.uni.selmodel.r:154 profile.rma.mv.r:247 profile.rma.uni.selmodel.r:170,4,present,1/1,present,1/1
+stop,Can only specify one 'rho' component.,confint.rma.mv.r:213 profile.rma.mv.r:250,2,absent,0/1,absent,0/1
+stop,Can only specify one 'gamma2' component.,confint.rma.mv.r:216 profile.rma.mv.r:253,2,absent,0/1,absent,0/1
+stop,Can only specify one 'phi' component.,confint.rma.mv.r:219 profile.rma.mv.r:256,2,absent,0/1,absent,0/1
+stop,Must specify a number for the 'sigma2' component.,confint.rma.mv.r:224 profile.rma.mv.r:261,2,absent,0/1,absent,0/1
+stop,Must specify a number for the 'tau2' component.,confint.rma.mv.r:227 profile.rma.mv.r:264,2,absent,0/1,absent,0/1
+stop,Must specify a number for the 'rho' component.,confint.rma.mv.r:230 profile.rma.mv.r:267,2,absent,0/1,absent,0/1
+stop,Must specify a number for the 'gamma2' component.,confint.rma.mv.r:233 profile.rma.mv.r:270,2,absent,0/1,absent,0/1
+stop,Must specify a number for the 'phi' component.,confint.rma.mv.r:236 profile.rma.mv.r:273,2,absent,0/1,absent,0/1
+stop,No such 'sigma2' component in the model.,confint.rma.mv.r:241 profile.rma.mv.r:278,2,absent,0/1,absent,0/1
+stop,No such 'tau2' component in the model.,confint.rma.mv.r:244 confint.rma.uni.selmodel.r:170 profile.rma.mv.r:281 profile.rma.uni.selmodel.r:186,4,present,1/1,present,1/1
+stop,No such 'rho' component in the model.,confint.rma.mv.r:247 profile.rma.mv.r:284,2,absent,0/1,absent,0/1
+stop,No such 'gamma2' component in the model.,confint.rma.mv.r:250 profile.rma.mv.r:287,2,absent,0/1,absent,0/1
+stop,No such 'phi' component in the model.,confint.rma.mv.r:253 profile.rma.mv.r:290,2,absent,0/1,absent,0/1
+stop,Specified 'sigma2' component was fixed.,confint.rma.mv.r:258 profile.rma.mv.r:295,2,absent,0/1,absent,0/1
+stop,Specified 'tau2' component was fixed.,confint.rma.mv.r:261 confint.rma.uni.selmodel.r:178 profile.rma.mv.r:298 profile.rma.uni.selmodel.r:194,4,present,1/1,present,1/1
+stop,Specified 'rho' component was fixed.,confint.rma.mv.r:264 profile.rma.mv.r:301,2,absent,0/1,absent,0/1
+stop,Specified 'gamma2' component was fixed.,confint.rma.mv.r:267 profile.rma.mv.r:304,2,absent,0/1,absent,0/1
+stop,Specified 'phi' component was fixed.,confint.rma.mv.r:270 profile.rma.mv.r:307,2,absent,0/1,absent,0/1
+stop,At least one of the arguments 'fixed' and 'random' must be TRUE.,confint.rma.uni.r:52,1,present,1/1,present,1/1
+stop,Argument 'xlim' should be a vector of length 1 or 2.,confint.rma.uni.r:65,1,absent,0/1,present,1/1
+stop,Unknown 'type' specified.,confint.rma.uni.r:79 fsn.r:109,2,present,1/1,present,1/1
+stop,Model does not contain a random-effects component.,confint.rma.uni.r:94,1,present,1/1,present,1/1
+stop,Model does not contain an estimated random-effects component.,confint.rma.uni.r:97,1,present,1/1,present,1/1
+stop,"Model must be fitted with method=""GENQ"" or method=""GENQM"" to use this option.",confint.rma.uni.r:100,1,absent,0/1,present,1/1
+stop,Cannot compute CI for tau^2 when there are non-positive sampling variances in the data.,confint.rma.uni.r:148,1,present,1/1,present,1/1
+stop,Please install the 'CompQuadForm' package when method='QGEN'.,confint.rma.uni.r:266,1,absent,0/1,absent,0/1
+stop,Cannot extract weights from the model object.,confint.rma.uni.r:271,1,present,1/1,present,1/1
+stop,Lower bound of interval to be searched must be <= actual value of component.,confint.rma.uni.r:392,1,present,1/1,present,1/1
+stop,Upper bound of interval to be searched must be >= actual value of component.,confint.rma.uni.r:394,1,present,1/1,present,1/1
+stop,Method only applicable to models without moderators.,confint.rma.uni.r:489 cumul.rma.uni.r:16 fsn.r:70 hc.rma.uni.r:10 leave1out.rma.mh.r:13 leave1out.rma.peto.r:13,7,present,1/1,present,1/1
+stop,Method only applicable when k > 2.,confint.rma.uni.r:493,1,present,1/1,present,1/1
+warning,Error in iterative search for the lower bound.,confint.rma.uni.r:566,1,present,1/1,present,1/1
+warning,Error in iterative search for the upper bound.,confint.rma.uni.r:569,1,present,1/1,present,1/1
+stop,Cannot obtain confidence intervals when one or more beta values were fixed.,confint.rma.uni.selmodel.r:13,1,present,1/1,present,1/1
+stop,Method not currently implemented for this type of model.,confint.rma.uni.selmodel.r:16 profile.rma.uni.selmodel.r:14,2,present,1/1,present,1/1
+mstyle$verbose,Obtaining CI for tau2,confint.rma.uni.selmodel.r:93,1,absent,0/1,absent,0/1
+mstyle$verbose,Obtaining CI for delta =…,confint.rma.uni.selmodel.r:108,1,absent,0/1,absent,0/1
+stop,Must specify only one of the 'tau2' or 'delta' arguments.,confint.rma.uni.selmodel.r:141 profile.rma.uni.selmodel.r:157,2,present,1/1,present,1/1
+stop,Model does not contain an (estimated) 'tau2' component.,confint.rma.uni.selmodel.r:146 profile.rma.uni.selmodel.r:162,2,present,1/1,present,1/1
+stop,Model does not contain any estimated 'delta' components.,confint.rma.uni.selmodel.r:149 profile.rma.uni.selmodel.r:165,2,present,1/1,present,1/1
+stop,Can only specify one 'delta' component.,confint.rma.uni.selmodel.r:157 profile.rma.uni.selmodel.r:173,2,present,1/1,present,1/1
+stop,Must specify a number for the 'delta' component.,confint.rma.uni.selmodel.r:165 profile.rma.uni.selmodel.r:181,2,present,1/1,present,1/1
+stop,No such 'delta' component in the model.,confint.rma.uni.selmodel.r:173 profile.rma.uni.selmodel.r:189,2,present,1/1,present,1/1
+stop,Specified 'delta' component was fixed.,confint.rma.uni.selmodel.r:181 profile.rma.uni.selmodel.r:197,2,present,1/1,present,1/1
+stop,Argument 'data' must be specified.,contrmat.r:6 to.wide.r:7,2,present,1/1,present,1/1
+stop,Argument 'grp1' must be specified.,contrmat.r:24,1,absent,0/1,absent,0/1
+stop,Argument 'grp1' must of length 1.,contrmat.r:27,1,absent,0/1,absent,0/1
+stop,Argument 'grp1' must either be a character string or a number.,contrmat.r:30,1,absent,0/1,absent,0/1
+stop,Could not find or uniquely identify variable specified via the 'grp1' argument.,contrmat.r:37,1,absent,0/1,absent,0/1
+stop,Specified position of 'grp1' variable does not exist in the data frame.,contrmat.r:44,1,absent,0/1,absent,0/1
+stop,Variable specified via 'grp1' argument should not contain missing values.,contrmat.r:55,1,present,1/1,present,1/1
+stop,Argument 'grp2' must be specified.,contrmat.r:62,1,absent,0/1,absent,0/1
+stop,Argument 'grp2' must of length 1.,contrmat.r:65,1,absent,0/1,absent,0/1
+stop,Argument 'grp2' must either be a character string or a number.,contrmat.r:68,1,absent,0/1,absent,0/1
+stop,Could not find or uniquely identify variable specified via the 'grp2' argument.,contrmat.r:75,1,absent,0/1,absent,0/1
+stop,Specified position of 'grp2' variable does not exist in the data frame.,contrmat.r:82,1,absent,0/1,absent,0/1
+stop,Variable specified via 'grp2' argument should not contain missing values.,contrmat.r:93,1,present,1/1,present,1/1
+stop,Argument 'last' must be of length one.,contrmat.r:115,1,present,1/1,present,1/1
+stop,Could not find or uniquely identify group specified via the 'last' argument.,contrmat.r:125,1,present,1/1,present,1/1
+stop,Argument 'var.names' must be of length 4.,conv.2x2.r:41,1,absent,0/1,absent,0/1
+warning,"Argument 'var.names' does not contain syntactically valid variable names. Variable names adjusted to: var.names = c('…','…','…','…').",conv.2x2.r:45,1,present,1/1,present,1/1
+stop,Supplied data vectors are not all of the same length.,conv.2x2.r:66 conv.delta.r:96 conv.fivenum.r:71 conv.wald.r:106 escalc.r:170 escalc.r:723,60,present,1/1,present,1/1
+stop,Length of the 'correct' argument (…) does not match the length of the data (…).,conv.2x2.r:96,1,present,2/2,present,2/2
+stop,One or more sample sizes or marginal counts are negative.,conv.2x2.r:131,1,present,1/1,present,1/1
+stop,One or more marginal counts are larger than the sample sizes.,conv.2x2.r:134,1,present,1/1,present,1/1
+stop,One or more phi coefficients are > 1 or < -1.,conv.2x2.r:137,1,present,1/1,present,1/1
+stop,One or more sensitivity values are < 0 or > 1.,conv.2x2.r:140,1,present,1/1,present,1/1
+stop,One or more specificity values are < 0 or > 1.,conv.2x2.r:143,1,present,1/1,present,1/1
+stop,One or more positive predictive values are < 0 or > 1.,conv.2x2.r:146,1,present,1/1,present,1/1
+stop,One or more negative predictive values are < 0 or > 1.,conv.2x2.r:149,1,present,1/1,present,1/1
+warning,"There are inconsistency diagnostic statistics in table…s …,.",conv.2x2.r:316,1,absent,0/1,absent,0/1
+warning,"There are negative cell frequencies in table…s …,.",conv.2x2.r:327,1,present,1/1,present,1/1
+stop,Must specify the 'yi' and 'vi' arguments.,conv.delta.r:6,1,present,1/1,present,1/1
+stop,Must specify the 'transf' argument.,conv.delta.r:9,1,present,1/1,present,1/1
+warning,"Argument 'var.names' does not contain syntactically valid variable names. Variable names adjusted to: var.names = c('…','…').",conv.delta.r:73 conv.fivenum.r:54 conv.wald.r:81 escalc.r:73 summary.escalc.r:54,5,present,1/1,present,1/1
+stop,Length of 'yi' and 'vi' are not the same.,conv.delta.r:93,1,present,1/1,present,1/1
+stop,One or more arguments in ... (partially) match an argument from numDeriv::grad().,conv.delta.r:151,1,present,1/1,present,1/1
+stop,"Must specify at least some of these arguments: 'min', 'q1', 'median', 'q3', 'max'.",conv.fivenum.r:8,1,present,1/1,present,1/1
+stop,Length of the 'dist' argument (…) does not match the length of the data (…).,conv.fivenum.r:93,1,present,2/2,present,2/2
+stop,Unknown 'dist' value specified (should either be 'norm' or 'lnorm').,conv.fivenum.r:98,1,present,1/1,present,1/1
+stop,Unknown 'method' specified.,conv.fivenum.r:143 conv.fivenum.r:149 rma.glmm.r:23 rma.mv.r:44 rma.uni.r:37,5,present,1/1,present,1/1
+warning,Switching to method='luo/wan/shi' (since dist='lnorm' for one or more studies).,conv.fivenum.r:159,1,present,1/1,present,1/1
+stop,Must use the same 'method' for estimating means and SDs.,conv.fivenum.r:165 conv.fivenum.r:173,2,present,1/1,present,1/1
+stop,Please install the 'estmeansd' package to use this method.,conv.fivenum.r:167,1,absent,0/1,absent,0/1
+stop,Please install the 'metaBLUE' package to use this method.,conv.fivenum.r:175,1,absent,0/1,absent,0/1
+stop,Cannot use method with non-positive values (found in row …).,conv.fivenum.r:193,1,absent,0/1,absent,0/1
+stop,Found 'min <= q1 <= median <= q3 <= max' not true in row ….,conv.fivenum.r:205,1,present,1/1,present,1/1
+stop,Cannot assume a log-normal distribution with non-positive values (found in row …).,conv.fivenum.r:212,1,present,1/1,present,1/1
+stop,"Must specify at least some of these arguments: 'out', 'ci.lb', 'ci.ub', 'zval', 'pval'.",conv.wald.r:9,1,present,1/1,present,1/1
+stop,One or more p-values are < 0 or > 1.,conv.wald.r:144,1,present,1/1,present,1/1
+stop,Length of the 'level' argument (…) does not correspond to the size of the dataset (…).,conv.wald.r:151,1,present,2/2,present,2/2
+warning,"The observed outcome does not appear to be halfway between '(ci.lb, ci.ub)' in row(s):",conv.wald.r:219,1,present,1/1,present,1/1
+stop,Please install the 'parallel' package for parallel processing.,cooks.distance.rma.mv.r:36 dfbetas.rma.mv.r:33 gosh.rma.r:37 profile.rma.ls.r:48 profile.rma.mv.r:45 profile.rma.uni.r:48,9,absent,0/1,absent,0/1
+stop,Argument 'ncpus' must be >= 1.,cooks.distance.rma.mv.r:41 dfbetas.rma.mv.r:38 gosh.rma.r:42 profile.rma.ls.r:53 profile.rma.mv.r:50 profile.rma.uni.r:53,9,absent,0/1,absent,0/1
+stop,Cannot find 'cluster' variable (or it has zero length).,cooks.distance.rma.mv.r:92 dfbetas.rma.mv.r:86 leave1out.rma.mh.r:72 leave1out.rma.peto.r:72 leave1out.rma.uni.r:77 robust.rma.mv.r:47,9,present,1/1,present,1/1
+stop,Missing values in data.,cumul.rma.mh.r:13 cumul.rma.peto.r:13 cumul.rma.uni.r:13 fsn.r:191 funnel.default.r:288 hettest.r:163,12,present,1/1,present,1/1
+warning,Use of order() in the 'order' argument is probably erroneous.,cumul.rma.mh.r:39 cumul.rma.peto.r:39 cumul.rma.uni.r:47,3,absent,0/1,absent,0/1
+stop,Length of the 'order' argument (…) does not correspond to the size of the original dataset (…).,cumul.rma.mh.r:52 cumul.rma.peto.r:52 cumul.rma.uni.r:60 forest.rma.r:543,4,present,2/2,present,2/2
+stop,Please install the 'calculus' package to use this function.,deltamethod.r:6,1,absent,0/1,absent,0/1
+stop,Argument 'fun' must be a function.,deltamethod.r:12,1,present,1/1,present,1/1
+stop,"Argument 'order' must be equal to 1, 2, or 3.",deltamethod.r:15,1,present,1/1,present,1/1
+stop,Must specify the 'vcov' argument when 'x' is a vector.,deltamethod.r:26,1,present,1/1,present,1/1
+stop,Cannot extract coefficients via coef() from 'x'.,deltamethod.r:35,1,present,1/1,present,1/1
+warning,Argument 'vcov' ignored when 'x' is a model object.,deltamethod.r:38,1,present,1/1,present,1/1
+stop,Cannot extract var-cov matrix via vcov() from 'x'.,deltamethod.r:43,1,present,1/1,present,1/1
+stop,Argument 'vcov' is not a matrix.,deltamethod.r:80,1,present,1/1,present,1/1
+stop,Argument 'vcov' must be a square matrix.,deltamethod.r:86,1,present,1/1,present,1/1
+stop,Argument 'vcov' must be a symmetric matrix.,deltamethod.r:92,1,present,1/1,present,1/1
+stop,Length of the 'coef' vector (…) does not match the dimensions of 'vcov' (…x…).,deltamethod.r:98,1,present,2/2,present,2/2
+stop,Number of function arguments (…) does not match the number of coefficients (…).,deltamethod.r:110,1,present,2/2,present,2/2
+stop,Error when applying the function to the coefficient(s).,deltamethod.r:118,1,present,1/1,present,1/1
+stop,Specified function does not return an atomic vector.,deltamethod.r:121,1,present,1/1,present,1/1
+stop,Error when computing the gradient.,deltamethod.r:128,1,present,1/1,present,1/1
+stop,Length of the gradient (…) does not match the dimensions of 'vcov' (…x…).,deltamethod.r:131,1,partial,1/2,partial,1/2
+stop,Error when computing the Hessian.,deltamethod.r:138,1,present,1/1,present,1/1
+stop,Error when computing the third-derivative tensor.,deltamethod.r:157,1,present,1/1,present,1/1
+stop,Incorrect length of the computed third derivatives.,deltamethod.r:159,1,present,1/1,present,1/1
+stop,Length of the 'H0' argument (…) does not match the number of transformed coefficients (…).,deltamethod.r:173,1,present,2/2,present,2/2
+stop,Number of columns in 'x' (…) does not match the length of 'digits' (…).,dfround.r:19,1,present,2/2,present,2/2
+stop,Number of columns in 'x' (…) does not match the length of 'drop0' (…).,dfround.r:22,1,present,2/2,present,2/2
+stop,Argument 'digits' must be a numeric vector.,dfround.r:25,1,present,1/1,present,1/1
+stop,Argument 'drop0' must be a logical vector.,dfround.r:28,1,present,1/1,present,1/1
+stop,Please install the 'emmeans' package to use this function.,emmprep.r:8,1,absent,0/1,absent,0/1
+stop,Cannot use function when some redundant predictors were dropped from the model.,emmprep.r:11,1,present,1/1,present,1/1
+stop,Cannot use function when model was fitted without a formula specification.,emmprep.r:21,1,present,1/1,absent,0/1
+stop,Cannot use function when the model object does not contain the original data.,emmprep.r:50,1,present,1/1,absent,0/1
+stop,Must specify an effect size or outcome measure via the 'measure' argument.,escalc.r:10 llplot.r:12 to.long.r:9 to.table.r:9,4,present,1/1,present,1/1
+stop,The 'measure' argument must be a character string.,escalc.r:16 to.long.r:12 to.table.r:12,3,present,1/1,present,1/1
+stop,Unknown 'measure' specified.,escalc.r:37 rma.glmm.r:20 rma.uni.r:34 to.long.r:30 to.table.r:30,5,present,1/1,present,1/1
+stop,Unknown 'to' argument specified.,escalc.r:42 labbe.rma.r:31 rma.mh.r:41 rma.mh.r:44 rma.peto.r:38 rma.peto.r:41,8,present,1/1,present,1/1
+stop,Unknown 'drop00' argument specified.,escalc.r:45,1,present,1/1,present,1/1
+stop,Unknown 'vtype' argument specified.,escalc.r:48,1,present,1/1,present,1/1
+stop,Argument 'var.names' must be of length 2 or 3.,escalc.r:56,1,present,1/1,present,1/1
+warning,"Argument 'var.names' does not contain syntactically valid variable names. Variable names adjusted to: var.names = c('…','…','…').",escalc.r:60 to.wide.r:30,2,present,1/1,present,1/1
+stop,The 'formula interface' to escalc() has been deprecated.,escalc.r:82 escalc.r:158,2,present,1/1,present,1/1
+stop,Argument 'correct' must be a logical for this measure.,escalc.r:146,1,present,1/1,present,1/1
+stop,One or more 'n1i' values are not equal to 'ai + bi'.,escalc.r:176 llplot.r:127 to.long.r:110 to.table.r:82,4,present,1/1,present,1/1
+stop,One or more 'n2i' values are not equal to 'ci + di'.,escalc.r:178 llplot.r:129 to.long.r:112 to.table.r:84,4,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ai, bi, ci, di or ai, n1i, ci, n2i).",escalc.r:184 to.long.r:118 to.table.r:90,3,absent,0/1,present,1/1
+stop,Need to specify also argument 'ri' (and/or 'pi') for this measure.,escalc.r:187,1,present,1/1,present,1/1
+stop,One or more event counts are larger than the corresponding group sizes.,escalc.r:205 escalc.r:2007 llplot.r:141 to.long.r:134 to.long.r:386 to.table.r:106,7,present,1/1,present,1/1
+stop,One or more counts are negative.,escalc.r:208 escalc.r:736 escalc.r:2010 escalc.r:2282 llplot.r:144 to.long.r:137,13,present,1/1,present,1/1
+stop,One or more group sizes are negative.,escalc.r:211 escalc.r:3037 llplot.r:147 to.long.r:140 to.table.r:112,5,present,1/1,present,1/1
+stop,One or more correlations are > 1 or < -1.,escalc.r:214 escalc.r:1555 escalc.r:2655 rcalc.r:256 to.long.r:345 to.long.r:586,8,present,1/1,present,1/1
+stop,One or more proportions are > 1 or < 0.,escalc.r:217,1,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS' or 'AV'.",escalc.r:347 escalc.r:398 escalc.r:1721 escalc.r:1757 escalc.r:1904 escalc.r:2151,7,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'UB', 'LS', or 'AV'.",escalc.r:449,1,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'ST', 'CS', or 'LS'.",escalc.r:531 escalc.r:1177,2,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., x1i, x2i, t1i, t2i).",escalc.r:720 to.long.r:210 to.table.r:182,3,absent,0/1,present,1/1
+stop,One or more person-times are <= 0.,escalc.r:739 escalc.r:2285 to.long.r:229 to.long.r:460 to.table.r:201 to.table.r:432,6,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, n1i, n2i (and di, ti, pi)).",escalc.r:895,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, n1i, n2i).",escalc.r:904 to.long.r:293 to.table.r:265,3,absent,0/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, n1i, n2i, mini, maxi).",escalc.r:916,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., sd1i, sd2i, n1i, n2i).",escalc.r:933,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd2i, n1i, n2i).",escalc.r:945,1,absent,0/1,absent,0/1
+stop,One or more standard deviations are negative.,escalc.r:965 escalc.r:1454 escalc.r:2452 escalc.r:2646 escalc.r:2651 to.long.r:311,13,present,1/1,present,1/1
+stop,One or more group sizes are <= 0.,escalc.r:968 escalc.r:1330 escalc.r:1457 escalc.r:2013 to.long.r:314 to.long.r:392,8,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS', 'UB', or 'HO'.",escalc.r:999,1,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS', 'LS2', 'UB', or 'H0'.",escalc.r:1031 escalc.r:2691 escalc.r:2728,3,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.",escalc.r:1077 escalc.r:1254 escalc.r:1283 escalc.r:2770 escalc.r:2871 escalc.r:2897,7,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS', 'LS2', 'HO', 'AV', or 'AVHO'.",escalc.r:1134,1,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ai, n1i, n2i).",escalc.r:1309,1,absent,0/1,absent,0/1
+stop,One or more AUC values are < 0 or > 1.,escalc.r:1333 escalc.r:1460,2,present,1/1,present,1/1
+stop,One or more 'mi' values are < 0 or > 1.,escalc.r:1336,1,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be 'LS' or 'LS2'.",escalc.r:1356 escalc.r:2829,2,present,1/1,present,1/1
+stop,Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments.,escalc.r:1397 rma.uni.r:871,2,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be 'LS' or 'HO'.",escalc.r:1473,1,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ri, ni (and ti, pi)).",escalc.r:1544,1,absent,0/1,absent,0/1
+stop,One or more sample sizes are <= 0.,escalc.r:1558 escalc.r:1696 escalc.r:1812 escalc.r:1879 escalc.r:2455 escalc.r:2658,16,present,1/1,present,1/1
+stop,Use of vtype='UB' only permitted when measure='UCOR'.,escalc.r:1561,1,present,1/1,present,1/1
+warning,Cannot compute the bias-corrected correlation coefficient when ni <= 4.,escalc.r:1564,1,present,1/1,present,1/1
+warning,Cannot estimate the sampling variance when ni <= 3.,escalc.r:1567,1,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS', 'UB', 'AV', or 'H0'.",escalc.r:1597,1,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS', 'UB', or 'AV'.",escalc.r:1600 escalc.r:2094,2,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ri, ti, mi, ni (and pi)).",escalc.r:1674,1,present,1/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ri, ti, mi, ni, r2i (and pi)).",escalc.r:1677,1,present,1/1,absent,0/1
+stop,One or more (semi-)partial correlations are > 1 or < -1.,escalc.r:1690,1,present,1/1,present,1/1
+stop,One or more R^2 values are > 1 or < 0.,escalc.r:1693 escalc.r:1876,2,present,1/1,present,1/1
+stop,One or more mi values are <= 0.,escalc.r:1699 escalc.r:1882,2,present,1/1,present,1/1
+stop,One or more dfs are <= 0.,escalc.r:1702 escalc.r:1885,2,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ri, mi, ni).",escalc.r:1791,1,absent,0/1,absent,0/1
+stop,One or more ICC values are > 1 or < -1.,escalc.r:1806,1,absent,0/1,absent,0/1
+stop,One or more mi values are < 2.,escalc.r:1809 escalc.r:2971 to.long.r:622 to.table.r:594,4,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., r2i, mi, ni (and fi, pi)).",escalc.r:1864,1,absent,0/1,absent,0/1
+stop,"For this outcome measure, 'vtype' must be 'LS'.",escalc.r:1933 escalc.r:1949 escalc.r:2803,3,present,1/1,present,1/1
+stop,One or more 'ni' values are not equal to 'xi + mi'.,escalc.r:1989 to.long.r:368 to.table.r:340,3,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., xi, mi or xi, ni).",escalc.r:1994 to.long.r:373 to.table.r:345,3,absent,0/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., xi, ti).",escalc.r:2268 to.long.r:443 to.table.r:415,3,absent,0/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., mi, sdi, ni).",escalc.r:2408 to.long.r:509 to.table.r:481,3,absent,0/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., mi, sdi, ni, mini, maxi).",escalc.r:2420,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., sdi, ni).",escalc.r:2435,1,absent,0/1,absent,0/1
+stop,One or more means are negative.,escalc.r:2458 to.long.r:530 to.table.r:502,3,present,1/1,present,1/1
+stop,"For this outcome measure, 'vtype' must be either 'LS' or 'HO'.",escalc.r:2476,1,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, ni, ri).",escalc.r:2556 to.long.r:552 to.table.r:524,3,absent,0/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, ni, mini, maxi).",escalc.r:2568,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, sd2i, ni, ri (and di, ti, pi)).",escalc.r:2604,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., m1i, m2i, sd1i, ni, ri).",escalc.r:2613 to.long.r:560 to.table.r:532,3,absent,0/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., sd1i, sd2i, ni, ri).",escalc.r:2625,1,absent,0/1,absent,0/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ai, mi, ni).",escalc.r:2953 to.long.r:604 to.table.r:576,3,absent,0/1,present,1/1
+stop,One or more alpha values are > 1.,escalc.r:2968 to.long.r:619 to.table.r:591,3,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ai, bi, ci).",escalc.r:3022,1,absent,0/1,absent,0/1
+stop,The object/variable specified for the 'yi' argument is not numeric.,escalc.r:3063 rma.mv.r:331 rma.uni.r:311,3,present,1/1,present,1/1
+stop,Must specify the 'vi' or 'sei' argument.,escalc.r:3077 fsn.r:138 fsn.r:144 funnel.default.r:98 hettest.r:114 llplot.r:87,10,present,1/1,present,1/1
+warning,Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.,escalc.r:3123,1,present,1/1,present,1/1
+stop,Length of the 'slab' argument (…) does not correspond to the size of the dataset (…).,escalc.r:3153 rma.glmm.r:326 rma.mh.r:144 rma.mh.r:353 rma.mv.r:856 rma.peto.r:131,9,present,2/2,present,2/2
+stop,NAs in study labels.,escalc.r:3162 rma.glmm.r:323 rma.mh.r:141 rma.mh.r:350 rma.mv.r:853 rma.peto.r:128,9,present,1/1,present,1/1
+stop,Length of the 'flip' argument (…) does not correspond to the size of the dataset (…).,escalc.r:3200,1,present,2/2,present,2/2
+stop,Information needed to compute the fitted values is not available in the model object.,fitted.rma.r:13,1,absent,0/1,absent,0/1
+stop,Argument 'header' must either be a logical or character vector.,forest.cumul.rma.r:189 forest.default.r:177 forest.rma.r:281,3,present,1/1,present,1/1
+warning,The forest.cumul.rma() function does not have an 'slab' argument.,forest.cumul.rma.r:241,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have an 'mlab' argument.,forest.cumul.rma.r:243,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have an 'order' argument.,forest.cumul.rma.r:245,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have an 'addfit' argument.,forest.cumul.rma.r:247,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have an 'addpred' argument.,forest.cumul.rma.r:249,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have a 'predstyle' argument.,forest.cumul.rma.r:251,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have a 'showweights' argument.,forest.cumul.rma.r:253,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have a 'predlim' argument.,forest.cumul.rma.r:255,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have a 'colout' argument.,forest.cumul.rma.r:257,1,absent,0/1,absent,0/1
+warning,The forest.cumul.rma() function does not have a 'border' argument.,forest.cumul.rma.r:259,1,absent,0/1,absent,0/1
+stop,Length of 'yi' and 'vi' (or 'sei') are not the same.,forest.cumul.rma.r:283 fsn.r:158 funnel.default.r:100 hettest.r:119 ranktest.r:95 regtest.r:143,8,present,1/1,present,1/1
+stop,Length of the 'ilab' argument (…) does not correspond to the number of outcomes (…).,forest.cumul.rma.r:305 forest.default.r:329,2,present,2/2,present,2/2
+stop,Length of the 'pch' argument (…) does not correspond to the number of outcomes (…).,forest.cumul.rma.r:312 forest.default.r:336 funnel.default.r:191,3,present,2/2,present,2/2
+stop,Length of the 'psize' argument (…) does not correspond to the number of outcomes (…).,forest.cumul.rma.r:317 forest.default.r:342,2,present,2/2,partial,1/2
+stop,Length of the 'col' argument (…) does not correspond to the number of outcomes (…).,forest.cumul.rma.r:322 forest.default.r:348 funnel.default.r:202,3,present,2/2,present,2/2
+stop,Length of the 'colci' argument (…) does not correspond to the number of outcomes (…).,forest.cumul.rma.r:327 forest.default.r:356,2,partial,1/2,partial,1/2
+stop,Unknown option specified for the 'shade' argument.,forest.cumul.rma.r:337 forest.default.r:369 forest.rma.r:470,3,present,1/1,present,1/1
+stop,Length of the 'rows' argument (…) does not correspond to the number of outcomes (…).,forest.cumul.rma.r:366 forest.rma.r:589,2,present,2/2,present,2/2
+stop,Argument 'at' cannot contain NAs.,forest.cumul.rma.r:456 forest.default.r:594 forest.rma.r:733,3,present,1/1,present,1/1
+stop,Argument 'at' cannot contain +-Inf values.,forest.cumul.rma.r:458 forest.default.r:596 forest.rma.r:735,3,present,1/1,present,1/1
+stop,Argument 'xlim' must be of length 2.,forest.cumul.rma.r:562 forest.default.r:704 forest.rma.r:846 regplot.rma.r:572,4,present,1/1,present,1/1
+stop,"Argument 'xlab' argument must be of length 1, 2, or 3.",forest.cumul.rma.r:706 forest.default.r:850 forest.rma.r:1458,3,present,1/1,present,1/1
+stop,Number of 'ilab' columns (…) does not match the length of the 'ilab.xpos' argument (…).,forest.cumul.rma.r:784 forest.default.r:928 forest.rma.r:1532,3,present,2/2,present,2/2
+stop,Number of 'ilab' columns (…) does not match the length of the 'ilab.lab' argument (…).,forest.cumul.rma.r:788 forest.default.r:932 forest.rma.r:1536,3,present,2/2,present,2/2
+stop,Length of the 'width' argument (…) does not the match number of annotation columns (…).,forest.cumul.rma.r:827,1,present,2/2,partial,1/2
+warning,The forest.default() function does not have an 'mlab' argument.,forest.default.r:231,1,absent,0/1,absent,0/1
+warning,The forest.default() function does not have an 'addfit' argument.,forest.default.r:233,1,absent,0/1,absent,0/1
+warning,The forest.default() function does not have an 'addpred' argument.,forest.default.r:235,1,absent,0/1,absent,0/1
+warning,The forest.default() function does not have a 'predstyle' argument.,forest.default.r:237,1,absent,0/1,absent,0/1
+warning,The forest.default() function does not have a 'predlim' argument.,forest.default.r:239,1,absent,0/1,absent,0/1
+warning,The forest.default() function does not have a 'colout' argument.,forest.default.r:241,1,absent,0/1,absent,0/1
+warning,The forest.default() function does not have a 'border' argument.,forest.default.r:243,1,absent,0/1,absent,0/1
+stop,"Length of 'vi' (or 'sei') does not match the length of ('ci.lb','ci.ub').",forest.default.r:274,1,present,1/1,present,1/1
+stop,Length of 'vi' (or 'sei') does not match the length of 'yi'.,forest.default.r:287,1,present,1/1,present,1/1
+stop,"Length of 'yi' does not match the length of 'vi', 'sei', or the ('ci.lb','ci.ub').",forest.default.r:299,1,present,1/1,present,1/1
+stop,Length of the 'slab' argument (…) does not correspond to the number of outcomes (…).,forest.default.r:321 funnel.default.r:119,2,present,2/2,present,2/2
+stop,Length of the 'order' argument (…) does not correspond to the number of outcomes (…).,forest.default.r:410,1,present,2/2,present,2/2
+stop,Length of the 'rows' argument (…) does not correspond to the number of outcomes (…)…. after subsetting.,forest.default.r:466,1,present,3/3,present,3/3
+stop,Argument 'plim' must be of length 2 or 3.,forest.default.r:564 forest.rma.r:704 labbe.rma.r:230 regplot.rma.r:531,4,present,1/1,present,1/1
+stop,Length of the 'width' argument (…) does not match the number of annotation columns (…).,forest.default.r:976 forest.rma.r:1621,2,present,2/2,present,2/2
+warning,Argument 'predstyle' not relevant for meta-regression models.,forest.rma.r:208,1,present,1/1,present,1/1
+stop,Row-sum weights are only meaningful for intercept-only models.,forest.rma.r:356 weights.rma.mv.r:67,2,present,1/1,present,1/1
+stop,Argument 'showweights' must be a logical.,forest.rma.r:363,1,present,1/1,absent,0/1
+stop,Option 'showweights=TRUE' not possible for 'rma.glmm' objects.,forest.rma.r:367,1,present,1/1,absent,0/1
+stop,Option 'showweights=TRUE' not possible for 'rma.uni.selmodel' objects.,forest.rma.r:371,1,present,1/1,absent,0/1
+stop,Function does not have a 'subset' argument.,forest.rma.r:374,1,absent,0/1,absent,0/1
+stop,Length of the 'slab' argument (…) does not correspond to the size of the original dataset (…).,forest.rma.r:412 funnel.rma.r:150 regplot.rma.r:68,3,present,2/2,present,2/2
+stop,Length of the 'ilab' argument (…) does not correspond to the size of the original dataset (…).,forest.rma.r:424,1,present,2/2,present,2/2
+stop,Length of the 'pch' argument (…) does not correspond to the size of the original dataset (…).,forest.rma.r:433 funnel.rma.r:162 labbe.rma.r:111 regplot.rma.r:249,4,present,2/2,present,2/2
+stop,Length of the 'psize' argument (…) does not correspond to the size of the original dataset (…).,forest.rma.r:442 labbe.rma.r:120 regplot.rma.r:274,3,present,2/2,partial,1/2
+stop,Length of the 'colout' argument (…) does not correspond to the size of the original dataset (…).,forest.rma.r:451,1,partial,1/2,partial,1/2
+stop,Length of the 'colci' argument (…) does not correspond to the size of the original dataset (…).,forest.rma.r:458,1,partial,1/2,partial,1/2
+stop,Must specify the level of the inner factor(s) via the 'addpred' argument.,forest.rma.r:1038,1,present,1/1,absent,0/1
+stop,Argument 'cutoff' must be of length 2.,formatters.r:39,1,present,1/1,present,1/1
+stop,The lower 'cutoff' value must be > 0.,formatters.r:44,1,present,1/1,present,1/1
+stop,Can only use 'thresh' when 'x' is a scalar.,formatters.r:110,1,present,1/1,present,1/1
+stop,Argument 'val' must be a scalar.,formatters.r:139,1,present,1/1,present,1/1
+stop,Argument 'format' can only be equal to 1 or 2.,formatters.r:142,1,present,1/1,present,1/1
+stop,Must specify the 'pval' argument.,formatters.r:145,1,present,1/1,present,1/1
+stop,Argument 'digits' must have a 'test' and a 'pval' element.,formatters.r:164,1,present,1/1,present,1/1
+stop,Can only use type='scale' for location-scale models.,formula.rma.r:10,1,present,1/1,present,1/1
+warning,Setting type='General' when using fsn() on a model object.,fsn.r:73,1,present,1/1,present,1/1
+stop,Cannot use function on models with custom weights.,fsn.r:78,1,present,1/1,present,1/1
+warning,"Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.",fsn.r:81 hettest.r:62 ranktest.r:44 regtest.r:47,4,present,1/1,present,1/1
+stop,Argument 'x' must be a vector with estimates or an 'rma' model object.,fsn.r:97 hettest.r:87 ranktest.r:63 regtest.r:106 tes.r:78,5,present,1/1,absent,0/1
+stop,The object/variable specified for the 'x' argument is not numeric.,fsn.r:118 hettest.r:94 ranktest.r:70 regtest.r:113 tes.r:85,5,absent,0/1,absent,0/1
+warning,studiesstudywith NAs omitted.,fsn.r:186,1,present,3/3,present,3/3
+stop,Cannot use function when there are non-positive sampling variances in the data.,fsn.r:202,1,present,1/1,present,1/1
+stop,Could not find fail-safe N using Fisher's method for pooling p-values.,fsn.r:239,1,present,1/1,present,1/1
+stop,Could not fit random-effects model (use verbose=TRUE for more info).,fsn.r:340,1,present,1/1,present,1/1
+stop,Could not find fail-safe N based on a random-effects model (use verbose=TRUE for more info).,fsn.r:361 fsn.r:393,2,present,1/1,present,1/1
+stop,Argument 'level' cannot be NA or NULL.,funnel.default.r:27 funnel.rma.r:28,2,present,1/1,absent,0/1
+stop,Length of the 'ni' argument (…) does not correspond to the number of outcomes (…).,funnel.default.r:71,1,present,2/2,partial,1/2
+stop,No sample size information available.,funnel.default.r:73,1,present,1/1,absent,0/1
+stop,Length of the 'bg' argument (…) does not correspond to the number of outcomes (…).,funnel.default.r:214,1,present,2/2,present,2/2
+stop,Argument 'label' should be of length 1.,funnel.default.r:217 funnel.rma.r:221 qqnorm.rma.mh.r:15 qqnorm.rma.peto.r:15 qqnorm.rma.uni.r:20,5,present,1/1,present,1/1
+warning,Function does not have a 'transf' argument (use 'atransf' instead).,funnel.default.r:222 funnel.rma.r:226,2,absent,0/1,absent,0/1
+stop,Plotting terminated since k < 2.,funnel.default.r:298,1,present,1/1,present,1/1
+stop,Cannot plot weights when there are non-positive sampling variances in the data.,funnel.default.r:304,1,present,1/1,present,1/1
+stop,Setting 'ylim' automatically not possible (must set y-axis limits manually).,funnel.default.r:342 funnel.rma.r:373,2,present,1/1,present,1/1
+stop,Both y-axis limits must be >= 0.,funnel.default.r:358 funnel.default.r:368 funnel.rma.r:389 funnel.rma.r:399,4,present,1/1,present,1/1
+stop,Both y-axis limits must be > 0.,funnel.default.r:363 funnel.rma.r:394,2,present,1/1,present,1/1
+stop,Function specified via 'atransf' does not appear to have an argument for 'targs'.,funnel.default.r:590,1,absent,0/1,absent,0/1
+stop,No sample size information stored in model object.,funnel.rma.r:73,1,present,1/1,present,1/1
+warning,Sample size information stored in model object contains NAs. Not all studies will be plotted.,funnel.rma.r:75,1,absent,0/1,absent,0/1
+stop,Length of the 'col' argument (…) does not correspond to the size of the original dataset (…).,funnel.rma.r:181 labbe.rma.r:130 regplot.rma.r:285,3,present,2/2,present,2/2
+stop,Length of the 'bg' argument (…) does not correspond to the size of the original dataset (…).,funnel.rma.r:198 labbe.rma.r:140 regplot.rma.r:292,3,present,2/2,present,2/2
+warning,Argument 'addtau2' ignored for 'rma.mv' models.,funnel.rma.r:265,1,present,1/1,present,1/1
+warning,Argument 'addtau2' ignored for models that contain moderators.,funnel.rma.r:294,1,present,1/1,present,1/1
+warning,Argument 'addtau2' ignored for 'rma.ls' models.,funnel.rma.r:326,1,present,1/1,absent,0/1
+stop,Argument 'subsets' must be >= 2.,gosh.rma.r:76,1,present,1/1,present,1/1
+stop,Too many iterations required for all combinations.,gosh.rma.r:86,1,absent,0/1,absent,0/1
+message,Fitting … models (based on …all possiblerandom subsets).,gosh.rma.r:89,1,partial,2/5,present,5/5
+stop,All model fits failed.,gosh.rma.r:200,1,present,1/1,present,1/1
+stop,Information needed to compute the hat values is not available in the model object.,hatvalues.rma.mv.r:13 hatvalues.rma.uni.r:13,2,absent,0/1,absent,0/1
+stop,Information needed is not available in the model object.,hc.rma.uni.r:13 influence.rma.uni.r:14,2,present,1/1,absent,0/1
+stop,Cannot use method when one or more sampling variances are non-positive.,hc.rma.uni.r:40,1,present,1/1,present,1/1
+stop,Error in uniroot().,hc.rma.uni.r:116,1,present,1/1,present,1/1
+stop,Unknown option specified for the 'test' argument.,hettest.r:15 rma.glmm.r:94 rma.mv.r:122 rma.uni.r:89,4,present,1/1,present,1/1
+stop,Test must be based on ML/REML estimation.,hettest.r:22,1,present,1/1,present,1/1
+stop,Information needed to carry out the test is not available in the model object.,hettest.r:56 ranktest.r:41 regtest.r:44 tes.r:47,4,present,1/1,absent,0/1
+stop,Test only applicable to models without moderators.,hettest.r:59 ranktest.r:47,2,present,1/1,present,1/1
+warning,Argument 'method' ignored when 'x' is a model object.,hettest.r:65,1,present,1/1,present,1/1
+warning,"Model was not fitted with ML or REML estimation, but the test will be based on … estimation.",hettest.r:78,1,present,2/2,present,2/2
+warning,studiesstudywith NAs omitted from the test.,hettest.r:158 ranktest.r:123 regtest.r:192 tes.r:205,4,present,3/3,present,3/3
+stop,Stopped because k <= 1.,hettest.r:170,1,present,1/1,present,1/1
+stop,Could not fit the null model.,hettest.r:206,1,present,1/1,present,1/1
+stop,No missing values allowed in 'tau2i.init'.,hettest.r:230,1,present,1/1,present,1/1
+stop,Value(s) of 'tau2i.init' must be >= 0.,hettest.r:233,1,present,1/1,present,1/1
+stop,Length of the 'tau2i.init' argument (…) does not match the actual number of variance components (…).,hettest.r:236,1,present,2/2,present,2/2
+stop,Could not estimate the tau^2_i values.,hettest.r:266,1,present,1/1,present,1/1
+stop,"Method not available for objects of class ""robust.rma"".",influence.rma.uni.r:37,1,absent,0/1,absent,0/1
+stop,L'Abbe plots can only be drawn for models without moderators.,labbe.rma.r:10,1,present,1/1,present,1/1
+stop,"Argument 'measure' must have been set to one of the following: 'RR','OR','RD','AS','IRR','IRD','IRSD'.",labbe.rma.r:13,1,present,1/1,present,1/1
+stop,No information in object to compute the arm-level outcomes.,labbe.rma.r:218,1,present,1/1,present,1/1
+stop,Argument 'llim' must be of length 2.,labbe.rma.r:285,1,present,1/1,present,1/1
+stop,"Argument 'legend' must either be logical, a string, or a list.",labbe.rma.r:434 misc.func.hidden.funnel.r:35 plot.permutest.rma.uni.r:174 regplot.rma.r:749,4,present,1/1,present,1/1
+stop,Information needed to carry out a leave-one-out analysis is not available in the model object.,leave1out.rma.mh.r:19 leave1out.rma.peto.r:19 leave1out.rma.uni.r:19,3,absent,0/1,absent,0/1
+stop,"Currently only measure=""GEN"" or measure=""OR"" can be specified.",llplot.r:17,1,present,1/1,present,1/1
+stop,Please install the 'BiasedUrn' package to use this function.,llplot.r:25,1,absent,0/1,absent,0/1
+stop,"Cannot construct plot. Check that all of the required information is specified via the appropriate arguments (i.e., yi, vi).",llplot.r:94,1,present,1/1,present,1/1
+stop,"Cannot construct plot. Check that all of the required information is specified via the appropriate arguments (i.e., ai, bi, ci, di or ai, n1i, ci, n2i).",llplot.r:135,1,present,1/1,present,1/1
+stop,Length of the 'lty' argument (…) does not match the length of the data (…).,llplot.r:199,1,partial,1/2,partial,1/2
+stop,Length of the 'lwd' argument (…) does not match the length of the data (…).,llplot.r:205,1,partial,1/2,partial,1/2
+stop,Length of the 'col' argument (…) does not match the length of the data (…).,llplot.r:211,1,present,2/2,present,2/2
+warning,studiesstudywith NAs omitted from plotting.,llplot.r:258,1,present,3/3,present,3/3
+stop,Missing values in studies.,llplot.r:262 rma.glmm.r:415 rma.glmm.r:442 rma.glmm.r:467 rma.glmm.r:492,5,present,1/1,present,1/1
+stop,Must specify the 'R' argument.,matreg.r:13,1,present,1/1,absent,0/1
+stop,Argument 'R' must be a square matrix.,matreg.r:18,1,present,1/1,present,1/1
+stop,The 'R' matrix must be at least of size 2x2.,matreg.r:28,1,present,1/1,present,1/1
+stop,The formula specified via the 'y' argument does not have a left-hand side.,matreg.r:41,1,absent,0/1,absent,0/1
+stop,Argument 'y' should specify a single variable.,matreg.r:51,1,present,1/1,present,1/1
+stop,'R' must have dimension names when specifying a variable name for 'y'.,matreg.r:58,1,present,1/1,present,1/1
+stop,Dimension names of 'R' must be unique.,matreg.r:61 matreg.r:88,2,present,1/1,present,1/1
+stop,Could not find variable '…' in the 'R' matrix.,matreg.r:66,1,present,2/2,present,2/2
+stop,Index 'y' must be >= 1 or <= ….,matreg.r:75,1,present,1/1,present,1/1
+stop,'R' must have dimension names when specifying variable names for 'x'.,matreg.r:85,1,present,1/1,present,1/1
+stop,"Could not find variable…s '…, ' in the 'R' matrix.",matreg.r:93,1,present,2/2,present,2/2
+stop,Argument 'x' should not contain duplicated elements.,matreg.r:102,1,present,1/1,present,1/1
+stop,Indices in 'x' must be >= 1 or <= ….,matreg.r:105,1,present,1/1,present,1/1
+stop,Variable 'y' should not be an element of 'x'.,matreg.r:108,1,present,1/1,present,1/1
+stop,Either 'V' or 'n' must be specified.,matreg.r:116,1,present,1/1,present,1/1
+stop,"Either 'V' or 'n' must be specified, not both.",matreg.r:119,1,present,1/1,present,1/1
+stop,Argument 'cov' must be either TRUE or FALSE.,matreg.r:122,1,absent,0/1,absent,0/1
+stop,Argument 'ztor' must be either TRUE or FALSE.,matreg.r:125,1,absent,0/1,absent,0/1
+stop,Cannot use a covariance matrix as input when 'ztor=TRUE'.,matreg.r:128,1,present,1/1,present,1/1
+stop,Argument 'V' must be a square matrix.,matreg.r:150,1,present,1/1,present,1/1
+stop,Dimensions of 'V' (…x…) do not match the number of elements in 'R' (…).,matreg.r:161,1,present,2/2,present,2/2
+stop,"Argument 'R' must be a correlation matrix, but contains values outside [-1,1].",matreg.r:190,1,present,1/1,present,1/1
+message,"Cannot invert R[x,x] matrix. Using nearPD(). Treat results with caution.",matreg.r:207,1,present,1/1,present,1/1
+stop,"Cannot invert R[x,x] matrix.",matreg.r:210,1,present,1/1,present,1/1
+stop,"Still cannot invert R[x,x] matrix.",matreg.r:214,1,present,1/1,present,1/1
+stop,Length of 'means' (…) does not match the dimensions of 'R' (…x…).,matreg.r:241,1,present,2/2,present,2/2
+stop,Argument 'n' should be a single number.,matreg.r:256,1,present,1/1,present,1/1
+stop,Cannot fit model when 'n' is equal to or less than the number of regression coefficients.,matreg.r:261,1,present,1/1,present,1/1
+warning,Cannot obtain var-cov matrix of the regression coefficients.,matreg.r:286,1,present,1/1,present,1/1
+warning,Model does not contain a 'sigma' estimate.,methods.matreg.r:41,1,present,1/1,present,1/1
+warning,Cannot compute log-likelihood for this type of model object.,methods.matreg.r:136,1,present,1/1,absent,0/1
+warning,Cannot compute AIC for this type of model object.,methods.matreg.r:191,1,present,1/1,absent,0/1
+warning,Cannot compute BIC for this type of model object.,methods.matreg.r:241,1,present,1/1,absent,0/1
+stop,'space' must be a logical.,mfopt.r:16,1,present,1/1,present,1/1
+stop,'digits' must be a numeric vector.,mfopt.r:18,1,present,1/1,present,1/1
+stop,'style' must be a list.,mfopt.r:20,1,present,1/1,present,1/1
+stop,"'theme' must be either 'default(2)', 'light(2)', 'dark(2)', 'auto(2)', or 'custom(2)'.",mfopt.r:22,1,present,1/1,present,1/1
+stop,'fg' must be a character string.,mfopt.r:24,1,absent,0/1,absent,0/1
+stop,'bg' must be a character string.,mfopt.r:26,1,absent,0/1,absent,0/1
+stop,Please install the 'mvtnorm' package to compute this measure.,misc.func.hidden.escalc.r:10,1,absent,0/1,absent,0/1
+warning,Could not estimate tetrachoric correlation coefficient.,misc.func.hidden.escalc.r:92 misc.func.hidden.escalc.r:103,2,present,1/1,present,1/1
+warning,Could not estimate sampling variance of tetrachoric correlation coefficient.,misc.func.hidden.escalc.r:114,1,present,1/1,present,1/1
+stop,Please install the 'gsl' package to use measure='UCOR'.,misc.func.hidden.escalc.r:153,1,absent,0/1,absent,0/1
+stop,Length of the 'g' and 'x' arguments are not the same.,misc.func.hidden.escalc.r:167,1,absent,0/1,absent,0/1
+stop,Argument 'cutoff' must specify a single value.,misc.func.hidden.escalc.r:332,1,present,1/1,present,1/1
+stop,Argument 'cutoff' must be numeric.,misc.func.hidden.escalc.r:340,1,present,1/1,present,1/1
+stop,"Must load the 'glmulti' package first to use this code."") setOldClass(""rma.uni"") setMethod(""getfit"", ""rma.uni"", function(object, ...) { if (object$test==""z"") { cbind(estimate=coef(object), se=sqrt(diag(vcov(object))), df=Inf) } else { cbind(estimate=coef(object), se=sqrt(diag(vcov(object))), df=obje",misc.func.hidden.evals.r:8,1,absent,0/1,absent,0/1
+stop,"Valid options for 'show' are 'pvals, 'cis', or NA.",misc.func.hidden.funnel.r:41,1,present,1/1,present,1/1
+mstyle$verbose,pval =…pval… diff =…pval… val =…est…,misc.func.hidden.permutest.r:72,1,present,6/6,present,6/6
+mstyle$verbose,tau2 =…var… LRT - objective = NA,misc.func.hidden.profile.r:57,1,present,3/3,present,3/3
+mstyle$verbose,tau2 =…var… LRT - objective =…test…,misc.func.hidden.profile.r:66,1,present,4/4,present,4/4
+mstyle$verbose,val =…var… LRT - objective = NA,misc.func.hidden.profile.r:177 misc.func.hidden.profile.r:291 misc.func.hidden.profile.r:353,3,present,3/3,present,3/3
+mstyle$verbose,val =…var… LRT - objective =…fit…,misc.func.hidden.profile.r:186 misc.func.hidden.profile.r:300 misc.func.hidden.profile.r:362,3,present,4/4,present,4/4
+stop,Cannot identify coefficient(s) corresponding to the specified 'btt' string.,misc.func.hidden.r:28,1,present,1/1,present,1/1
+stop,Cannot mix positive and negative 'btt' values.,misc.func.hidden.r:37,1,present,1/1,present,1/1
+stop,Non-existent coefficient(s) specified via 'btt'.,misc.func.hidden.r:47,1,present,1/1,present,1/1
+stop,Argument 'fill' is not a logical vector.,misc.func.hidden.r:340,1,absent,0/1,absent,0/1
+stop,Argument '…' must be between 0 and 100.,misc.func.hidden.r:389,1,present,2/2,present,2/2
+stop,Argument '…' cannot be equal to 100.,misc.func.hidden.r:392,1,present,2/2,present,2/2
+stop,Argument '…' must specify a single value.,misc.func.hidden.r:395,1,present,2/2,present,2/2
+stop,The '…' argument must be numeric.,misc.func.hidden.r:398,1,partial,1/2,partial,1/2
+stop,Length of 'cols' not the same as length of 'footsym' in .addfootsym().,misc.func.hidden.r:456,1,absent,0/1,absent,0/1
+mstyle$message,"Processing time:…hours,hour,…minutes,minute,…secondssecond",misc.func.hidden.r:504,1,partial,1/7,partial,1/7
+warning,"Extra argument…s (…'…'…, ) disregarded.",misc.func.hidden.r:546,1,present,2/2,present,2/2
+stop,Cannot find the object/variable ('…') specified for the '…' argument.,misc.func.hidden.r:569,1,present,3/3,present,3/3
+stop,: The object/variable…specified for the '…' argument is NULL.,misc.func.hidden.r:593,1,partial,1/3,partial,1/3
+stop,The object/variable specified for the '…' argument is not numeric.,misc.func.hidden.r:599,1,present,2/2,present,2/2
+stop,"Argument '…' must be an object of class ""…"".",misc.func.hidden.r:648,1,present,2/2,present,2/2
+stop,"not applicable to objects of class ""…"".",misc.func.hidden.r:651,1,present,1/1,present,1/1
+stop,"not available for objects of class ""…"".",misc.func.hidden.r:655,1,present,1/1,present,1/1
+warning,"The 'vi' argument should be used to specify sampling variances, but '…' sounds like this variable may contain standard errors (maybe use 'sei=…' instead?).",misc.func.hidden.r:699,1,present,3/3,present,3/3
+stop,Argument '…' is of length 0.,misc.func.hidden.r:1678,1,present,2/2,present,2/2
+stop,Argument '…' is not a logical or numeric vector.,misc.func.hidden.r:1681,1,present,2/2,present,2/2
+stop,Length of the '…' argument (…) is not of length k = ….,misc.func.hidden.r:1685,1,present,3/3,present,3/3
+stop,Cannot mix positive and negative values in '…' argument.,misc.func.hidden.r:1697,1,present,2/2,present,2/2
+stop,Argument '…' includes values larger than k = ….,misc.func.hidden.r:1700 misc.func.hidden.r:1704,2,present,2/2,present,2/2
+stop,Stopped because k = 0 after subsetting.,misc.func.hidden.r:1710,1,present,1/1,present,1/1
+stop,Element '…' is not of length ….,misc.func.hidden.r:1732 misc.func.hidden.r:1740,2,present,2/2,present,2/2
+stop,Please install the 'minqa' package to use this optimizer.,misc.func.hidden.r:1810,1,absent,0/1,absent,0/1
+stop,Please install the '…' package to use this optimizer.,misc.func.hidden.r:1815 rma.glmm.r:851,2,present,2/2,present,2/2
+stop,Please install the 'dfoptim' package to use this optimizer.,misc.func.hidden.r:1820 rma.glmm.r:856,2,absent,0/1,present,1/1
+stop,Please install the 'BB' package to use this optimizer.,misc.func.hidden.r:1825 rma.glmm.r:861,2,absent,0/1,present,1/1
+stop,Please install the 'Rsolnp' package to use this optimizer.,misc.func.hidden.r:1830,1,absent,0/1,absent,0/1
+stop,Please install the 'alabama' package to use this optimizer.,misc.func.hidden.r:1835,1,absent,0/1,absent,0/1
+stop,Please install the 'optimx' package to use this optimizer.,misc.func.hidden.r:1840 rma.glmm.r:866,2,absent,0/1,present,1/1
+stop,Error during the optimization. Use verbose=TRUE and see help(…) for more details on the optimization routines.,misc.func.hidden.r:1949,1,present,2/2,present,2/2
+stop,Optimizer (…) did not achieve convergence (convergence = …).,misc.func.hidden.r:1955 misc.func.hidden.r:1958 misc.func.hidden.r:1967,3,present,2/2,present,2/2
+stop,Optimizer (…) did not achieve convergence (ierr = …).,misc.func.hidden.r:1961,1,partial,1/2,partial,1/2
+stop,Optimizer (…) did not achieve convergence (status = …).,misc.func.hidden.r:1964,1,partial,1/2,partial,1/2
+stop,'n1' or 'n2' negative in dnoncenhypergeom().,misc.func.hidden.rma.glmm.r:29,1,absent,0/1,absent,0/1
+stop,'m1' out of range in dnoncenhypergeom().,misc.func.hidden.rma.glmm.r:32,1,absent,0/1,absent,0/1
+stop,'psi' [odds ratio] negative in dnoncenhypergeom().,misc.func.hidden.rma.glmm.r:35,1,absent,0/1,absent,0/1
+stop,'x' out of bounds in dnoncenhypergeom().,misc.func.hidden.rma.glmm.r:38,1,absent,0/1,absent,0/1
+stop,'x' neither missing or scalar in dnoncenhypergeom().,misc.func.hidden.rma.glmm.r:41,1,absent,0/1,absent,0/1
+stop,Could not compute density of non-central hypergeometric distribution in study ….,misc.func.hidden.rma.glmm.r:93,1,absent,0/1,absent,0/1
+mstyle$verbose,ll =…fit… …est…,misc.func.hidden.rma.glmm.r:130,1,present,2/2,present,2/2
+stop,Could not integrate over density of non-central hypergeometric distribution in study ….,misc.func.hidden.rma.glmm.r:142,1,absent,0/1,absent,0/1
+mstyle$verbose,ll = …fit… …var… …est…,misc.func.hidden.rma.glmm.r:155,1,present,3/3,present,3/3
+stop,Maximum number of iterations (mfmaxit=…) reached.,misc.func.hidden.rma.ls.r:165 misc.func.hidden.rma.mv.r:1099,2,absent,0/2,absent,0/2
+mstyle$verbose,Iteration …-…f…,misc.func.hidden.rma.ls.r:169 misc.func.hidden.rma.mv.r:1106,2,present,1/1,present,1/1
+mstyle$verbose,ll = …fit…,misc.func.hidden.rma.ls.r:170 misc.func.hidden.rma.mv.r:1110 misc.func.hidden.selmodel.r:14,3,present,1/1,present,1/1
+mstyle$verbose,beta = …est… …,misc.func.hidden.rma.ls.r:172,1,present,2/2,present,2/2
+mstyle$verbose,alpha = …est… …,misc.func.hidden.rma.ls.r:173,1,present,2/2,present,2/2
+mstyle$verbose,omega2 = …var…,misc.func.hidden.rma.ls.r:175,1,partial,1/2,partial,1/2
+stop,Length of 'vccon$…' (…) does not match the length of … (…).,misc.func.hidden.rma.mv.r:41,1,partial,1/2,partial,1/2
+message,Processing '…' term (#1) ...,misc.func.hidden.rma.mv.r:62,1,absent,0/2,absent,0/2
+stop,"Only a single inner variable allowed for an '~ inner | outer' term when 'struct=""…""'.",misc.func.hidden.rma.mv.r:71,1,present,1/1,present,1/1
+stop,"Inner variable in '~ inner | outer' term must be numeric for 'struct=""CAR""'.",misc.func.hidden.rma.mv.r:88,1,present,1/1,present,1/1
+stop,No NAs allowed in variables specified via the 'random' argument.,misc.func.hidden.rma.mv.r:106,1,present,1/1,present,1/1
+stop,Length of the …tau2gamma2 argument (…) does not match the actual number of variance components (…).,misc.func.hidden.rma.mv.r:179,1,present,3/3,present,3/3
+stop,Length of the …rhophi argument (…) does not match the actual number of correlations (…).,misc.func.hidden.rma.mv.r:181,1,present,3/3,present,3/3
+stop,Specified value(s) of …tau2gamma2 must be >= 0.,misc.func.hidden.rma.mv.r:186,1,present,2/2,present,2/2
+stop,"Specified value(s) of …rhophi must be in [0,1].",misc.func.hidden.rma.mv.r:188,1,present,2/2,present,2/2
+stop,Specified value(s) of …rhophi must be >= 0.,misc.func.hidden.rma.mv.r:190,1,present,2/2,present,2/2
+stop,"Specified value(s) of …rhophi must be in [-1,1].",misc.func.hidden.rma.mv.r:192,1,present,2/2,present,2/2
+message,Processing '…' term (#2) ...,misc.func.hidden.rma.mv.r:258,1,absent,0/2,absent,0/2
+warning,"One or more levels of inner factor (i.e., …, ) removed due to NAs.",misc.func.hidden.rma.mv.r:304,1,present,2/2,present,2/2
+warning,"Inner factor has only a single level, so fixed value of …rhophi to 0.",misc.func.hidden.rma.mv.r:315 misc.func.hidden.rma.mv.r:386,2,present,2/2,present,2/2
+stop,Cannot fit model since inner term only has a single level.,misc.func.hidden.rma.mv.r:321,1,present,1/1,present,1/1
+warning,Inner factor has k=1 for one or more levels. Corresponding 'tau2' value(s) fixed to 0.,misc.func.hidden.rma.mv.r:337,1,present,1/1,present,1/1
+warning,"Each level of the outer factor contains only a single level of the inner factor, so fixed value of …rhophi to 0.",misc.func.hidden.rma.mv.r:348,1,present,2/2,present,2/2
+stop,Cannot fit model since each level of the outer factor contains only a single level of the inner term.,misc.func.hidden.rma.mv.r:351,1,present,1/1,present,1/1
+warning,Some combinations of the levels of the inner factor never occurred. Corresponding …rhophi value(s) fixed to 0.,misc.func.hidden.rma.mv.r:377,1,present,2/2,present,2/2
+stop,No missing values allowed in matrices specified via 'dist'.,misc.func.hidden.rma.mv.r:476,1,present,1/1,present,1/1
+stop,Distance matrices specified via 'dist' must be square matrices.,misc.func.hidden.rma.mv.r:478,1,present,1/1,present,1/1
+stop,Distance matrices specified via 'dist' must be symmetric matrices.,misc.func.hidden.rma.mv.r:480,1,present,1/1,present,1/1
+stop,Distance matrices specified via 'dist' must have unique dimension names.,misc.func.hidden.rma.mv.r:486,1,present,1/1,present,1/1
+stop,There are levels in '…' for which there are no matching rows/columns in the corresponding 'dist' matrix.,misc.func.hidden.rma.mv.r:488,1,present,2/2,partial,1/2
+warning,Minimum value in the distance matrix is not 0.,misc.func.hidden.rma.mv.r:491,1,absent,0/1,absent,0/1
+warning,Maximum value in the distance matrix is not 2.,misc.func.hidden.rma.mv.r:494,1,absent,0/1,absent,0/1
+stop,Must supply distance matrix via 'dist' for phylogenetic correlation structures.,misc.func.hidden.rma.mv.r:501,1,absent,0/1,absent,0/1
+warning,Fixed …tau2gamma2 to 0 for removed level(s).,misc.func.hidden.rma.mv.r:596,1,present,2/2,present,2/2
+warning,Fixed …tau2gamma2 and corresponding …rhophi value(s) to 0 for removed level(s).,misc.func.hidden.rma.mv.r:606,1,partial,2/3,present,3/3
+warning,Fixed …rhophi value(s) to 0 for removed level(s).,misc.func.hidden.rma.mv.r:616,1,partial,1/2,present,2/2
+stop,Final variance-covariance matrix is not positive definite.,misc.func.hidden.rma.mv.r:1016,1,present,1/1,present,1/1
+mstyle$verbose,sigma2 =…var… …,misc.func.hidden.rma.mv.r:1112,1,partial,1/2,present,2/2
+mstyle$verbose,tau2 =…var… …,misc.func.hidden.rma.mv.r:1114,1,present,2/2,present,2/2
+mstyle$verbose,rho =…var… …,misc.func.hidden.rma.mv.r:1115,1,present,2/2,present,2/2
+mstyle$verbose,gamma2 =…var… …,misc.func.hidden.rma.mv.r:1118,1,partial,1/2,present,2/2
+mstyle$verbose,phi =…var… …,misc.func.hidden.rma.mv.r:1119,1,present,2/2,present,2/2
+stop,Length of the 'dfs' argument (…) does not match the number of model coefficient (…).,misc.func.hidden.rma.mv.r:1378,1,present,2/2,present,2/2
+stop,Some marginal variances are negative.,misc.func.hidden.rma.uni.r:28 rma.uni.r:1535 rma.uni.r:1804 rma.uni.r:1867 rma.uni.r:1891 rma.uni.r:1910,6,present,1/1,present,1/1
+mstyle$verbose,tau2 =…var… RSS - objective =…var…,misc.func.hidden.rma.uni.r:36,1,present,4/4,partial,3/4
+mstyle$verbose,tau2 =…var… objective =…var…,misc.func.hidden.rma.uni.r:67,1,present,4/4,present,4/4
+mstyle$verbose,beta =…est… …,misc.func.hidden.selmodel.r:15,1,present,2/2,present,2/2
+mstyle$verbose,tau2 =…var…,misc.func.hidden.selmodel.r:16,1,present,2/2,present,2/2
+mstyle$verbose,delta =…est… …,misc.func.hidden.selmodel.r:17,1,present,2/2,present,2/2
+stop,Could not integrate over density in study ….,misc.func.hidden.selmodel.r:113 tes.r:256,2,present,1/1,present,1/1
+stop,Need to specify the 'x' argument.,pairmat.r:15,1,present,1/1,present,1/1
+stop,Cannot construct contrast matrices for intercept-only models.,pairmat.r:20,1,present,1/1,present,1/1
+stop,Need to specify the 'btt' argument.,pairmat.r:23,1,present,1/1,present,1/1
+stop,Need to specify multiple coefficients via argument 'btt' for pairwise comparisons.,pairmat.r:38,1,present,1/1,present,1/1
+stop,Information needed to carry out permutation test is not available in the model object.,permutest.rma.ls.r:14 permutest.rma.uni.r:14,2,present,1/1,absent,0/1
+warning,Permutation-based CIs for location-scale models not currently available.,permutest.rma.ls.r:26,1,present,1/1,present,1/1
+stop,Argument 'iter' must be >= 2.,permutest.rma.ls.r:46 permutest.rma.uni.r:28,2,present,1/1,present,1/1
+warning,Cannot carry out a permutation test for an intercept-only scale model.,permutest.rma.ls.r:52,1,present,1/1,present,1/1
+stop,Must run permutation test for at least one part of the model.,permutest.rma.ls.r:56,1,present,1/1,present,1/1
+stop,Too many iterations required for an exact permutation test of the location model.,permutest.rma.ls.r:153,1,absent,0/1,absent,0/1
+mstyle$verbose,Running … iterations for an …exactapproximate permutation test of the location model.,permutest.rma.ls.r:178,1,partial,3/5,partial,3/5
+stop,Number of iterations requested too large.,permutest.rma.ls.r:190 permutest.rma.ls.r:195 permutest.rma.ls.r:200 permutest.rma.ls.r:335 permutest.rma.ls.r:340 permutest.rma.ls.r:345,15,absent,0/1,absent,0/1
+stop,Too many iterations required for an exact permutation test of the scale model.,permutest.rma.ls.r:522,1,absent,0/1,absent,0/1
+mstyle$verbose,Running … iterations for an …exactapproximate permutation test of the scale model.,permutest.rma.ls.r:547,1,partial,3/5,partial,3/5
+stop,Too many iterations required for an exact permutation test.,permutest.rma.uni.r:104,1,absent,0/1,present,1/1
+mstyle$verbose,Running … iterations for an …exactapproximate permutation test.,permutest.rma.uni.r:146,1,partial,3/5,partial,4/5
+warning,Cannot obtain …% permutation-based CI; number of permutations (…) too low.,permutest.rma.uni.r:462,1,present,3/3,present,3/3
+stop,Non-existent coefficients specified via 'permci'.,permutest.rma.uni.r:472,1,present,1/1,present,1/1
+mstyle$verbose,Searching for lower CI bound of coefficient …:,permutest.rma.uni.r:484,1,absent,0/1,absent,0/1
+mstyle$verbose,Searching for upper CI bound of coefficient …:,permutest.rma.uni.r:501,1,absent,0/1,absent,0/1
+stop,"Cannot use yaxis=""…"" for equal/fixed-effects models.",plot.cumul.rma.r:34,1,present,2/2,present,2/2
+stop,Cannot plot 'tau2' for equal/fixed-effects models.,plot.gosh.rma.r:12,1,present,1/1,present,1/1
+stop,Argument 'out' should only specify a single study.,plot.gosh.rma.r:77,1,present,1/1,present,1/1
+stop,Non-existing study chosen as potential outlier.,plot.gosh.rma.r:82,1,present,1/1,present,1/1
+stop,Argument 'col' should specify two colors when argument 'out' is used.,plot.gosh.rma.r:93,1,present,1/1,present,1/1
+stop,Invalid value(s) specified for 'hh' argument.,plot.gosh.rma.r:117,1,present,1/1,present,1/1
+warning,Argument 'layout' has been deprecated.,plot.infl.rma.uni.r:16 plot.permutest.rma.uni.r:40 plot.vif.rma.r:63,3,present,1/1,present,1/1
+stop,Incorrect specification of the 'plotinf' argument.,plot.infl.rma.uni.r:55,1,present,1/1,present,1/1
+stop,Incorrect specification of the 'plotdfbs' argument.,plot.infl.rma.uni.r:69,1,present,1/1,present,1/1
+stop,At least one of the arguments 'plotinf' or 'plotdfbs' must be TRUE.,plot.infl.rma.uni.r:76,1,present,1/1,present,1/1
+message,Press any key or click on the plot to show the DFBETAS values ....,plot.infl.rma.uni.r:456,1,absent,0/1,absent,0/1
+stop,The value of 'trim' must be < 0.5.,plot.permutest.rma.uni.r:45 plot.vif.rma.r:94,2,present,1/1,present,1/1
+stop,Must select at least one elements to plot.,plot.permutest.rma.uni.r:206,1,present,1/1,present,1/1
+stop,Cannot draw the selection function for this type of selection model.,plot.rma.uni.selmodel.r:14,1,present,1/1,present,1/1
+stop,Unknown confidence interval type specified.,plot.rma.uni.selmodel.r:43,1,present,1/1,present,1/1
+stop,Values for 'xlim' should be between 0 and 1.,plot.rma.uni.selmodel.r:54,1,present,1/1,present,1/1
+stop,Argument 'prec' should be of length 1.,plot.rma.uni.selmodel.r:57,1,present,1/1,present,1/1
+stop,Unknown options specified for the 'prec' argument.,plot.rma.uni.selmodel.r:61,1,present,1/1,present,1/1
+stop,Cannot compute Wald-type confidence intervals for this selection model.,plot.rma.uni.selmodel.r:100,1,present,1/1,present,1/1
+stop,Argument 'ylim' should be a vector of length 2.,plot.rma.uni.selmodel.r:197 profile.rma.ls.r:300 profile.rma.mv.r:527 profile.rma.uni.r:245 profile.rma.uni.selmodel.r:352,5,present,1/1,present,1/1
+stop,Can only plot 'vif.rma' objects when 'sim=TRUE' was used.,plot.vif.rma.r:68,1,present,1/1,present,1/1
+stop,Argument 'newmods' must be specified.,predict.matreg.r:19,1,present,1/1,present,1/1
+stop,Argument 'adjust' must be a logical.,predict.matreg.r:46 predict.rma.ls.r:59 predict.rma.r:82,3,present,1/1,present,1/1
+stop,"Argument 'newmods' should be a vector or matrix, but is of class '…'.",predict.matreg.r:55 predict.rma.ls.r:93 predict.rma.r:191,3,absent,0/1,absent,0/1
+stop,Could not find variable '…' in the model.,predict.matreg.r:86 predict.rma.ls.r:124 predict.rma.r:222,3,present,2/2,present,2/2
+stop,Could not match up variable '…' uniquely to a variable in the model.,predict.matreg.r:89 predict.rma.ls.r:127 predict.rma.r:225,3,present,2/2,present,2/2
+stop,Found multiple matches for the same variable name (…).,predict.matreg.r:94 predict.rma.ls.r:132 predict.rma.r:230,3,present,1/1,present,1/1
+stop,"Argument 'newmods' does not specify values for these variables: …, , ...",predict.matreg.r:99 predict.rma.ls.r:137 predict.rma.r:235,3,present,1/1,present,1/1
+stop,"Argument 'newmods' does not specify values for these variables: …,",predict.matreg.r:101 predict.rma.ls.r:139 predict.rma.r:237,3,present,1/1,present,1/1
+stop,Argument 'newmods' does not specify values for this variable:,predict.matreg.r:103 predict.rma.ls.r:141 predict.rma.r:239,3,present,1/1,present,1/1
+stop,Argument 'newmods' should only contain numeric variables.,predict.matreg.r:111 predict.rma.ls.r:149 predict.rma.r:247,3,present,1/1,present,1/1
+warning,Arguments 'intercept' ignored when 'newmods' includes 'p' columns.,predict.matreg.r:120 predict.rma.ls.r:161 predict.rma.r:256,3,present,1/1,present,1/1
+stop,Dimensions of 'newmods' (…) do not the match dimensions of the model (…).,predict.matreg.r:137 predict.rma.r:273,2,present,2/2,present,2/2
+stop,Matrix 'X.new' is NULL.,predict.matreg.r:140 predict.rma.r:278,2,absent,0/1,absent,0/1
+stop,Unknown option specified for the 'predtype' argument.,predict.rma.ls.r:75 predict.rma.r:98,2,present,1/1,present,1/1
+stop,Cannot specify new moderator values for models without moderators.,predict.rma.ls.r:79 predict.rma.r:102,2,present,1/1,present,1/1
+stop,Cannot specify new scale values for models without scale variables.,predict.rma.ls.r:82,1,present,1/1,present,1/1
+stop,Dimensions of 'newmods' (…) do not match the dimensions of the model (…).,predict.rma.ls.r:178,1,present,2/2,present,2/2
+stop,"Argument 'newscale' should be a vector or matrix, but is of class '…'.",predict.rma.ls.r:185,1,absent,0/1,absent,0/1
+stop,Could not find variable '…' from 'newscale' in the model.,predict.rma.ls.r:219,1,partial,1/2,partial,1/2
+stop,Could not match up variable '…' from 'newscale' uniquely to a variable in the model.,predict.rma.ls.r:222,1,partial,1/2,partial,1/2
+stop,Found multiple matches for the same variable name (…) in 'newscale'.,predict.rma.ls.r:227,1,partial,1/2,partial,1/2
+stop,"Argument 'newscale' does not specify values for these variables: …, , ...",predict.rma.ls.r:232,1,absent,0/1,absent,0/1
+stop,"Argument 'newscale' does not specify values for these variables: …,",predict.rma.ls.r:234,1,absent,0/1,absent,0/1
+stop,Argument 'newscale' does not specify values for this variable:,predict.rma.ls.r:236,1,absent,0/1,absent,0/1
+stop,Argument 'newscale' should only contain numeric variables.,predict.rma.ls.r:244,1,absent,0/1,absent,0/1
+warning,Arguments 'intercept' ignored when 'newscale' includes 'q' columns.,predict.rma.ls.r:257,1,present,1/1,absent,0/1
+stop,Dimensions of 'newscale' (…) do not match the dimensions of the scale model (…).,predict.rma.ls.r:276,1,present,2/2,present,2/2
+warning,Negative predicted 'tau2' values constrained to 0.,predict.rma.ls.r:328 predict.rma.ls.r:514,2,present,1/1,present,1/1
+stop,Dimensions of 'newmods' (…) do not match the dimensions of 'newscale' (…).,predict.rma.ls.r:344,1,present,2/2,present,2/2
+stop,Length of the 'newvi' argument (…) does not match the number of predicted values (…).,predict.rma.ls.r:433 predict.rma.r:469,2,present,2/2,present,2/2
+stop,Cannot use 'prob' argument when adjust=TRUE.,predict.rma.ls.r:445 predict.rma.r:601,2,present,1/1,present,1/1
+warning,Arguments 'tau2.levels' and 'gamma2.levels' ignored when specifying the 'hetvar' argument.,predict.rma.r:49,1,present,1/1,present,1/1
+stop,Argument 'hetvar' must be a numeric vector.,predict.rma.r:53,1,present,1/1,present,1/1
+stop,Either specify both of 'tau2.levels' and 'gamma2.levels' or neither.,predict.rma.r:152,1,present,1/1,absent,0/1
+stop,Length of 'tau2.levels' and 'gamma2.levels' are not the same.,predict.rma.r:155,1,present,1/1,absent,0/1
+warning,Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.,predict.rma.r:179,1,absent,0/1,absent,0/1
+stop,Non-existing levels specified via 'tau2.levels' argument.,predict.rma.r:298,1,absent,0/1,absent,0/1
+stop,Non-existing tau^2 values specified via 'tau2.levels' argument.,predict.rma.r:304,1,absent,0/1,absent,0/1
+stop,Length of the 'tau2.levels' argument (…) does not match the number of predicted values (…).,predict.rma.r:312,1,partial,1/2,partial,1/2
+stop,Non-existing levels specified via 'gamma2.levels' argument.,predict.rma.r:338,1,absent,0/1,absent,0/1
+stop,Non-existing gamma^2 values specified via 'gamma2.levels' argument.,predict.rma.r:344,1,absent,0/1,absent,0/1
+stop,Length of the 'gamma2.levels' argument (…) does not match the number of predicted values (…).,predict.rma.r:352,1,partial,1/2,partial,1/2
+stop,Cannot use method when saddlepoint correction was used.,predict.rma.r:371,1,absent,0/1,absent,0/1
+stop,Could not obtain the linear contrast(s) (use verbose=TRUE for more details).,predict.rma.r:376,1,absent,0/1,absent,0/1
+stop,Length of the 'hetvar' argument (…) does not match the number of predicted values (…).,predict.rma.r:590,1,present,2/2,present,2/2
+message,The upper and lower CI bounds for tau^2 both fall below …. The CIs are therefore equal to the null/empty set.,print.confint.rma.r:33,1,present,2/2,absent,0/2
+stop,All values are NA.,print.list.rma.r:25,1,present,1/1,present,1/1
+message,No values to print.,print.list.rma.r:33,1,present,1/1,present,1/1
+stop,Information needed for profiling is not available in the model object.,profile.rma.ls.r:11 profile.rma.mv.r:11 profile.rma.uni.r:14,3,present,1/1,absent,0/1
+stop,Profiling not yet implemented for models fitted with 'optbeta=TRUE'.,profile.rma.ls.r:14,1,present,1/1,absent,0/1
+stop,No missing values allowed in 'steps' argument.,profile.rma.ls.r:17 profile.rma.mv.r:14 profile.rma.uni.r:17 profile.rma.uni.selmodel.r:17 selmodel.rma.uni.r:185,5,present,1/1,present,1/1
+stop,Argument 'steps' must be >= 2.,profile.rma.ls.r:25 profile.rma.mv.r:22 profile.rma.uni.r:25 profile.rma.uni.selmodel.r:25,4,present,1/1,present,1/1
+stop,No components in the model for which a profile likelihood can be constructed.,profile.rma.ls.r:80 profile.rma.mv.r:80 profile.rma.uni.selmodel.r:80,3,present,1/1,present,1/1
+mstyle$verbose,Profiling alpha =…,profile.rma.ls.r:108,1,absent,0/1,absent,0/1
+stop,Cannot set 'xlim' automatically. Please set this argument manually.,profile.rma.ls.r:193 profile.rma.ls.r:226 profile.rma.mv.r:410 profile.rma.mv.r:453 profile.rma.uni.r:130 profile.rma.uni.r:157,8,present,1/1,present,1/1
+warning,At least one profiled log-likelihood value is larger than the log-likelihood of the fitted model.,profile.rma.ls.r:272 profile.rma.mv.r:499 profile.rma.uni.r:217 profile.rma.uni.selmodel.r:324,4,present,1/1,present,1/1
+warning,All model fits failed. Cannot draw profile likelihood plot.,profile.rma.ls.r:275 profile.rma.mv.r:502 profile.rma.uni.r:220 profile.rma.uni.selmodel.r:327,4,present,1/1,present,1/1
+warning,Argument 'startmethod' has been deprecated.,profile.rma.mv.r:65,1,absent,0/1,absent,0/1
+mstyle$verbose,Profiling sigma2 =…,profile.rma.mv.r:108,1,absent,0/1,absent,0/1
+mstyle$verbose,Profiling tau2 =…,profile.rma.mv.r:125,1,absent,0/1,absent,0/1
+mstyle$verbose,Profiling rho =…,profile.rma.mv.r:140,1,absent,0/1,absent,0/1
+mstyle$verbose,Profiling gamma2 =…,profile.rma.mv.r:158,1,absent,0/1,absent,0/1
+mstyle$verbose,Profiling phi =…,profile.rma.mv.r:173,1,absent,0/1,absent,0/1
+stop,Lower bound for profiling must be >= 0.,profile.rma.mv.r:423 profile.rma.mv.r:427 profile.rma.mv.r:435 profile.rma.uni.selmodel.r:258,4,present,1/1,present,1/1
+stop,Lower bound for profiling must be >= -1.,profile.rma.mv.r:429 profile.rma.mv.r:437,2,present,1/1,present,1/1
+stop,Upper bound for profiling must be <= 1.,profile.rma.mv.r:431 profile.rma.mv.r:439,2,present,1/1,present,1/1
+stop,Cannot profile tau^2 parameter for equal/fixed-effects models.,profile.rma.uni.r:9,1,present,1/1,present,1/1
+stop,Cannot compute predicted values.,profile.rma.uni.r:82,1,absent,0/1,absent,0/1
+stop,Cannot profile when one or more beta values were fixed.,profile.rma.uni.selmodel.r:11,1,present,1/1,present,1/1
+mstyle$verbose,Profiling tau2,profile.rma.uni.selmodel.r:107,1,absent,0/1,absent,0/1
+mstyle$verbose,Profiling delta =…,profile.rma.uni.selmodel.r:122,1,absent,0/1,absent,0/1
+stop,Lower bound for profiling must be >= ….,profile.rma.uni.selmodel.r:262,1,present,1/1,present,1/1
+stop,Upper bound for profiling must be <= ….,profile.rma.uni.selmodel.r:264,1,present,1/1,present,1/1
+stop,Out of range value for 'label' argument.,qqnorm.rma.mh.r:87 qqnorm.rma.peto.r:87 qqnorm.rma.uni.r:172,3,present,1/1,present,1/1
+stop,Radial plots only available for models without moderators.,radial.rma.r:65,1,present,1/1,present,1/1
+stop,Setting 'xlim' and 'zlim' automatically not possible (must set axis limits manually).,radial.rma.r:90,1,present,1/1,present,1/1
+message,Computing the inverse marginal var-cov and hat matrix ...,ranef.rma.mv.r:56,1,absent,0/1,absent,0/1
+message,Done!,ranef.rma.mv.r:65 ranef.rma.mv.r:169 ranef.rma.mv.r:255 ranef.rma.mv.r:327,4,absent,0/1,absent,0/1
+message,Computing BLUPs for the '…~ 1 | …' term ...,ranef.rma.mv.r:93,1,absent,0/2,absent,0/2
+message,"Computation of BLUPs not currently available for struct=""GEN"".",ranef.rma.mv.r:180 ranef.rma.mv.r:265,2,absent,0/1,absent,0/1
+message,Computing BLUPs for the '…' term ...,ranef.rma.mv.r:197 ranef.rma.mv.r:269,2,absent,0/2,absent,0/2
+stop,"Argument 'x' must be either a formula, a matrix, or a list of matrices.",rcalc.r:6,1,present,1/1,present,1/1
+stop,Argument 'ni' must be specified.,rcalc.r:9,1,present,1/1,present,1/1
+stop,Must specify the 'data' argument when 'x' is a formula.,rcalc.r:33,1,present,1/1,present,1/1
+stop,"Formula should contain 4 variables, but contains … variables.",rcalc.r:59,1,present,2/2,present,2/2
+stop,No missing values allowed in variable identifiers.,rcalc.r:63,1,present,1/1,present,1/1
+stop,Argument 'ni' must be of the same length as the data frame specified via 'data'.,rcalc.r:69,1,present,1/1,present,1/1
+stop,No missing values allowed in study identifier.,rcalc.r:73,1,present,1/1,present,1/1
+stop,One or more sample sizes are <= 0 in study ….,rcalc.r:93,1,present,1/1,present,1/1
+stop,Function specified via 'nfun' does not return a single value.,rcalc.r:98,1,present,1/1,present,1/1
+stop,"Identical var1-var2 pair…s (…, ) in study ….",rcalc.r:116,1,present,2/2,present,2/2
+stop,"Duplicated var1-var2 pair…s (…, ) in study ….",rcalc.r:120,1,present,2/2,present,2/2
+stop,One or more correlations are > 1 or < -1 in study ….,rcalc.r:125,1,present,1/1,present,1/1
+stop,Argument 'ni' must be of the same length as there are elements in 'x'.,rcalc.r:156,1,present,1/1,present,1/1
+stop,Argument 'x' must be a square matrix.,rcalc.r:213,1,present,1/1,present,1/1
+stop,Cannot draw plot for intercept-only models.,regplot.rma.r:15,1,present,1/1,present,1/1
+stop,Must specify the 'xvals' argument when passing an object from predict() to 'pred'.,regplot.rma.r:114,1,absent,0/1,present,1/1
+stop,Length of the 'xvals' argument (…) does not correspond to the number of predicted values (…).,regplot.rma.r:116,1,absent,0/2,present,2/2
+stop,Must specify the 'mod' argument for models with multiple predictors.,regplot.rma.r:186,1,present,1/1,present,1/1
+stop,Can only specify a single variable via argument 'mod'.,regplot.rma.r:192,1,present,1/1,present,1/1
+stop,Argument 'mod' must either be a character string or a scalar.,regplot.rma.r:195,1,absent,0/1,present,1/1
+stop,Could not find or uniquely identify the moderator variable specified via the 'mod' argument.,regplot.rma.r:204 regplot.rma.r:211,2,present,1/1,present,1/1
+stop,Specified position of 'mod' variable does not exist in the model.,regplot.rma.r:220,1,present,1/1,present,1/1
+stop,Length of the 'label' argument (…) does not correspond to the size of the original dataset (…).,regplot.rma.r:318,1,present,2/2,partial,1/2
+warning,Object passed to 'pred' argument does not contain prediction interval information.,regplot.rma.r:373,1,absent,0/1,present,1/1
+warning,Cannot label points based on the confidence/prediction interval when passing an object to 'pred'.,regplot.rma.r:383,1,absent,0/1,present,1/1
+warning,Cannot draw prediction interval for the given model.,regplot.rma.r:429,1,present,1/1,present,1/1
+warning,Cannot label points based on the prediction interval for the given model.,regplot.rma.r:451,1,present,1/1,present,1/1
+stop,Argument 'ylim' must be of length 2.,regplot.rma.r:585,1,present,1/1,present,1/1
+stop,Length of the variable specified via 'ni' (…) does not correspond to the size of the original dataset (…).,regtest.r:63,1,present,2/2,present,2/2
+stop,Length of 'yi' and 'ni' are not the same.,regtest.r:148,1,present,1/1,present,1/1
+stop,No sample size information available to use this predictor.,regtest.r:226,1,present,1/1,present,1/1
+stop,Model matrix no longer of full rank after addition of predictor. Cannot fit model.,regtest.r:248,1,present,1/1,present,1/1
+stop,Length of 'x' and 'y' are not the same.,replmiss.r:35,1,present,1/1,present,1/1
+stop,Please install the 'rmarkdown' package to use the reporter function.,reporter.rma.uni.r:8,1,absent,0/1,absent,0/1
+stop,Cannot only use reporter function when test='z' or test='knha'.,reporter.rma.uni.r:11,1,present,1/1,present,1/1
+stop,Cannot use reporter function when 'weighted=FALSE'.,reporter.rma.uni.r:14,1,present,1/1,present,1/1
+stop,Cannot use reporter function for models with custom weights.,reporter.rma.uni.r:17,1,present,1/1,present,1/1
+stop,Cannot use reporter function for models with a fixed tau^2 value.,reporter.rma.uni.r:20,1,absent,0/1,absent,0/1
+stop,Cannot currently use reporter function for models with moderators. This will be implemented eventually.,reporter.rma.uni.r:23,1,present,1/1,present,1/1
+stop,Cannot use reporter function when k = 1.,reporter.rma.uni.r:26,1,present,1/1,present,1/1
+warning,Cannot detect pdflatex executable. Rendering the pdf is likely to fail.,reporter.rma.uni.r:37,1,absent,0/1,absent,0/1
+stop,No temporary directory available for creating the report.,reporter.rma.uni.r:45,1,absent,0/1,absent,0/1
+stop,Argument 'dir' must be a character string.,reporter.rma.uni.r:48,1,present,1/1,present,1/1
+stop,Specified directory does not exist.,reporter.rma.uni.r:51,1,present,1/1,present,1/1
+message,Directory for generating the report is: …,reporter.rma.uni.r:55,1,absent,0/1,absent,0/1
+message,Copying references.bib and apa.csl to report directory ...,reporter.rma.uni.r:60,1,absent,0/1,absent,0/1
+stop,Could not copy 'references.bib' file to report directory.,reporter.rma.uni.r:65,1,absent,0/1,absent,0/1
+stop,Could not copy 'apa.csl' file to report directory.,reporter.rma.uni.r:70,1,absent,0/1,absent,0/1
+stop,Argument 'filename' must be a character string.,reporter.rma.uni.r:88,1,present,1/1,present,1/1
+stop,Argument 'forest' must be a character string.,reporter.rma.uni.r:104,1,absent,0/1,absent,0/1
+stop,Argument 'funnel' must be a character string.,reporter.rma.uni.r:119,1,absent,0/1,absent,0/1
+message,Saving model object to … ...,reporter.rma.uni.r:136,1,absent,0/1,absent,0/1
+stop,Could not save model object to report directory.,reporter.rma.uni.r:141,1,absent,0/1,absent,0/1
+message,Creating … file ...,reporter.rma.uni.r:146,1,partial,1/2,partial,1/2
+stop,Could not create .rmd file in report directory.,reporter.rma.uni.r:151,1,absent,0/1,absent,0/1
+message,Rendering … file ...,reporter.rma.uni.r:558,1,partial,1/2,partial,1/2
+message,Generated … ...,reporter.rma.uni.r:567,1,present,1/1,present,1/1
+message,Opening report ...,reporter.rma.uni.r:580,1,absent,0/1,absent,0/1
+stop,Information needed to compute the residuals is not available in the model object.,residuals.rma.r:13 rstandard.rma.mh.r:13 rstandard.rma.mv.r:14 rstandard.rma.peto.r:13 rstandard.rma.uni.r:14 rstudent.rma.mh.r:13,9,present,1/1,absent,0/1
+stop,"Extraction of Pearson residuals not available for objects of class ""rma.glmm"".",residuals.rma.r:50,1,present,1/1,present,1/1
+stop,"Extraction of Cholesky residuals not available for objects of class ""rma.mh"", ""rma.peto"", or ""rma.glmm"".",residuals.rma.r:68,1,present,1/1,present,1/1
+stop,Could not take Cholesky decomposition of the marginal var-cov matrix.,residuals.rma.r:76,1,present,1/1,present,1/1
+stop,Must specify the 'measure' argument.,rma.glmm.r:17,1,present,1/1,absent,0/1
+stop,Unknown 'coding' option specified.,rma.glmm.r:26,1,present,1/1,present,1/1
+stop,Unknown 'model' specified.,rma.glmm.r:43,1,present,1/1,present,1/1
+warning,Argument 'model' not relevant for this outcome measure.,rma.glmm.r:53,1,present,1/1,present,1/1
+warning,The use of this 'measure' is experimental - treat results with caution.,rma.glmm.r:58,1,present,1/1,present,1/1
+stop,Cannot use this measure with model='CM.EL' or model='CM.AL'.,rma.glmm.r:61,1,present,1/1,present,1/1
+message,Extracting the data and computing yi/vi values ...,rma.glmm.r:143 rma.mh.r:80 rma.peto.r:73,3,present,1/1,absent,0/1
+message,Creating the model matrix ...,rma.glmm.r:272 rma.uni.r:976,2,present,1/1,present,1/1
+stop,The model matrix contains character variables.,rma.glmm.r:303 rma.mv.r:551 rma.uni.r:1009,3,present,1/1,present,1/1
+stop,Number of rows in the model matrix (…) does not match the length of the the outcome vector (…).,rma.glmm.r:308,1,present,2/2,present,2/2
+message,Generating/extracting the study labels ...,rma.glmm.r:313 rma.mh.r:131 rma.mh.r:340 rma.peto.r:118 rma.uni.r:1066,5,present,1/1,absent,0/1
+message,Subsetting ...,rma.glmm.r:340 rma.mh.r:158 rma.mh.r:364 rma.mv.r:870 rma.peto.r:145 rma.uni.r:1052,7,present,1/1,absent,0/1
+message,Handling NAs in the table data ...,rma.glmm.r:402 rma.glmm.r:429 rma.glmm.r:456 rma.glmm.r:481 rma.mh.r:214 rma.mh.r:418,7,present,1/1,absent,0/1
+warning,studiesstudywith NAs omitted from model fitting.,rma.glmm.r:411 rma.glmm.r:438 rma.glmm.r:463 rma.glmm.r:488 rma.mh.r:222 rma.mh.r:426,8,present,3/3,present,3/3
+message,Handling NAs in yi/vi ...,rma.glmm.r:518 rma.mh.r:243 rma.mh.r:447 rma.peto.r:230,4,present,1/1,absent,0/1
+warning,Some yi/vi values are NA.,rma.glmm.r:526 rma.mh.r:250 rma.mh.r:454 rma.peto.r:237,4,present,1/1,present,1/1
+stop,Missing yi/vi values.,rma.glmm.r:534 rma.mh.r:258 rma.mh.r:462 rma.peto.r:245,4,present,1/1,present,1/1
+warning,Must either include an intercept and/or moderators in the model. Coerced an intercept into the model.,rma.glmm.r:543 rma.mv.r:1323 rma.uni.r:1201,3,present,1/1,present,1/1
+warning,Cannot fit model with an empty model matrix. Coerced an intercept into the model.,rma.glmm.r:548 rma.mv.r:1328 rma.uni.r:1206,3,present,1/1,present,1/1
+warning,Redundant predictors dropped from the model.,rma.glmm.r:570 rma.mv.r:1352 rma.uni.r:1231,3,present,1/1,present,1/1
+stop,Number of parameters to be estimated is larger than the number of observations.,rma.glmm.r:622 rma.glmm.r:624 rma.uni.r:1269 rma.uni.r:1273 rma.uni.r:1276,5,present,1/1,present,1/1
+stop,Unknown dnchgcalc method specified.,rma.glmm.r:671,1,present,1/1,present,1/1
+stop,Cannot use 'clogit' or 'clogistic' with method='ML'.,rma.glmm.r:674,1,present,1/1,present,1/1
+warning,Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.,rma.glmm.r:677,1,present,1/1,present,1/1
+stop,Please install the '…' package to fit this model.,rma.glmm.r:833 rma.glmm.r:839 rma.glmm.r:871,3,present,2/2,present,2/2
+stop,Please install the 'minqa' package to fit this model.,rma.glmm.r:846,1,absent,0/1,absent,0/1
+stop,Please install the 'BiasedUrn' package to fit this model.,rma.glmm.r:874,1,absent,0/1,absent,0/1
+stop,Please install the 'survival' package to fit this model.,rma.glmm.r:880,1,absent,0/1,absent,0/1
+stop,Please install the 'Epi' package to fit this model.,rma.glmm.r:889,1,present,1/1,present,1/1
+stop,Model matrix not of full rank. Cannot fit model.,rma.glmm.r:897 rma.mv.r:1374 rma.uni.r:1400,3,present,1/1,present,1/1
+message,Fitting the FE model ...,rma.glmm.r:1001 rma.glmm.r:1166 rma.glmm.r:1465 rma.glmm.r:1625 rma.glmm.r:2312,5,absent,0/1,absent,0/1
+stop,Cannot fit FE model…. (set 'verbose=TRUE' to obtain further details).,rma.glmm.r:1010 rma.glmm.r:1195 rma.glmm.r:1470 rma.glmm.r:1758 rma.glmm.r:2015 rma.glmm.r:2317,6,present,2/2,present,2/2
+message,Fitting the saturated model ...,rma.glmm.r:1026 rma.glmm.r:1211 rma.glmm.r:1486 rma.glmm.r:1823 rma.glmm.r:2025 rma.glmm.r:2334,6,absent,0/1,absent,0/1
+warning,Cannot fit saturated model…. (set 'verbose=TRUE' to obtain further details).,rma.glmm.r:1037 rma.glmm.r:1252 rma.glmm.r:1497 rma.glmm.r:1854 rma.glmm.r:2349,5,present,2/2,present,2/2
+message,Fitting the ML model ...,rma.glmm.r:1063 rma.glmm.r:1292 rma.glmm.r:1528 rma.glmm.r:2082 rma.glmm.r:2377,5,absent,0/1,absent,0/1
+stop,Cannot fit ML model…. (set 'verbose=TRUE' to obtain further details).,rma.glmm.r:1092 rma.glmm.r:1345 rma.glmm.r:1552 rma.glmm.r:2106 rma.glmm.r:2406,5,present,2/2,partial,1/2
+stop,Control argument 'ncpus' must be >= 1.,rma.glmm.r:1703 rma.mv.r:2042 rma.uni.r:2275 selmodel.rma.uni.r:976,4,absent,0/1,absent,0/1
+stop,Specified cluster is not of class 'SOCKcluster'.,rma.glmm.r:1711 rma.mv.r:2050 rma.uni.r:2283 selmodel.rma.uni.r:984,4,absent,0/1,absent,0/1
+stop,Cannot fit FE model. Optimizer (…) did not achieve convergence (convergence = …).,rma.glmm.r:1763 rma.glmm.r:1766 rma.glmm.r:1775,3,partial,1/2,partial,1/2
+stop,Cannot fit FE model. Optimizer (…) did not achieve convergence (ierr = …).,rma.glmm.r:1769,1,absent,0/2,absent,0/2
+stop,Cannot fit FE model. Optimizer (…) did not achieve convergence (status = …).,rma.glmm.r:1772,1,absent,0/2,absent,0/2
+message,Computing the Hessian ...,rma.glmm.r:1793 rma.glmm.r:1908 rma.glmm.r:2141 rma.mv.r:2422 rma.uni.r:2448 selmodel.rma.uni.r:1132,6,present,1/1,absent,0/1
+warning,Cannot fit saturated model. Optimizer (…) did not achieve convergence (convergence = …).,rma.glmm.r:1862 rma.glmm.r:1868 rma.glmm.r:1886,3,partial,1/2,present,2/2
+warning,Cannot fit saturated model. Optimizer (…) did not achieve convergence (ierr = …).,rma.glmm.r:1874,1,absent,0/2,partial,1/2
+warning,Cannot fit saturated model. Optimizer (…) did not achieve convergence (status = …).,rma.glmm.r:1880,1,absent,0/2,partial,1/2
+warning,Cannot invert the Hessian for the saturated model.,rma.glmm.r:1959 rma.glmm.r:2489 rma.glmm.r:2494,3,present,1/1,present,1/1
+stop,Cannot use '…' optimizer when k=1.,rma.glmm.r:2011,1,partial,1/2,partial,1/2
+stop,Cannot fit saturated model…. (set 'verbose=TRUE' to obtain further details).,rma.glmm.r:2053,1,present,2/2,present,2/2
+stop,Cannot fit ML model. Optimizer (…) did not achieve convergence (convergence = …).,rma.glmm.r:2111 rma.glmm.r:2114 rma.glmm.r:2123,3,partial,1/2,partial,1/2
+stop,Cannot fit ML model. Optimizer (…) did not achieve convergence (ierr = …).,rma.glmm.r:2117,1,absent,0/2,absent,0/2
+stop,Cannot fit ML model. Optimizer (…) did not achieve convergence (status = …).,rma.glmm.r:2120,1,absent,0/2,absent,0/2
+stop,Cannot invert the Hessian for the …T0ML… model.,rma.glmm.r:2179 rma.glmm.r:2183,2,present,2/2,present,2/2
+warning,Choleski factorization of Hessian failed. Trying inversion via QR decomposition.,rma.glmm.r:2180 rma.glmm.r:2207,2,present,1/1,present,1/1
+stop,Cannot invert the Hessian for the ML model.,rma.glmm.r:2206 rma.glmm.r:2210,2,absent,0/1,absent,0/1
+stop,Cannot compute var-cov matrix of the fixed effects.,rma.glmm.r:2216,1,present,1/1,present,1/1
+warning,Standard errors of fixed effects appear to be unusually small. Treat results with caution.,rma.glmm.r:2240,1,present,1/1,present,1/1
+warning,Standard errors of fixed effects appear to be unusually large. Treat results with caution.,rma.glmm.r:2244,1,present,1/1,present,1/1
+message,Conducting the heterogeneity tests ...,rma.glmm.r:2476,1,absent,0/1,absent,0/1
+message,Conducting the tests of the fixed effects ...,rma.glmm.r:2549 rma.uni.r:2754 selmodel.rma.uni.r:1239,3,present,1/1,absent,0/1
+warning,Cannot invert the Hessian for the QM-test.,rma.glmm.r:2554,1,present,1/1,present,1/1
+message,Computing fit statistics and log-likelihood ...,rma.glmm.r:2624 rma.mh.r:726 rma.mv.r:2626 rma.peto.r:357 rma.uni.r:2901 selmodel.rma.uni.r:1382,6,present,1/1,absent,0/1
+message,Preparing the output ...,rma.glmm.r:2646 rma.mh.r:759 rma.peto.r:383 rma.uni.r:3078 selmodel.rma.uni.r:1402,5,present,1/1,present,1/1
+stop,"Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD.",rma.mh.r:15,1,present,1/1,present,1/1
+stop,Argument 'add' should specify one or two values (see 'help(rma.mh)').,rma.mh.r:21,1,absent,0/1,absent,0/1
+stop,Argument 'to' should specify one or two values (see 'help(rma.mh)').,rma.mh.r:27,1,absent,0/1,absent,0/1
+stop,Argument 'drop00' should specify one or two values (see 'help(rma.mh)').,rma.mh.r:33,1,absent,0/1,absent,0/1
+stop,"Must specify arguments ai, bi, ci, di (or ai, ci, n1i, n2i) for this measure.",rma.mh.r:124,1,absent,0/1,present,1/1
+stop,Missing values in tables.,rma.mh.r:226 rma.mh.r:430 rma.peto.r:213 to.long.r:693 to.long.r:783 to.long.r:873,25,present,1/1,present,1/1
+stop,"Must specify arguments x1i, x2i, t1i, t2i for this measure.",rma.mh.r:333,1,present,1/1,present,1/1
+message,Model fitting ...,rma.mh.r:520 rma.mv.r:2023 rma.peto.r:306 rma.uni.r:2644 selmodel.rma.uni.r:957,5,present,1/1,absent,0/1
+message,Heterogeneity testing ...,rma.mh.r:705 rma.peto.r:333,2,present,1/1,absent,0/1
+stop,Unknown 'Rscale' value specified.,rma.mv.r:150,1,present,1/1,present,1/1
+stop,"Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan', or 'gcd'.",rma.mv.r:181,1,present,1/1,present,1/1
+stop,Please install the 'sp' package to compute great-circle distances.,rma.mv.r:191,1,absent,0/1,absent,0/1
+stop,Argument 'verbose' must be a scalar (logical or numeric/integer).,rma.mv.r:221,1,absent,0/1,absent,0/1
+message,Extracting yi/V values ...,rma.mv.r:262,1,absent,0/1,absent,0/1
+stop,The object/variable specified for the 'yi' argument is a data frame with multiple columns.,rma.mv.r:309 rma.uni.r:289,2,absent,0/1,absent,0/1
+stop,The object/variable specified for the 'yi' argument is a matrix with multiple rows/columns.,rma.mv.r:319 rma.uni.r:299,2,present,1/1,absent,0/1
+stop,The object/variable specified for the 'yi' argument is an array.,rma.mv.r:326 rma.uni.r:306,2,present,1/1,absent,0/1
+stop,Must specify the 'V' argument.,rma.mv.r:356,1,present,1/1,present,1/1
+stop,Variable specified for 'V' argument cannot be found.,rma.mv.r:361,1,absent,0/1,absent,0/1
+stop,All list elements in 'V' must be square matrices.,rma.mv.r:372,1,present,1/1,absent,0/1
+stop,Length of 'yi' (…) and the length/dimensions of 'V' (…) are not the same.,rma.mv.r:426,1,present,3/3,present,3/3
+stop,The object/variable specified for the 'V' argument is not numeric.,rma.mv.r:436,1,absent,0/1,absent,0/1
+stop,'W' must be a square matrix.,rma.mv.r:473,1,absent,0/1,present,1/1
+stop,'W' must be a symmetric matrix.,rma.mv.r:476,1,present,1/1,present,1/1
+stop,Length of 'yi' (…) and length/dimensions of 'W' (…) are not the same.,rma.mv.r:481,1,present,3/3,present,3/3
+stop,The object/variable specified for the 'W' argument is not numeric.,rma.mv.r:489,1,absent,0/1,absent,0/1
+message,Creating model matrix ...,rma.mv.r:518,1,absent,0/1,absent,0/1
+stop,Number of rows in the model matrix (…) does not match the length of the outcome vector (…).,rma.mv.r:556 rma.uni.r:1014,2,present,2/2,present,2/2
+message,Processing 'random' argument ...,rma.mv.r:567,1,absent,0/1,absent,0/1
+stop,All elements of 'random' must be formulas.,rma.mv.r:577,1,absent,0/1,absent,0/1
+stop,All formulas in 'random' must contain a grouping variable after the | symbol.,rma.mv.r:584,1,present,1/1,present,1/1
+stop,Cannot use '$' notation in formulas in the 'random' argument (use the 'data' argument instead).,rma.mv.r:591,1,present,1/1,absent,0/1
+stop,Cannot use ':' notation in formulas in the 'random' argument (use 'interaction()' instead).,rma.mv.r:598,1,present,1/1,present,1/1
+stop,Cannot use '%in%' notation in formulas in the 'random' argument (use 'interaction()' instead).,rma.mv.r:605,1,present,1/1,absent,0/1
+stop,Only up to two '~ inner | outer' formulas allowed in the 'random' argument.,rma.mv.r:631,1,present,1/1,present,1/1
+stop,Cannot use '~ inner | outer1/outer2' type terms in the 'random' argument.,rma.mv.r:647,1,present,1/1,present,1/1
+stop,Length of the variables specified via the 'random' argument does not match the length of the data.,rma.mv.r:776,1,present,1/1,present,1/1
+warning,"Model does not contain an '~ inner | outer' term, so 'struct' argument is disregaded.",rma.mv.r:807,1,present,1/1,present,1/1
+warning,"The 'random' argument is disregaded when method=""…"".",rma.mv.r:812,1,present,1/1,present,1/1
+message,Generating/extracting study labels ...,rma.mv.r:825,1,absent,0/1,absent,0/1
+message,"Processing '…~ 1 | …, ' term(s) ...",rma.mv.r:929,1,absent,0/2,absent,0/2
+stop,No NAs allowed in variables specified in the 'random' argument.,rma.mv.r:943,1,present,1/1,present,1/1
+stop,Length of the 'sigma2' argument (…) does not match the actual number of variance components (…).,rma.mv.r:961,1,present,2/2,present,2/2
+stop,Specified value(s) of 'sigma2' must be non-negative.,rma.mv.r:966,1,present,1/1,present,1/1
+message,Processing 'R' argument ...,rma.mv.r:986,1,absent,0/1,absent,0/1
+stop,Argument 'R' must be a *named* list.,rma.mv.r:999,1,present,1/1,present,1/1
+stop,Elements of 'R' must be square matrices.,rma.mv.r:1032,1,present,1/1,present,1/1
+stop,Elements of 'R' must be symmetric matrices.,rma.mv.r:1034,1,present,1/1,present,1/1
+stop,Elements of 'R' must have dimension names.,rma.mv.r:1057,1,present,1/1,present,1/1
+stop,Each element of 'R' must have unique dimension names.,rma.mv.r:1074,1,absent,0/1,absent,0/1
+stop,No missing values allowed in matrices specified via 'R'.,rma.mv.r:1090,1,present,1/1,present,1/1
+stop,There are levels in '…' for which there are no matching rows/columns in the corresponding 'R' matrix.,rma.mv.r:1095,1,present,2/2,present,2/2
+warning,There are rows/columns in the 'R' matrix for '…' for which there are no data.,rma.mv.r:1100,1,present,2/2,present,2/2
+warning,"Argument 'R' specified, but list name(s) not in 'random'.",rma.mv.r:1106,1,present,1/1,present,1/1
+message,Handling NAs ...,rma.mv.r:1241 rma.uni.r:1139,2,present,1/1,absent,0/1
+warning,rowsrowwith NAs omitted from model fitting.,rma.mv.r:1268,1,present,3/3,present,3/3
+stop,Processing terminated since k <= 1.,rma.mv.r:1285,1,present,1/1,present,1/1
+warning,There are outcomes with non-positive sampling variances.,rma.mv.r:1292 rma.uni.r:1177,2,present,1/1,present,1/1
+warning,Negative sampling variances constrained to 0.,rma.mv.r:1298 rma.uni.r:1181,2,present,1/1,present,1/1
+warning,'V' appears to be not positive definite.,rma.mv.r:1309,1,present,1/1,present,1/1
+warning,Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results.,rma.mv.r:1318 rma.uni.r:1409,2,present,1/1,present,1/1
+stop,Error in check for redundant predictors.,rma.mv.r:1348,1,absent,0/1,absent,0/1
+stop,Length of the 'beta' argument (…) does not match the actual number of fixed effects (…).,rma.mv.r:1407,1,absent,0/2,absent,0/2
+stop,Cannot use custom weights when 'optbeta=TRUE'.,rma.mv.r:1416 rma.uni.r:945,2,absent,0/1,absent,0/1
+warning,Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.,rma.mv.r:1445,1,present,1/1,present,1/1
+stop,"Cannot use Rscale=""cor"" or Rscale=""cor0"" with non-positive values on the diagonal of an 'R' matrix.",rma.mv.r:1494,1,present,1/1,present,1/1
+warning,Some values are larger than +-1 in an 'R' matrix after cov2cor() (see 'Rscale' argument).,rma.mv.r:1497,1,present,1/1,present,1/1
+message,Extracting/computing initial values ...,rma.mv.r:1634,1,absent,0/1,absent,0/1
+stop,Restarting for a different model than the initial one.,rma.mv.r:1736,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'sigma2.init'.,rma.mv.r:1749,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'tau2.init'.,rma.mv.r:1751,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'rho.init'.,rma.mv.r:1753,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'gamma2.init'.,rma.mv.r:1755,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'phi.init'.,rma.mv.r:1757,1,absent,0/1,absent,0/1
+stop,Value(s) of 'sigma2.init' must be > 0.,rma.mv.r:1770,1,present,1/1,present,1/1
+stop,Value(s) of 'tau2.init' must be > 0.,rma.mv.r:1773,1,absent,0/1,absent,0/1
+stop,"Value(s) of 'rho.init' must be in (0,1).",rma.mv.r:1775,1,absent,0/1,absent,0/1
+stop,Value(s) of 'rho.init' must be > 0.,rma.mv.r:1777,1,absent,0/1,absent,0/1
+stop,Value(s) of 'rho.init' must be in >= 0.,rma.mv.r:1779,1,absent,0/1,absent,0/1
+stop,"Value(s) of 'rho.init' must be in (-1,1).",rma.mv.r:1781,1,absent,0/1,absent,0/1
+stop,Value(s) of 'gamma2.init' must be > 0.,rma.mv.r:1784,1,absent,0/1,absent,0/1
+stop,"Value(s) of 'phi.init' must be in (0,1).",rma.mv.r:1786,1,absent,0/1,absent,0/1
+stop,Value(s) of 'phi.init' must be > 0.,rma.mv.r:1788,1,absent,0/1,absent,0/1
+stop,Value(s) of 'phi.init' must be in >= 0.,rma.mv.r:1790,1,absent,0/1,absent,0/1
+stop,"Value(s) of 'phi.init' must be in (-1,1).",rma.mv.r:1792,1,absent,0/1,absent,0/1
+stop,Cannot take Choleski decomposition of initial 'G' matrix.,rma.mv.r:1838,1,present,1/1,absent,0/1
+stop,Cannot take Choleski decomposition of initial 'H' matrix.,rma.mv.r:1861,1,absent,0/1,absent,0/1
+stop,Please install the '…' package to compute the Hessian.,rma.mv.r:1904 rma.uni.r:1362 selmodel.rma.uni.r:392,3,partial,1/2,partial,1/2
+stop,Length of the 'sigma2.init' argument (…) does not match the actual number of variance components (…).,rma.mv.r:1924,1,partial,1/2,partial,1/2
+stop,Length of the 'tau2.init' argument (…) does not match the actual number of variance components (…).,rma.mv.r:1931,1,partial,1/2,partial,1/2
+stop,Length of the 'rho.init' argument (…) does not match the actual number of correlations (…).,rma.mv.r:1938,1,partial,1/2,partial,1/2
+stop,Length of the 'gamma2.init' argument (…) does not match the actual number of variance components (…).,rma.mv.r:1945,1,partial,1/2,partial,1/2
+stop,Length of the 'phi.init' argument (…) does not match the actual number of correlations (…).,rma.mv.r:1952,1,partial,1/2,partial,1/2
+mstyle$verbose,Variance Components in Model:,rma.mv.r:1987,1,absent,0/1,absent,0/1
+mstyle$verbose,none,rma.mv.r:1989,1,present,1/1,present,1/1
+message,Computing var-cov matrix ...,rma.mv.r:2171,1,absent,0/1,absent,0/1
+warning,Error when trying to compute the Hessian.,rma.mv.r:2212 rma.mv.r:2518 rma.uni.r:2502 selmodel.rma.uni.r:1204,4,present,1/1,present,1/1
+warning,Error when trying to invert the Hessian.,rma.mv.r:2237 rma.mv.r:2608 rma.uni.r:2521 selmodel.rma.uni.r:1218,4,present,1/1,present,1/1
+message,Conducting tests of the fixed effects ...,rma.mv.r:2305,1,absent,0/1,absent,0/1
+warning,Use of the Knapp and Hartung method for 'rma.mv()' models is experimental. Note: This warning is only issued once per session (ignore at your peril).,rma.mv.r:2322,1,absent,0/1,absent,0/1
+stop,Failure when trying to compute adjustment factor for Knapp and Hartung method.,rma.mv.r:2327,1,absent,0/1,absent,0/1
+message,Conducting heterogeneity test ...,rma.mv.r:2391,1,absent,0/1,absent,0/1
+warning,Cannot use cvvc='varcov' when one or more components are fixed. Setting cvvc='varcor'.,rma.mv.r:2425,1,present,1/1,present,1/1
+warning,Cannot use cvvc='varcov' for the specified structure(s). Setting cvvc='varcor'.,rma.mv.r:2430,1,present,1/1,present,1/1
+message,Preparing output ...,rma.mv.r:2699,1,absent,0/1,absent,0/1
+stop,Argument 'add' should specify one or two values (see 'help(rma.peto)').,rma.peto.r:18,1,absent,0/1,absent,0/1
+stop,Argument 'to' should specify one or two values (see 'help(rma.peto)').,rma.peto.r:24,1,absent,0/1,absent,0/1
+stop,Argument 'drop00' should specify one or two values (see 'help(rma.peto)').,rma.peto.r:30,1,absent,0/1,absent,0/1
+stop,"Must specify arguments ai, bi, ci, di (or ai, ci, n1i, n2i).",rma.peto.r:111,1,absent,0/1,present,1/1
+stop,One of the two outcomes never occurred in any of the tables. Peto's method cannot be used.,rma.peto.r:316,1,present,1/1,present,1/1
+stop,Argument 'tau2' must be a scalar.,rma.uni.r:59,1,present,1/1,present,1/1
+warning,Argument 'optbeta' only relevant for location-scale models and hence ignored.,rma.uni.r:119,1,present,1/1,absent,0/1
+stop,Must use 'weighted=TRUE' when 'optbeta=TRUE'.,rma.uni.r:124,1,absent,0/1,absent,0/1
+warning,Argument 'att' only relevant for location-scale models and hence ignored.,rma.uni.r:131,1,present,1/1,present,1/1
+stop,Cannot use identity link when allowing for residual heteroscedasticity.,rma.uni.r:161,1,absent,0/1,absent,0/1
+warning,Argument 'randhet' only relevant for location-scale models and hence ignored.,rma.uni.r:171,1,absent,0/1,absent,0/1
+message,Extracting/computing the yi/vi values ...,rma.uni.r:182,1,present,1/1,present,1/1
+stop,Cannot find variable '…' in the object.,rma.uni.r:271 rma.uni.r:273,2,partial,1/2,partial,1/2
+warning,Using only the diagonal elements from the 'vi' argument as the sampling variances.,rma.uni.r:369,1,present,1/1,present,1/1
+stop,The object/variable specified for the 'vi' argument is a matrix with multiple rows/columns.,rma.uni.r:372,1,present,1/1,present,1/1
+stop,The object/variable specified for the 'vi' argument is an array.,rma.uni.r:380,1,absent,0/1,absent,0/1
+stop,Specify the desired outcome measure via the 'measure' argument.,rma.uni.r:923,1,absent,0/1,present,1/1
+message,Extracting custom weights ...,rma.uni.r:940,1,present,1/1,absent,0/1
+stop,Length of 'yi' and 'weights' are not the same.,rma.uni.r:954,1,present,1/1,present,1/1
+stop,Negative weights are not allowed.,rma.uni.r:964,1,present,1/1,present,1/1
+stop,Infinite weights are not allowed.,rma.uni.r:967,1,present,1/1,present,1/1
+stop,Scale model matrix contains character variables.,rma.uni.r:1039,1,absent,0/1,absent,0/1
+stop,Number of rows in the model matrix specified via the 'scale' argument (…) does not match the length of the outcome vector (…).,rma.uni.r:1042,1,present,2/2,present,2/2
+warning,"Setting argument test=""z"" since k=1.",rma.uni.r:1194,1,present,1/1,present,1/1
+warning,Value of 'tau2.min' constrained to -min(vi) = …est….,rma.uni.r:1385,1,present,2/2,present,2/2
+message,Estimating the tau^2 value ...,rma.uni.r:1442,1,present,1/1,present,1/1
+stop,estimator cannot be used when there are non-positive sampling variances in the data.,rma.uni.r:1470 rma.uni.r:1728,2,present,1/1,present,1/1
+stop,DL estimator cannot be used when there are non-positive sampling variances in the data.,rma.uni.r:1504,1,present,1/1,present,1/1
+mstyle$verbose,Iteration…-…f…tau^2 =…var…,rma.uni.r:1529 rma.uni.r:1690 rma.uni.r:1798 rma.uni.r:1915,4,present,3/3,present,3/3
+stop,Division by zero when computing the inverse variance weights.,rma.uni.r:1537 rma.uni.r:1806 rma.uni.r:1869 rma.uni.r:1893 rma.uni.r:2664 rma.uni.r:2735,6,present,1/1,present,1/1
+stop,Iterative DL estimator did not converge.,rma.uni.r:1558,1,present,1/1,present,1/1
+warning,Iterative DL estimator did not converge.,rma.uni.r:1561,1,present,1/1,present,1/1
+stop,Must specify the 'weights' argument when method='GENQ'.,rma.uni.r:1575,1,present,1/1,present,1/1
+stop,Must specify the 'weights' argument when method='GENQM'.,rma.uni.r:1594,1,present,1/1,present,1/1
+stop,Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'.,rma.uni.r:1622 rma.uni.r:1749,2,present,1/1,present,1/1
+warning,Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'.,rma.uni.r:1625 rma.uni.r:1752,2,present,1/1,present,1/1
+stop,Error in iterative search for tau^2 using uniroot().,rma.uni.r:1635 rma.uni.r:1762,2,present,1/1,present,1/1
+warning,Error in iterative search for tau^2 using uniroot().,rma.uni.r:1638 rma.uni.r:1765,2,present,1/1,present,1/1
+stop,Iterative SJ estimator did not converge.,rma.uni.r:1714,1,present,1/1,present,1/1
+warning,Iterative SJ estimator did not converge.,rma.uni.r:1717,1,present,1/1,present,1/1
+stop,Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies.,rma.uni.r:1843,1,present,1/1,present,1/1
+warning,Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies.,rma.uni.r:1846,1,present,1/1,present,1/1
+warning,Fisher scoring algorithm may have gotten stuck at a local maximum. Setting tau^2 = 0. Check the profile likelihood plot with profile().,rma.uni.r:1880,1,present,1/1,present,1/1
+mstyle$verbose,Fisher scoring algorithm converged after…iterations.,rma.uni.r:1916,1,present,2/2,present,2/2
+stop,Location-scale models can only be fitted with ML or REML estimation.,rma.uni.r:1967,1,present,1/1,present,1/1
+warning,Argument 'tau2' ignored for location-scale models.,rma.uni.r:1972,1,present,1/1,present,1/1
+warning,"Can only use optimizers 'constrOptim', 'solnp', 'nloptr', 'constrOptim.nl', or 'auglag' when link='identity' (resetting to '…').",rma.uni.r:2008,1,absent,0/1,absent,0/1
+stop,Cannot use '…' optimizer when using a log link.,rma.uni.r:2014,1,partial,1/2,partial,1/2
+warning,Redundant predictors dropped from the scale model.,rma.uni.r:2027,1,present,1/1,present,1/1
+stop,Model matrix for scale part of the model not of full rank. Cannot fit model.,rma.uni.r:2050,1,present,1/1,present,1/1
+stop,Infinite values in 'alpha' argument not allowed.,rma.uni.r:2067,1,present,1/1,present,1/1
+stop,Length of the 'alpha' argument (…) does not match the actual number of parameters (…).,rma.uni.r:2070,1,present,2/2,present,2/2
+stop,Length of the 'beta' argument (…) does not match the actual number of parameters (…).,rma.uni.r:2082,1,partial,1/2,partial,1/2
+stop,Length of the 'omega2' argument must be 1.,rma.uni.r:2102,1,absent,0/1,absent,0/1
+stop,Unable to rescale starting values for the scale parameters.,rma.uni.r:2117,1,absent,0/1,absent,0/1
+message,Extracting/computing the initial values ...,rma.uni.r:2134,1,present,1/1,absent,0/1
+stop,Unable to find suitable starting values for the scale parameters.,rma.uni.r:2160,1,absent,0/1,absent,0/1
+stop,Unable to rescale the starting values for the scale parameters.,rma.uni.r:2170,1,absent,0/1,absent,0/1
+stop,Starting values for the scale parameters lead to one or more negative tau^2 values.,rma.uni.r:2175,1,absent,0/1,absent,0/1
+stop,Length of the 'alpha.init' argument (…) does not match the actual number of parameters (…).,rma.uni.r:2183,1,present,2/2,present,2/2
+stop,No missing values allowed in 'alpha.init'.,rma.uni.r:2186,1,present,1/1,present,1/1
+stop,Length of the 'beta.init' argument (…) does not match the actual number of parameters (…).,rma.uni.r:2199 selmodel.rma.uni.r:355,2,present,2/2,present,2/2
+stop,No missing values allowed in 'beta.init'.,rma.uni.r:2202,1,absent,0/1,absent,0/1
+stop,Argument 'omega2.init' should specify a single value.,rma.uni.r:2219,1,absent,0/1,absent,0/1
+stop,No missing value allowed in 'omega2.init'.,rma.uni.r:2221,1,absent,0/1,absent,0/1
+stop,Value of 'omega2.init' must be > 0.,rma.uni.r:2223,1,absent,0/1,absent,0/1
+stop,Length of the 'alpha.min' argument (…) does not match the actual number of parameters (…).,rma.uni.r:2234,1,present,2/2,present,2/2
+stop,Length of the 'alpha.max' argument (…) does not match the actual number of parameters (…).,rma.uni.r:2237,1,present,2/2,present,2/2
+stop,Constraints on the scale coefficients must be placed on both the lower and upper bound.,rma.uni.r:2240,1,present,1/1,present,1/1
+stop,Cannot use constraints on scale coefficients when using an identity link.,rma.uni.r:2246,1,absent,0/1,absent,0/1
+message,Estimating the scale parameters ...,rma.uni.r:2256,1,present,1/1,absent,0/1
+warning,One or more 'alpha' estimates are (almost) equal to their lower or upper bound. Treat results with caution (or consider adjusting 'alpha.min' and/or 'alpha.max').,rma.uni.r:2553,1,present,1/1,present,1/1
+message,Conducting the heterogeneity test ...,rma.uni.r:2834 selmodel.rma.uni.r:1326,2,present,1/1,absent,0/1
+warning,"Cannot compute …QQE-test, I^2, or H^2 when there are non-positive sampling variances in the data.",rma.uni.r:2890,1,present,2/2,present,2/2
+message,Computing R^2 ...,rma.uni.r:2947,1,present,1/1,absent,0/1
+stop,Information needed for the method is not available in the model object.,robust.rma.mv.r:8 robust.rma.uni.r:8,2,present,1/1,present,1/1
+stop,Length of the variable specified via 'cluster' (…) does not correspond to the size of the original dataset (…).,robust.rma.mv.r:37 robust.rma.uni.r:37,2,present,2/2,present,2/2
+stop,Number of clusters (…) must be larger than the number of fixed effects (…).,robust.rma.mv.r:61 robust.rma.uni.r:61,2,present,2/2,present,2/2
+stop,Please install the 'clubSandwich' package to make use of its methods.,robust.rma.mv.r:68 robust.rma.uni.r:68,2,absent,0/1,absent,0/1
+warning,Cannot use 'saddlepoint' for conf_test() - using 'Satterthwaite' instead.,robust.rma.mv.r:80 robust.rma.uni.r:80,2,present,1/1,present,1/1
+stop,Could not obtain the cluster-robust variance-covariance matrix (use verbose=TRUE for more details).,robust.rma.mv.r:93 robust.rma.uni.r:93,2,present,1/1,present,1/1
+stop,Could not obtain the cluster-robust tests (use verbose=TRUE for more details).,robust.rma.mv.r:103 robust.rma.uni.r:103,2,present,1/1,absent,0/1
+stop,Could not obtain the cluster-robust confidence intervals (use verbose=TRUE for more details).,robust.rma.mv.r:108 robust.rma.uni.r:108,2,present,1/1,absent,0/1
+warning,Could not obtain the cluster-robust omnibus Wald test (use verbose=TRUE for more details).,robust.rma.mv.r:119 robust.rma.uni.r:119,2,present,1/1,present,1/1
+stop,Cannot invert marginal var-cov matrix.,robust.rma.mv.r:174,1,present,1/1,present,1/1
+warning,Could not obtain the cluster-robust omnibus Wald test.,robust.rma.mv.r:254 robust.rma.uni.r:255,2,present,1/1,present,1/1
+stop,Extraction of conditional residuals not available for models with non-standard weights.,rstandard.rma.uni.r:21,1,present,1/1,present,1/1
+stop,Default method for extracting the standard errors does not work for such model objects.,se.r:9,1,present,1/1,present,1/1
+stop,Information needed to fit the selection model is not available in the model object.,selmodel.rma.uni.r:11,1,present,1/1,absent,0/1
+stop,Cannot fit selection model when one or more sampling variances are non-positive.,selmodel.rma.uni.r:24,1,present,1/1,present,1/1
+stop,Cannot fit selection model for unweighted models or models with custom weights.,selmodel.rma.uni.r:27,1,present,1/1,present,1/1
+stop,Must choose a specific selection model via the 'type' argument (see 'help(selmodel)' for options).,selmodel.rma.uni.r:30,1,present,1/1,present,1/1
+stop,Unknown 'type' specified (see 'help(selmodel)' for options).,selmodel.rma.uni.r:37,1,present,1/1,present,1/1
+stop,Cannot use alternative='two-sided' with this type of selection model.,selmodel.rma.uni.r:40,1,present,1/1,present,1/1
+warning,Argument 'decreasing' ignored (not applicable to this type of selection model).,selmodel.rma.uni.r:45,1,present,1/1,present,1/1
+stop,Could not refit input model using method='ML'.,selmodel.rma.uni.r:63,1,present,1/1,present,1/1
+stop,No sample size information stored in model object (or sample size information stored in model object contains NAs).,selmodel.rma.uni.r:123,1,present,1/1,present,1/1
+stop,Length of the 'pval' argument (…) does not correspond to the size of the original dataset (…).,selmodel.rma.uni.r:161,1,present,2/2,present,2/2
+stop,No missing values in 'pval' argument allowed.,selmodel.rma.uni.r:167,1,present,1/1,present,1/1
+stop,One or more 'pval' values are <= 0 or > 1.,selmodel.rma.uni.r:169,1,present,1/1,present,1/1
+stop,Value(s) specified for 'steps' argument must be between 0 and 1.,selmodel.rma.uni.r:188,1,present,1/1,present,1/1
+stop,Lowest 'steps' value must be > 0.,selmodel.rma.uni.r:194,1,present,1/1,present,1/1
+warning,Cannot use 'verbose > 2' for this type of selection model (setting verbose=2).,selmodel.rma.uni.r:211,1,absent,0/1,absent,0/1
+warning,"Can only use optimizers 'solnp', 'nloptr', 'constrOptim.nl', or 'auglag' when type='stepcon' (resetting to '…').",selmodel.rma.uni.r:328,1,absent,0/1,absent,0/1
+warning,Cannot use 'constrOptim.nl' optimizer to fit this model (resetting to '…').,selmodel.rma.uni.r:335,1,absent,0/1,absent,0/1
+stop,Unable to rescale starting values for the fixed effects.,selmodel.rma.uni.r:362,1,absent,0/1,absent,0/1
+stop,Value of 'tau2.max' must be > tau^2 value.,selmodel.rma.uni.r:371,1,present,1/1,present,1/1
+stop,Argument 'tau2.init' should specify a single value.,selmodel.rma.uni.r:379,1,present,1/1,present,1/1
+stop,Value of 'tau2.init' must be > 0.,selmodel.rma.uni.r:381,1,present,1/1,present,1/1
+stop,Value of 'tau2.init' must be < 'tau2.max'.,selmodel.rma.uni.r:383,1,present,1/1,present,1/1
+stop,The 'steps' argument for this type of selection model should be of length 2.,selmodel.rma.uni.r:422,1,present,1/1,present,1/1
+warning,Argument 'prec' ignored (not applicable to this type of selection model).,selmodel.rma.uni.r:428 selmodel.rma.uni.r:619 selmodel.rma.uni.r:670 selmodel.rma.uni.r:700 selmodel.rma.uni.r:738,5,present,1/1,present,1/1
+stop,Can only specify a single value for the 'steps' argument for this type of selection model.,selmodel.rma.uni.r:453 selmodel.rma.uni.r:500 selmodel.rma.uni.r:546 selmodel.rma.uni.r:574 selmodel.rma.uni.r:697,5,present,1/1,present,1/1
+stop,Must specify the 'steps' argument for this type of selection model.,selmodel.rma.uni.r:615 selmodel.rma.uni.r:667,2,present,1/1,present,1/1
+warning,Adding a precision measure to this selection model is undocumented and experimental.,selmodel.rma.uni.r:622,1,present,1/1,present,1/1
+stop,Cannot use 'htransf=TRUE' for this type of selection model.,selmodel.rma.uni.r:632,1,present,1/1,present,1/1
+warning,Argument 'steps' ignored (not applicable to this type of selection model).,selmodel.rma.uni.r:732,1,present,1/1,present,1/1
+stop,Argument 'delta' should be of length … for this type of selection model.,selmodel.rma.uni.r:776,1,partial,1/2,partial,1/2
+stop,Value of 'delta[…]' must be > … for this type of selection model.,selmodel.rma.uni.r:779,1,partial,2/3,partial,2/3
+stop,Value of 'delta[…]' must be >= … for this type of selection model.,selmodel.rma.uni.r:781,1,partial,2/3,partial,2/3
+stop,Value of 'delta[…]' must be < … for this type of selection model.,selmodel.rma.uni.r:785,1,partial,2/3,partial,2/3
+stop,Value of 'delta[…]' must be <= … for this type of selection model.,selmodel.rma.uni.r:787,1,partial,2/3,partial,2/3
+stop,Argument 'delta.min' should be of length … for this type of selection model.,selmodel.rma.uni.r:807,1,partial,1/2,partial,1/2
+stop,No missing values allowed in 'delta.min'.,selmodel.rma.uni.r:809,1,present,1/1,present,1/1
+stop,Value of 'delta.min[…]' must be > … for this type of selection model.,selmodel.rma.uni.r:812,1,partial,2/3,partial,2/3
+stop,Value of 'delta.min[…]' must be >= … for this type of selection model.,selmodel.rma.uni.r:814,1,partial,2/3,partial,2/3
+stop,Value of 'delta.min[…]' must be < … for this type of selection model.,selmodel.rma.uni.r:818,1,partial,2/3,partial,2/3
+stop,Value of 'delta.min[…]' must be <= … for this type of selection model.,selmodel.rma.uni.r:820,1,partial,2/3,partial,2/3
+stop,Argument 'delta.max' should be of length … for this type of selection model.,selmodel.rma.uni.r:830,1,partial,1/2,partial,1/2
+stop,No missing values allowed in 'delta.max'.,selmodel.rma.uni.r:832,1,present,1/1,present,1/1
+stop,Value of 'delta.max[…]' must be > … for this type of selection model.,selmodel.rma.uni.r:835,1,partial,2/3,partial,2/3
+stop,Value of 'delta.max[…]' must be >= … for this type of selection model.,selmodel.rma.uni.r:837,1,partial,2/3,partial,2/3
+stop,Value of 'delta.max[…]' must be < … for this type of selection model.,selmodel.rma.uni.r:841,1,partial,2/3,partial,2/3
+stop,Value of 'delta.max[…]' must be <= … for this type of selection model.,selmodel.rma.uni.r:843,1,partial,2/3,partial,2/3
+stop,Value(s) of 'delta.max' must be >= value(s) of 'delta.min'.,selmodel.rma.uni.r:847,1,present,1/1,present,1/1
+stop,Argument 'delta.init' should be of length … for this type of selection model.,selmodel.rma.uni.r:856,1,partial,1/2,partial,1/2
+stop,No missing values allowed in 'delta.init'.,selmodel.rma.uni.r:858,1,present,1/1,present,1/1
+stop,Value of 'delta.init[…]' must be > … for this type of selection model.,selmodel.rma.uni.r:861,1,partial,2/3,partial,2/3
+stop,Value of 'delta.init[…]' must be >= … for this type of selection model.,selmodel.rma.uni.r:863,1,partial,2/3,partial,2/3
+stop,Value of 'delta.init[…]' must be < … for this type of selection model.,selmodel.rma.uni.r:867,1,partial,2/3,partial,2/3
+stop,Value of 'delta.init[…]' must be <= … for this type of selection model.,selmodel.rma.uni.r:869,1,partial,2/3,partial,2/3
+stop,Number of studies (k_subset=…) is too small to fit the selection model.,selmodel.rma.uni.r:918,1,partial,1/2,partial,1/2
+stop,Number of studies (k=…) is too small to fit the selection model.,selmodel.rma.uni.r:921,1,partial,1/2,partial,1/2
+warning,One or more intervals do not contain any observed p-values.,selmodel.rma.uni.r:940,1,present,1/1,present,1/1
+warning,One of the intervals does not contain any observed p-values.,selmodel.rma.uni.r:942,1,present,1/1,present,1/1
+stop,Error during the optimization. Use verbose=TRUE and see help(selmodel) for more details on the optimization routines.,selmodel.rma.uni.r:1086,1,present,1/1,present,1/1
+warning,One or more 'delta' estimates are (almost) equal to their lower or upper bound. Treat results with caution (or consider adjusting 'delta.min' and/or 'delta.max').,selmodel.rma.uni.r:1094,1,present,1/1,present,1/1
+message,Conducting the LRT for the selection model parameter(s) ...,selmodel.rma.uni.r:1370,1,absent,0/1,absent,0/1
+stop,Information needed to simulate values is not available in the model object.,simulate.rma.r:8,1,present,1/1,present,1/1
+stop,Argument 'nsim' must be >= 1.,simulate.rma.r:30,1,present,1/1,present,1/1
+stop,Argument 'out.names' must be of length 5.,summary.escalc.r:15,1,present,1/1,present,1/1
+warning,"Argument 'out.names' does not contain syntactically valid variable names. Variable names adjusted to: out.names = c('…','…','…','…','…').",summary.escalc.r:19,1,present,1/1,present,1/1
+stop,Argument 'alpha' must specify a single value.,tes.r:119,1,present,1/1,absent,0/1
+stop,Argument 'tes.alpha' must specify a single value.,tes.r:122,1,present,1/1,absent,0/1
+stop,Value of 'alpha' needs to be > 0 and < 1.,tes.r:125,1,present,1/1,present,1/1
+stop,Value of 'tes.alpha' needs to be > 0 and < 1.,tes.r:128,1,present,1/1,present,1/1
+stop,Argument 'H0' must specify a single value.,tes.r:154,1,present,1/1,present,1/1
+stop,Length of 'theta' and 'yi' are not the same.,tes.r:177,1,present,1/1,present,1/1
+stop,Stopped because k = 0.,tes.r:219,1,present,1/1,present,1/1
+stop,"Number of combinations too large to do an exact test (use test=""chi2"" or test=""binomial"" instead).",tes.r:338,1,absent,0/1,absent,0/1
+stop,Function not available for this outcome measure.,to.long.r:33 to.table.r:33,2,present,1/1,present,1/1
+stop,"Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e., ri, ni).",to.long.r:334 to.table.r:306,2,absent,0/1,present,1/1
+warning,tablestablewith NAs omitted.,to.long.r:689 to.long.r:779 to.long.r:869 to.long.r:959 to.long.r:1020 to.long.r:1078,22,present,3/3,present,3/3
+stop,Variable names not of length 4.,to.long.r:720 to.long.r:745 to.long.r:810 to.long.r:835 to.long.r:900 to.long.r:925,9,absent,0/1,absent,0/1
+stop,Variable names not of length 5.,to.long.r:1048,1,absent,0/1,absent,0/1
+stop,Variable names not of length 3.,to.long.r:1104 to.long.r:1163 to.long.r:1186 to.long.r:1243,4,absent,0/1,absent,0/1
+stop,Variable names not of length 7.,to.long.r:1370,1,absent,0/1,absent,0/1
+stop,Variable names not of length 6.,to.long.r:1393,1,absent,0/1,absent,0/1
+stop,Group names not of length 2.,to.table.r:677 to.table.r:851 to.table.r:911,3,absent,0/1,present,1/1
+stop,Outcome names not of length 2.,to.table.r:684 to.table.r:742 to.table.r:858 to.table.r:974 to.table.r:1030 to.table.r:1086,6,absent,0/1,absent,0/1
+stop,Time names not of length 2.,to.table.r:735,1,absent,0/1,absent,0/1
+stop,Time1 names not of length 2.,to.table.r:793,1,absent,0/1,absent,0/1
+stop,Time2 names not of length 2.,to.table.r:800,1,absent,0/1,absent,0/1
+stop,Outcome names not of length 3.,to.table.r:918 to.table.r:1143 to.table.r:1287,3,absent,0/1,absent,0/1
+stop,Group names not of length 1.,to.table.r:967 to.table.r:1023 to.table.r:1079 to.table.r:1136 to.table.r:1201 to.table.r:1280,6,absent,0/1,present,1/1
+stop,Outcome names not of length 6.,to.table.r:1209,1,absent,0/1,absent,0/1
+stop,Outcome names not of length 5.,to.table.r:1216,1,absent,0/1,absent,0/1
+stop,Argument 'var.names' must of length 3.,to.wide.r:23,1,present,1/1,present,1/1
+stop,Argument 'var.names' must of vector with character strings.,to.wide.r:26,1,present,1/1,present,1/1
+stop,Argument 'study' must be specified.,to.wide.r:38,1,absent,0/1,absent,0/1
+stop,Argument 'study' must of length 1.,to.wide.r:41,1,absent,0/1,absent,0/1
+stop,Argument 'study' must either be a character string or a scalar.,to.wide.r:44,1,absent,0/1,absent,0/1
+stop,Could not find or uniquely identify variable specified via the 'study' argument.,to.wide.r:51,1,absent,0/1,absent,0/1
+stop,Specified position of 'study' variable does not exist in the data frame.,to.wide.r:58,1,absent,0/1,absent,0/1
+stop,Variable specified via 'study' argument should not contain missing values.,to.wide.r:69,1,present,1/1,present,1/1
+stop,Argument 'grp' must be specified.,to.wide.r:76,1,absent,0/1,absent,0/1
+stop,Argument 'grp' must of length 1.,to.wide.r:79,1,absent,0/1,absent,0/1
+stop,Argument 'grp' must either be a character string or a scalar.,to.wide.r:82,1,absent,0/1,absent,0/1
+stop,Could not find or uniquely identify variable specified via the 'grp' argument.,to.wide.r:89,1,absent,0/1,absent,0/1
+stop,Specified position of 'grp' variable does not exist in the data frame.,to.wide.r:96,1,absent,0/1,absent,0/1
+stop,Variable specified via 'grp' argument should not contain missing values.,to.wide.r:107,1,present,1/1,present,1/1
+stop,Argument 'ref' must be of length one.,to.wide.r:127,1,present,1/1,present,1/1
+stop,Could not find or uniquely identify reference group specified via the 'ref' argument.,to.wide.r:132,1,present,1/1,present,1/1
+stop,Argument 'grpvars' must either be a string or numeric vector.,to.wide.r:151,1,present,1/1,present,1/1
+stop,Could not find or uniquely identify variable(s) specified via the 'grpvars' argument.,to.wide.r:158,1,present,1/1,present,1/1
+stop,Specified positions of 'grpvars' variables do not exist in the data frame.,to.wide.r:165,1,present,1/1,present,1/1
+stop,Length of the 'targs' argument must be <= 3.,transf.r:6,1,present,1/1,present,1/1
+stop,Elements of the 'targs' arguments must be scalars.,transf.r:19,1,present,1/1,present,1/1
+stop,Must specify a 'tau2' value via the 'targs' argument.,transf.r:22 transf.r:82 transf.r:188 transf.r:254 transf.r:357 transf.r:440,8,present,1/1,present,1/1
+stop,Value of 'tau2' must be >= 0 to use an integral transformation.,transf.r:26,1,present,1/1,present,1/1
+stop,Value of 'tau2' argument must be a scalar.,transf.r:91 transf.r:197 transf.r:263 transf.r:366 transf.r:449 transf.r:603,7,present,1/1,present,1/1
+stop,Value of 'tau2' must be >= 0 to use this transformation function.,transf.r:94 transf.r:200 transf.r:266 transf.r:369 transf.r:452 transf.r:606,7,present,1/1,present,1/1
+stop,Must specify the sample sizes via the 'targs' argument.,transf.r:493,1,present,1/1,present,1/1
+stop,Must specify a standard deviation value via the 'targs' argument.,transf.r:799,1,present,1/1,present,1/1
+stop,Specify a single standard deviation value via the 'targs' argument.,transf.r:806,1,present,1/1,present,1/1
+stop,Length of 'n1i' does not match the length of 'n2i'.,transf.r:815 transf.r:831 transf.r:875 transf.r:893,4,present,1/1,present,1/1
+stop,Length of 'n1i' and 'n2i' does not match the length of 'xi'.,transf.r:817,1,present,1/1,present,1/1
+stop,Lengths of 'n1i' and 'n2i' do not match the length of 'xi'.,transf.r:833 transf.r:877 transf.r:895,3,present,1/1,present,1/1
+stop,Length of 'xi' does not match the length of 'pi'.,transf.r:848 transf.r:861,2,present,1/1,present,1/1
+stop,One or more 'pi' values are < 0 or > 1.,transf.r:851 transf.r:864,2,present,1/1,present,1/1
+stop,One or more values specified via the 'n1i' or 'n2i' arguments are negative.,transf.r:882,1,present,1/1,present,1/1
+stop,Length of 'xi' does not match the length of 'pc'.,transf.r:905 transf.r:914,2,present,1/1,present,1/1
+stop,The control group risk 'pc' must be between 0 and 1.,transf.r:907 transf.r:916,2,present,1/1,present,1/1
+stop,Information needed for trim-and-fill method is not available in the model object.,trimfill.rma.uni.r:10,1,present,1/1,absent,0/1
+stop,Trim-and-fill method only applicable to models without moderators.,trimfill.rma.uni.r:13,1,present,1/1,present,1/1
+stop,Trim and fill algorithm did not converge.,trimfill.rma.uni.r:76,1,present,1/1,present,1/1
+mstyle$verbose,Iteration: …- missing = …- beta = …right…est…,trimfill.rma.uni.r:126,1,present,5/5,present,5/5
+stop,Argument 'ilim' must be of length 2.,trimfill.rma.uni.r:155,1,present,1/1,present,1/1
+stop,Need an object with call component.,update.rma.r:10,1,present,1/1,present,1/1
+stop,The 'mods' argument in 'object' must be a formula for updating to work.,update.rma.r:25,1,present,1/1,present,1/1
+stop,Must specify the 'vi' variable.,vcalc.r:9,1,present,1/1,present,1/1
+stop,Must specify the 'data' argument when using 'rvars'.,vcalc.r:29,1,present,1/1,present,1/1
+stop,Processing terminated since k = 1.,vcalc.r:72,1,present,1/1,present,1/1
+stop,Length of the variable specified via 'cluster' (…) does not match the length of 'vi' (…).,vcalc.r:82,1,present,2/2,present,2/2
+stop,No missing values allowed in 'subgroup' variable.,vcalc.r:89,1,present,1/1,present,1/1
+stop,Length of the variable specified via 'subgroup' (…) does not match the length of 'vi' (…).,vcalc.r:92,1,present,2/2,present,2/2
+stop,Must specify 'rho' when 'type' is specified.,vcalc.r:111,1,present,1/1,present,1/1
+stop,No missing values allowed in 'type' variable.,vcalc.r:117,1,present,1/1,absent,0/1
+stop,Length of the variable specified via 'type' (…) does not match the length of 'vi' (…).,vcalc.r:120,1,present,2/2,partial,1/2
+stop,Must specify 'rho' when 'obs' is specified.,vcalc.r:126,1,present,1/1,present,1/1
+stop,No missing values allowed in 'obs' variable.,vcalc.r:133,1,present,1/1,absent,0/1
+stop,Length of the variable specified via 'obs' (…) does not match the length of 'vi' (…).,vcalc.r:136,1,present,2/2,present,2/2
+stop,"Either specify only 'grp1', both 'grp1' and 'grp2', or neither.",vcalc.r:144,1,present,1/1,present,1/1
+stop,No missing values allowed in 'grp1' variable.,vcalc.r:153,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'grp2' variable.,vcalc.r:156,1,absent,0/1,absent,0/1
+stop,Length of the variable specified via 'grp1' (…) does not match the length of 'vi' (…).,vcalc.r:159,1,partial,1/2,partial,1/2
+stop,Length of the variable specified via 'grp2' (…) does not match the length of 'vi' (…).,vcalc.r:162,1,partial,1/2,partial,1/2
+stop,"Either specify only 'time1', both 'time1' and 'time2', or neither.",vcalc.r:167,1,present,1/1,present,1/1
+stop,Must specify 'grp2' when 'time2' is specified.,vcalc.r:170,1,present,1/1,present,1/1
+stop,Must specify 'phi' when 'time1' and/or 'time2' is specified.,vcalc.r:180,1,present,1/1,present,1/1
+stop,"Value of argument 'phi' must be in [-1,1].",vcalc.r:186,1,present,1/1,present,1/1
+stop,No missing values allowed in 'time1' variable.,vcalc.r:189,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'time2' variable.,vcalc.r:192,1,absent,0/1,absent,0/1
+stop,Length of the variable specified via 'time1' (…) does not match the length of 'vi' (…).,vcalc.r:195,1,partial,1/2,partial,1/2
+stop,Length of the variable specified via 'time2' (…) does not match the length of 'vi' (…).,vcalc.r:198,1,partial,1/2,partial,1/2
+stop,Variable 'time1' must be a numeric variable.,vcalc.r:201,1,absent,0/1,absent,0/1
+stop,Variable 'time2' must be a numeric variable.,vcalc.r:204,1,absent,0/1,absent,0/1
+stop,"Either specify only 'w1', both 'w1' and 'w2', or neither.",vcalc.r:209,1,present,1/1,present,1/1
+stop,Must specify 'grp2' when 'w2' is specified.,vcalc.r:212,1,present,1/1,present,1/1
+stop,No missing values allowed in 'w1' variable.,vcalc.r:221,1,absent,0/1,absent,0/1
+stop,No missing values allowed in 'w2' variable.,vcalc.r:224,1,absent,0/1,absent,0/1
+stop,Length of the variable specified via 'w1' (…) does not match the length of 'vi' (…).,vcalc.r:227,1,partial,1/2,partial,1/2
+stop,Length of the variable specified via 'w2' (…) does not match the length of 'vi' (…).,vcalc.r:230,1,partial,1/2,partial,1/2
+stop,Variable 'w1' must be a numeric variable.,vcalc.r:233,1,absent,0/1,absent,0/1
+stop,Variable 'w2' must be a numeric variable.,vcalc.r:236,1,absent,0/1,absent,0/1
+stop,"Argument 'rho' must either be a vector, a matrix, or a list.",vcalc.r:243,1,present,1/1,present,1/1
+stop,"When 'type' and 'obs' are both specified, 'rho' must specify both the within- and between-construct correlations.",vcalc.r:250 vcalc.r:254,2,present,1/1,present,1/1
+stop,"When 'type' and 'obs' are both specified and 'rho' is a list, then it must have two elements.",vcalc.r:257,1,present,1/1,present,1/1
+stop,"When only 'type' is specified, 'rho' must be a scalar.",vcalc.r:264,1,present,1/1,present,1/1
+stop,"When only 'type' is specified, 'rho' must have a single list element.",vcalc.r:271,1,present,1/1,present,1/1
+stop,"When only 'obs' is specified, 'rho' must be a scalar.",vcalc.r:281,1,present,1/1,present,1/1
+stop,"When only 'obs' is specified, 'rho' must have a single list element.",vcalc.r:288,1,present,1/1,present,1/1
+stop,All matrices specified via 'rho' argument must be square matrices.,vcalc.r:310,1,present,1/1,present,1/1
+stop,"All correlations specified via 'rho' must be in [-1,1].",vcalc.r:313,1,present,1/1,present,1/1
+stop,Any matrices specified via 'rho' must have dimension names.,vcalc.r:316,1,absent,0/1,absent,0/1
+stop,There are 'obs' values with no corresponding row/column in the correlation matrix.,vcalc.r:328,1,present,1/1,present,1/1
+stop,There are 'type' values with no corresponding row/column in the correlation matrix.,vcalc.r:330,1,present,1/1,present,1/1
+warning,"Argument…s '…,' ignored for when 'rvars' is specified.",vcalc.r:411,1,present,2/2,present,2/2
+stop,Could not find all variables specified via 'rvars' in 'data'.,vcalc.r:421,1,present,1/1,present,1/1
+stop,"There …is 1 variable …are … variables specified via 'rvars', but there are clusters with more rows.",vcalc.r:438,1,partial,4/5,partial,4/5
+stop,"There …is 1 variable …are … variables specified via 'rvars', but no cluster with this many rows.",vcalc.r:441,1,partial,4/5,partial,4/5
+warning,There are missing values in 'rvals' for cluster ….,vcalc.r:451,1,present,1/1,present,1/1
+warning,Using nearPD() failed in cluster ….,vcalc.r:489,1,present,1/1,present,1/1
+warning,The var-cov matrix still appears to be not positive definite in cluster … even after nearPD().,vcalc.r:492,1,present,2/2,present,2/2
+warning,The var-cov matrix appears to be not positive definite in cluster ….,vcalc.r:496,1,present,1/1,present,1/1
+stop,Can only extract var-cov matrix of alpha coefficients for location-scale models.,vcov.rma.r:41,1,present,1/1,present,1/1
+stop,Can only extract var-cov matrix of delta coefficients for selection models.,vcov.rma.r:51,1,present,1/1,present,1/1
+stop,Extraction of marginal var-cov matrix not available for objects of this class.,vcov.rma.r:82,1,present,1/1,present,1/1
+stop,Extraction of var-cov matrix of the residuals not available for objects of this type.,vcov.rma.r:118,1,present,1/1,present,1/1
+stop,Length of 'x' does not correspond to a square matrix.,vec2mat.r:10,1,present,1/1,present,1/1
+stop,Length of 'dimnames' (…) does not correspond to the dimensions of the matrix (…).,vec2mat.r:18,1,present,2/2,present,2/2
+stop,VIFs not applicable to intercept-only models.,vif.rma.r:29,1,present,1/1,present,1/1
+stop,Argument 'sim' must be >= 2.,vif.rma.r:54,1,present,1/1,present,1/1
+stop,Cannot use 'sim' with models of class 'rma.glmm'.,vif.rma.r:60,1,absent,0/1,absent,0/1
+stop,Cannot use 'sim' with models of class 'robust.rma'.,vif.rma.r:63,1,absent,0/1,absent,0/1
+stop,Cannot use 'sim' with models of class 'rma.uni.selmodel'.,vif.rma.r:66,1,absent,0/1,absent,0/1
+stop,Cannot use 'restimate=TRUE' with models of class 'rma.glmm'.,vif.rma.r:69,1,absent,0/1,absent,0/1
+stop,Cannot use 'restimate=TRUE' with models of class 'robust.rma'.,vif.rma.r:72,1,absent,0/1,absent,0/1
+stop,Cannot use 'restimate=TRUE' with models of class 'rma.uni.selmodel'.,vif.rma.r:75,1,absent,0/1,absent,0/1
+stop,Argument 'att' only relevant for location-scale models.,vif.rma.r:83,1,present,1/1,present,1/1
+stop,Cannot compute VIF(s) for the specified 'btt' argument.,vif.rma.r:156,1,present,1/1,absent,0/1
+warning,Cannot use 'sim' when some redundant predictors were dropped from the model.,vif.rma.r:204 vif.rma.r:325,2,absent,0/1,absent,0/1
+stop,Cannot compute VIF(s) for the specified 'att' argument.,vif.rma.r:277,1,absent,0/1,absent,0/1
+stop,Information needed to compute the weights is not available in the model object.,weights.rma.mh.r:8 weights.rma.mv.r:8 weights.rma.peto.r:8 weights.rma.uni.r:8,4,present,1/1,absent,0/1
+stop,Missing values in weights.,weights.rma.mh.r:54 weights.rma.mv.r:40 weights.rma.mv.r:78 weights.rma.peto.r:41 weights.rma.uni.r:44,5,present,1/1,present,1/1

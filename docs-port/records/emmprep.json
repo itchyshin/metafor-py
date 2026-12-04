@@ -1,0 +1,68 @@
+{
+  "group": "emmprep (part of the W6 utilities group)",
+  "measured_on": "2026-11-28, re-run by this job",
+  "oracle": {
+    "file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w6/oracle-w6-util.json",
+    "meta": "R 4.6.0, metafor 5.3.4, emmeans 2.0.3, library from ORACLE_LIB (w6-harness.R); not confirmed to be /Users/z3437171/metafor-work/Rlib-5.3-4, so not labelled 'R 5.3-4'. R was not re-run by this job.",
+    "cases_whole_file": 257,
+    "emmprep_cases": 35,
+    "emmprep_cases_with_value": 30,
+    "emmprep_cases_with_R_error": 5,
+    "emmprep_error_ids": ["emmprep.emtrends-unsupported", "emmprep.grid-subset-4levels-drop", "emmprep.no-formula.err", "emmprep.bad-class.err", "emmprep.coef-na.err"]
+  },
+  "python": {
+    "worktree": "/Users/z3437171/metafor-work/metafor-py-m2",
+    "command": "PYTHONPATH=src '/Users/z3437171/Dropbox/Github Local/metafor-py/.venv/bin/python' tests/port/test_mf_options.py  (NumPy 2.5.5); also pytest on the same file",
+    "r_oracle_cases": 35,
+    "compared": 27,
+    "compared_breakdown": "21 emmeans() grid cases + emmprep.qdrg-slots + emmprep.class-int + 4 error cases (no-formula.err, coef-na.err, bad-class.err, grid-subset-4levels-drop)",
+    "pass": 27,
+    "fail": 0,
+    "not_implemented": 8,
+    "not_implemented_ids": {
+      "emmprep.grid-alloc-pairs": "pairs()", "emmprep.grid-alloc-pairs-adjust-none": "pairs()",
+      "emmprep.contrast-custom": "contrast()", "emmprep.joint-test": "joint_tests()", "emmprep.regrid": "regrid()",
+      "emmprep.emtrends-unsupported": "emtrends() (an R-error case, not reproduced)",
+      "emmprep.grid-both": "spec with '|' and at=", "emmprep.grid-interaction": "spec with '|' and at="
+    },
+    "r_error_reproduced": 4,
+    "pytest": "7 passed (7 test functions for the whole utilities file, not cases)",
+    "tolerance": {
+      "default": "numeric emmeans columns: numpy.allclose rtol 1e-6, atol 1e-8",
+      "overrides": [
+        {"cases": ["emmprep.grid-glmm", "emmprep.grid-glmm-intonly"], "tolerance": "rtol 2e-3 (GLMM_RTOL), atol 1e-8", "reason": "rma.glmm fit: lme4 stops at its own convergence tolerance; port gap about 5e-4 (test comment)"},
+        {"cases": ["emmprep.qdrg-slots"], "tolerance": "bhat rtol 1e-6; V rtol 1e-5 atol 1e-8; sigma rtol 1e-6; df must be Inf; tran exact", "reason": "var-cov matrix compared with a slightly wider relative tolerance (no reason stated in the test)"},
+        {"cases": ["all grid cases whose R df column is Inf"], "tolerance": "port df must be all NaN or all Inf", "reason": "emmeans reports Inf df for z-based grids"},
+        {"cases": ["verbose cases (stdout)"], "tolerance": "exact line match after rstrip; for the two glmm cases every decimal number is masked", "reason": "glmm fit numbers differ within GLMM_RTOL"},
+        {"cases": ["factor/character columns"], "tolerance": "exact string match", "reason": "labels"},
+        {"cases": ["4 error cases"], "tolerance": "exact message after whitespace normalisation (first line; R's 'error in evaluating the argument...' prefix stripped)", "reason": "error text"}
+      ]
+    },
+    "other_utilities_rows_same_run": {"getmfopt/setmfopt": "61 cases, 58 match, 0 unmatched, 3 skipped", "option effects": "11/11", "reporter Rmd text": "11/11", "reporter errors": "13/13", "dataset loader": "1/1"}
+  },
+  "julia": {
+    "worktree": "/Users/z3437171/metafor-work/Metafor.jl-m2",
+    "command": "julia --project=test/port test/port/runtests_w6_util.jl",
+    "r_oracle_cases": 35,
+    "compared": 1,
+    "pass": 1,
+    "fail": 0,
+    "not_implemented": 34,
+    "r_error_reproduced": 1,
+    "r_error_reproduced_ids": ["emmprep.coef-na.err (via emmprep_args)"],
+    "note": "the other 4 R-error cases (no-formula.err, bad-class.err, emtrends-unsupported, grid-subset-4levels-drop) are returned as notimpl without calling the port",
+    "tolerance": {
+      "default": "error message: the first 40 characters of R's normalised message must occur in the port's message",
+      "overrides": []
+    },
+    "whole_file_summary": "257 cases: 46 match, 3 last-digit, 28 err_ok, 11 checks_ok, 40 notimpl, 129 other (owned by other lanes), 0 unmatched, 0 harness; @testset 3/3 pass"
+  },
+  "conflicts_explained": [
+    "The R oracle has 35 emmprep cases; Python's '27 cases, 8 not implemented' is 27 compared + 8 not ported = 35, so the 8 are not among the 27 (gen.py's 'total not stated' is now resolved).",
+    "PROVENANCE-glmm-utilities.md and the page say 'within 1e-4', but the emmprep test uses rtol 1e-6 (tighter) for 19 grid cases (V at 1e-5 in qdrg-slots; class and error cases are exact) and rtol 2e-3 (looser than 1e-4) for the two rma.glmm grids, so 'within 1e-4' is wrong for those two.",
+    "Julia's '34 not ported' plus 1 reproduced R error (coef-na.err) makes the same 35; Julia compares no reference-grid values at all.",
+    "Julia's 257 is the whole oracle-w6-util.json file (13 functions, 129 owned by other lanes), while Python's 27 is the emmprep slice only, so 257 and 27 are different scopes, not a disagreement.",
+    "MORNING.md's 'utilities 7 pass, 0 fail' counts pytest test functions for the whole file, not oracle cases.",
+    "emmprep.emtrends-unsupported is an R-error case that both languages list as not implemented, so neither counts it as an R error reproduced."
+  ]
+}

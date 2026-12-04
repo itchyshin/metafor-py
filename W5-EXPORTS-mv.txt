@@ -1,4 +1,0 @@
-# W5 (Python, rma_mv): no new public names.  rma_mv (existing export) gained arguments/behaviour:
-#   struct SPEXP/SPGAU/SPLIN/SPRAT/SPSPH/GEN/GDIAG (and '||' in random), dist=, R= with Rscale=, sparse=, cvvc=,
-#   control optimizer / optmethod values, struct default None (warning when given without an inner|outer term).
-# New result attributes on RmaMv: hessian, vvc, cvvc, Rfix, R, dist, sparse.

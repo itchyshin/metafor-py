@@ -1,0 +1,44 @@
+ls-REML                   current: 21 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-ML                     current: 20 fail, worst rel 1.12e-06   R-PORT drmnf:  1 fail, worst rel 1.42e-08
+ls-scale-only             current: 17 fail, worst rel 8.10e-04   R-PORT drmnf:  8 fail, worst rel 8.74e-04
+ls-scale-only-ML          current: 22 fail, worst rel 5.81e-05   R-PORT drmnf:  7 fail, worst rel 1.46e-07
+ls-scale-int              current: 22 fail, worst rel 9.30e-06   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-scale-year             current: 19 fail, worst rel 1.67e-07   R-PORT drmnf:  8 fail, worst rel 4.78e-08
+ls-scale-2                current: 20 fail, worst rel 4.36e-06   R-PORT drmnf:  8 fail, worst rel 2.65e-06
+ls-knha                   current: 22 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-t                      current: 21 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-adhoc                  current: 16 fail, worst rel 8.10e-04   R-PORT drmnf:  8 fail, worst rel 8.74e-04
+ls-att                    current: 22 fail, worst rel 7.76e-06   R-PORT drmnf:  8 fail, worst rel 3.55e-07
+ls-btt                    current: 22 fail, worst rel 1.33e-03   R-PORT drmnf: 22 fail, worst rel 1.11e-03
+ls-level                  current: 21 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-weighted-F             current: 20 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-weights                current: 20 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-subset                 current: 21 fail, worst rel 1.28e-06   R-PORT drmnf:  3 fail, worst rel 1.53e-07
+ls-na                     current: 17 fail, worst rel 1.59e-05   R-PORT drmnf:  8 fail, worst rel 1.43e-05
+ls-FE                     current:  0 fail, worst rel 0.00e+00   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-DL                     current:  0 fail, worst rel 0.00e+00   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-tau2                   current: 17 fail, worst rel 8.10e-04   R-PORT drmnf:  8 fail, worst rel 8.74e-04
+ls-link-identity          current:  1 fail, worst rel 0.00e+00   R-PORT drmnf:  1 fail, worst rel 0.00e+00
+ls-link-bad               current:  0 fail, worst rel 0.00e+00   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-alpha-fixed            current:  4 fail, worst rel 1.15e-08   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-alpha-fixed-both       current:  0 fail, worst rel 0.00e+00   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-alpha-fixed-wrong-length  current:  0 fail, worst rel 0.00e+00   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-beta-fixed             current: 21 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-optbeta                current:  1 fail, worst rel 0.00e+00   R-PORT drmnf:  1 fail, worst rel 0.00e+00
+ls-intercept-F            current: 22 fail, worst rel 3.59e-06   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-intercept-F-mods       current: 21 fail, worst rel 9.78e-05   R-PORT drmnf:  8 fail, worst rel 9.67e-05
+ls-alloc                  current: 22 fail, worst rel 9.78e-06   R-PORT drmnf:  8 fail, worst rel 6.94e-08
+ls-norm                   current: 10 fail, worst rel 1.60e+02   R-PORT drmnf:  9 fail, worst rel 1.33e+00
+   current: ['I2: maxrel 1 got [9.55682983e+01 1.49103996e-12 9.77165250e+01 9.55682983e+01] want [9.55682983e+01 6.92560507e-08 9.77165250e+01 9.55682983e+01]', 'alpha: maxrel 0.445 got [  0.06727615 -34.90777497   0.68531476] want [  0.06727615 -24.16168301   0.68531476]', 'se.alpha: maxrel 11.7 got [1.11362174e+00 5.72639415e+05 1.51023553e+00] want [1.11362061e+00 4.50963019e+04 1.51023474e+00]'] 
+   drmnf: ['alpha: maxrel 2.56e-07 got [  0.06727615 -24.16167684   0.68531476] want [  0.06727615 -24.16168301   0.68531476]', 'se.alpha: maxrel 0.0214 got [1.11361899e+00 4.41299214e+04 1.51023352e+00] want [1.11362061e+00 4.50963019e+04 1.51023474e+00]', 'zval.alpha: maxrel 0.0219 got [ 0.06041218 -0.00054751  0.45378066] want [ 0.06041209 -0.00053578  0.45378029]']
+ls-optimizer-optim        current: 21 fail, worst rel 3.78e-05   R-PORT drmnf: 20 fail, worst rel 8.03e-05
+ls-optimizer-nlminb       current: 17 fail, worst rel 8.10e-04   R-PORT drmnf:  8 fail, worst rel 8.74e-04
+ls-hesspack-pracma        current: 17 fail, worst rel 7.28e-05   R-PORT drmnf:  6 fail, worst rel 9.76e-07
+ls-randhet                current:  1 fail, worst rel 0.00e+00   R-PORT drmnf:  1 fail, worst rel 0.00e+00
+ls-skiphes                current:  9 fail, worst rel 5.43e-06   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+ls-bad-method             current:  0 fail, worst rel 0.00e+00   R-PORT drmnf:  0 fail, worst rel 0.00e+00
+---- remaining under drmnf
+ls-REML ['se.alpha: maxrel 4.83e-05', 'zval.alpha: maxrel 4.83e-05', 'pval.alpha: maxrel 4.33e-05', 'ci.lb.alpha: maxrel 4.81e-05', 'ci.ub.alpha: maxrel 7.09e-05', 'QS: maxrel 9.66e-05', 'QSp: maxrel 3.56e-07', 'va: maxrel 9.67e-05']
+ls-scale-only ['se.alpha: maxrel 0.000437', 'zval.alpha: maxrel 0.000437', 'pval.alpha: maxrel 0.000228', 'ci.lb.alpha: maxrel 0.000436', 'ci.ub.alpha: maxrel 0.000551', 'QS: maxrel 0.000874', 'QSp: maxrel 1.09e-06', 'va: maxrel 0.000873']
+ls-btt ['beta: maxrel 3e-05', 'se: maxrel 3.5e-06', 'zval: maxrel 2.81e-05', 'pval: maxrel 6.32e-05', 'ci.lb: maxrel 2.19e-05', 'ci.ub: maxrel 0.000185', 'vb: maxrel 8.96e-06', 'tau2: maxrel 5.46e-05', 'QM: maxrel 5.58e-05', 'QMp: maxrel 3.64e-05', 'I2: maxrel 3.85e-05', 'H2: maxrel 2.5e-05', 'fit.ML: maxrel 1.49e-06', 'alpha: maxrel 2.87e-05', 'se.alpha: maxrel 0.000526', 'zval.alpha: maxrel 0.000554', 'pval.alpha: maxrel 0.000301', 'ci.lb.alpha: maxrel 0.000619', 'ci.ub.alpha: maxrel 0.0007', 'QS: maxrel 0.00111', 'QSp: maxrel 0.000154', 'va: maxrel 0.00105']
+ls-scale-2 ['pval: maxrel 2.22e-08', 'QMp: maxrel 2.22e-08', 'se.alpha: maxrel 1.27e-06', 'zval.alpha: maxrel 1.27e-06', 'pval.alpha: maxrel 1.19e-07', 'ci.lb.alpha: maxrel 1.23e-06', 'ci.ub.alpha: maxrel 1.31e-06', 'va: maxrel 2.65e-06']

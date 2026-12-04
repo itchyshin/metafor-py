@@ -1,0 +1,135 @@
+{
+ "group": "plots, fresh comparison of recorded graphics calls (coordinates, limits, labels, colours, usr) and return values: forest, funnel, radial, labbe, baujat, qqnorm, plot.infl, cumulative forest and plot, regplot, plot.rma",
+ "oracle": {
+  "file": "oracle-plots-fresh.json.gz (make_plots.R, trace harness planning/w3/trace-lib.R)",
+  "producer": "R 4.6.0, metafor 5.3.4 from /Users/z3437171/metafor-work/Rlib-5.3-4 (script asserts packageVersion == 5.3.4)",
+  "inputs": "dat.bcg (k = 13, RR/OR/RD, with ablat and year moderators) plus simulated edge cases: NA in yi and vi, NA cell, zero cells, zero variance, ties, k = 1, k = 2, invalid arguments, na.action exclude/pass/fail"
+ },
+ "python": {
+  "run": "metafor-py worktree /Users/z3437171/metafor-work/metafor-py-m2, PYTHONPATH=src, MPLBACKEND=Agg, OPENBLAS_NUM_THREADS=1; run_plots.py (draws every figure, draw=True)"
+ },
+ "tolerance": {
+  "numeric": "|py - R| <= 1e-12 + 1e-10 |R| for every recorded argument, usr and return field; no per-case override; the port's own fits (no R estimates handed over)",
+  "strings, labels, flags": "exact",
+  "NA": "positions exact",
+  "errors": "both stop; text equal after whitespace normalisation and unification of quote characters",
+  "pixels": "never compared",
+  "expression() labels": "57 R labels given as expression(...) not compared (recorded when the port gives the same deparsed text)",
+  "warnings": "recorded, not counted"
+ },
+ "families": {
+  "forest": {
+   "r_cases": 53,
+   "passed": 52,
+   "failed": 1,
+   "r_errors": 11,
+   "r_errors_same_text": 11,
+   "failing_ids": [
+    "f.mods2"
+   ]
+  },
+  "funnel": {
+   "r_cases": 43,
+   "passed": 43,
+   "failed": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "failing_ids": []
+  },
+  "radial": {
+   "r_cases": 16,
+   "passed": 16,
+   "failed": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": []
+  },
+  "labbe": {
+   "r_cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "failing_ids": []
+  },
+  "baujat": {
+   "r_cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "qqnorm": {
+   "r_cases": 30,
+   "passed": 30,
+   "failed": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": []
+  },
+  "plot.infl": {
+   "r_cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "failing_ids": []
+  },
+  "cumulative (forest.cumul, plot.cumul, cumul list)": {
+   "r_cases": 29,
+   "passed": 29,
+   "failed": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 6,
+   "failing_ids": []
+  },
+  "regplot": {
+   "r_cases": 24,
+   "passed": 22,
+   "failed": 2,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "failing_ids": [
+    "g.mod2",
+    "g.mod.index"
+   ]
+  },
+  "plot.rma (4-panel and qq)": {
+   "r_cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "failing_ids": []
+  },
+  "na.action paths": {
+   "r_cases": 22,
+   "passed": 22,
+   "failed": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "failing_ids": []
+  }
+ },
+ "totals": {
+  "r_cases": 269,
+  "passed": 266,
+  "failed": 3,
+  "r_errors": 41,
+  "r_errors_same_text": 41
+ },
+ "values_compared": 12696138,
+ "largest_abs_gap_in_passing_comparisons": 8.787424121692311e-09,
+ "largest_rel_gap_in_passing_comparisons_R_gt_1e-6": 9.274259147969143e-11,
+ "struct_proposal_for_gen_py": {
+  "plots": {
+   "cases": 269,
+   "passes": 266,
+   "tol": "1e-10",
+   "gaps": true,
+   "unrec": false
+  },
+  "note": "after fix lane 6: the 3 failures left are the ablat + year polygons (R's own rounding in an ill-conditioned model, see FIXES-python-6.md); the qqnorm envelope is compared with a shared seed"
+ }
+}

@@ -1,0 +1,89 @@
+{
+  "group": "influence family (rma.uni, rma.mh, rma.peto, rma.mv: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul)",
+  "measured_on": "2026-11-28, both suites re-run by this job",
+  "oracle": {
+    "file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/oracle-w4-influence.json",
+    "generator": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/make-w4-influence.R",
+    "meta": "metafor 5.3.4 (the generator stops unless packageVersion is 5.3.4); the install comes from ORACLE_LIB, which is not recorded, so it is not confirmed to be /Users/z3437171/metafor-work/Rlib-5.3-4 and is not labelled 'R 5.3-4'. R was not re-run by this job.",
+    "cases": 446,
+    "cases_with_value": 385,
+    "cases_with_R_error": 61,
+    "by_class": {"rma.uni": 244, "rma.mh": 81, "rma.peto": 63, "rma.mv": 58},
+    "rma_mv_by_fn": {"hatvalues": 10, "rstandard": 10, "rstudent": 12, "cooks.distance": 14, "dfbetas": 12, "ranef": 0},
+    "note_ranef": "The oracle has no ranef cases; ranef is not part of this group."
+  },
+  "tolerances": {
+    "default": {"rtol": 1e-10, "atol": 1e-12, "cases": 403},
+    "overrides": [
+      {"cases": "id prefix REML_mods/ (13 cases, rma.uni with mods ablat + year)", "rtol": 1e-9, "atol": 1e-9,
+       "reason": "year (about 1970) makes X'WX badly conditioned; measured gap abs 2.0e-10 (rel 6.8e-8 on dffits)"},
+      {"cases": "id prefix kon_mods/ without re-estimation (10 cases, rma.mv with mods year)", "rtol": 1e-9, "atol": 1e-9,
+       "reason": "same conditioning; measured gap abs 4.7e-11 (rel 2.5e-8 on dfbetas)"},
+      {"cases": "rma.mv rstudent / cooks.distance / dfbetas with reestimate=TRUE (20 cases: kon 6, kon_mods 7, berkey 7)", "rtol": 1e-4, "atol": 1e-6,
+       "reason": "each refit is optimised (R nlminb vs port BFGS + Newton); measured gap abs 1.3e-5 (rel 2.7e-5, berkey cooks.distance); the same cases with reestimate=FALSE are held to 1e-10. This override takes precedence over the kon_mods one."}
+    ],
+    "same_in_both_languages": true,
+    "source": "TOL_OVERRIDE / MV_REEST_TOL in tests/port/test_influence_diagnostics.py, tolfor() in test/port/runtests_w4_influence.jl, table in PROVENANCE-influence-diagnostics.md"
+  },
+  "python": {
+    "worktree": "/Users/z3437171/metafor-work/metafor-py-m2",
+    "suite": "tests/port/test_influence_diagnostics.py",
+    "command": "cd /Users/z3437171/metafor-work/metafor-py-m2 && OPENBLAS_NUM_THREADS=1 PYTHONPATH=src '/Users/z3437171/Dropbox/Github Local/metafor-py/.venv/bin/python' -m pytest -p no:cacheprovider -q -s tests/port/test_influence_diagnostics.py",
+    "environment": "repo venv, NumPy 2.5.5, pytest 9.2.0",
+    "test_items": 692,
+    "test_items_breakdown": {"oracle_cases": 446, "pilot_uni_methods_cases": 244, "report_tests": 2},
+    "oracle_cases_compared": 446,
+    "oracle_value_cases_compared": 385,
+    "oracle_passes": 424,
+    "oracle_passes_breakdown": {"value_matched": 363, "R_error_reproduced": 61},
+    "oracle_fails": 22,
+    "oracle_fail_ids": [
+      "kon/na.omit/rstandard", "kon/na.omit/rstandard-cluster", "kon/na.omit/rstudent", "kon/na.omit/rstudent-cluster",
+      "kon/na.omit/rstudent-noreest", "kon/na.omit/rstudent-cluster-noreest",
+      "kon_mods/na.omit/rstandard", "kon_mods/na.omit/rstandard-cluster", "kon_mods/na.omit/rstudent", "kon_mods/na.omit/rstudent-cluster",
+      "kon_mods/na.omit/rstudent-noreest", "kon_mods/na.omit/rstudent-cluster-noreest",
+      "kon_NA/na.omit/rstandard", "kon_NA/na.omit/rstandard-cluster", "kon_NA/na.exclude/rstandard", "kon_NA/na.exclude/rstandard-cluster",
+      "berkey/na.omit/rstandard", "berkey/na.omit/rstandard-cluster", "berkey/na.omit/rstudent", "berkey/na.omit/rstudent-cluster",
+      "berkey/na.omit/rstudent-noreest", "berkey/na.omit/rstudent-cluster-noreest"
+    ],
+    "oracle_fail_cause": "TypeError in the test's norm(): the rma.mv model now stores digits as a named dict (rma_mv.py line 1181, _get_digits), and influence_diagnostics._digits() broadcasts that dict to a list of 9 dicts, so the rstandard/rstudent result's digits field cannot be normalised. An output-shape bug in the port, not a numerical gap; no numbers were compared for these 22 cases.",
+    "skipped_or_not_implemented": 0,
+    "pilot_items": {"count": 244, "all_counted_as_pass": true, "match": 52, "mismatch": 80, "option_not_in_pilot": 112,
+                    "note": "test_pilot_case records mismatches and never fails, so these 244 passes say nothing about agreement with R"},
+    "report_tests": {"test_zz_report_pilot": "pass (prints tally)", "test_zz_python_vs_julia": "pass, 363 cases compared, 0 problems"},
+    "test_items_passed": 670,
+    "test_items_failed": 22,
+    "second_run_other_environment": {
+      "environment": "miniconda Python 3.13.2, NumPy 2.3.3, scratchpad pytest shim (/Users/z3437171/metafor-work/runpy.sh)",
+      "test_items_passed": 667,
+      "test_items_failed": 25,
+      "extra_fails": ["knha/na.omit/cumul-year (ci.ub rel gap 1.7e-9)", "knha/na.omit/cumul-digits (ci.ub rel gap 1.5e-10)", "test_zz_python_vs_julia (the same two ci.ub values)"],
+      "note": "The two knha cumul ci.ub cases pass under NumPy 2.5.5 and fail under NumPy 2.3.3 at rtol 1e-10: environment-dependent rounding, not a mid-edit state as influence-RESULT.md guessed."
+    }
+  },
+  "julia": {
+    "worktree": "/Users/z3437171/metafor-work/Metafor.jl-m2",
+    "suite": "test/port/runtests_w4_influence.jl",
+    "command": "cd /Users/z3437171/metafor-work/Metafor.jl-m2 && OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=4 julia --project=test/port test/port/runtests_w4_influence.jl",
+    "runtime": "22 min 52 s",
+    "module": "unexported W4Influence (src/port/w4_influence.jl)",
+    "test_items": 446,
+    "oracle_cases_compared": 446,
+    "oracle_value_cases_compared": 385,
+    "passes": 446,
+    "passes_breakdown": {"value_matched": 385, "R_error_reproduced": 61},
+    "fails": 0,
+    "skipped_or_not_implemented": 0,
+    "output_file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/jl-w4-influence.json (385 entries; rewritten by the run, byte-identical to the previous copy)"
+  },
+  "conflicts_explained": [
+    "446 vs 692: Python's 692 is test items, not R cases: 446 oracle cases + 244 pilot uni_methods re-runs of the rma.uni cases + 2 report tests.",
+    "692/0 (MORNING-2) vs 670/22 today: the 22 rma.mv rstandard/rstudent cases now crash on a dict-valued digits field from the current rma_mv.py, so the earlier 692/0 predates that rma_mv change.",
+    "689/3 (MORNING.md, W2-REPORT): two of the three were knha cumul ci.ub, which reproduce under miniconda NumPy 2.3.3 and pass under the repo venv NumPy 2.5.5, so the count depends on the Python environment.",
+    "Julia 446 of 446 vs Python 424 of 446 oracle passes: the 22-case gap is the Python digits crash only; Julia stores digits as a plain vector.",
+    "Python-vs-Julia 385 cases (influence-RESULT.md) vs 363 today: the 22 crashing Python cases are never stored, so they drop out of the cross-language comparison.",
+    "Passes include 61 R-error cases on both sides: a pass there means the port raised R's error message, not that a number matched.",
+    "244 pilot passes are not agreement: the pilot test never fails (52 match, 80 mismatch, 112 option not in pilot).",
+    "'rma.mv hatvalues/ranef': the oracle has 10 rma.mv hatvalues cases (all pass in both, default tolerance, fixed variance components) and no ranef cases."
+  ]
+}

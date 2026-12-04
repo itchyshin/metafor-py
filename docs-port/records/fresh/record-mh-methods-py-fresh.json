@@ -1,0 +1,423 @@
+{
+ "group": "mh/peto and the S3 methods of rma.uni, rma.ls, rma.mv and rma.glmm, fresh comparison",
+ "oracle": {
+  "file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-mh-methods/out-r.json",
+  "spec": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-mh-methods/spec.json",
+  "datasets": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-mh-methods/datasets.json",
+  "producer": "R version 4.6.0 (2026-04-24), metafor 5.3.4 from /Users/z3437171/metafor-work/Rlib-5.3-4 (run_r.R asserts packageVersion == 5.3.4; R was run in this job)",
+  "cases_total": 2345,
+  "R_error_cases": 116,
+  "R_value_cases": 2229,
+  "models": 116,
+  "inputs": "bundled data sets of the R package metadat (dat.bcg, dat.nielweise2007, dat.hart1999, dat.konstantopoulos2011, dat.assink2016 (studies 1 to 12), dat.berkey1998), plus fixed small tables (zero cells, all double-zero, k = 1, k = 2) and copies of dat.bcg with missing values; exported once by export_datasets.R and read by both runners"
+ },
+ "python": {
+  "run": "metafor-py worktree /Users/z3437171/metafor-work/metafor-py-m2, PYTHONPATH=src, Python 3.13.2, NumPy 2.3.3; run_py.py then compare.py",
+  "by_record": {
+   "mhpeto": {
+    "r_cases": 744,
+    "compared": 744,
+    "passed": 723,
+    "failed": 21,
+    "skipped": 0,
+    "r_error_cases": 31,
+    "r_error_reproduced_with_same_text": 16,
+    "r_value_cases": 713,
+    "r_value_cases_passed": 707,
+    "max_abs_gap_in_passing_value_cases": 4.831690603168681e-13,
+    "max_rel_gap_in_passing_value_cases": 4.842756244242042e-15,
+    "cases_with_unnamed_array_where_R_names": 241,
+    "failing_ids": [
+     "mh-bcg-OR|ranef",
+     "mh-bcg-OR|blup",
+     "mh-bcg-RR|ranef",
+     "mh-bcg-RR|blup",
+     "mh-bcg-RD|ranef",
+     "mh-bcg-RD|blup",
+     "mh-hart-IRR|ranef",
+     "mh-hart-IRR|blup",
+     "mh-hart-IRD|ranef",
+     "mh-hart-IRD|blup",
+     "mh-zt0-OR|print",
+     "mh-zt0-OR|summary",
+     "pt-bcg-default|ranef",
+     "pt-bcg-default|blup",
+     "pt-niel|ranef",
+     "pt-niel|blup",
+     "mh-bcgna-OR-naarg|fitted",
+     "mh-bcgna-OR-naarg|residuals",
+     "pt-bcgna-naarg|fitted",
+     "pt-bcgna-naarg|residuals",
+     "mh-err-lengthmismatch|fit"
+    ]
+   },
+   "methods": {
+    "r_cases": 1144,
+    "compared": 1144,
+    "passed": 1103,
+    "failed": 41,
+    "skipped": 0,
+    "r_error_cases": 32,
+    "r_error_reproduced_with_same_text": 32,
+    "r_value_cases": 1112,
+    "r_value_cases_passed": 1071,
+    "max_abs_gap_in_passing_value_cases": 1.0620304635722277e-08,
+    "max_rel_gap_in_passing_value_cases": 3.287593827211627e-08,
+    "cases_with_unnamed_array_where_R_names": 363,
+    "failing_ids": [
+     "u-FE|sigma",
+     "u-DL|sigma",
+     "u-HE|sigma",
+     "u-HS|sigma",
+     "u-SJ|sigma",
+     "u-ML|sigma",
+     "u-REML|sigma",
+     "u-EB|sigma",
+     "u-PM|sigma",
+     "u-REML-knha|sigma",
+     "u-REML-t|sigma",
+     "u-REML-mods|sigma",
+     "u-REML-mods2|sigma",
+     "u-ML-mods|sigma",
+     "u-DL-mods|sigma",
+     "u-FE-mods|sigma",
+     "u-REML-mods-knha|sigma",
+     "u-REML-alloc|sigma",
+     "u-REML-nointercept|sigma",
+     "u-REML-tau2fixed|sigma",
+     "u-REML-unweighted|sigma",
+     "u-REML-weights|sigma",
+     "u-REML-slab|sigma",
+     "u-REML-sei|sigma",
+     "u-REML-level90|sigma",
+     "u-REML-subset|sigma",
+     "u-REML-naomit|sigma",
+     "u-REML-naexclude|vcov-obs",
+     "u-REML-naexclude|vcov-resid",
+     "u-REML-naexclude|sigma",
+     "u-REML-k2|sigma",
+     "u-REML-k1|sigma",
+     "u-ML-ls|fit",
+     "u-ML-ls|vcov",
+     "u-ML-ls|sigma",
+     "u-REML-ls|fit",
+     "u-REML-ls|vcov",
+     "u-REML-ls|sigma",
+     "u-REML-naarg|fitted",
+     "u-REML-naarg|residuals",
+     "u-REML-naarg|predict"
+    ]
+   },
+   "methods_print": {
+    "r_cases": 64,
+    "compared": 64,
+    "passed": 62,
+    "failed": 2,
+    "skipped": 0,
+    "r_error_cases": 0,
+    "r_error_reproduced_with_same_text": 0,
+    "r_value_cases": 64,
+    "r_value_cases_passed": 62,
+    "max_abs_gap_in_passing_value_cases": 0.0,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "cases_with_unnamed_array_where_R_names": 0,
+    "failing_ids": [
+     "u-REML-ls|print",
+     "u-REML-ls|summary"
+    ]
+   },
+   "mv_methods": {
+    "r_cases": 229,
+    "compared": 229,
+    "passed": 226,
+    "failed": 3,
+    "skipped": 0,
+    "r_error_cases": 14,
+    "r_error_reproduced_with_same_text": 14,
+    "r_value_cases": 215,
+    "r_value_cases_passed": 212,
+    "max_abs_gap_in_passing_value_cases": 0.0002234083882513005,
+    "max_rel_gap_in_passing_value_cases": 4.209097689626293e-05,
+    "cases_with_unnamed_array_where_R_names": 43,
+    "failing_ids": [
+     "m-konst-mods|predict",
+     "m-konst-mods|ranef",
+     "m-konst-REML-naexclude|vcov-obs"
+    ]
+   },
+   "mv_methods_print": {
+    "r_cases": 16,
+    "compared": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 0,
+    "r_error_reproduced_with_same_text": 0,
+    "r_value_cases": 16,
+    "r_value_cases_passed": 16,
+    "max_abs_gap_in_passing_value_cases": 0.0,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "cases_with_unnamed_array_where_R_names": 0,
+    "failing_ids": []
+   },
+   "glmm_methods": {
+    "r_cases": 136,
+    "compared": 136,
+    "passed": 135,
+    "failed": 1,
+    "skipped": 0,
+    "r_error_cases": 39,
+    "r_error_reproduced_with_same_text": 39,
+    "r_value_cases": 97,
+    "r_value_cases_passed": 96,
+    "max_abs_gap_in_passing_value_cases": 0.0003078573426922304,
+    "max_rel_gap_in_passing_value_cases": 5.5179917106091754e-05,
+    "cases_with_unnamed_array_where_R_names": 30,
+    "failing_ids": [
+     "g-bcg-CMEL-ML|fit"
+    ]
+   },
+   "glmm_methods_print": {
+    "r_cases": 12,
+    "compared": 12,
+    "passed": 9,
+    "failed": 3,
+    "skipped": 0,
+    "r_error_cases": 0,
+    "r_error_reproduced_with_same_text": 0,
+    "r_value_cases": 12,
+    "r_value_cases_passed": 9,
+    "max_abs_gap_in_passing_value_cases": 0.0,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "cases_with_unnamed_array_where_R_names": 0,
+    "failing_ids": [
+     "g-bcg-UMFS-ML|summary",
+     "g-bcg-CMEL-ML|print",
+     "g-bcg-CMEL-ML|summary"
+    ]
+   }
+  },
+  "totals": {
+   "oracle_cases": 2345,
+   "case_runs": 2345,
+   "pass": 2274,
+   "fail": 71,
+   "skipped_or_not_implemented": 0,
+   "known_broken": 0
+  },
+  "by_tolerance_kind": {
+   "cf": {
+    "PASS": 1733,
+    "FAIL": 64
+   },
+   "root": {
+    "PASS": 155
+   },
+   "mv": {
+    "PASS": 226,
+    "FAIL": 3
+   },
+   "mvroot": {
+    "PASS": 16
+   },
+   "glmm": {
+    "PASS": 144,
+    "FAIL": 4
+   }
+  },
+  "by_operation": {
+   "AIC": {
+    "PASS": 133
+   },
+   "BIC": {
+    "PASS": 54
+   },
+   "anova": {
+    "PASS": 72
+   },
+   "blup": {
+    "FAIL": 7,
+    "PASS": 78
+   },
+   "coef": {
+    "PASS": 93
+   },
+   "confint": {
+    "PASS": 218
+   },
+   "deviance": {
+    "PASS": 53
+   },
+   "df.residual": {
+    "PASS": 53
+   },
+   "fit": {
+    "PASS": 112,
+    "FAIL": 4
+   },
+   "fitstats": {
+    "PASS": 92
+   },
+   "fitted": {
+    "PASS": 91,
+    "FAIL": 3
+   },
+   "logLik": {
+    "PASS": 91
+   },
+   "model.matrix": {
+    "PASS": 53
+   },
+   "nobs": {
+    "PASS": 123
+   },
+   "predict": {
+    "PASS": 218,
+    "FAIL": 2
+   },
+   "print": {
+    "PASS": 88,
+    "FAIL": 3
+   },
+   "ranef": {
+    "FAIL": 8,
+    "PASS": 77
+   },
+   "residuals": {
+    "PASS": 191,
+    "FAIL": 3
+   },
+   "sigma": {
+    "FAIL": 32
+   },
+   "summary": {
+    "PASS": 87,
+    "FAIL": 4
+   },
+   "vcov": {
+    "PASS": 158,
+    "FAIL": 5
+   },
+   "weights": {
+    "PASS": 139
+   }
+  },
+  "gaps_in_passing_cases_by_kind": {
+   "cf": {
+    "n": 1547,
+    "max_abs": 1.0620304635722277e-08,
+    "max_rel": 3.287593827211627e-08,
+    "max_fraction_of_allowed_gap_used": 0.644801854255677
+   },
+   "root": {
+    "n": 143,
+    "max_abs": 8.033921972128155e-09,
+    "max_rel": 3.100287494707761e-08,
+    "max_fraction_of_allowed_gap_used": 0.001380924038048944
+   },
+   "mv": {
+    "n": 196,
+    "max_abs": 0.0002234083882513005,
+    "max_rel": 7.0372132192217455e-06,
+    "max_fraction_of_allowed_gap_used": 0.6146044130690304
+   },
+   "mvroot": {
+    "n": 16,
+    "max_abs": 2.523853326941161e-05,
+    "max_rel": 4.209097689626293e-05,
+    "max_fraction_of_allowed_gap_used": 0.41400529198925073
+   },
+   "glmm": {
+    "n": 96,
+    "max_abs": 0.0003078573426922304,
+    "max_rel": 5.5179917106091754e-05,
+    "max_fraction_of_allowed_gap_used": 0.4840366277463732
+   }
+  },
+  "tolerance": {
+   "cf": "rma_mh, rma_peto, rma_uni and rma_ls fits and their methods: |py - R| <= 1e-10 + 1e-8 * |R|",
+   "root": "confint() of tau^2 / random effects on rma_uni (root finding): 1e-7 + 1e-5 * |R|",
+   "mv": "rma_mv fits and methods (numerical optimisation): 1e-8 + 1e-5 * |R|",
+   "mvroot": "confint() random-effects part on rma_mv (profile likelihood): 1e-6 + 1e-4 * |R|",
+   "glmm": "rma_glmm fits and methods: 1e-6 + 1e-4 * |R| (R: lme4 / BiasedUrn optimisers stop by their own rules)",
+   "missing_values_inf_strings_counts_dims": "NA positions equal (NA and NaN not told apart); Inf sign equal; strings, counts and dimensions exact; a p x 1 column matrix and a length-p vector count as one shape; slab labels compared as text",
+   "names": "exact where the Python result carries names; R-named vectors and matrices that arrive as unnamed arrays are counted apart (cases_with_unnamed_array_where_R_names), not as failures",
+   "text": "print and summary: identical lines after trailing blanks and leading/trailing empty lines are removed (width 80)",
+   "errors": "both stop; message equal after whitespace normalisation",
+   "warnings": "not in the pass count",
+   "overrides": []
+  },
+  "warnings": {
+   "r_warned": 33,
+   "python_warned": 33,
+   "both": 31
+  }
+ },
+ "struct_proposal_for_gen_py": {
+  "mhpeto": {
+   "cases": 744,
+   "passes": 723,
+   "tol": "1e-8",
+   "gaps": true,
+   "unrec": false
+  },
+  "methods": {
+   "cases": 1144,
+   "passes": 1103,
+   "tol": "1e-8",
+   "gaps": true,
+   "unrec": false
+  },
+  "methods_print": {
+   "cases": 64,
+   "passes": 62,
+   "tol": "exact text",
+   "gaps": true,
+   "unrec": false
+  },
+  "mv_methods": {
+   "cases": 229,
+   "passes": 226,
+   "tol": "1e-5",
+   "gaps": true,
+   "unrec": false
+  },
+  "mv_methods_print": {
+   "cases": 16,
+   "passes": 16,
+   "tol": "exact text",
+   "gaps": false,
+   "unrec": false
+  },
+  "glmm_methods": {
+   "cases": 136,
+   "passes": 135,
+   "tol": "1e-4",
+   "gaps": true,
+   "unrec": false
+  },
+  "glmm_methods_print": {
+   "cases": 12,
+   "passes": 9,
+   "tol": "exact text",
+   "gaps": true,
+   "unrec": false
+  }
+ },
+ "key_mapping_note": "mhpeto replaces the old 'mhpeto' key (fits, methods, text). methods and methods_print split the old 'methods' (and the uni part of 'print') into non-text and text cases. mv_methods, mv_methods_print, glmm_methods, glmm_methods_print have no old key.",
+ "conflicts_explained": [
+  "cases_total = passed + failed: 2345 = 2274 + 71 + 0 skipped. Every case of spec.json was run in R and in Python; none was dropped.",
+  "A case passes only if every compared quantity is inside its stated tolerance; one failing quantity fails the case. A model fit is itself a case (operation fit), compared on a fixed list of result fields.",
+  "A case = one fixed model x one operation; the same model appears in many cases, so these are not independent data sets.",
+  "Self-test: a 1e-7 relative change in one Python number (and 1e-4 for rma_mv) is flagged (PERTURB=1 python3 compare.py)."
+ ],
+ "not_covered": [
+  "influence family (hatvalues, rstandard, rstudent, cooks_distance, dfbetas, leave1out, cumul, influence) - own record",
+  "as_data_frame*, format_*, render_* helpers, update, simulate, formula, subset/head/tail of list.rma",
+  "rma_mv confint for a named single component (sigma2=, tau2=, rho=...), predict with tau2.levels/gamma2.levels, robust(), vif, profile, permutest, trimfill, selmodel",
+  "rma_glmm: only UM.FS, CM.AL, CM.EL (ML), UM.FS FE, UM.FS with a moderator, IRR UM.FS; no UM.RS, no CM with mods, no control options",
+  "rma_mv: no sparse, no R= (phylogeny), no user W, no spatial structures",
+  "rma_uni: methods GENQ, HSk, DLIT, SJIT; the weights argument for confint; transf with targs",
+  "print/summary at other digits or widths; plots"
+ ]
+}

@@ -1,0 +1,372 @@
+name	exists	args	varkw	internal_args
+AIC	yes	x,k,correct,names,REML	yes	REML,correct,k,names,x
+AIC_matreg	no		no	
+AIC_rma	no		no	
+BIC	yes	x,names,REML	yes	REML,names,x
+BIC_matreg	no		no	
+BIC_rma	no		no	
+addpoly	yes	x	yes	x
+addpoly_default	no		no	annotate,atransf,ax,border,cex,ci_lb,ci_ub,col,constarea,digits,draw,efac,fonts,level,lty,mlab,pi_ddf,pi_dist,pi_lb,pi_level,pi_se,pi_ub,predlim,predstyle,rows,sei,targs,trace,transf,vi,width,x
+addpoly_predict	no		no	
+addpoly_predict_rma	no		no	addpred,annotate,atransf,ax,border,cex,col,constarea,digits,draw,efac,fonts,lty,mlab,predlim,predstyle,rows,targs,trace,transf,width,x
+addpoly_rma	no		no	addpred,annotate,atransf,ax,border,cex,col,digits,draw,efac,fonts,level,lty,mlab,predlim,predstyle,row,targs,trace,transf,width,x
+aggregate	no		no	
+aggregate_escalc	yes	x,cluster,time,obs,V,struct,rho,phi,weighted,checkpd,fun,na_rm,addk,subset,select,digits,var_names	no	V,addk,checkpd,cluster,digits,fun,na_rm,obs,phi,rho,select,struct,subset,time,var_names,weighted,x
+anova	yes	x,object2,btt,X,att,Z,rhs,adjust,digits,refit	yes	X,Z,adjust,att,btt,digits,object2,refit,rhs,x
+anova_rma	no		no	
+as_data_frame	yes	x	yes	x
+as_data_frame_anova	yes	x	no	x
+as_data_frame_anova_rma	no		no	
+as_data_frame_confint	yes	x,fixed,random	no	fixed,random,x
+as_data_frame_confint_rma	no		no	
+as_data_frame_list	no		no	
+as_data_frame_list_anova	yes	x	no	x
+as_data_frame_list_anova_rma	no		no	
+as_data_frame_list_confint	yes	x	no	x
+as_data_frame_list_confint_rma	no		no	
+as_data_frame_list_rma	yes	x	no	x
+as_data_frame_vif	yes	x	no	x
+as_data_frame_vif_rma	no		no	
+as_matrix	yes	x	no	x
+as_matrix_list	no		no	
+as_matrix_list_rma	yes	x	no	x
+baujat	yes	x,xlim,ylim,xlab,ylab,cex,symbol,grid,draw,ax	no	ax,cex,draw,grid,symbol,x,xlab,xlim,ylab,ylim
+baujat_rma	no		no	
+bldiag	yes	order,order_called	yes	blocks,mats,order,order_called
+blsplit	yes	x,cluster,fun,args,sort	no	args,cluster,fun,sort,x
+blup	yes	x,level,transf,targs	no	level,targs,transf,x
+blup_rma	no		no	
+blup_rma_uni	no		no	
+cbind	no		no	
+cbind_escalc	yes		yes	
+cmicalc	yes	mi,method	no	method,mi
+coef	yes	x,type	yes	type,x
+coef_deltamethod	yes	object	yes	object
+coef_matreg	no		no	
+coef_permutest	no		no	
+coef_permutest_rma	no		no	
+coef_permutest_rma_uni	no		no	
+coef_rma	no		no	
+coef_summary	no		no	x
+coef_summary_rma	no		no	
+confint	yes	x,level,fixed,random,type,transf,targs,control,alpha,parm,digits,verbose	yes	alpha,control,digits,fixed,level,parm,random,targs,transf,type,verbose,x
+confint_matreg	yes	object,parm,level,digits	no	digits,level,object,parm
+confint_rma	no		no	
+confint_rma_glmm	no		no	
+confint_rma_ls	no		no	
+confint_rma_mh	no		no	
+confint_rma_mv	yes	object,parm,level,fixed,sigma2,tau2,rho,gamma2,phi,digits,transf,targs,verbose,control	yes	control,digits,fixed,gamma2,level,object,parm,phi,rho,sigma2,targs,tau2,transf,verbose
+confint_rma_peto	no		no	
+confint_rma_uni	no		no	
+confint_rma_uni_selmodel	no		no	
+contrmat	yes	data,grp1,grp2,last,shorten,minlen,check,append	no	append,check,data,grp1,grp2,last,minlen,shorten
+conv_2x2	yes	ori,ri,x2i,ni,n1i,n2i,sens,spec,ppv,npv,correct,drop01,data,include,var_names,append,replace	yes	append,correct,data,drop01,include,n1i,n2i,ni,npv,ori,ppv,replace,ri,sens,spec,var_names,x2i
+conv_delta	yes	yi,vi,ni,data,include,transf,var_names,append,replace	yes	append,data,include,ni,replace,transf,var_names,vi,yi
+conv_fivenum	yes	min,q1,median,q3,max,n,data,include,method,dist,transf,test,var_names,append,replace	yes	append,data,dist,include,max,median,method,min,n,q1,q3,replace,test,transf,var_names
+conv_wald	yes	out,ci_lb,ci_ub,zval,pval,n,data,include,level,transf,check,var_names,append,replace	yes	append,check,ci_lb,ci_ub,data,include,level,n,out,pval,replace,transf,var_names,zval
+cooks_distance	yes	x,cluster,reestimate,btt,na_action	no	btt,cluster,na_action,progbar,reestimate,x
+cooks_distance_rma	no		no	
+cooks_distance_rma_mv	no		no	
+cooks_distance_rma_uni	no		no	
+cumul	yes	x,order,digits,transf,targs,collapse,decreasing,na_action	no	collapse,decreasing,digits,na_action,order,targs,transf,x
+cumul_rma	no		no	
+cumul_rma_mh	no		no	
+cumul_rma_peto	no		no	
+cumul_rma_uni	no		no	
+deltamethod	yes	x,vcov,fun,order,level,H0,digits	no	H0,digits,fun,level,order,vcov,x
+deviance	yes	x,REML	no	REML,eta,fam,n,x
+deviance_rma	no		no	
+df_residual	yes	x	yes	x
+df_residual_rma	no		no	
+dfbetas	yes	x,cluster,reestimate,na_action	no	cluster,na_action,progbar,reestimate,x
+dfbetas_rma	no		no	
+dfbetas_rma_mv	no		no	
+dfbetas_rma_uni	no		no	
+dfround	yes	x,digits,drop0	no	digits,drop0,x
+emmprep	yes	x,verbose,file	yes	file,verbose,x
+escalc	yes	measure,ai,bi,ci,di,n1i,n2i,x1i,x2i,t1i,t2i,m1i,m2i,sd1i,sd2i,xi,mi,ri,ti,fi,pi,sdi,r2i,mini,maxi,ni,yi,vi,sei,data,slab,flip,subset,include,add,to,drop00,vtype,correct,cutoff,var_names,add_measure,append,replace,digits	yes	add,add_measure,ai,append,bi,ci,correct,cutoff,data,di,digits,drop00,fi,flip,include,m1i,m2i,maxi,measure,mi,mini,n1i,n2i,ni,pi,r2i,replace,ri,sd1i,sd2i,sdi,sei,slab,subset,t1i,t2i,ti,to,var_names,vi,vtype,x1i,x2i,xi,yi
+fitstats	yes	x,REML,names	yes	REML,names,x
+fitstats_rma	no		no	
+fitted	yes	x	yes	x
+fitted_rma	no		no	
+fmtp	yes	p,digits,pname,equal,sep,add0,quote	no	add0,digits,equal,p,pname,quote,sep
+fmtp2	yes	p,cutoff,pname,sep,add0,quote	no	add0,cutoff,p,pname,quote,sep
+fmtt	yes	val,tname,df,df1,df2,pval,digits,pname,format,sep,quote,call	yes	call,df,df1,df2,digits,format,pname,pval,quote,sep,tname,val
+fmtx	yes	x,digits,flag,quote	yes	digits,drop0ifint,flag,postfix,quote,thresh,x
+forest	yes	x	yes	x
+forest_cumul	no		no	alim,annotate,at,atransf,ax,cex,cex_axis,cex_lab,col,colci,colshade,digits,draw,efac,header,ilab,ilab_lab,ilab_pos,ilab_xpos,lty,mfrow,olim,par_cex,pch,psize,refline,rows,shade,steps,targs,trace,transf,width,x,xlab,xlim,ylim
+forest_cumul_rma	no		no	
+forest_default	no		no	alim,annotate,at,atransf,ax,cex,cex_axis,cex_lab,ci_lb,ci_ub,col,colci,colshade,digits,draw,efac,header,ilab,ilab_lab,ilab_pos,ilab_xpos,level,lty,measure,mfrow,olim,order,par_cex,pch,plim,psize,refline,rows,sei,shade,showweights,slab,steps,subset,targs,trace,transf,vi,width,x,xlab,xlim,ylim
+forest_rma	no		no	addfit,addpred,alim,annotate,at,atransf,ax,border,cex,cex_axis,cex_lab,col,colci,colout,colshade,digits,draw,efac,header,ilab,ilab_lab,ilab_pos,ilab_xpos,level,lty,mfrow,mlab,olim,order,par_cex,pch,plim,predstyle,psize,refline,rows,shade,showweights,slab,steps,targs,trace,transf,width,x,xlab,xlim,ylim
+formula	yes	x,type	yes	type,x
+formula_rma	yes	x,type	yes	type,x
+fsn	yes	x,vi,sei,type,alpha,target,method,exact,verbose,digits	yes	alpha,digits,exact,method,sei,target,type,verbose,vi,x
+funnel	yes	x	yes	x
+funnel_default	no		no	at,atransf,ax,back,bg,col,digits,draw,hlines,label,legend,level,lty,measure,ni,offset,pch,refline,sei,shade,slab,steps,subset,targs,trace,vi,x,xlab,xlim,yaxis,ylab,ylim
+funnel_rma	no		no	addtau2,at,atransf,ax,back,bg,col,digits,draw,hlines,label,legend,level,lty,offset,pch,pch_fill,refline,shade,slab,steps,targs,trace,type,x,xlab,xlim,yaxis,ylab,ylim
+getmfopt	yes	x,default	no	default,x
+gosh	yes	x,subsets,progbar,parallel,ncpus,cl,seed,fast	no	cl,fast,ncpus,parallel,progbar,seed,subsets,x
+gosh_rma	no		no	
+hatvalues	yes	x,type,na_action	no	na_action,type,x
+hatvalues_rma	no		no	
+hatvalues_rma_mv	no		no	
+hatvalues_rma_uni	no		no	
+hc	yes	object,digits,transf,targs,control	yes	control,digits,object,targs,transf
+hc_rma	no		no	
+hc_rma_uni	no		no	
+head	no		no	
+head_list	no		no	
+head_list_rma	yes	x,n	no	n,x
+hettest	yes	x,vi,sei,method,test,boot,progbar,digits,control	yes	boot,control,digits,method,progbar,sei,test,vi,x
+influence	yes	x,btt,digits,measure,na_action	no	btt,digits,measure,na_action,progbar,x
+influence_rma	no		no	
+influence_rma_uni	no		no	
+labbe	yes	x,xlim,ylim,lim,xlab,ylab,flip,ci,pi,grid,legend,add,to,transf,targs,pch,psize,plim,col,bg,lty,llim,addyi,addvi,draw,ax	no	add,addvi,addyi,ax,bg,ci,col,draw,flip,grid,legend,lim,llim,lty,pch,pi,plim,psize,targs,to,transf,x,xlab,xlim,ylab,ylim
+labbe_rma	no		no	
+leave1out	yes	x,cluster,digits,transf,targs,na_action	no	cluster,digits,na_action,progbar,targs,transf,x
+leave1out_rma	no		no	
+leave1out_rma_mh	no		no	
+leave1out_rma_peto	no		no	
+leave1out_rma_uni	no		no	
+llplot	yes	measure,yi,vi,sei,ai,bi,ci,di,n1i,n2i,data,subset,drop00,xvals,xlim,ylim,xlab,ylab,scale,lty,lwd,col,level,refline,onlyo1,addyi,addvi,draw,ax	no	addvi,addyi,ai,ax,bi,ci,col,data,di,draw,drop00,level,lty,lwd,measure,n1i,n2i,onlyo1,refline,scale,sei,subset,vi,xlab,xlim,xvals,yi,ylab,ylim
+logLik	yes	x,REML	no	REML,x
+logLik_matreg	no		no	
+logLik_rma	no		no	
+matreg	yes	y,x,R,n,V,cov,means,ztor,nearpd,level,digits	no	R,V,cov,digits,level,means,n,nearpd,x,y,ztor
+metafor_news	no		no	
+model_matrix	yes	x	yes	data,k,rhs,x
+model_matrix_rma	yes	x,asdf,na_action	yes	asdf,na_action,x
+nobs	yes	x,all	yes	all,x
+nobs_rma	no		no	
+pairmat	yes	x,btt,btt2	yes	btt,btt2,x
+permutest	yes	x,exact,iter,btt,permci,progbar,digits,control,rng	yes	btt,control,digits,exact,iter,permci,progbar,rng,x
+permutest_rma	no		no	
+permutest_rma_ls	no		no	
+permutest_rma_uni	no		no	
+plot	yes	x	yes	x
+plot_cumul	yes	x,yaxis,xlim,ylim,xlab,ylab,at,transf,atransf,targs,digits,cols,grid,pch,cex,lwd,draw,ax	yes	at,atransf,ax,cex,cols,digits,draw,grid,lwd,pch,targs,transf,x,xlab,xlim,yaxis,ylab,ylim
+plot_cumul_rma	no		no	
+plot_gosh	yes	x,het,pch,cex,out,col,alpha,border,xlim,ylim,xhist,yhist,hh,breaks,adjust,lwd,labels,draw,ax	yes	adjust,alpha,ax,border,breaks,cex,col,draw,het,hh,labels,lwd,out,pch,x,xhist,xlim,yhist,ylim
+plot_gosh_rma	no		no	
+plot_infl	yes	x,plotinf,plotdfbs,dfbsnew,logcov,slab_style,las,pch,bg,bg_infl,col_na,draw,ax	yes	ax,bg,bg_infl,col_na,dfbsnew,draw,las,logcov,pch,plotdfbs,plotinf,slab_style,x
+plot_infl_rma	no		no	
+plot_infl_rma_uni	no		no	
+plot_permutest	yes	x,beta,alpha,QM,QS,breaks,freq,col,border,col_out,col_ref,col_density,trim,adjust,lwd,legend,draw,ax	yes	QM,QS,adjust,alpha,ax,beta,border,breaks,col,col_density,col_out,col_ref,draw,freq,legend,lwd,trim,x
+plot_permutest_rma	no		no	
+plot_permutest_rma_uni	no		no	
+plot_profile	yes	x,xlim,ylim,pch,xlab,ylab,main,refline,cline,draw,ax	yes	ax,cline,draw,main,pch,refline,x,xlab,xlim,ylab,ylim
+plot_profile_rma	no		no	
+plot_rma	yes	x,qqplot,draw,ax	yes	ax,draw,qqplot,x
+plot_rma_glmm	yes	x,qqplot	yes	qqplot,x
+plot_rma_mh	no		no	
+plot_rma_mv	yes	x,qqplot	yes	qqplot,x
+plot_rma_peto	no		no	
+plot_rma_uni	no		no	
+plot_rma_uni_selmodel	no		no	
+plot_vif	yes	x,breaks,freq,col,border,col_out,col_density,trim,adjust,lwd,draw,ax	yes	adjust,ax,border,breaks,col,col_density,col_out,draw,freq,lwd,trim,x
+plot_vif_rma	no		no	
+points	no		no	
+points_regplot	yes	x,trace	yes	trace,x
+predict	yes	x,newmods,intercept,tau2_levels,gamma2_levels,hetvar,prob,addx,level,adjust,digits,transf,targs,vcov,newscale,addz	yes	addx,addz,adjust,digits,gamma2_levels,hetvar,intercept,level,newmods,newscale,prob,targs,tau2_levels,transf,vcov,x
+predict_matreg	yes	object,newmods,intercept,addx,level,adjust,digits,transf,targs,vcov,names,colnames,rownames,na_action	no	addx,adjust,colnames,digits,intercept,level,na_action,names,newmods,object,rownames,targs,transf,vcov
+predict_rma	no		no	
+predict_rma_ls	no		no	
+print	no		no	
+print_anova	no		no	
+print_anova_rma	no		no	
+print_confint	no		no	
+print_confint_matreg	yes	x,digits,file	no	digits,file,x
+print_confint_rma	no		no	
+print_deltamethod	yes	x,digits,signif_stars,signif_legend,file	no	digits,file,signif_legend,signif_stars,x
+print_escalc	yes	x,digits,file	yes	digits,file,x
+print_fsn	no		no	
+print_gosh	no		no	
+print_gosh_rma	no		no	
+print_hc	no		no	
+print_hc_rma	no		no	
+print_hc_rma_uni	no		no	
+print_hettest	no		no	
+print_infl	no		no	
+print_infl_rma	no		no	
+print_infl_rma_uni	no		no	
+print_list	no		no	
+print_list_anova	yes	x,digits,file	no	digits,file,x
+print_list_anova_rma	no		no	
+print_list_confint	no		no	
+print_list_confint_rma	no		no	
+print_list_rma	no		no	
+print_matreg	yes	x,digits,signif_stars,signif_legend,file	no	digits,file,signif_legend,signif_stars,x
+print_permutest	no		no	
+print_permutest_rma	no		no	
+print_permutest_rma_uni	no		no	
+print_profile	no		no	
+print_profile_rma	no		no	
+print_ranktest	no		no	
+print_regtest	no		no	
+print_rma	no		no	
+print_rma_glmm	no		no	digits,file,showfit,signif_legend,signif_stars,x
+print_rma_mh	no		no	
+print_rma_mv	no		no	
+print_rma_peto	no		no	
+print_rma_uni	no		no	
+print_summary	no		no	
+print_summary_matreg	no		no	
+print_summary_rma	no		no	
+print_tes	no		no	
+print_vcovmat	no		no	
+print_vif	no		no	
+print_vif_rma	no		no	
+profile	yes	fitted	yes	fitted
+profile_rma	no		no	
+profile_rma_ls	yes	fitted,alpha,xlim,ylim,steps,lltol,progbar,parallel,ncpus,cl,plot,exp	yes	alpha,cl,exp,fitted,lltol,ncpus,parallel,plot,progbar,steps,xlim,ylim
+profile_rma_mv	no		no	cl,exp,fitted,gamma2,lltol,ncpus,parallel,phi,plot,progbar,refit,rho,sigma2,steps,tau2,xlim,ylim
+profile_rma_uni	no		no	cl,exp,fitted,lltol,ncpus,parallel,plot,progbar,sqrt,steps,xlim,ylim
+profile_rma_uni_selmodel	no		no	
+qqnorm	yes	y,type,pch,col,bg,grid,envelope,level,bonferroni,reps,smooth,bass,label,offset,pos,lty,seed,draw,ax,_trace	no	_trace,ax,bass,bg,bonferroni,col,draw,envelope,grid,label,level,lty,offset,pch,pos,reps,seed,smooth,type,y
+qqnorm_rma	no		no	
+qqnorm_rma_glmm	yes	y	yes	y
+qqnorm_rma_mh	no		no	
+qqnorm_rma_mv	yes	y	yes	y
+qqnorm_rma_peto	no		no	
+qqnorm_rma_uni	no		no	
+radial	yes	x,center,xlim,zlim,xlab,zlab,atz,aty,steps,level,digits,transf,targs,pch,col,bg,back,arc_res,cex,cex_lab,cex_axis,draw,ax,_trace	no	_trace,arc_res,aty,atz,ax,back,bg,center,cex,cex_axis,cex_lab,col,digits,draw,level,pch,steps,targs,transf,x,xlab,xlim,zlab,zlim
+radial_rma	no		no	
+ranef	yes	x,level,transf,targs	yes	level,targs,transf,x
+ranef_rma	no		no	
+ranef_rma_mv	no		no	
+ranef_rma_uni	no		no	
+ranktest	yes	x,vi,sei,digits	yes	digits,sei,vi,x
+rbind	no		no	
+rbind_escalc	yes	deparse_level	yes	deparse_level
+rcalc	yes	x,ni,data,rtoz,nfun,sparse	yes	data,nfun,ni,rtoz,sparse,x
+regplot	yes	x,mod,pred,ci,pi,shade,xlim,ylim,predlim,olim,xlab,ylab,at,digits,transf,atransf,targs,level,pch,psize,plim,col,bg,slab,grid,refline,label,offset,labsize,lcol,lwd,lty,legend,xvals,grep,fixed,at_lab,draw,ax	no	at,at_lab,atransf,ax,bg,ci,col,digits,draw,fixed,grep,grid,label,labsize,lcol,legend,level,lty,lwd,mod,offset,olim,pch,pi,plim,pred,predlim,psize,refline,shade,slab,targs,transf,x,xlab,xlim,xvals,ylab,ylim
+regplot_rma	no		no	
+regtest	yes	x,vi,sei,ni,model,predictor,ret_fit,digits	yes	digits,model,ni,predictor,ret_fit,sei,vi,x
+replmiss	yes	x,y,data	no	data,x,y
+reporter	yes	x,dir,filename,format,open,digits,forest,funnel,footnotes,verbose,object_name,call	no	call,digits,dir,filename,footnotes,forest,format,funnel,object_name,open,verbose,x
+reporter_rma	no		no	
+reporter_rma_uni	no		no	
+residuals	yes	x,type	yes	type,x
+residuals_rma	no		no	
+rma	yes	yi,vi,sei,weights,mods,scale,measure,data,slab,subset,add,to,drop00,intercept,method,weighted,test,level,btt,att,tau2,verbose,digits,control,na_action	yes	add,att,btt,control,data,digits,drop00,intercept,level,measure,method,mods,na_action,scale,sei,slab,subset,tau2,test,to,verbose,vi,weighted,weights,yi
+rma_glmm	yes	ai,bi,ci,di,n1i,n2i,x1i,x2i,t1i,t2i,xi,mi,ti,ni,mods,measure,data,slab,subset,add,to,drop00,intercept,model,method,coding,cor,test,level,btt,nAGQ,verbose,digits,control,na_action	yes	add,ai,bi,btt,ci,coding,control,cor,data,di,digits,drop00,intercept,level,measure,method,mi,model,mods,n1i,n2i,nAGQ,na_action,ni,slab,subset,t1i,t2i,test,ti,to,verbose,x1i,x2i,xi
+rma_mh	yes	ai,bi,ci,di,n1i,n2i,x1i,x2i,t1i,t2i,measure,data,slab,subset,add,to,drop00,correct,level,verbose,digits	yes	add,ai,bi,ci,correct,data,di,digits,drop00,level,measure,n1i,n2i,slab,subset,t1i,t2i,to,verbose,x1i,x2i
+rma_mv	yes	yi,V,W,mods,data,slab,subset,random,struct,intercept,method,test,dfs,level,btt,R,Rscale,sigma2,tau2,rho,gamma2,phi,cvvc,sparse,verbose,control,digits,na_action	yes	R,Rscale,V,W,btt,control,cvvc,data,dfs,digits,gamma2,intercept,level,method,mods,na_action,phi,random,rho,sigma2,slab,sparse,struct,subset,tau2,test,verbose,yi
+rma_peto	yes	ai,bi,ci,di,n1i,n2i,data,slab,subset,add,to,drop00,level,verbose,digits	yes	add,ai,bi,ci,data,di,digits,drop00,level,n1i,n2i,slab,subset,to,verbose
+rma_uni	yes	yi,vi,sei,weights,mods,scale,measure,data,slab,subset,add,to,drop00,intercept,method,weighted,test,level,btt,att,tau2,verbose,digits,control,na_action	yes	add,att,btt,control,data,digits,drop00,intercept,level,measure,method,mods,na_action,scale,sei,slab,subset,tau2,test,to,verbose,vi,weighted,weights,yi
+robust	yes	x,cluster,adjust,clubSandwich,digits	yes	adjust,clubSandwich,cluster,digits,x
+robust_rma	no		no	
+robust_rma_mv	no		no	
+robust_rma_uni	no		no	
+rstandard	yes	x,type,cluster,digits,na_action	no	cluster,digits,na_action,type,x
+rstandard_rma	no		no	
+rstandard_rma_mh	no		no	
+rstandard_rma_mv	no		no	
+rstandard_rma_peto	no		no	
+rstandard_rma_uni	no		no	
+rstudent	yes	x,cluster,reestimate,digits,na_action	no	cluster,digits,na_action,progbar,reestimate,x
+rstudent_rma	no		no	
+rstudent_rma_mh	no		no	
+rstudent_rma_mv	no		no	
+rstudent_rma_peto	no		no	
+rstudent_rma_uni	no		no	
+se	yes	object	yes	object,x
+se_default	yes	object	yes	object
+se_rma	yes	object,type	yes	object,type
+selmodel	yes	x,type,alternative,prec,subset,delta,steps,decreasing,verbose,digits,control	yes	alternative,control,decreasing,delta,digits,prec,steps,subset,type,verbose,x
+selmodel_rma	no		no	
+selmodel_rma_uni	no		no	
+setmfopt	yes		yes	
+sigma	yes	x,REML	yes	REML,x
+sigma_matreg	no		no	
+simulate	no		no	
+simulate_rma	yes	x,nsim,seed,olim,na_action	yes	na_action,nsim,olim,seed,x
+summary	yes	object	yes	digits,object,self,x
+summary_escalc	yes	object,out_names,var_names,H0,append,replace,level,olim,digits,transf	yes	H0,append,digits,level,object,olim,out_names,replace,transf,var_names
+summary_matreg	yes	object,digits	no	digits,object
+summary_rma	no		no	
+tail	no		no	
+tail_list	no		no	
+tail_list_rma	yes	x,n	no	n,x
+tes	yes	x,vi,sei,H0,alternative,alpha,theta,tau2,test,tes_alternative,progbar,tes_alpha,digits	yes	H0,alpha,alternative,digits,progbar,sei,tau2,tes_alpha,tes_alternative,test,theta,vi,x
+to_long	yes	measure,ai,bi,ci,di,n1i,n2i,x1i,x2i,t1i,t2i,m1i,m2i,sd1i,sd2i,xi,mi,ri,ti,sdi,ni,data,slab,subset,add,to,drop00,vlong,append,var_names	no	add,ai,append,bi,ci,data,di,drop00,m1i,m2i,measure,mi,n1i,n2i,ni,ri,sd1i,sd2i,sdi,slab,subset,t1i,t2i,ti,to,var_names,vlong,x1i,x2i,xi
+to_table	yes	measure,ai,bi,ci,di,n1i,n2i,x1i,x2i,t1i,t2i,m1i,m2i,sd1i,sd2i,xi,mi,ri,ti,sdi,ni,data,slab,subset,add,to,drop00,rows,cols	yes	add,ai,bi,ci,cols,data,di,drop00,m1i,m2i,measure,mi,n1i,n2i,ni,ri,rows,sd1i,sd2i,sdi,slab,subset,t1i,t2i,ti,to,x1i,x2i,xi
+to_wide	yes	data,study,grp,ref,grpvars,postfix,addid,addcomp,adddesign,minlen,var_names	no	addcomp,adddesign,addid,data,grp,grpvars,minlen,postfix,ref,study,var_names
+transf_abt	yes	xi	no	xi
+transf_ahw	yes	xi	no	xi
+transf_arcsin	yes	xi	no	xi
+transf_clestod	yes	xi	no	xi
+transf_dtobesd	yes	xi	no	xi
+transf_dtocles	yes	xi	no	xi
+transf_dtocles_int	yes	xi,targs	no	targs,xi
+transf_dtocliffd	yes	xi	no	xi
+transf_dtolnor_logis	yes	xi	no	xi
+transf_dtolnor_norm	yes	xi	no	xi
+transf_dtomd	yes	xi,targs	no	targs,xi
+transf_dtoovl	yes	xi	no	xi
+transf_dtorbis	yes	xi,n1i,n2i	no	n1i,n2i,xi
+transf_dtorpb	yes	xi,n1i,n2i	no	n1i,n2i,xi
+transf_dtou1	yes	xi	no	xi
+transf_dtou2	yes	xi	no	xi
+transf_dtou3	yes	xi	no	xi
+transf_exp_int	yes	xi,targs	no	targs,xi
+transf_exp_mode	yes	xi,targs	no	targs,xi
+transf_iabt	yes	xi	no	xi
+transf_iabt_int	yes	xi,targs	no	targs,xi
+transf_iabt_mode	yes	xi,targs	no	targs,xi
+transf_iahw	yes	xi	no	xi
+transf_iahw_int	yes	xi,targs	no	targs,xi
+transf_iahw_mode	yes	xi,targs	no	targs,xi
+transf_iarcsin	yes	xi	no	xi
+transf_iarcsin_int	yes	xi,targs	no	targs,xi
+transf_iarcsin_mode	yes	xi,targs	no	targs,xi
+transf_iirft	yes	xi,ti	no	ti,xi
+transf_ilogit	yes	xi	no	xi
+transf_ilogit_int	yes	xi,targs	no	targs,xi
+transf_ilogit_mode	yes	xi,targs	no	targs,xi
+transf_ipft	yes	xi,ni	no	ni,xi
+transf_ipft_hm	yes	xi,targs	no	targs,xi
+transf_iprobit	yes	xi	no	xi
+transf_iprobit_int	yes	xi,targs	no	targs,xi
+transf_iprobit_mode	yes	xi,targs	no	targs,xi
+transf_irft	yes	xi,ti	no	ti,xi
+transf_isqrt	yes	xi	no	xi
+transf_lnortod_logis	yes	xi	no	xi
+transf_lnortod_norm	yes	xi	no	xi
+transf_lnortord	yes	xi,pc	no	pc,xi
+transf_lnortorr	yes	xi,pc	no	pc,xi
+transf_lnortortet_digby	yes	xi	no	xi
+transf_lnortortet_pearson	yes	xi	no	xi
+transf_logit	yes	xi	no	xi
+transf_pft	yes	xi,ni	no	ni,xi
+transf_probit	yes	xi	no	xi
+transf_r2toz	yes	xi	no	xi
+transf_rpbtod	yes	xi,n1i,n2i	no	n1i,n2i,xi
+transf_rpbtorbis	yes	xi,pi	no	pi,xi
+transf_rtod	yes	xi,n1i,n2i	no	n1i,n2i,xi
+transf_rtorpb	yes	xi,pi	no	pi,xi
+transf_rtoz	yes	xi	no	xi
+transf_ztor	yes	xi	no	xi
+transf_ztor2	yes	xi	no	xi
+transf_ztor_int	yes	xi,targs	no	targs,xi
+transf_ztor_mode	yes	xi,targs	no	targs,xi
+trimfill	yes	x,side,estimator,maxiter,verbose,ilim	yes	estimator,ilim,maxiter,side,verbose,x
+trimfill_rma	no		no	
+trimfill_rma_uni	no		no	
+update	yes	object,formula_,evaluate	yes	evaluate,formula_,object,x
+update_rma	yes	x,formula_,evaluate	yes	evaluate,formula_,x
+vcalc	yes	vi,cluster,subgroup,obs,type,time1,time2,grp1,grp2,w1,w2,data,rho,phi,rvars,checkpd,nearpd,sparse,retdat	no	checkpd,cluster,data,grp1,grp2,nearpd,obs,phi,retdat,rho,rvars,sparse,subgroup,time1,time2,type,vi,w1,w2
+vcov	yes	x,type	yes	type,x
+vcov_deltamethod	yes	object	yes	object
+vcov_matreg	no		no	
+vcov_rma	no		no	
+vec2mat	yes	x,diag,corr,dimnames	no	corr,diag,dimnames,x
+vif	yes	x,btt,att,table,reestimate,sim,progbar,seed,digits	yes	att,btt,digits,progbar,reestimate,seed,sim,table,x
+vif_rma	no		no	
+weights	yes	x	yes	na_action,type,x
+weights_rma	no		no	
+weights_rma_glmm	no		no	
+weights_rma_mh	no		no	
+weights_rma_mv	no		no	
+weights_rma_peto	no		no	
+weights_rma_uni	no		no	

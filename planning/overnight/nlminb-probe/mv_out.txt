@@ -1,0 +1,21 @@
+cases 86 strict-clean current 66 strict-clean drmnf 78
+time-UN                      current:  6 bad, worst 9.7e-05  drmnf:  6 bad, worst 9.7e-05
+time-AR                      current:  1 bad, worst 1.3e-06  drmnf:  1 bad, worst 1.3e-06
+time-DIAG                    current:  4 bad, worst 1.6e-05  drmnf:  4 bad, worst 1.6e-05
+time-UN-mods                 current:  3 bad, worst 1.0e-05  drmnf:  3 bad, worst 5.5e-06
+time-HAR-mods                current:  1 bad, worst 4.6e-06  drmnf:  0 bad, worst 0.0e+00
+sp-SPGAU                     current: 21 bad, worst 2.3e+286 drmnf:  1 bad, worst 1.9e-06
+sp-SPEXP-2groups             current:  1 bad, worst 4.4e-06  drmnf:  1 bad, worst 4.2e-06
+R-mods                       current:  3 bad, worst 6.5e-06  drmnf:  0 bad, worst 0.0e+00
+two-UN-HCS                   current: 24 bad, worst 4.7e+09  drmnf: 24 bad, worst 2.5e+00
+two-CS-DIAG                  current:  2 bad, worst 1.1e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN-cvvc-varcov        current:  1 bad, worst 2.2e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN-cvvc-varcor        current:  2 bad, worst 2.2e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN                    current:  1 bad, worst 2.2e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-HCS                   current:  7 bad, worst 5.7e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-HAR                   current:  7 bad, worst 5.7e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN-nlminb-rel6        current: 16 bad, worst 6.2e-03  drmnf: 16 bad, worst 6.2e-03
+time-HCS-fix                 current:  4 bad, worst 8.3e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN-opt-nlminb         current:  1 bad, worst 2.2e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN-nochol             current:  7 bad, worst 5.7e-06  drmnf:  0 bad, worst 0.0e+00
+berkey-UN-init               current:  8 bad, worst 1.7e-05  drmnf:  0 bad, worst 0.0e+00

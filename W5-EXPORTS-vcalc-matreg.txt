@@ -1,2 +1,0 @@
-# new public names from lane W5 (vcalc/matreg), Python; the lead adds them to __init__.py
-from .w5_matreg import matreg, Matreg
