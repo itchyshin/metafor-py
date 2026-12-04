@@ -1,0 +1,221 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch root, 2026-12-01).",
+ "entries": [
+  {
+   "match": "Result (log risk ratios), value by value in the three languages:",
+   "span": true,
+   "python": "Result (log risk ratios), value by value in R and Python:",
+   "julia": "Result (log risk ratios), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (pooled result), value by value in the three languages:",
+   "span": true,
+   "python": "Result (pooled result), value by value in R and Python:",
+   "julia": "Result (pooled result), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (prediction interval), value by value in the three languages:",
+   "span": true,
+   "python": "Result (prediction interval), value by value in R and Python:",
+   "julia": "Result (prediction interval), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (heterogeneity), value by value in the three languages:",
+   "span": true,
+   "python": "Result (heterogeneity), value by value in R and Python:",
+   "julia": "Result (heterogeneity), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (odds ratios), value by value in the three languages:",
+   "span": true,
+   "python": "Result (odds ratios), value by value in R and Python:",
+   "julia": "Result (odds ratios), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (moderators), value by value in the three languages:",
+   "span": true,
+   "python": "Result (moderators), value by value in R and Python:",
+   "julia": "Result (moderators), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (subgroups), value by value in the three languages:",
+   "span": true,
+   "python": "Result (subgroups), value by value in R and Python:",
+   "julia": "Result (subgroups), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (likelihood ratio test), value by value in the three languages:",
+   "span": true,
+   "python": "Result (likelihood ratio test), value by value in R and Python:",
+   "julia": "Result (likelihood ratio test), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (leave one out), value by value in the three languages:",
+   "span": true,
+   "python": "Result (leave one out), value by value in R and Python:",
+   "julia": "Result (leave one out), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (weights (%)), value by value in the three languages:",
+   "span": true,
+   "python": "Result (weights (%)), value by value in R and Python:",
+   "julia": "Result (weights (%)), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (standardized mean differences), value by value in the three languages:",
+   "span": true,
+   "python": "Result (standardized mean differences), value by value in R and Python:",
+   "julia": "Result (standardized mean differences), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (aggregated effect sizes), value by value in the three languages:",
+   "span": true,
+   "python": "Result (aggregated effect sizes), value by value in R and Python:",
+   "julia": "Result (aggregated effect sizes), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (reshaped tables), value by value in the three languages:",
+   "span": true,
+   "python": "Result (reshaped tables), value by value in R and Python:",
+   "julia": "Result (reshaped tables), value by value in R and Julia:"
+  },
+  {
+   "match": "Result (numbers read back from the CSV file), value by value in the three languages:",
+   "span": true,
+   "python": "Result (numbers read back from the CSV file), value by value in R and Python:",
+   "julia": "Result (numbers read back from the CSV file), value by value in R and Julia:"
+  },
+  {
+   "match": "each as a few lines of R, Python and Julia.",
+   "span": true,
+   "python": "each as a few lines of R and Python.",
+   "julia": "each as a few lines of R and Julia."
+  },
+  {
+   "match": "beside the Python and Julia numbers.",
+   "span": true,
+   "python": "beside the Python numbers.",
+   "julia": "beside the Julia numbers."
+  },
+  {
+   "match": "In Python the result is converted to a pandas DataFrame with `.to_pandas()`; in Julia the two new columns are added to the DataFrame.",
+   "span": true,
+   "python": "In Python the result is converted to a pandas DataFrame with `.to_pandas()`.",
+   "julia": "In Julia the two new columns are added to the DataFrame."
+  },
+  {
+   "match": "in all three languages, the intercept being number 1",
+   "span": true,
+   "python": "in R and Python, the intercept being number 1",
+   "julia": "in R and Julia, the intercept being number 1"
+  },
+  {
+   "match": "The split uses `split` in R, `groupby` in pandas and `groupby` with `combine` in DataFrames.",
+   "span": true,
+   "python": "The split uses `split` in R and `groupby` in pandas.",
+   "julia": "The split uses `split` in R and `groupby` with `combine` in DataFrames."
+  },
+  {
+   "match": "All three languages warn that",
+   "span": true,
+   "python": "Both languages warn that",
+   "julia": "Both languages warn that"
+  },
+  {
+   "match": "so in Python and Julia the data frame is first passed",
+   "span": true,
+   "python": "so in Python the data frame is first passed",
+   "julia": "so in Julia the data frame is first passed"
+  },
+  {
+   "match": "In Python and Julia the result is a small R-style frame, turned into a pandas DataFrame or a DataFrame in one line.",
+   "span": true,
+   "python": "In Python the result is a small R-style frame, turned into a pandas DataFrame in one line.",
+   "julia": "In Julia the result is a small R-style frame, turned into a DataFrame in one line."
+  },
+  {
+   "match": "`write.csv`, `DataFrame.to_csv`, or a delimited-file writer in Julia.",
+   "span": true,
+   "python": "`write.csv` or `DataFrame.to_csv`.",
+   "julia": "`write.csv` or a delimited-file writer."
+  },
+  {
+   "match": "The three forest plots and the three funnel plots show the same numbers.",
+   "span": true,
+   "python": "The two forest plots and the two funnel plots show the same numbers.",
+   "julia": "The two forest plots and the two funnel plots show the same numbers."
+  },
+  {
+   "match": "(base R graphics, matplotlib, CairoMakie)",
+   "span": true,
+   "python": "(base R graphics and matplotlib)",
+   "julia": "(base R graphics and CairoMakie)"
+  },
+  {
+   "match": "Julia: `escalc` accepts column names as symbols (`ai = :tpos`), and the `yi` and `vi` vectors are added to the DataFrame.",
+   "span": true,
+   "python": "",
+   "julia": "Julia: `escalc` accepts column names as symbols (`ai = :tpos`), and the `yi` and `vi` vectors are added to the DataFrame."
+  },
+  {
+   "match": "Python: effect sizes come back as an effect size object and `.to_pandas()` gives a DataFrame; results such as the leave-one-out table are collected with `pd.DataFrame` or `pd.Series`. ",
+   "span": true,
+   "python": "Python: effect sizes come back as an effect size object and `.to_pandas()` gives a DataFrame; results such as the leave-one-out table are collected with `pd.DataFrame` or `pd.Series`. ",
+   "julia": ""
+  },
+  {
+   "match": "  - Julia: `DataFrame(es)` on the result of `escalc` raises an error (the effect size object is not a Tables.jl table), so the recipes take `es.yi` and `es.vi`.\n",
+   "span": true,
+   "python": "",
+   "julia": "  - Julia: `DataFrame(es)` on the result of `escalc` raises an error (the effect size object is not a Tables.jl table), so the recipes take `es.yi` and `es.vi`.\n"
+  },
+  {
+   "match": "  - Julia: `Metafor` and `DataFrames` both export a function called `nrow`, so a bare `nrow(df)` is ambiguous when both are loaded. Use `size(df, 1)` or `DataFrames.nrow(df)`.\n",
+   "span": true,
+   "python": "",
+   "julia": "  - Julia: `Metafor` and `DataFrames` both export a function called `nrow`, so a bare `nrow(df)` is ambiguous when both are loaded. Use `size(df, 1)` or `DataFrames.nrow(df)`.\n"
+  },
+  {
+   "match": "  - Julia: `to_long` returns the count columns as floating point numbers (`4.0`), where R keeps integers. The values are the same.\n",
+   "span": true,
+   "python": "",
+   "julia": "  - Julia: `to_long` returns the count columns as floating point numbers (`4.0`), where R keeps integers. The values are the same.\n"
+  },
+  {
+   "match": "\n  - Python: pass the frame that `to_long` returned straight to `to_wide` and convert to pandas afterwards. A pandas DataFrame built from the `to_dict()` output of `to_long` was rejected by `to_wide` in our test, because its factor columns are not plain values.",
+   "span": true,
+   "python": "\n  - Python: pass the frame that `to_long` returned straight to `to_wide` and convert to pandas afterwards. A pandas DataFrame built from the `to_dict()` output of `to_long` was rejected by `to_wide` in our test, because its factor columns are not plain values.",
+   "julia": ""
+  },
+  {
+   "match": "  - Python and Julia: `aggregate` needs an effect size object, as in R (where the method belongs to the `escalc` class). A plain pandas DataFrame or Julia DataFrame is rejected with an error.",
+   "span": true,
+   "python": "  - Python: `aggregate` needs an effect size object, as in R (where the method belongs to the `escalc` class). A plain pandas DataFrame is rejected with an error.",
+   "julia": "  - Julia: `aggregate` needs an effect size object, as in R (where the method belongs to the `escalc` class). A plain Julia DataFrame is rejected with an error."
+  },
+  {
+   "match": "missing from the Python or Julia versions. Every call on this page was run in all three languages.",
+   "span": true,
+   "python": "missing from the Python version. Every call on this page was run in both languages.",
+   "julia": "missing from the Julia version. Every call on this page was run in both languages."
+  },
+  {
+   "match": " The Julia figures need CairoMakie.",
+   "span": true,
+   "python": "",
+   "julia": " The Julia figures need CairoMakie."
+  },
+  {
+   "match": "in any of them is 4.8e-11;",
+   "span": true,
+   "python": "in any of them is 4.8e-11;",
+   "julia": "in any of them is 3.2e-11;"
+  },
+  {
+   "match": "The largest differences (about 5e-11)",
+   "span": true,
+   "python": "The largest differences (about 5e-11)",
+   "julia": "The largest differences (about 3e-11)"
+  }
+ ]
+}

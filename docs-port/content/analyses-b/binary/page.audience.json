@@ -1,0 +1,41 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "This page fits all three on the same data",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "`rma_mh` (Python, Julia)",
+   "span": true,
+   "python": "`rma_mh` (Python)",
+   "julia": "`rma_mh` (Julia)"
+  },
+  {
+   "match": "across the three languages.",
+   "span": true,
+   "python": "between R and Python.",
+   "julia": "between R and Julia."
+  },
+  {
+   "match": "(in Python and Julia, with the package on the path)",
+   "span": true,
+   "python": "(in Python, with the package on the path)",
+   "julia": "(in Julia, with the package on the path)"
+  },
+  {
+   "match": "The three odds-ratio methods agree.",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "**Agreement across languages.**",
+   "span": true,
+   "python": "**Agreement with R.**",
+   "julia": "**Agreement with R.**"
+  }
+ ]
+}

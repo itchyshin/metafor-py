@@ -1,0 +1,92 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "so no random numbers are involved and the three languages run exactly the same permutations",
+   "python": "This page uses the six trials of `dat.hine1989` of the metadat package (events and group sizes in a treatment and a control group). With six trials every rearrangement can be listed\n(`exact = TRUE`): 2^6 = 64 sign patterns for the intercept-only model and 6! = 720 orderings for a meta-regression, so no random numbers are involved and R and Python run exactly the same permutations.\nPart 1 draws the distribution of the z value of the pooled estimate. Part 2 regresses the log odds ratios on the standard error (an Egger-type small-study regression) and draws the distributions of the slope's z value\nand of the omnibus QM test. A further figure shows the distribution of the slope itself (`stat = \"coef\"`). Part 3 uses the 13 BCG trials, where there are far too many rearrangements to list, and draws the random version\nwith 2000 draws, which is the one case here where R and Python cannot give the same numbers.",
+   "julia": "This page uses the six trials of `dat.hine1989` of the metadat package (events and group sizes in a treatment and a control group). With six trials every rearrangement can be listed\n(`exact = TRUE`): 2^6 = 64 sign patterns for the intercept-only model and 6! = 720 orderings for a meta-regression, so no random numbers are involved and R and Julia run exactly the same permutations.\nPart 1 draws the distribution of the z value of the pooled estimate. Part 2 regresses the log odds ratios on the standard error (an Egger-type small-study regression) and draws the distributions of the slope's z value\nand of the omnibus QM test. A further figure shows the distribution of the slope itself (`stat = \"coef\"`). Part 3 uses the 13 BCG trials, where there are far too many rearrangements to list, and draws the random version\nwith 2000 draws, which is the one case here where R and Julia cannot give the same numbers.",
+   "_by": "split2"
+  },
+  {
+   "match": "4. Compare the numbers behind the plots",
+   "python": "4. Compare the numbers behind the plots (observed value, p values, the quantiles of each permutation distribution) with R.",
+   "julia": "4. Compare the numbers behind the plots (observed value, p values, the quantiles of each permutation distribution) with R.",
+   "_by": "split2"
+  },
+  {
+   "match": "These snippets run on their own once the package and its metadat companion",
+   "python": "These snippets run on their own once the package and its metadat companion are installed. The scripts that produced the saved results (`plots-permutation-distribution.R`, `plots-permutation-distribution.py`) run these snippets and\nadditionally write the numbers to a results file. In Python the arguments are `mf.permutest(res, exact=True)` and `mf.plot_permutest(perm)` (R's `plot` method is a function of its own there).",
+   "julia": "These snippets run on their own once the package and its metadat companion are installed. The scripts that produced the saved results (`plots-permutation-distribution.R`, `plots-permutation-distribution.jl`) run these snippets and\nadditionally write the numbers to a results file. In Julia the arguments are `permutest(res; exact = true)` and `plot_permutest(perm; draw = true, file = \"...\")`, with the figure drawn by CairoMakie.",
+   "_by": "split2"
+  },
+  {
+   "match": "that normal theory would use. R, Python, Julia:",
+   "python": "The permutation distribution of the z value, intercept-only model, drawn with 16 bins; the dashed lines mark the observed value and its mirror image, the solid line is zero and the curve is the standard normal distribution\nthat normal theory would use. R, Python:",
+   "julia": "The permutation distribution of the z value, intercept-only model, drawn with 16 bins; the dashed lines mark the observed value and its mirror image, the solid line is zero and the curve is the standard normal distribution\nthat normal theory would use. R, Julia:",
+   "_by": "split2"
+  },
+  {
+   "match": "Meta-regression on the standard error: the omnibus test",
+   "python": "Meta-regression on the standard error: the omnibus test (top) and the slope (bottom). R, Python:",
+   "julia": "Meta-regression on the standard error: the omnibus test (top) and the slope (bottom). R, Julia:",
+   "_by": "split2"
+  },
+  {
+   "match": "The permutation distribution of the slope itself",
+   "python": "The permutation distribution of the slope itself (`stat = \"coef\"`). R, Python:",
+   "julia": "The permutation distribution of the slope itself (`stat = \"coef\"`). R, Julia:",
+   "_by": "split2"
+  },
+  {
+   "match": "The random version for the BCG trials",
+   "python": "The random version for the BCG trials (latitude as the moderator, 2000 random rearrangements). R, Python:",
+   "julia": "The random version for the BCG trials (latitude as the moderator, 2000 random rearrangements). R, Julia:",
+   "_by": "split2"
+  },
+  {
+   "match": "The three languages draw the same histograms",
+   "python": "Both languages draw the same histograms with the same bins and the same marked lines, because the permutation distributions are the same. They differ in styling: fonts, line widths, the colour of the shaded tail and the\nshape of the figure, which is each language's own drawing code (R base graphics, matplotlib). The R and Python figures follow the sizes asked for (1400 by 900, and 1400 by 1400 for the meta-regression).\nOne further visible difference is in the meta-regression figure, in the title of the coefficient panel: R titles it \"Coefficient: sei\" (the name of the moderator), Python \"Coefficient: X2\". Python falls back to a generic label \"X\" plus a number when the result carries no coefficient names, and counts the intercept in that number. Why the name is missing in Python was not investigated, so the cause is untested; the slope itself is the same coefficient in both.",
+   "julia": "Both languages draw the same histograms with the same bins and the same marked lines, because the permutation distributions are the same. They differ in styling: fonts, line widths, the colour of the shaded tail and the\nshape of the figure, which is each language's own drawing code (R base graphics, Makie). The Julia figures in this run are 1200 pixels wide and 1200 pixels tall, except the meta-regression figure, which is 1200 by 1320; the R figures follow the sizes asked for (1400 by 900, and 1400 by 1400 for the meta-regression).\nOne further visible difference is in the meta-regression figure, in the title of the coefficient panel: R titles it \"Coefficient: sei\" (the name of the moderator), Julia \"Coefficient: X1\". Julia falls back to a generic label \"X\" plus a number when the result carries no coefficient names, and does not count the intercept in that number. Why the name is missing in Julia was not investigated, so the cause is untested; the slope itself is the same coefficient in both.",
+   "_by": "split2"
+  },
+  {
+   "match": "With only six trials the number of rearrangements",
+   "python": "With only six trials the number of rearrangements (64 or 720) is below `iter = 1000`, and `permutest` then lists all of them instead of drawing: asking for `iter = 1000` on the six-trial meta-regression gave the exact p values\n(0.536111 for the intercept and 0.9875 for the slope in R, and the same in Python). That is why the random-version section uses the BCG trials, with about 3.9e8 distinct rearrangements.",
+   "julia": "With only six trials the number of rearrangements (64 or 720) is below `iter = 1000`, and `permutest` then lists all of them instead of drawing: asking for `iter = 1000` on the six-trial meta-regression gave the exact p values\n(0.536111 for the intercept and 0.9875 for the slope in R, and the same in Julia). That is why the random-version section uses the BCG trials, with about 3.9e8 distinct rearrangements.",
+   "_by": "split2"
+  },
+  {
+   "match": "Everything this page uses runs in all three languages",
+   "python": "Everything this page uses runs in both languages: exact and random `permutest` on `rma.uni` fits, the plot of the permutation distribution of the z value, of the coefficient (`stat = \"coef\"`) and of the omnibus test, and\nthe switch from random to exact enumeration when the number of rearrangements is below `iter`. Checked by running each option above. What cannot match R is the random version, as explained above: Python does not reproduce R's `set.seed()` stream.\nIf you need the same random rearrangements in R and Python, one way is to generate the permutation indices once, save them to a file and read them in both; this page does not do that.",
+   "julia": "Everything this page uses runs in both languages: exact and random `permutest` on `rma.uni` fits, the plot of the permutation distribution of the z value, of the coefficient (`stat = \"coef\"`) and of the omnibus test, and\nthe switch from random to exact enumeration when the number of rearrangements is below `iter`. Checked by running each option above. What cannot match R is the random version, as explained above: Julia does not reproduce R's `set.seed()` stream.\nIf you need the same random rearrangements in R and Julia, one way is to generate the permutation indices once, save them to a file and read them in both; this page does not do that.",
+   "_by": "split2"
+  },
+  {
+   "match": "**A tail that matters.**",
+   "python": "- **A tail that matters.** In the BCG example the observed z value (-4.04) lies far outside the bulk of the random permutation distribution, and the p values from 2000 draws are small in both languages (see the table), well above the resolution limit of 1/2000; the exact p value is not known without listing about 3.9e8 rearrangements.",
+   "julia": "- **A tail that matters.** In the BCG example the observed z value (-4.04) lies far outside the bulk of the random permutation distribution, and the p values from 2000 draws are small in both languages (see the table), well above the resolution limit of 1/2000; the exact p value is not known without listing about 3.9e8 rearrangements.",
+   "_by": "split2"
+  },
+  {
+   "match": "Permutations with |z| at least the observed |z|",
+   "span": true,
+   "python": "Permutations with \\|z\\| at least the observed \\|z\\|",
+   "julia": "Permutations with \\|z\\| at least the observed \\|z\\|",
+   "why": "absolute-value bars inside a table cell must be escaped, or the row splits into wrong cells"
+  },
+  {
+   "match": "Permutations with |z| of the slope at least the observed",
+   "span": true,
+   "python": "Permutations with \\|z\\| of the slope at least the observed",
+   "julia": "Permutations with \\|z\\| of the slope at least the observed",
+   "why": "absolute-value bars inside a table cell must be escaped, or the row splits into wrong cells"
+  },
+  {
+   "match": "Permutations with |slope| at least the observed",
+   "span": true,
+   "python": "Permutations with \\|slope\\| at least the observed",
+   "julia": "Permutations with \\|slope\\| at least the observed",
+   "why": "absolute-value bars inside a table cell must be escaped, or the row splits into wrong cells"
+  }
+ ]
+}

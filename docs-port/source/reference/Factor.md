@@ -4,37 +4,35 @@
 
 # `Factor`
 
-## Signature
+```{raw} html
+<p class="rd-title sig-summary">R factor: string labels (None = NA) and an ordered list of levels.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.Factor(values, levels=None, ordered=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L138-L175">Source on GitHub</a></p></div>
+```
 
-```text
-class Factor(values, levels=None, ordered=False)
+```{raw} html
+<p class="small no-rd">No R help page: this is a Python-only type: R <code>metafor</code> has no help page for this name, so this page shows the Python signature and docstring only.</p>
 ```
 
 ## Documentation
 
 ```{raw} html
-<div class="docstring"><p>R factor: string labels (None = NA) and an ordered list of levels.</p></div>
+<pre class="docstring">R factor: string labels (None = NA) and an ordered list of levels.</pre>
 ```
 
 
 ## R <code>metafor</code>
 
 ```{raw} html
-<p>No R function of this name. This is a Python-side name (container type, constant or helper).</p>
+<p>No R <code>metafor</code> function of this name. This is a Python-side name (container type, constant or helper).</p>
 ```
 
-## Measured against R
+## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> NOT VERIFIED means this function's output has not yet been compared with R's, so treat its results as unchecked. No R comparison is on record for this name in the project's recorded comparison reports. It does not mean the function is wrong.</p><p>The name does not appear in any of the recorded test reports.</p></div>
+<div class="status-py"><p><strong>NOT VERIFIED against R.</strong> A Python-only type or constant: R <code>metafor</code> has no function of this name, so there is nothing to compare with R.</p></div>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
-```
-
-```{raw} html
-<p>No export of the same R function in <code>metafor</code> for Julia at build time.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.Factor(...)</code>.</p><div class="same-elsewhere"><ul><li>R <code>metafor</code> has no function of this name: it is a Python-side type. R <code>metafor</code>: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Julia: <a href="http://127.0.0.1:8766/reference/index.html">the reference index of the Julia version</a></li></ul></div>
 ```

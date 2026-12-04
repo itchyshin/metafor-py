@@ -1,0 +1,225 @@
+{
+  "topic": "regtest",
+  "title": "Regression Test for Funnel Plot Asymmetry",
+  "r_functions": [
+    "regtest"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "regtest",
+        "r_name": "regtest",
+        "signature": "regtest(x, vi=None, sei=None, ni=None, model=\"rma\", predictor=\"sei\", ret_fit=False, digits=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to carry out (various versions of) Egger's regression test for funnel plot asymmetry.",
+  "usage": [
+    "regtest(x, vi=None, sei=None, ni=None, model=\"rma\", predictor=\"sei\", ret_fit=False, digits=None, **ddd)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "a vector with the effect size estimates or a fitted model from rma (an RmaUni, RmaMh or RmaPeto object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "vi",
+      "native_name": "vi",
+      "default": "None",
+      "description": "vector with the corresponding sampling variances. Ignored (with a warning) if x is a fitted model.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sei",
+      "native_name": "sei",
+      "default": "None",
+      "description": "vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ni",
+      "native_name": "ni",
+      "default": "None",
+      "description": "optional vector with the corresponding sample sizes (only relevant when using the sample sizes (or a transformation thereof) as predictor).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": null,
+      "default": null,
+      "description": "optional (logical or numeric) vector to specify the subset of studies that should be included in the test.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet. Select the studies before calling regtest (for example with a boolean mask on yi and vi)."
+    },
+    {
+      "r_name": "data",
+      "native_name": null,
+      "default": null,
+      "description": "optional data frame containing the variables given to the arguments above.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet. Pass the vectors themselves (for example dat[\"yi\"])."
+    },
+    {
+      "r_name": "model",
+      "native_name": "model",
+      "default": "\"rma\"",
+      "description": "either \"rma\" or \"lm\" to specify the type of model to use for the regression test. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "predictor",
+      "native_name": "predictor",
+      "default": "\"sei\"",
+      "description": "either \"sei\", \"vi\", \"ni\", \"ninv\", \"sqrtni\", or \"sqrtninv\" to specify the predictor to use for the regression test. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ret.fit",
+      "native_name": "ret_fit",
+      "default": "False",
+      "description": "logical to specify whether the full results from the fitted model should also be returned.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments: level, method and test are passed to the model fit (for model=\"rma\" with a vector input; when x is a fitted model these are taken from it).",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "Various tests for funnel plot asymmetry have been suggested in the literature, including the rank correlation test by Begg and Mazumdar (1994) and the regression test by Egger et al. (1997). Extensions, modifications, and further developments of the regression test are described (among others) by Macaskill et al. (2001), Sterne and Egger (2005), Harbord et al. (2006), Peters et al. (2006), Rücker et al. (2008), and Moreno et al. (2009). The various versions of the regression test differ in terms of the model (either a weighted regression model with a multiplicative dispersion term or a fixed/mixed-effects meta-regression model is used), in terms of the predictor variable that the estimates are hypothesized to be related to when publication bias is present (suggested predictors include the standard error, the sampling variance, and the sample size or transformations thereof), and in terms of the effect size measure used (e.g., for 2×2 table data, one has the choice between various measures). The idea behind the various tests is the same though: If there is a relationship between the estimates and the chosen predictor, then this usually implies asymmetry in the funnel plot, which in turn may be an indication of publication bias. The regtest function can be used to carry out various versions of the regression test.",
+    "Via argument x, one can either pass a vector with the effect size estimates to the function (and then the corresponding sampling variances via vi or the standard errors via sei) or a fitted model.",
+    "The model type for the regression test is chosen via the model argument, with model=\"lm\" for a weighted regression model with a multiplicative dispersion term or model=\"rma\" for a (mixed-effects) meta-regression model (the default).",
+    "The predictor for the test is chosen via the predictor argument: predictor=\"sei\" for the standard errors (the default), predictor=\"vi\" for the sampling variances, predictor=\"ni\" for the sample sizes, predictor=\"ninv\" for the inverse of the sample sizes, predictor=\"sqrtni\" for the square root of the sample sizes, or predictor=\"sqrtninv\" for the inverse square root of the sample sizes.",
+    "The effect size measure used for the regression test is simply determined by the values passed to the function or the measure that was used in fitting the original model (when passing a fitted model to the function).",
+    "When using the sample sizes (or a transformation thereof) as the predictor, one can use the ni argument to specify the sample sizes. When x is a vector with the estimates and it was computed with escalc, then the sample sizes should automatically be stored as an attribute of x and ni does not need to be specified.",
+    "When passing a fitted model to the function, arguments such as method, weighted, and test as used during the initial model fitting are also used for the regression test. If the model already included one or more moderators, then regtest will add the chosen predictor to the moderator(s) already included in the model. This way, one can test for funnel plot asymmetry after accounting first for the influence of the moderator(s) already included in the model.",
+    "The model used for conducting the regression test can also be used to obtain a 'limit estimate' of the pooled effect. In particular, when the standard errors, sampling variances, or inverse (square root) sample sizes are used as the predictor, the model intercept in essence reflects the estimate under infinite precision. This is sometimes (cautiously) interpreted as the pooled estimate adjusted for publication bias."
+  ],
+  "value": {
+    "summary": "A result object of class \"regtest\" (a BiasResult; its attributes use the R names with \".\" replaced by \"_\", and res[\"ci.lb\"] also works). It contains the following components. The results are formatted as text with the render_regtest function.",
+    "fields": [
+      {
+        "r_name": "model",
+        "native_name": "model",
+        "description": "the model used for the regression test."
+      },
+      {
+        "r_name": "predictor",
+        "native_name": "predictor",
+        "description": "the predictor used for the regression test."
+      },
+      {
+        "r_name": "zval",
+        "native_name": "zval",
+        "description": "the value of the test statistic."
+      },
+      {
+        "r_name": "pval",
+        "native_name": "pval",
+        "description": "the corresponding p-value"
+      },
+      {
+        "r_name": "dfs",
+        "native_name": "dfs",
+        "description": "the degrees of freedom of the test statistic (if the test is based on a t-distribution)."
+      },
+      {
+        "r_name": "fit",
+        "native_name": "fit",
+        "description": "the full results from the fitted model (when ret_fit=True)."
+      },
+      {
+        "r_name": "est",
+        "native_name": "est",
+        "description": "the limit estimate (only for predictors \"sei\", \"vi\", \"ninv\", or \"sqrtninv\" and when the model does not contain any additional moderators; None otherwise)."
+      },
+      {
+        "r_name": "ci.lb",
+        "native_name": "ci_lb",
+        "description": "lower bound of the confidence interval for the limit estimate."
+      },
+      {
+        "r_name": "ci.ub",
+        "native_name": "ci_ub",
+        "description": "upper bound of the confidence intervals for the limit estimate."
+      }
+    ]
+  },
+  "note": "The classical 'Egger test' is obtained by setting model=\"lm\" and predictor=\"sei\". For the random/mixed-effects version of the test, set model=\"rma\" (this is the default). See Sterne and Egger (2005) for details on these two types of models/tests.\n\nWhen conducting a classical 'Egger test', the test of the limit estimate is the same as the 'precision-effect test' (PET) of Stanley and Doucouliagos (2014). The limit estimate when using the sampling variance as predictor is sometimes called the 'precision-effect estimate with SE' (PEESE) (Stanley & Doucouliagos, 2014). A conditional procedure where we use the limit estimate when PET is not significant (i.e., when using the standard error as predictor) and the PEESE (i.e., when using the sampling variance as predictor) when PET is significant is sometimes called the PET-PEESE procedure (Stanley & Doucouliagos, 2014).\n\nAll of the tests do not directly test for publication bias, but for a relationship between the estimates and the chosen predictor. If such a relationship is present, then this usually implies asymmetry in the funnel plot, which in turn may be an indication of publication bias. However, it is important to keep in mind that there can be other reasons besides publication bias that could lead to asymmetry in the funnel plot. For example, the sampling variances can be inherently corrected with the estimates for various effect size measures, which can induce artificial asymmetry in the funnel plot unrelated to publication bias (Macaskill et al., 2001; Moreno et al., 2009; Peters et al., 2006; Pustejovsky & Rodgers, 2019; Zwetsloot et al., 2017). Using the sample sizes (or some transformation thereof) as the predictor can mitigate this issue.",
+  "references": [
+    "Begg, C. B., & Mazumdar, M. (1994). Operating characteristics of a rank correlation test for publication bias. Biometrics, 50(4), 1088–1101. https://doi.org/10.2307/2533446",
+    "Egger, M., Davey Smith, G., Schneider, M., & Minder, C. (1997). Bias in meta-analysis detected by a simple, graphical test. British Medical Journal, 315(7109), 629–634. https://doi.org/10.1136/bmj.315.7109.629",
+    "Harbord, R. M., Egger, M., & Sterne, J. A. C. (2006). A modified test for small-study effects in meta-analyses of controlled trials with binary endpoints. Statistics in Medicine, 25(20), 3443–3457. https://doi.org/10.1002/sim.2380",
+    "Macaskill, P., Walter, S. D., & Irwig, L. (2001). A comparison of methods to detect publication bias in meta-analysis. Statistics in Medicine, 20(4), 641–654. https://doi.org/10.1002/sim.698",
+    "Moreno, S. G., Sutton, A. J., Ades, A. E., Stanley, T. D., Abrams, K. R., Peters, J. L., & Cooper, N. J. (2009). Assessment of regression-based methods to adjust for publication bias through a comprehensive simulation study. BMC Medical Research Methodology, 9, 2. https://doi.org/10.1186/1471-2288-9-2",
+    "Peters, J. L., Sutton, A. J., Jones, D. R., Abrams, K. R., & Rushton, L. (2006). Comparison of two methods to detect publication bias in meta-analysis. Journal of the American Medical Association, 295(6), 676–680. https://doi.org/10.1001/jama.295.6.676",
+    "Pustejovsky, J. E., & Rodgers, M. A. (2019). Testing for funnel plot asymmetry of standardized mean differences. Research Synthesis Methods, 10(1), 57–71. https://doi.org/10.1002/jrsm.1332",
+    "Rücker, G., Schwarzer, G., & Carpenter, J. (2008). Arcsine test for publication bias in meta-analyses with binary outcomes. Statistics in Medicine, 27(5), 746–763. https://doi.org/10.1002/sim.2971",
+    "Stanley, T. D., & Doucouliagos, H. (2014). Meta-regression approximations to reduce publication selection bias. Research Synthesis Methods, 5(1), 60–78. https://doi.org/10.1002/jrsm.1095",
+    "Sterne, J. A. C., & Egger, M. (2005). Regression methods to detect publication and other bias in meta-analysis. In H. R. Rothstein, A. J. Sutton, & M. Borenstein (Eds.) Publication bias in meta-analysis: Prevention, assessment, and adjustments (pp. 99–110). Chichester, England: Wiley.",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+    "Zwetsloot, P.-P., Van Der Naald, M., Sena, E. S., Howells, D. W., IntHout, J., De Groot, J. A. H., Chamuleau, S. A. J., MacLeod, M. R., & Wever, K. E. (2017). Standardized mean differences cause funnel plot distortion in publication bias assessments. eLife, 6, e24260. https://doi.org/10.7554/elife.24260"
+  ],
+  "see_also": [
+    "render_regtest",
+    "ranktest",
+    "trimfill",
+    "tes",
+    "fsn",
+    "selmodel"
+  ],
+  "examples": {
+    "file": "examples/rd/regtest.py",
+    "note": "The examples of the R help page, translated line by line."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "vi",
+    "sei",
+    "ni",
+    "subset",
+    "data",
+    "model",
+    "predictor",
+    "ret.fit",
+    "digits",
+    "..."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "The three figures show the same points",
+   "python": "The two figures show the same points, the same pseudo confidence region (grey outside the 95% limits around the pooled estimate), the same dashed line and the same triangle.\nThey differ in styling only: fonts, the legend box and the fill of the legend triangle come from each language's own drawing code.",
+   "julia": "The two figures show the same points, the same pseudo confidence region (grey outside the 95% limits around the pooled estimate), the same dashed line and the same triangle.\nThey differ in styling only: fonts, the legend box and the fill of the legend triangle come from each language's own drawing code.",
+   "_by": "split2"
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 1.8e-14;\nno quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The tau^2 estimate and the meta-regression come from an iterative REML fit, so they agree less tightly than closed-form\nquantities (tau^2: 1.7e-17 for Python). Every value was produced by the scripts in this folder and written to `results_R.json` and `results_Python.json`.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 25 quantities. The largest absolute difference from R in any of them is 3.6e-14;\nno quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The tau^2 estimate and the meta-regression come from an iterative REML fit, so they agree less tightly than closed-form\nquantities (tau^2: 8.0e-17 for Julia). Every value was produced by the scripts in this folder and written to `results_R.json` and `results_Julia.json`.",
+   "_by": "split2"
+  },
+  {
+   "match": "Nothing needed on this page is missing.",
+   "python": "Nothing needed on this page is missing. One small note on plotting: the line, triangle and legend are added to the finished funnel plot by calling the plot recorder of the package\n(`lines`, `points`, `legend` on the recorded figure in Python), which stands in for R's base-graphics calls of the same names.",
+   "julia": "Nothing needed on this page is missing. One small note on plotting: the line, triangle and legend are added to the finished funnel plot by calling the plot recorder of the package\n(the recorder functions `lines!`, `points!`, `legend!` in Julia), which stands in for R's base-graphics calls of the same names.",
+   "_by": "split2"
+  }
+ ]
+}

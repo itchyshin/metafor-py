@@ -1,0 +1,97 @@
+{
+  "topic": "blsplit",
+  "title": "Split Block Diagonal Matrix",
+  "r_functions": [
+    "blsplit"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "blsplit",
+        "r_name": "blsplit",
+        "signature": "blsplit(x, cluster=None, fun=None, args=None, sort=False)"
+      }
+    ]
+  },
+  "description": "Function to split a block diagonal matrix into a list of sub-matrices.",
+  "usage": [
+    "blsplit(V, cluster=dat[\"study\"])",
+    "blsplit(V, cluster=dat[\"study\"], fun=np.round, args=[3])"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "required",
+      "description": "a block diagonal matrix.",
+      "availability": "available",
+      "note": "A numpy array; sparse matrices are accepted."
+    },
+    {
+      "r_name": "cluster",
+      "native_name": "cluster",
+      "default": "None",
+      "description": "vector to specify the clustering variable to use for splitting.",
+      "availability": "available",
+      "note": "Must be given."
+    },
+    {
+      "r_name": "fun",
+      "native_name": "fun",
+      "default": "None",
+      "description": "optional argument to specify a function to apply to each sub-matrix.",
+      "availability": "available",
+      "note": "A callable or the name of a numpy function."
+    },
+    {
+      "r_name": "args",
+      "native_name": "args",
+      "default": "None",
+      "description": "optional argument to specify any additional argument(s) for the function specified via fun.",
+      "availability": "available",
+      "note": "A dict gives named arguments; a list or tuple gives positional arguments."
+    },
+    {
+      "r_name": "sort",
+      "native_name": "sort",
+      "default": "False",
+      "description": "logical to specify whether to sort the list by the unique cluster values (the default is False).",
+      "availability": "available",
+      "note": "If False, blocks are in order of first appearance."
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "A dict of one or more sub-matrices (or the results of fun), keyed by the cluster value as a string (the key None stands for a missing cluster value).",
+    "fields": []
+  },
+  "note": "",
+  "references": [],
+  "see_also": [
+    "bldiag",
+    "vcalc"
+  ],
+  "examples": {
+    "file": "examples/rd/blsplit.py",
+    "note": "All R examples are translated."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "cluster",
+    "fun",
+    "args",
+    "sort"
+  ]
+}

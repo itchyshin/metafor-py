@@ -1,0 +1,20 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "Where the models are fitted by an optimiser (`rma.mv()` and the location-scale model), the language implementations stop at slightly different points, so the variance estimates agree less tightly than",
+   "python": "Where the models are fitted by an optimiser (`rma.mv()` and the location-scale model), Python and R stop at slightly different points, so the variance estimates agree less tightly than\nthe closed-form quantities (the means of the separate fits, which use the same Fisher-scoring algorithm, agree to rounding error). The permutation p values are multiples of 1/200 and depend on the random permutations and on a refit for each; the permutation\ntest uses R's own random-number generator in Python (same seed), so any difference in a permutation p value comes from the refits, not from different permutations.",
+   "julia": "Where the models are fitted by an optimiser (`rma.mv()` and the location-scale model), Julia and R stop at slightly different points, so the variance estimates agree less tightly than\nthe closed-form quantities (the means of the separate fits, which use the same Fisher-scoring algorithm, agree to rounding error). The permutation p values are multiples of 1/200 and depend on the random permutations and on a refit for each; the permutation\ntest uses R's own random-number generator in Julia (same seed), so any difference in a permutation p value comes from the refits, not from different permutations."
+  },
+  {
+   "match": "- The location-scale model with an identity link (`link = \"identity\"`) was not available in Python or Julia when this page was written",
+   "python": "- The location-scale model with an identity link (`link = \"identity\"`) was not available in Python when this page was written; it is available now (compared with R on fresh cases). Only the log link is used on this page. In R the identity link is a second parameterisation of the same variances.",
+   "julia": "- The location-scale model with an identity link (`link = \"identity\"`) was not available in Julia when this page was written; it is available now (compared with R on fresh cases). Only the log link is used on this page. In R the identity link is a second parameterisation of the same variances."
+  },
+  {
+   "match": "- `factor()` inside the `random` formula of `rma_mv()` was not accepted by Julia",
+   "python": "- On this page the grade is passed to the `random` formula of `rma_mv()` as a plain numeric column rather than with `factor()`, so the order of the tau^2 vector is the same as in R. `factor()` inside the formula is accepted (a test with `~ 1 | factor(g)` and `~ factor(g) | st` ran).",
+   "julia": "- `factor()` inside the `random` formula of `rma_mv()` was not accepted by Julia when this page was written, so the grade is passed as a plain numeric column here. Julia accepts it now and sorts text levels as R does (since its thirteenth fix round). This page keeps the numeric grade, so the order of the tau^2 vector is the same as in R either way."
+  }
+ ]
+}

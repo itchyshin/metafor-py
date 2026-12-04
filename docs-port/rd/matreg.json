@@ -1,0 +1,211 @@
+{
+  "topic": "matreg",
+  "title": "Fit Regression Models based on a Correlation and Covariance Matrix",
+  "r_functions": [
+    "matreg"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "matreg",
+        "r_name": "matreg",
+        "signature": "matreg(y, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False, nearpd=False, level=95, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to fit regression models based on a correlation and covariance matrix.",
+  "usage": [
+    "matreg(y, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False, nearpd=False, level=95, digits=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "y",
+      "native_name": "y",
+      "default": "(required)",
+      "description": "model formula given as a string (e.g., \"y ~ x1 + x2\") or the index (a 1-based number, as in R) or name (a string) of the outcome variable.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "None",
+      "description": "indices (given as a list of numbers) or names (given as a list of strings) of the predictor variables. Ignored when y is a formula.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "R",
+      "native_name": "R",
+      "default": "None (must be given)",
+      "description": "correlation or covariance matrix (or only the lower triangular part including the diagonal), as a numpy array or nested list. To give variable names, pass a tuple (matrix, names).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n",
+      "native_name": "n",
+      "default": "None",
+      "description": "sample size based on which the elements in the correlation/covariance matrix were computed.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "V",
+      "native_name": "V",
+      "default": "None",
+      "description": "variance-covariance matrix of the lower triangular elements of the correlation/covariance matrix. Either V or n should be specified, not both. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cov",
+      "native_name": "cov",
+      "default": "False",
+      "description": "logical to specify whether R is a covariance matrix (the default is false).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "means",
+      "native_name": "means",
+      "default": "None",
+      "description": "optional vector to specify the means of the variables (only relevant when cov is true).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ztor",
+      "native_name": "ztor",
+      "default": "False",
+      "description": "logical to specify whether R is a matrix of r-to-z transformed correlations and hence should be back-transformed to raw correlations (the default is false). See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "nearpd",
+      "native_name": "nearpd",
+      "default": "False",
+      "description": "logical to specify whether the nearest positive semi-definite matrix (as computed by the nearPD function of the R package Matrix) should be used when the $R_{x,x}$ matrix cannot be inverted. See Note.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "95",
+      "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95; see misc-options for details).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "There is no catch-all argument in Python."
+    }
+  ],
+  "details": [
+    "Let $R$ be a $p \\times p$ correlation or covariance matrix. Let $y$ denote the row/column of the outcome variable and $x$ the row(s)/column(s) of the predictor variable(s) in this matrix. Let $m$ denote the length of $x$ (i.e., the number of predictors). Let $R_{x,x}$ and $R_{x,y}$ denote the corresponding submatrices of $R$. Then $b = R_{x,x}^{-1} R_{x,y}$ yields the standardized or raw regression coefficients (depending on whether $R$ is a correlation or covariance matrix, respectively) when regressing the outcome variable on the predictor variable(s).",
+    "The y and x variables can be specified as names (assuming that the matrix specified via R was given with variable names, as a tuple (matrix, names)) or as indices. One can also specify a model formula string via argument y, giving the name of the outcome variable on the left-hand side and the name(s) of the predictor(s) on the right-hand side.",
+    {
+      "heading": "Regular R Matrix",
+      "paragraphs": [
+        "The $R$ matrix may be computed based on a single sample of $n$ subjects. In this case, one should specify the sample size via argument n. The variance-covariance matrix of the (standardized) regression coefficients is then given by $\\text{Var}[b] = \\hat{\\sigma}^2 \\times R_{x,x}^{-1}$, where $\\hat{\\sigma}^2 = (1 - b'R_{x,y}) / \\text{df}$ is the estimated error variance and df denotes the residual degrees of freedom (which are $n-m-1$ when $R$ is a covariance matrix and $n-m$ when $R$ is a correlation matrix). The standard errors are then given by the square root of the diagonal elements of $\\text{Var}[b]$. Test statistics (in this case, t-statistics) and the corresponding p-values can then be computed as in a regular regression analysis. When $R$ is a covariance matrix, one should set cov to true and specify the means of the $p$ variables in the $R$ matrix via argument means to obtain raw regression coefficients including the intercept and corresponding standard errors (when means is not specified, then the intercept estimate will be missing (NaN))."
+      ]
+    },
+    {
+      "heading": "Meta-Analytic R Matrix",
+      "paragraphs": [
+        "Alternatively, $R$ may be the result of a meta-analysis of correlation coefficients. In this case, the elements in $R$ are pooled correlation coefficients and the variance-covariance matrix of these pooled coefficients should be specified via argument V. The order of elements in V should correspond to the order of elements in the lower triangular part of $R$ column-wise. For example, if $R$ is a $4 \\times 4$ matrix of the form $\\begin{bmatrix} 1 & & & \\\\ r_{21} & 1 & & \\\\ r_{31} & r_{32} & 1 & \\\\ r_{41} & r_{42} & r_{43} & 1 \\end{bmatrix}$, then the elements are $r_{21}$, $r_{31}$, $r_{41}$, $r_{32}$, $r_{42}$, and $r_{43}$ and hence V should be a $6 \\times 6$ variance-covariance matrix of these elements in this order.",
+        "The standardized regression coefficients are still computed as described above, but the variance-covariance matrix of the standardized regression coefficients (i.e., $\\text{Var}[b]$) is then computed as a function of V as described in Becker (1992) using the multivariate delta method. The standard errors are then again given by the square root of the diagonal elements of $\\text{Var}[b]$. Test statistics (in this case, z-statistics) and the corresponding p-values can then be computed in the usual manner.",
+        "In case $R$ is the result of a meta-analysis of Fisher r-to-z transformed correlation coefficients (and hence V is then the corresponding variance-covariance matrix of these pooled transformed coefficients), one should set argument ztor to true, so that the appropriate back-transformation is then applied to R (and V) within the function before the standardized regression coefficients will be computed.",
+        "Finally, $R$ may be a covariance matrix based on a meta-analysis (e.g., the estimated variance-covariance matrix of the random effects in a multivariate model). In this case, one should set cov to true and V should again be the variance-covariance matrix of the elements in $R$, but now including the diagonal. Hence, if $R$ is a $4 \\times 4$ matrix of the form $\\begin{bmatrix} \\tau_1^2 & & & \\\\ \\tau_{21} & \\tau_2^2 & & \\\\ \\tau_{31} & \\tau_{32} & \\tau_3^2 & \\\\ \\tau_{41} & \\tau_{42} & \\tau_{43} & \\tau_4^2 \\end{bmatrix}$, then the elements are $\\tau^2_1$, $\\tau_{21}$, $\\tau_{31}$, $\\tau_{41}$, $\\tau^2_2$, $\\tau_{32}$, $\\tau_{42}$, $\\tau^2_3$, $\\tau_{43}$, and $\\tau^2_4$, and hence V should be a $10 \\times 10$ variance-covariance matrix of these elements in this order. Argument means can then again be used to specify the means of the variables."
+      ]
+    }
+  ],
+  "value": {
+    "summary": "An object of class Matreg (a dict whose entries can also be read as attributes). The results are formatted and printed with print_matreg (or print(res)). Extractor methods include res.coef(), res.vcov(), res.sigma(), res.logLik(), res.AIC() and res.BIC(), and the functions confint_matreg, summary_matreg and predict_matreg (some of these only work under the 'Regular R Matrix' case).",
+    "fields": [
+      {
+        "r_name": "tab",
+        "native_name": "tab",
+        "description": "a dict of arrays with the estimated (standardized) regression coefficients (beta), standard errors (se), test statistics (tval or zval), degrees of freedom (df, only for t-tests), p-values (pval), and lower/upper confidence interval bounds (ci.lb, ci.ub); row names are in rownames."
+      },
+      {
+        "r_name": "vb",
+        "native_name": "vb",
+        "description": "the variance-covariance matrix of the estimated model coefficients."
+      },
+      {
+        "r_name": "...",
+        "native_name": "R2, R2adj, F, Fdf, Fp, QM, QMdf, QMp, fit_stats, ...",
+        "description": "some additional elements/values."
+      }
+    ]
+  },
+  "note": [
+    "Only the lower triangular part of R (and V if it is specified) is used in the computations.",
+    "If $R_{x,x}$ is not invertible, an error will be issued. In this case, one can set argument nearpd to true, in which case the nearest positive semi-definite matrix (as computed by the nearPD function of the R package Matrix) will be used, which should be invertible. The results should be treated with caution when this is done.",
+    "When R is a covariance matrix with V and means specified, the means are treated as known constants when estimating the standard error of the intercept."
+  ],
+  "references": [
+    "Becker, B. J. (1992). Using results from replicated studies to estimate linear models. Journal of Educational Statistics, 17(4), 341-362. https://doi.org/10.3102/10769986017004341",
+    "Becker, B. J. (1995). Corrections to \"Using results from replicated studies to estimate linear models\". Journal of Educational and Behavioral Statistics, 20(1), 100-102. https://doi.org/10.3102/10769986020001100",
+    "Becker, B. J., & Aloe, A. (2019). Model-based meta-analysis and related approaches. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (3rd ed., pp. 339-363). New York: Russell Sage Foundation."
+  ],
+  "see_also": [
+    "rma_mv",
+    "rcalc"
+  ],
+  "examples": {
+    "file": "examples/rd/matreg.py",
+    "note": "",
+    "dontrun": [
+      {
+        "where": "before",
+        "line": "### a different example based on van Houwelingen et al. (2002)",
+        "python": "### repeat the above but with r-to-z transformed correlations\ndat = load_metadat(\"dat.craft2003\")\ntmp = rcalc(\"ri ~ var1 + var2 | study\", ni=\"ni\", data=dat, rtoz=True)\nV = tmp[\"V\"]\ndat = tmp[\"dat\"]\n# R sets the level order of var1.var2 to: acog.perf, asom.perf, conf.perf, acog.asom, acog.conf, asom.conf\nres = rma_mv(\"yi\", V, mods=\"~ 0 + var1.var2\", random=\"~ var1.var2 | study\", struct=\"UN\", data=dat)\nR = vec2mat(coef(res), dimnames=[\"perf\", \"acog\", \"asom\", \"conf\"])\nprint(matreg(1, [2, 3, 4], R=R, V=vcov(res), ztor=True))"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "y",
+    "x",
+    "R",
+    "n",
+    "V",
+    "cov",
+    "means",
+    "ztor",
+    "nearpd",
+    "level",
+    "digits",
+    "..."
+  ]
+}

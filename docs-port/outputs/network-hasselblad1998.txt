@@ -1,0 +1,54 @@
+                estimate        se
+self_help       0.396477  0.328402
+ind_counseling  0.707996  0.195110
+grp_counseling  0.867078  0.371867
+
+Multivariate Meta-Analysis Model (k = 26; method: REML)
+
+Variance Components:
+
+outer factor: study (nlvls = 24)
+inner factor: comp  (nlvls = 6)
+
+            estim    sqrt  fixed 
+tau^2      0.4494  0.6704     no 
+rho        0.5000            yes 
+
+Test for Residual Heterogeneity:
+QE(df = 23) = 202.4933, p-val < .0001
+
+Test of Moderators (coefficients 1:3):
+QM(df = 3) = 14.4057, p-val = 0.0024
+
+Model Results:
+
+                estimate      se    zval    pval    ci.lb   ci.ub      
+grp_counseling    0.8671  0.3719  2.3317  0.0197   0.1382  1.5959    * 
+ind_counseling    0.7080  0.1951  3.6287  0.0003   0.3256  1.0904  *** 
+self_help         0.3965  0.3284  1.2073  0.2273  -0.2472  1.0401      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+            first          second     OR  ci_lb  ci_ub
+0  grp_counseling  ind_counseling  1.172  0.587  2.342
+1  grp_counseling       self_help  1.601  0.724  3.542
+2  grp_counseling      no_contact  2.380  1.148  4.933
+3  ind_counseling       self_help  1.365  0.703  2.653
+4  ind_counseling      no_contact  2.030  1.385  2.975
+5       self_help      no_contact  1.487  0.781  2.830
+
+        df      AIC      BIC     AICc    logLik     LRT   pval       QE 
+Full    10 205.5052 218.0861 220.1718  -92.7526                187.3124 
+Reduced  3 206.6860 210.4603 207.7770 -100.3430 15.1809 0.0337 202.4933 
+
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE 
+Full    11 78.4870 92.3261 97.3441 -28.2435               187.3124 
+Reduced  4 70.9275 75.9599 72.8323 -31.4638 6.4405 0.4894 202.4933 
+
+   study   comp  xi.1  ni.1  xi.2  ni.2 study.1 group   out1   out2
+0      1  in-no   363   714    75   731       1     1  363.0  351.0
+1      1  in-no   363   714    75   731       1     2   75.0  656.0
+2      2  gr-no    10   138     9   140       2     1   10.0  128.0
+3      2  gr-no    10   138     9   140       2     2    9.0  131.0

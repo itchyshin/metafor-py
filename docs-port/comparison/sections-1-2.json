@@ -63,7 +63,7 @@
   "argument_renames": [],
   "returns_difference": "R returns the variance-covariance matrix (a sparse Matrix object when sparse=TRUE). Python always returns a dense numpy array (k by k) with the same values, even when sparse=True.",
   "behaviour_differences": [
-   "R's extra arguments (nearPD settings and retdat) become the explicit retdat argument in Python; retdat=True raises a not-implemented error, and the R nearPD settings were not checked.",
+   "R's extra arguments (nearPD settings and retdat) become the explicit retdat argument in Python. retdat=True raised a not-implemented error when this record was written; it works now (checked on fresh R cases with retdat, labelled and list rho, sparse type, 1 December ledger). The R nearPD settings were not checked in this record.",
    "rvars is a list of column names of data, or a string 'first:last' naming a range of columns."
   ],
   "match_with_R": "measured within tolerance (32 of 32 R cases at 1e-10; from the group's own report only)",
@@ -132,10 +132,10 @@
   ],
   "returns_difference": "R returns a data frame with mean and sd columns. Python returns the same kind of table as its own frame class (not pandas), with R-style NA for missing values.",
   "behaviour_differences": [
-   "The methods \"qe\", \"bc\", \"mln\" and \"blue\" need other R packages and raise a not-implemented error in Python; only the default method and its documented options are available.",
+   "The methods \"qe\", \"bc\", \"mln\" (translated from estmeansd) and \"blue\" (translated from metaBLUE) run in Python without those R packages. qe uses SciPy where R uses its own qgamma and qbeta, so it agrees with R to about 1e-10, or about 1e-5 when the gamma distribution is chosen. The methods qe, bc and mln need the optional add-on metafor-estmeansd (GPL-3.0-or-later); install it from the addons/estmeansd folder of the repository.",
    "Only the extra arguments verbose and seed are accepted."
   ],
-  "match_with_R": "not verified",
+  "match_with_R": "measured within tolerance (checked by a second person against fresh R 5.3-4 runs (PYFIX17-VERIFY, PYFIX18-VERIFY): blue to 3.4e-15, bc to 4.5e-15, mln to 4.1e-15 (bc and mln with seed=), qe to about 1e-10 (about 1e-5 when the gamma distribution is chosen); R's distribution choice and NA pattern reproduced in 500 of 500 random inputs; R's skewness-test carry-over after a skipped row reproduced. The methods qe, bc and mln need the optional add-on metafor-estmeansd (GPL-3.0-or-later))",
   "where": "src/metafor/conv.py:637",
   "status": "confirmed"
  },

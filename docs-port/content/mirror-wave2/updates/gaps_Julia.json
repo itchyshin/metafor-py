@@ -1,0 +1,1 @@
+{"stepcon":"error: NotImplementedInPort: NotImplementedInPort: selmodel(type='stepcon') needs a constrained optimizer (Rsolnp/nloptr); not ported.","identity":"error: NotImplementedInPort: NotImplementedInPort: link='identity' (needs constrained optimisation) is not ported."}

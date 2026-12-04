@@ -1,0 +1,27 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "- [rma() next to lm(), lme() and lmer()](../tips-rma-vs-lm-lme-lmer/page.md): what the general linear-model functions can and cannot reproduce (adapted: lme and lmer are R-only, Julia uses MixedModels.jl, Python has no equivalent).",
+   "python": "- [rma() next to lm(), lme() and lmer()](../tips-rma-vs-lm-lme-lmer/page.md): what the general linear-model functions can and cannot reproduce (adapted: lme and lmer are R-only and Python has no equivalent).",
+   "julia": "- [rma() next to lm(), lme() and lmer()](../tips-rma-vs-lm-lme-lmer/page.md): what the general linear-model functions can and cannot reproduce (adapted: lme and lmer are R-only; Julia uses MixedModels.jl)."
+  },
+  {
+   "match": "Notes marked \"adapted\" use an R-only package in the original discussion (for example `boot`, `glmulti`, `MuMIn`, `mice`, `lme4`, `nlme`). The adapted notes use our own implementation or the closest",
+   "python": "Notes marked \"adapted\" use an R-only package in the original discussion (for example `boot`, `glmulti`, `MuMIn`, `mice`, `lme4`, `nlme`). The adapted notes use our own implementation or the closest Python equivalent and say plainly what differs. Where a note found an option that Python lacks, it says so in a closing section headed \"Not yet available\". Most notes have one; a few found nothing missing and have none.",
+   "julia": "Notes marked \"adapted\" use an R-only package in the original discussion (for example `boot`, `glmulti`, `MuMIn`, `mice`, `lme4`, `nlme`). The adapted notes use our own implementation or the closest Julia equivalent and say plainly what differs. Where a note found an option that Julia lacks, it says so in a closing section headed \"Not yet available\". Most notes have one; a few found nothing missing and have none."
+  },
+  {
+   "match": "with the three outputs side by side",
+   "span": true,
+   "python": "with the two outputs side by side",
+   "julia": "with the two outputs side by side"
+  },
+  {
+   "match": "the agreement of the three outputs",
+   "span": true,
+   "python": "the agreement of the two outputs",
+   "julia": "the agreement of the two outputs"
+  }
+ ]
+}

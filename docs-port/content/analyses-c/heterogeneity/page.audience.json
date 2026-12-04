@@ -1,0 +1,41 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "the Python and Julia packages include it",
+   "span": true,
+   "python": "the Python package includes it",
+   "julia": "the Julia package includes it"
+  },
+  {
+   "match": "Python and Julia can do every step shown",
+   "span": true,
+   "python": "Python can do every step shown",
+   "julia": "Julia can do every step shown"
+  },
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor 5.3.4.dev0, Julia Metafor 0.1.0 (development versions of both translations).",
+   "span": true,
+   "python": "Versions: R metafor 5.3-4, Python metafor 5.3.4.dev0 (a development version).",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor 0.1.0 (a development version)."
+  },
+  {
+   "match": "**Agreement across languages.**",
+   "span": true,
+   "python": "**Agreement with R.**",
+   "julia": "**Agreement with R.**"
+  },
+  {
+   "match": "(in Python and Julia, with the package on the path)",
+   "span": true,
+   "python": "(in Python, with the package on the path)",
+   "julia": "(in Julia, with the package on the path)"
+  },
+  {
+   "match": "(`scipy` in Python, `Distributions` in Julia)",
+   "span": true,
+   "python": "(`scipy`)",
+   "julia": "(`Distributions`)"
+  }
+ ]
+}

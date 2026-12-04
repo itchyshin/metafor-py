@@ -1,0 +1,20 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The data come from `dat.bcg` (Python: `metadat.load(\"dat.bcg\")`; Julia: `Metadat.dat_bcg()`). Log risk ratios and their sampling variances are computed with `escalc`. The rows are not shown here.",
+   "python": "The data come from `dat.bcg` (Python: `metadat.load(\"dat.bcg\")`). Log risk ratios and their sampling variances are computed with `escalc`. The rows are not shown here.",
+   "julia": "The data come from `dat.bcg` (Julia: `Metadat.dat_bcg()`). Log risk ratios and their sampling variances are computed with `escalc`. The rows are not shown here."
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value for 81 quantities. The largest absolute difference from R in any of them is 2.2e-09; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 81 quantities. The largest absolute difference from R in any of them is at most 2.2e-09; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.\nThe `rma.mv()` rows agree with R a little less closely than the `rma()` rows (by up to about 2.2e-09), because `rma.mv()` estimates the variance component with a general numerical optimiser, so the Python copy, which uses its own optimiser, stops at a\nslightly different point than R does; `rma()` uses a closed-form or a short iterative routine for tau^2 that reproduces R almost exactly.",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 81 quantities. The largest absolute difference from R in any of them is at most 2.2e-09; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.\nThe `rma.mv()` rows agree with R a little less closely than the `rma()` rows (by up to about 2.2e-09), because `rma.mv()` estimates the variance component with a general numerical optimiser, so the Julia copy, which uses its own optimiser, stops at a\nslightly different point than R does; `rma()` uses a closed-form or a short iterative routine for tau^2 that reproduces R almost exactly."
+  },
+  {
+   "match": "Nothing needed for this page is missing from R, Python or Julia. The Knapp and Hartung adjustment works in `rma.mv()` in all three languages (R warns that it is experimental); what `rma.mv()` lacks, in R as much as in the other two, are the tau^2 estimators other than REML and ML, I^2 and H^2, and `permutest`.",
+   "python": "Nothing needed for this page is missing from R or Python. The Knapp and Hartung adjustment works in `rma.mv()` in both languages (R warns that it is experimental); what `rma.mv()` lacks, in R as much as in Python, are the tau^2 estimators other than REML and ML, I^2 and H^2, and `permutest`.",
+   "julia": "Nothing needed for this page is missing from R or Julia. The Knapp and Hartung adjustment works in `rma.mv()` in both languages (R warns that it is experimental); what `rma.mv()` lacks, in R as much as in Julia, are the tau^2 estimators other than REML and ML, I^2 and H^2, and `permutest`."
+  }
+ ]
+}

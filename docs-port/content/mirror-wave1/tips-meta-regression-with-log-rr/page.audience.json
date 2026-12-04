@@ -1,0 +1,16 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor, Julia Metafor. The data come from the metadat package in R and from its Python and Julia companions.",
+   "python": "Versions: R metafor 5.3-4, Python metafor. The data come from the metadat package in R and from its Python companion.",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor. The data come from the metadat package in R and from its Julia companion."
+  },
+  {
+   "match": "The three\nfigures were each drawn",
+   "span": true,
+   "python": "The two\nfigures were each drawn",
+   "julia": "The two\nfigures were each drawn"
+  }
+ ]
+}

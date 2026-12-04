@@ -80,8 +80,8 @@ continue to the [tutorial index](examples/index) for all 21 topics.
 
 ## License and project roles
 
-The source and documentation are distributed under GPL-2.0-or-later. The
-project-intended team for this Python port is Shinichi Nakagawa, Yefeng Yang,
+The source and documentation are distributed under GPL-2.0-only. The
+project-intended team for this Python package is Shinichi Nakagawa, Yefeng Yang,
 and Wolfgang Viechtbauer. Wolfgang Viechtbauer is the author of the upstream R
-package; the upstream authorship and the intended team for this port are
+package; the upstream authorship and the intended team for this package are
 separate facts.

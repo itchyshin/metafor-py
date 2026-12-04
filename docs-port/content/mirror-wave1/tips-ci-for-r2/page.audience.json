@@ -1,0 +1,35 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "A bootstrap needs random numbers, and R, Python and Julia do not share a random number generator. To make the three languages comparable, the resample indices are drawn once in R",
+   "python": "A bootstrap needs random numbers, and R and Python do not share a random number generator. To make R and Python comparable, the resample indices are drawn once in R\n(`make_indices.R`, seed 20261130, 2000 resamples of 44 studies) and written to `boot-indices.csv`; both languages read that file. Each language then refits the models on exactly the same resamples, so the bootstrap\ndistributions can be compared resample by resample.",
+   "julia": "A bootstrap needs random numbers, and R and Julia do not share a random number generator. To make R and Julia comparable, the resample indices are drawn once in R\n(`make_indices.R`, seed 20261130, 2000 resamples of 44 studies) and written to `boot-indices.csv`; both languages read that file. Each language then refits the models on exactly the same resamples, so the bootstrap\ndistributions can be compared resample by resample."
+  },
+  {
+   "match": "5. Compare the three languages.",
+   "python": "5. Compare Python with R.",
+   "julia": "5. Compare Julia with R."
+  },
+  {
+   "match": "The three figures show the same bootstrap distribution, drawn by R, Python (matplotlib) and Julia (CairoMakie). The solid line is the estimate, dashed lines are the percentile limits and dotted lines the BCa limits.",
+   "python": "The two figures show the same bootstrap distribution, drawn by R and Python (matplotlib). The solid line is the estimate, dashed lines are the percentile limits and dotted lines the BCa limits.",
+   "julia": "The two figures show the same bootstrap distribution, drawn by R and Julia (CairoMakie). The solid line is the estimate, dashed lines are the percentile limits and dotted lines the BCa limits."
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value for 23 quantities; the largest absolute difference from R in any of them is 6.6e-13, and none differs by more than 1e-6.",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 23 quantities; the largest absolute difference from R in any of them is at most 6.6e-13, and none differs by more than 1e-6.\nResample by resample, the largest absolute difference between R2 values from the 2000 refits is 3.5e-10 (Python against R), and over the 44 leave-one-out refits it is 1.6e-13.\nNo fit failed in any language. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to `results_R.json` and `results_Python.json`.",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 23 quantities; the largest absolute difference from R in any of them is at most 6.6e-13, and none differs by more than 1e-6.\nResample by resample, the largest absolute difference between R2 values from the 2000 refits is 4.4e-10 (Julia against R), and over the 44 leave-one-out refits it is 1.6e-13.\nNo fit failed in any language. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to `results_R.json` and `results_Julia.json`."
+  },
+  {
+   "match": "- **Why a shared index file.** The point of the file is only to make the three languages comparable on this page. In your own analysis, simply draw the indices in the language you use.",
+   "python": "- **Why a shared index file.** The point of the file is only to make R and Python comparable on this page. In your own analysis, simply draw the indices in the language you use.",
+   "julia": "- **Why a shared index file.** The point of the file is only to make R and Julia comparable on this page. In your own analysis, simply draw the indices in the language you use."
+  },
+  {
+   "match": "Nothing needed here is missing in Python or Julia. The R `boot` package itself has no counterpart used on this page; the resampling and interval formulas are written out in the code.",
+   "python": "Nothing needed here is missing in Python. The R `boot` package itself has no counterpart used on this page; the resampling and interval formulas are written out in the code.",
+   "julia": "Nothing needed here is missing in Julia. The R `boot` package itself has no counterpart used on this page; the resampling and interval formulas are written out in the code."
+  }
+ ]
+}

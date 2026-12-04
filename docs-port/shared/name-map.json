@@ -2,6 +2,15 @@
  "pkgdown": "pkgdown-0031b3e.json",
  "final_section_pattern": "<Language>-side types and helpers",
  "names": {
+  "abbreviate": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "addpoly": {
    "r_names": [
     "addpoly",
@@ -57,7 +66,7 @@
    "rd": "aggregate.escalc",
    "section": "Convenience Functions",
    "r_class": null,
-   "in_py": false,
+   "in_py": true,
    "in_jl": true
   },
   "aggregate_escalc": {
@@ -94,6 +103,15 @@
    "in_py": true,
    "in_jl": true
   },
+  "anova_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "AnovaLRT": {
    "r_names": [],
    "primary_r": null,
@@ -111,6 +129,105 @@
    "r_class": "anova.rma",
    "in_py": false,
    "in_jl": true
+  },
+  "as_data_frame": {
+   "r_names": [
+    "as.data.frame.anova.rma",
+    "as.data.frame.confint.rma",
+    "as.data.frame.list.anova.rma",
+    "as.data.frame.list.confint.rma",
+    "as.data.frame.list.rma",
+    "as.data.frame.vif.rma"
+   ],
+   "primary_r": "as.data.frame.anova.rma",
+   "rd": "methods.anova.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_data_frame_anova": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_data_frame_confint": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_data_frame_list_anova": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_data_frame_list_confint": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_data_frame_list_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_data_frame_vif": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_matrix": {
+   "r_names": [
+    "as.matrix.list.rma"
+   ],
+   "primary_r": "as.matrix.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_matrix_list_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "as_vcovmat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "attr": {
    "r_names": [],
@@ -196,7 +313,7 @@
    "rd": "methods.escalc",
    "section": "Other Methods",
    "r_class": null,
-   "in_py": false,
+   "in_py": true,
    "in_jl": true
   },
   "cbind_escalc": {
@@ -218,7 +335,7 @@
    "rd": "cmicalc",
    "section": "Convenience Functions",
    "r_class": null,
-   "in_py": false,
+   "in_py": true,
    "in_jl": true
   },
   "coef": {
@@ -235,6 +352,15 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "coef_deltamethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "colattrs": {
    "r_names": [],
@@ -271,6 +397,62 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "confint_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "confint_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "confint_selmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "ConfintMatreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "ConfintMvError": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "contrmat": {
+   "r_names": [
+    "contrmat"
+   ],
+   "primary_r": "contrmat",
+   "rd": "contrmat",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "conv_2x2": {
    "r_names": [
@@ -328,6 +510,15 @@
    "in_py": true,
    "in_jl": true
   },
+  "cooks_distance_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "copy_escalc": {
    "r_names": [],
    "primary_r": null,
@@ -351,7 +542,45 @@
    "in_py": true,
    "in_jl": true
   },
+  "dataset_info": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "default_digits": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "deltamethod": {
+   "r_names": [
+    "deltamethod"
+   ],
+   "primary_r": "deltamethod",
+   "rd": "deltamethod",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "DeltaMethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "deparse_formula": {
    "r_names": [],
    "primary_r": null,
    "rd": null,
@@ -393,6 +622,15 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "dfbetas_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "dfround": {
    "r_names": [
@@ -566,6 +804,15 @@
    "in_py": true,
    "in_jl": false
   },
+  "fit_call": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "fitstats": {
    "r_names": [
     "fitstats",
@@ -692,6 +939,15 @@
    "in_py": false,
    "in_jl": true
   },
+  "format_confint_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "format_escalc": {
    "r_names": [
     "format.escalc"
@@ -699,6 +955,80 @@
    "primary_r": "format.escalc",
    "rd": "print.escalc",
    "section": "Print Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_list_anova": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_predict_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_real": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_summary_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_vcovmat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "formula": {
+   "r_names": [
+    "formula.rma"
+   ],
+   "primary_r": "formula.rma",
+   "rd": "formula.rma",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "formula_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
    "r_class": null,
    "in_py": true,
    "in_jl": false
@@ -746,6 +1076,15 @@
    "in_jl": true
   },
   "get_digits": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "get_na_action": {
    "r_names": [],
    "primary_r": null,
    "rd": null,
@@ -820,7 +1159,7 @@
    "rd": "methods.list.rma",
    "section": "Other Methods",
    "r_class": null,
-   "in_py": false,
+   "in_py": true,
    "in_jl": true
   },
   "head_escalc": {
@@ -830,6 +1169,15 @@
    "primary_r": "head.escalc",
    "rd": "methods.escalc",
    "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "head_list_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
    "r_class": null,
    "in_py": true,
    "in_jl": false
@@ -927,6 +1275,15 @@
    "in_py": false,
    "in_jl": true
   },
+  "list_datasets": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "list_metadat": {
    "r_names": [],
    "primary_r": null,
@@ -955,6 +1312,15 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "load_dataset": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "load_metadat": {
    "r_names": [],
@@ -1061,6 +1427,15 @@
    "in_py": false,
    "in_jl": true
   },
+  "MetaforWarning": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "model_matrix": {
    "r_names": [
     "model.matrix.rma"
@@ -1068,6 +1443,24 @@
    "primary_r": "model.matrix.rma",
    "rd": "model.matrix.rma",
    "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "model_matrix_rhs": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "model_matrix_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
    "r_class": null,
    "in_py": true,
    "in_jl": false
@@ -1146,6 +1539,17 @@
    "in_py": false,
    "in_jl": true
   },
+  "pairmat": {
+   "r_names": [
+    "pairmat"
+   ],
+   "primary_r": "pairmat",
+   "rd": "pairmat",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "permutest": {
    "r_names": [
     "permutest",
@@ -1178,6 +1582,28 @@
    "r_class": "permutest.rma.uni",
    "in_py": false,
    "in_jl": true
+  },
+  "plot": {
+   "r_names": [
+    "plot.cumul.rma",
+    "plot.gosh.rma",
+    "plot.infl.rma.uni",
+    "plot.permutest.rma.uni",
+    "plot.profile.rma",
+    "plot.rma.glmm",
+    "plot.rma.mh",
+    "plot.rma.mv",
+    "plot.rma.peto",
+    "plot.rma.uni",
+    "plot.rma.uni.selmodel",
+    "plot.vif.rma"
+   ],
+   "primary_r": "plot.rma.glmm",
+   "rd": "plot.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "plot_cumul": {
    "r_names": [
@@ -1212,6 +1638,15 @@
    "in_py": true,
    "in_jl": true
   },
+  "plot_permutest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "plot_profile": {
    "r_names": [
     "plot.profile.rma"
@@ -1234,6 +1669,62 @@
    "in_py": true,
    "in_jl": true
   },
+  "plot_rma_glmm": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "plot_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "plot_selmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "plot_vif": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "points": {
+   "r_names": [
+    "points.regplot"
+   ],
+   "primary_r": "points.regplot",
+   "rd": "regplot",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "points_regplot": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "predict": {
    "r_names": [
     "predict.matreg",
@@ -1247,6 +1738,24 @@
    "in_py": true,
    "in_jl": true
   },
+  "predict_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "PredictMatreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "PredictRma": {
    "r_names": [],
    "primary_r": null,
@@ -1255,6 +1764,24 @@
    "r_class": "predict.rma",
    "in_py": false,
    "in_jl": true
+  },
+  "print_confint_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_deltamethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "print_escalc": {
    "r_names": [
@@ -1266,6 +1793,33 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "print_list_anova": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_predict_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "print_rma_glmm": {
    "r_names": [
@@ -1349,6 +1903,24 @@
    "in_py": true,
    "in_jl": true
   },
+  "qqnorm_rma_glmm": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "qqnorm_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "radial": {
    "r_names": [
     "radial",
@@ -1373,6 +1945,15 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "ranef_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "ranktest": {
    "r_names": [
@@ -1402,7 +1983,7 @@
    "rd": "methods.escalc",
    "section": "Other Methods",
    "r_class": null,
-   "in_py": false,
+   "in_py": true,
    "in_jl": true
   },
   "rbind_escalc": {
@@ -1495,6 +2076,150 @@
    "in_py": true,
    "in_jl": true
   },
+  "render_bias_result": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_deltamethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_fsn": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_gosh": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_hc": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_hettest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_infl": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_permutest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_profile": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_ranktest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_regtest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_selmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_summary_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_tes": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_vif": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "replmiss": {
    "r_names": [
     "replmiss"
@@ -1548,6 +2273,15 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "residuals_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "RFactor": {
    "r_names": [],
@@ -1669,6 +2403,15 @@
    "in_py": true,
    "in_jl": true
   },
+  "RmaCall": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "RmaGlmm": {
    "r_names": [],
    "primary_r": null,
@@ -1749,6 +2492,15 @@
    "r_class": "rma.uni.selmodel",
    "in_py": false,
    "in_jl": true
+  },
+  "rnorm": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "robust": {
    "r_names": [
@@ -1847,6 +2599,37 @@
    "in_py": false,
    "in_jl": true
   },
+  "se": {
+   "r_names": [
+    "se",
+    "se.default",
+    "se.rma"
+   ],
+   "primary_r": "se",
+   "rd": "se",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "se_default": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "se_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "selmodel": {
    "r_names": [
     "selmodel",
@@ -1859,6 +2642,24 @@
    "in_py": true,
    "in_jl": true
   },
+  "SelmodelCIError": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "set_list_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "set_mfopt_raw": {
    "r_names": [
     "mfopt"
@@ -1869,6 +2670,15 @@
    "r_class": null,
    "in_py": false,
    "in_jl": true
+  },
+  "set_na_action": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "setattr!": {
    "r_names": [],
@@ -1890,11 +2700,73 @@
    "in_py": true,
    "in_jl": true
   },
+  "sigma": {
+   "r_names": [
+    "sigma.matreg"
+   ],
+   "primary_r": "sigma.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "simulate": {
+   "r_names": [
+    "simulate.rma"
+   ],
+   "primary_r": "simulate.rma",
+   "rd": "simulate.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "simulate_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "space_on": {
    "r_names": [],
    "primary_r": null,
    "rd": null,
    "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "subset_list_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "subset_vcovmat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "summary": {
+   "r_names": [
+    "summary.escalc",
+    "summary.matreg",
+    "summary.rma"
+   ],
+   "primary_r": "summary.escalc",
+   "rd": "print.escalc",
+   "section": "Print Methods",
    "r_class": null,
    "in_py": true,
    "in_jl": false
@@ -1910,6 +2782,15 @@
    "in_py": true,
    "in_jl": false
   },
+  "summary_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "SummaryGlmm": {
    "r_names": [],
    "primary_r": null,
@@ -1918,6 +2799,15 @@
    "r_class": "summary.rma (glmm)",
    "in_py": false,
    "in_jl": true
+  },
+  "SummaryMatreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "SummaryRma": {
    "r_names": [],
@@ -1936,6 +2826,26 @@
    "r_class": null,
    "in_py": false,
    "in_jl": true
+  },
+  "tail": {
+   "r_names": [
+    "tail.list.rma"
+   ],
+   "primary_r": "tail.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "tail_list_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "tes": {
    "r_names": [
@@ -2640,6 +3550,35 @@
    "in_py": true,
    "in_jl": false
   },
+  "update": {
+   "r_names": [
+    "update.rma"
+   ],
+   "primary_r": "update.rma",
+   "rd": "update.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "update_formula": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "update_rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
   "vcalc": {
    "r_names": [
     "vcalc"
@@ -2663,6 +3602,44 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "vcov_deltamethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "vcov_mat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "vcv_phylo": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "vec2mat": {
+   "r_names": [
+    "vec2mat"
+   ],
+   "primary_r": "vec2mat",
+   "rd": "vec2mat",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   },
   "vif": {
    "r_names": [
@@ -2690,6 +3667,15 @@
    "r_class": null,
    "in_py": true,
    "in_jl": true
+  },
+  "weights_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
   }
  }
 }

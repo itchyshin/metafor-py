@@ -1,0 +1,19 @@
+
+ ablat    year  allocrandom  allocsystematic 
+1.7697  1.9148       2.0858           2.0193 
+
+                coefs m      vif      sif
+ablat               2 1 1.769732 1.330313
+year                3 1 1.914820 1.383770
+allocrandom         4 1 2.085765 1.444218
+allocsystematic     5 1 2.019317 1.421027
+
+   spec coefs m    vif    sif 
+1 ablat     2 1 1.7697 1.3303 
+2 alloc   4:5 2 1.2339 1.0540 
+3  year     3 1 1.9148 1.3838 
+
+   spec coefs m      vif      sif
+1 ablat     2 1 1.769732 1.330313
+2 alloc   4:5 2 1.233922 1.053955
+3  year     3 1 1.914820 1.383770

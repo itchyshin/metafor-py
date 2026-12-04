@@ -1,0 +1,88 @@
+{
+ "about": "Hand marks for audience.py: Python site keeps Python and R only, Julia site keeps Julia and R only. Written by hand next to a generated source; the builder is not edited.",
+ "entries": [
+  {
+   "match": "## Tips for Python and Julia users",
+   "python": "## Tips for Python users",
+   "julia": "## Tips for Julia users"
+  },
+  {
+   "match": "15 short tips for people who know R metafor",
+   "python": "15 short tips for people who know R metafor or are meeting meta-analysis for the first time. Each snippet was run in R and Python (R metafor 5.3-4, Python metafor) and the numbers under it are the real results. Each snippet runs as it stands, in a fresh session, and prints the values listed in its table.",
+   "julia": "15 short tips for people who know R metafor or are meeting meta-analysis for the first time. Each snippet was run in R and Julia (R metafor 5.3-4, Julia Metafor) and the numbers under it are the real results. Each snippet runs as it stands, in a fresh session, and prints the values listed in its table."
+  },
+  {
+   "match": "### Tip 1. Name columns with strings in Python and symbols in Julia",
+   "python": "### Tip 1. Name columns with strings",
+   "julia": "### Tip 1. Name columns with symbols"
+  },
+  {
+   "match": "In R you write bare column names, because the data argument is searched for them.",
+   "python": "In R you write bare column names, because the data argument is searched for them. Python has no such lookup, so you pass the name as a value: a string. You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as `ai`, `slab`, `mods` terms in a formula string or `cluster`. The values below are the effect size and variance of the first BCG study, and they agree with R.",
+   "julia": "In R you write bare column names, because the data argument is searched for them. Julia has no such lookup, so you pass the name as a value: a symbol (a colon in front of the name). You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as `ai`, `slab`, `mods` terms in a formula string or `cluster`. The values below are the effect size and variance of the first BCG study, and they agree with R."
+  },
+  {
+   "match": "In Python and Julia you write the same formula",
+   "python": "In Python you write the same formula",
+   "julia": "In Julia you write the same formula",
+   "span": true
+  },
+  {
+   "match": "This is a common trap for Python users, whose own lists start at 0. ",
+   "python": "keep",
+   "julia": "",
+   "span": true
+  },
+  {
+   "match": "In Python use `NaN` (or `None` in a column), in Julia `NaN` or `missing`.",
+   "python": "In Python use `NaN` (or `None` in a column).",
+   "julia": "In Julia use `NaN` or `missing`.",
+   "span": true
+  },
+  {
+   "match": "The argument is spelled the same in all three languages",
+   "python": "The argument is spelled the same in R and Python",
+   "julia": "The argument is spelled the same in R and Julia",
+   "span": true
+  },
+  {
+   "match": "In R you pass the function `exp`; in Python pass `numpy.exp`, in Julia `exp`.",
+   "python": "In R you pass the function `exp`; in Python pass `numpy.exp`.",
+   "julia": "In R you pass the function `exp`; in Julia pass `exp`.",
+   "span": true
+  },
+  {
+   "match": "### Tip 10. Draw a forest plot with matplotlib or Makie and save it",
+   "python": "### Tip 10. Draw a forest plot with matplotlib and save it",
+   "julia": "### Tip 10. Draw a forest plot with Makie and save it"
+  },
+  {
+   "match": "Plot functions keep their R names and return the layout they used.",
+   "python": "Plot functions keep their R names and return the layout they used. In Python `forest` draws with matplotlib on the current figure, so you save it the usual way with `plt.savefig`; on a server without a display, select the `Agg` backend first. The numbers below are that layout: the number of rows and the left and right limits of the x axis. They agree with R, and the plot itself is the part to inspect by eye.",
+   "julia": "Plot functions keep their R names and return the layout they used. In Julia `forest` draws with CairoMakie, which is loaded when first needed, so run `using CairoMakie` once (install it first) and pass `file` to save the figure. Without CairoMakie, Julia warns and returns only the layout. The numbers below are that layout: the number of rows and the left and right limits of the x axis. They agree with R, and the plot itself is the part to inspect by eye. Note that the Julia figure was not drawn where these numbers were produced, because CairoMakie was not installed there."
+  },
+  {
+   "match": "In R this is a list, in Python a dictionary and in Julia a named tuple.",
+   "python": "In R this is a list and in Python a dictionary.",
+   "julia": "In R this is a list and in Julia a named tuple.",
+   "span": true
+  },
+  {
+   "match": "Largest absolute difference from R: 6e-06.",
+   "python": "Largest absolute difference from R: 6e-09.",
+   "julia": "keep"
+  },
+  {
+   "match": "such as `dat$district` in R, `d[\"district\"]` in Python and `d.district` in Julia.",
+   "python": "such as `dat$district` in R and `d[\"district\"]` in Python.",
+   "julia": "such as `dat$district` in R and `d.district` in Julia.",
+   "span": true
+  },
+  {
+   "match": "columns are named with a string or a symbol",
+   "python": "columns are named with a string",
+   "julia": "columns are named with a symbol",
+   "span": true
+  }
+ ]
+}

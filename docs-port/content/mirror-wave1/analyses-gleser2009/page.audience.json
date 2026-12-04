@@ -1,0 +1,17 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "works in all three languages.",
+   "span": true,
+   "python": "works in Python.",
+   "julia": "works in Julia."
+  },
+  {
+   "match": "(`gleser2009.R`, `.py`, `.jl`)",
+   "span": true,
+   "python": "(`gleser2009.R` and `.py`)",
+   "julia": "(`gleser2009.R` and `.jl`)"
+  }
+ ]
+}

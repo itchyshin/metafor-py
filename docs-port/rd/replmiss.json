@@ -1,0 +1,74 @@
+{
+  "topic": "replmiss",
+  "title": "Replace Missing Values in a Vector",
+  "r_functions": [
+    "replmiss"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "replmiss",
+        "r_name": "replmiss",
+        "signature": "replmiss(x, y, data=None)"
+      }
+    ]
+  },
+  "description": "Function to replace missing (NaN or None) values in a vector.",
+  "usage": [
+    "replmiss(x, y, data=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "vector that may include one or more missing values, or a column name of data. Matrices, data frames, lists and factors are also accepted (elementwise replacement).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "y",
+      "native_name": "y",
+      "default": "(required)",
+      "description": "either a scalar or a vector of the same length as x with the value(s) to replace missing values with. If y is empty, x is returned unchanged.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "optional data frame containing the variables given to the arguments above.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "Vector x with the missing values replaced based on the scalar or vector y. An error is raised if the lengths of x and y differ and y is not a single value.",
+    "fields": []
+  },
+  "note": [],
+  "references": [],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/replmiss.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "y",
+    "data"
+  ]
+}

@@ -19,4 +19,4 @@ The generating R script, model inputs, reference outputs, and terms are recorded
 
 ## Differences from R metafor
 
-The port accepts a supplied correlation matrix and repeated species. Tree estimation and prediction for unseen species are unsupported; see {download}`COMPATIBILITY.md <../../COMPATIBILITY.md>`.
+The package accepts a supplied correlation matrix and repeated species. Tree estimation and prediction for unseen species are unsupported; see {download}`COMPATIBILITY.md <../../COMPATIBILITY.md>`.

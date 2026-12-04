@@ -1,0 +1,428 @@
+{
+  "topic": "forest.cumul.rma",
+  "title": "Forest Plots (Method for 'cumul.rma' Objects)",
+  "r_functions": [
+    "forest.cumul.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "metafor.forest_plot.forest_cumul",
+        "r_name": "forest.cumul.rma",
+        "signature": "forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, refline=0, digits=2, width=None, xlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=1, col=None, colci=None, shade=None, colshade=None, lty=None, cex=None, cex_lab=None, cex_axis=None, par_cex=1.0, mfrow=(1, 1), trace=None, draw=True, ax=None, **ddd)"
+      },
+      {
+        "native_name": "forest",
+        "r_name": "forest",
+        "signature": "forest(x, ...)  # with a cumul() result, draws the cumulative forest plot"
+      }
+    ]
+  },
+  "description": "Function to create forest plots for objects of class \"cumul.rma\".",
+  "usage": [
+    "forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, refline=0, digits=2, width=None, xlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=1, col=None, colci=None, shade=None, colshade=None, lty=None, cex=None, cex_lab=None, cex_axis=None, par_cex=1.0, mfrow=(1, 1), trace=None, draw=True, ax=None, **ddd)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an object of class \"cumul.rma\" obtained with cumul.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "annotate",
+      "native_name": "annotate",
+      "default": "True",
+      "description": "logical to specify whether annotations should be added to the plot (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "header",
+      "native_name": "header",
+      "default": "True",
+      "description": "logical to specify whether column headings should be added to the plot (the default is True). Can also be a character vector to specify the left and right headings (or only the left one).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlim",
+      "native_name": "xlim",
+      "default": "None",
+      "description": "horizontal limits of the plot region. If unspecified, the function sets the horizontal plot limits to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "alim",
+      "native_name": "alim",
+      "default": "None",
+      "description": "the x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "olim",
+      "native_name": "olim",
+      "default": "None",
+      "description": "argument to specify observation limits. If unspecified, no limits are used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylim",
+      "native_name": "ylim",
+      "default": "None",
+      "description": "the y-axis limits of the plot. If unspecified, the function sets the y-axis limits to some sensible values. Can also be a single value to set the lower bound (while the upper bound is still set automatically).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "at",
+      "native_name": "at",
+      "default": "None",
+      "description": "position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions/labels to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "steps",
+      "native_name": "steps",
+      "default": "5",
+      "description": "the number of tick marks for the x-axis (the default is 5). Ignored when the positions are specified via the at argument.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "refline",
+      "native_name": "refline",
+      "default": "0",
+      "description": "numeric value to specify the location of the vertical 'reference' line (the default is 0). The line can be suppressed by setting this argument to None or float(\"nan\"). Can also be a vector to add multiple lines.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "2",
+      "description": "integer to specify the number of decimal places to which the annotations and tick mark labels of the x-axis should be rounded (the default is 2). Can also be a vector of two integers, the first to specify the number of decimal places for the annotations, the second for the x-axis labels. When specifying a NumPy integer (e.g., numpy.int32(2), the counterpart of R's 2L), trailing zeros after the decimal mark are dropped for the x-axis labels. When specifying a plain Python number (e.g., 2 or 2.0, the counterpart of R's 2), trailing zeros are retained.",
+      "availability": "available",
+      "note": "R distinguishes 2L (an integer: trailing zeros of the axis labels are dropped) from 2 (a double: they are kept), and Python makes the same distinction. The default is an R-style integer 2 (zeros dropped), like R's digits=2L. A plain Python int or float that you pass (digits=1) is read as R's double and keeps the zeros (-1.0, -0.5, 0.0); a NumPy integer such as numpy.int32(1) is read as R's 1L and drops them (-1, -0.5, 0). Only the axis labels are affected. This changes the labels of calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction."
+    },
+    {
+      "r_name": "width",
+      "native_name": "width",
+      "default": "None",
+      "description": "optional integer to manually adjust the width of the columns for the annotations (either a single integer or a vector of the same length as the number of annotation columns).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlab",
+      "native_name": "xlab",
+      "default": "None",
+      "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title. Can also be a vector of three/two values (to also/only add labels at the end points of the x-axis limits).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ilab",
+      "native_name": "ilab",
+      "default": "None",
+      "description": "optional vector, matrix, or data frame providing additional information about the studies that should be added to the plot.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ilab.lab",
+      "native_name": "ilab_lab",
+      "default": "None",
+      "description": "optional character vector with (column) labels for the variable(s) given via ilab.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ilab.xpos",
+      "native_name": "ilab_xpos",
+      "default": "None",
+      "description": "optional numeric vector to specify the horizontal position(s) of the variable(s) given via ilab.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ilab.pos",
+      "native_name": "ilab_pos",
+      "default": "None",
+      "description": "integer(s) (either 1, 2, 3, or 4) to specify the alignment of the variable(s) given via ilab (2 means right, 4 means left aligned). If unspecified, the default is to center the values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "transf",
+      "native_name": "transf",
+      "default": "None",
+      "description": "optional argument to specify a function to transform the estimates and confidence interval bounds (e.g., transf=np.exp). If unspecified, no transformation is used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "atransf",
+      "native_name": "atransf",
+      "default": "None",
+      "description": "optional argument to specify a function to transform the x-axis labels and annotations (e.g., atransf=np.exp). If unspecified, no transformation is used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "targs",
+      "native_name": "targs",
+      "default": "None",
+      "description": "optional arguments needed by the function specified via transf or atransf.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "rows",
+      "native_name": "rows",
+      "default": "None",
+      "description": "optional vector to specify the rows (or more generally, the positions) for plotting the estimates. Can also be a single value to specify the row of the first estimate (the remaining estimates are then plotted below this starting row).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "efac",
+      "native_name": "efac",
+      "default": "1",
+      "description": "vertical expansion factor for confidence interval limits and arrows. The default value of 1 should usually work fine. Can also be a vector of two numbers, the first for CI limits, the second for arrows.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pch",
+      "native_name": "pch",
+      "default": "15",
+      "description": "plotting symbol to use for the estimates. By default, a filled square is used. Can also be a vector of values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "psize",
+      "native_name": "psize",
+      "default": "1",
+      "description": "numeric value to specify the point sizes for the estimates (the default is 1). Can also be a vector of values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "col",
+      "native_name": "col",
+      "default": "None",
+      "description": "optional character string to specify the color of the estimates. Can also be a vector.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "colci",
+      "native_name": "colci",
+      "default": "None",
+      "description": "optional character string to specify the color of the CI lines. Can also be a vector.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "shade",
+      "native_name": "shade",
+      "default": "None",
+      "description": "optional character string or a (logical or numeric) vector for shading rows of the plot.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "colshade",
+      "native_name": "colshade",
+      "default": "None",
+      "description": "optional argument to specify the color for the shading.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lty",
+      "native_name": "lty",
+      "default": "None",
+      "description": "optional argument to specify the line type for the confidence intervals. If unspecified, the function sets this to \"solid\" by default.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "fonts",
+      "native_name": null,
+      "default": null,
+      "description": "optional character string to specify the font for the study labels, annotations, and the extra information (if specified via ilab). If unspecified, the default font is used.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet: the default font is always used."
+    },
+    {
+      "r_name": "cex",
+      "native_name": "cex",
+      "default": "None",
+      "description": "optional character and symbol expansion factor. If unspecified, the function sets this to a sensible value.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cex.lab",
+      "native_name": "cex_lab",
+      "default": "None",
+      "description": "optional expansion factor for the x-axis title. If unspecified, the function sets this to a sensible value.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cex.axis",
+      "native_name": "cex_axis",
+      "default": "None",
+      "description": "optional expansion factor for the x-axis labels. If unspecified, the function sets this to a sensible value.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "None",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Recognised: textpos, top, rowadj, annosym, xlabadj, xlabfont, at_lab, clim (same as olim); envelope and tabfig are accepted and ignored. Other names raise an error."
+    },
+    {
+      "r_name": null,
+      "native_name": "par_cex",
+      "default": "1.0",
+      "description": "The value of R's par(\"cex\") used to size text and symbols.",
+      "availability": "available",
+      "note": "Python only argument."
+    },
+    {
+      "r_name": null,
+      "native_name": "mfrow",
+      "default": "(1, 1)",
+      "description": "The panel layout R's par(\"mfrow\") would have; used for text sizing.",
+      "availability": "available",
+      "note": "Python only argument."
+    },
+    {
+      "r_name": null,
+      "native_name": "draw",
+      "default": "True",
+      "description": "Whether to render the figure (otherwise only the drawing record is built and returned).",
+      "availability": "available",
+      "note": "Python only argument."
+    },
+    {
+      "r_name": null,
+      "native_name": "trace",
+      "default": "None",
+      "description": "An existing drawing record to add to.",
+      "availability": "available",
+      "note": "Python only argument."
+    },
+    {
+      "r_name": null,
+      "native_name": "ax",
+      "default": "None",
+      "description": "An existing matplotlib Axes to draw into.",
+      "availability": "available",
+      "note": "Python only argument."
+    }
+  ],
+  "details": [
+    "The cumul function can be used to conduct a cumulative meta-analysis. Passing an object created by this function to forest() (or forest_cumul()) creates a cumulative forest plot that shows the pooled estimate with corresponding confidence interval bounds as one estimate at a time is added to the analysis.",
+    "See forest.rma and forest.default for further details on the purpose of the various arguments."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Chalmers, T. C., & Lau, J. (1993). Meta-analytic stimulus for changes in clinical trials. Statistical Methods in Medical Research, 2(2), 161--172. https://doi.org/10.1177/096228029300200204",
+    "Lau, J., Schmid, C. H., & Chalmers, T. C. (1995). Cumulative meta-analysis of clinical trials builds evidence for exemplary medical care. Journal of Clinical Epidemiology, 48(1), 45--57. https://doi.org/10.1016/0895-4356(94)00106-z",
+    "Lewis, S., & Clarke, M. (2001). Forest plots: Trying to see the wood and the trees. British Medical Journal, 322(7300), 1479--1480. https://doi.org/10.1136/bmj.322.7300.1479",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "forest",
+    "cumul"
+  ],
+  "examples": {
+    "file": "examples/rd/forest.cumul.rma.py",
+    "note": "The examples of the R help page, translated to Python."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "section:Note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {
+    "Note": [
+      "The function sets some sensible values for the optional arguments, but it may be necessary to adjust these in certain circumstances.",
+      "The function actually returns some information about the chosen values together with the drawing record. Printing this information is useful as a starting point to customize the plot.",
+      "If the number of studies is quite large, the labels, annotations, and symbols may become quite small and impossible to read. Stretching the plot window vertically may then provide a more readable figure (one should call the function again after adjusting the window size, so that the label/symbol sizes can be properly adjusted). Also, the cex, cex_lab, and cex_axis arguments are then useful to adjust the symbol and text sizes.",
+      "If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits (i.e., the pooled estimates and confidence interval bounds cannot exceed those limits then).",
+      "The lty argument can also be a vector of two elements, the first for specifying the line type of the individual CIs (\"solid\" by default), the second for the line type of the horizontal line that is automatically added to the plot (\"solid\" by default; set to \"blank\" to remove it)."
+    ]
+  },
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "Draws the plot; returns the drawing record and the chosen values (in R, some information about the chosen values is returned invisibly).",
+        "fields": []
+      }
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "annotate",
+    "header",
+    "xlim",
+    "alim",
+    "olim",
+    "ylim",
+    "at",
+    "steps",
+    "refline",
+    "digits",
+    "width",
+    "xlab",
+    "ilab",
+    "ilab.lab",
+    "ilab.xpos",
+    "ilab.pos",
+    "transf",
+    "atransf",
+    "targs",
+    "rows",
+    "efac",
+    "pch",
+    "psize",
+    "col",
+    "colci",
+    "shade",
+    "colshade",
+    "lty",
+    "fonts",
+    "cex",
+    "cex.lab",
+    "cex.axis",
+    "..."
+  ]
+}

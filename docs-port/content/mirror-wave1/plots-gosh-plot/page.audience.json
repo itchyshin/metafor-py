@@ -1,0 +1,72 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "so the three languages fit exactly the same models",
+   "span": true,
+   "python": "so R and Python fit exactly the same models",
+   "julia": "so R and Julia fit exactly the same models",
+   "_by": "split2"
+  },
+  {
+   "match": "The three figures show the same clouds of points",
+   "python": "The two figures show the same clouds of points and the same marginal distributions. Both come from each package's `plot` method for `gosh` results. They differ in styling: the size of the points, the fonts, the label of the horizontal axis\nand the drawing of the marginal histograms come from each language's own drawing code. With 65535 overlapping points, the density of the cloud is what to read, not single points.",
+   "julia": "The two figures show the same clouds of points and the same marginal distributions. The R figure comes from the `plot` method for `gosh` results; the Julia figure is drawn with Makie (see What each language provides). They differ in styling: the size of the points, the fonts, the label of the horizontal axis\nand the drawing of the marginal histograms come from each language's own drawing code. With 65535 overlapping points, the density of the cloud is what to read, not single points.",
+   "_by": "split2"
+  },
+  {
+   "match": "all fitted subsets (R, Python, Julia):",
+   "python": "The scatter-plot matrix for the meta-regression, all fitted subsets (R, Python):",
+   "julia": "The scatter-plot matrix for the meta-regression, all fitted subsets (R, Julia):",
+   "_by": "split2"
+  },
+  {
+   "match": "The same matrix with `trim = 0.01` (R, Python, Julia):",
+   "python": "The same matrix with `trim = 0.01` (R, Python):",
+   "julia": "The same matrix with `trim = 0.01` (R, Julia):",
+   "_by": "split2"
+  },
+  {
+   "match": "The R and Python matrices come from each package's `plot` method.",
+   "python": "Both matrices come from each package's `plot` method. Without trimming, a few subsets of two trials give intercepts\nand slopes so extreme that the axes stretch to fit them and the bulk of the points is squeezed into a narrow band; trimming removes that.",
+   "julia": "The R matrices come from the `plot` method. The Julia matrices are drawn with Makie from the matrix of plotted values that the package's own `plot_gosh` records\n(so the trimming is done by the package); they have histograms but no density curves on the diagonal, and different axis styling. Without trimming, a few subsets of two trials give intercepts\nand slopes so extreme that the axes stretch to fit them and the bulk of the points is squeezed into a narrow band; trimming removes that.",
+   "_by": "split2"
+  },
+  {
+   "match": "All 2^13 - 1 = 8191 subsets of the 13 trials are used.",
+   "python": "All 2^13 - 1 = 8191 subsets of the 13 trials are used. 8178 of them are attempted (the difference of 13 equals the number of single-trial subsets, which cannot give an intercept and a slope); in R and Python\n4 of those did not give a fit (all of them subsets of two trials, checked in R), leaving 8174. The printed summary of the result (R `print`, Python `print`) has the same numbers to the four decimals shown in both languages. Across the fitted subsets the median slope is -0.0294 log risk ratio per degree of latitude (quartiles -0.0349 and -0.0247),\nand the median I^2 is 62.2%. The extreme intercepts (-13.66 and 22.73) come from subsets of two trials, where the slope is hardly identified.\nWith `trim = 0.01` the matrix holds 7902 of the 8178 subsets: 276 are left out because one of the three plotted variables lies in its outer 1% on either side.\nThe number of plotted subsets is read, in R, from the matrix handed to `pairs()` by `plot` (by tracing that call), and in Python from the matrix recorded by `plot_gosh`.",
+   "julia": "All 2^13 - 1 = 8191 subsets of the 13 trials are used. 8178 of them are attempted (the difference of 13 equals the number of single-trial subsets, which cannot give an intercept and a slope); in R and Julia\n4 of those did not give a fit (all of them subsets of two trials, checked in R), leaving 8174. The printed summary of the result (R `print`, and for Julia\nthe text returned by `Metafor.rtext_gosh`) has the same numbers to the four decimals shown in both languages. Across the fitted subsets the median slope is -0.0294 log risk ratio per degree of latitude (quartiles -0.0349 and -0.0247),\nand the median I^2 is 62.2%. The extreme intercepts (-13.66 and 22.73) come from subsets of two trials, where the slope is hardly identified.\nWith `trim = 0.01` the matrix holds 7902 of the 8178 subsets: 276 are left out because one of the three plotted variables lies in its outer 1% on either side.\nThe number of plotted subsets is read, in R, from the matrix handed to `pairs()` by `plot` (by tracing that call), and in Julia from the matrix recorded by `plot_gosh`.",
+   "_by": "split2"
+  },
+  {
+   "match": "Both options of R's `plot` method for `gosh` objects",
+   "python": "Both options of R's `plot` method for `gosh` objects that go beyond the basic plot were run in both languages on this page, and work: `trim` (leaves out the extreme subsets before drawing) and the\nscatter-plot matrix drawn when the model has moderators. In Python, `plot_gosh(..., trim=...)` and the matrix are drawn by the package. The numbers\nof plotted subsets agree with R (tables above).",
+   "julia": "Both options of R's `plot` method for `gosh` objects that go beyond the basic plot were run in both languages on this page, and work: `trim` (leaves out the extreme subsets before drawing) and the\nscatter-plot matrix drawn when the model has moderators. In Julia, `plot_gosh` takes `trim` and records the matrix, and the numbers\nof plotted subsets agree with R (tables above).",
+   "_by": "split2"
+  },
+  {
+   "match": "Limits seen here, all in Julia:",
+   "python": "drop",
+   "julia": "keep",
+   "_by": "split2"
+  },
+  {
+   "match": "**Drawing is slow.**",
+   "python": "drop",
+   "julia": "keep",
+   "_by": "split2"
+  },
+  {
+   "match": "**Printing.**",
+   "python": "drop",
+   "julia": "- **Printing.** `println` of the Julia `gosh` result shows the raw columns. The translation of R's printed summary exists as `Metafor.rtext_gosh`; called on the meta-regression result it gives the same table as R\n  (see the Results text above). It is not called automatically when the result is displayed.",
+   "_by": "split2"
+  },
+  {
+   "match": "**Styling.**",
+   "python": "drop",
+   "julia": "- **Styling.** The Julia matrices have no density curves, and the figures differ from R in fonts, point size and axes.",
+   "_by": "split2"
+  }
+ ]
+}

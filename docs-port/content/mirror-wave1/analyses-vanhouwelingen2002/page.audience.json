@@ -1,0 +1,50 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "metafor for Python, Metafor for Julia.",
+   "span": true,
+   "python": "metafor for Python.",
+   "julia": "Metafor for Julia."
+  },
+  {
+   "match": "across the three languages.",
+   "span": true,
+   "python": "with R.",
+   "julia": "with R."
+  },
+  {
+   "match": "at 1 in all three languages.",
+   "span": true,
+   "python": "at 1 in R and in Python.",
+   "julia": "at 1 in R and in Julia."
+  },
+  {
+   "match": "- In Python, `to_long` returns its own table type",
+   "python": "- In Python, `to_long` returns its own table type with factor columns; the snippet copies the needed columns into a pandas data frame.",
+   "julia": "- In Julia the factor columns are converted with a one-line helper."
+  },
+  {
+   "match": "- In Julia, `matreg` needs the predictor index as a vector",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "`labbe` works on an `rma` fit that was built from the 2x2 counts",
+   "python": "- In Python, `labbe` works on an `rma` fit that was built from the 2x2 counts with `measure=`; it stops with a message asking for `measure` when the fit was built from `yi` and `vi` alone. The confidence and prediction bands (the `ci` and `pi` arguments) draw for such a fit; both were run for this page.",
+   "julia": "- In Julia, `labbe` works on an `rma` fit that was built from the 2x2 counts with `measure=`; it stops with a message asking for `measure` when the fit was built from `yi` and `vi` alone, even if the counts are given again (`tables = ...`). The confidence and prediction bands (`ci = true`, `pi = true`) draw for such a fit; both were run for this page."
+  },
+  {
+   "match": "- In Python and Julia, `rma.mv` and `rma.glmm` use the packages' own optimisers",
+   "span": true,
+   "python": "- In Python, `rma.mv` and `rma.glmm` use the package's own optimisers",
+   "julia": "- In Julia, `rma.mv` and `rma.glmm` use the package's own optimisers"
+  },
+  {
+   "match": "to within 1e-6 in both languages.",
+   "span": true,
+   "python": "to within 1e-6.",
+   "julia": "to within 1e-6."
+  }
+ ]
+}

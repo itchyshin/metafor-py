@@ -1,0 +1,62 @@
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val < .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.5957 0.2509 1.4145 0.1381 2.5695 
+2 0.3807 0.2255 0.6428 0.1048 1.3824 
+3 0.6512 0.3312 1.2804 0.1674 2.5337 
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 1.2859 0.7892 2.0953 0.6202 2.6661 
+2 0.7185 0.5526 0.9343 0.3936 1.3117 
+3 0.4015 0.3151 0.5115 0.2218 0.7266 
+4 0.2595 0.1749 0.3848 0.1328 0.5070 
+

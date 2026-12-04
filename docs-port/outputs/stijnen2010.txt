@@ -1,0 +1,20 @@
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.0359 0.0231 0.0552 0.0075 0.1547 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.0294 0.0180 0.0478 0.0048 0.1598 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.2584 0.1298 0.5144 0.0440 1.5192 
+
+
+   pred  ci.lb  ci.ub  pi.lb   pi.ub 
+ 4.0580 2.5803 6.3819 1.2320 13.3661 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.6211 0.3898 0.9897 0.2710 1.4235 
+

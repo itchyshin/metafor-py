@@ -1,0 +1,99 @@
+{
+  "topic": "model.matrix.rma",
+  "title": "Extract the Model Matrix from 'rma' Objects",
+  "r_functions": [
+    "model.matrix.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "model_matrix_rma",
+        "r_name": "model.matrix.rma",
+        "signature": "model_matrix_rma(x, asdf=False, na_action=\"na.omit\", **ddd)"
+      }
+    ]
+  },
+  "description": "Function to extract the model matrix from fitted rma models.",
+  "usage": [
+    "model_matrix_rma(res)",
+    "model_matrix_rma(res, asdf=True)"
+  ],
+  "arguments": [
+    {
+      "r_name": "object",
+      "native_name": "x",
+      "default": null,
+      "description": "a fitted rma model.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "asdf",
+      "native_name": "asdf",
+      "default": "False",
+      "description": "logical to specify whether the model matrix should be turned into a data frame (the default is False).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments (ignored).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "na_action",
+      "default": "\"na.omit\"",
+      "description": "how studies with missing values are handled (R's options(na.action)): \"na.omit\" gives the matrix without them, \"na.exclude\" and \"na.pass\" keep their rows, \"na.fail\" raises an error.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "The model matrix as a 2-d numpy array (an RDataFrame when asdf=True). For location-scale models, a dict with entries \"location\" and \"scale\".",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_glmm",
+    "rma_mv",
+    "fitted"
+  ],
+  "examples": {
+    "file": "examples/rd/model.matrix.rma.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Note",
+      "paragraphs": [
+        "The function is named model_matrix_rma; the name model_matrix in the package refers to a different helper that builds a matrix from a formula."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "object",
+    "asdf",
+    "..."
+  ]
+}

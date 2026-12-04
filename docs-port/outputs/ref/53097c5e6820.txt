@@ -1,0 +1,30 @@
+
+Test of Excess Significance
+
+Observed Number of Significant Findings: 10 (out of 19)
+Expected Number of Significant Findings: 4.9233
+Observed Number / Expected Number:       2.0311
+
+Estimated Power of Tests (based on theta = 0.3123)
+
+   min      q1  median      q3     max 
+0.0894  0.1270  0.2118  0.3537  0.5397 
+
+Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
+
+
+Test of Excess Significance
+
+Observed Number of Significant Findings: 10 (out of 19)
+Expected Number of Significant Findings: 4.9233
+Observed Number / Expected Number:       2.0311
+
+Estimated Power of Tests (based on theta = 0.3123)
+
+   min      q1  median      q3     max 
+0.0894  0.1270  0.2118  0.3537  0.5397 
+
+Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
+

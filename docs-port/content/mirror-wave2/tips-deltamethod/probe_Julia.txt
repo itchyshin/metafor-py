@@ -1,0 +1,5 @@
+type of coef(res): Vector{Float64}
+deltamethod(coef(res), vcov(res)): ran, se = [0.057429808939464734]
+coef(dm): NamedVec{Float64}(["1"], [0.5370921845023743])
+vcov(dm): [0.0032981829548234236;;]
+se(dm): [0.057429808939464734]

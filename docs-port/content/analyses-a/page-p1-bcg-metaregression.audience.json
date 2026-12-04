@@ -1,0 +1,23 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": ", the Python version and the Julia version. Every number in the tables below was produced by running the same calls as the three snippets",
+   "span": true,
+   "python": " and the Python version. Every number in the tables below was produced by running the same calls as the two snippets",
+   "julia": " and the Julia version. Every number in the tables below was produced by running the same calls as the two snippets"
+  },
+  {
+   "match": "and with both translations",
+   "span": true,
+   "python": "and with the Python version",
+   "julia": "and with the Julia version"
+  },
+  {
+   "match": "is 8.3e-10 in the Python and Julia versions taken together",
+   "span": true,
+   "python": "is 8.3e-10 in the Python version",
+   "julia": "is 7.4e-10 in the Julia version"
+  }
+ ]
+}

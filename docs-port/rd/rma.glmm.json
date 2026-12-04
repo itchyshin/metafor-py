@@ -1,0 +1,609 @@
+{
+  "topic": "rma.glmm",
+  "title": "Meta-Analysis via Generalized Linear (Mixed-Effects) Models",
+  "r_functions": [
+    "rma.glmm"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "rma_glmm",
+        "r_name": "rma.glmm",
+        "signature": "rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, xi=None, mi=None, ti=None, ni=None, mods=None, measure=None, data=None, slab=None, subset=None, add=1/2, to=\"only0\", drop00=True, intercept=True, model=None, method=\"ML\", coding=1/2, cor=False, test=\"z\", level=95, btt=None, nAGQ=7, verbose=False, digits=None, control=None, na_action=\"na.omit\", **kwargs)"
+      }
+    ]
+  },
+  "description": "Function to fit meta-analytic equal-, fixed-, and random-effects models and (mixed-effects) meta-regression models using a generalized linear (mixed-effects) model framework. See below and the introduction to the package for more details on these models.",
+  "usage": [
+    "rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, xi=None, mi=None, ti=None, ni=None, mods=None, measure=None, data=None, slab=None, subset=None, add=1/2, to=\"only0\", drop00=True, intercept=True, model=None, method=\"ML\", coding=1/2, cor=False, test=\"z\", level=95, btt=None, nAGQ=7, verbose=False, digits=None, control=None, na_action=\"na.omit\", **kwargs)"
+  ],
+  "arguments": [
+    {
+      "r_name": "ai",
+      "native_name": "ai",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "bi",
+      "native_name": "bi",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ci",
+      "native_name": "ci",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "di",
+      "native_name": "di",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n1i",
+      "native_name": "n1i",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n2i",
+      "native_name": "n2i",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x1i",
+      "native_name": "x1i",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x2i",
+      "native_name": "x2i",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "t1i",
+      "native_name": "t1i",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "t2i",
+      "native_name": "t2i",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xi",
+      "native_name": "xi",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "mi",
+      "native_name": "mi",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ti",
+      "native_name": "ti",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ni",
+      "native_name": "ni",
+      "default": "None",
+      "description": "Vector (list or numpy array) of counts, or the name of a column of data given as a string; see below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "mods",
+      "native_name": "mods",
+      "default": "None",
+      "description": "optional argument to include one or more moderators in the model. A single moderator can be given as a vector of length k specifying the values of the moderator. Multiple moderators are specified by giving a matrix with k rows and as many columns as there are moderator variables. Alternatively, a model formula can be used to specify the model. See Details.",
+      "availability": "available",
+      "note": "A formula is given as a string such as \"~ mod1 + mod2\" (evaluated in data); a dict of columns or a 2-D array is also accepted."
+    },
+    {
+      "r_name": "measure",
+      "native_name": "measure",
+      "default": "None",
+      "description": "character string to specify the effect size measure to use for the meta-analysis. Possible options are \"OR\" for the (log transformed) odds ratio, \"IRR\" for the (log transformed) incidence rate ratio, \"PLO\" for the (logit transformed) proportion, or \"IRLN\" for the (log transformed) incidence rate.",
+      "availability": "available",
+      "note": "Required. The experimental measures \"RR\", \"RD\", \"PLN\" and \"PR\" (see Note) are recognised but give an error, as their log and identity link models are not available in Python yet."
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "optional data frame containing the data supplied to the function.",
+      "availability": "available",
+      "note": "A pandas DataFrame or a dict of columns."
+    },
+    {
+      "r_name": "slab",
+      "native_name": "slab",
+      "default": "None",
+      "description": "optional vector with labels for the k studies.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": "subset",
+      "default": "None",
+      "description": "optional (logical or numeric) vector to specify the subset of studies that should be used for the analysis.",
+      "availability": "available",
+      "note": "A boolean mask or a 0-based integer index."
+    },
+    {
+      "r_name": "add",
+      "native_name": "add",
+      "default": "1/2",
+      "description": "non-negative number to specify the amount to add to zero cells, counts, or frequencies when calculating the effect size estimates of the individual studies. See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "to",
+      "native_name": "to",
+      "default": "\"only0\"",
+      "description": "character string to specify when the values under add should be added (either \"only0\", \"all\", \"if0all\", or \"none\"). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "drop00",
+      "native_name": "drop00",
+      "default": "True",
+      "description": "logical to specify whether studies with no cases/events (or only cases) in both groups should be dropped. See the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "intercept",
+      "native_name": "intercept",
+      "default": "True",
+      "description": "logical to specify whether an intercept should be added to the model (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "model",
+      "native_name": "model",
+      "default": "None",
+      "description": "character string to specify the general model type for the analysis. Either \"UM.FS\" (the default), \"UM.RS\", \"CM.EL\", or \"CM.AL\". See Details.",
+      "availability": "available",
+      "note": "None means \"UM.FS\"; the value is only used to warn when model is given for a one-group measure, as in R."
+    },
+    {
+      "r_name": "method",
+      "native_name": "method",
+      "default": "\"ML\"",
+      "description": "character string to specify whether an equal- or a random-effects model should be fitted. An equal-effects model is fitted when using method=\"EE\". A random-effects model is fitted by setting method=\"ML\" (the default). See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "coding",
+      "native_name": "coding",
+      "default": "1/2",
+      "description": "numeric scalar to specify how the group variable should be coded in the random effects structure for random/mixed-effects models (the default is 1/2). See Note.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cor",
+      "native_name": "cor",
+      "default": "False",
+      "description": "logical to specify whether the random study effects should be allowed to be correlated with the random group effects for random/mixed-effects models when model=\"UM.RS\" (the default is False). See Note.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "test",
+      "native_name": "test",
+      "default": "\"z\"",
+      "description": "character string to specify how test statistics and confidence intervals for the fixed effects should be computed. By default (test=\"z\"), Wald-type tests and CIs are obtained, which are based on a standard normal distribution. When test=\"t\", a t-distribution is used instead. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "95",
+      "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "btt",
+      "native_name": "btt",
+      "default": "None",
+      "description": "optional vector of indices to specify which coefficients to include in the omnibus test of moderators. Can also be a string to grep for. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "nAGQ",
+      "native_name": "nAGQ",
+      "default": "7",
+      "description": "positive integer to specify the number of points per axis for evaluating the adaptive Gauss-Hermite approximation to the log-likelihood. The default is 7. Setting this to 1 corresponds to the Laplacian approximation. See Note.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "verbose",
+      "native_name": "verbose",
+      "default": "False",
+      "description": "logical to specify whether output should be generated on the progress of the model fitting (the default is False). Can also be an integer. Values > 1 generate more verbose output. See Note.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "control",
+      "native_name": "control",
+      "default": "None",
+      "description": "optional list of control values for the estimation algorithms. If unspecified, default values are defined inside the function. See Note.",
+      "availability": "available",
+      "note": "A dict with the names used in R (optimizer, optmethod, optCtrl, glmCtrl, glmerCtrl, intCtrl, hessianCtrl, hesspack, tau2tol, scaleX, evtol, dnchgcalc, dnchgprec, package). package may be \"lme4\" (default) or \"glmmTMB\"; \"GLMMadaptive\", ncpus > 1 (optimParallel), the optimizers from dfoptim, lbfgsb3c, BB and optimx, and hesspack=\"calculus\" are not available in Python yet."
+    },
+    {
+      "r_name": "...",
+      "native_name": "**kwargs",
+      "default": "None",
+      "description": "additional arguments.",
+      "availability": "available",
+      "note": "Recognised names: vtype, tdist, outlist, onlyo1, addyi, addvi, time, skiphet, i2def; other names give the warning that an extra argument was disregarded. link, family, retfit and retdat raise an error, as they are not available in Python yet."
+    },
+    {
+      "r_name": null,
+      "native_name": "na_action",
+      "default": "\"na.omit\"",
+      "description": "How missing values are handled; stands in for R's global option na.action (\"na.omit\", \"na.exclude\", \"na.pass\" or \"na.fail\").",
+      "availability": "available",
+      "note": "Python only argument."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Specifying the Data",
+      "paragraphs": [
+        "The function can be used in combination with the following effect size measures: measure=\"OR\" for (log transformed) odds ratios, measure=\"IRR\" for (log transformed) incidence rate ratios, measure=\"PLO\" for (logit transformed) proportions (i.e., log odds), measure=\"IRLN\" for (log transformed) incidence rates.",
+        "The escalc function describes the data/arguments that should be specified/used for these measures."
+      ]
+    },
+    {
+      "heading": "Specifying the Model",
+      "paragraphs": [
+        "A variety of model types are available when analyzing 2x2 table data (i.e., when measure=\"OR\") or two-group event count data (i.e., when measure=\"IRR\"): model=\"UM.FS\" for an unconditional generalized linear mixed-effects model with fixed study effects, model=\"UM.RS\" for an unconditional generalized linear mixed-effects model with random study effects, model=\"CM.AL\" for a conditional generalized linear mixed-effects model (approximate likelihood), model=\"CM.EL\" for a conditional generalized linear mixed-effects model (exact likelihood).",
+        "For measure=\"OR\", models \"UM.FS\" and \"UM.RS\" are essentially (mixed-effects) logistic regression models, while for measure=\"IRR\", these models are (mixed-effects) Poisson regression models. The difference between \"UM.FS\" and \"UM.RS\" is how study level variability is modeled. One can choose between using fixed study effects (which means that k dummy variables are added to the model) or random study effects (which means that random effects corresponding to the levels of the study factor are added to the model).",
+        "The conditional model (model=\"CM.EL\") avoids having to model study level variability by conditioning on the total numbers of cases/events in each study. For measure=\"OR\", this leads to a non-central hypergeometric distribution for the data within each study and the corresponding model is then a (mixed-effects) conditional logistic model. Fitting this model can be difficult and computationally expensive. When the number of cases in each study is small relative to the group sizes, one can approximate the exact likelihood by a binomial distribution, which leads to a regular (mixed-effects) logistic regression model (model=\"CM.AL\"). For measure=\"IRR\", the conditional model leads directly to a binomial distribution for the data within each study and the resulting model is again a (mixed-effects) logistic regression model (no approximate likelihood model is needed here).",
+        "When analyzing proportions (i.e., measure=\"PLO\") or incidence rates (i.e., measure=\"IRLN\") of individual groups, the model type is always a (mixed-effects) logistic or Poisson regression model, respectively (i.e., the model argument is not relevant here).",
+        "Aside from choosing the general model type, one has to decide whether to fit an equal- or a random-effects model to the data. An equal-effects model is fitted by setting method=\"EE\". A random-effects model is fitted by setting method=\"ML\" (the default). Note that random-effects models with dichotomous data are often referred to as 'binomial-normal' models in the meta-analytic literature. Analogously, for event count data, such models could be referred to as 'Poisson-normal' models.",
+        "One or more moderators can be included in a model via the mods argument. A single moderator can be given as a (row or column) vector of length k specifying the values of the moderator. Multiple moderators are specified by giving an appropriate model matrix (i.e., X) with k rows and as many columns as there are moderator variables (e.g., mods=np.column_stack([mod1, mod2, mod3]), where mod1, mod2, and mod3 correspond to the names of the variables for three moderator variables). The intercept is added to the model matrix by default unless intercept=False.",
+        "Alternatively, one can use standard formula syntax to specify the model. In this case, the mods argument should be set equal to a one-sided formula of the form mods = \"~ model\" (e.g., mods = \"~ mod1 + mod2 + mod3\"), given as a string. Interactions, polynomial terms, and factors can be easily added to the model in this manner. When specifying a model formula via the mods argument, the intercept argument is ignored. Instead, the inclusion/exclusion of the intercept is controlled by the specified formula (e.g., mods = \"~ 0 + mod1 + mod2 + mod3\" or mods = \"~ mod1 + mod2 + mod3 - 1\" would lead to the removal of the intercept)."
+      ]
+    },
+    {
+      "heading": "Equal-, Saturated-, and Random/Mixed-Effects Models",
+      "paragraphs": [
+        "When fitting a particular model, actually up to three different models are fitted within the function: the equal-effects model (i.e., where τ² is set to 0), the saturated model (i.e., the model with a deviance of 0), and the random/mixed-effects model (i.e., where τ² is estimated) (only if method=\"ML\").",
+        "The saturated model is obtained by adding as many dummy variables to the model as needed so that the model deviance is equal to zero. Even when method=\"ML\", the equal- and saturated models are also fitted, as they are used to compute the test statistics for the Wald-type and likelihood ratio tests for (residual) heterogeneity (see below)."
+      ]
+    },
+    {
+      "heading": "Omnibus Test of Moderators",
+      "paragraphs": [
+        "For models including moderators, an omnibus test of all model coefficients is conducted that excludes the intercept (the first coefficient) if it is included in the model. If no intercept is included in the model, then the omnibus test includes all coefficients in the model including the first. Alternatively, one can manually specify the indices of the coefficients to test via the btt ('betas to test') argument (i.e., to test $H_0: \\beta_{j \\in \\text{btt}} = 0$, where $\\beta_{j \\in \\text{btt}}$ is the set of coefficients to be tested). For example, with btt=[3,4], only the third and fourth coefficients from the model are included in the test (if an intercept is included in the model, then it corresponds to the first coefficient in the model). Instead of specifying the coefficient numbers, one can specify a string for btt. In that case, a regular expression search is used to find all coefficient names that match the string. The omnibus test is called the $Q_M$-test and follows asymptotically a chi-square distribution with m degrees of freedom (with m denoting the number of coefficients tested) under the null hypothesis (that the true value of all coefficients tested is equal to 0)."
+      ]
+    },
+    {
+      "heading": "Categorical Moderators",
+      "paragraphs": [
+        "Categorical moderator variables can be included in the model via the mods argument in the same way that appropriately (dummy) coded categorical variables can be included in linear models. One can either do the dummy coding manually or use a model formula together with the factor function to automate the coding (note that string/character variables in a model formula are automatically converted to factors)."
+      ]
+    },
+    {
+      "heading": "Tests and Confidence Intervals",
+      "paragraphs": [
+        "By default, tests of individual coefficients in the model (and the corresponding confidence intervals) are based on a standard normal distribution, while the omnibus test is based on a chi-square distribution (see above). As an alternative, one can set test=\"t\", in which case tests of individual coefficients and confidence intervals are based on a t-distribution with k-p degrees of freedom, while the omnibus test then uses an F-distribution with m and k-p degrees of freedom (with k denoting the total number of estimates included in the analysis and p the total number of model coefficients including the intercept if it is present). Note that test=\"t\" is not the same as test=\"knha\" in rma_uni, as no adjustment to the standard errors of the estimated coefficients is made."
+      ]
+    },
+    {
+      "heading": "Tests for (Residual) Heterogeneity",
+      "paragraphs": [
+        "Two different tests for (residual) heterogeneity are automatically carried out by the function. The first is a Wald-type test, which tests the coefficients corresponding to the dummy variables added in the saturated model for significance. The second is a likelihood ratio test, which tests the same set of coefficients, but does so by computing -2 times the difference in the log-likelihoods of the equal-effects and the saturated models. These two tests are not identical for the types of models fitted by the rma_glmm function and may even lead to conflicting conclusions."
+      ]
+    },
+    {
+      "heading": "Calculating Effect Size Estimates of the Individual Studies",
+      "paragraphs": [
+        "The various models do not require the calculation of the effect size estimates of the individual studies (e.g., the observed log odds ratios of the k studies) and directly make use of the cell/event counts. Zero cells/events are not a problem (except in extreme cases, such as when one of the two outcomes never occurs or when there are no events in any of the studies). Therefore, it is unnecessary to add some constant to the cell/event counts when there are zero cells/events.",
+        "However, for plotting and various other functions, it is necessary to calculate the effect size estimates for the k studies. Here, zero cells/events can be problematic, so adding a constant value to the cell/event counts ensures that all k values can be calculated. The add and to arguments are used to specify what value should be added to the cell/event counts and under what circumstances when calculating the estimates. The documentation of the escalc function explains how the add and to arguments work. Note that drop00 is set to True by default, since studies where ai=ci=0 or bi=di=0 or studies where x1i=x2i=0 are uninformative about the size of the effect."
+      ]
+    }
+  ],
+  "value": {
+    "summary": "An object of class RmaGlmm (R class c(\"rma.glmm\",\"rma\")). Components are attributes; R's dotted names use underscores (also reachable as res[\"ci.lb\"]).",
+    "fields": [
+      {
+        "r_name": "beta",
+        "native_name": "beta",
+        "description": "estimated coefficients of the model."
+      },
+      {
+        "r_name": "se",
+        "native_name": "se",
+        "description": "standard errors of the coefficients."
+      },
+      {
+        "r_name": "zval",
+        "native_name": "zval",
+        "description": "test statistics of the coefficients."
+      },
+      {
+        "r_name": "pval",
+        "native_name": "pval",
+        "description": "corresponding p-values."
+      },
+      {
+        "r_name": "ci.lb",
+        "native_name": "ci_lb",
+        "description": "lower bound of the confidence intervals for the coefficients."
+      },
+      {
+        "r_name": "ci.ub",
+        "native_name": "ci_ub",
+        "description": "upper bound of the confidence intervals for the coefficients."
+      },
+      {
+        "r_name": "vb",
+        "native_name": "vb",
+        "description": "variance-covariance matrix of the estimated coefficients."
+      },
+      {
+        "r_name": "tau2",
+        "native_name": "tau2",
+        "description": "estimated amount of (residual) heterogeneity. Always 0 when method=\"EE\"."
+      },
+      {
+        "r_name": "sigma2",
+        "native_name": "sigma2",
+        "description": "estimated amount of study level variability (only for model=\"UM.RS\")."
+      },
+      {
+        "r_name": "k",
+        "native_name": "k",
+        "description": "number of studies included in the analysis."
+      },
+      {
+        "r_name": "p",
+        "native_name": "p",
+        "description": "number of coefficients in the model (including the intercept)."
+      },
+      {
+        "r_name": "m",
+        "native_name": "m",
+        "description": "number of coefficients included in the omnibus test of moderators."
+      },
+      {
+        "r_name": "QE.Wld",
+        "native_name": "QE_Wld",
+        "description": "Wald-type test statistic of the test for (residual) heterogeneity."
+      },
+      {
+        "r_name": "QEp.Wld",
+        "native_name": "QEp_Wld",
+        "description": "corresponding p-value."
+      },
+      {
+        "r_name": "QE.LRT",
+        "native_name": "QE_LRT",
+        "description": "likelihood ratio test statistic of the test for (residual) heterogeneity."
+      },
+      {
+        "r_name": "QEp.LRT",
+        "native_name": "QEp_LRT",
+        "description": "corresponding p-value."
+      },
+      {
+        "r_name": "QM",
+        "native_name": "QM",
+        "description": "test statistic of the omnibus test of moderators."
+      },
+      {
+        "r_name": "QMp",
+        "native_name": "QMp",
+        "description": "corresponding p-value."
+      },
+      {
+        "r_name": "I2",
+        "native_name": "I2",
+        "description": "value of I²."
+      },
+      {
+        "r_name": "H2",
+        "native_name": "H2",
+        "description": "value of H²."
+      },
+      {
+        "r_name": "int.only",
+        "native_name": "int_only",
+        "description": "logical that indicates whether the model is an intercept-only model."
+      },
+      {
+        "r_name": "yi, vi, X",
+        "native_name": "yi, vi, X",
+        "description": "the vector of estimates, the corresponding sampling variances, and the model matrix."
+      },
+      {
+        "r_name": "fit.stats",
+        "native_name": "fit_stats",
+        "description": "a list with the log-likelihood, deviance, AIC, BIC, and AICc values."
+      },
+      {
+        "r_name": "...",
+        "native_name": "...",
+        "description": "some additional elements/values."
+      }
+    ]
+  },
+  "note": [
+    "When measure=\"OR\" or measure=\"IRR\", model=\"UM.FS\" or model=\"UM.RS\", and method=\"ML\", one has to choose a coding scheme for the group variable in the random effects structure. When coding=1/2 (the default), the two groups are coded with +1/2 and -1/2 (i.e., contrast coding), which is invariant under group label switching.",
+    "When coding=1, the first group is coded with 1 and the second group with 0. Finally, when coding=0, the first group is coded with 0 and the second group with 1. Note that these coding schemes are not invariant under group label switching.",
+    "When model=\"UM.RS\" and method=\"ML\", one has to decide whether the random study effects are allowed to be correlated with the random group effects. By default (i.e., when cor=False), no such correlation is allowed (which is typically an appropriate assumption when coding=1/2). When using a different coding scheme for the group variable (i.e., coding=1 or coding=0), allowing the random study and group effects to be correlated (i.e., using cor=True) is usually recommended.",
+    "Fitting the various types of models requires several different iterative algorithms. In R: for model=\"UM.FS\" and model=\"CM.AL\", iteratively reweighted least squares (IWLS) as implemented in the glm function is used for fitting the equal-effects and the saturated models; for method=\"ML\", adaptive Gauss-Hermite quadrature as implemented in the glmer function (lme4 package) is used. The same applies when model=\"CM.EL\" is used in combination with measure=\"IRR\" or when measure=\"PLO\" or measure=\"IRLN\" (regardless of the model type). For model=\"UM.RS\", adaptive Gauss-Hermite quadrature as implemented in glmer is used to fit all of the models. In Python, these R routines are replaced by a native likelihood engine (binomial-logit and Poisson-log mixed models with adaptive Gauss-Hermite quadrature or the Laplace approximation); the control names and their meaning are kept.",
+    "For model=\"CM.EL\" and measure=\"OR\", the quasi-Newton method optimizer as implemented in the nlminb function is used by default for fitting the equal-effects and the saturated models. For method=\"ML\", the same algorithm is used, together with adaptive quadrature as implemented in the integrate function (for the integration over the density of the non-central hypergeometric distribution). Standard errors of the parameter estimates are obtained by inverting the Hessian, which is numerically approximated using the hessian function from the numDeriv package. One can also set control={\"hesspack\": \"pracma\"} in which case the pracma hessian function is used instead for approximating the Hessian (control={\"hesspack\": \"calculus\"} is not available in Python yet). When τ² is estimated to be smaller than 10^(-4), then τ² is effectively treated as zero for computing the standard errors (which helps to avoid numerical problems in approximating the Hessian). This cutoff can be adjusted via the tau2tol control argument (e.g., control={\"tau2tol\": 0} to switch off this behavior).",
+    "One can also choose a different optimizer from optim via the control argument (e.g., control={\"optimizer\": \"BFGS\"} or control={\"optimizer\": \"Nelder-Mead\"}). Besides nlminb and one of the methods from optim, R also offers the optimizers from the minqa package (uobyqa, newuoa, or bobyqa), the (derivative-free) algorithms from the nloptr package, the Newton-type algorithm implemented in nlm, the various algorithms implemented in the dfoptim package (hjk for the Hooke-Jeeves, nmk for the Nelder-Mead, and mads for the Mesh Adaptive Direct Searches algorithm), the quasi-Newton type optimizers ucminf and lbfgsb3c and the subspace-searching simplex algorithm subplex from the packages of the same name, the Barzilai-Borwein gradient decent method implemented in BBoptim, the Rcgmin and Rvmmin optimizers, or the parallelized version of the L-BFGS-B algorithm implemented in optimParallel. In Python, the optimizers from dfoptim, lbfgsb3c, BB, optimx and optimParallel are not available yet.",
+    "The optimizer name must be given as a character string (i.e., in quotes). Additional control parameters can be specified via the optCtrl elements of the control argument (e.g., control={\"optCtrl\": {\"iter.max\": 1000, \"rel.tol\": 1e-8}}). For nloptr, the default is to use the BOBYQA implementation from that package with a relative convergence criterion of 1e-8 on the function value (i.e., log-likelihood), but this can be changed via the algorithm and ftol_rel arguments. For optimParallel, the control argument ncpus can be used to specify the number of cores to use for the parallelization.",
+    "When model=\"CM.EL\" and measure=\"OR\", actually model=\"CM.AL\" is used first to obtain starting values for the optimizer, so either 4 (if method=\"EE\") or 6 (if method=\"ML\") models need to be fitted in total.",
+    "Various additional control parameters can be adjusted via the control argument: glmCtrl is a list of named arguments to be passed on to the control argument of the glm function, glmerCtrl is a list of named arguments to be passed on to the control argument of the glmer function, intCtrl is a list of named arguments (i.e., rel.tol and subdivisions) to be passed on to the integrate function, and hessianCtrl is a list of named arguments to be passed on to the method.args argument of the hessian function. Most important is the r argument, which is set to 16 by default (i.e., control={\"hessianCtrl\": {\"r\": 16}}). If the Hessian cannot be inverted, it may be necessary to adjust the r argument to a different number (e.g., try r=4, r=6, or r=8).",
+    "Also, for glmer, the nAGQ argument is used to specify the number of quadrature points. The default value is 7, which should provide sufficient accuracy in the evaluation of the log-likelihood in most cases, but at the expense of speed. Setting this to 1 corresponds to the Laplacian approximation (which is faster, but less accurate). Note that glmer does not allow values of nAGQ > 1 when model=\"UM.RS\" and method=\"ML\", so this value is automatically set to 1 for this model.",
+    "Instead of glmer, R can also use mixed_model from the GLMMadaptive package or glmmTMB from the glmmTMB package for the model fitting, by setting control={\"package\": \"GLMMadaptive\"} or control={\"package\": \"glmmTMB\"}, respectively. In Python, package=\"glmmTMB\" (Laplace approximation) is available; package=\"GLMMadaptive\" is not available yet.",
+    "Information on the progress of the various algorithms can be obtained by setting verbose=True. Since fitting the various models can be computationally expensive, this option is useful to determine how the model fitting is progressing. One can also set verbose to an integer (verbose=2 yields even more information).",
+    "For model=\"CM.EL\" and measure=\"OR\", optimization involves repeated calculation of the density of the non-central hypergeometric distribution. When method=\"ML\", this also requires integration over the same density. This is currently implemented in a rather brute-force manner and may not be numerically stable, especially when models with moderators are fitted. Stability can be improved by scaling the moderators in a similar manner (i.e., don't use a moderator that is coded 0 and 1, while another uses values in the 1000s). For models with an intercept and moderators, the function actually rescales (non-dummy) variables to z-scores during the model fitting (results are given after back-scaling, so this should be transparent to the user). For models without an intercept, this is not done, so sensitivity analyses are highly recommended here (to ensure that the results do not depend on the scaling of the moderators). Also, if a warning is issued that the standard errors of the fixed effects are unusually small, one should try sensitivity analyses with different optimizers and/or adjusted settings for the hessianCtrl and tau2tol control arguments.",
+    "Finally, R also has (experimental!) support for the measures \"RR\" (log transformed risk ratios), \"RD\" (raw risk differences), \"PLN\" (log transformed proportions) and \"PR\" (raw proportions) (the first two only for models \"UM.FS\" and \"UM.RS\") by using log and identity links for the binomial models, and an (undocumented) link argument to adjust the link function directly. These measures and the link argument are not available in Python yet.",
+    "Code for computing the density of the non-central hypergeometric distribution in R comes from the MCMCpack package, which in turn is based on Liao and Rosen (2001)."
+  ],
+  "references": [
+    "Agresti, A. (2002). Categorical data analysis (2nd. ed). Hoboken, NJ: Wiley.",
+    "Bagos, P. G., & Nikolopoulos, G. K. (2009). Mixed-effects Poisson regression models for meta-analysis of follow-up studies with constant or varying durations. The International Journal of Biostatistics, 5(1). https://doi.org/10.2202/1557-4679.1168",
+    "Jackson, D., Law, M., Stijnen, T., Viechtbauer, W., & White, I. R. (2018). A comparison of seven random-effects models for meta-analyses that estimate the summary odds ratio. Statistics in Medicine, 37(7), 1059--1085. https://doi.org/10.1002/sim.7588",
+    "Liao, J. G., & Rosen, O. (2001). Fast and stable algorithms for computing and sampling from the noncentral hypergeometric distribution. American Statistician, 55(4), 366--369. https://doi.org/10.1198/000313001753272547",
+    "Simmonds, M. C., & Higgins, J. P. T. (2016). A general framework for the use of logistic regression models in meta-analysis. Statistical Methods in Medical Research, 25(6), 2858--2877. https://doi.org/10.1177/0962280214534409",
+    "Stijnen, T., Hamza, T. H., & Ozdemir, P. (2010). Random effects meta-analysis of event outcome in the framework of the generalized linear mixed model with applications in sparse data. Statistics in Medicine, 29(29), 3046--3067. https://doi.org/10.1002/sim.4040",
+    "Turner, R. M., Omar, R. Z., Yang, M., Goldstein, H., & Thompson, S. G. (2000). A multilevel model framework for meta-analysis of clinical trials with binary outcomes. Statistics in Medicine, 19(24), 3417--3432. https://doi.org/10.1002/1097-0258(20001230)19:24<3417::aid-sim614>3.0.co;2-l",
+    "van Houwelingen, H. C., Zwinderman, K. H., & Stijnen, T. (1993). A bivariate approach to meta-analysis. Statistics in Medicine, 12(24), 2273--2284. https://doi.org/10.1002/sim.4780122405",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_mh",
+    "rma_peto",
+    "rma_mv",
+    "print_rma_glmm",
+    "fitstats",
+    "escalc"
+  ],
+  "examples": {
+    "file": "examples/rd/rma.glmm.py",
+    "note": "The examples of the R help page, translated to Python.",
+    "dontrun": [
+      {
+        "where": "after",
+        "line": "### random-effects models using rma.glmm() (requires 'lme4' package)",
+        "python": "### unconditional model with fixed study effects (the default)\nprint(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"UM.FS\"))\n\n### unconditional model with random study effects\nprint(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"UM.RS\"))\n\n### conditional model with approximate likelihood\nprint(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"CM.AL\"))\n\n### conditional model with exact likelihood\n### note: fitting this model may take a bit of time, so be patient\nprint(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"CM.EL\"))"
+      },
+      {
+        "where": "after",
+        "line": "### try some alternative measures",
+        "python": "print(rma_glmm(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg))\nprint(rma_glmm(measure=\"RD\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg))"
+      },
+      {
+        "where": "after",
+        "line": "### meta-analysis of proportions",
+        "python": "dat = load_metadat(\"dat.debruin2009\")\n\n### binomial-normal model (with logit link) = mixed-effects logistic model\nres = rma_glmm(measure=\"PLO\", xi=\"xi\", ni=\"ni\", data=dat)\nprint(predict(res, transf=transf_ilogit))\n\n### binomial-normal model with measure=\"PLN\" (uses a log link)\nres = rma_glmm(measure=\"PLN\", xi=\"xi\", ni=\"ni\", data=dat)\nprint(predict(res, transf=np.exp))\n\n### binomial-normal model with measure=\"PR\" (uses an identity link)\nres = rma_glmm(measure=\"PR\", xi=\"xi\", ni=\"ni\", data=dat)\nprint(predict(res))\n\n### binomial-normal model (with probit link) = mixed-effects probit model\nfrom scipy.stats import norm, cauchy\nres = rma_glmm(measure=\"PLO\", xi=\"xi\", ni=\"ni\", data=dat, link=\"probit\")\nprint(predict(res, transf=norm.cdf))\n\n### further link functions that one could consider here\nres = rma_glmm(measure=\"PLO\", xi=\"xi\", ni=\"ni\", data=dat, link=\"cauchit\")\nprint(predict(res, transf=cauchy.cdf))\nres = rma_glmm(measure=\"PLO\", xi=\"xi\", ni=\"ni\", data=dat, link=\"cloglog\")\nprint(predict(res, transf=lambda x: 1 - np.exp(-np.exp(x))))"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "section:Methods",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {
+    "Methods": [
+      "The results of the fitted model are formatted and printed with the print_rma_glmm function. If fit statistics should also be given, use summary (or use the fitstats function to extract them)."
+    ]
+  },
+  "python_notes": [],
+  "rd_arguments": [
+    "ai",
+    "bi",
+    "ci",
+    "di",
+    "n1i",
+    "n2i",
+    "x1i",
+    "x2i",
+    "t1i",
+    "t2i",
+    "xi",
+    "mi",
+    "ti",
+    "ni",
+    "mods",
+    "measure",
+    "data",
+    "slab",
+    "subset",
+    "add",
+    "to",
+    "drop00",
+    "intercept",
+    "model",
+    "method",
+    "coding",
+    "cor",
+    "test",
+    "level",
+    "btt",
+    "nAGQ",
+    "verbose",
+    "digits",
+    "control",
+    "..."
+  ]
+}

@@ -4,57 +4,188 @@
 
 # `getitem_escalc`
 
-## Signature
-
-```text
-def getitem_escalc(x, i=<object object at 0x10aeb80e0>, j=<object object at 0x10aeb80e0>, drop=<object object at 0x10aeb80e0>, list_style=False)
+```{raw} html
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.getitem_escalc(x, i, j, drop, list_style=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L714-L832">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: <code>x[i, j, drop]</code> (&quot;[.escalc&quot;). <code>list_style=True</code> is R&#x27;s <code>x[j]</code> (columns, no drop).</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html"><code>methods.escalc</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>[.escalc</code>.</p>
-<p>Reference topic: <code>methods.escalc</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/methods.escalc.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#other-methods">Other Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Select rows and columns of an ``Escalc`` object.
+
+Equivalent of ``x[i, j, drop]`` for objects of class ``escalc`` in R (``&quot;[.escalc&quot;``). Attributes
+such as ``ni``, ``slab`` and ``measure`` are carried along with the selected rows. The same
+selection is available as ``x[...]`` on an ``Escalc`` object.
+
+Parameters
+----------
+x : Escalc
+    Object to subset.
+i : array_like or slice or callable, optional
+    Rows to keep: 0-based integers, a boolean mask (``None`` entries are missing), a slice, a
+    list of row names (str), or a function ``f(columns)`` that receives a dict of the columns
+    and returns one of these (this replaces R&#x27;s evaluation of ``i`` inside the object, for
+    example ``lambda c: c[&quot;alloc&quot;] == &quot;random&quot;``). Out-of-range or missing indices give an
+    all-missing row named ``&quot;NA&quot;``. Negative-index exclusion as in R is not offered; use a mask.
+j : str or int or list or slice, optional
+    Columns to keep: names, 0-based integers, a boolean mask or a slice.
+drop : bool, optional
+    Whether to return a single selected column as a vector. The default is True when only
+    columns are selected (and only one remains) and False otherwise.
+list_style : bool, default False
+    True mimics R&#x27;s ``x[j]`` (select columns only, never drop).
+
+Returns
+-------
+Escalc or AttrArray
+    An ``Escalc`` object with the selected rows and columns, or the column itself (a numpy
+    array that carries its attributes) when a single column is dropped to a vector.
+
+See Also
+--------
+dollar_assign_escalc : Assign a column.
+head_escalc : First rows of an object.
+
+Examples
+--------
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; dat = mf.escalc(&quot;GEN&quot;, yi=[0.1, 0.2, 0.3], vi=[0.01, 0.02, 0.03],
+...                 data={&quot;alloc&quot;: [&quot;random&quot;, &quot;random&quot;, &quot;alternate&quot;]})
+&gt;&gt;&gt; sub = mf.getitem_escalc(dat, lambda c: c[&quot;alloc&quot;] == &quot;random&quot;)
+&gt;&gt;&gt; len(sub)
+2
+&gt;&gt;&gt; mf.getitem_escalc(dat, [0, 2]).keys()
+[&#x27;alloc&#x27;, &#x27;yi&#x27;, &#x27;vi&#x27;]
+&gt;&gt;&gt; mf.getitem_escalc(dat, j=&quot;yi&quot;).tolist()
+[0.1, 0.2, 0.3]</pre></details><h4 class="py-notes-h">Return value</h4><p>Each function returns an Escalc object (getitem_escalc can also return a single column as a vector, as in R). dollar_assign_escalc changes x in place and returns it.</p><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li><li><a href="summary_escalc.html"><code>summary_escalc</code></a>: add standard errors, test statistics and confidence limits to the effect sizes</li></ul><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div>
 ```
 
-## Measured against R
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: the total number of R cases is not stated; no tolerance is recorded.</p></div>
+<p>Methods for escalc results (objects of R class &quot;escalc&quot;).</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'escalc'
+getitem_escalc(x, i, j, drop, list_style=False)
+# S3 method for class 'escalc'
+dollar_assign_escalc(x, name, value)
+# S3 method for class 'escalc'
+cbind_escalc(*args, **named)
+# S3 method for class 'escalc'
+rbind_escalc(*args, deparse_level=1)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>an Escalc object (the result of escalc).</td></tr><tr data-args="" data-r="..."><td><em>not an argument of getitem_escalc</em></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments. For getitem_escalc: j selects columns (names, 0-based integers, a boolean mask or a slice) and drop specifies whether a single selected column is returned as a vector (default True when only columns are selected and one remains, False otherwise). For cbind_escalc and rbind_escalc, the objects to combine are given positionally; cbind_escalc takes named vectors as keyword arguments (they become new columns).</td></tr><tr data-args="i" data-r=""><td><code>i</code></td><td><em>not in R</em></td><td><code>unset</code></td><td><strong>Python only.</strong> Rows to keep (getitem_escalc): 0-based integers, a boolean mask (None entries are missing), a slice, a list of row names, or a function f(columns) that receives a dict of the columns and returns one of these (this replaces R&#x27;s evaluation of i inside the object, for example lambda c: c[&quot;alloc&quot;] == &quot;random&quot;). Negative-index exclusion as in R is not offered; use a mask.</td></tr><tr data-args="j" data-r=""><td><code>j</code></td><td><em>not in R</em></td><td><code>unset</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="drop" data-r=""><td><code>drop</code></td><td><em>not in R</em></td><td><code>unset</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="list_style" data-r=""><td><code>list_style</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> getitem_escalc: True mimics R&#x27;s x[j] (select columns only, never drop).</td></tr><tr data-args="" data-r=""><td><code>name</code><br><em>not an argument of getitem_escalc</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> dollar_assign_escalc: the name of the column to add, replace or remove.<br><span class="small">Python: taken by <a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a> (<code>name</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>value</code><br><em>not an argument of getitem_escalc</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> dollar_assign_escalc: the new values (a scalar or a vector whose length divides the number of rows is recycled); None removes the column.<br><span class="small">Python: taken by <a href="dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a> (<code>value</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>deparse_level</code><br><em>not an argument of getitem_escalc</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> rbind_escalc: kept for compatibility with R&#x27;s rbind; it has no effect.<br><span class="small">Python: taken by <a href="rbind_escalc.html"><code>rbind_escalc</code></a> (<code>deparse_level</code>, default <code>1</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>n</code><br><em>not an argument of getitem_escalc</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="head_escalc.html"><code>head_escalc</code></a> (<code>n</code>, default <code>6</code>), which this help page also documents.</span></td></tr></tbody></table>
+```
+
+## Note
+
+```{raw} html
+<p>For getitem_escalc, any variables used in the i argument are searched for within object x first when i is given as a function of the columns (see Examples). This happens automatically for an expression such as dat[alloc == &quot;random&quot;,].</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/methods.escalc.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import escalc, getitem_escalc
+
+### calculate log risk ratios and corresponding sampling variances
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=load_dataset("dat.bcg"))
+
+### select rows where variable 'alloc' is equal to 'random'
+print(getitem_escalc(dat, np.asarray(dat["alloc"]) == "random"))
+
+### variables specified are automatically searched for within the object itself
+print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
+### note: this behavior is specific to 'escalc' objects; this doesn't work for regular data frames
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+
+  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
+2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
+4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
+8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
+9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 
+
+
+  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
+2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
+4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
+8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
+9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html#examples">the examples of the R help page <code>methods.escalc</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>escalc methods (escalc methods suite)</dd>
-<dt>R reference cases</dt><dd>not stated in the reports read</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>240 pass, 0 fail (re-run when the comparison was recorded)</dd>
-<dt>Unmatched, measured gap</dt><dd>none reported</dd>
-<dt>Source</dt><dd><code>project notes (overall summary of the recorded R comparison)</code></dd>
+<dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
+<dt>R reference cases</dt><dd>46</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">The report does not say which methods the 240 cases cover.</p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#escalc_methods">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.getitem_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html"><code>methods.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/rsubset.html"><code>rsubset</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>getitem_escalc</code>)</th><th>Julia (<code>rsubset</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>escalc methods (escalc methods suite)</td><td>escalc-class methods (cbind, rbind, aggregate, print, subsetting)</td></tr>
-<tr><th>R reference cases</th><td>not stated in the reports read</td><td>no separate count in the project notes (overall summary) (these methods sit inside the escalc reference)</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>240 pass, 0 fail (re-run when the comparison was recorded)</td><td>296 pass, 0 fail, plus 1 broken test (re-run, the project notes).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none reported</td><td></td></tr>
-</tbody></table>
-<p class="notice"><strong>Numbers: DIFFER.</strong> R reference case count: not comparable by number (Python None, Julia None); read both texts. matched count DIFFERS: Python 240, Julia 296. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (overall summary): | escalc methods | 240 / 0 | 296 / 0 (+1 broken) |</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/methods.escalc.html"><code>methods.escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>[.escalc</code>.</p>
+<p>R help page: <a href="topics/methods.escalc.html"><code>methods.escalc</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#other-methods">Other Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

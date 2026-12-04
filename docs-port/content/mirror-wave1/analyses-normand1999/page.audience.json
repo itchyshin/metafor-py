@@ -1,0 +1,40 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "`run_all.sh` runs the three in turn. Python reads the data with `metadat.load(\"dat.hine1989\")` and Julia with `Metadat.dat_hine1989()`.",
+   "span": true,
+   "python": "`run_all.sh` runs the two in turn. Python reads the data with `metadat.load(\"dat.hine1989\")`.",
+   "julia": "`run_all.sh` runs the two in turn. Julia reads the data with `Metadat.dat_hine1989()`."
+  },
+  {
+   "match": "so all three methods estimate tau^2 as 0.0000",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "The same forest plot of the length-of-stay data drawn by each language",
+   "python": "The same forest plot of the length-of-stay data drawn in Python and in R (Python first, then R).",
+   "julia": "The same forest plot of the length-of-stay data drawn in Julia and in R (Julia first, then R)."
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  },
+  {
+   "match": "of each language.",
+   "span": true,
+   "python": "of each package.",
+   "julia": "of each package."
+  },
+  {
+   "match": "between R and either other language",
+   "span": true,
+   "python": "between R and Python",
+   "julia": "between R and Julia"
+  }
+ ]
+}

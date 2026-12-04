@@ -1,0 +1,50 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "Multilevel and multivariate meta-analytic models fitted with `rma.mv()` become slow as the number of effect sizes grows, because every likelihood evaluation works with matrices whose size is the number of effect sizes",
+   "python": "Multilevel and multivariate meta-analytic models fitted with `rma.mv()` become slow as the number of effect sizes grows, because every likelihood evaluation works with matrices whose size is the number of effect sizes\n(the sampling covariance matrix V, and the matrices that link effect sizes to the levels of each random effect). When the random effects have many levels, most entries of those matrices are zero. In R, the argument `sparse = TRUE`\nstores them as sparse matrices (through the Matrix package) and can cut the time of a fit severalfold with the same answer. This page measures that on a simulated data set of 800 effect sizes from 100 studies, and\nchecks what the Python copy does with the same argument.",
+   "julia": "Multilevel and multivariate meta-analytic models fitted with `rma.mv()` become slow as the number of effect sizes grows, because every likelihood evaluation works with matrices whose size is the number of effect sizes\n(the sampling covariance matrix V, and the matrices that link effect sizes to the levels of each random effect). When the random effects have many levels, most entries of those matrices are zero. In R, the argument `sparse = TRUE`\nstores them as sparse matrices (through the Matrix package) and can cut the time of a fit severalfold with the same answer. This page measures that on a simulated data set of 800 effect sizes from 100 studies, and\nchecks what the Julia copy does with the same argument."
+  },
+  {
+   "match": "The data are simulated for this page (no real data): 100 studies with 8 effect sizes each, a moderator `x`, known sampling variances, and sampling errors correlated at 0.5 within studies. The file `sim-speed.csv` is written once by `make_data.R` and read by all three languages.",
+   "python": "The data are simulated for this page (no real data): 100 studies with 8 effect sizes each, a moderator `x`, known sampling variances, and sampling errors correlated at 0.5 within studies. The file `sim-speed.csv` is written once by `make_data.R` and read by R and Python.\nThe model has a mean, a slope for `x`, a random effect for studies and one for each effect size within a study (`random = ~ 1 | study / esid`), with V built by `vcalc()`.",
+   "julia": "The data are simulated for this page (no real data): 100 studies with 8 effect sizes each, a moderator `x`, known sampling variances, and sampling errors correlated at 0.5 within studies. The file `sim-speed.csv` is written once by `make_data.R` and read by R and Julia.\nThe model has a mean, a slope for `x`, a random effect for studies and one for each effect size within a study (`random = ~ 1 | study / esid`), with V built by `vcalc()`."
+  },
+  {
+   "match": "3. Compare the estimates of the two fits, and of the three languages.",
+   "python": "3. Compare the estimates of the two fits, and of R and Python.",
+   "julia": "3. Compare the estimates of the two fits, and of R and Julia."
+  },
+  {
+   "match": "With the dense and the sparse fit, R gives an intercept of 0.3080 and a slope for `x` of 0.1940, with variance components 0.0912 (studies) and 0.0486 (effect sizes within studies); the values used to simulate the data were 0.30, 0.20, 0.10 and 0.05.",
+   "python": "With the dense and the sparse fit, R gives an intercept of 0.3080 and a slope for `x` of 0.1940, with variance components 0.0912 (studies) and 0.0486 (effect sizes within studies); the values used to simulate the data were 0.30, 0.20, 0.10 and 0.05.\nThe sparse and dense fits give the same model: within each language the largest difference between the two in the coefficients and variance components is 4.0e-10 in R and 0.0e+00 in Python.",
+   "julia": "With the dense and the sparse fit, R gives an intercept of 0.3080 and a slope for `x` of 0.1940, with variance components 0.0912 (studies) and 0.0486 (effect sizes within studies); the values used to simulate the data were 0.30, 0.20, 0.10 and 0.05.\nThe sparse and dense fits give the same model: within each language the largest difference between the two in the coefficients and variance components is 4.0e-10 in R and 0.0e+00 in Julia."
+  },
+  {
+   "match": "The times below are wall-clock seconds for one fit on a shared machine that was busy with other work, so they are rough and will differ on your computer; the ratio is more informative than the seconds. The Julia fits were timed after a warm-up fit, so compilation time is not included.",
+   "python": "The times below are wall-clock seconds for one fit on a shared machine that was busy with other work, so they are rough and will differ on your computer; the ratio is more informative than the seconds. ",
+   "julia": "The times below are wall-clock seconds for one fit on a shared machine that was busy with other work, so they are rough and will differ on your computer; the ratio is more informative than the seconds.  The Julia fits were timed after a warm-up fit, so compilation time is not included."
+  },
+  {
+   "match": "In R the sparse fit is 4.7 times as fast as the dense fit on these data. In Python and Julia the same argument gives no gain (0.94 and 0.81): the copies accept `sparse`, but the computation still uses dense matrices (see below).",
+   "python": "In R the sparse fit is 4.7 times as fast as the dense fit on these data. In Python the same argument gives no gain (0.94): the copy accepts `sparse`, but the computation still uses dense matrices (see below).\nThe study-only model is cheaper than the two-level model in both languages, which shows that the number of random effects with many levels is what drives the cost.",
+   "julia": "In R the sparse fit is 4.7 times as fast as the dense fit on these data. In Julia the same argument gives no gain (0.81): the copy accepts `sparse`, but the computation still uses dense matrices (see below).\nThe study-only model is cheaper than the two-level model in both languages, which shows that the number of random effects with many levels is what drives the cost."
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value for 25 quantities (the timings are not compared). The largest absolute difference from R in any of them is 2.1e-07; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 25 quantities (the timings are not compared). The largest absolute difference from R in any of them is at most 2.1e-07; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.\nThe variance components agree to about 1e-10 and the test statistic QM to about 2e-7, because R and Python use different numerical optimisers for the variance components.",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 25 quantities (the timings are not compared). The largest absolute difference from R in any of them is at most 2.1e-07; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder.\nThe variance components agree to about 1e-10 and the test statistic QM to about 2e-7, because R and Julia use different numerical optimisers for the variance components."
+  },
+  {
+   "match": "- In the Python and Julia copies `sparse = True` / `sparse = true` is accepted by `rma_mv()` and by `vcalc()`, but the fit still uses dense matrices, so there is no speed gain.",
+   "python": "- In the Python copy `sparse = True` is accepted by `rma_mv()` and by `vcalc()`, but the fit still uses dense matrices, so there is no speed gain.",
+   "julia": "- In the Julia copy `sparse = true` is accepted by `rma_mv()` and by `vcalc()`, but the fit still uses dense matrices, so there is no speed gain."
+  },
+  {
+   "match": "- In Python, passing the sparse V returned by `vcalc(..., sparse=True)` (a SciPy sparse matrix) to `rma_mv()` stopped with an error (\"setting an array element with a sequence\") when tried while preparing this page, so the snippet above uses the dense V. The R version of this step (V as a sparse matrix) is left out of the shared snippets for that reason.",
+   "python": "keep",
+   "julia": "drop"
+  }
+ ]
+}

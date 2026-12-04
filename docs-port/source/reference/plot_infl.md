@@ -4,59 +4,140 @@
 
 # `plot_infl`
 
-## Signature
-
-```text
-def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_style=1, las=0, pch=21, bg=None, bg_infl=None, col_na=None, draw=True, ax=None, **ddd)
+```{raw} html
+<p class="rd-title sig-summary">Plot Method for &#x27;infl.rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_infl(</span><span class="sig-l">    x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_style=1,</span><span class="sig-l">    las=0, pch=21, bg=None, bg_infl=None, col_na=None, draw=True, ax=None,</span><span class="sig-l">    **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_plot.py#L46-L167">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: plot.infl.rma.uni(). <code>x</code> is the result of influence() for an rma.uni fit. Records one trace; the mfrow of every group of panels is kept in <code>trace.groups</code> ([(first record index, (nrow, ncol)), ...]) for the renderer.</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/plot.infl.rma.uni.html"><code>plot.infl.rma.uni</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>plot.infl.rma.uni</code>.</p>
-<p>Reference topic: <code>plot.infl.rma.uni</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/plot.infl.rma.uni.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<p class="small site-pointers">Drawn on the <a href="../plots/influence.html">plot page <code>influence</code></a>.</p>
 ```
 
-## Measured against R
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: plot.infl.rma.uni().  ``x`` is the result of influence() for an rma.uni fit.  Records one trace; the
+mfrow of every group of panels is kept in ``trace.groups`` ([(first record index, (nrow, ncol)), ...]) for the
+renderer.</pre></details><h4 class="py-notes-h">Return value</h4><p>Draws the plots and returns the drawing record.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated to Python.</p></div>
+```
+
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded.</p></div>
+<p>Function to plot objects of class &quot;infl.rma.uni&quot;.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'infl.rma.uni'
+plot_infl(
+    x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_style=1,
+    las=0, pch=21, bg=None, bg_infl=None, col_na=None, draw=True, ax=None,
+    **ddd
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>an object of class &quot;infl.rma.uni&quot; obtained with influence.<br><span class="small">Python: The result of influence(res) for an rma_uni fit (use metafor.uni_methods.influence, which keeps the entries the plot needs).</span></td></tr><tr data-args="plotinf" data-r="plotinf"><td><code>plotinf</code></td><td><code>plotinf</code></td><td><code>True</code></td><td>logical to specify whether the various case diagnostics should be plotted (the default is True). Can also be a vector of up to 8 integers to specify which plots to draw. See Details for the numbers corresponding to the various plots.<br><span class="small">Python: The plot numbers are 1 to 8 as in R (e.g., [1, 2, 3, 4]).</span></td></tr><tr data-args="plotdfbs" data-r="plotdfbs"><td><code>plotdfbs</code></td><td><code>plotdfbs</code></td><td><code>False</code></td><td>logical to specify whether the DFBETAS values should be plotted (the default is False). Can also be a vector of integers to specify for which coefficient(s) to plot the DFBETAS values.<br><span class="small">Python: Coefficient numbers start at 1 as in R.</span></td></tr><tr data-args="dfbsnew" data-r="dfbsnew"><td><code>dfbsnew</code></td><td><code>dfbsnew</code></td><td><code>False</code></td><td>logical to specify whether a new device should be opened for plotting the DFBETAS values (the default is False).</td></tr><tr data-args="logcov" data-r="logcov"><td><code>logcov</code></td><td><code>logcov</code></td><td><code>True</code></td><td>logical to specify whether the covariance ratios should be plotted on a log scale (the default is True).</td></tr><tr data-args="slab_style" data-r="slab.style"><td><code>slab_style</code></td><td><code>slab.style</code></td><td><code>1</code></td><td>integer to specify the style of the x-axis labels: 1 = study number, 2 = study label, 3 = abbreviated study label. Note that study labels, even when abbreviated, may be too long to fit in the margins.</td></tr><tr data-args="las" data-r="las"><td><code>las</code></td><td><code>las</code></td><td><code>0</code></td><td>integer between 0 and 3 to specify the alignment of the axis labels. The most useful alternative to 0 is 3, so that the x-axis labels are drawn vertical to the axis.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>21</code></td><td>plotting symbol to use. By default, an open circle is used.</td></tr><tr data-args="bg" data-r="bg"><td><code>bg</code></td><td><code>bg</code></td><td><code>None</code></td><td>optional character string to specify the background color of open plotting symbols. If unspecified, gray is used by default.</td></tr><tr data-args="bg_infl" data-r="bg.infl"><td><code>bg_infl</code></td><td><code>bg.infl</code></td><td><code>None</code></td><td>optional character string to specify the background color when the point is considered influential. If unspecified, red is used by default.</td></tr><tr data-args="col_na" data-r="col.na"><td><code>col_na</code></td><td><code>col.na</code></td><td><code>None</code></td><td>optional character string to specify the color for lines connecting two points with missing values in between. If unspecified, a light shade of gray is used by default.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Recognised: minlength (for abbreviated labels, default 4), strict and layout (deprecated, ignored). Other names raise an error.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Whether to render the figure (otherwise only the drawing record is built).</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> An existing matplotlib Axes to draw into.</td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>When plotinf=True, the function plots the (1) externally standardized residuals, (2) DFFITS values, (3) Cook&#x27;s distances, (4) covariance ratios, (5) leave-one-out τ² estimates, (6) leave-one-out (residual) heterogeneity test statistics, (7) hat values, and (8) weights. If plotdfbs=True, the DFBETAS values are also plotted either after confirming the page change (if dfbsnew=False) or on a separate device (if dfbsnew=True).</p><p>A case (which is typically synonymous with study) may be considered to be &#x27;influential&#x27; if at least one of the following is true: the absolute DFFITS value is larger than $3 \times \sqrt{p/(k-p)}$, where p is the number of model coefficients and k the number of cases; the lower tail area of a chi-square distribution with p degrees of freedom cut off by the Cook&#x27;s distance is larger than 50%; the hat value is larger than $3 \times (p/k)$; any DFBETAS value is larger than 1.</p><p>Cases which are considered influential with respect to any of these measures are indicated by the color specified for the bg_infl argument (the default is &quot;red&quot;).</p><p>The cut-offs described above are indicated in the plot with horizontal reference lines. In addition, on the plot of the externally standardized residuals, horizontal reference lines are drawn at -1.96, 0, and 1.96. On the plot of the covariance ratios, a horizontal reference line is drawn at 1. On the plot of leave-one-out τ² estimates, a horizontal reference line is drawn at the τ² estimate based on all cases. On the plot of leave-one-out (residual) heterogeneity test statistics, horizontal reference lines are drawn at the test statistic based on all cases and at k-p, the degrees of freedom of the test statistic. On the plot of the hat values, a horizontal reference line is drawn at p/k. Since the sum of the hat values is equal to p, the value p/k indicates equal hat values for all k cases. Finally, on the plot of weights, a horizontal reference line is drawn at 100/k, corresponding to the value for equal weights (in %) for all k cases. Note that all weights will automatically be equal to each other when using unweighted model fitting. Also, the hat values will be equal to the weights (except for their scaling) in models without moderators.</p><p>The chosen cut-offs are (somewhat) arbitrary. Substantively informed judgment should always be used when examining the influence of each case on the results.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W., &amp; Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112--125. <a href="https://doi.org/10.1002/jrsm.11">https://doi.org/10.1002/jrsm.11</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="influence.html"><code>influence</code></a>: case diagnostics that flag outliers and influential studies</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/plot.infl.rma.uni.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+# draw=False: the server python has no matplotlib, so the package's trace is built but not rendered
+from metafor import escalc, rma, plot_infl
+from metafor import influence
+
+### calculate log risk ratios and corresponding sampling variances
+b = load_dataset("dat.bcg")
+slab = ["%s, %d" % (a, int(y)) for a, y in zip(b["author"], b["year"])]
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=b, slab=slab)
+### fit mixed-effects model with absolute latitude and publication year as moderators
+res = rma("yi", "vi", mods="~ ablat + year", data=dat)
+
+### compute the diagnostics
+inf = influence(res)
+
+### plot the values
+plot_infl(inf)
+
+### show the abbreviated study labels on the x-axis (R: par(mar=c(8,4,4,2)) before, par(op) after)
+### show the abbreviated study labels on the x-axis
+plot_infl(inf, slab_style=3, las=3)
+
+### select which plots to show
+plot_infl(inf, plotinf=[1, 2, 3, 4])
+
+### plot the DFBETAS values
+plot_infl(inf, plotinf=False, plotdfbs=True)
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.infl.rma.uni.html#examples">the examples of the R help page <code>plot.infl.rma.uni</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 13 of 13 recorded R cases; the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>plot.infl.rma.uni</dd>
-<dt>R reference cases</dt><dd>6</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>6 (recorded test report only (the plot suite re-ran its own suites; the project team did not))</dd>
-<dt>Unmatched, measured gap</dt><dd>none stated for Python (the Julia label note is Julia-only).</dd>
-<dt>Source</dt><dd><code>project notes (plot comparison record)</code></dd>
+<dt>R reference cases</dt><dd>13</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>13 of the 13 R cases matched, 0 did not; 2 of the 13 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run. A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: plot_infl(slab_style=7): R accepts it, Python raises an error</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Rendering is a re-draw, not a pixel copy (plot record): the figure data and shapes were compared as recorded graphics primitives, not as pixels.</p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#p_infl">this group on the Verification page</a>.</p>
+<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#plots_infl">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.plot_infl(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/plot.infl.rma.uni.html"><code>plot.infl.rma.uni</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/plot.infl.rma.uni.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/plot_infl.html"><code>plot_infl</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>plot_infl</code>)</th><th>Julia (<code>plot_infl</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>plot.infl.rma.uni</td><td>plot.infl.rma.uni</td></tr>
-<tr><th>R reference cases</th><td>6</td><td>6</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>6 (recorded test report only (the plot suite re-ran its own suites; the project team did not))</td><td>6 matched (recorded test report).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none stated for Python (the Julia label note is Julia-only).</td><td>Julia label abbreviation only for labels of 4 characters or fewer.</td></tr>
-</tbody></table>
-<p class="note"><strong>Numbers: SAME NUMBERS (groups differ).</strong> R reference case count: 6 on both. matched count: 6 on both. The two implementations&#x27; reports divide the functions into different groups, so the group figures cover different sets of functions.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (plot comparison record): | plot.infl.rma.uni | 6 | 6 | 6 | Julia label abbreviation only for labels of 4 characters or fewer |
-
-The project notes (plot comparison record): Data and shapes agree with R. Rendering is a re-draw, not a pixel copy.</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/plot.infl.rma.uni.html"><code>plot.infl.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.infl.rma.uni.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>plot.infl.rma.uni</code>.</p>
+<p>R help page: <a href="topics/plot.infl.rma.uni.html"><code>plot.infl.rma.uni</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

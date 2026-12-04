@@ -1,0 +1,35 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "Versions: R metafor 5.3-4, Python metafor, Julia Metafor. Data:",
+   "python": "Versions: R metafor 5.3-4, Python metafor. Data: the metadat package for R, metadat for Python.",
+   "julia": "Versions: R metafor 5.3-4, Julia Metafor. Data: the metadat package for R, Metadat.jl for Julia.",
+   "_by": "split2"
+  },
+  {
+   "match": "5. Compare all numbers across the three languages.",
+   "python": "5. Compare all numbers with R.",
+   "julia": "5. Compare all numbers with R.",
+   "_by": "split2"
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 17 quantities. The largest absolute difference from R in any of them is 3.6e-14;\nno quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder\nand written to `results_R.json` and `results_Python.json`. The two figures were also compared by eye: the points, the contour curves, the shading and the legend\ntext agree; only fonts, marker sizes and the legend box differ.",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 17 quantities. The largest absolute difference from R in any of them is 4.3e-14;\nno quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder\nand written to `results_R.json` and `results_Julia.json`. The two figures were also compared by eye: the points, the contour curves, the shading and the legend\ntext agree; only fonts, marker sizes and the legend box differ.",
+   "_by": "split2"
+  },
+  {
+   "match": "Three graphics settings that R accepts",
+   "python": "Three graphics settings that R accepts through its plotting system are not available in Python: `xaxs = \"i\"` and `yaxs = \"i\"` (axes that end exactly at the limits, with no padding), and\n`las = 1` (horizontal tick labels). I tested them by passing each to `funnel` in Python; Python stopped with a TypeError (unknown argument).\nNeither figure above uses these settings, so each has a small margin beyond the limits on each axis and vertical y-axis labels in R. I also ran R with `xaxs = \"i\"`, `yaxs = \"i\"` and `las = 1`; it accepted them and the axes then ended exactly at the limits, which Python cannot do.",
+   "julia": "Three graphics settings that R accepts through its plotting system are not available in Julia: `xaxs = \"i\"` and `yaxs = \"i\"` (axes that end exactly at the limits, with no padding), and\n`las = 1` (horizontal tick labels). I tested them by passing each to `funnel_trace` in Julia; Julia stopped with a MethodError (no matching keyword).\nNeither figure above uses these settings, so each has a small margin beyond the limits on each axis and vertical y-axis labels in R. I also ran R with `xaxs = \"i\"`, `yaxs = \"i\"` and `las = 1`; it accepted them and the axes then ended exactly at the limits, which Julia cannot do.",
+   "_by": "split2"
+  },
+  {
+   "match": "The line-type argument `lty` is different",
+   "python": "The line-type argument `lty` is different: `funnel` accepts it in both R and Python, so it is not missing. I drew the same funnel with `lty = 0` in each language.\nIn both, this removes the boundary lines of the contours.\nThe figures on this page use the default line type. Nothing else on this page is missing.",
+   "julia": "The line-type argument `lty` is different: `funnel` in R and `funnel_trace` in Julia both accept it, so it is not missing. I drew the same funnel with `lty = 0` in each language.\nIn R this removes the boundary lines of the contours. In Julia the boundary lines and the no-effect line were still drawn, as thin solid lines instead of dotted ones, so `lty = 0` does not hide them there.\nThe figures on this page use the default line type. Nothing else on this page is missing.",
+   "_by": "split2"
+  }
+ ]
+}

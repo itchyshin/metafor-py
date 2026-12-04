@@ -1,0 +1,66 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch root, 2026-12-01).",
+ "entries": [
+  {
+   "match": "| metafor for Julia (Metafor.jl) | Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (based on the R package) | https://github.com/itchyshin/Metafor.jl |\n",
+   "span": true,
+   "python": "",
+   "julia": "| metafor for Julia (Metafor.jl) | Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (based on the R package) | https://github.com/itchyshin/Metafor.jl |\n"
+  },
+  {
+   "match": "| metafor for Python | Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (based on the R package) | https://github.com/itchyshin/metafor-py |\n",
+   "span": true,
+   "python": "| metafor for Python | Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (based on the R package) | https://github.com/itchyshin/metafor-py |\n",
+   "julia": ""
+  },
+  {
+   "match": "| The data sets (metadat in R, a Python copy, a Julia copy) | Wolfgang Viechtbauer and the authors of each data set; the copies load the data under the names they have in R | https://github.com/wviechtb/metadat |",
+   "span": true,
+   "python": "| The data sets (metadat in R, a Python copy) | Wolfgang Viechtbauer and the authors of each data set; the copy loads the data under the names they have in R | https://github.com/wviechtb/metadat |",
+   "julia": "| The data sets (metadat in R, a Julia copy) | Wolfgang Viechtbauer and the authors of each data set; the copy loads the data under the names they have in R | https://github.com/wviechtb/metadat |"
+  },
+  {
+   "match": "| R metafor, the Python copy and the Julia copy | R metafor: GNU General Public License, version 2 or later (GPL-2.0-or-later). The Python copy and the Julia copy are each labelled GPL-2.0-only as a whole (decision of the owners, 2 December 2026). The reason, as each NOTICE file gives it: each contains translations of R packages that are GPL-2 without \"or later\" (numDeriv, metaBLUE, Rsolnp and mvtnorm). R metafor's own code is GPL (>= 2), which may be combined into a GPL-2.0-only work, and source files translated from metafor keep their own GPL-2.0-or-later header. The translation of the R package estmeansd (GPL 3 or later) is not part of either package: it is a separate optional add-on for each, licensed GPL-3.0-or-later. Still inside both packages, and an open question for the owners and their adviser (not decided, and not covered by the decision of 2 December): translations of the GPL-3 packages calculus and clubSandwich, and of pracma (GPL 3 or later; in Julia it is not settled whether the pracma code is a translation). BiasedUrn (GPL-3) is also unresolved: whether the code is a translation or a derived work is not established. The licence of the original optimisation routines behind nlminb() (D. M. Gay's library) is UNRESOLVED in both. The copyright notice names Wolfgang Viechtbauer for the original R package and the three authors above for the Python and Julia versions. |",
+   "span": true,
+   "python": "| R metafor and the Python copy | R metafor: GNU General Public License, version 2 or later (GPL-2.0-or-later). The Python copy is labelled GPL-2.0-only as a whole (decision of the owners, 2 December 2026). The reason, as its NOTICE file gives it: it contains translations of R packages that are GPL-2 without \"or later\" (numDeriv, metaBLUE, Rsolnp and mvtnorm). R metafor's own code is GPL (>= 2), which may be combined into a GPL-2.0-only work, and source files translated from metafor keep their own GPL-2.0-or-later header. The translation of the R package estmeansd (GPL 3 or later) is not part of the package: it is the separate optional add-on metafor-estmeansd, licensed GPL-3.0-or-later. Still inside the Python package, and an open question for the owners and their adviser (not decided, and not covered by the decision of 2 December): translations of the GPL-3 packages calculus, pracma (GPL 3 or later) and clubSandwich. Whether BiasedUrn (GPL-3) is a fourth is UNRESOLVED. The licence of the original optimisation routines behind nlminb() (D. M. Gay's library) is UNRESOLVED. The copyright notice names Wolfgang Viechtbauer for the original R package and the three authors above for the Python version. |",
+   "julia": "| R metafor and the Julia copy | R metafor: GNU General Public License, version 2 or later (GPL-2.0-or-later). The Julia copy is labelled GPL-2.0-only as a whole (decision of the owners, 2 December 2026). The reason, as its NOTICE file gives it: it contains translations of R packages that are GPL-2 without \"or later\" (numDeriv, metaBLUE, Rsolnp and mvtnorm); the NOTICE records the numDeriv and mvtnorm licences as reported, not read. R metafor's own code is GPL (>= 2), which may be combined into a GPL-2.0-only work. The translation of the R package estmeansd (GPL 3 or later) is not part of the package: it is the separate optional add-on MetaforEstmeansd, licensed GPL-3.0-or-later. Still inside the Julia package, and an open question for the owners and their adviser (not decided, and not covered by the decision of 2 December): translations of the GPL-3 packages calculus and clubSandwich. Two more are UNRESOLVED: whether the pracma-derived Hessians are a translation (GPL 3 or later, as reported, not read), and whether the BiasedUrn / stocc code in llplot is a derived work (GPL-3). The licence of the original optimisation routines behind nlminb() (D. M. Gay's library) is UNRESOLVED. The copyright notice names Wolfgang Viechtbauer for the original R package and the three authors above for the Julia version. |"
+  },
+  {
+   "match": "| The metadat data sets and their Python and Julia copies | GPL-2.0-or-later, as the R package metadat; each data set is a published collection, and its page or help entry names the source paper. |",
+   "span": true,
+   "python": "| The metadat data sets and their Python copy | GPL-2.0-or-later, as the R package metadat; each data set is a published collection, and its page or help entry names the source paper. |",
+   "julia": "| The metadat data sets and their Julia copy | GPL-2.0-or-later, as the R package metadat; each data set is a published collection, and its page or help entry names the source paper. |"
+  },
+  {
+   "match": "All three packages implement the methods of the R package **metafor**, written and maintained by Wolfgang Viechtbauer. The statistical methods, the defaults and the\nlayout of the printed output are his; the Python and Julia copies follow them function by function and are checked against R. When you use any of the three, please cite the\nR package, because the methods and the defaults are those of R metafor:",
+   "span": true,
+   "python": "The Python package implements the methods of the R package **metafor**, written and maintained by Wolfgang Viechtbauer. The statistical methods, the defaults and the\nlayout of the printed output are his; the Python copy follows them function by function and is checked against R. When you use it, please cite the\nR package, because the methods and the defaults are those of R metafor:",
+   "julia": "Both packages implement the methods of the R package **metafor**, written and maintained by Wolfgang Viechtbauer. The statistical methods, the defaults and the\nlayout of the printed output are his; the Julia copy follows them function by function and is checked against R. When you use either, please cite the\nR package, because the methods and the defaults are those of R metafor:",
+   "reviewed": true
+  },
+  {
+   "match": "A number of routines in the Python and Julia copies are translations of code written by others, because R itself relies on them. The NOTICE file of each package, as kept in our development copies, names the authors, the original licence where it is known, and the points still open. Both NOTICE files list the optimisation routine that R's `nlminb()` uses (by David M. Gay, with the R interface by Douglas Bates and Deepayan Sarkar; its original licence is UNRESOLVED in both), the L-BFGS-B code of R, and the translations of the R packages metaBLUE, Rsolnp, numDeriv (GPL-2), mvtnorm, calculus, pracma, clubSandwich, CompQuadForm and lme4, of QUADPACK as in R's integrate(), and of routines of R itself (random numbers and optimisers); both say that the translation of estmeansd is a separate optional add-on. Points the NOTICE files still mark as UNRESOLVED or as not read include: the original terms of QUADPACK and of Genz's mvtnorm Fortran code, the NLopt licence behind lme4's Nelder-Mead search, and, in the Julia copy, Matrix::nearPD and the pracma and BiasedUrn / stocc questions named above; in the Python copy, the Fortran file ppr.f behind supsmu() and whether the earlier lme4 engine contains translated lme4 code. We could not confirm that the public repositories linked above already contain these NOTICE files at their top level, so check the repository you install from.",
+   "span": true,
+   "python": "A number of routines in the Python copy are translations of code written by others, because R itself relies on them. The NOTICE file of the package, as kept in our development copy, names the authors, the original licence where it is known, and the points still open. It lists the optimisation routine that R's `nlminb()` uses (by David M. Gay, with the R interface by Douglas Bates and Deepayan Sarkar; its original licence is UNRESOLVED), the L-BFGS-B code of R, and the translations of the R packages numDeriv (by Paul Gilbert and Ravi Varadhan; GPL-2, its DESCRIPTION read), metaBLUE, Rsolnp, mvtnorm (GPL-2, read), alabama, calculus, pracma, clubSandwich, CompQuadForm and lme4, of QUADPACK as in R's integrate(), and of routines of R itself (random numbers, optimisers, sampling, plotting helpers); it says that the translation of estmeansd is a separate optional add-on. Points it still marks as UNRESOLVED or as not read include: the original terms of QUADPACK (described in R's header as public domain, as reported), the Fortran file ppr.f behind supsmu() (no licence header), whether the earlier lme4 engine contains translated lme4 code, the NLopt licence behind lme4's Nelder-Mead search, whether BiasedUrn is a translation, and that the clubSandwich package itself was not read. We could not confirm that the public repository linked above already contains this NOTICE file at its top level, so check the repository you install from.",
+   "julia": "A number of routines in the Julia copy are translations of code written by others, because R itself relies on them. The NOTICE file of the package, as kept in our development copy, names the authors, the original licence where it is known, and the points still open. It lists the optimisation routine that R's `nlminb()` uses (by David M. Gay, with the R interface by Douglas Bates and Deepayan Sarkar; its original licence is UNRESOLVED), the L-BFGS-B code of R, and the translations of the R packages Rsolnp, metaBLUE, numDeriv (by Paul Gilbert and Ravi Varadhan; GPL-2, as reported, not read), pracma (as reported, not read), calculus (DESCRIPTION read), clubSandwich (licence taken from our own file header), mvtnorm (GPL-2 as reported, not read), CompQuadForm and lme4, of QUADPACK as in R's integrate(), of Matrix::nearPD, and of routines of R itself (random numbers, optimisers). It records BiasedUrn / stocc as UNRESOLVED, and alabama as not translated in Julia. It says that the translation of estmeansd is a separate optional add-on. Points it still marks as UNRESOLVED or as not read include: the original terms of QUADPACK, of Genz's mvtnorm Fortran code, and of the NLopt MIT licence behind lme4's Nelder-Mead search (the MIT notice is not reproduced), what matreg(nearpd = TRUE) follows, and the pracma and BiasedUrn / stocc questions named above. We could not confirm that the public repository linked above already contains this NOTICE file at its top level, so check the repository you install from."
+  },
+  {
+   "match": "is meant to list what is not yet available in Python or Julia;",
+   "span": true,
+   "python": "is meant to list what is not yet available in Python;",
+   "julia": "is meant to list what is not yet available in Julia;"
+  },
+  {
+   "match": "the primary source for all three languages.",
+   "span": true,
+   "python": "the primary source for both languages.",
+   "julia": "the primary source for both languages."
+  },
+  {
+   "match": "a case where Python or Julia differs from R",
+   "span": true,
+   "python": "a case where Python differs from R",
+   "julia": "a case where Julia differs from R"
+  }
+ ]
+}

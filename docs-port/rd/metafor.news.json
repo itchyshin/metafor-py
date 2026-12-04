@@ -1,0 +1,65 @@
+{
+  "topic": "metafor.news",
+  "title": "Read News File of the Metafor Package",
+  "r_functions": [
+    "metafor.news"
+  ],
+  "native": {
+    "functions": []
+  },
+  "description": "Function to read the NEWS file of the R package metafor.",
+  "usage": [
+    "metafor.news()  # R only; no Python function yet"
+  ],
+  "arguments": [],
+  "details": [
+    "In R, the function is simply a wrapper for news(package=\"metafor\"), which parses and displays the NEWS file of the package.",
+    "There is no Python function for this yet. The NEWS file of the R package can be read with metafor.news() in R."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/metafor.news.py",
+    "note": "The R examples of this help page, translated line by line.",
+    "dontrun": [
+      {
+        "where": "end",
+        "line": null,
+        "python": "# R: metafor.news() opens the NEWS file of the R package; metafor for Python has no metafor_news() function.\n# The R NEWS is shown on this site under News."
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "details",
+    "author",
+    "references",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "In R, the parsed NEWS entries are displayed.",
+        "fields": []
+      }
+    },
+    {
+      "heading": "Note",
+      "paragraphs": [
+        "Not available in Python yet."
+      ]
+    }
+  ],
+  "rd_arguments": []
+}

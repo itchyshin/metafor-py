@@ -1,0 +1,125 @@
+{
+  "topic": "print.permutest.rma.uni",
+  "title": "Print Method for 'permutest.rma.uni' Objects",
+  "r_functions": [
+    "print.permutest.rma.uni"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "render_permutest",
+        "r_name": "print.permutest.rma.uni",
+        "signature": "render_permutest(x, digits=None, signif_stars=True, signif_legend=None, num=False, legend=None, beta_names=None, alpha_names=None)"
+      }
+    ]
+  },
+  "description": "Function to print the results of permutest (objects of class PermutestRmaUni). render_permutest returns the text that R prints; use print(render_permutest(x)) to show it.",
+  "usage": [
+    "print(render_permutest(x, digits=None, signif_stars=True, signif_legend=None))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "an object obtained with permutest from a model fitted with rma_uni (or rma_uni with scale, i.e. a location-scale model).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "signif.stars",
+      "native_name": "signif_stars",
+      "default": "True",
+      "description": "logical to specify whether p-values should be encoded visually with 'significance stars'. In R this defaults to the show.signif.stars option (TRUE unless changed); here the default is true.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "signif.legend",
+      "native_name": "signif_legend",
+      "default": "None",
+      "description": "logical to specify whether the legend for the 'significance stars' should be printed. Defaults to the value for signif_stars.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "legend",
+      "default": "None",
+      "description": "other arguments. R's hidden legend argument is a named argument here (unspecified means true; a missing value (NaN) means false).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "",
+      "native_name": "num",
+      "default": "False",
+      "description": "whether to number the rows of the coefficient table.",
+      "availability": "available",
+      "note": "Native-only argument."
+    },
+    {
+      "r_name": "",
+      "native_name": "beta_names, alpha_names",
+      "default": "None",
+      "description": "coefficient names to use when the object does not carry them (R: rownames(x$beta)).",
+      "availability": "available",
+      "note": "Native-only arguments."
+    }
+  ],
+  "details": [
+    "The output includes:",
+    "- the results of the omnibus test of moderators. Suppressed if the model includes only one coefficient (e.g., only an intercept, like in the equal- and random-effects models). The p-value is based on the permutation test.",
+    "- a table with the estimated coefficients, corresponding standard errors, test statistics, p-values, and confidence interval bounds. The p-values are based on permutation tests. If permci was set to true, then the permutation-based CI bounds are shown."
+  ],
+  "value": {
+    "summary": "A string with the printed output (R's print method does not return an object).",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "permutest"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section; see examples/rd/permutest.py for printed results."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "signif.stars",
+    "signif.legend",
+    "..."
+  ]
+}

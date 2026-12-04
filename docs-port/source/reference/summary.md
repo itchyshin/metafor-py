@@ -1,0 +1,186 @@
+```{raw} html
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+```
+
+# `summary`
+
+```{raw} html
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary(object, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L245-L253">Source on GitHub</a></p></div>
+```
+
+```{raw} html
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html"><code>print.escalc</code></a> on the R <code>metafor</code> site.</p>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: summary(): the summary of a fitted model or matreg fit (prints with the fit statistics).</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>The print function formats and prints the data, so that the estimates and sampling variances are rounded (to the number of digits specified). The summary function creates an object containing the original data (if append is set) and the components listed below. When the transf argument is specified, elements vi, sei, zi, and pval are not included (since these only apply to the untransformed estimates). Note that the actual variable names depend on the out_names (and var_names) arguments. If the data already contain variables with names as specified by out_names, the values for these variables will be overwritten when replace is set (the default); otherwise only missing values are replaced. Printing the result again rounds the added variables to the number of digits specified. In Python, print_escalc returns None. summary_escalc returns a new Escalc object. The text can also be obtained as a string with format_escalc.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Function to print escalc results (and to obtain inferences for the individual studies/rows in such an object).</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'escalc'
+print_escalc(x, digits=None, file=None, **kwargs)
+# S3 method for class 'escalc'
+summary_escalc(
+    object, out_names=('sei', 'zi', 'pval', 'ci.lb', 'ci.ub'), var_names=None,
+    H0=0, append=True, replace=True, level=95, olim=None, digits, transf=None,
+    **transf_args
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="" data-r="x"><td><em>not an argument of summary</em></td><td><code>x</code></td><td><code>n/a</code></td><td>An Escalc object obtained with escalc (print_escalc).<br><span class="small">Python: taken by <a href="print_escalc.html"><code>print_escalc</code></a> (<code>x</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="object" data-r="object"><td><code>object</code></td><td><code>object</code></td><td><code>required</code></td><td>An Escalc object obtained with escalc (summary_escalc).</td></tr><tr data-args="" data-r="digits"><td><em>not an argument of summary</em></td><td><code>digits</code></td><td><code>n/a</code></td><td>Integer (or dict) to specify the number of decimal places to which the printed results should be rounded. The default is to take the value from the object.<br><span class="small">Python: R default for print: digits=attr(x,&quot;digits&quot;).</span><br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>digits</code>, default <code>unset</code>), <a href="print_escalc.html"><code>print_escalc</code></a> (<code>digits</code>, default <code>None</code>), <a href="format_escalc.html"><code>format_escalc</code></a> (<code>digits</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="out.names"><td><em>not an argument of summary</em></td><td><code>out.names</code></td><td><code>n/a</code></td><td>Sequence of five strings to specify the variable names for the standard errors, test statistics, p-values, and lower/upper confidence interval bounds. Invalid names are adjusted with a warning.<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>out_names</code>, default <code>(&#x27;sei&#x27;, &#x27;zi&#x27;, &#x27;pval&#x27;, &#x27;ci.lb&#x27;, &#x27;ci.ub&#x27;)</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="var.names"><td><em>not an argument of summary</em></td><td><code>var.names</code></td><td><code>n/a</code></td><td>Sequence of two strings to specify the variable names for the estimates and the corresponding sampling variances (the default is to take the value from the object if possible).<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>var_names</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="H0"><td><em>not an argument of summary</em></td><td><code>H0</code></td><td><code>n/a</code></td><td>Numeric value to specify the value under the null hypothesis.<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>H0</code>, default <code>0</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="append"><td><em>not an argument of summary</em></td><td><code>append</code></td><td><code>n/a</code></td><td>Whether the data in object should be returned together with the additional variables that are calculated by the summary function.<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>append</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="replace"><td><em>not an argument of summary</em></td><td><code>replace</code></td><td><code>n/a</code></td><td>Whether existing values for sei, zi, ci.lb, and ci.ub in the data should be replaced. Only relevant when the data already contain these variables. If True, all of the existing values will be overwritten. If False, only missing (NaN) values will be replaced.<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>replace</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="level"><td><em>not an argument of summary</em></td><td><code>level</code></td><td><code>n/a</code></td><td>Numeric value between 0 and 100 to specify the confidence interval level (a value between 0.5 and 1 is read as a proportion).<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>level</code>, default <code>95</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="olim"><td><em>not an argument of summary</em></td><td><code>olim</code></td><td><code>n/a</code></td><td>Observation limits (lower, upper). If unspecified, no limits are used.<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>olim</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="transf"><td><em>not an argument of summary</em></td><td><code>transf</code></td><td><code>n/a</code></td><td>A function to transform the estimates and interval bounds (e.g., transf=numpy.exp; see also the transf_* functions). If unspecified, no transformation is used. Any additional arguments needed for the function can be passed as extra keywords.<br><span class="small">Python: taken by <a href="summary_escalc.html"><code>summary_escalc</code></a> (<code>transf</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="args kw" data-r="..."><td><code>*args</code>, <code>**kw</code></td><td><code>...</code></td><td><code>n/a</code></td><td>print_escalc: further arguments for format_escalc (row_names, right, max, width). summary_escalc: extra keyword arguments passed on to transf.<br><span class="small">Python: also accepted here: <code>file</code> (Object with a write method to print to. Default is standard output.)</span></td></tr><tr data-args="" data-r=""><td><code>row_names</code><br><em>not an argument of summary</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="format_escalc.html"><code>format_escalc</code></a> (<code>row_names</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>right</code><br><em>not an argument of summary</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="format_escalc.html"><code>format_escalc</code></a> (<code>right</code>, default <code>True</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>max</code><br><em>not an argument of summary</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="format_escalc.html"><code>format_escalc</code></a> (<code>max</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>width</code><br><em>not an argument of summary</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="format_escalc.html"><code>format_escalc</code></a> (<code>width</code>, default <code>80</code>), which this help page also documents.</span></td></tr></tbody></table>
+```
+
+## Value
+
+```{raw} html
+<p>The <code>print.escalc</code> function formats and prints the data frame, so that the estimates and sampling variances are rounded (to the number of digits specified).</p><p>The <code>summary.escalc</code> function creates an object that is a data frame containing the original data (if <code>append=TRUE</code>) and the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>yi</code></td><td><code>yi</code></td><td>Estimates (transformed if transf is specified).</td></tr><tr><td><code>vi</code></td><td><code>vi</code></td><td>Corresponding sampling variances.</td></tr><tr><td><code>sei</code></td><td><code>sei</code></td><td>Corresponding standard errors.</td></tr><tr><td><code>zi</code></td><td><code>zi</code></td><td>Test statistics for testing $H_0{:}\; \theta_i = \text{H0}$ (i.e., (yi-H0)/sei).</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>Corresponding p-values.</td></tr><tr><td><code>ci.lb</code></td><td><code>ci.lb</code></td><td>Lower confidence interval bounds (transformed if transf is specified).</td></tr><tr><td><code>ci.ub</code></td><td><code>ci.ub</code></td><td>Upper confidence interval bounds (transformed if transf is specified).</td></tr></tbody></table><p>When the <code>transf</code> argument is specified, elements <code>vi</code>, <code>sei</code>, <code>zi</code>, and <code>pval</code> are not included (since these only apply to the untransformed estimates).</p><p>Note that the actual variable names above depend on the <code>out.names</code> (and <code>var.names</code>) arguments. If the data frame already contains variables with names as specified by the <code>out.names</code> argument, the values for these variables will be overwritten when <code>replace=TRUE</code> (which is the default). By setting <code>replace=FALSE</code>, only values that are <code>NA</code> will be replaced.</p><p>The <code>print.escalc</code> function again formats and prints the data frame, rounding the added variables to the number of digits specified.</p>
+```
+
+## Note
+
+```{raw} html
+<p>If some transformation function has been specified for the transf argument, then yi, ci.lb, and ci.ub will be transformed accordingly. However, vi and sei then still reflect the sampling variances and standard errors of the untransformed values.</p><p>The summary function computes level% Wald-type confidence intervals, which may or may not be the most accurate method for computing confidence intervals for the chosen effect size or outcome measure.</p><p>If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits (i.e., the estimates and confidence interval bounds cannot exceed those limits then).</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li><li><a href="format_escalc.html"><code>format_escalc</code></a>: the text that printing an effect size table produces</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/print.escalc.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import escalc, summary_escalc
+
+### calculate log risk ratios and corresponding sampling variances
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=load_dataset("dat.bcg"))
+print(dat)
+### apply summary function
+print(summary_escalc(dat))
+print(summary_escalc(dat, transf=np.exp))
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+
+   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+1      1              Aronson 1948    4   119   11   128    44     random 
+2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 
+4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
+6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 
+9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
+12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
+        yi     vi 
+1  -0.8893 0.3256 
+2  -1.5854 0.1946 
+3  -1.3481 0.4154 
+4  -1.4416 0.0200 
+5  -0.2175 0.0512 
+6  -0.7861 0.0069 
+7  -1.6209 0.2230 
+8   0.0120 0.0040 
+9  -0.4694 0.0564 
+10 -1.3713 0.0730 
+11 -0.3394 0.0124 
+12  0.4459 0.5325 
+13 -0.0173 0.0714 
+
+
+   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+1      1              Aronson 1948    4   119   11   128    44     random 
+2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 
+4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
+6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 
+9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
+12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
+        yi     vi    sei       zi   pval   ci.lb   ci.ub 
+1  -0.8893 0.3256 0.5706  -1.5586 0.1191 -2.0077  0.2290 
+2  -1.5854 0.1946 0.4411  -3.5941 0.0003 -2.4500 -0.7208 
+3  -1.3481 0.4154 0.6445  -2.0917 0.0365 -2.6113 -0.0849 
+4  -1.4416 0.0200 0.1415 -10.1908 <.0001 -1.7188 -1.1643 
+5  -0.2175 0.0512 0.2263  -0.9613 0.3364 -0.6611  0.2260 
+6  -0.7861 0.0069 0.0831  -9.4599 <.0001 -0.9490 -0.6232 
+7  -1.6209 0.2230 0.4722  -3.4323 0.0006 -2.5465 -0.6953 
+8   0.0120 0.0040 0.0629   0.1899 0.8494 -0.1114  0.1353 
+9  -0.4694 0.0564 0.2376  -1.9760 0.0482 -0.9350 -0.0038 
+10 -1.3713 0.0730 0.2702  -5.0747 <.0001 -1.9010 -0.8417 
+11 -0.3394 0.0124 0.1114  -3.0460 0.0023 -0.5577 -0.1210 
+12  0.4459 0.5325 0.7297   0.6111 0.5412 -0.9843  1.8762 
+13 -0.0173 0.0714 0.2672  -0.0648 0.9483 -0.5410  0.5064 
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html#examples">the examples of the R help page <code>print.escalc</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 3 line(s); project notes (univariate-model comparison record): 1 line(s); project notes (multivariate-model comparison record): 2 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 5 line(s), but no row of those reports compares it with R.</p></div>
+```
+
+## Same function elsewhere
+
+```{raw} html
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.summary(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.rma.html"><code>print.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/SummaryRma-class.html"><code>SummaryRma-class</code></a></li></ul></div>
+```
+
+```{raw} html
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/print.escalc.html"><code>print.escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>summary.escalc</code>, <code>summary.matreg</code>, <code>summary.rma</code>.</p>
+<p>R help page: <a href="topics/print.escalc.html"><code>print.escalc</code></a> (translated for Python on this page). Also documented on: <a href="topics/print.matreg.html"><code>print.matreg</code></a>, <a href="topics/print.rma.html"><code>print.rma</code></a>.</p>
+<p>pkgdown section: <a href="index.html#print-methods">Print Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
+```

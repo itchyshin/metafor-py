@@ -1,0 +1,1201 @@
+{
+  "language": "R",
+  "version": "5.3.4",
+  "rows": [
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Trials",
+      "v": 16
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Equal-effects: estimate",
+      "v": 0.0147544547701817
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Equal-effects: standard error",
+      "v": 0.0305129031382417
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Equal-effects: odds ratio",
+      "v": 1.0148638390443
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Equal-effects: odds ratio CI lower",
+      "v": 0.955949935099785
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Equal-effects: odds ratio CI upper",
+      "v": 1.07740852735372
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: estimate",
+      "v": -0.766589184734149
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: standard error",
+      "v": 0.211800817421342
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: odds ratio",
+      "v": 0.464595016686092
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: odds ratio CI lower",
+      "v": 0.306753385500331
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: odds ratio CI upper",
+      "v": 0.703654921941576
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: tau^2",
+      "v": 0.29263638271093
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Random-effects: I^2",
+      "v": 73.6400957600319
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Q statistic",
+      "v": 47.0593477569855
+    },
+    {
+      "s": "Pooled log odds ratio",
+      "l": "Q test p value",
+      "v": 3.602223174241e-05
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sei: statistic",
+      "v": -4.66864946043612
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sei: p value",
+      "v": 3.03186173677373e-06
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sei: limit estimate",
+      "v": 0.0419180977788161
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sei: limit CI lower",
+      "v": -0.16044450705417
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sei: limit CI upper",
+      "v": 0.244280702611802
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, vi: statistic",
+      "v": -2.09135744493708
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, vi: p value",
+      "v": 0.0364960338902658
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, vi: limit estimate",
+      "v": -0.400076526683995
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, vi: limit CI lower",
+      "v": -0.809619245077338
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, vi: limit CI upper",
+      "v": 0.00946619170934848
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ni: statistic",
+      "v": 2.01174528941218
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ni: p value",
+      "v": 0.0442467938377721
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ninv: statistic",
+      "v": -2.11245829532372
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ninv: p value",
+      "v": 0.0346471594361191
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ninv: limit estimate",
+      "v": -0.359101375543938
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ninv: limit CI lower",
+      "v": -0.791539755870208
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, ninv: limit CI upper",
+      "v": 0.0733370047823316
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtni: statistic",
+      "v": 2.34599770973005
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtni: p value",
+      "v": 0.018976224073696
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtninv: statistic",
+      "v": -4.97724761110727
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtninv: p value",
+      "v": 6.44947957491567e-07
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtninv: limit estimate",
+      "v": 0.0735083615303059
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtninv: limit CI lower",
+      "v": -0.0867101469810518
+    },
+    {
+      "s": "Regression tests",
+      "l": "rma, sqrtninv: limit CI upper",
+      "v": 0.233726870041664
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sei: statistic",
+      "v": -5.78462135512127
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sei: p value",
+      "v": 4.72866354338113e-05
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sei: limit estimate",
+      "v": 0.0996171438181354
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sei: limit CI lower",
+      "v": 0.0272528481773816
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sei: limit CI upper",
+      "v": 0.171981439458889
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, vi: statistic",
+      "v": -3.34728766713552
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, vi: p value",
+      "v": 0.00478974394904
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, vi: limit estimate",
+      "v": 0.0336419877099471
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, vi: limit CI lower",
+      "v": -0.0565970003310376
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, vi: limit CI upper",
+      "v": 0.123880975750932
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ni: statistic",
+      "v": 4.28218679054014
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ni: p value",
+      "v": 0.000759275770506691
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ninv: statistic",
+      "v": -3.616170821297
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ninv: p value",
+      "v": 0.00280697175298071
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ninv: limit estimate",
+      "v": 0.0371727278712341
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ninv: limit CI lower",
+      "v": -0.0501224074540187
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, ninv: limit CI upper",
+      "v": 0.124467863196487
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtni: statistic",
+      "v": 4.64104312309803
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtni: p value",
+      "v": 0.000381513599269172
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtninv: statistic",
+      "v": -5.60829147557263
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtninv: p value",
+      "v": 6.45087415372587e-05
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtninv: limit estimate",
+      "v": 0.105014580179429
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtninv: limit CI lower",
+      "v": 0.0300095534408263
+    },
+    {
+      "s": "Regression tests",
+      "l": "lm, sqrtninv: limit CI upper",
+      "v": 0.180019606918031
+    },
+    {
+      "s": "Regression tests",
+      "l": "equal-effects fit, rma, sei: statistic",
+      "v": -5.76004111653478
+    },
+    {
+      "s": "Regression tests",
+      "l": "equal-effects fit, rma, sei: p value",
+      "v": 8.40934489738097e-09
+    },
+    {
+      "s": "Rank correlation test",
+      "l": "Kendall tau",
+      "v": 0.15
+    },
+    {
+      "s": "Rank correlation test",
+      "l": "p value",
+      "v": 0.450284886272046
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: k0",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: estimate",
+      "v": 0.0147544547701817
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: standard error",
+      "v": 0.0305129031382417
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: odds ratio",
+      "v": 1.0148638390443
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: odds ratio CI lower",
+      "v": 0.955949935099785
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: odds ratio CI upper",
+      "v": 1.07740852735372
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, left: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: k0",
+      "v": 8
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: estimate",
+      "v": 0.035205844315783
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: standard error",
+      "v": 0.030305035603543
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: odds ratio",
+      "v": 1.03583290717208
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: odds ratio CI lower",
+      "v": 0.976099321399754
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: odds ratio CI upper",
+      "v": 1.09922196241456
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, L0, right: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: k0",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: estimate",
+      "v": 0.0147544547701817
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: standard error",
+      "v": 0.0305129031382417
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: odds ratio",
+      "v": 1.0148638390443
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: odds ratio CI lower",
+      "v": 0.955949935099785
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: odds ratio CI upper",
+      "v": 1.07740852735372
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, left: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: k0",
+      "v": 12
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: estimate",
+      "v": 0.0423762407289222
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: standard error",
+      "v": 0.0301765920293543
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: odds ratio",
+      "v": 1.04328693195345
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: odds ratio CI lower",
+      "v": 0.983371020788941
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: odds ratio CI upper",
+      "v": 1.1068534656549
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: k0",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: estimate",
+      "v": -0.766589184734149
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: standard error",
+      "v": 0.211800817421342
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: odds ratio",
+      "v": 0.464595016686092
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: odds ratio CI lower",
+      "v": 0.306753385500331
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: odds ratio CI upper",
+      "v": 0.703654921941576
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, left: tau^2",
+      "v": 0.29263638271093
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: k0",
+      "v": 7
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: estimate",
+      "v": -0.391533926513152
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: standard error",
+      "v": 0.215388524677787
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: odds ratio",
+      "v": 0.676019115134243
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: odds ratio CI lower",
+      "v": 0.443220594202673
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: odds ratio CI upper",
+      "v": 1.03109343294168
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, L0, right: tau^2",
+      "v": 0.482906986695623
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: k0",
+      "v": 0
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: estimate",
+      "v": -0.766589184734149
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: standard error",
+      "v": 0.211800817421342
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: odds ratio",
+      "v": 0.464595016686092
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: odds ratio CI lower",
+      "v": 0.306753385500331
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: odds ratio CI upper",
+      "v": 0.703654921941576
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, left: tau^2",
+      "v": 0.29263638271093
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: k0",
+      "v": 3
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: estimate",
+      "v": -0.586888554702584
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: standard error",
+      "v": 0.205679041585005
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: odds ratio",
+      "v": 0.556054729789591
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: odds ratio CI lower",
+      "v": 0.371572206644631
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: odds ratio CI upper",
+      "v": 0.83213129774555
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: tau^2",
+      "v": 0.318185230061343
+    },
+    {
+      "s": "Trim and fill",
+      "l": "Default call: side is right (1 = yes)",
+      "v": 1
+    },
+    {
+      "s": "Trim and fill",
+      "l": "Default call: k0",
+      "v": 7
+    },
+    {
+      "s": "Trim and fill",
+      "l": "Default call: standard error of k0",
+      "v": 2.44521762134657
+    },
+    {
+      "s": "Trim and fill",
+      "l": "RE, R0, right: p value for k0",
+      "v": 0.0625
+    },
+    {
+      "s": "Trim and fill",
+      "l": "EE, R0, right: p value for k0",
+      "v": 0.0001220703125
+    },
+    {
+      "s": "Trim and fill",
+      "l": "Q0, right, RE: stops with an error (1 = yes)",
+      "v": 1
+    },
+    {
+      "s": "Trim and fill",
+      "l": "Q0, right, EE: stops with an error (1 = yes)",
+      "v": 1
+    },
+    {
+      "s": "Trim and fill",
+      "l": "Q0, left, RE: k0",
+      "v": 0
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "Rosenthal: N",
+      "v": 131
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "Rosenthal: observed p value",
+      "v": 3.23242597440582e-07
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "Orwin (target OR 0.9): N",
+      "v": 139
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "Orwin: unweighted mean log odds ratio",
+      "v": -1.01645898782574
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "Rosenberg: N",
+      "v": 0
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "Rosenberg: observed p value",
+      "v": 0.628706652030359
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "General: N",
+      "v": 17
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "General: estimate with the added trials",
+      "v": -0.260262730096936
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "General: tau^2 with the added trials",
+      "v": 0.434858202244748
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "General: p value with the added trials",
+      "v": 0.0527094062025243
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "General (target OR 0.9): N",
+      "v": 52
+    },
+    {
+      "s": "Fail-safe N",
+      "l": "General (target OR 0.9): estimate with the added trials",
+      "v": -0.103590348249404
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 1 trial: odds ratio",
+      "v": 1.05927768974151
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 1 trial: CI lower",
+      "v": 0.995579745587071
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 1 trial: CI upper",
+      "v": 1.12705107647852
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 2 trials: odds ratio",
+      "v": 0.9119376650952
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 2 trials: CI lower",
+      "v": 0.645703119439379
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 2 trials: CI upper",
+      "v": 1.28794531106081
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 3 trials: odds ratio",
+      "v": 0.730465051542617
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 3 trials: CI lower",
+      "v": 0.425572466554687
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 3 trials: CI upper",
+      "v": 1.25379161825214
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 4 trials: odds ratio",
+      "v": 0.805692741962479
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 4 trials: CI lower",
+      "v": 0.52701304890309
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 4 trials: CI upper",
+      "v": 1.23173571470787
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 5 trials: odds ratio",
+      "v": 0.770148627540588
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 5 trials: CI lower",
+      "v": 0.520280298672706
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 5 trials: CI upper",
+      "v": 1.14001800570921
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 6 trials: odds ratio",
+      "v": 0.646539673252442
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 6 trials: CI lower",
+      "v": 0.399299339588341
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 6 trials: CI upper",
+      "v": 1.04686761946645
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 7 trials: odds ratio",
+      "v": 0.628400474529219
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 7 trials: CI lower",
+      "v": 0.402867760965478
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 7 trials: CI upper",
+      "v": 0.980190510757664
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 8 trials: odds ratio",
+      "v": 0.617730441103692
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 8 trials: CI lower",
+      "v": 0.408432509681843
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 8 trials: CI upper",
+      "v": 0.934281402240508
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 9 trials: odds ratio",
+      "v": 0.548894929811512
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 9 trials: CI lower",
+      "v": 0.351666637563824
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 9 trials: CI upper",
+      "v": 0.856736499259487
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 10 trials: odds ratio",
+      "v": 0.529510076478749
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 10 trials: CI lower",
+      "v": 0.343468813288466
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 10 trials: CI upper",
+      "v": 0.816321337614572
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 11 trials: odds ratio",
+      "v": 0.488761099408725
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 11 trials: CI lower",
+      "v": 0.312668588774323
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 11 trials: CI upper",
+      "v": 0.764027538652592
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 12 trials: odds ratio",
+      "v": 0.45917239929624
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 12 trials: CI lower",
+      "v": 0.292105779499445
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 12 trials: CI upper",
+      "v": 0.721790895876013
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 13 trials: odds ratio",
+      "v": 0.454084623238462
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 13 trials: CI lower",
+      "v": 0.291786619258814
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 13 trials: CI upper",
+      "v": 0.706656273633723
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 14 trials: odds ratio",
+      "v": 0.456568458571722
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 14 trials: CI lower",
+      "v": 0.296839763326594
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 14 trials: CI upper",
+      "v": 0.702246744258481
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 15 trials: odds ratio",
+      "v": 0.466600614925597
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 15 trials: CI lower",
+      "v": 0.306578746443795
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 15 trials: CI upper",
+      "v": 0.710147511444859
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 16 trials: odds ratio",
+      "v": 0.464595016686092
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 16 trials: CI lower",
+      "v": 0.306753385500331
+    },
+    {
+      "s": "Cumulative meta-analysis by precision",
+      "l": "after 16 trials: CI upper",
+      "v": 0.703654921941576
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 1 trial: odds ratio",
+      "v": 0.435897435897436
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 1 trial: CI lower",
+      "v": 0.0378373789386564
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 1 trial: CI upper",
+      "v": 5.02166323227637
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 2 trials: odds ratio",
+      "v": 0.355710306763056
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 2 trials: CI lower",
+      "v": 0.164663444924006
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 2 trials: CI upper",
+      "v": 0.768414765012737
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 3 trials: odds ratio",
+      "v": 0.339447914638892
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 3 trials: CI lower",
+      "v": 0.16980635739054
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 3 trials: CI upper",
+      "v": 0.678566388934926
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 4 trials: odds ratio",
+      "v": 0.360339569053801
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 4 trials: CI lower",
+      "v": 0.183943538110563
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 4 trials: CI upper",
+      "v": 0.705893810457388
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 5 trials: odds ratio",
+      "v": 0.545901915998033
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 5 trials: CI lower",
+      "v": 0.254837061306905
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 5 trials: CI upper",
+      "v": 1.16940958415552
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 6 trials: odds ratio",
+      "v": 0.450307494983408
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 6 trials: CI lower",
+      "v": 0.20719479474419
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 6 trials: CI upper",
+      "v": 0.97867728911138
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 7 trials: odds ratio",
+      "v": 0.43706892334458
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 7 trials: CI lower",
+      "v": 0.213414859024571
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 7 trials: CI upper",
+      "v": 0.895107513257064
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 8 trials: odds ratio",
+      "v": 0.432866415605441
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 8 trials: CI lower",
+      "v": 0.217579228460943
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 8 trials: CI upper",
+      "v": 0.861172893591434
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 9 trials: odds ratio",
+      "v": 0.455280243535984
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 9 trials: CI lower",
+      "v": 0.26037832311316
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 9 trials: CI upper",
+      "v": 0.796072797750146
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 10 trials: odds ratio",
+      "v": 0.416286188328687
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 10 trials: CI lower",
+      "v": 0.237831766802331
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 10 trials: CI upper",
+      "v": 0.728641900630781
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 11 trials: odds ratio",
+      "v": 0.365451682286341
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 11 trials: CI lower",
+      "v": 0.208132060538414
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 11 trials: CI upper",
+      "v": 0.641683610590434
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 12 trials: odds ratio",
+      "v": 0.380244503810792
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 12 trials: CI lower",
+      "v": 0.231817287131073
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 12 trials: CI upper",
+      "v": 0.623706214785286
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 13 trials: odds ratio",
+      "v": 0.393936407228778
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 13 trials: CI lower",
+      "v": 0.253284967749397
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 13 trials: CI upper",
+      "v": 0.612692866533873
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 14 trials: odds ratio",
+      "v": 0.451739520601988
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 14 trials: CI lower",
+      "v": 0.299702037106861
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 14 trials: CI upper",
+      "v": 0.680904929588289
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 15 trials: odds ratio",
+      "v": 0.417050392024854
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 15 trials: CI lower",
+      "v": 0.277429527924869
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 15 trials: CI upper",
+      "v": 0.626937697616622
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 16 trials: odds ratio",
+      "v": 0.464595016686092
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 16 trials: CI lower",
+      "v": 0.306753385500331
+    },
+    {
+      "s": "Cumulative meta-analysis by year",
+      "l": "after 16 trials: CI upper",
+      "v": 0.703654921941576
+    }
+  ]
+}

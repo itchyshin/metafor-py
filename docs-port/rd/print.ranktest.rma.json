@@ -1,0 +1,90 @@
+{
+  "topic": "print.ranktest.rma",
+  "title": "Print Method for 'ranktest' Objects",
+  "r_functions": [
+    "print.ranktest"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "render_ranktest",
+        "r_name": "print.ranktest",
+        "signature": "render_ranktest(x, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to print objects of class \"ranktest\".",
+  "usage": [
+    "render_ranktest(x, digits=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an object of class \"ranktest\" obtained with ranktest.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": "None means the digits stored in the object (R: x$digits)."
+    },
+    {
+      "r_name": "...",
+      "native_name": "(none)",
+      "default": "None",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Only the explicit arguments listed here are accepted."
+    }
+  ],
+  "details": [
+    "The output includes: the estimated value of Kendall's tau rank correlation coefficient; the corresponding p-value for the test that the true tau is equal to zero.",
+    "In Python, render_ranktest returns the text that R's print method writes; show it with print(render_ranktest(x))."
+  ],
+  "value": {
+    "summary": "The R function does not return an object; render_ranktest returns the printed text as a string.",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "ranktest"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section for this topic."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(base graphics, matplotlib, Makie)",
+   "python": "(base graphics, matplotlib)",
+   "julia": "(base graphics, Makie)",
+   "span": true
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 298 quantities",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 298 quantities (rows marked \"values\" stand for many numbers at once). The largest absolute difference from R in any of them is 7.0e-10;\nno quantity differs by more than 1e-6, the tolerance of the check column.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 298 quantities (rows marked \"values\" stand for many numbers at once). The largest absolute difference from R in any of them is 2.4e-10;\nno quantity differs by more than 1e-6, the tolerance of the check column."
+  },
+  {
+   "match": "Nothing needed for this page is missing in either package:",
+   "python": "Nothing needed for this page is missing in Python: `escalc` with `\"PLO\"`, `rma_mv` with 27 fixed effects and `random = \"~ trt | study\"` with `rho` fixed, `to_wide`, `bldiag`, `contrmat`, `predict` with `newmods` and `transf`, `anova` for two models and `to_long` were all tested in R and Python.\nThings to know: in Python, `to_long` returns the package's own table type whose factor columns need `as_character()` before they go into a pandas DataFrame (shown in the snippet).",
+   "julia": "Nothing needed for this page is missing in Julia: `escalc` with `\"PLO\"`, `rma_mv` with 27 fixed effects and `random = \"~ trt | study\"` with `rho` fixed, `to_wide`, `bldiag`, `contrmat`, `predict` with `newmods` and `transf`, `anova` for two models and `to_long` were all tested in R and Julia.\nThings to know: in Julia, `nrow` is exported by both Metafor and DataFrames, so the snippet writes `DataFrames.nrow`."
+  },
+  {
+   "match": "R and Julia add a table number in a second column called `study` (Julia's DataFrame conversion renames it `study_1`); the pandas conversion in the Python snippet keeps one `study` column.",
+   "python": "R adds a table number in a second column called `study`; the pandas conversion in the Python snippet keeps one `study` column.",
+   "julia": "R and Julia add a table number in a second column called `study` (Julia's DataFrame conversion renames it `study_1`).",
+   "span": true
+  },
+  {
+   "match": "Within each language the two routes agree",
+   "python": "Within R and within Python the two routes agree",
+   "julia": "Within R and within Julia the two routes agree",
+   "span": true
+  }
+ ]
+}

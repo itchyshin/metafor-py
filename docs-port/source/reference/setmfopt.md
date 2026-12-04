@@ -4,32 +4,157 @@
 
 # `setmfopt`
 
-## Signature
-
-```text
-def setmfopt(*unnamed, **newopts)
+```{raw} html
+<p class="rd-title sig-summary">Getting and Setting Package Options</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.setmfopt(*unnamed, **newopts)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/mf_options.py#L108-L190">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: setmfopt(...). Unnamed arguments are ignored (R: names(list(...)) has no entry for them).</p><p>A value of None removes the option (R: <code>mfopts[[opt]] &lt;- NULL</code>).</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html"><code>mfopt</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>setmfopt</code>.</p>
-<p>Reference topic: <code>mfopt</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/mfopt.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#convenience-functions">Convenience Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Set one or more package options.
+
+Options are global for the session. R: ``setmfopt()``.
+
+Parameters
+----------
+*unnamed
+    Ignored (as in R).
+**newopts
+    Option names and the values to set. A value of None removes the option. Supported options:
+
+    ``space`` : bool
+        Whether an empty line is added before and after printed output (default True).
+    ``digits`` : dict or array_like of numbers
+        How many digits to show for various parts of the output, e.g.
+        ``{&quot;est&quot;: 2, &quot;se&quot;: 3, &quot;test&quot;: 2, &quot;pval&quot;: 3, &quot;ci&quot;: 2, &quot;var&quot;: 3, &quot;sevar&quot;: 3, &quot;fit&quot;: 3, &quot;het&quot;: 3}``.
+        See :func:`get_digits`.
+    ``style`` : dict or bool
+        Styles for parts of the output on a terminal that supports ANSI colors; False switches styling off.
+    ``theme`` : str
+        Theme for plots: ``&quot;default&quot;``, ``&quot;light&quot;``, ``&quot;dark&quot;``, ``&quot;auto&quot;``, ``&quot;custom&quot;`` or the variants with
+        a trailing 2 (e.g. ``&quot;dark2&quot;``). With ``&quot;custom&quot;``, set the colors via ``fg`` and ``bg``.
+    ``fg``, ``bg`` : str
+        Foreground and background color for ``theme=&quot;custom&quot;``.
+
+Raises
+------
+ValueError
+    If a value has the wrong type (for example ``space`` that is not a bool).
+
+Notes
+-----
+Options changed with this function stay in effect for the session, so restore them (set to None) when you
+only want a temporary change.
+
+See Also
+--------
+getmfopt, get_digits, space_on
+
+Examples
+--------
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; mf.setmfopt(space=False)
+&gt;&gt;&gt; mf.getmfopt(&quot;space&quot;)
+False
+&gt;&gt;&gt; mf.setmfopt(space=True)     # restore the default
+&gt;&gt;&gt; mf.getmfopt(&quot;space&quot;)
+True
+&gt;&gt;&gt; mf.setmfopt(theme=&quot;dark&quot;)
+&gt;&gt;&gt; mf.getmfopt(&quot;theme&quot;)
+&#x27;dark&#x27;
+&gt;&gt;&gt; mf.setmfopt(theme=None)     # restore: remove the option
+&gt;&gt;&gt; mf.getmfopt(&quot;theme&quot;) is None
+True</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python, the options are kept in a module-level dict for the session.</li><li>Not available in Python: the package does no version check when it is loaded.</li><li>Not available in Python: the package prints no startup message.</li><li>In Python, a dict such as <code>{&quot;est&quot;: 2, &quot;se&quot;: 3}</code>.</li><li>In Python the value is checked and stored, but output is not styled yet.</li><li>In Python the value is checked and stored, but plots do not apply the theme yet.</li><li>In this version, only some of the printing functions read the <code>space</code> and <code>digits</code> options.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>Either the value for the chosen option or a dict with all options (<code>default</code> if nothing is set).</p><h4 class="py-notes-h">Examples</h4><p>Each example of the R help page is run in Python, in the same order: all options, the <code>space</code> option, <code>setmfopt(space=False)</code>, all options again, <code>setmfopt(space=True)</code> and all options once more.</p></div>
 ```
 
-## Measured against R
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Measured with gaps.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded; the record lists gaps (see the gap line).</p></div>
+<p>Functions for getting and setting package options.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+getmfopt(x, default=None)
+setmfopt(*unnamed, **newopts)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="" data-r="x"><td><em>not an argument of setmfopt</em></td><td><code>x</code></td><td><code>n/a</code></td><td>The name of an option. If unspecified, all options are returned.<br><span class="small">Python: A string, e.g. <code>getmfopt(&quot;space&quot;)</code>.</span><br><span class="small">Python: taken by <a href="getmfopt.html"><code>getmfopt</code></a> (<code>x</code>, default <code>unset</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="default"><td><em>not an argument of setmfopt</em></td><td><code>default</code></td><td><code>n/a</code></td><td>value to return if the option name does not exist.<br><span class="small">Python: taken by <a href="getmfopt.html"><code>getmfopt</code></a> (<code>default</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="unnamed newopts" data-r="..."><td><code>*unnamed</code>, <code>**newopts</code></td><td><code>...</code></td><td><code>n/a</code></td><td>one or more option names and the corresponding values to which they should be set.<br><span class="small">Python: Keyword arguments, e.g. <code>setmfopt(space=False)</code>. Setting an option to <code>None</code> removes it. Positional arguments are ignored, as in R.</span></td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The R package stores some of its options as a list element called <code>&quot;metafor&quot;</code> in the system options. Hence, in R, <code>getmfopt()</code> is the same as <code>getOption(&quot;metafor&quot;)</code>. One can also set <code>x</code> to the name of an option to return. With <code>setmfopt()</code>, one can set one or more options to their desired values.</p><p><code>check</code>: logical to specify whether a version check should be carried out when loading the package (the default is <code>TRUE</code>).</p><p><code>silent</code>: logical to specify whether a startup message should be issued when loading the package (the default is <code>FALSE</code>).</p><p><code>space</code>: logical to specify whether an empty line should be added before and after the output (the default is <code>True</code>).</p><p><code>digits</code>: a named vector to specify how various aspects of the output should be rounded (unset by default). The names are <code>est</code>, <code>se</code>, <code>test</code>, <code>pval</code>, <code>ci</code>, <code>var</code>, <code>sevar</code>, <code>fit</code> and <code>het</code>.</p><p><code>style</code>: a list whose elements specify the styles for various parts of the output when a terminal is used that supports ANSI color/highlight codes (unset by default). Can also be a logical and set to <code>False</code> to switch off output styling.</p><p><code>theme</code>: character string to specify how plots created by the package should be themed. The default is <code>&quot;default&quot;</code>, which means that the default foreground and background colors of plotting devices are used. Alternative options are <code>&quot;light&quot;</code> and <code>&quot;dark&quot;</code>, which forces plots to be drawn with a light or dark background, respectively. RStudio users can also set this to <code>&quot;auto&quot;</code>, in which case plotting colors are chosen depending on the RStudio theme used (for some themes, using <code>&quot;auto2&quot;</code> might be visually more appealing). One can also use <code>setmfopt(theme=&quot;custom&quot;, fg=&lt;color&gt;, bg=&lt;color&gt;)</code> to set the foreground and background colors to custom choices (depending on the colors chosen, using <code>&quot;custom2&quot;</code> might be visually more appealing).</p>
+```
+
+## Value
+
+```{raw} html
+<p>Either a vector with the value for the chosen option or a list with all options.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/mfopt.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+import numpy as np
+from metafor import getmfopt, setmfopt
+
+print(getmfopt())
+print(getmfopt("space"))
+setmfopt(space=False)
+print(getmfopt())
+setmfopt(space=True)
+print(getmfopt())
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+{'check': True, 'silent': False, 'space': True, 'theme': 'default'}
+True
+{'check': True, 'silent': False, 'space': False, 'theme': 'default'}
+{'check': True, 'silent': False, 'space': True, 'theme': 'default'}
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html#examples">the examples of the R help page <code>mfopt</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 58 of 61 recorded R cases; the record lists gaps (see the gap line); no tolerance is recorded.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>getmfopt / setmfopt and option effects</dd>
 <dt>R reference cases</dt><dd>61 (getmfopt / setmfopt); 11 (option effects)</dd>
@@ -40,24 +165,15 @@ def setmfopt(*unnamed, **newopts)
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#util_opt">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.setmfopt(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html"><code>mfopt</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/mfopt.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/setmfopt.html"><code>setmfopt</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>setmfopt</code>)</th><th>Julia (<code>setmfopt</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Measured with gaps</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>getmfopt / setmfopt and option effects</td><td>Utilities: getmfopt, setmfopt, reporter, emmprep</td></tr>
-<tr><th>R reference cases</th><td>61 (getmfopt / setmfopt); 11 (option effects)</td><td>257</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>58 of 61 pass, 3 not run; option effects 11 of 11 (recorded test report (recorded comparison); the project notes (overall summary) quotes &#x27;7 pass, 0 fail (re-run)&#x27; for the utilities suite)</td><td>46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted under the effect-size suite and the univariate-model suite (re-run).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none among the cases run</td><td>reporter to PDF needs pdflatex. emmprep: 34 cases not implemented in Julia.</td></tr>
-</tbody></table>
-<p class="notice"><strong>Numbers: DIFFER.</strong> R reference case count DIFFERS: Python 61, Julia 257. matched count DIFFERS: Python 58, Julia 46. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (rma.glmm and utilities comparison record): | getmfopt / setmfopt | 61 | 58 | 0 | 0 (3 not run) |
-
-The project notes (rma.glmm and utilities comparison record): | option effects | 11 | 11 | 0 | 0 |
-
-The project notes (overall summary): | utilities (getmfopt, setmfopt, reporter, emmprep, read_metadat) | 257 | 7 pass, 0 fail (re-run); 24 reporter, 27 emmprep (suite's own report) | 46 match, 3 last digit, 28 errors, 11 checks, 40 not implemented, 129 other counted under the effect-size suite and the univariate-model suite (re-run) | reporter to PDF needs pdflatex, emmprep 34 not implemented in Julia, 8 in Python |</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/mfopt.html"><code>mfopt</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>setmfopt</code>.</p>
+<p>R help page: <a href="topics/mfopt.html"><code>mfopt</code></a> (translated for Python on this page). Also documented on: <a href="topics/misc-options.html"><code>misc-options</code></a>.</p>
+<p>pkgdown section: <a href="index.html#convenience-functions">Convenience Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

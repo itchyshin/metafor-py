@@ -4,59 +4,113 @@
 
 # `transf_pft`
 
-## Signature
-
-```text
-def transf_pft(xi, ni=None)
+```{raw} html
+<p class="rd-title sig-summary">Transformation Functions</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.transf_pft(xi, ni=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/transf.py#L1136-L1175">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<p class="note">This name has no docstring of its own in <code>metafor</code> for Python at build time.</p>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/transf.html"><code>transf</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>transf.pft</code>.</p>
-<p>Reference topic: <code>transf</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/transf.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#convenience-functions">Convenience Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<p class="note short-ref">All transformation functions share one help page. Its description, usage, details and references are on <a href="topics/transf.html#transf_pft">Transformation functions</a>, where this function has its own entry; this page keeps what is specific to <code>transf_pft</code>: its notes, arguments, example and status.</p>
 ```
 
-## Measured against R
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Freeman-Tukey (double arcsine) transformation for proportions.
+
+Computes :math:`z = \frac{1}{2}\left[\arcsin\sqrt{\frac{x}{n+1}} +
+\arcsin\sqrt{\frac{x+1}{n+1}}\right]`, where :math:`x = \mathrm{xi} \cdot n`
+is the number of events and :math:`n` the sample size (R: ``transf.pft()``).
+
+Parameters
+----------
+xi : array_like or float
+    Values to be transformed (proportions).
+ni : array_like
+    Sample sizes corresponding to ``xi`` (required).
+
+Returns
+-------
+float or numpy.ndarray
+    The transformed values (a float for scalar input, an array otherwise).
+
+See Also
+--------
+transf_ipft
+transf_ipft_hm
+transf_arcsin
+transf_irft
+
+References
+----------
+Freeman, M. F., &amp; Tukey, J. W. (1950). Transformations related to the angular and the square root. *Annals of Mathematical Statistics*, 21(4), 607-611.
+
+Examples
+--------
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; round(mf.transf_pft(0.25, ni=40), 4)
+0.5305</pre></details><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="predict.html"><code>predict</code></a>: predicted values with confidence and prediction intervals, also for chosen moderator values</li><li><a href="escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A numpy array (or a number for scalar input) with the transformed values.</p><h4 class="py-notes-h">Examples</h4><p>Back-transforms the pooled log risk ratio of the BCG data with exp and with the integral transformation transf_exp_int.</p></div>
+```
+
+## Arguments
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded; the record lists gaps (see the gap line). Counts not reconciled: 1121 passes are recorded against 1120 R cases. These numbers are not a match count.</p></div>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="xi" data-r="xi"><td><code>xi</code></td><td><code>xi</code></td><td><code>required</code></td><td>vector of values to be transformed (a number, list or numpy array).</td></tr><tr data-args="ni" data-r="ni"><td><code>ni</code></td><td><code>ni</code></td><td><code>None</code></td><td>vector of sample sizes (for transf_pft and transf_ipft).</td></tr><tr data-args="" data-r="n1i"><td><em>not an argument of transf_pft</em></td><td><code>n1i</code></td><td><code>n/a</code></td><td>vector of sample sizes for the first group.<br><span class="small">Python: taken by <a href="transf_dtorbis.html"><code>transf_dtorbis</code></a> (<code>n1i</code>, default <code>None</code>), <a href="transf_dtorpb.html"><code>transf_dtorpb</code></a> (<code>n1i</code>, default <code>None</code>), <a href="transf_rpbtod.html"><code>transf_rpbtod</code></a> (<code>n1i</code>, default <code>None</code>), <a href="transf_rtod.html"><code>transf_rtod</code></a> (<code>n1i</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="n2i"><td><em>not an argument of transf_pft</em></td><td><code>n2i</code></td><td><code>n/a</code></td><td>vector of sample sizes for the second group.<br><span class="small">Python: taken by <a href="transf_dtorbis.html"><code>transf_dtorbis</code></a> (<code>n2i</code>, default <code>None</code>), <a href="transf_dtorpb.html"><code>transf_dtorpb</code></a> (<code>n2i</code>, default <code>None</code>), <a href="transf_rpbtod.html"><code>transf_rpbtod</code></a> (<code>n2i</code>, default <code>None</code>), <a href="transf_rtod.html"><code>transf_rtod</code></a> (<code>n2i</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="ti"><td><em>not an argument of transf_pft</em></td><td><code>ti</code></td><td><code>n/a</code></td><td>vector of person-times at risk (for transf_irft and transf_iirft).<br><span class="small">Python: taken by <a href="transf_iirft.html"><code>transf_iirft</code></a> (<code>ti</code>, default <code>None</code>), <a href="transf_irft.html"><code>transf_irft</code></a> (<code>ti</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="pc"><td><em>not an argument of transf_pft</em></td><td><code>pc</code></td><td><code>n/a</code></td><td>control group risk (either a single value or a vector).<br><span class="small">Python: taken by <a href="transf_lnortord.html"><code>transf_lnortord</code></a> (<code>pc</code>, default <code>None</code>), <a href="transf_lnortorr.html"><code>transf_lnortorr</code></a> (<code>pc</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="pi"><td><em>not an argument of transf_pft</em></td><td><code>pi</code></td><td><code>n/a</code></td><td>proportion of individuals falling into the first of the two groups that is created by the dichotomization. If not given, 0.5 is used.<br><span class="small">Python: taken by <a href="transf_rpbtorbis.html"><code>transf_rpbtorbis</code></a> (<code>pi</code>, default <code>None</code>), <a href="transf_rtorpb.html"><code>transf_rtorpb</code></a> (<code>pi</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="targs"><td><em>not an argument of transf_pft</em></td><td><code>targs</code></td><td><code>n/a</code></td><td>dict with additional arguments for the transformation function (for example {&quot;tau2&quot;: 0.1, &quot;lower&quot;: -4, &quot;upper&quot;: 4}, or {&quot;ni&quot;: [...]} for transf_ipft_hm). For transf_dtomd a single number (the standard deviation) can be given. See &#x27;Details&#x27;.<br><span class="small">Python: taken by <a href="transf_dtomd.html"><code>transf_dtomd</code></a> (<code>targs</code>, default <code>None</code>), <a href="transf_ipft_hm.html"><code>transf_ipft_hm</code></a> (<code>targs</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table>
+```
+
+## Examples
+
+```{raw} html
+<p class="small own-example">A short example that calls <code>transf_pft</code>, written for this site (it is not part of R's help page).</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+import numpy as np
+from metafor import transf_pft
+
+# Freeman-Tukey double arcsine transformation of proportions; it needs the sample sizes
+p = np.array([0.1, 0.4, 0.75])           # proportions
+n = np.array([20, 40, 80])               # sample sizes
+print(transf_pft(p, ni=n))
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+[0.35066229 0.68717649 1.04366956]
+```
+
+## Compared with R
+
+```{raw} html
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>helpers, conv, fmt, transf</dd>
-<dt>R reference cases</dt><dd>1120</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>Recorded in the report (not a match count): 1121 (helpers suite: 1121 / 0 fail) (re-run when the comparison was recorded)</dd>
-<dt>Unmatched, measured gap</dt><dd>conv.fivenum needs absent packages, not verified.</dd>
-<dt>Source</dt><dd><code>project notes (overall summary of the recorded R comparison)</code></dd>
+<dt>Group</dt><dd>the 58 transf_* functions</dd>
+<dt>R reference cases</dt><dd>849</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>849 of the 849 R cases matched, 0 did not; 135 of the 849 are R errors, which Python also raised with the same text in 135; largest relative gap among passing value cases 8.5e-13 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="notice"><strong>Counts not reconciled: 1121 passes are recorded against 1120 R cases. These numbers are not a match count.</strong></p>
-<p class="note">The group is reported as a whole; the reports do not give a per-function breakdown. The pass count (1121) is one above the R case count (1120) and the reports do not explain this.</p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#helpers">this group on the Verification page</a>.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#helpers_transf">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.transf_pft(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/transf.html"><code>transf</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/transf.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/transf_pft.html"><code>transf_pft</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>transf_pft</code>)</th><th>Julia (<code>transf_pft</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>helpers, conv, fmt, transf</td><td>transf, conv, fmt, replmiss, dfround</td></tr>
-<tr><th>R reference cases</th><td>1120</td><td>1120 (R reference cases, the coverage record)</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>Recorded in the report (not a match count): 1121 (helpers suite: 1121 / 0 fail) (re-run when the comparison was recorded)</td><td>&#x27;all&#x27; according to the recorded test report (the project notes (overall summary)). The project team re-ran only 2 aggregate checks and did not re-read the itemised table (the project notes).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>conv.fivenum needs absent packages, not verified.</td><td></td></tr>
-</tbody></table>
-<p class="notice"><strong>Numbers: NOT COMPARABLE.</strong> R reference case count: 1120 on both. matched count: not comparable by number (Python 1121, Julia None); read both texts. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (overall summary): | helpers, conv, fmt, transf | 1120 | 1121 (re-run) | all (suite's own report) | conv.fivenum needs absent packages, not verified |
-
-The project notes (overall summary): | helpers | 1121 / 0 | 2 aggregate checks (itemised table not re-read) |</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/transf.html"><code>transf</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/transf.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>transf.pft</code>.</p>
+<p>R help page: <a href="topics/transf.html"><code>transf</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#convenience-functions">Convenience Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

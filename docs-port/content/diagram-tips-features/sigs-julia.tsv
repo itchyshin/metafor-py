@@ -1,0 +1,155 @@
+addpoly	x		true
+baujat	x	add,cex,correct,draw,drop00,file,grid,slab,symbol,tables,to,xlab,xlim,ylab,ylim	false
+bldiag			false
+blsplit			false
+blup	args,x	digits,level,na_action,targs,transf	true
+cmicalc	mi	correct	false
+contrmat	data	append,check,grp1,grp2,last,minlen,shorten	true
+conv.2x2		append,correct,data,drop01,include,n1i,n2i,ni,npv,ori,ppv,replace,ri,sens,spec,var_names,x2i	true
+conv.delta		append,data,include,ni,replace,transf,var_names,vi,vi_expr,yi	true
+conv.fivenum		append,data,dist,include,max,median,method,min,n,q1,q3,replace,test,transf,var_names	true
+conv.wald		append,check,ci_lb,ci_ub,data,include,level,n,out,pval,replace,transf,var_names,zval	true
+cumul			false
+deltamethod	vcov,x	H0,digits,fun,level,order	true
+dfround	x	digits,drop0	false
+emmprep	args,x	data,df,sigma,tran,verbose	true
+escalc	measure	add,add_measure,addvi,addyi,append,correct,cutoff,data,digits,drop00,flip,include,onlyo1,replace,sei,slab,subset,to,var_names,vi,vtype,yi	true
+fitstats	others,x	REML,names	false
+fmtp	p	add0,digits,equal,names,pname,quote_,sep	false
+fmtp2	p	add0,cutoff,names,pname,quote_,sep	false
+fmtt	tname,val	call,df,df1,df2,digits,flag,format,pname,pval,quote_,sep	true
+fmtx	x	digits,flag,names,quote_	true
+forest	vi,x	addfit,addpred,alim,annosym,annotate,at,at_lab,atransf,border,cex,cex_axis,cex_lab,col,colci,colout,colshade,decreasing,digits,draw,efac,file,header,ilab,ilab_lab,ilab_pos,ilab_xpos,level,lty,mlab,olim,order,pch,plim,predstyle,predtype,psize,refline,rowadj,rows,shade,showweights,slab,steps,targs,textpos,top,transf,width,xlab,xlim,ylim	true
+fsn	args,vi,x	alpha,exact,interval,maxint,maxiter,method,mumiss,pool,sei,target,tau2,test,tol,type,vi,weighted	true
+funnel	vi,x	addtau2,at,atransf,bg,ci_res,digits,draw,file,label,legend,level,level2,lty,offset,pch,pch_fill,refline,refline2,shade,slab,steps,targs,type,xlab,xlim,yaxis,ylab,ylim	true
+getmfopt	name	default	true
+gosh	x	cl,ncpus,parallel,progbar,subsets	true
+hc	object	control,targs,transf	false
+hettest	vi,x	boot,control,method,method_given,model,mom,progbar,seed,sei,test,vi	true
+labbe	x	add,addvi,addyi,bg,ci,col,draw,file,flip,grid,legend,lim,llim,lty,pch,pi,plim,psize,slab,tables,targs,to,transf,xlab,xlim,ylab,ylim	false
+leave1out	x	digits,na_action,targs,transf	false
+llplot	measure	addvi,addyi,ai,bi,ci,col,di,draw,drop00,file,level,lty,lwd,n1i,n2i,onlyo1,refline,scale,sei,subset,vi,xlab,xlim,xvals,yi,ylab,ylim	false
+matreg	x,y	R,V,cov,level,means,n,nearpd,ztor	true
+pairmat	x	btt,btt2,fixed	true
+permutest	args,x	btt,control,digits,exact,fixed,iter,permci,progbar,rng,seed,tol	true
+radial	x	arc_res,aty,atz,back,bg,center,cex,cex_axis,cex_lab,col,digits,draw,file,level,par_cex,pch,rec,slab,steps,targs,transf,xlab,xlim,zlab,zlim	false
+ranef	args,x	digits,level,na_action,targs,transf	true
+ranktest	vi,x	exact,sei,vi	true
+rcalc			false
+regplot	x	at,at_lab,atransf,bg,ci,col,digits,draw,file,grid,label,labsize,lcol,legend,level,lty,lwd,mod,offset,olim,pch,pi,plim,pred,predlim,psize,refline,shade,slab,targs,transf,xlab,xlim,xvals,ylab,ylim	false
+regtest	args,vi,x	level,method,model,ni,predictor,sei,test,vi	true
+replmiss	x,y	data	true
+reporter	x	digits,dir,filename,footnotes,forest,format,funnel,open,verbose	true
+rma	vi,yi	data,method	true
+rma.glmm			true
+rma.mh		add,ai,bi,ci,correct,data,di,digits,drop00,level,measure,n1i,n2i,slab,subset,t1i,t2i,to,verbose,x1i,x2i	true
+rma.mv	V,yi	W,data,digits,tdist,test	true
+rma.peto		add,ai,bi,ci,data,di,digits,drop00,level,n1i,n2i,slab,subset,to,verbose	true
+rma.uni	vi,yi	data,method	true
+robust	args,cl,x	cluster	true
+se	x	type	true
+selmodel	x	alternative,beta,control,decreasing,defmap,delta,ni,prec,ptable,pval,retopt,scaleprec,skiphes,skiphet,skipintcheck,steps,subset,tau2,type,verbose	true
+setmfopt			true
+tes	vi,x	H0,alpha,alternative,correct,find_lim,progbar,rel_tol,sei,subdivisions,tau2,tau2_lb,tes_alpha,tes_alternative,test,theta,vi	true
+to.long			false
+to.table			false
+to.wide			false
+transf.abt	#unused#,x		false
+transf.ahw	#unused#,x		false
+transf.arcsin	#unused#,x		false
+transf.clestod	#unused#,x		false
+transf.dtobesd	#unused#,x		false
+transf.dtocles	#unused#,x		false
+transf.dtocles.int	xi	targs	false
+transf.dtocliffd	#unused#,x		false
+transf.dtolnor.logis	#unused#,x		false
+transf.dtolnor.norm	#unused#,x		false
+transf.dtomd	xi	targs	false
+transf.dtoovl	#unused#,x		false
+transf.dtorbis	xi	n1i,n2i	false
+transf.dtorpb	xi	n1i,n2i	false
+transf.dtou1	#unused#,x		false
+transf.dtou2	#unused#,x		false
+transf.dtou3	#unused#,x		false
+transf.exp.int	xi	targs	false
+transf.exp.mode	xi	targs	false
+transf.iabt	#unused#,x		false
+transf.iabt.int	xi	targs	false
+transf.iabt.mode	xi	targs	false
+transf.iahw	#unused#,x		false
+transf.iahw.int	xi	targs	false
+transf.iahw.mode	xi	targs	false
+transf.iarcsin	#unused#,x		false
+transf.iarcsin.int	xi	targs	false
+transf.iarcsin.mode	xi	targs	false
+transf.iirft	xi	ti	false
+transf.ilogit	#unused#,x		false
+transf.ilogit.int	xi	targs	false
+transf.ilogit.mode	xi	targs	false
+transf.ipft	xi	ni	false
+transf.ipft.hm	xi	targs	false
+transf.iprobit	#unused#,x		false
+transf.iprobit.int	xi	targs	false
+transf.iprobit.mode	xi	targs	false
+transf.irft	xi	ti	false
+transf.isqrt	#unused#,x		false
+transf.lnortod.logis	#unused#,x		false
+transf.lnortod.norm	#unused#,x		false
+transf.lnortord	xi	pc	false
+transf.lnortorr	xi	pc	false
+transf.lnortortet.digby	#unused#,x		false
+transf.lnortortet.pearson	#unused#,x		false
+transf.logit	#unused#,x		false
+transf.pft	xi	ni	false
+transf.probit	#unused#,x		false
+transf.r2toz	#unused#,x		false
+transf.rpbtod	xi	n1i,n2i	false
+transf.rpbtorbis	xi	pi	false
+transf.rtod	xi	n1i,n2i	false
+transf.rtorpb	xi	pi	false
+transf.rtoz	#unused#,x		false
+transf.ztor	#unused#,x		false
+transf.ztor.int	xi	targs	false
+transf.ztor.mode	xi	targs	false
+transf.ztor2	#unused#,x		false
+trimfill	args,x	estimator,ilim,maxiter,side,verbose	true
+vcalc	cluster_,vi	checkpd,cluster,data,grp1,grp2,nearpd,obs,phi,rho,rvars,sparse,subgroup,time1,time2,type,w1,w2	true
+vec2mat	x	corr,diag,dimnames	false
+vif	x	att,btt,digits,fixed,intercept,progbar,reestimate,seed,sim,table	true
+aggregate			false
+AIC	others,x	REML,correct,k,names	false
+anova	object,object2,x,y	L,X,Z,abbrev,adjust,att,btt,df,digits,fixed,refit,rhs,test	true
+as.data.frame	x		true
+as.matrix	x		false
+BIC	others,x	REML,names	false
+cbind			false
+coef	s,x	type	true
+confint	args,x	alpha,control,digits,fixed,level,parm,random,refit,targs,transf,type,verbose,xlim	true
+cooks.distance	args,x	btt,na_action	true
+deviance	x	REML	false
+df.residual	x		false
+dfbetas	x	na_action	true
+fitted	x	na_action	false
+formula	x	type	false
+hatvalues	args,x	na_action,type	true
+influence	x	btt,digits,measure,na_action	false
+logLik	x	REML	false
+model.matrix	x		true
+nobs	x	all	false
+plot	args,x	draw	true
+predict	newmods,x	addx,addz,adjust,digits,intercept,level,na_action,newmods,newscale,newvi,pi_type,predtype,prob,targs,transf,vcov,verbose	true
+print			false
+head	n,x		false
+tail	n,x		false
+profile	args,x	refit	true
+qqnorm	args,x,y	bass,bg,bonferroni,col,draw,envelope,file,grid,label,level,lty,offset,pch,pos,reps,seed,slab,smooth,type	true
+rbind			false
+residuals	x	na_action,type	true
+rstandard	args,x	digits,na_action,type	true
+rstudent	args,x	digits,na_action	true
+sigma	x	REML	false
+simulate	args,x		true
+summary	x	digits	false
+update	args,formula_,x		true
+vcov	x	na_action,type	false
+weights	x	na_action,type	true

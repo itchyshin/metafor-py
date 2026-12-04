@@ -1,0 +1,4 @@
+nlminb (default) | error | Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1).
+Nelder-Mead | error | Cannot fit ML model. Optimizer (optim) did not achieve convergence (convergence = 1).
+BFGS | error | Cannot fit ML model. Optimizer (optim) did not achieve convergence (convergence = 1).
+L-BFGS-B | error | Cannot fit ML model. Optimizer (optim) did not achieve convergence (convergence = 1).

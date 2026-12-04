@@ -4,60 +4,215 @@
 
 # `bldiag`
 
-## Signature
-
-```text
-def bldiag(*blocks, order=None, order_called=False)
+```{raw} html
+<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1690-L1781">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>Construct a block-diagonal matrix (R: bldiag()).</p><p><code>bldiag(m1, m2, ...)</code> or <code>bldiag([m1, m2, ...])</code>. Scalars/vectors become diagonal matrices, sparse inputs are densified, 0x? / ?x0 matrices are skipped. <code>order</code> permutes rows and columns as in R: <code>out[s, s] &lt;- out</code> with <code>s = order(order)</code>, except when <code>order_called</code> is True (R decides this from the expression <code>order(...)</code>; set it when <code>order</code> is itself the result of <code>order()</code>), in which case <code>s = order</code>. Returns an <code>RArray</code> (class &#x27;vcovmat&#x27; is kept when any input has it).</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/bldiag.html"><code>bldiag</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>bldiag</code>.</p>
-<p>Reference topic: <code>bldiag</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/bldiag.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#convenience-functions">Convenience Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Construct a block-diagonal matrix.
+
+Builds a block-diagonal matrix from individual matrices or a list of
+matrices (R: ``bldiag()``). Off-diagonal blocks are filled with zeros.
+Scalars and vectors become diagonal matrices, sparse inputs are
+converted to dense matrices, and empty (0 x n or n x 0) matrices are
+skipped.
+
+Parameters
+----------
+*blocks : array_like or list of array_like
+    Matrices, either as separate arguments (``bldiag(m1, m2)``) or as a
+    single list (``bldiag([m1, m2])``).
+order : array_like, optional
+    A variable by which the rows and columns of the (square) result are
+    reordered, for example a cluster or time variable of the stacked
+    blocks. The rows and columns are permuted as in R by
+    ``out[s, s] &lt;- out`` with ``s = order(order)``.
+order_called : bool, default False
+    In R the ordering is applied differently when ``order`` is given as
+    the expression ``order(...)``; set this to True to mimic that case.
+
+Returns
+-------
+ndarray
+    The block-diagonal matrix.
+
+See Also
+--------
+blsplit : Split a block-diagonal matrix into its blocks.
+rma_mv : Model fitting function that accepts such a matrix for ``V``.
+
+Examples
+--------
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; b1 = np.array([[1.0, 0.5], [0.5, 1.0]])
+&gt;&gt;&gt; b2 = np.array([[2.0]])
+&gt;&gt;&gt; np.asarray(mf.bldiag(b1, b2)).tolist()
+[[1.0, 0.5, 0.0], [0.5, 1.0, 0.0], [0.0, 0.0, 2.0]]
+&gt;&gt;&gt; np.asarray(mf.bldiag([b1, b2])).shape
+(3, 3)</pre></details><h4 class="py-notes-h">Details</h4><p>Off-diagonal blocks are filled with zeros. A typical use is to combine the variance-covariance matrices of the estimates within studies into the V matrix for rma_mv. The R function was posted to R-help by Berton Gunter (2 Sep 2005), with some further adjustments by Wolfgang Viechtbauer.</p><h4 class="py-notes-h">Value: the Python result</h4><p>A (block diagonal) matrix, as a numpy ndarray.</p><h4 class="py-notes-h">Examples</h4><p>The R examples of this help page, translated line by line.</p></div>
 ```
 
-## Measured against R
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded. Counts not reconciled: 979 passes are recorded against 978 R cases. These numbers are not a match count.</p></div>
+<p>Function to construct a block diagonal matrix from (a list of) matrices.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+bldiag(*blocks, order=None, order_called=False)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="blocks" data-r="..."><td><code>*blocks</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Individual matrices (numpy arrays or nested lists) or a single list of matrices. Scalars and vectors become diagonal matrices, sparse inputs are converted to dense matrices, and empty matrices are skipped.</td></tr><tr data-args="order" data-r="order"><td><code>order</code></td><td><code>order</code></td><td><code>None</code></td><td>Optional variable based on which a square block diagonal matrix should be ordered (rows and columns are permuted as in R by out[s, s] &lt;- out with s = order(order)).</td></tr><tr data-args="order_called" data-r=""><td><code>order_called</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> R applies the ordering differently when order is given as the expression order(...); set this to True to mimic that case.</td></tr></tbody></table>
+```
+
+## Value
+
+```{raw} html
+<p>A (block diagonal) matrix.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Posted to R-help by Berton Gunter (2 Sep 2005) with some further adjustments by Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="rma_mv.html"><code>rma_mv</code></a>: fit multilevel and multivariate models with several random effects</li><li><a href="blsplit.html"><code>blsplit</code></a>: split a block-diagonal matrix into its blocks</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/bldiag.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import bldiag
+
+### copy data into 'dat'
+dat = load_dataset("dat.berkey1998")
+v1i = np.asarray(dat["v1i"], float)
+v2i = np.asarray(dat["v2i"], float)
+
+def split_v(by, numeric):
+    # R: lapply(split(dat[c("v1i","v2i")], by), as.matrix); names are the sorted unique levels
+    by = np.asarray(by, dtype=object)
+    levs = sorted(set(by.tolist()))
+    key = (lambda l: str(int(l))) if numeric else (lambda l: str(l))
+    return {key(l): np.column_stack([v1i[by == l], v2i[by == l]]) for l in levs}
+
+### construct list with the variance-covariance matrices of the effect sizes within the studies
+V = split_v(dat["trial"], True)
+print(V)
+
+### construct block diagonal matrix
+Vb = bldiag(V)
+print(Vb)
+
+### if we split based on 'author', the list elements in V are in a different order than the data
+V = split_v(dat["author"], False)
+print(V)
+
+### can use 'order' argument to reorder the block-diagonal matrix into the correct order
+Vb = bldiag(V, order=np.asarray(dat["author"], dtype=object))
+print(Vb)
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+{'1': array([[0.0075, 0.003 ],
+       [0.003 , 0.0077]]), '2': array([[0.0057, 0.0009],
+       [0.0009, 0.0008]]), '3': array([[0.0021, 0.0007],
+       [0.0007, 0.0014]]), '4': array([[0.0029, 0.0009],
+       [0.0009, 0.0015]]), '5': array([[0.0148, 0.0072],
+       [0.0072, 0.0304]])}
+[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
+ [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.0021 0.0007 0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.0007 0.0014 0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]
+{'Becker et al.': array([[0.0148, 0.0072],
+       [0.0072, 0.0304]]), 'Knowles et al.': array([[0.0021, 0.0007],
+       [0.0007, 0.0014]]), 'Lindhe et al.': array([[0.0057, 0.0009],
+       [0.0009, 0.0008]]), 'Pihlstrom et al.': array([[0.0075, 0.003 ],
+       [0.003 , 0.0077]]), 'Ramfjord et al.': array([[0.0029, 0.0009],
+       [0.0009, 0.0015]])}
+[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
+ [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.0021 0.0007 0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.0007 0.0014 0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/bldiag.html#examples">the examples of the R help page <code>bldiag</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>reshape (to.long, to.wide, to.table, rcalc, bldiag)</dd>
-<dt>R reference cases</dt><dd>978</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>Recorded in the report (not a match count): 979 (re-run) (re-run when the comparison was recorded)</dd>
-<dt>Unmatched, measured gap</dt><dd>none</dd>
-<dt>Source</dt><dd><code>project notes (overall summary of the recorded R comparison)</code></dd>
+<dt>Group</dt><dd>blsplit, bldiag</dd>
+<dt>R reference cases</dt><dd>107</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 107 R cases matched, 0 did not; 8 of the 107 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 1.6e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="notice"><strong>Counts not reconciled: 979 passes are recorded against 978 R cases. These numbers are not a match count.</strong></p>
-<p class="note">The pass count (979) is one above the R case count (978) and the reports do not explain this.</p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#reshape">this group on the Verification page</a>.</p>
+<dl class="ev">
+<dt>Group</dt><dd>bldiag, blsplit, vec2mat</dd>
+<dt>R reference cases</dt><dd>36</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Second record for bldiag and blsplit, from the robust and profile suite; vec2mat is covered here only. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#reshape_blocks">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.bldiag(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/bldiag.html"><code>bldiag</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/bldiag.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/bldiag.html"><code>bldiag</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>bldiag</code>)</th><th>Julia (<code>bldiag</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>reshape (to.long, to.wide, to.table, rcalc, bldiag)</td><td>to.long, to.wide, to.table, rcalc, bldiag, blsplit</td></tr>
-<tr><th>R reference cases</th><td>978</td><td>978 (to.long 389, to.table 364, to.wide 59, rcalc 87, blsplit 32, bldiag 47)</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>Recorded in the report (not a match count): 979 (re-run) (re-run when the comparison was recorded)</td><td>978 pass (own re-run).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none</td><td>none</td></tr>
-</tbody></table>
-<p class="notice"><strong>Numbers: DIFFER.</strong> R reference case count: 978 on both. matched count DIFFERS: Python 979, Julia 978. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (overall summary): | reshape (to.long, to.wide, to.table, rcalc, bldiag) | 978 | 979 (re-run) | 978 (re-run) | none |
-
-The project notes (overall summary): | reshape | 979 / 0 | 978 / 0 |</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/bldiag.html"><code>bldiag</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/bldiag.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>bldiag</code>.</p>
+<p>R help page: <a href="topics/bldiag.html"><code>bldiag</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#convenience-functions">Convenience Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

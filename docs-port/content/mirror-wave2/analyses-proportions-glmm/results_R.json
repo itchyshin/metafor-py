@@ -1,0 +1,586 @@
+{
+  "language": "R",
+  "version": "5.3.4",
+  "rows": [
+    {
+      "s": "Data",
+      "l": "Studies",
+      "v": 14
+    },
+    {
+      "s": "Data",
+      "l": "Patients",
+      "v": 326
+    },
+    {
+      "s": "Data",
+      "l": "Patients improved",
+      "v": 246
+    },
+    {
+      "s": "Data",
+      "l": "Proportion from the summed counts",
+      "v": 0.754601226993865
+    },
+    {
+      "s": "Data",
+      "l": "Studies in which every patient improved",
+      "v": 2
+    },
+    {
+      "s": "Data",
+      "l": "Harmonic mean of the sample sizes",
+      "v": 12.5875427134726
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): estimate",
+      "v": 0.796751999417904
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): standard error",
+      "v": 0.0423373154291041
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): tau^2",
+      "v": 0.0166498415859775
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): I^2",
+      "v": 75.2778919212047
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): proportion",
+      "v": 0.796751999417904
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): CI lower",
+      "v": 0.713772385974748
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): CI upper",
+      "v": 0.87973161286106
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): prediction interval lower",
+      "v": 0.530584200706661
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Raw proportion (PR): prediction interval upper",
+      "v": 1.06291979812915
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): estimate",
+      "v": 1.13890913697784
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): standard error",
+      "v": 0.241477911355262
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): tau^2",
+      "v": 0.364587846483998
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): I^2",
+      "v": 56.5596075704461
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): proportion",
+      "v": 0.757479298945467
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): CI lower",
+      "v": 0.660521964094252
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): CI upper",
+      "v": 0.833716207868904
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): prediction interval lower",
+      "v": 0.466134550039725
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Logit (PLO): prediction interval upper",
+      "v": 0.917850049332564
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): estimate",
+      "v": 1.123628295991
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): standard error",
+      "v": 0.0653463827303307
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): tau^2",
+      "v": 0.0425727807793161
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): I^2",
+      "v": 78.9278537037363
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): proportion",
+      "v": 0.813018344623598
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): CI lower",
+      "v": 0.704020445386318
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): CI upper",
+      "v": 0.901589784084928
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): prediction interval lower",
+      "v": 0.414453622862277
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Arcsine (PAS): prediction interval upper",
+      "v": 0.999472537885606
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): estimate",
+      "v": 1.08467917913411
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): standard error",
+      "v": 0.0544051492608233
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): tau^2",
+      "v": 0.0257610970262594
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): I^2",
+      "v": 69.8868436442946
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): proportion",
+      "v": 0.802899884200186
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): CI lower",
+      "v": 0.702205663153482
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): CI upper",
+      "v": 0.889346759456544
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): prediction interval lower",
+      "v": 0.464630610497985
+    },
+    {
+      "s": "Normal model on four scales",
+      "l": "Freeman-Tukey (PFT): prediction interval upper",
+      "v": 0.998942021266444
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): estimate",
+      "v": 1.13890913697784
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): standard error",
+      "v": 0.241477911355262
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): tau^2",
+      "v": 0.364587846483998
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): I^2",
+      "v": 56.5596075704461
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): proportion",
+      "v": 0.757479298945467
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): CI lower",
+      "v": 0.660521964094252
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): CI upper",
+      "v": 0.833716207868904
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): prediction interval lower",
+      "v": 0.466134550039725
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 where needed (default): prediction interval upper",
+      "v": 0.917850049332564
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: estimate",
+      "v": 1.06939733068678
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: standard error",
+      "v": 0.222012624209216
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: tau^2",
+      "v": 0.30524740189199
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: I^2",
+      "v": 54.1451505806219
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: proportion",
+      "v": 0.744482287894696
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: CI lower",
+      "v": 0.653454907775853
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: CI upper",
+      "v": 0.818249744397444
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: prediction interval lower",
+      "v": 0.475613308537849
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "1/2 in every study: prediction interval upper",
+      "v": 0.903472600879917
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: estimate",
+      "v": 1.07004423129095
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: standard error",
+      "v": 0.237171161492692
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: tau^2",
+      "v": 0.321749680915021
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: I^2",
+      "v": 52.99916499615
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: proportion",
+      "v": 0.744605327304962
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: CI lower",
+      "v": 0.646844463647121
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: CI upper",
+      "v": 0.822720823400405
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: prediction interval lower",
+      "v": 0.466307440423096
+    },
+    {
+      "s": "Correction for the logit",
+      "l": "0.1 where needed: prediction interval upper",
+      "v": 0.906790622579538
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: estimate",
+      "v": 1.11778109667859
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: standard error",
+      "v": 0.228671084537511
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: tau^2",
+      "v": 0.300652069207349
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: I^2",
+      "v": 51.7765399907243
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: proportion",
+      "v": 0.753576900746062
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: CI lower",
+      "v": 0.661412244546414
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: CI upper",
+      "v": 0.827208081586167
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: prediction interval lower",
+      "v": 0.488348795316409
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Normal model, ML: prediction interval upper",
+      "v": 0.907390019399923
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: estimate",
+      "v": 1.37660438897612
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: standard error",
+      "v": 0.288387192776979
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: tau^2",
+      "v": 0.589330901868664
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: I^2",
+      "v": 67.7897368124087
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: proportion",
+      "v": 0.798445096532135
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: CI lower",
+      "v": 0.6924026179417
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: CI upper",
+      "v": 0.874553368664294
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: prediction interval lower",
+      "v": 0.442583570513624
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: prediction interval upper",
+      "v": 0.95184109598272
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: log-likelihood",
+      "v": -21.6607308429504
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: Wald heterogeneity statistic",
+      "v": 25.097908911094
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: Wald heterogeneity p value",
+      "v": 0.0224092755132587
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: likelihood ratio heterogeneity statistic",
+      "v": 42.2323980252337
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model: likelihood ratio heterogeneity p value",
+      "v": 6.00029837577268e-05
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: estimate",
+      "v": 1.37437998707346
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: standard error",
+      "v": 0.283360711743011
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: tau^2",
+      "v": 0.572647072274343
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: I^2",
+      "v": 67.1594904229598
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: proportion",
+      "v": 0.798086884712105
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: CI lower",
+      "v": 0.69402470562997
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: CI upper",
+      "v": 0.873222496296902
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: prediction interval lower",
+      "v": 0.447849471895166
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, Laplace: prediction interval upper",
+      "v": 0.95064602656341
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, no heterogeneity: estimate",
+      "v": 1.12330490125097
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, no heterogeneity: standard error",
+      "v": 0.1287050691349
+    },
+    {
+      "s": "Normal against binomial model",
+      "l": "Binomial model, no heterogeneity: proportion",
+      "v": 0.754601226992473
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PR: estimate from rma(measure = ...)",
+      "v": 0.796751999417904
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PR: tau^2 from rma(measure = ...)",
+      "v": 0.0166498415859775
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PR: estimate from escalc() then rma()",
+      "v": 0.796751999417904
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PLO: estimate from rma(measure = ...)",
+      "v": 1.13890913697784
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PLO: tau^2 from rma(measure = ...)",
+      "v": 0.364587846483998
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PLO: estimate from escalc() then rma()",
+      "v": 1.13890913697784
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PAS: estimate from rma(measure = ...)",
+      "v": 1.123628295991
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PAS: tau^2 from rma(measure = ...)",
+      "v": 0.0425727807793161
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PAS: estimate from escalc() then rma()",
+      "v": 1.123628295991
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PFT: estimate from rma(measure = ...)",
+      "v": 1.08467917913411
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PFT: tau^2 from rma(measure = ...)",
+      "v": 0.0257610970262594
+    },
+    {
+      "s": "One call in place of two steps",
+      "l": "PFT: estimate from escalc() then rma()",
+      "v": 1.08467917913411
+    }
+  ]
+}

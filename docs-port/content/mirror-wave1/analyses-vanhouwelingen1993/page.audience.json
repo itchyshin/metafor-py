@@ -1,0 +1,78 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "metafor for Python, Metafor for Julia.",
+   "span": true,
+   "python": "metafor for Python.",
+   "julia": "Metafor for Julia."
+  },
+  {
+   "match": "across the three languages.",
+   "span": true,
+   "python": "with R.",
+   "julia": "with R."
+  },
+  {
+   "match": "counterpart in Python or Julia and is not part of metafor",
+   "span": true,
+   "python": "counterpart in Python and is not part of metafor",
+   "julia": "counterpart in Julia and is not part of metafor"
+  },
+  {
+   "match": "in all three languages:",
+   "span": true,
+   "python": "in R and Python:",
+   "julia": "in R and Julia:"
+  },
+  {
+   "match": "in both languages. 10 differ",
+   "span": true,
+   "python": "in Python. 10 differ",
+   "julia": "in Julia. 10 differ"
+  },
+  {
+   "match": "listed here with the larger of the two differences (Python against R, Julia against R):",
+   "span": true,
+   "python": "listed here:",
+   "julia": "listed here:"
+  },
+  {
+   "match": "the largest difference is 3.7e-04",
+   "span": true,
+   "python": "keep",
+   "julia": "the largest difference is 2.6e-04"
+  },
+  {
+   "match": "and the three languages differentiate it differently. For the common odds ratio, Julia is closer to R (2e-5) than Python (2e-4).",
+   "span": true,
+   "python": "and Python differentiates it differently from R. For the common odds ratio, Python differs from R by 2e-4.",
+   "julia": "and Julia differentiates it differently from R. For the common odds ratio, Julia differs from R by 2e-5."
+  },
+  {
+   "match": "In Julia, `llplot` did not accept the group sizes",
+   "python": "drop",
+   "julia": "- In Julia, `llplot` did not accept the group sizes (`n1i`, `n2i`) in place of the two non-event cells when this page was written, so the figure script passes the four cells. It accepts both forms now (10 fresh cases agree with R to 2.2e-13)."
+  },
+  {
+   "match": "not part of metafor in any of the three languages.",
+   "span": true,
+   "python": "not part of metafor in R or in Python.",
+   "julia": "not part of metafor in R or in Julia."
+  },
+  {
+   "match": "- In Python and Julia, `rma.glmm` is fitted by the packages' own engine",
+   "span": true,
+   "python": "- In Python, `rma.glmm` is fitted by the package's own engine",
+   "julia": "- In Julia, `rma.glmm` is fitted by the package's own engine"
+  },
+  {
+   "match": "R (shown for reference, not run here):",
+   "python": "R (shown for reference, not run here). There is no R figure on this page: in R, `llplot` with `measure = \"OR\"` needs the BiasedUrn package, which was not installed, so only the R code is shown:",
+   "julia": "R (shown for reference, not run here). There is no R figure on this page: in R, `llplot` with `measure = \"OR\"` needs the BiasedUrn package, which was not installed, so only the R code is shown:",
+   "note": "r-exception",
+   "note_text": "vanhouwelingen1993: no R figure for llplot(measure = \"OR\"); in R it needs the BiasedUrn package, which was not installed.",
+   "reviewed": true
+  }
+ ]
+}

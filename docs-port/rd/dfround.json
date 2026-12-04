@@ -1,0 +1,86 @@
+{
+  "topic": "dfround",
+  "title": "Round Variables in a Data Frame",
+  "r_functions": [
+    "dfround"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "dfround",
+        "r_name": "dfround",
+        "signature": "dfround(x, digits=None, drop0=True)"
+      }
+    ]
+  },
+  "description": "Function to round the numeric variables in a data frame.",
+  "usage": [
+    "dfround(x, digits, drop0=True)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "a data frame (an RDataFrame or a pandas DataFrame; a matrix is also accepted and treated as a data frame).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None (treated as 0)",
+      "description": "either a single integer or a numeric vector of the same length as there are columns in x.",
+      "availability": "available",
+      "note": "R has no default for digits."
+    },
+    {
+      "r_name": "drop0",
+      "native_name": "drop0",
+      "default": "True",
+      "description": "logical (or a vector thereof) to specify whether trailing zeros after the decimal mark should be removed.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "A simple convenience function to round the numeric variables in a data frame, possibly to different numbers of digits. Hence, digits can either be a single integer (which will then be used to round all numeric variables to the specified number of digits) or a numeric vector (of the same length as there are columns in x) to specify the number of digits to which each variable should be rounded.",
+    "Non-numeric variables are skipped. If digits is a vector, some arbitrary value (or None) can be specified for those variables.",
+    "Note: When drop0=False, the numbers are formatted to exactly digits decimals (as R's formatC does), which turns them into character (string) variables."
+  ],
+  "value": {
+    "summary": "Returns the data frame with variables rounded as specified.",
+    "fields": []
+  },
+  "note": "",
+  "references": [],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/dfround.py",
+    "note": "Rounds the coefficient table of a BCG meta-regression (ablat and year) to different numbers of digits per column."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "See also",
+      "see_also": [
+        "fmtx"
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "drop0"
+  ]
+}

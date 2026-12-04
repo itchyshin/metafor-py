@@ -1,0 +1,375 @@
+{
+  "topic": "rma.mh",
+  "title": "Meta-Analysis via the Mantel-Haenszel Method",
+  "r_functions": [
+    "rma.mh"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "rma_mh",
+        "r_name": "rma.mh",
+        "signature": "rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, measure=\"OR\", data=None, slab=None, subset=None, add=0.5, to=\"only0\", drop00=True, correct=True, level=95, verbose=False, digits=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to fit equal-effects models to 2x2 table and person-time data via the Mantel-Haenszel method. See below and the introduction to the package for more details on these models.",
+  "usage": [
+    "rma_mh(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat)",
+    "rma_mh(measure=\"IRR\", x1i=x1, x2i=x2, t1i=t1, t2i=t2)"
+  ],
+  "arguments": [
+    {
+      "r_name": "ai",
+      "native_name": "ai",
+      "default": "None",
+      "description": "vector with the 2x2 table frequencies (upper left cell). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "bi",
+      "native_name": "bi",
+      "default": "None",
+      "description": "vector with the 2x2 table frequencies (upper right cell). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "ci",
+      "native_name": "ci",
+      "default": "None",
+      "description": "vector with the 2x2 table frequencies (lower left cell). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "di",
+      "native_name": "di",
+      "default": "None",
+      "description": "vector with the 2x2 table frequencies (lower right cell). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "n1i",
+      "native_name": "n1i",
+      "default": "None",
+      "description": "vector with the group sizes or row totals (first group). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "n2i",
+      "native_name": "n2i",
+      "default": "None",
+      "description": "vector with the group sizes or row totals (second group). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "x1i",
+      "native_name": "x1i",
+      "default": "None",
+      "description": "vector with the number of events (first group). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "x2i",
+      "native_name": "x2i",
+      "default": "None",
+      "description": "vector with the number of events (second group). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "t1i",
+      "native_name": "t1i",
+      "default": "None",
+      "description": "vector with the total person-times (first group). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "t2i",
+      "native_name": "t2i",
+      "default": "None",
+      "description": "vector with the total person-times (second group). See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": "A column name (string) when data is given, or a list or numpy array."
+    },
+    {
+      "r_name": "measure",
+      "native_name": "measure",
+      "default": "\"OR\"",
+      "description": "character string to specify the effect size measure to use for the meta-analysis. Possible options are \"RR\" for the (log transformed) risk ratio, \"OR\" for the (log transformed) odds ratio, \"RD\" for the risk difference, \"IRR\" for the (log transformed) incidence rate ratio, or \"IRD\" for the incidence rate difference.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "optional data frame (pandas DataFrame) containing the data supplied to the function.",
+      "availability": "available",
+      "note": "A pandas DataFrame or a dict of columns."
+    },
+    {
+      "r_name": "slab",
+      "native_name": "slab",
+      "default": "None",
+      "description": "optional vector with labels for the k studies.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": "subset",
+      "default": "None",
+      "description": "optional (logical or numeric) vector to specify the subset of studies that should be used for the analysis.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "add",
+      "native_name": "add",
+      "default": "0.5",
+      "description": "non-negative number to specify the amount to add to zero cells or even counts when calculating the effect size estimates of the individual studies. Can also be a vector of two numbers, where the first number is used in the calculation of the estimates and the second number is used when applying the Mantel-Haenszel method. See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "to",
+      "native_name": "to",
+      "default": "\"only0\"",
+      "description": "character string to specify when the values under add should be added (either \"only0\", \"all\", \"if0all\", or \"none\"). Can also be a vector of two strings, where the first string again applies when calculating the estimates and the second string when applying the Mantel-Haenszel method. See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "drop00",
+      "native_name": "drop00",
+      "default": "True",
+      "description": "logical to specify whether studies with no cases/events (or only cases) in both groups should be dropped when calculating the effect size estimates (the values for such studies are set to missing). Can also be a vector of two logicals, where the first applies to the calculation of the estimates and the second when applying the Mantel-Haenszel method. See below and the documentation of the escalc function for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "correct",
+      "native_name": "correct",
+      "default": "True",
+      "description": "logical to specify whether to apply a continuity correction when computing the Cochran-Mantel-Haenszel test statistic.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "95",
+      "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "verbose",
+      "native_name": "verbose",
+      "default": "False",
+      "description": "logical to specify whether output should be generated on the progress of the model fitting (the default is False).",
+      "availability": "available",
+      "note": "Accepted for compatibility; no progress messages are printed."
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "",
+      "description": "additional arguments.",
+      "availability": "available",
+      "note": "Accepts onlyo1, addyi and addvi (passed to the computation of the individual estimates, as in escalc) and outlist and time (accepted, no effect). Other keywords give a warning and are disregarded."
+    }
+  ],
+  "details": [
+    {
+      "heading": "Specifying the Data",
+      "paragraphs": [
+        "When the effect size measure is either the risk ratio (measure=\"RR\"), odds ratio (measure=\"OR\"), or risk difference (measure=\"RD\"), the studies are assumed to provide data in terms of 2x2 tables of the form: group 1 has ai (outcome 1), bi (outcome 2) and total n1i; group 2 has ci (outcome 1), di (outcome 2) and total n2i.",
+        "Here ai, bi, ci, and di denote the cell frequencies and n1i and n2i the row totals. For example, in a set of randomized clinical trials (RCTs) or cohort studies, group 1 and group 2 may refer to the treatment/exposed and placebo/control/non-exposed group, respectively, with outcome 1 denoting some event of interest (e.g., death) and outcome 2 its complement. In a set of case-control studies, group 1 and group 2 may refer to the group of cases and the group of controls, with outcome 1 denoting, for example, exposure to some risk factor and outcome 2 non-exposure. For these effect size measures, one needs to specify the cell frequencies via the ai, bi, ci, and di arguments (or alternatively, one can use the ai, ci, n1i, and n2i arguments).",
+        "Alternatively, when the effect size measure is the incidence rate ratio (measure=\"IRR\") or the incidence rate difference (measure=\"IRD\"), the studies are assumed to provide data in terms of tables of the form: group 1 has x1i events and person-time t1i; group 2 has x2i events and person-time t2i. Here x1i and x2i denote the number of events in the first and the second group, respectively, and t1i and t2i the corresponding total person-times at risk."
+      ]
+    },
+    {
+      "heading": "Mantel-Haenszel Method",
+      "paragraphs": [
+        "An approach for aggregating data of these types was suggested by Mantel and Haenszel (1959) and later extended by various authors (see references). The Mantel-Haenszel method provides a weighted estimate under an equal-effects model. The method is particularly advantageous when aggregating a large number of studies with small sample sizes (the so-called sparse data or increasing strata case).",
+        "When analyzing odds ratios, the Cochran-Mantel-Haenszel (CMH) test (Cochran, 1954; Mantel & Haenszel, 1959) and Tarone's test for heterogeneity (Tarone, 1985) are also provided (by default, the CMH test statistic is computed with the continuity correction; this can be switched off with correct=False). When analyzing incidence rate ratios, the Mantel-Haenszel (MH) test (Rothman et al., 2008) for person-time data is also provided (again, the correct argument controls whether the continuity correction is applied). When analyzing risk ratios, odds ratios, or incidence rate ratios, the printed results are given both in terms of the log and the raw units (for easier interpretation)."
+      ]
+    },
+    {
+      "heading": "Calculating Effect Size Estimates of the Individual Studies",
+      "paragraphs": [
+        "The Mantel-Haenszel method itself does not require the calculation of the effect size estimates of the individual studies (e.g., the observed log odds ratios of the k studies) and directly makes use of the cell/event counts. Zero cells/events are not a problem (except in extreme cases, such as when one of the two outcomes never occurs in any of the 2x2 tables or when there are no events for one of the two groups in any of the tables). Therefore, it is unnecessary to add some constant to the cell/event counts when there are zero cells/events.",
+        "However, for plotting and various other functions, it is necessary to calculate the effect size estimates for the k studies. Here, zero cells/events can be problematic, so adding a constant value to the cell/event counts ensures that all k values can be calculated. The add and to arguments are used to specify what value should be added to the cell/event counts and under what circumstances when calculating the estimates and when applying the Mantel-Haenszel method. Similarly, the drop00 argument is used to specify how studies with no cases/events (or only cases) in both groups should be handled. The documentation of the escalc function explains how the add, to, and drop00 arguments work. If only a single value for these arguments is specified (as per default), then these values are used when calculating the estimates and no adjustment to the cell/event counts is made when applying the Mantel-Haenszel method. Alternatively, when specifying two values for these arguments, the first value applies when calculating the estimates and the second value when applying the Mantel-Haenszel method.",
+        "Note that drop00 is set to True by default. Therefore, the effect size estimates for studies where ai=ci=0 or bi=di=0 or studies where x1i=x2i=0 are set to missing. When applying the Mantel-Haenszel method, such studies are not explicitly dropped (unless the second value of drop00 argument is also set to True), but this is practically not necessary, as they do not actually influence the results (assuming no adjustment to the cell/event counts are made when applying the Mantel-Haenszel method)."
+      ]
+    }
+  ],
+  "value": {
+    "summary": "An object of class RmaMh (R class c(\"rma.mh\",\"rma\")). Attribute names follow R with '.' replaced by '_' (res[\"ci.lb\"] also works).",
+    "fields": [
+      {
+        "r_name": "beta",
+        "native_name": "beta",
+        "description": "aggregated log risk ratio, log odds ratio, risk difference, log rate ratio, or rate difference."
+      },
+      {
+        "r_name": "se",
+        "native_name": "se",
+        "description": "standard error of the aggregated value."
+      },
+      {
+        "r_name": "zval",
+        "native_name": "zval",
+        "description": "test statistics of the aggregated value."
+      },
+      {
+        "r_name": "pval",
+        "native_name": "pval",
+        "description": "corresponding p-value."
+      },
+      {
+        "r_name": "ci.lb",
+        "native_name": "ci_lb",
+        "description": "lower bound of the confidence interval."
+      },
+      {
+        "r_name": "ci.ub",
+        "native_name": "ci_ub",
+        "description": "upper bound of the confidence interval."
+      },
+      {
+        "r_name": "QE",
+        "native_name": "QE",
+        "description": "test statistic of the test for heterogeneity."
+      },
+      {
+        "r_name": "QEp",
+        "native_name": "QEp",
+        "description": "corresponding p-value."
+      },
+      {
+        "r_name": "MH",
+        "native_name": "MH",
+        "description": "Cochran-Mantel-Haenszel test statistic (measure=\"OR\") or Mantel-Haenszel test statistic (measure=\"IRR\")."
+      },
+      {
+        "r_name": "MHp",
+        "native_name": "MHp",
+        "description": "corresponding p-value."
+      },
+      {
+        "r_name": "TA",
+        "native_name": "TA",
+        "description": "test statistic of Tarone's test for heterogeneity (only when measure=\"OR\")."
+      },
+      {
+        "r_name": "TAp",
+        "native_name": "TAp",
+        "description": "corresponding p-value (only when measure=\"OR\")."
+      },
+      {
+        "r_name": "k",
+        "native_name": "k",
+        "description": "number of studies included in the analysis."
+      },
+      {
+        "r_name": "yi, vi",
+        "native_name": "yi, vi",
+        "description": "the vector of estimates and corresponding sampling variances."
+      },
+      {
+        "r_name": "fit.stats",
+        "native_name": "fit_stats",
+        "description": "the log-likelihood, deviance, AIC, BIC, and AICc values under the unrestricted and restricted likelihood."
+      },
+      {
+        "r_name": "...",
+        "native_name": "...",
+        "description": "some additional elements/values."
+      }
+    ]
+  },
+  "note": "",
+  "references": [
+    "Cochran, W. G. (1954). Some methods for strengthening the common chi^2 tests. Biometrics, 10(4), 417-451. https://doi.org/10.2307/3001616",
+    "Greenland, S., & Robins, J. M. (1985). Estimation of a common effect parameter from sparse follow-up data. Biometrics, 41(1), 55-68. https://doi.org/10.2307/2530643",
+    "Mantel, N., & Haenszel, W. (1959). Statistical aspects of the analysis of data from retrospective studies of disease. Journal of the National Cancer Institute, 22(4), 719-748. https://doi.org/10.1093/jnci/22.4.719",
+    "Nurminen, M. (1981). Asymptotic efficiency of general noniterative estimators of common relative risk. Biometrika, 68(2), 525-530. https://doi.org/10.1093/biomet/68.2.525",
+    "Robins, J., Breslow, N., & Greenland, S. (1986). Estimators of the Mantel-Haenszel variance consistent in both sparse data and large-strata limiting models. Biometrics, 42(2), 311-323. https://doi.org/10.2307/2531052",
+    "Rothman, K. J., Greenland, S., & Lash, T. L. (2008). Modern epidemiology (3rd ed.). Philadelphia: Lippincott Williams & Wilkins.",
+    "Sato, T., Greenland, S., & Robins, J. M. (1989). On the variance estimator for the Mantel-Haenszel risk difference. Biometrics, 45(4), 1323-1324. https://www.jstor.org/stable/2531784",
+    "Tarone, R. E. (1981). On summary estimators of relative risk. Journal of Chronic Diseases, 34(9-10), 463-468. https://doi.org/10.1016/0021-9681(81)90006-0",
+    "Tarone, R. E. (1985). On heterogeneity tests based on efficient scores. Biometrika, 72(1), 91-95. https://doi.org/10.1093/biomet/72.1.91",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_glmm",
+    "rma_peto",
+    "rma_mv"
+  ],
+  "examples": {
+    "file": "examples/rd/rma.mh.py",
+    "note": "Both R examples are translated."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "section:Methods",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {
+    "Methods": [
+      "The fitted model prints in R's format with print(res) (or res.print(digits=...)). If fit statistics should also be given, use res.summary() (or fitstats). The residuals, rstandard, and rstudent functions extract raw and standardized residuals. Leave-one-out diagnostics can be obtained with leave1out. Forest, funnel, radial, L'Abbe, and Baujat plots can be obtained with forest, funnel, radial, labbe, and baujat. The qqnorm function provides normal QQ plots of the standardized residuals. One can also call plot_rma on the fitted model object to obtain various plots at once. A cumulative meta-analysis (i.e., adding one observation at a time) can be obtained with cumul. Other extractor functions include coef, vcov, se, logLik, deviance, AIC, and BIC."
+    ]
+  },
+  "python_notes": [],
+  "rd_arguments": [
+    "ai",
+    "bi",
+    "ci",
+    "di",
+    "n1i",
+    "n2i",
+    "x1i",
+    "x2i",
+    "t1i",
+    "t2i",
+    "measure",
+    "data",
+    "slab",
+    "subset",
+    "add",
+    "to",
+    "drop00",
+    "correct",
+    "level",
+    "verbose",
+    "digits",
+    "..."
+  ]
+}

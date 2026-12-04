@@ -1,0 +1,20 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "These snippets run on their own once the package is installed (the metadat companion package supplies `dat.normand1999`). The scripts that produced the saved results",
+   "python": "These snippets run on their own once the package is installed (the metadat companion package supplies `dat.normand1999`). The scripts that produced the saved results\n(`tips-assembling-data-smd.R`, `tips-assembling-data-smd.py`) run these snippets, write the numbers to a results file and draw the figure. Python indexes from 0, so studies 2, 5 and 7 sit at positions 1, 4, 6 in Python.\nBoth R and Python print a warning that some standardized differences are unusually large; this comes from one study in the original data and is not caused by the re-expressing.",
+   "julia": "These snippets run on their own once the package is installed (the metadat companion package supplies `dat.normand1999`). The scripts that produced the saved results\n(`tips-assembling-data-smd.R`, `tips-assembling-data-smd.jl`) run these snippets, write the numbers to a results file and draw the figure. Julia indexes from 1, so studies 2, 5 and 7 sit at positions 2, 5, 7 in Julia.\nBoth R and Julia print a warning that some standardized differences are unusually large; this comes from one study in the original data and is not caused by the re-expressing."
+  },
+  {
+   "match": "The three forest plots show the assembled standardized mean differences, each drawn by that package's own `forest` function (code below).",
+   "python": "The two forest plots show the assembled standardized mean differences, each drawn by that package's own `forest` function (code below).",
+   "julia": "The two forest plots show the assembled standardized mean differences, each drawn by that package's own `forest` function (code below)."
+  },
+  {
+   "match": "- **Not yet available.** None for this page: `escalc` with `measure = \"SMD\"` and `rma` work in all three languages.",
+   "python": "- **Not yet available.** None for this page: `escalc` with `measure = \"SMD\"` and `rma` work in R and Python.",
+   "julia": "- **Not yet available.** None for this page: `escalc` with `measure = \"SMD\"` and `rma` work in R and Julia."
+  }
+ ]
+}

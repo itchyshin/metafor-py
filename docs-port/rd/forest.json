@@ -1,0 +1,93 @@
+{
+  "topic": "forest",
+  "title": "Forest Plots",
+  "r_functions": [
+    "forest"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "forest",
+        "r_name": "forest / forest.rma",
+        "signature": "forest(x, annotate=True, addfit=True, addpred=False, predstyle=\"line\", showweights=False, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=None, refline=0, digits=2, width=None, xlab=None, slab=None, mlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None, order=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=None, plim=(0.5, 1.5), colout=\"black\", colci=None, col=None, border=None, shade=None, colshade=None, lty=None, cex=None, cex_lab=None, cex_axis=None, ax=None, draw=True, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to create forest plots.",
+  "usage": [
+    "forest(res)",
+    "forest(res, draw=False)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "A fitted model from rma_uni, rma_mh or rma_peto, a vector of estimates, or the result of cumul. See Details.",
+      "availability": "available",
+      "note": "forest dispatches on x as R does: a fitted model goes to the forest.rma method, the result of cumul() to forest.cumul.rma, and a vector of estimates (with vi or sei) to forest.default. A location-scale model raises R's error (\"Method not available for objects of class \\\"rma.ls\\\"\")."
+    },
+    {
+      "r_name": "...",
+      "native_name": "the other keyword arguments",
+      "default": null,
+      "description": "Other arguments, passed on to the specific method; see forest.rma.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "Currently, methods exist for three types of situations.",
+    "In the first case, object `x` is a fitted model object coming from the `rma_uni`, `rma_mh`, or `rma_peto` functions. The corresponding method is then `forest.rma`.",
+    "Alternatively, object `x` can be a vector with estimates. The corresponding method is then `forest.default`.",
+    "Finally, object `x` can be an object coming from the `cumul` function. The corresponding method is then `forest.cumul.rma`."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Lewis, S., & Clarke, M. (2001). Forest plots: Trying to see the wood and the trees. British Medical Journal, 322(7300), 1479-1480. https://doi.org/10.1136/bmj.322.7300.1479",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "forest.rma",
+    "forest.default",
+    "forest.cumul.rma"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "forest returns the plot data (a dict, like R's invisible list) with .fig and .ax added when a figure is drawn; draw=False only computes the layout, and drawing needs matplotlib. See forest.rma.",
+        "fields": []
+      }
+    },
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "This help page has no examples of its own; see the example files examples/rd/forest.rma.py, examples/rd/forest.default.py and examples/rd/forest.cumul.rma.py."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "..."
+  ]
+}

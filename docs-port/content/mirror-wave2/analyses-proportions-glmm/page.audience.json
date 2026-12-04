@@ -1,0 +1,87 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "package, `metadat` for Python and `Metadat.jl` for Julia)",
+   "python": "package and `metadat` for Python)",
+   "julia": "package and `Metadat.jl` for Julia)",
+   "span": true
+  },
+  {
+   "match": "Versions: R metafor 5.3-4, metafor for Python, Metafor for Julia. In R, `rma.glmm` hands the model to the lme4 package;",
+   "python": "Versions: R metafor 5.3-4, metafor for Python. In R, `rma.glmm` hands the model to the lme4 package;\nthe Python package has its own fitting engine.",
+   "julia": "Versions: R metafor 5.3-4, Metafor for Julia. In R, `rma.glmm` hands the model to the lme4 package;\nthe Julia package has its own fitting engine."
+  },
+  {
+   "match": "7. Compare the numbers across the three languages.",
+   "python": "7. Compare the numbers with R.",
+   "julia": "7. Compare the numbers with R."
+  },
+  {
+   "match": "The R snippet keeps one data frame per scale",
+   "python": "The R snippet keeps one data frame per scale, as `escalc` returns the data with `yi` and `vi` added. The Python snippet\nholds the four results in a dictionary built by a comprehension and unpacks the four fits from a generator; the counts\ntravel as keyword arguments (`**counts`).",
+   "julia": "The R snippet keeps one data frame per scale, as `escalc` returns the data with `yi` and `vi` added. The Julia snippet\nholds the four results in a `Dict`; the counts travel as keyword arguments by splatting a named tuple (`counts...`)."
+  },
+  {
+   "match": "The three figures are drawn with the plotting tools of each language",
+   "python": "The two figures are drawn with base graphics (R) and matplotlib (Python) from the numbers that `predict` returns.",
+   "julia": "The figures are drawn with base graphics (R) and CairoMakie (Julia) from the numbers that `predict` returns."
+  },
+  {
+   "match": "For `\"PR\"` and `\"PLO\"` the three languages agree.",
+   "python": "For `\"PR\"` and `\"PLO\"` Python agrees with R. For `\"PAS\"` and `\"PFT\"` the Python one-step call gives a different value; see \"Compared with R\".",
+   "julia": "For all four measures the Julia one-step call agrees with R and with the two-step route."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 116 quantities.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 116 quantities. 112 of them agree with R to within 1e-6. 4 differ by more than 1e-6; the largest difference is 2.9e-02. The quantities that differ:",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 116 quantities. All 116 agree with R to within 1e-6; the largest difference is 1.4e-07."
+  },
+  {
+   "match": "| Section | Quantity | Python minus R | Julia minus R |",
+   "python": "| Section | Quantity | Python minus R |\n|---|---|---|\n| One call in place of two steps | PAS: estimate from rma(measure = ...) | -2.9e-02 |\n| One call in place of two steps | PAS: tau^2 from rma(measure = ...) | -1.8e-02 |\n| One call in place of two steps | PFT: estimate from rma(measure = ...) | -1.6e-02 |\n| One call in place of two steps | PFT: tau^2 from rma(measure = ...) | -7.4e-03 |",
+   "julia": "drop"
+  },
+  {
+   "match": "What lies behind this:",
+   "python": "What lies behind this:",
+   "julia": "What lies behind this:"
+  },
+  {
+   "match": "- **Everything that the page uses agrees.**",
+   "python": "- **Everything that the page uses agrees.** The two-step fits on all four scales, the three corrections, the back-transformations and the binomial model with its two variations agree with R to 1e-6 or better in Python. For `rma.glmm` this is not a given, since Python does not call lme4; for this model (one arm, logit link) it reaches the same optimum.",
+   "julia": "- **Everything that the page uses agrees.** The one-step and two-step fits on all four scales, the three corrections, the back-transformations and the binomial model with its two variations agree with R to 1e-6 or better in Julia. For `rma.glmm` this is not a given, since Julia does not call lme4; for this model (one arm, logit link) it reaches the same optimum."
+  },
+  {
+   "match": "- **The four rows that differ are one defect in the Python package.**",
+   "python": "- **The four rows that differ are one defect in the Python package.** In R, the correction `add = 1/2` is used for the logit but not for the arcsine and Freeman-Tukey measures, which are defined at 0% and 100%. The Python `rma(measure=\"PAS\", ...)` and `rma(measure=\"PFT\", ...)` calls apply the correction all the same, in the two studies in which every patient improved, and so pool slightly different effect sizes (`check_onestep.py` shows which rows change). The Python `escalc` function does not do this and matches R, which is why the snippet above computes the effect sizes with `escalc` first. Passing `add=0` to the one-step call also gives the R value.",
+   "julia": "drop"
+  },
+  {
+   "match": "Each point below was tried in the three languages for this page.",
+   "python": "Each point below was tried in Python and R for this page.",
+   "julia": "Each point below was tried in Julia and R for this page."
+  },
+  {
+   "match": "- **Python, `rma` called with counts for `\"PAS\"` or `\"PFT\"`.**",
+   "python": "- **`rma` called with counts for `\"PAS\"` or `\"PFT\"`.** The call runs but applies the 1/2 correction where R does not (see above). Use `escalc` and then `rma`, or pass `add=0`. R is not affected.",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Julia, `nrow` with DataFrames.**",
+   "python": "drop",
+   "julia": "- **`nrow` with DataFrames.** Metafor and DataFrames both export a function called `nrow`. With both packages loaded, a bare `nrow(dat)` stops with an error about an ambiguous name. Write `size(dat, 1)` or `DataFrames.nrow(dat)`. This does not affect any fit."
+  },
+  {
+   "match": "- **Python and Julia, the engine behind `rma.glmm`.**",
+   "python": "- **The engine behind `rma.glmm`.** lme4 is not used; the Python package has its own fitting code. For the model on this page the results equal those of R to 1e-6 or better, including the Laplace variant. Models with two arms can differ more; see the page on rare events.",
+   "julia": "- **The engine behind `rma.glmm`.** lme4 is not used; the Julia package has its own fitting code. For the model on this page the results equal those of R to 1e-6 or better, including the Laplace variant. Models with two arms can differ more; see the page on rare events."
+  },
+  {
+   "match": "`method = \"EE\"`) runs in all three languages.",
+   "python": "`method = \"EE\"`) runs in R and in Python.",
+   "julia": "`method = \"EE\"`) runs in R and in Julia.",
+   "span": true
+  }
+ ]
+}

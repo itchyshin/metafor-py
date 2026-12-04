@@ -1,0 +1,84 @@
+{
+  "topic": "bldiag",
+  "title": "Construct Block Diagonal Matrix",
+  "r_functions": [
+    "bldiag"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "bldiag",
+        "r_name": "bldiag",
+        "signature": "bldiag(*blocks, order=None, order_called=False)"
+      }
+    ]
+  },
+  "description": "Function to construct a block diagonal matrix from (a list of) matrices.",
+  "usage": [
+    "bldiag(*blocks, order=None, order_called=False)"
+  ],
+  "arguments": [
+    {
+      "r_name": "...",
+      "native_name": "*blocks",
+      "default": null,
+      "description": "Individual matrices (numpy arrays or nested lists) or a single list of matrices. Scalars and vectors become diagonal matrices, sparse inputs are converted to dense matrices, and empty matrices are skipped.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "order",
+      "native_name": "order",
+      "default": "None",
+      "description": "Optional variable based on which a square block diagonal matrix should be ordered (rows and columns are permuted as in R by out[s, s] <- out with s = order(order)).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "",
+      "native_name": "order_called",
+      "default": "False",
+      "description": "Native argument: R applies the ordering differently when order is given as the expression order(...); set this to True to mimic that case.",
+      "availability": "available",
+      "note": "Python only."
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "A (block diagonal) matrix, as a numpy ndarray.",
+    "fields": []
+  },
+  "note": null,
+  "references": [],
+  "see_also": [
+    "rma_mv",
+    "blsplit"
+  ],
+  "examples": {
+    "file": "examples/rd/bldiag.py",
+    "note": "The R examples of this help page, translated line by line."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Details",
+      "paragraphs": [
+        "Off-diagonal blocks are filled with zeros. A typical use is to combine the variance-covariance matrices of the estimates within studies into the V matrix for rma_mv. The R function was posted to R-help by Berton Gunter (2 Sep 2005), with some further adjustments by Wolfgang Viechtbauer."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "...",
+    "order"
+  ]
+}

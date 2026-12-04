@@ -1,0 +1,1620 @@
+{
+ "renames": {
+  "var.names": {
+   "python": "var_names",
+   "julia": "var_names",
+   "functions": [
+    "conv.2x2",
+    "conv.delta",
+    "conv.fivenum",
+    "conv.wald",
+    "escalc",
+    "to.long",
+    "to.wide"
+   ],
+   "seen_in_python": [
+    "conv.2x2",
+    "conv.delta",
+    "conv.fivenum",
+    "conv.wald",
+    "escalc",
+    "to.long",
+    "to.wide"
+   ],
+   "seen_in_julia": [
+    "conv.2x2",
+    "conv.delta",
+    "conv.fivenum",
+    "conv.wald",
+    "escalc"
+   ]
+  },
+  "cex.axis": {
+   "python": "cex_axis",
+   "julia": "cex_axis",
+   "functions": [
+    "forest",
+    "radial"
+   ],
+   "seen_in_python": [
+    "radial"
+   ],
+   "seen_in_julia": [
+    "forest",
+    "radial"
+   ]
+  },
+  "cex.lab": {
+   "python": "cex_lab",
+   "julia": "cex_lab",
+   "functions": [
+    "forest",
+    "radial"
+   ],
+   "seen_in_python": [
+    "radial"
+   ],
+   "seen_in_julia": [
+    "forest",
+    "radial"
+   ]
+  },
+  "add.measure": {
+   "python": "add_measure",
+   "julia": "add_measure",
+   "functions": [
+    "escalc"
+   ],
+   "seen_in_python": [
+    "escalc"
+   ],
+   "seen_in_julia": [
+    "escalc"
+   ]
+  },
+  "arc.res": {
+   "python": "arc_res",
+   "julia": "arc_res",
+   "functions": [
+    "radial"
+   ],
+   "seen_in_python": [
+    "radial"
+   ],
+   "seen_in_julia": [
+    "radial"
+   ]
+  },
+  "ci.lb": {
+   "python": "ci_lb",
+   "julia": "ci_lb",
+   "functions": [
+    "conv.wald"
+   ],
+   "seen_in_python": [
+    "conv.wald"
+   ],
+   "seen_in_julia": [
+    "conv.wald"
+   ]
+  },
+  "ci.ub": {
+   "python": "ci_ub",
+   "julia": "ci_ub",
+   "functions": [
+    "conv.wald"
+   ],
+   "seen_in_python": [
+    "conv.wald"
+   ],
+   "seen_in_julia": [
+    "conv.wald"
+   ]
+  },
+  "ilab.lab": {
+   "python": "ilab_lab",
+   "julia": "ilab_lab",
+   "functions": [
+    "forest"
+   ],
+   "seen_in_python": [],
+   "seen_in_julia": [
+    "forest"
+   ]
+  },
+  "ilab.pos": {
+   "python": "ilab_pos",
+   "julia": "ilab_pos",
+   "functions": [
+    "forest"
+   ],
+   "seen_in_python": [],
+   "seen_in_julia": [
+    "forest"
+   ]
+  },
+  "ilab.xpos": {
+   "python": "ilab_xpos",
+   "julia": "ilab_xpos",
+   "functions": [
+    "forest"
+   ],
+   "seen_in_python": [],
+   "seen_in_julia": [
+    "forest"
+   ]
+  },
+  "pch.fill": {
+   "python": "pch_fill",
+   "julia": "pch_fill",
+   "functions": [
+    "funnel"
+   ],
+   "seen_in_python": [],
+   "seen_in_julia": [
+    "funnel"
+   ]
+  },
+  "ret.fit": {
+   "python": "ret_fit",
+   "julia": "ret_fit",
+   "functions": [
+    "regtest"
+   ],
+   "seen_in_python": [
+    "regtest"
+   ],
+   "seen_in_julia": []
+  },
+  "tes.alpha": {
+   "python": "tes_alpha",
+   "julia": "tes_alpha",
+   "functions": [
+    "tes"
+   ],
+   "seen_in_python": [
+    "tes"
+   ],
+   "seen_in_julia": [
+    "tes"
+   ]
+  },
+  "tes.alternative": {
+   "python": "tes_alternative",
+   "julia": "tes_alternative",
+   "functions": [
+    "tes"
+   ],
+   "seen_in_python": [
+    "tes"
+   ],
+   "seen_in_julia": [
+    "tes"
+   ]
+  }
+ },
+ "conventions": [
+  [
+   "TRUE / FALSE / NULL / NA",
+   "`True` / `False` / `None` / `NaN` or `None`",
+   "`true` / `false` / `nothing` / `NaN` or `missing`"
+  ],
+  [
+   "`rma(yi, vi, data = dat)`: bare column names",
+   "column names as strings: `rma(\"yi\", \"vi\", data=dat)`, or arrays",
+   "column names as symbols: `rma(:yi, :vi, data=dat)`, or vectors"
+  ],
+  [
+   "`mods = ~ ablat + factor(alloc)`",
+   "`mods=\"~ ablat + factor(alloc)\"` (a string)",
+   "`mods=\"~ ablat + factor(alloc)\"` (a string)"
+  ],
+  [
+   "`c(1, 2, 3)`",
+   "`[1, 2, 3]` or a NumPy array",
+   "`[1, 2, 3]`"
+  ],
+  [
+   "`subset = 1:5` or `c(2, 4)`",
+   "`subset=[1, 2, 3, 4, 5]` (positions start at 1, as in R)",
+   "`subset=1:5` (positions start at 1)"
+  ],
+  [
+   "`control = list(optimizer = \"nlminb\")`",
+   "`control=dict(optimizer=\"nlminb\")`",
+   "`control=(optimizer=\"nlminb\",)` (a named tuple) or a `Dict`"
+  ],
+  [
+   "`res$beta`, `res$tau2`",
+   "`res.beta`, `res.tau2`",
+   "`res.beta`, `res.tau2`"
+  ],
+  [
+   "`x$yi` on a data frame",
+   "`dat[\"yi\"]` (pandas data frame)",
+   "`dat.yi` or `dat[:, :yi]` (DataFrames.jl)"
+  ],
+  [
+   "`transf = exp`",
+   "`transf=numpy.exp`",
+   "`transf=exp`"
+  ],
+  [
+   "`rma.uni(...)`, `transf.ilogit(x)`",
+   "`rma_uni(...)`, `transf_ilogit(x)`",
+   "`rma_uni(...)`, `transf_ilogit(x)`"
+  ]
+ ],
+ "missing_python": {
+  "addpoly": [
+   "vi",
+   "sei",
+   "ci.lb",
+   "ci.ub",
+   "pi.lb",
+   "pi.ub",
+   "rows",
+   "level",
+   "annotate",
+   "predstyle",
+   "predlim",
+   "digits",
+   "width",
+   "mlab",
+   "transf",
+   "atransf",
+   "targs",
+   "efac",
+   "col",
+   "border",
+   "lty",
+   "fonts",
+   "cex",
+   "constarea",
+   "addpred",
+   "row"
+  ],
+  "baujat": [
+   "progbar"
+  ],
+  "bldiag": [],
+  "blsplit": [],
+  "blup": [
+   "digits"
+  ],
+  "cmicalc": [],
+  "contrmat": [],
+  "conv.2x2": [],
+  "conv.delta": [],
+  "conv.fivenum": [],
+  "conv.wald": [],
+  "cumul": [
+   "progbar"
+  ],
+  "deltamethod": [],
+  "dfround": [],
+  "emmprep": [],
+  "escalc": [],
+  "fitstats": [
+   "object"
+  ],
+  "fmtp": [],
+  "fmtp2": [],
+  "fmtt": [],
+  "fmtx": [],
+  "forest": [
+   "annotate",
+   "header",
+   "xlim",
+   "alim",
+   "olim",
+   "ylim",
+   "at",
+   "steps",
+   "refline",
+   "digits",
+   "width",
+   "xlab",
+   "ilab",
+   "ilab.lab",
+   "ilab.xpos",
+   "ilab.pos",
+   "transf",
+   "atransf",
+   "targs",
+   "rows",
+   "efac",
+   "pch",
+   "psize",
+   "col",
+   "colci",
+   "shade",
+   "colshade",
+   "lty",
+   "fonts",
+   "cex",
+   "cex.lab",
+   "cex.axis",
+   "vi",
+   "sei",
+   "ci.lb",
+   "ci.ub",
+   "showweights",
+   "level",
+   "slab",
+   "order",
+   "subset",
+   "plim",
+   "addfit",
+   "addpred",
+   "predstyle",
+   "preddist",
+   "predlim",
+   "mlab",
+   "colout",
+   "border"
+  ],
+  "fsn": [
+   "subset"
+  ],
+  "funnel": [
+   "vi",
+   "sei",
+   "ni",
+   "subset",
+   "yaxis",
+   "xlim",
+   "ylim",
+   "xlab",
+   "ylab",
+   "slab",
+   "steps",
+   "at",
+   "atransf",
+   "targs",
+   "digits",
+   "level",
+   "back",
+   "shade",
+   "hlines",
+   "refline",
+   "lty",
+   "pch",
+   "col",
+   "bg",
+   "label",
+   "offset",
+   "legend",
+   "addtau2",
+   "type",
+   "pch.fill"
+  ],
+  "getmfopt": [],
+  "gosh": [],
+  "hc": [],
+  "hettest": [
+   "subset"
+  ],
+  "labbe": [],
+  "leave1out": [
+   "progbar"
+  ],
+  "llplot": [],
+  "matreg": [],
+  "pairmat": [],
+  "permutest": [
+   "att"
+  ],
+  "radial": [],
+  "ranef": [
+   "object"
+  ],
+  "ranktest": [
+   "subset"
+  ],
+  "rcalc": [],
+  "regplot": [],
+  "regtest": [
+   "subset"
+  ],
+  "replmiss": [],
+  "reporter": [],
+  "rma": [
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "fi",
+   "pi",
+   "sdi",
+   "r2i",
+   "mini",
+   "maxi",
+   "ni"
+  ],
+  "rma.glmm": [],
+  "rma.mh": [],
+  "rma.mv": [],
+  "rma.peto": [],
+  "rma.uni": [
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "fi",
+   "pi",
+   "sdi",
+   "r2i",
+   "mini",
+   "maxi",
+   "ni"
+  ],
+  "robust": [],
+  "se": [],
+  "selmodel": [],
+  "setmfopt": [],
+  "tes": [
+   "subset"
+  ],
+  "to.long": [],
+  "to.table": [],
+  "to.wide": [],
+  "transf.abt": [],
+  "transf.ahw": [],
+  "transf.arcsin": [],
+  "transf.clestod": [],
+  "transf.dtobesd": [],
+  "transf.dtocles": [],
+  "transf.dtocles.int": [],
+  "transf.dtocliffd": [],
+  "transf.dtolnor.logis": [],
+  "transf.dtolnor.norm": [],
+  "transf.dtomd": [],
+  "transf.dtoovl": [],
+  "transf.dtorbis": [],
+  "transf.dtorpb": [],
+  "transf.dtou1": [],
+  "transf.dtou2": [],
+  "transf.dtou3": [],
+  "transf.exp.int": [],
+  "transf.exp.mode": [],
+  "transf.iabt": [],
+  "transf.iabt.int": [],
+  "transf.iabt.mode": [],
+  "transf.iahw": [],
+  "transf.iahw.int": [],
+  "transf.iahw.mode": [],
+  "transf.iarcsin": [],
+  "transf.iarcsin.int": [],
+  "transf.iarcsin.mode": [],
+  "transf.iirft": [],
+  "transf.ilogit": [],
+  "transf.ilogit.int": [],
+  "transf.ilogit.mode": [],
+  "transf.ipft": [],
+  "transf.ipft.hm": [],
+  "transf.iprobit": [],
+  "transf.iprobit.int": [],
+  "transf.iprobit.mode": [],
+  "transf.irft": [],
+  "transf.isqrt": [],
+  "transf.lnortod.logis": [],
+  "transf.lnortod.norm": [],
+  "transf.lnortord": [],
+  "transf.lnortorr": [],
+  "transf.lnortortet.digby": [],
+  "transf.lnortortet.pearson": [],
+  "transf.logit": [],
+  "transf.pft": [],
+  "transf.probit": [],
+  "transf.r2toz": [],
+  "transf.rpbtod": [],
+  "transf.rpbtorbis": [],
+  "transf.rtod": [],
+  "transf.rtorpb": [],
+  "transf.rtoz": [],
+  "transf.ztor": [],
+  "transf.ztor.int": [],
+  "transf.ztor.mode": [],
+  "transf.ztor2": [],
+  "trimfill": [],
+  "vcalc": [],
+  "vec2mat": [],
+  "vif": [
+   "parallel",
+   "ncpus",
+   "cl"
+  ],
+  "aggregate": [],
+  "AIC": [
+   "object"
+  ],
+  "anova": [
+   "object"
+  ],
+  "as.data.frame": [
+   "row.names",
+   "optional"
+  ],
+  "as.matrix": [],
+  "BIC": [
+   "object"
+  ],
+  "cbind": [
+   "deparse.level"
+  ],
+  "coef": [
+   "object"
+  ],
+  "confint": [
+   "object"
+  ],
+  "cooks.distance": [
+   "model"
+  ],
+  "deviance": [
+   "object"
+  ],
+  "df.residual": [
+   "object"
+  ],
+  "dfbetas": [
+   "model"
+  ],
+  "fitted": [
+   "object"
+  ],
+  "formula": [],
+  "hatvalues": [
+   "model"
+  ],
+  "influence": [
+   "model"
+  ],
+  "logLik": [
+   "object"
+  ],
+  "model.matrix": [
+   "object"
+  ],
+  "nobs": [
+   "object"
+  ],
+  "plot": [
+   "y"
+  ],
+  "points": [],
+  "predict": [
+   "object"
+  ],
+  "head": [],
+  "tail": [],
+  "profile": [],
+  "qqnorm": [],
+  "rbind": [
+   "deparse.level"
+  ],
+  "residuals": [
+   "object"
+  ],
+  "rstandard": [
+   "model"
+  ],
+  "rstudent": [
+   "model"
+  ],
+  "sigma": [
+   "object"
+  ],
+  "simulate": [
+   "nsim",
+   "seed"
+  ],
+  "summary": [],
+  "update": [],
+  "vcov": [
+   "object"
+  ],
+  "weights": [
+   "object"
+  ]
+ },
+ "python_has_extra_kwargs": {
+  "addpoly": true,
+  "baujat": false,
+  "bldiag": false,
+  "blsplit": false,
+  "blup": false,
+  "cmicalc": false,
+  "contrmat": false,
+  "conv.2x2": true,
+  "conv.delta": true,
+  "conv.fivenum": true,
+  "conv.wald": true,
+  "cumul": false,
+  "deltamethod": false,
+  "dfround": false,
+  "emmprep": true,
+  "escalc": true,
+  "fitstats": false,
+  "fmtp": false,
+  "fmtp2": false,
+  "fmtt": true,
+  "fmtx": true,
+  "forest": true,
+  "fsn": true,
+  "funnel": true,
+  "getmfopt": false,
+  "gosh": false,
+  "hc": true,
+  "hettest": true,
+  "labbe": false,
+  "leave1out": false,
+  "llplot": false,
+  "matreg": false,
+  "pairmat": true,
+  "permutest": true,
+  "radial": false,
+  "ranef": true,
+  "ranktest": true,
+  "rcalc": true,
+  "regplot": false,
+  "regtest": true,
+  "replmiss": false,
+  "reporter": false,
+  "rma": true,
+  "rma.glmm": true,
+  "rma.mh": true,
+  "rma.mv": true,
+  "rma.peto": true,
+  "rma.uni": true,
+  "robust": true,
+  "se": true,
+  "selmodel": true,
+  "setmfopt": true,
+  "tes": true,
+  "to.long": false,
+  "to.table": true,
+  "to.wide": false,
+  "transf.abt": false,
+  "transf.ahw": false,
+  "transf.arcsin": false,
+  "transf.clestod": false,
+  "transf.dtobesd": false,
+  "transf.dtocles": false,
+  "transf.dtocles.int": false,
+  "transf.dtocliffd": false,
+  "transf.dtolnor.logis": false,
+  "transf.dtolnor.norm": false,
+  "transf.dtomd": false,
+  "transf.dtoovl": false,
+  "transf.dtorbis": false,
+  "transf.dtorpb": false,
+  "transf.dtou1": false,
+  "transf.dtou2": false,
+  "transf.dtou3": false,
+  "transf.exp.int": false,
+  "transf.exp.mode": false,
+  "transf.iabt": false,
+  "transf.iabt.int": false,
+  "transf.iabt.mode": false,
+  "transf.iahw": false,
+  "transf.iahw.int": false,
+  "transf.iahw.mode": false,
+  "transf.iarcsin": false,
+  "transf.iarcsin.int": false,
+  "transf.iarcsin.mode": false,
+  "transf.iirft": false,
+  "transf.ilogit": false,
+  "transf.ilogit.int": false,
+  "transf.ilogit.mode": false,
+  "transf.ipft": false,
+  "transf.ipft.hm": false,
+  "transf.iprobit": false,
+  "transf.iprobit.int": false,
+  "transf.iprobit.mode": false,
+  "transf.irft": false,
+  "transf.isqrt": false,
+  "transf.lnortod.logis": false,
+  "transf.lnortod.norm": false,
+  "transf.lnortord": false,
+  "transf.lnortorr": false,
+  "transf.lnortortet.digby": false,
+  "transf.lnortortet.pearson": false,
+  "transf.logit": false,
+  "transf.pft": false,
+  "transf.probit": false,
+  "transf.r2toz": false,
+  "transf.rpbtod": false,
+  "transf.rpbtorbis": false,
+  "transf.rtod": false,
+  "transf.rtorpb": false,
+  "transf.rtoz": false,
+  "transf.ztor": false,
+  "transf.ztor.int": false,
+  "transf.ztor.mode": false,
+  "transf.ztor2": false,
+  "trimfill": true,
+  "vcalc": false,
+  "vec2mat": false,
+  "vif": true,
+  "aggregate": true,
+  "AIC": false,
+  "anova": true,
+  "as.data.frame": true,
+  "as.matrix": false,
+  "BIC": false,
+  "cbind": true,
+  "coef": true,
+  "confint": true,
+  "cooks.distance": false,
+  "deviance": false,
+  "df.residual": true,
+  "dfbetas": false,
+  "fitted": true,
+  "formula": true,
+  "hatvalues": false,
+  "influence": false,
+  "logLik": false,
+  "model.matrix": true,
+  "nobs": true,
+  "plot": true,
+  "points": true,
+  "predict": true,
+  "head": false,
+  "tail": false,
+  "profile": true,
+  "qqnorm": false,
+  "rbind": true,
+  "residuals": true,
+  "rstandard": false,
+  "rstudent": false,
+  "sigma": true,
+  "simulate": true,
+  "summary": true,
+  "update": true,
+  "vcov": true,
+  "weights": true
+ },
+ "missing_julia": {
+  "addpoly": [
+   "vi",
+   "sei",
+   "ci.lb",
+   "ci.ub",
+   "pi.lb",
+   "pi.ub",
+   "rows",
+   "level",
+   "annotate",
+   "predstyle",
+   "predlim",
+   "digits",
+   "width",
+   "mlab",
+   "transf",
+   "atransf",
+   "targs",
+   "efac",
+   "col",
+   "border",
+   "lty",
+   "fonts",
+   "cex",
+   "constarea",
+   "addpred",
+   "row"
+  ],
+  "baujat": [
+   "progbar"
+  ],
+  "bldiag": [
+   "order"
+  ],
+  "blsplit": [
+   "x",
+   "cluster",
+   "fun",
+   "args",
+   "sort"
+  ],
+  "blup": [],
+  "cmicalc": [
+   "method"
+  ],
+  "contrmat": [],
+  "conv.2x2": [],
+  "conv.delta": [],
+  "conv.fivenum": [],
+  "conv.wald": [],
+  "cumul": [
+   "x",
+   "order",
+   "digits",
+   "transf",
+   "targs",
+   "collapse",
+   "progbar"
+  ],
+  "deltamethod": [],
+  "dfround": [],
+  "emmprep": [],
+  "escalc": [
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "fi",
+   "pi",
+   "sdi",
+   "r2i",
+   "mini",
+   "maxi",
+   "ni"
+  ],
+  "fitstats": [
+   "object"
+  ],
+  "fmtp": [
+   "quote"
+  ],
+  "fmtp2": [
+   "quote"
+  ],
+  "fmtt": [
+   "quote"
+  ],
+  "fmtx": [
+   "quote"
+  ],
+  "forest": [
+   "fonts",
+   "sei",
+   "ci.lb",
+   "ci.ub",
+   "subset",
+   "preddist",
+   "predlim"
+  ],
+  "fsn": [
+   "subset",
+   "data",
+   "verbose",
+   "digits"
+  ],
+  "funnel": [
+   "sei",
+   "ni",
+   "subset",
+   "back",
+   "hlines",
+   "col"
+  ],
+  "getmfopt": [
+   "x"
+  ],
+  "gosh": [],
+  "hc": [
+   "digits"
+  ],
+  "hettest": [
+   "subset",
+   "data",
+   "digits"
+  ],
+  "labbe": [],
+  "leave1out": [
+   "cluster",
+   "progbar"
+  ],
+  "llplot": [
+   "data"
+  ],
+  "matreg": [
+   "digits"
+  ],
+  "pairmat": [],
+  "permutest": [
+   "att"
+  ],
+  "radial": [],
+  "ranef": [
+   "object"
+  ],
+  "ranktest": [
+   "subset",
+   "data",
+   "digits"
+  ],
+  "rcalc": [
+   "x",
+   "ni",
+   "data",
+   "rtoz",
+   "nfun",
+   "sparse"
+  ],
+  "regplot": [],
+  "regtest": [
+   "subset",
+   "data",
+   "ret.fit",
+   "digits"
+  ],
+  "replmiss": [],
+  "reporter": [],
+  "rma": [
+   "sei",
+   "weights",
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "fi",
+   "pi",
+   "sdi",
+   "r2i",
+   "mini",
+   "maxi",
+   "ni",
+   "mods",
+   "scale",
+   "measure",
+   "slab",
+   "subset",
+   "add",
+   "to",
+   "drop00",
+   "intercept",
+   "weighted",
+   "test",
+   "level",
+   "btt",
+   "att",
+   "tau2",
+   "verbose",
+   "digits",
+   "control"
+  ],
+  "rma.glmm": [
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "xi",
+   "mi",
+   "ti",
+   "ni",
+   "mods",
+   "measure",
+   "data",
+   "slab",
+   "subset",
+   "add",
+   "to",
+   "drop00",
+   "intercept",
+   "model",
+   "method",
+   "coding",
+   "cor",
+   "test",
+   "level",
+   "btt",
+   "nAGQ",
+   "verbose",
+   "digits",
+   "control"
+  ],
+  "rma.mh": [],
+  "rma.mv": [
+   "mods",
+   "slab",
+   "subset",
+   "random",
+   "struct",
+   "intercept",
+   "method",
+   "dfs",
+   "level",
+   "btt",
+   "R",
+   "Rscale",
+   "sigma2",
+   "tau2",
+   "rho",
+   "gamma2",
+   "phi",
+   "cvvc",
+   "sparse",
+   "verbose",
+   "control"
+  ],
+  "rma.peto": [],
+  "rma.uni": [
+   "sei",
+   "weights",
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "fi",
+   "pi",
+   "sdi",
+   "r2i",
+   "mini",
+   "maxi",
+   "ni",
+   "mods",
+   "scale",
+   "measure",
+   "slab",
+   "subset",
+   "add",
+   "to",
+   "drop00",
+   "intercept",
+   "weighted",
+   "test",
+   "level",
+   "btt",
+   "att",
+   "tau2",
+   "verbose",
+   "digits",
+   "control"
+  ],
+  "robust": [
+   "adjust",
+   "clubSandwich",
+   "digits"
+  ],
+  "se": [
+   "object"
+  ],
+  "selmodel": [
+   "digits"
+  ],
+  "setmfopt": [],
+  "tes": [
+   "subset",
+   "data",
+   "digits"
+  ],
+  "to.long": [
+   "measure",
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "sdi",
+   "ni",
+   "data",
+   "slab",
+   "subset",
+   "add",
+   "to",
+   "drop00",
+   "vlong",
+   "append",
+   "var.names"
+  ],
+  "to.table": [
+   "measure",
+   "ai",
+   "bi",
+   "ci",
+   "di",
+   "n1i",
+   "n2i",
+   "x1i",
+   "x2i",
+   "t1i",
+   "t2i",
+   "m1i",
+   "m2i",
+   "sd1i",
+   "sd2i",
+   "xi",
+   "mi",
+   "ri",
+   "ti",
+   "sdi",
+   "ni",
+   "data",
+   "slab",
+   "subset",
+   "add",
+   "to",
+   "drop00",
+   "rows",
+   "cols"
+  ],
+  "to.wide": [
+   "data",
+   "study",
+   "grp",
+   "ref",
+   "grpvars",
+   "postfix",
+   "addid",
+   "addcomp",
+   "adddesign",
+   "minlen",
+   "var.names"
+  ],
+  "transf.abt": [
+   "xi"
+  ],
+  "transf.ahw": [
+   "xi"
+  ],
+  "transf.arcsin": [
+   "xi"
+  ],
+  "transf.clestod": [
+   "xi"
+  ],
+  "transf.dtobesd": [
+   "xi"
+  ],
+  "transf.dtocles": [
+   "xi"
+  ],
+  "transf.dtocles.int": [],
+  "transf.dtocliffd": [
+   "xi"
+  ],
+  "transf.dtolnor.logis": [
+   "xi"
+  ],
+  "transf.dtolnor.norm": [
+   "xi"
+  ],
+  "transf.dtomd": [],
+  "transf.dtoovl": [
+   "xi"
+  ],
+  "transf.dtorbis": [],
+  "transf.dtorpb": [],
+  "transf.dtou1": [
+   "xi"
+  ],
+  "transf.dtou2": [
+   "xi"
+  ],
+  "transf.dtou3": [
+   "xi"
+  ],
+  "transf.exp.int": [],
+  "transf.exp.mode": [],
+  "transf.iabt": [
+   "xi"
+  ],
+  "transf.iabt.int": [],
+  "transf.iabt.mode": [],
+  "transf.iahw": [
+   "xi"
+  ],
+  "transf.iahw.int": [],
+  "transf.iahw.mode": [],
+  "transf.iarcsin": [
+   "xi"
+  ],
+  "transf.iarcsin.int": [],
+  "transf.iarcsin.mode": [],
+  "transf.iirft": [],
+  "transf.ilogit": [
+   "xi"
+  ],
+  "transf.ilogit.int": [],
+  "transf.ilogit.mode": [],
+  "transf.ipft": [],
+  "transf.ipft.hm": [],
+  "transf.iprobit": [
+   "xi"
+  ],
+  "transf.iprobit.int": [],
+  "transf.iprobit.mode": [],
+  "transf.irft": [],
+  "transf.isqrt": [
+   "xi"
+  ],
+  "transf.lnortod.logis": [
+   "xi"
+  ],
+  "transf.lnortod.norm": [
+   "xi"
+  ],
+  "transf.lnortord": [],
+  "transf.lnortorr": [],
+  "transf.lnortortet.digby": [
+   "xi"
+  ],
+  "transf.lnortortet.pearson": [
+   "xi"
+  ],
+  "transf.logit": [
+   "xi"
+  ],
+  "transf.pft": [],
+  "transf.probit": [
+   "xi"
+  ],
+  "transf.r2toz": [
+   "xi"
+  ],
+  "transf.rpbtod": [],
+  "transf.rpbtorbis": [],
+  "transf.rtod": [],
+  "transf.rtorpb": [],
+  "transf.rtoz": [
+   "xi"
+  ],
+  "transf.ztor": [
+   "xi"
+  ],
+  "transf.ztor.int": [],
+  "transf.ztor.mode": [],
+  "transf.ztor2": [
+   "xi"
+  ],
+  "trimfill": [],
+  "vcalc": [],
+  "vec2mat": [],
+  "vif": [
+   "parallel",
+   "ncpus",
+   "cl"
+  ],
+  "aggregate": [
+   "x"
+  ],
+  "AIC": [
+   "object"
+  ],
+  "anova": [],
+  "as.data.frame": [
+   "row.names",
+   "optional"
+  ],
+  "as.matrix": [],
+  "BIC": [
+   "object"
+  ],
+  "cbind": [
+   "deparse.level"
+  ],
+  "coef": [
+   "object"
+  ],
+  "confint": [
+   "object"
+  ],
+  "cooks.distance": [
+   "model"
+  ],
+  "deviance": [
+   "object"
+  ],
+  "df.residual": [
+   "object"
+  ],
+  "dfbetas": [
+   "model"
+  ],
+  "fitted": [
+   "object"
+  ],
+  "formula": [],
+  "hatvalues": [
+   "model"
+  ],
+  "influence": [
+   "model"
+  ],
+  "logLik": [
+   "object"
+  ],
+  "model.matrix": [
+   "object"
+  ],
+  "nobs": [
+   "object"
+  ],
+  "plot": [
+   "y"
+  ],
+  "predict": [
+   "object"
+  ],
+  "print": [
+   "x"
+  ],
+  "head": [],
+  "tail": [],
+  "profile": [
+   "fitted"
+  ],
+  "qqnorm": [],
+  "rbind": [
+   "deparse.level"
+  ],
+  "residuals": [
+   "object"
+  ],
+  "rstandard": [
+   "model"
+  ],
+  "rstudent": [
+   "model"
+  ],
+  "sigma": [
+   "object"
+  ],
+  "simulate": [
+   "object",
+   "nsim",
+   "seed"
+  ],
+  "summary": [
+   "object"
+  ],
+  "update": [
+   "object"
+  ],
+  "vcov": [
+   "object"
+  ],
+  "weights": [
+   "object"
+  ]
+ },
+ "julia_passthrough": {
+  "addpoly": true,
+  "baujat": false,
+  "bldiag": false,
+  "blsplit": false,
+  "blup": true,
+  "cmicalc": false,
+  "contrmat": true,
+  "conv.2x2": true,
+  "conv.delta": true,
+  "conv.fivenum": true,
+  "conv.wald": true,
+  "cumul": false,
+  "deltamethod": true,
+  "dfround": false,
+  "emmprep": true,
+  "escalc": true,
+  "fitstats": false,
+  "fmtp": false,
+  "fmtp2": false,
+  "fmtt": true,
+  "fmtx": true,
+  "forest": true,
+  "fsn": true,
+  "funnel": true,
+  "getmfopt": true,
+  "gosh": true,
+  "hc": false,
+  "hettest": true,
+  "labbe": false,
+  "leave1out": false,
+  "llplot": false,
+  "matreg": true,
+  "pairmat": true,
+  "permutest": true,
+  "radial": false,
+  "ranef": true,
+  "ranktest": true,
+  "rcalc": false,
+  "regplot": false,
+  "regtest": true,
+  "replmiss": true,
+  "reporter": true,
+  "rma": true,
+  "rma.glmm": true,
+  "rma.mh": true,
+  "rma.mv": true,
+  "rma.peto": true,
+  "rma.uni": true,
+  "robust": true,
+  "se": true,
+  "selmodel": true,
+  "setmfopt": true,
+  "tes": true,
+  "to.long": false,
+  "to.table": false,
+  "to.wide": false,
+  "transf.abt": false,
+  "transf.ahw": false,
+  "transf.arcsin": false,
+  "transf.clestod": false,
+  "transf.dtobesd": false,
+  "transf.dtocles": false,
+  "transf.dtocles.int": false,
+  "transf.dtocliffd": false,
+  "transf.dtolnor.logis": false,
+  "transf.dtolnor.norm": false,
+  "transf.dtomd": false,
+  "transf.dtoovl": false,
+  "transf.dtorbis": false,
+  "transf.dtorpb": false,
+  "transf.dtou1": false,
+  "transf.dtou2": false,
+  "transf.dtou3": false,
+  "transf.exp.int": false,
+  "transf.exp.mode": false,
+  "transf.iabt": false,
+  "transf.iabt.int": false,
+  "transf.iabt.mode": false,
+  "transf.iahw": false,
+  "transf.iahw.int": false,
+  "transf.iahw.mode": false,
+  "transf.iarcsin": false,
+  "transf.iarcsin.int": false,
+  "transf.iarcsin.mode": false,
+  "transf.iirft": false,
+  "transf.ilogit": false,
+  "transf.ilogit.int": false,
+  "transf.ilogit.mode": false,
+  "transf.ipft": false,
+  "transf.ipft.hm": false,
+  "transf.iprobit": false,
+  "transf.iprobit.int": false,
+  "transf.iprobit.mode": false,
+  "transf.irft": false,
+  "transf.isqrt": false,
+  "transf.lnortod.logis": false,
+  "transf.lnortod.norm": false,
+  "transf.lnortord": false,
+  "transf.lnortorr": false,
+  "transf.lnortortet.digby": false,
+  "transf.lnortortet.pearson": false,
+  "transf.logit": false,
+  "transf.pft": false,
+  "transf.probit": false,
+  "transf.r2toz": false,
+  "transf.rpbtod": false,
+  "transf.rpbtorbis": false,
+  "transf.rtod": false,
+  "transf.rtorpb": false,
+  "transf.rtoz": false,
+  "transf.ztor": false,
+  "transf.ztor.int": false,
+  "transf.ztor.mode": false,
+  "transf.ztor2": false,
+  "trimfill": true,
+  "vcalc": true,
+  "vec2mat": false,
+  "vif": true,
+  "aggregate": false,
+  "AIC": false,
+  "anova": true,
+  "as.data.frame": true,
+  "as.matrix": false,
+  "BIC": false,
+  "cbind": false,
+  "coef": true,
+  "confint": true,
+  "cooks.distance": true,
+  "deviance": false,
+  "df.residual": false,
+  "dfbetas": true,
+  "fitted": false,
+  "formula": false,
+  "hatvalues": true,
+  "influence": false,
+  "logLik": false,
+  "model.matrix": true,
+  "nobs": false,
+  "plot": true,
+  "predict": true,
+  "print": false,
+  "head": false,
+  "tail": false,
+  "profile": true,
+  "qqnorm": true,
+  "rbind": false,
+  "residuals": true,
+  "rstandard": true,
+  "rstudent": true,
+  "sigma": false,
+  "simulate": true,
+  "summary": false,
+  "update": true,
+  "vcov": false,
+  "weights": true
+ }
+}

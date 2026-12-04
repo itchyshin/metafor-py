@@ -1,0 +1,39 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(the Python and Julia data packages hold the same two tables)",
+   "python": "(the Python data package holds the same two tables)",
+   "julia": "(the Julia data package holds the same two tables)",
+   "span": true
+  },
+  {
+   "match": "Idioms differ. In Python the distance matrix goes in",
+   "python": "Idioms differ. In Python the distance matrix goes in as a tuple of the matrix and its names, inside a list (`dist=[(matrix, names)]`), and the random-effects term is a string. In R it is\n`dist = list(dmat)` with a matrix that carries its row names. `profile` with no component named profiles every variance component and\nreturns the pieces as a list in R (`prof[[1]]`) and as `prof[\"parts\"]` in Python.",
+   "julia": "Idioms differ. In R the distance matrix goes in as `dist = list(dmat)` with a matrix that carries its row names. In Julia the spatial structures need a *numeric* inner variable, so the stations are numbered 1 to 35 (`sid`) in the row order of the\ndistance matrix, and `struct_` stands in for the keyword `struct`. Julia also needs a `refit` function for `profile` after a `dist=` fit, as the comment in the Julia snippet says and the section on what is not yet available explains. `profile` with no component named profiles every variance component and\nreturns the pieces as a list in R (`prof[[1]]`) and as `prof[\"parts\"]` in Julia."
+  },
+  {
+   "match": "base graphics (R), matplotlib (Python) and CairoMakie (Julia). The second figure is each language's own profile plot",
+   "python": "base graphics (R) and matplotlib (Python). The second figure is each package's own profile plot",
+   "julia": "base graphics (R) and CairoMakie (Julia). The second figure is each package's own profile plot",
+   "span": true
+  },
+  {
+   "match": "- **Not yet available.** Tested in all three languages;",
+   "python": "- **Not yet available.** Tested in Python and R; the table below shows what ran. Everything the main analysis uses runs in R and Python and agrees. The gaps are these.\n  (1) `dist = \"gcd\"` (great-circle distance from longitude and latitude) runs in R. It raised a not-implemented error in Python when this page was written; it has been added since (a test call with made-up coordinates ran; the results have not been compared with R by a second person). Euclidean distances computed from coordinate columns run in both (table below), and a distance matrix you compute yourself works everywhere.\n  (2) In Python `plot_profile` did not take the axis label and title from the profile object when this page was written (it wrote tau2 on every panel, also for rho); the figure code passes `xlab` and `main` to fix the label. Later versions take titles and labels from the profile object and equal R's on 19 components (second check, 1 December), so the extra arguments are no longer needed.\n  (3) `struct = \"SPLIN\"` stops with a convergence error in both R and Python on these data, so it is not a gap in the package; it is why the page compares four shapes and not five.",
+   "julia": "- **Not yet available.** Tested in Julia and R; the table below shows what ran. Everything the main analysis uses runs in R and Julia and agrees. The gaps are these.\n  (1) `dist = \"gcd\"` (great-circle distance from longitude and latitude) runs in R. It raised a not-implemented error in Julia when this page was written; it has been added since (the results have not been compared with R by a second person). Euclidean distances computed from coordinate columns run in both (table below), and a distance matrix you compute yourself works everywhere.\n  (2) In Julia the spatial structures need a numeric inner variable, so the station names cannot be the inner term with a named matrix (R accepts that); the page numbers the stations instead.\n  (3) In Julia `confint` and `profile` on a model fitted with `dist=` refit the model without the distance matrix unless you pass `refit =` a function that refits it. The default call does not fail; it silently returns missing limits (`confint`) or the profile of a different model (`profile`: its log-likelihood values are not those of the fitted model, because the distance matrix is not used). Always supply `refit` after a Julia spatial fit, as the snippet does.\n  (4) `struct = \"SPLIN\"` stops with a convergence error in both R and Julia on these data, so it is not a gap in the package; it is why the page compares four shapes and not five."
+  },
+  {
+   "match": "The tables above set the R value beside the Python and Julia value for 74 quantities. The largest difference from R in any of them, measured as |a - b| / max(1, |a|) (so that tau2, which is of the order of 10 000, is judged on a relative scale), is 9.7e-09;",
+   "python": "The tables above set the R value beside the Python value for 74 quantities. The largest difference from R in any of them, measured as |a - b| / max(1, |a|) (so that tau2, which is of the order of 10 000, is judged on a relative scale), is 4.0e-09;",
+   "julia": "The tables above set the R value beside the Julia value for 74 quantities. The largest difference from R in any of them, measured as |a - b| / max(1, |a|) (so that tau2, which is of the order of 10 000, is judged on a relative scale), is 9.7e-09;",
+   "span": true
+  },
+  {
+   "match": "and both packages have added the option since",
+   "span": true,
+   "python": "and Python has added the option since",
+   "julia": "and Julia has added the option since"
+  }
+ ]
+}

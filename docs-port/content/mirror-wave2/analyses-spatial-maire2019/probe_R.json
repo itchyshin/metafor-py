@@ -1,0 +1,21 @@
+{
+  "gcd": {
+    "ok": true,
+    "beta": [187.580868610256],
+    "rho": [0.991247874320532]
+  },
+  "euclid_coords": {
+    "ok": true,
+    "beta": [187.580870215702],
+    "rho": [0.0161480851697633]
+  },
+  "splin": {
+    "ok": false,
+    "error": "Optimizer (nlminb) did not achieve convergence (convergence = 1)."
+  },
+  "confint": {
+    "ok": true,
+    "tau2": [9899.54761811073, 4659.45440365677, 40317.4673530464],
+    "rho": [38.3724570435673, 9.36718574605042, 383.724570435672]
+  }
+}

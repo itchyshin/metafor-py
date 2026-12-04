@@ -1,0 +1,47 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "every number shown comes from all three.",
+   "span": true,
+   "python": "every number shown comes from both.",
+   "julia": "every number shown comes from both."
+  },
+  {
+   "match": "Python and Julia use the same argument names for the counts; in Julia the measure of `to_table` and `escalc` is the first positional argument and `rma_mh` and `rma_glmm` take keyword arguments only.",
+   "span": true,
+   "python": "Python uses the same argument names for the counts as R.",
+   "julia": "Julia uses the same argument names for the counts as R; in Julia the measure of `to_table` and `escalc` is the first positional argument and `rma_mh` and `rma_glmm` take keyword arguments only."
+  },
+  {
+   "match": "R 5.3-4 values first, then the three languages side by side.",
+   "span": true,
+   "python": "The tables show the Python value, the R 5.3-4 value and their difference.",
+   "julia": "The tables show the Julia value, the R 5.3-4 value and their difference."
+  },
+  {
+   "match": "three-way comparison is shown. The Python and Julia copies implement the model",
+   "span": true,
+   "python": "comparison is shown. The Python copy implements the model",
+   "julia": "comparison is shown. The Julia copy implements the model"
+  },
+  {
+   "match": "is partial in both copies.** Python and Julia use their own",
+   "span": true,
+   "python": "is partial in the Python copy.** Python uses its own",
+   "julia": "is partial in the Julia copy.** Julia uses its own"
+  },
+  {
+   "match": "fits above agree with R to about 1e-6 or better on this data set (one quantity, the z value of the UM.RS fit, differs by slightly more than 1e-6 and is flagged in the table)",
+   "span": true,
+   "python": "keep",
+   "julia": "fits above agree with R to 3.0e-07 or better on this data set"
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  }
+ ]
+}

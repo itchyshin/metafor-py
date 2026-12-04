@@ -4,59 +4,236 @@
 
 # `hettest`
 
-## Signature
-
-```text
-def hettest(x, vi=None, sei=None, method='REML', test='score', boot=True, progbar=True, digits=None, control=None, **ddd)
+```{raw} html
+<p class="rd-title sig-summary">Test for Heteroscedastic Heterogeneity</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.hettest(</span><span class="sig-l">    x, vi=None, sei=None, method=&quot;REML&quot;, test=&quot;score&quot;, boot=True, progbar=True,</span><span class="sig-l">    digits=None, control=None, data=None, subset=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L2000-L2244">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: hettest() (heteroscedasticity of the random effects; tests: lrt, wald, score, ksn, ksx2, adn, adx2).</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/hettest.html"><code>hettest</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>hettest</code>.</p>
-<p>Reference topic: <code>hettest</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/hettest.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#inference-methods">Inference Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Test for heteroscedasticity of the random effects.
+
+The standard random-effects model assumes homoscedastic heterogeneity. This function tests
+that assumption by comparing it with a model with study-specific heterogeneity
+(tau^2_i), or by goodness-of-fit tests on Pearson residuals. R: ``hettest()``.
+
+Parameters
+----------
+x : array_like or RmaUni
+    Effect size estimates, or a fitted standard random-effects model (fitted with ML or REML).
+vi : array_like or None, default None
+    Sampling variances. Ignored when ``x`` is a model.
+sei : array_like or None, default None
+    Standard errors (only one of ``vi`` and ``sei`` is needed).
+method : {&quot;REML&quot;, &quot;ML&quot;}, default &quot;REML&quot;
+    Estimation method for a vector input; when ``x`` is a model its method is used.
+test : str or list of str, default &quot;score&quot;
+    Test(s) to run (case insensitive). &quot;lrt&quot;: likelihood ratio test against the saturated
+    model; &quot;wald&quot;: Wald-type test of the contrasts among the tau^2_i; &quot;score&quot;: score test
+    (needs no fit of the saturated model, and is more stable); &quot;ksn&quot; / &quot;adn&quot;:
+    Kolmogorov-Smirnov / Anderson-Darling test that Pearson residuals are standard normal;
+    &quot;ksx2&quot; / &quot;adx2&quot;: the same tests for squared residuals against chi-square(1).
+boot : bool or int, default True
+    Whether to use parametric bootstrapping to obtain the p-value (the chi-square(k - 1)
+    reference distribution is not correct). An integer gives the number of bootstrap samples
+    (True means 1000). The KS and AD tests always use bootstrapping.
+progbar : bool, default True
+    Whether to show a progress bar when bootstrapping.
+digits : int or None, default None
+    Number of decimal places used when printing.
+control : dict or None, default None
+    Control values for the saturated model: ``tau2i_init`` (starting values),
+    ``threshold`` (convergence threshold, default 1e-8) and ``maxiter`` (default 1000).
+data : dict or data frame, optional
+    Data in which column names given for ``x``, ``vi``, ``sei`` and ``subset`` are looked up (R: ``data``).
+subset : array_like or str, optional
+    Studies to include (a boolean mask, 1-based positions, or negative positions to drop), or the
+    name of such a column in ``data``. Only used with vector input; ignored with a warning when
+    ``x`` is a model (R: ``subset``).
+**ddd
+    Further arguments, for example ``seed`` (seed of the bootstrap random number
+    generator, for reproducibility) and ``mom``. Any other argument is disregarded with a
+    warning, as in R.
+
+Returns
+-------
+BiasResult
+    Object with attributes ``statistic`` (test statistic(s)), ``df``, ``pval``, ``method``,
+    ``test``, ``boot`` and ``tau2i`` (estimated study-specific heterogeneity values).
+
+Notes
+-----
+Bootstrapping fits the saturated model to each sample, which can be slow (use
+``boot=False`` for a quick look at the statistic, or a smaller number of samples). In rare
+cases the algorithm does not converge for some bootstrap samples.
+
+Examples
+--------
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; yi = [0.45, 0.62, 0.30, 0.81, 0.12, 0.55, 0.95, 0.20, 0.70, 0.38]
+&gt;&gt;&gt; vi = [0.02, 0.05, 0.03, 0.09, 0.04, 0.06, 0.12, 0.015, 0.10, 0.07]
+&gt;&gt;&gt; res = mf.rma(yi, vi)
+&gt;&gt;&gt; ht = mf.hettest(res, test=&quot;score&quot;, boot=False)
+&gt;&gt;&gt; round(float(ht.statistic[0]), 4), int(ht.df[0])
+(3.5945, 9)
+&gt;&gt;&gt; round(float(ht.pval[0]), 4)  # chi-square(k - 1) p-value, only approximate
+0.936
+
+See Also
+--------
+rma, residuals</pre></details><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="residuals.html"><code>residuals</code></a>: raw, Pearson or Cholesky residuals</li><li><a href="render_hettest.html"><code>render_hettest</code></a>: the printed text of a heteroscedasticity test</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;hettest&quot; (attributes can also be read with result[&quot;name&quot;]). The results are formatted with render_hettest.</p></div>
 ```
 
-## Measured against R
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded.</p></div>
+<p>Function to test if the heterogeneity in the true effects is heteroscedastic.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+hettest(
+    x, vi=None, sei=None, method="REML", test="score", boot=True, progbar=True,
+    digits=None, control=None, data=None, subset=None, **ddd
+)
+# S3 method for class 'hettest'
+render_hettest(x, digits=None)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a list or numpy array with the effect size estimates or a fitted rma model.</td></tr><tr data-args="vi" data-r="vi"><td><code>vi</code></td><td><code>vi</code></td><td><code>None</code></td><td>list or numpy array with the corresponding sampling variances. Ignored if x is a model object.</td></tr><tr data-args="sei" data-r="sei"><td><code>sei</code></td><td><code>sei</code></td><td><code>None</code></td><td>list or numpy array with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> <br><span class="small">Python: Selecting a subset of studies is not available in Python yet; subset the vectors before calling the function.</span></td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> <br><span class="small">Python: A data argument is not available in Python yet; pass the vectors themselves.</span></td></tr><tr data-args="method" data-r="method"><td><code>method</code></td><td><code>method</code></td><td><code>&quot;REML&quot;</code></td><td>character string to specify whether the test should be based on maximum likelihood (&quot;ML&quot;) or restricted maximum likelihood (&quot;REML&quot;) estimation. The default is &quot;REML&quot;. Ignored if x is a model object.</td></tr><tr data-args="test" data-r="test"><td><code>test</code></td><td><code>test</code></td><td><code>&quot;score&quot;</code></td><td>character string (case insensitive) to specify which test to run. See &#x27;Details&#x27;.<br><span class="small">Python: Several tests can be requested at once by giving a list of strings.</span></td></tr><tr data-args="boot" data-r="boot"><td><code>boot</code></td><td><code>boot</code></td><td><code>True</code></td><td>logical to specify whether bootstrapping should be used (the default is True). Can also be a number to specify the number of bootstrap samples to take.</td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>True</code></td><td>logical to specify whether a progress bar should be shown when using bootstrapping (the default is True).</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded.</td></tr><tr data-args="control" data-r="control"><td><code>control</code></td><td><code>control</code></td><td><code>None</code></td><td>optional dict of control values. See &#x27;Note&#x27;.<br><span class="small">Python: Use the names tau2i_init, threshold and maxiter (R&#x27;s tau2i.init is also accepted).</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments, for example seed (seed of the bootstrap random number generator, for reproducibility) and mom.</td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The standard random-effects model (that can be fitted with the rma_uni function) assumes that the heterogeneity in the true effects is homoscedastic. This function can be used to test this assumption.</p><p>Via argument x, one can either pass a list or numpy array with the effect size estimates to the function (and then the corresponding sampling variances via vi or the standard errors via sei) or a fitted rma model. When passing a model object to argument x, the model must be a standard random-effects model that was fitted with either maximum likelihood (ML) or restricted maximum likelihood (REML) estimation.</p><p>When x is a vector with the effect size estimates, then argument method can be used to select whether the test should be based on ML or REML estimation. The latter is the default. On the other hand, if x is a model object, then the estimation method that was used for fitting the model determines on which estimation method the test is based.</p><p>The test to run is determined by the test argument and can either be: test=&quot;lrt&quot; for a likelihood ratio test, test=&quot;wald&quot; for a Wald-type test, test=&quot;score&quot; for a score test.</p><p>The likelihood ratio test compares the fit of the standard random-effects model with a saturated random-effects model where each study has a study-specific $\tau^2_i$ value. The Wald-type test directly tests all $k-1$ contrasts between the estimated $\tau^2_i$ values. Finally, the score test evaluates whether allowing study-specific $\tau^2_i$ values would improve model fit based on the score vector and the information matrix evaluated under the standard random-effects model, without requiring estimation of the saturated model. This tends to make this test more stable, yielding better control of the Type I error rate, and therefore is the default option.</p><p>However, the assumed null distribution for all of these tests (a chi-square distribution with $k-1$ degrees of freedom) is not correct. Therefore, when boot=True (the default), the function uses parametric bootstrapping to obtain a p-value for a given test. By default, 1000 bootstrap samples are taken, but one can also specify the number of samples to take via the boot argument. When progbar=True, a progress bar is shown to indicate the progress of the bootstrapping.</p><p>One can also use the function to carry out several goodness-of-fit tests based on the Pearson residuals obtained from the standard random-effects model (see also residuals, which can compute such residuals). If the assumptions underlying the model are correct (including the assumption that the heterogeneity is homoscedastic), then the Pearson residuals are asymptotically standard normal. Accordingly, one can use the Kolmogorov-Smirnov (KS) test or the Anderson-Darling (AD) test to test if this assumption holds. Alternatively, one can use these tests to test if the squared Pearson residuals are chi-square distributed with one degree of freedom. Therefore, additional options for the test argument are: test=&quot;ksn&quot; to test if the Pearson residuals are standard normal using the KS test, test=&quot;ksx2&quot; to test if the squared Pearson residuals are chi-squared distributed with one degree of freedom using the KS test, test=&quot;adn&quot; to test if the Pearson residuals are standard normal using the AD test, test=&quot;adx2&quot; to test if the squared Pearson residuals are chi-squared distributed with one degree of freedom using the AD test.</p><p>In the present context, we cannot rely on known properties of these tests to obtain the corresponding p-values. Therefore, bootstrapping is always used for these tests to examine how extreme the observed statistics of the KS and AD tests are under their corresponding bootstrap distributions.</p>
+```
+
+## Value
+
+```{raw} html
+<p>An object of class <code>&quot;hettest&quot;</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>statistic</code></td><td><code>statistic</code></td><td>the test statistic (one per requested test).</td></tr><tr><td><code>df</code></td><td><code>df</code></td><td>the degrees of freedom.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>the p-value.</td></tr><tr><td><code>tau2i</code></td><td><code>tau2i</code></td><td>the estimated $\tau^2_i$ values from the saturated random-effects model.</td></tr><tr><td><code>se_tau2i</code></td><td><code>se.tau2i</code></td><td>the corresponding standard errors (only when running a Wald-type test).</td></tr><tr><td><code>statistic_boot</code></td><td><code>statistic.boot</code></td><td>the bootstrap values of the test statistic (only when bootstrapping).</td></tr><tr><td><code>method, test, boot, iter</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table><p>The results are formatted and printed with the <code>print</code> function.</p>
+```
+
+## Note
+
+```{raw} html
+<p>The saturated random-effects model is fitted with an iterative algorithm, alternating between the computation of the $\tau^2_i$ estimates and the estimate of $\mu$. By default, the initial $\tau^2_i$ values are set equal to the $\tau^2$ estimate from the standard random-effects model. This process continues for a maximum of 1000 iterations until the change in all of the estimated $\tau^2_i$ values is smaller than $10^{-8}$ from one iteration to the next. The starting $\tau^2_i$ values, threshold, and maximum number of iterations can be adjusted via the control argument by setting control={&quot;tau2i_init&quot;: values, &quot;threshold&quot;: value, &quot;maxiter&quot;: value}.</p><p>When bootstrapping, the iterative algorithm must be run for each bootstrap sample. In rare cases, the algorithm may not converge. The output shows for how many bootstrap samples the calculations could be completed (this should usually be &#x27;1000 / 1000&#x27;).</p><p>The print method arguments of R&#x27;s print.hettest (x, digits=x$digits, ...) correspond to render_hettest(x, digits=None).</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/hettest.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python. 1 part that R wraps in <code>\dontrun{}</code> is marked <em>not run by default (as in R)</em>.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+import metafor as mf
+from metafor import *
+
+### copy data from Bangert-Drowns et al. (2004) into 'dat'
+dat = load_dataset("dat.bangertdrowns2004")
+### fit a standard random-effects model
+res = rma("yi", "vi", data=dat)
+print(res)
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+### test for heteroscedastic heterogeneity
+np.random.seed(1234)  # R: set.seed(1234)
+print(hettest(res))
+# ---- end of the part not run by default ----
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+
+Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Test for Heteroscedastic Heterogeneity
+
+Estimation method: Restricted maximum likelihood
+Test type:         Score test
+Bootstrapping:     Yes (1000/1000 iterations)
+
+X^2(df = 47) = 73.2355, p = 0.0650
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hettest.html#examples">the examples of the R help page <code>hettest</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>603 (51 are R errors)</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>603 (re-run when the comparison was recorded)</dd>
-<dt>Unmatched, measured gap</dt><dd>none for Python.</dd>
-<dt>Source</dt><dd><code>project notes (diagnostics comparison record); project notes (overall summary of the recorded R comparison)</code></dd>
+<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
+<dt>R reference cases</dt><dd>603</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">vif(sim) and vif(reestimate) on rma.mv are listed under NOT VERIFIED in the diagnostics record.</p>
+<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
+<dt>R reference cases</dt><dd>47</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.hettest(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/hettest.html"><code>hettest</code></a> (<a href="https://wviechtb.github.io/metafor/reference/hettest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/hettest.html"><code>hettest</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>hettest</code>)</th><th>Julia (<code>hettest</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>publication-bias and diagnostic tests (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</td><td>Publication bias and related tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</td></tr>
-<tr><th>R reference cases</th><td>603 (51 are R errors)</td><td>603 (51 are R errors)</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>603 (re-run when the comparison was recorded)</td><td>597 matched (recorded test report; the aggregate suite passes in the run).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none for Python.</td><td>5 vif reestimate=TRUE cases on rma.mv are not implemented in Julia and are NOT VERIFIED.</td></tr>
-</tbody></table>
-<p class="notice"><strong>Numbers: DIFFER.</strong> R reference case count: 603 on both. matched count DIFFERS: Python 603, Julia 597. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (diagnostics comparison record): | trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif | 603 (51 R errors) | 603 | 597 | 5 vif reestimate=TRUE on rma.mv NOT IMPLEMENTED (counted as skipped, NOT VERIFIED) |
-
-The project notes (overall summary): | bias: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif | 603 | 603 (re-run) | 597 (suite's own report) | 5 vif reestimate on rma.mv not implemented in Julia, NOT VERIFIED |</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>hettest</code>.</p>
+<p>R help page: <a href="topics/hettest.html"><code>hettest</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#inference-methods">Inference Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

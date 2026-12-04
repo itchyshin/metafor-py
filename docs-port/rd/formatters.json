@@ -1,0 +1,251 @@
+{
+  "topic": "formatters",
+  "title": "Formatter Functions",
+  "r_functions": [
+    "fmtp",
+    "fmtp2",
+    "fmtx",
+    "fmtt"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "fmtp",
+        "r_name": "fmtp",
+        "signature": "fmtp(p, digits=4, pname=\"\", equal=False, sep=False, add0=False, quote=False)"
+      },
+      {
+        "native_name": "fmtp2",
+        "r_name": "fmtp2",
+        "signature": "fmtp2(p, cutoff=(0.001, 0.06), pname=\"p\", sep=True, add0=False, quote=False)"
+      },
+      {
+        "native_name": "fmtx",
+        "r_name": "fmtx",
+        "signature": "fmtx(x, digits=4.0, flag=\"\", quote=False, **ddd)"
+      },
+      {
+        "native_name": "fmtt",
+        "r_name": "fmtt",
+        "signature": "fmtt(val, tname=None, df=None, df1=None, df2=None, pval=None, digits=4.0, pname=\"p-val\", format=1, sep=True, quote=False, call=False, **ddd)"
+      }
+    ]
+  },
+  "description": "Functions to format various types of outputs.",
+  "usage": [
+    "fmtp(p, digits=4, pname=\"\", equal=False, sep=False, add0=False, quote=False)",
+    "fmtp2(p, cutoff=(0.001, 0.06), pname=\"p\", sep=True, add0=False, quote=False)",
+    "fmtx(x, digits=4, flag=\"\", quote=False)",
+    "fmtt(val, tname, df=None, df1=None, df2=None, pval=None, digits=4, pname=\"p-val\", format=1, sep=True, quote=False, call=False)"
+  ],
+  "arguments": [
+    {
+      "r_name": "p",
+      "native_name": "p",
+      "default": "(required)",
+      "description": "vector of p-values to be formatted (fmtp and fmtp2).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "4",
+      "description": "integer to specify the number of decimal places to which the values should be rounded. For fmtt, can be a vector of length 2, to specify the number of digits for the test statistic and the p-value, respectively.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pname",
+      "native_name": "pname",
+      "default": "\"\" (fmtp), \"p\" (fmtp2), \"p-val\" (fmtt)",
+      "description": "string to add as a prefix to the p-value (e.g., something like \"p-val\" or \"p\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "equal",
+      "native_name": "equal",
+      "default": "False",
+      "description": "logical to specify whether an equal symbol should be shown before the p-value (when it is larger than the rounding cutoff). For fmtp.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sep",
+      "native_name": "sep",
+      "default": "False (fmtp), True (fmtp2, fmtt)",
+      "description": "logical to specify whether a space should be added between pname, the equal/lesser symbol, and the p-value.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "add0",
+      "native_name": "add0",
+      "default": "False",
+      "description": "logical to specify whether a 0 should be shown before the decimal point (for fmtp, this only applies when the p-value is below the rounding cutoff).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "quote",
+      "native_name": "quote",
+      "default": "False",
+      "description": "logical to specify whether formatted strings should be quoted when printed.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cutoff",
+      "native_name": "cutoff",
+      "default": "(0.001, 0.06)",
+      "description": "numeric vector giving the cutoff values (fmtp2).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "vector of numeric values to be formatted (fmtx).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "flag",
+      "native_name": "flag",
+      "default": "\"\"",
+      "description": "a string giving a format modifier as defined for R's formatC (e.g., \" \" or \"+\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "val",
+      "native_name": "val",
+      "default": "(required)",
+      "description": "test statistic value to be formatted (fmtt).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "tname",
+      "native_name": "tname",
+      "default": "None",
+      "description": "string for the name of the test statistic (fmtt).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "df",
+      "native_name": "df",
+      "default": "None",
+      "description": "optional value for the degrees of freedom of the test statistic.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "df1",
+      "native_name": "df1",
+      "default": "None",
+      "description": "optional value for the numerator degrees of freedom of the test statistic.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "df2",
+      "native_name": "df2",
+      "default": "None",
+      "description": "optional value for the denominator degrees of freedom of the test statistic.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pval",
+      "native_name": "pval",
+      "default": "None",
+      "description": "the p-value corresponding to the test statistic.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "format",
+      "native_name": "format",
+      "default": "1",
+      "description": "either 1 or 2 to denote whether the degrees of freedom should be given before the test statistic (in parentheses) or after the test statistic.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "call",
+      "native_name": "call",
+      "default": "False",
+      "description": "logical to specify whether the formatted test result should be returned as a call (an expression object) or not.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "",
+      "description": "other arguments. fmtx accepts addwidth, drop0ifint, add0, thresh and postfix here, as R's hidden arguments.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "The fmtp function takes one or multiple p-values as input and rounds them to the chosen number of digits. For p-values that are smaller than 10^(-digits) (e.g., 0.0001 for digits=4), the value is shown to fall below this bound (e.g., <0.0001). One can further customize the way the output of the values is formatted via the pname, equal, sep, add0, and quote arguments.",
+    "The fmtp2 function is an alternative function to format p-values, which yields output that essentially matches APA style guidelines. Values that fall below the first cutoff are printed as such (e.g., a p-value of 0.00002 would be printed as p < 0.001), values that fall in between the first and second cutoff are printed as exact p-values with the number of digits determined by the first cutoff (e.g., a p-value of 0.01723 would be printed as p = 0.017), and values falling above the second cutoff are printed as exact p-values with the number of digits determined by the second cutoff (e.g., a p-value of 0.08432 would be printed as p = 0.08). Note that the second cutoff is by default 0.06 to show that p-values in the range of 0.051 and 0.054 are above 0.05.",
+    "The fmtx function takes one or multiple numeric values as input and rounds them to the chosen number of digits, without using scientific notation and without dropping trailing zeros (as R's formatC does).",
+    "The fmtt function takes a single test statistic value as input (and, if applicable, its degrees of freedom via argument df or its numerator and denominator degrees of freedom via arguments df1 and df2) and the corresponding p-value and formats it for printing. Two different formats are available (chosen via the format argument), one giving the degrees of freedom before the test statistic (in parentheses) and one after the test statistic."
+  ],
+  "value": {
+    "summary": "A character vector with the formatted values (a string or list of strings). By default (i.e., when quote=False), formatted strings are not quoted when printed.",
+    "fields": []
+  },
+  "note": [
+    "The option in fmtt to return the formatted test result as a call can be useful in R when adding the output to a plot with text() and one would like to use plotmath formatting for tname."
+  ],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/formatters.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "p",
+    "digits",
+    "pname",
+    "equal",
+    "sep",
+    "add0",
+    "quote",
+    "cutoff",
+    "x",
+    "flag",
+    "val",
+    "tname",
+    "df",
+    "df1",
+    "df2",
+    "pval",
+    "format",
+    "call",
+    "..."
+  ]
+}

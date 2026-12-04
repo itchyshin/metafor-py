@@ -26,9 +26,9 @@ PYTHONPATH=src "$PY" docs-port/check.py
   One page per export: signature, the port's own docstring (unedited, or "no docstring of its own"), an "R metafor" note
   (R name inferred from the port's naming and docstring, no R help text copied), and the measured R-vs-port block.
 * Measured claims: 42 records typed in `gen.py`. For each, the source line is quoted verbatim from the report file at generation time
-  (MORNING.md, W2 to W5 reports, PROVENANCE-W6-python.md), and the build aborts if a typed number is absent from the quoted lines. Every
+  (MORNING.md, W2 to W5 reports, PROVENANCE-glmm-utilities.md), and the build aborts if a typed number is absent from the quoted lines. Every
   measured block says the figure is for the report's function group, not the single function.
-* Pages: Home (GPL-2.0-or-later notice and credit to Wolfgang Viechtbauer), Getting started (real calls, output captured at generation),
+* Pages: Home (GPL-2.0-only notice and credit to Wolfgang Viechtbauer), Getting started (real calls, output captured at generation),
   Reference index (11 sections), 187 reference pages, Limitations (14 topics, each with its source report), News, R NEWS.
   Credit and licence notice also in the footer of every page.
 * `assets/site.css`: self-contained, tokens and expected classes documented at the top, light/dark (automatic + toggle), phone-readable.

@@ -4,59 +4,333 @@
 
 # `regplot`
 
-## Signature
-
-```text
-def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None, digits=2, transf=None, atransf=None, targs=None, level=None, pch=None, psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False, refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None, lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None, draw=True, ax=None)
+```{raw} html
+<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.regplot(</span><span class="sig-l">    x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None,</span><span class="sig-l">    ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None,</span><span class="sig-l">    digits=2, transf=None, atransf=None, targs=None, level=None, pch=None,</span><span class="sig-l">    psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False,</span><span class="sig-l">    refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None,</span><span class="sig-l">    lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None,</span><span class="sig-l">    draw=True, ax=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/regression_plot.py#L61-L509">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: regplot() / regplot.rma(). Returns a PlotData (slab, ids, xi, yi, pch, psize, col, bg, label, order, pred, offset, labsize, trace, fig, ax, usr); <code>order</code> is 1-based like R&#x27;s.</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/regplot.html"><code>regplot</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>regplot</code>, <code>regplot.rma</code>.</p>
-<p>Reference topic: <code>regplot</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/regplot.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<p class="small site-pointers">Drawn on the <a href="../plots/regplot.html">plot page <code>regplot</code></a>.</p>
 ```
 
-## Measured against R
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: regplot() / regplot.rma().  Returns a dictionary of plot data (slab, ids, xi, yi, pch, psize, col, bg, label, order, pred,
+offset, labsize, trace, fig, ax, usr); ``order`` is 1-based like R&#x27;s.
+
+``pred`` is True/False (draw the fitted regression line, with ``xvals`` or ``predlim`` setting where it is
+computed) or the result of predict() evaluated at the moderator values ``xvals`` (same length): then the line,
+the confidence bounds and, with ``pi=True``, the prediction bounds are taken from that object, the points get no
+fitted values (labels are placed below the points) and ``label=&#x27;ciout&#x27;`` / ``&#x27;piout&#x27;`` are dropped with a
+warning, as in R.</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>This is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A dictionary of plot data (dict-like) with the components listed below, plus trace (the recorded graphics calls), fig and ax (the matplotlib figure and axes when draw=True), usr, order (1-based drawing order, as in R), pred (fitted values at the points), offset and labsize. In R the object is returned invisibly. Using points_regplot(), one can redraw the points (and labels) in case one wants to superimpose the points on top of any elements that were added manually to the plot (see &#x27;Examples&#x27;).</p><h4 class="py-notes-h">Examples</h4><p>Translation of the examples of the R help page.</p></div>
+```
+
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded.</p></div>
+<p>Function to create scatter plots / bubble plots based on meta-regression models.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+regplot(
+    x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None,
+    ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None,
+    digits=2, transf=None, atransf=None, targs=None, level=None, pch=None,
+    psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False,
+    refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None,
+    lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None,
+    draw=True, ax=None, **ddd
+)
+# S3 method for class 'rma'
+regplot(
+    x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None,
+    ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None,
+    digits=2, transf=None, atransf=None, targs=None, level=None, pch=None,
+    psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False,
+    refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None,
+    lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None,
+    draw=True, ax=None, **ddd
+)
+# S3 method for class 'regplot'
+points_regplot(x, trace=None, **ddd)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a model fitted with rma_uni() (or rma()) that includes one or multiple moderators (or the result of regplot() for points_regplot()).<br><span class="small">Python: R also accepts rma.mv and rma.glmm fits; in Python only rma_uni() fits can be plotted so far (other classes raise an error).</span></td></tr><tr data-args="mod" data-r="mod"><td><code>mod</code></td><td><code>mod</code></td><td><code>None</code></td><td>either a scalar to specify the position (1-based, as in R) of the moderator variable in the model or a string to specify the name of the moderator variable. Can be left unspecified when the model has a single moderator.</td></tr><tr data-args="pred" data-r="pred"><td><code>pred</code></td><td><code>pred</code></td><td><code>True</code></td><td>logical to specify whether the (marginal) regression line based on the moderator should be added to the plot (the default is True).<br><span class="small">Python: Passing a result from predict() to pred is not available in Python yet; only True/False is accepted.</span></td></tr><tr data-args="ci" data-r="ci"><td><code>ci</code></td><td><code>ci</code></td><td><code>True</code></td><td>logical to specify whether the corresponding confidence interval bounds should be added to the plot (the default is True).</td></tr><tr data-args="pi" data-r="pi"><td><code>pi</code></td><td><code>pi</code></td><td><code>False</code></td><td>logical to specify whether the corresponding prediction interval bounds should be added to the plot (the default is False).</td></tr><tr data-args="shade" data-r="shade"><td><code>shade</code></td><td><code>shade</code></td><td><code>True</code></td><td>logical to specify whether the confidence/prediction interval regions should be shaded (the default is True). Can also be a two-element vector of strings to specify the colors for shading the confidence and prediction interval regions (if shading only the former, a single color can also be specified).</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits (a pair of numbers). If unspecified, the function sets the x-axis limits to some sensible values.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits (a pair of numbers). If unspecified, the function sets the y-axis limits to some sensible values.</td></tr><tr data-args="predlim" data-r="predlim"><td><code>predlim</code></td><td><code>predlim</code></td><td><code>None</code></td><td>argument to specify the limits of the (marginal) regression line (a pair of numbers). If unspecified, the limits are based on the range of the moderator variable.</td></tr><tr data-args="olim" data-r="olim"><td><code>olim</code></td><td><code>olim</code></td><td><code>None</code></td><td>argument to specify observation limits (a pair of numbers). If unspecified, no limits are used.</td></tr><tr data-args="xlab" data-r="xlab"><td><code>xlab</code></td><td><code>xlab</code></td><td><code>None</code></td><td>title for the x-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="ylab" data-r="ylab"><td><code>ylab</code></td><td><code>ylab</code></td><td><code>None</code></td><td>title for the y-axis. If unspecified, the function sets an appropriate axis title.</td></tr><tr data-args="at" data-r="at"><td><code>at</code></td><td><code>at</code></td><td><code>None</code></td><td>position of the y-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions/labels to some sensible values.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>2</code></td><td>integer to specify the number of decimal places to which the tick mark labels of the y-axis should be rounded (the default is 2).<br><span class="small">Python: R distinguishes 2L (trailing zeros dropped) from 2 (trailing zeros kept); Python takes a plain integer.</span></td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>argument to specify a function to transform the estimates and confidence/prediction interval bounds (e.g., transf=np.exp; see also transf). If unspecified, no transformation is used.</td></tr><tr data-args="atransf" data-r="atransf"><td><code>atransf</code></td><td><code>atransf</code></td><td><code>None</code></td><td>argument to specify a function to transform the y-axis labels (e.g., atransf=np.exp; see also transf). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>optional arguments needed by the function specified via transf or atransf.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>numeric value between 0 and 100 to specify the confidence/prediction interval level (see misc-options for details). The default is to take the value from the object.</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>None</code></td><td>plotting symbol to use for the estimates. By default, an open circle is used (symbol 21, filled with the background color bg). Can also be a vector of values.</td></tr><tr data-args="psize" data-r="psize"><td><code>psize</code></td><td><code>psize</code></td><td><code>None</code></td><td>numeric value to specify the point sizes for the estimates. If unspecified, the point sizes are a function of the model weights. Can also be a vector of values. Can also be a string (either &quot;seinv&quot; or &quot;vinv&quot;) to make the point sizes proportional to the inverse standard errors or inverse sampling variances.</td></tr><tr data-args="plim" data-r="plim"><td><code>plim</code></td><td><code>plim</code></td><td><code>(0.5, 3)</code></td><td>numeric vector of length 2 to scale the point sizes (ignored when a numeric value or vector is specified for psize). See &#x27;Details&#x27;.</td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>string to specify the (border) color of the points (black when unspecified). Can also be a vector.</td></tr><tr data-args="bg" data-r="bg"><td><code>bg</code></td><td><code>bg</code></td><td><code>None</code></td><td>string to specify the background color of open plot symbols (a light grey when unspecified). Can also be a vector.</td></tr><tr data-args="slab" data-r="slab"><td><code>slab</code></td><td><code>slab</code></td><td><code>None</code></td><td>vector with labels for the k studies. If unspecified, the function tries to extract study labels from x.</td></tr><tr data-args="grid" data-r="grid"><td><code>grid</code></td><td><code>grid</code></td><td><code>False</code></td><td>logical to specify whether a grid should be added to the plot. Can also be a color name for the grid.</td></tr><tr data-args="refline" data-r="refline"><td><code>refline</code></td><td><code>refline</code></td><td><code>None</code></td><td>optional numeric value to specify the location of a horizontal reference line that should be added to the plot.</td></tr><tr data-args="label" data-r="label"><td><code>label</code></td><td><code>label</code></td><td><code>None</code></td><td>argument to control the labeling of the points (the default, None, is the same as R&#x27;s FALSE, so no points are labeled). See &#x27;Details&#x27;.</td></tr><tr data-args="offset" data-r="offset"><td><code>offset</code></td><td><code>offset</code></td><td><code>(1, 1)</code></td><td>argument to control the distance between the points and the corresponding labels. See &#x27;Details&#x27;.</td></tr><tr data-args="labsize" data-r="labsize"><td><code>labsize</code></td><td><code>labsize</code></td><td><code>1</code></td><td>numeric value to control the size of the labels.</td></tr><tr data-args="lcol" data-r="lcol"><td><code>lcol</code></td><td><code>lcol</code></td><td><code>None</code></td><td>optional vector of (up to) four elements to specify the color of the regression line, of the confidence interval bounds, of the prediction interval bounds, and of the horizontal reference line.</td></tr><tr data-args="lty" data-r="lty"><td><code>lty</code></td><td><code>lty</code></td><td><code>None</code></td><td>optional vector of (up to) four elements to specify the line type of the regression line, of the confidence interval bounds, of the prediction interval bounds, and of the horizontal reference line.</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>None</code></td><td>optional vector of (up to) four elements to specify the line width of the regression line, of the confidence interval bounds, of the prediction interval bounds, and of the horizontal reference line.</td></tr><tr data-args="legend" data-r="legend"><td><code>legend</code></td><td><code>legend</code></td><td><code>False</code></td><td>logical to specify whether a legend should be added to the plot (the default is False). Can also be a position keyword or a dict. See &#x27;Details&#x27;.</td></tr><tr data-args="xvals" data-r="xvals"><td><code>xvals</code></td><td><code>xvals</code></td><td><code>None</code></td><td>optional numeric vector to specify the values of the moderator for which predicted values should be computed.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments. For points_regplot(), further graphical arguments are recorded on the redrawn points and labels.<br><span class="small">Python: regplot() itself takes no further graphical arguments in Python yet (for example, R&#x27;s xaxt=&quot;n&quot; cannot be passed); unknown keyword arguments raise an error.</span><br><span class="small">Python: also accepted here: <code>trace (points_regplot)</code> (For points_regplot(): the trace to which the points are added (for example the trace element of the regplot() result); a new trace if None.)</span></td></tr><tr data-args="grep" data-r=""><td><code>grep</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> When mod is a string and grep=True, the moderator is found by a regular-expression search of the coefficient names (fixed=True matches the string literally); otherwise an exact or unique partial match is used.</td></tr><tr data-args="fixed" data-r=""><td><code>fixed</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> When mod is a string and grep=True, the moderator is found by a regular-expression search of the coefficient names (fixed=True matches the string literally); otherwise an exact or unique partial match is used.</td></tr><tr data-args="at_lab" data-r=""><td><code>at_lab</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Optional labels for the y-axis tick marks given via at (replaces the automatically formatted labels).</td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Draw=True renders the recorded plot with matplotlib (into the axes ax if given); draw=False only records the graphics calls (returned as the trace element).</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Draw=True renders the recorded plot with matplotlib (into the axes ax if given); draw=False only records the graphics calls (returned as the trace element).</td></tr><tr data-args="" data-r=""><td><code>trace</code><br><em>not an argument of regplot</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> For points_regplot(): the trace to which the points are added (for example the trace element of the regplot() result); a new trace if None.<br><span class="small">Python: taken by <a href="points_regplot.html"><code>points_regplot</code></a> (<code>trace</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The function draws a scatter plot of the values of a moderator variable in a meta-regression model (on the x-axis) against the effect size estimates (on the y-axis). The regression line from the model (with corresponding confidence interval bounds) is added to the plot by default. These types of plots are also often referred to as &#x27;bubble plots&#x27; as the points are typically drawn in different sizes to reflect their precision or weight in the model.</p><p>If the model includes multiple moderators, one must specify via argument mod either the position (as a number) or the name (as a string) of the moderator variable to place on the x-axis. The regression line then reflects the &#x27;marginal&#x27; relationship between the chosen moderator and the estimates (i.e., all other moderators except the one being plotted are held constant at their means).</p><p>By default (i.e., when psize is not specified), the size of the points is a function of the square root of the model weights. This way, their area is proportional to the weights. However, the point sizes are rescaled so that the smallest point size is plim[1] and the largest point size is plim[2] (R&#x27;s 1-based positions; the first and second elements). As a result, their relative sizes (i.e., areas) no longer exactly correspond to their relative weights. If exactly relative point sizes are desired, one can set the second element of plim to a missing value (np.nan), in which case the points are rescaled so that the smallest point size corresponds to the first element and all other points are scaled accordingly. As a result, the largest point may be very large. Alternatively, one can set the first element to a missing value, in which case the points are rescaled so that the largest point size corresponds to the second element and all other points are scaled accordingly. As a result, the smallest point may be very small. To avoid the latter, one can also give a third element, which enforces a minimal point size.</p><p>One can also set psize to a scalar (e.g., psize=1) to avoid that the points are drawn in different sizes. One can also specify the point sizes manually by passing a vector of the appropriate length to psize. Finally, one can also set psize to either &quot;seinv&quot; or &quot;vinv&quot; to make the point sizes proportional to the inverse standard errors or inverse sampling variances.</p><p>With the label argument, one can control whether points in the plot will be labeled. If label=&quot;all&quot; (or label=True), all points in the plot will be labeled. If label=&quot;ciout&quot; or label=&quot;piout&quot;, points falling outside of the confidence/prediction interval will be labeled. Alternatively, one can set this argument to a logical or numeric vector to specify which points should be labeled (numeric values are 1-based study positions, as in R). The labels are placed above the points when they fall above the regression line and otherwise below. With the offset argument, one can adjust the distance between the labels and the corresponding points. This can either be a single numeric value, which is used as a multiplicative factor for the point sizes (so that the distance between labels and points is larger for larger points) or a numeric vector with two values, where the first is used as an additive factor independent of the point sizes and the second again as a multiplicative factor for the point sizes. The values are given as percentages of the y-axis range. It may take some trial and error to find two values for the offset argument so that the labels are placed right next to the boundary of the points. With labsize, one can control the size of the labels.</p><p>One can also pass an object from predict() to the pred argument (together with xvals). This is useful when the meta-regression model reflects a more complex relationship between the moderator variable and the estimates (e.g., when using polynomials or splines) or when the model involves interactions.</p><p>By setting the legend argument to True, a legend is added to the plot. One can also use a keyword for this argument to specify the position of the legend (e.g., legend=&quot;topright&quot;). Finally, this argument can also be a dict, with keys x, y, inset, and cex, which control the position, inset and size of the legend (keys not specified are set to defaults).</p>
+```
+
+## Note
+
+```{raw} html
+<p>For certain types of models, it may not be possible to draw the prediction interval bounds (if this is the case, a warning will be issued).</p><p>For argument slab and when specifying vectors for arguments pch, psize, col, bg, and/or label (for a logical vector), the variables specified are assumed to be of the same length as the data passed to the model fitting function. Any subsetting and removal of studies with missing values is automatically applied to the variables specified via these arguments.</p><p>If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits (i.e., the estimates and confidence/prediction interval bounds cannot exceed those limits then).</p>
+```
+
+## Value
+
+```{raw} html
+<p>An object of class <code>&quot;regplot&quot;</code> with components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>slab</code></td><td><code>slab</code></td><td>the study labels</td></tr><tr><td><code>ids</code></td><td><code>ids</code></td><td>the study ids</td></tr><tr><td><code>xi</code></td><td><code>xi</code></td><td>the x-axis coordinates of the points that were plotted.</td></tr><tr><td><code>yi</code></td><td><code>yi</code></td><td>the y-axis coordinates of the points that were plotted.</td></tr><tr><td><code>pch</code></td><td><code>pch</code></td><td>the plotting symbols of the points that were plotted.</td></tr><tr><td><code>psize</code></td><td><code>psize</code></td><td>the point sizes of the points that were plotted.</td></tr><tr><td><code>col</code></td><td><code>col</code></td><td>the colors of the points that were plotted.</td></tr><tr><td><code>bg</code></td><td><code>bg</code></td><td>the background colors of the points that were plotted.</td></tr><tr><td><code>label</code></td><td><code>label</code></td><td>logical vector indicating whether a point was labeled.</td></tr></tbody></table><p>Note that the object is returned invisibly. Using <code>points.regplot</code>, one can redraw the points (and labels) in case one wants to superimpose the points on top of any elements that were added manually to the plot (see &#x27;Examples&#x27;).</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Thompson, S. G., &amp; Higgins, J. P. T. (2002). How should meta-regression analyses be undertaken and interpreted? Statistics in Medicine, 21(11), 1559-1573. <a href="https://doi.org/10.1002/sim.1187">https://doi.org/10.1002/sim.1187</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="rma_glmm.html"><code>rma_glmm</code></a>: fit a generalized linear mixed model directly to counts</li><li><a href="rma_mv.html"><code>rma_mv</code></a>: fit multilevel and multivariate models with several random effects</li><li><a href="predict.html"><code>predict</code></a>: predicted values with confidence and prediction intervals, also for chosen moderator values</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/regplot.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import escalc, rma, predict, regplot
+
+### copy BCG vaccine data into 'dat'
+dat_bcg = load_dataset("dat.bcg")
+
+### calculate log risk ratios and corresponding sampling variances
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=dat_bcg)
+
+############################################################################
+### fit mixed-effects model with absolute latitude as a moderator
+res = rma("yi", "vi", mods="~ ablat", data=dat)
+print(res)
+
+### draw plot
+regplot(res, mod="ablat", xlab="Absolute Latitude")
+### adjust x-axis limits and back-transform to risk ratios
+regplot(res, mod="ablat", xlab="Absolute Latitude", xlim=[0, 60], transf=np.exp)
+### also extend the prediction limits for the regression line
+regplot(res, mod="ablat", xlab="Absolute Latitude", xlim=[0, 60], predlim=[0, 60], transf=np.exp)
+### add the prediction interval to the plot, add a reference line at 1, and add a legend
+regplot(res, mod="ablat", pi=True, xlab="Absolute Latitude", xlim=[0, 60], predlim=[0, 60], transf=np.exp,
+        refline=1, legend=True)
+### label points outside of the prediction interval
+regplot(res, mod="ablat", pi=True, xlab="Absolute Latitude", xlim=[0, 60], predlim=[0, 60], transf=np.exp,
+        refline=1, legend=True, label="piout", labsize=0.8)
+
+############################################################################
+### fit mixed-effects model with absolute latitude and publication year as moderators
+res = rma("yi", "vi", mods="~ ablat + year", data=dat)
+print(res)
+
+### plot the marginal relationships
+regplot(res, mod="ablat", xlab="Absolute Latitude")
+regplot(res, mod="year", xlab="Publication Year")
+
+############################################################################
+### fit a quadratic polynomial meta-regression model
+res = rma("yi", "vi", mods="~ ablat + I(ablat^2)", data=dat)
+print(res)
+
+### compute predicted values using predict()
+xs = np.linspace(0, 60, 601)
+tmp = predict(res, newmods=np.column_stack([xs, xs ** 2]))
+
+### can now pass these results to the 'pred' argument (and have to specify xvals accordingly)
+regplot(res, mod="ablat", pred=tmp, xlab="Absolute Latitude", xlim=[0, 60], xvals=xs)
+### back-transform to risk ratios and add reference line
+regplot(res, mod="ablat", pred=tmp, xlab="Absolute Latitude", xlim=[0, 60], xvals=xs,
+                          transf=np.exp, refline=1)
+
+############################################################################
+### fit a model with an interaction between a quantitative and a categorical predictor
+### (note: only for illustration purposes; this model is too complex for this dataset)
+res = rma("yi", "vi", mods="~ ablat * alloc", data=dat)
+print(res)
+
+### draw bubble plot but do not add regression line or CI
+tmp = regplot(res, mod="ablat", xlab="Absolute Latitude", xlim=[0, 60], pred=False, ci=False)
+
+### add regression lines for the three alloc levels (the lines()/points() drawing calls are base R, not translated)
+xs = np.linspace(0, 60, 100)
+z = np.zeros_like(xs); o = np.ones_like(xs)
+preds = predict(res, newmods=np.column_stack([xs, z, z, z, z]))
+preds = predict(res, newmods=np.column_stack([xs, o, z, xs, z]))
+preds = predict(res, newmods=np.column_stack([xs, z, o, z, xs]))
+
+### add points back to the plot (so they are on top of the lines)
+# Python: points() is a base R graphics call, not translated
+
+############################################################################
+### an example where we place a dichotomous variable on the x-axis
+
+### dichotomize the 'random' variable
+dat["random"] = (np.asarray(dat["alloc"], dtype=object) == "random").astype(float)
+
+### fit mixed-effects model with this dummy variable as moderator
+res = rma("yi", "vi", mods="~ random", data=dat)
+print(res)
+
+### draw bubble plot
+regplot(res, mod="random")
+### draw bubble plot and add a nicer x-axis
+regplot(res, mod="random", xlab="Method of Treatment Allocation")   # Python: axis() is base R graphics, not translated
+
+############################################################################
+### an example where we place a categorical variable with more than two levels
+### on the x-axis; this is done with a small trick, representing the moderator
+### as a polynomial regression model
+
+### fit mixed-effects model with a three-level factor
+res = rma("yi", "vi", mods="~ alloc", data=dat)
+print(res)
+
+### compute the predicted pooled effect for each level of the factor
+print(predict(res, newmods=np.array([[0, 0], [1, 0], [0, 1]], dtype=float)))
+
+### represent the three-level factor as a quadratic polynomial model
+levs = sorted(set(dat["alloc"]))
+dat["anum"] = np.array([levs.index(a) + 1 for a in dat["alloc"]], dtype=float)
+res = rma("yi", "vi", mods="~ poly(anum, degree=2, raw=TRUE)", data=dat)
+print(res)
+
+### compute the predicted pooled effect for each level of the factor
+### (note that these values are exactly the same as above)
+pred = predict(res, newmods=np.column_stack([[1., 2., 3.], [1., 4., 9.]]))
+print(pred)
+
+### draw bubble plot, placing the linear (1:3) term on the x-axis and add a
+### nicer x-axis for the three levels
+regplot(res, mod=2, pred=pred, xvals=[1, 2, 3], xlim=[1, 3], xlab="Allocation Method")
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0806 (SE = 0.0658)
+tau (square root of estimated tau^2 value):             0.2840
+I^2 (residual heterogeneity / unaccounted variability): 66.62%
+H^2 (unaccounted variability / sampling variability):   3.00
+R^2 (amount of heterogeneity accounted for):            74.26%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.4961, p-val = 0.0015
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/regplot.html#examples">the examples of the R help page <code>regplot</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;regplot&quot;, matched: 22 of 24 recorded R cases and the record lists gaps (see the gap line); for the group &quot;na.action paths (exclude, pass, fail, invalid) in the plot functions&quot;, matched: 22 of 22 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>regplot</dd>
-<dt>R reference cases</dt><dd>8</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>8 (recorded test report only (the plot suite re-ran its own suites; the project team did not))</dd>
-<dt>Unmatched, measured gap</dt><dd>none</dd>
-<dt>Source</dt><dd><code>project notes (plot comparison record)</code></dd>
+<dt>R reference cases</dt><dd>24</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 24 R cases matched, 2 did not; 3 of the 24 are R errors, which Python also raised with the same text in 3 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. g.mod2: moderator model with an uncentred year (DL): confidence-band polygon coordinates differ from R by about 1e-10 to 2e-10 relative, just above the tolerance (ill-conditioned X&#x27;WX; R&#x27;s own rounding); g.mod.index: moderator model with an uncentred year (DL): confidence-band polygon coordinates differ from R by about 1e-10 to 2e-10 relative, just above the tolerance (ill-conditioned X&#x27;WX; R&#x27;s own rounding)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Rendering is a re-draw, not a pixel copy (plot record): the figure data and shapes were compared as recorded graphics primitives, not as pixels.</p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#p_regplot">this group on the Verification page</a>.</p>
+<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
+<dl class="ev">
+<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid) in the plot functions</dd>
+<dt>R reference cases</dt><dd>22</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 R cases matched, 0 did not; 2 of the 22 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#plots_regplot">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.regplot(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/regplot.html"><code>regplot</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/regplot.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/regplot.html"><code>regplot</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>regplot</code>)</th><th>Julia (<code>regplot</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>regplot</td><td>regplot</td></tr>
-<tr><th>R reference cases</th><td>8</td><td>8</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>8 (recorded test report only (the plot suite re-ran its own suites; the project team did not))</td><td>8 matched (recorded test report).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none</td><td>none</td></tr>
-</tbody></table>
-<p class="note"><strong>Numbers: SAME NUMBERS (groups differ).</strong> R reference case count: 8 on both. matched count: 8 on both. The two implementations&#x27; reports divide the functions into different groups, so the group figures cover different sets of functions.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (plot comparison record): | regplot | 8 | 8 | 8 | none |
-
-The project notes (plot comparison record): Data and shapes agree with R. Rendering is a re-draw, not a pixel copy.</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/regplot.html"><code>regplot</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/regplot.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>regplot</code>, <code>regplot.rma</code>.</p>
+<p>R help page: <a href="topics/regplot.html"><code>regplot</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

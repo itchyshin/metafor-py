@@ -1,0 +1,21 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "One interface difference: in R and Python the extra arguments",
+   "python": "In R and Python the extra arguments of the back-transformation are passed as `targs`.",
+   "julia": "One interface difference from R: in Julia `predict` takes `targs` too, but the\nforest function applies the transformation to one value at a time without the extra arguments, so the snippet wraps `transf_ipft_hm` in a small function\n(`back`) that already holds the sample sizes."
+  },
+  {
+   "match": "The same plot drawn by each language, on the proportion scale",
+   "python": "The same plot drawn in Python and in R, on the proportion scale (Python first, then R).",
+   "julia": "The same plot drawn in Julia and in R, on the proportion scale (Julia first, then R)."
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  }
+ ]
+}

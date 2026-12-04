@@ -1,0 +1,144 @@
+{
+  "topic": "methods.escalc",
+  "title": "Methods for 'escalc' Objects",
+  "r_functions": [
+    "[.escalc",
+    "$<-.escalc",
+    "cbind.escalc",
+    "rbind.escalc"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "getitem_escalc",
+        "r_name": "[.escalc",
+        "signature": "getitem_escalc(x, i=<missing>, j=<missing>, drop=<missing>, list_style=False)"
+      },
+      {
+        "native_name": "dollar_assign_escalc",
+        "r_name": "$<-.escalc",
+        "signature": "dollar_assign_escalc(x, name, value)"
+      },
+      {
+        "native_name": "cbind_escalc",
+        "r_name": "cbind.escalc",
+        "signature": "cbind_escalc(*args, **named)"
+      },
+      {
+        "native_name": "rbind_escalc",
+        "r_name": "rbind.escalc",
+        "signature": "rbind_escalc(*args, deparse_level=1)"
+      }
+    ]
+  },
+  "description": "Methods for escalc results (objects of R class \"escalc\").",
+  "usage": [
+    "getitem_escalc(x, i, j, drop=None)",
+    "dollar_assign_escalc(x, name, value)  # also x[name] = value",
+    "cbind_escalc(*args, **named)",
+    "rbind_escalc(*args, deparse_level=1)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an Escalc object (the result of escalc).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "i",
+      "native_name": "i",
+      "default": "missing",
+      "description": "rows to keep (getitem_escalc): 0-based integers, a boolean mask (None entries are missing), a slice, a list of row names, or a function f(columns) that receives a dict of the columns and returns one of these (this replaces R's evaluation of i inside the object, for example lambda c: c[\"alloc\"] == \"random\"). Negative-index exclusion as in R is not offered; use a mask.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "j, drop",
+      "default": "missing",
+      "description": "other arguments. For getitem_escalc: j selects columns (names, 0-based integers, a boolean mask or a slice) and drop specifies whether a single selected column is returned as a vector (default True when only columns are selected and one remains, False otherwise). For cbind_escalc and rbind_escalc, the objects to combine are given positionally; cbind_escalc takes named vectors as keyword arguments (they become new columns).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "name",
+      "native_name": "name",
+      "default": null,
+      "description": "dollar_assign_escalc: the name of the column to add, replace or remove.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "value",
+      "native_name": "value",
+      "default": null,
+      "description": "dollar_assign_escalc: the new values (a scalar or a vector whose length divides the number of rows is recycled); None removes the column.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "deparse.level",
+      "native_name": "deparse_level",
+      "default": "1",
+      "description": "rbind_escalc: kept for compatibility with R's rbind; it has no effect.",
+      "availability": "available",
+      "note": "Not available in cbind_escalc, where any keyword argument becomes a new column."
+    },
+    {
+      "r_name": null,
+      "native_name": "list_style",
+      "default": "False",
+      "description": "getitem_escalc: True mimics R's x[j] (select columns only, never drop).",
+      "availability": "available",
+      "note": "Python only."
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": "For getitem_escalc, any variables used in the i argument are searched for within object x first when i is given as a function of the columns (see Examples). In R, this happens automatically for an expression such as dat[alloc == \"random\",].",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/methods.escalc.py",
+    "note": "The examples of the R help page, translated line by line."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "note",
+    "author",
+    "references",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "Each function returns an Escalc object (getitem_escalc can also return a single column as a vector, as in R). dollar_assign_escalc changes x in place and returns it.",
+        "fields": []
+      }
+    },
+    {
+      "heading": "See also",
+      "see_also": [
+        "escalc",
+        "summary_escalc"
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "..."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The data are simulated for this page and described by `make_data.R`: 24 subjects, each measured at four time points (0, 2, 4 and 6 years after baseline), with average intercept 22, average slope 0.6, SD of the true intercepts 2.0,",
+   "python": "The data are simulated for this page and described by `make_data.R`: 24 subjects, each measured at four time points (0, 2, 4 and 6 years after baseline), with average intercept 22, average slope 0.6, SD of the true intercepts 2.0,\nSD of the true slopes 0.25, correlation 0.2 between them and residual SD 1.3. The file `growth.csv` holds the 96 rows, with the columns subject, age (time in years since baseline) and y (outcome in mm), and is read by R and Python.",
+   "julia": "The data are simulated for this page and described by `make_data.R`: 24 subjects, each measured at four time points (0, 2, 4 and 6 years after baseline), with average intercept 22, average slope 0.6, SD of the true intercepts 2.0,\nSD of the true slopes 0.25, correlation 0.2 between them and residual SD 1.3. The file `growth.csv` holds the 96 rows, with the columns subject, age (time in years since baseline) and y (outcome in mm), and is read by R and Julia."
+  },
+  {
+   "match": "Versions used for the saved results: R metafor 5.3-4 with nlme 3.1.169 for the mixed-effects model; metafor for Python with statsmodels 0.15.0 (`MixedLM`); metafor for Julia with MixedModels.jl 5.11.0.",
+   "python": "Versions used for the saved results: R metafor 5.3-4 with nlme 3.1.169 for the mixed-effects model; metafor for Python with statsmodels 0.15.0 (`MixedLM`).",
+   "julia": "Versions used for the saved results: R metafor 5.3-4 with nlme 3.1.169 for the mixed-effects model; metafor for Julia with MixedModels.jl 5.11.0."
+  },
+  {
+   "match": "1. One-stage route: fit the mixed-effects model with random intercepts and slopes by REML (`lme()` in R, `MixedLM` in Python, `MixedModel` in Julia).",
+   "python": "1. One-stage route: fit the mixed-effects model with random intercepts and slopes by REML (`lme()` in R, `MixedLM` in Python).",
+   "julia": "1. One-stage route: fit the mixed-effects model with random intercepts and slopes by REML (`lme()` in R, `MixedModel` in Julia)."
+  },
+  {
+   "match": "R 5.3-4 values first, then the three languages side by side.",
+   "python": "R 5.3-4 values first, then Python and R side by side.",
+   "julia": "R 5.3-4 values first, then Julia and R side by side."
+  },
+  {
+   "match": "The two average lines lie almost on top of each other in all three figures. The grey lines are the 24 subjects.",
+   "python": "The two average lines lie almost on top of each other in both figures. The grey lines are the 24 subjects.",
+   "julia": "The two average lines lie almost on top of each other in both figures. The grey lines are the 24 subjects."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 25 quantities. The largest absolute difference from R in any of them is 2.0e-05; 5 of them differ by more than the tolerance of 1e-6.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 25 quantities. The largest absolute difference from R in any of them is 2.0e-05; 5 of them differ by more than the tolerance of 1e-6.\nThe differences are not spread evenly. Everything computed in closed form (stage 1 regressions, V, the coefficients) and the stage 2 fits by `rma.mv()` agree to 2.1e-10 or better. The\nmixed-effects block carries all the larger differences, up to 2.0e-05: the variance components of a mixed model are found by a numerical optimiser, and nlme and statsmodels stop at slightly different\npoints, so SDs, the correlation and the standard errors agree to about four or five decimal places, not to six. The average intercept and slope agree to rounding error because the design is balanced (the same four time points for every subject), in which case the fixed effects do not depend on the variance components.\nThe tolerance in the check column is 1e-6 for every row. All values were produced by the scripts in this folder.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 25 quantities. The largest absolute difference from R in any of them is 1.7e-05; 5 of them differ by more than the tolerance of 1e-6.\nThe differences are not spread evenly. Everything computed in closed form (stage 1 regressions, V, the coefficients) and the stage 2 fits by `rma.mv()` agree to 2.1e-10 or better. The\nmixed-effects block carries all the larger differences, up to 1.7e-05: the variance components of a mixed model are found by a numerical optimiser, and nlme and MixedModels.jl stop at slightly different\npoints, so SDs, the correlation and the standard errors agree to about four or five decimal places, not to six. The average intercept and slope agree to rounding error because the design is balanced (the same four time points for every subject), in which case the fixed effects do not depend on the variance components.\nThe tolerance in the check column is 1e-6 for every row. All values were produced by the scripts in this folder."
+  },
+  {
+   "match": "Nothing needed for this page is missing from the Python or Julia copies of metafor: `bldiag()`, `struct = \"UN\"` and a model matrix built from a formula in `mods` all ran here in both languages (the scripts above). `lmList()` and `augPred()` are nlme functions, not metafor functions: a check in R 5.3-4, in metafor for Python and in metafor for Julia found neither name in metafor, so the per-subject fits are written out in each language (a few lines of least squares) and the profile figure is drawn directly. The mixed-effects model itself is not part of metafor: it is fitted with nlme in R, statsmodels in Python and",
+   "python": "Nothing needed for this page is missing from the Python copy of metafor: `bldiag()`, `struct = \"UN\"` and a model matrix built from a formula in `mods` all ran here in Python (the scripts above). `lmList()` and `augPred()` are nlme functions, not metafor functions: a check in R 5.3-4 and in metafor for Python found neither name in metafor, so the per-subject fits are written out in each language (a few lines of least squares) and the profile figure is drawn directly. The mixed-effects model itself is not part of metafor: it is fitted with nlme in R and statsmodels in Python, and the two programs differ slightly in the optimiser and in how they report variance components.",
+   "julia": "Nothing needed for this page is missing from the Julia copy of metafor: `bldiag()`, `struct = \"UN\"` and a model matrix built from a formula in `mods` all ran here in Julia (the scripts above). `lmList()` and `augPred()` are nlme functions, not metafor functions: a check in R 5.3-4 and in metafor for Julia found neither name in metafor, so the per-subject fits are written out in each language (a few lines of least squares) and the profile figure is drawn directly. The mixed-effects model itself is not part of metafor: it is fitted with nlme in R and\nMixedModels.jl in Julia, and the two programs differ slightly in the optimiser and in how they report variance components."
+  }
+ ]
+}

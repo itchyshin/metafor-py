@@ -1,0 +1,193 @@
+---
+orphan: true
+---
+
+```{raw} html
+<p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p>
+```
+
+# `to.long`
+
+```{raw} html
+<p class="rd-title">Convert Data from Vector to Long Format</p><p class="small">R help page <a href="to.long.html"><code>to.long</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/to.long.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>to.long</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../to_long.html"><code>to_long</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>A data frame (an RFrame) with either $k$, $2 \times k$, or $4 \times k$ rows and an appropriate number of columns (depending on the data type) with the data in long format. If append=True and a data frame was specified via the data argument, then the data in long format are appended to the original data frame (with rows repeated an appropriate number of times).</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>Function to convert summary data in vector format to the corresponding long format.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+to_long(
+    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
+    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,
+    sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None,
+    data=None, slab=None, subset=None, add=0.5, to="none", drop00=False,
+    vlong=False, append=True, var_names=None
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="measure" data-r="measure"><td><code>measure</code></td><td><code>measure</code></td><td><code>None</code></td><td>a character string to specify the effect size measure corresponding to the summary data supplied. See Details and the documentation of the escalc function for possible options.</td></tr><tr data-args="ai" data-r="ai"><td><code>ai</code></td><td><code>ai</code></td><td><code>None</code></td><td>vector with the 2×2 table frequencies (upper left cell). (array_like, or a column name (str) when data is given)</td></tr><tr data-args="bi" data-r="bi"><td><code>bi</code></td><td><code>bi</code></td><td><code>None</code></td><td>vector with the 2×2 table frequencies (upper right cell).</td></tr><tr data-args="ci" data-r="ci"><td><code>ci</code></td><td><code>ci</code></td><td><code>None</code></td><td>vector with the 2×2 table frequencies (lower left cell).</td></tr><tr data-args="di" data-r="di"><td><code>di</code></td><td><code>di</code></td><td><code>None</code></td><td>vector with the 2×2 table frequencies (lower right cell).</td></tr><tr data-args="n1i" data-r="n1i"><td><code>n1i</code></td><td><code>n1i</code></td><td><code>None</code></td><td>vector with the group sizes or row totals (first group/row).</td></tr><tr data-args="n2i" data-r="n2i"><td><code>n2i</code></td><td><code>n2i</code></td><td><code>None</code></td><td>vector with the group sizes or row totals (second group/row).</td></tr><tr data-args="x1i" data-r="x1i"><td><code>x1i</code></td><td><code>x1i</code></td><td><code>None</code></td><td>vector with the number of events (first group).</td></tr><tr data-args="x2i" data-r="x2i"><td><code>x2i</code></td><td><code>x2i</code></td><td><code>None</code></td><td>vector with the number of events (second group).</td></tr><tr data-args="t1i" data-r="t1i"><td><code>t1i</code></td><td><code>t1i</code></td><td><code>None</code></td><td>vector with the total person-times (first group).</td></tr><tr data-args="t2i" data-r="t2i"><td><code>t2i</code></td><td><code>t2i</code></td><td><code>None</code></td><td>vector with the total person-times (second group).</td></tr><tr data-args="m1i" data-r="m1i"><td><code>m1i</code></td><td><code>m1i</code></td><td><code>None</code></td><td>vector with the means (first group or time point).</td></tr><tr data-args="m2i" data-r="m2i"><td><code>m2i</code></td><td><code>m2i</code></td><td><code>None</code></td><td>vector with the means (second group or time point).</td></tr><tr data-args="sd1i" data-r="sd1i"><td><code>sd1i</code></td><td><code>sd1i</code></td><td><code>None</code></td><td>vector with the standard deviations (first group or time point).</td></tr><tr data-args="sd2i" data-r="sd2i"><td><code>sd2i</code></td><td><code>sd2i</code></td><td><code>None</code></td><td>vector with the standard deviations (second group or time point).</td></tr><tr data-args="xi" data-r="xi"><td><code>xi</code></td><td><code>xi</code></td><td><code>None</code></td><td>vector with the frequencies of the event of interest.</td></tr><tr data-args="mi" data-r="mi"><td><code>mi</code></td><td><code>mi</code></td><td><code>None</code></td><td>vector with the frequencies of the complement of the event of interest or the group means.</td></tr><tr data-args="ri" data-r="ri"><td><code>ri</code></td><td><code>ri</code></td><td><code>None</code></td><td>vector with the raw correlation coefficients.</td></tr><tr data-args="ti" data-r="ti"><td><code>ti</code></td><td><code>ti</code></td><td><code>None</code></td><td>vector with the total person-times.</td></tr><tr data-args="sdi" data-r="sdi"><td><code>sdi</code></td><td><code>sdi</code></td><td><code>None</code></td><td>vector with the standard deviations.</td></tr><tr data-args="ni" data-r="ni"><td><code>ni</code></td><td><code>ni</code></td><td><code>None</code></td><td>vector with the sample/group sizes.</td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td>optional data frame containing the variables given to the arguments above (a pandas DataFrame, an RFrame or a dict of columns).</td></tr><tr data-args="slab" data-r="slab"><td><code>slab</code></td><td><code>slab</code></td><td><code>None</code></td><td>optional vector with labels for the studies.</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td>optional (logical or numeric) vector to specify the subset of studies that should included in the data frame returned by the function (numeric positions are 1-based, as in R).</td></tr><tr data-args="add" data-r="add"><td><code>add</code></td><td><code>add</code></td><td><code>0.5</code></td><td>see the documentation of the escalc function.</td></tr><tr data-args="to" data-r="to"><td><code>to</code></td><td><code>to</code></td><td><code>&quot;none&quot;</code></td><td>see the documentation of the escalc function.</td></tr><tr data-args="drop00" data-r="drop00"><td><code>drop00</code></td><td><code>drop00</code></td><td><code>False</code></td><td>see the documentation of the escalc function.</td></tr><tr data-args="vlong" data-r="vlong"><td><code>vlong</code></td><td><code>vlong</code></td><td><code>False</code></td><td>optional logical whether a very long format should be used (only relevant for 2×2 or 1×2 table data).</td></tr><tr data-args="append" data-r="append"><td><code>append</code></td><td><code>append</code></td><td><code>True</code></td><td>logical to specify whether the data frame specified via the data argument (if one has been specified) should be returned together with the long format data (the default is True). Can also be a character or numeric vector to specify which variables from data to append (numeric positions are 1-based).</td></tr><tr data-args="var_names" data-r="var.names"><td><code>var_names</code></td><td><code>var.names</code></td><td><code>None</code></td><td>optional character vector with variable names (the length depends on the data type). If unspecified, the function sets appropriate variable names by default.</td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The escalc function describes a wide variety of effect size measures that can be computed for a meta-analysis. The summary data used to compute those measures are typically contained in vectors, each element corresponding to a study. The to_long function takes this information and constructs a long format dataset from these data.</p><p>For example, in various fields (such as the health and medical sciences), the response variable measured is often dichotomous (binary), so that the data from a study comparing two different groups can be expressed in terms of a 2×2 table, such as:</p><p>|         | outcome 1 | outcome 2 | total |<br>
+|---------|-----------|-----------|-------|<br>
+| group 1 | ai | bi | n1i |<br>
+| group 2 | ci | di | n2i |</p><p>where ai, bi, ci, and di denote the cell frequencies (i.e., the number of individuals falling into a particular category) and n1i and n2i the row totals (i.e., the group sizes).</p><p>The cell frequencies in $k$ such 2×2 tables can be specified via the ai, bi, ci, and di arguments (or alternatively, via the ai, ci, n1i, and n2i arguments). The function then creates the corresponding long format dataset. The measure argument should then be set equal to one of the effect size measures that can be computed based on this type of data, such as &quot;RR&quot;, &quot;OR&quot;, &quot;RD&quot; (it is not relevant which specific measure is chosen, as long as it corresponds to the specified summary data). See the documentation of the escalc function for more details on the types of data formats available.</p><p>The long format for data of this type consists of two rows per study, a factor indicating the study (default name study), a dummy variable indicating the group (default name group, coded as 1 and 2), and two variables indicating the number of individuals experiencing outcome 1 or outcome 2 (default names out1 and out2). Alternatively, if vlong=True, then the long format consists of four rows per study, a factor indicating the study (default name study), a dummy variable indicating the group (default name group, coded as 1 and 2), a dummy variable indicating the outcome (default name outcome, coded as 1 and 2), and a variable indicating the frequency of the respective outcome (default name freq).</p><p>The default variable names can be changed via the var_names argument (must be of the appropriate length, depending on the data type).</p><p>The examples below illustrate the use of this function.</p>
+```
+
+## Value
+
+```{raw} html
+<p>A data frame with either $k$, $2 \times k$, or $4 \times k$ rows and an appropriate number of columns (depending on the data type) with the data in long format. If <code>append=TRUE</code> and a data frame was specified via the <code>data</code> argument, then the data in long format are appended to the original data frame (with rows repeated an appropriate number of times).</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="../escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li><li><a href="../to_table.html"><code>to_table</code></a>: turn a data set into an array of 2x2 or similar tables</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/to.long.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import to_long
+def _cols(df):  # Python: rcalc/to_long/to_table/to_wide do not accept a DataFrame yet, so pass its columns
+    return {c: df[c].to_numpy() for c in df.columns} if hasattr(df, "columns") else df
+
+dat_bcg = load_dataset("dat.bcg")
+### convert data to long format
+print(dat_bcg)
+dat_long = to_long(measure="OR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=_cols(dat_bcg))
+print(dat_long.format())
+
+### extra long format
+dat = to_long(measure="OR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=_cols(dat_bcg), vlong=True)
+print(dat.format())
+
+### select variables to append
+dat_long = to_long(measure="OR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=_cols(dat_bcg), append=["author", "year"])
+print(dat_long.format())
+dat_long = to_long(measure="OR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=_cols(dat_bcg), append=[2, 3])
+print(dat_long.format())
+
+### convert data to long format
+dat_hart = load_dataset("dat.hart1999")
+dat_long = to_long(measure="IRR", x1i="x1i", x2i="x2i", t1i="t1i", t2i="t2i", data=_cols(dat_hart),
+                   var_names=["id", "group", "events", "ptime"])
+print(dat_long.format())
+
+### convert data to long format
+dat_normand = load_dataset("dat.normand1999")
+dat_long = to_long(measure="MD", m1i="m1i", sd1i="sd1i", n1i="n1i", m2i="m2i", sd2i="sd2i", n2i="n2i",
+                   data=_cols(dat_normand), var_names=["id", "group", "mean", "sd", "n"])
+print(dat_long.format())
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+    trial                author  year  ...   cneg  ablat       alloc
+0       1               Aronson  1948  ...    128     44      random
+1       2      Ferguson & Simes  1949  ...    274     55      random
+2       3       Rosenthal et al  1960  ...    209     42      random
+3       4     Hart & Sutherland  1977  ...  12619     52      random
+4       5  Frimodt-Moller et al  1973  ...   5761     13   alternate
+5       6       Stein & Aronson  1953  ...   1079     44   alternate
+6       7      Vandiviere et al  1973  ...    619     19      random
+7       8            TPT Madras  1980  ...  87892     13      random
+8       9      Coetzee & Berjak  1968  ...   7232     27      random
+9      10       Rosenthal et al  1961  ...   1600     42  systematic
+10     11        Comstock et al  1974  ...  27197     18  systematic
+11     12    Comstock & Webster  1969  ...   2338     33  systematic
+12     13        Comstock et al  1976  ...  17825     33  systematic
+
+[13 rows x 9 columns]
+   trial               author year tpos  tneg cpos  cneg ablat      alloc study
+1      1              Aronson 1948    4   119   11   128    44     random     1
+2      1              Aronson 1948    4   119   11   128    44     random     1
+3      2     Ferguson & Simes 1949    6   300   29   274    55     random     2
+4      2     Ferguson & Simes 1949    6   300   29   274    55     random     2
+5      3      Rosenthal et al 1960    3   228   11   209    42     random     3
+6      3      Rosenthal et al 1960    3   228   11   209    42     random     3
+7      4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4
+8      4    Hart & Sutherland 1977   62 13536  248 12619    52     random     4
+9      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5
+10     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5
+11     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6
+12     6      Stein & Aronson 1953  180  1361  372  1079    44  alternate     6
+13     7     Vandiviere et al 1973    8  2537   10   619    19     random     7
+14     7     Vandiviere et al 1973    8  2537   10   619    19     random     7
+15     8           TPT Madras 1980  505 87886  499 87892    13     random     8
+16     8           TPT Madras 1980  505 87886  499 87892    13     random     8
+17     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9
+18     9     Coetzee & Berjak 1968   29  7470   45  7232    27     random     9
+19    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10
+20    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10
+21    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11
+22    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11
+23    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12
+24    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic    12
+25    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13
+26    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13
+   group out1  out2
+1      1    4   119
+2      2   11   128
+3      1    6   300
+4      2   29   274
+5      1    3   228
+6      2   11   209
+7      1   62 13536
+8      2  248 12619
+9      1   33  5036
+10     2   47  5761
+11     1  180  1361
+12     2  372  1079
+13     1    8  2537
+14     2   10   619
+15     1  505 87886
+16     2  499 87892
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.long.html#examples">the examples of the R help page <code>to.long</code></a>.</p>
+```

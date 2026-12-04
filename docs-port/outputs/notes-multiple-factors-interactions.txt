@@ -1,0 +1,83 @@
+
+Mixed-Effects Model (k = 19; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0083 (SE = 0.0134)
+tau (square root of estimated tau^2 value):             0.0909
+I^2 (residual heterogeneity / unaccounted variability): 21.33%
+H^2 (unaccounted variability / sampling variability):   1.27
+R^2 (amount of heterogeneity accounted for):            56.10%
+
+Test for Residual Heterogeneity:
+QE(df = 15) = 22.4624, p-val = 0.0962
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.6191, p-val = 0.0088
+
+Model Results:
+
+                          estimate      se     zval    pval    ci.lb   ci.ub 
+intrcpt                    -0.0846  0.0730  -1.1581  0.2468  -0.2277  0.0586 
+contactshort                0.3299  0.1190   2.7736  0.0055   0.0968  0.5631 
+testerblind                 0.0509  0.1332   0.3820  0.7025  -0.2101  0.3118 
+contactshort:testerblind   -0.0790  0.1853  -0.4263  0.6699  -0.4421  0.2841 
+                             
+intrcpt                      
+contactshort              ** 
+testerblind                  
+contactshort:testerblind     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Mixed-Effects Model (k = 19; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0083 (SE = 0.0134)
+tau (square root of estimated tau^2 value):             0.0909
+I^2 (residual heterogeneity / unaccounted variability): 21.33%
+H^2 (unaccounted variability / sampling variability):   1.27
+R^2 (amount of heterogeneity accounted for):            56.10%
+
+Test for Residual Heterogeneity:
+QE(df = 15) = 22.4624, p-val = 0.0962
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 14.3290, p-val = 0.0063
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub     
+celllong/aware    -0.0846  0.0730  -1.1581  0.2468  -0.2277  0.0586     
+celllong/blind    -0.0337  0.1113  -0.3028  0.7621  -0.2519  0.1845     
+cellshort/aware    0.2454  0.0939   2.6130  0.0090   0.0613  0.4294  ** 
+cellshort/blind    0.2172  0.0882   2.4634  0.0138   0.0444  0.3901   * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Mixed-Effects Model (k = 19; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0203 (SE = 0.0189)
+tau (square root of estimated tau^2 value):             0.1425
+I^2 (residual heterogeneity / unaccounted variability): 40.07%
+H^2 (unaccounted variability / sampling variability):   1.67
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 15) = 27.4156, p-val = 0.0255
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 7.0102, p-val = 0.0716
+
+Model Results:
+
+                   estimate      se     zval    pval    ci.lb    ci.ub    
+intrcpt              0.1897  0.0980   1.9369  0.0528  -0.0023   0.3817  . 
+weeks               -0.0160  0.0078  -2.0677  0.0387  -0.0312  -0.0008  * 
+testerblind          0.0435  0.1437   0.3028  0.7620  -0.2381   0.3252    
+weeks:testerblind   -0.0015  0.0149  -0.1015  0.9191  -0.0308   0.0277    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+

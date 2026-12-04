@@ -1,0 +1,112 @@
+{
+  "topic": "print.deltamethod",
+  "title": "Print Method for 'deltamethod' Objects",
+  "r_functions": [
+    "print.deltamethod"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "print_deltamethod",
+        "r_name": "print.deltamethod",
+        "signature": "print_deltamethod(x, digits=None, signif_stars=True, signif_legend=None, file=None)"
+      }
+    ]
+  },
+  "description": "Function to print the results of deltamethod (R class \"deltamethod\").",
+  "usage": [
+    "print_deltamethod(x, digits=None, signif_stars=True, signif_legend=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "the result of deltamethod (R class \"deltamethod\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "signif.stars",
+      "native_name": "signif_stars",
+      "default": "True",
+      "description": "logical to specify whether p-values should be encoded visually with 'significance stars'.",
+      "availability": "available",
+      "note": "R takes the default from options(\"show.signif.stars\"), which is TRUE unless changed; there is no such global option here."
+    },
+    {
+      "r_name": "signif.legend",
+      "native_name": "signif_legend",
+      "default": "None (same as signif_stars)",
+      "description": "logical to specify whether the legend for the 'significance stars' should be printed. Defaults to the value for signif_stars.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "Extra arguments are not accepted in Python."
+    },
+    {
+      "r_name": null,
+      "native_name": "file",
+      "default": "None",
+      "description": "a file-like object to write to (default: standard output).",
+      "availability": "available",
+      "note": "Argument not in R."
+    }
+  ],
+  "details": [
+    "The output is a table with the estimated coefficients, corresponding standard errors, test statistics, p-values, and confidence interval bounds."
+  ],
+  "value": {
+    "summary": "The function does not return an object (it writes the table).",
+    "fields": []
+  },
+  "note": "",
+  "references": [],
+  "see_also": [
+    "deltamethod"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no example section; see deltamethod for examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "signif.stars",
+    "signif.legend",
+    "..."
+  ]
+}

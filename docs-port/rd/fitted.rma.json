@@ -1,0 +1,76 @@
+{
+  "topic": "fitted.rma",
+  "title": "Fitted Values for 'rma' Objects",
+  "r_functions": [
+    "fitted.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "fitted",
+        "r_name": "fitted.rma",
+        "signature": "fitted(x, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to compute the fitted values for fitted rma models.",
+  "usage": [
+    "fitted(res)"
+  ],
+  "arguments": [
+    {
+      "r_name": "object",
+      "native_name": "x",
+      "default": null,
+      "description": "a fitted rma model.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments (ignored).",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "A numpy array with the fitted values (studies with missing values are left out). For location-scale models, a dict with entries \"location\" and \"scale\".",
+    "fields": []
+  },
+  "note": [
+    "The predict function also provides standard errors and confidence intervals for the fitted values. Best linear unbiased predictions (BLUPs) that combine the fitted values based on the fixed effects and the estimated contributions of the random effects can be obtained with blup (only for rma_uni fits).",
+    "For models not involving moderators, the fitted values are all identical to the estimated value of the model intercept."
+  ],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "predict",
+    "blup"
+  ],
+  "examples": {
+    "file": "examples/rd/fitted.rma.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "object",
+    "..."
+  ]
+}

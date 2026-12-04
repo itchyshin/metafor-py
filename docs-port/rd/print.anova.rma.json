@@ -1,0 +1,126 @@
+{
+  "topic": "print.anova.rma",
+  "title": "Print Methods for 'anova.rma' and 'list.anova.rma' Objects",
+  "r_functions": [
+    "print.anova.rma",
+    "print.list.anova.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "ListRma.print",
+        "r_name": "print.anova.rma",
+        "signature": "res.print(digits=None, file=None)  # res = anova(...)"
+      },
+      {
+        "native_name": "ListRma.format",
+        "r_name": "print.anova.rma (text only)",
+        "signature": "res.format(digits=None)"
+      },
+      {
+        "native_name": "print_list_anova",
+        "r_name": "print.list.anova.rma",
+        "signature": "print_list_anova(x, digits=None, file=None)"
+      },
+      {
+        "native_name": "format_list_anova",
+        "r_name": "print.list.anova.rma (text only)",
+        "signature": "format_list_anova(x, digits=None)"
+      }
+    ]
+  },
+  "description": "Functions to print the results of anova (R classes \"anova.rma\" and \"list.anova.rma\").",
+  "usage": [
+    "print(res)  # or res.print(digits=None)",
+    "print_list_anova(x, digits=None)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "The result of anova: a single test (R class \"anova.rma\", a ListRma object here) or a list of tests (R class \"list.anova.rma\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": null,
+      "description": "Integer: number of decimal places to which the printed results are rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "",
+      "default": null,
+      "description": "Other arguments.",
+      "availability": "not available yet",
+      "note": "No further arguments are accepted."
+    },
+    {
+      "r_name": "",
+      "native_name": "file",
+      "default": "None",
+      "description": "Native argument: file-like object to write to (default: standard output).",
+      "availability": "available",
+      "note": "Python only."
+    }
+  ],
+  "details": [
+    "For a Wald-type test of one or multiple model coefficients, the output includes the test statistic (either a chi-square or F-value) and the corresponding p-value.",
+    "When testing one or multiple contrasts, the output includes the estimated value of the contrast, its standard error, test statistic (either a z- or a t-value), and the corresponding p-value.",
+    "When comparing two model objects, the output includes:",
+    "the number of parameters in the full and the reduced model.",
+    "the AIC, BIC, AICc, and log-likelihood of the full and the reduced model.",
+    "the value of the likelihood ratio test statistic.",
+    "the corresponding p-value.",
+    "the test statistic of the test for (residual) heterogeneity for the full and the reduced model.",
+    "the estimate of $\\tau^2$ from the full and the reduced model. Suppressed for equal-effects models.",
+    "amount (in percent) of heterogeneity in the reduced model that is accounted for in the full model (missing for rma_mv fits). This can be regarded as a pseudo $R^2$ statistic (Raudenbush, 2009). Note that the value may not be very accurate unless $k$ is large (López-López et al., 2014).",
+    "The last two items are not provided when comparing rma_mv models."
+  ],
+  "value": {
+    "summary": "The print functions write the text and return None; the format functions return it as a string.",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "López-López, J. A., Marín-Martínez, F., Sánchez-Meca, J., Van den Noortgate, W., & Viechtbauer, W. (2014). Estimation of the predictive power of the model in mixed-effects meta-regression: A simulation study. British Journal of Mathematical and Statistical Psychology, 67(1), 30--48. https://doi.org/10.1111/bmsp.12002",
+    "Raudenbush, S. W. (2009). Analyzing effect sizes: Random effects models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 295--315). New York: Russell Sage Foundation.",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "anova"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

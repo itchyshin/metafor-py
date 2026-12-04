@@ -1,0 +1,6 @@
+calculus installed: FALSE 
+deltamethod(model): Error in deltamethod(res1, fun = function(b) exp(b[1] + 30 * b[2])) : 
+  Please install the 'calculus' package to use this function. 
+deltamethod(coef, vcov): Error in deltamethod(coef(res1), vcov(res1), fun = function(b) exp(b[1] +  : 
+  Please install the 'calculus' package to use this function. 
+coef(res1) is a named vector, metafor internal vector test: TRUE 

@@ -1,0 +1,30 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The example uses the BCG vaccine trials (`dat.bcg`, from the metadat companion packages). The effect size is the log risk ratio, and the model has the allocation method (alternate, random, systematic) and the absolute",
+   "python": "The example uses the BCG vaccine trials (`dat.bcg`, from the metadat companion packages). The effect size is the log risk ratio, and the model has the allocation method (alternate, random, systematic) and the absolute\nlatitude as moderators. The adjusted effect of each allocation method is the model prediction at the mean latitude of the 13 trials (33.46 degrees).\nVersions: R metafor 5.3-4 (and the emmeans R package), Python metafor.",
+   "julia": "The example uses the BCG vaccine trials (`dat.bcg`, from the metadat companion packages). The effect size is the log risk ratio, and the model has the allocation method (alternate, random, systematic) and the absolute\nlatitude as moderators. The adjusted effect of each allocation method is the model prediction at the mean latitude of the 13 trials (33.46 degrees).\nVersions: R metafor 5.3-4 (and the emmeans R package), Julia Metafor."
+  },
+  {
+   "match": "4. Get the same marginal means with `emmprep` followed by emmeans (R and Python); in Julia compute them from the inputs that `emmprep` returns.",
+   "python": "4. Get the same marginal means with `emmprep` followed by emmeans (R and Python).",
+   "julia": "4. In R, get the marginal means with `emmprep` followed by emmeans; in Julia compute them from the inputs that `emmprep` returns."
+  },
+  {
+   "match": "The snippets run on their own once the packages are installed. The scripts that produced the saved results (`computing-adjusted-effects.R`, `computing-adjusted-effects.py`, `computing-adjusted-effects.jl`) run these snippets and write the numbers to a results file;",
+   "python": "The snippets run on their own once the packages are installed. The scripts that produced the saved results (`computing-adjusted-effects.R`, `computing-adjusted-effects.py`) run these snippets and write the numbers to a results file;\n`build_page.py` turns the results files into this page. The R snippet needs the emmeans package.",
+   "julia": "The snippets run on their own once the packages are installed. The scripts that produced the saved results (`computing-adjusted-effects.R`, `computing-adjusted-effects.jl`) run these snippets and write the numbers to a results file;\n`build_page.py` turns the results files into this page. The R snippet needs the emmeans package; the Julia figure needs CairoMakie."
+  },
+  {
+   "match": "In Julia `emmprep` returns the formula, the coefficient vector and its covariance matrix (the inputs of the reference grid) but no marginal-means object, so the Julia column is computed as `X b` and `sqrt(diag(X V X'))` from",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "- **Julia `emmprep`.** It is only partly available: it returns the reference-grid inputs (formula, coefficients, covariance matrix, degrees of freedom, residual standard deviation and transformation) but not an emmeans-style grid object, because emmeans itself is an R package.",
+   "python": "drop",
+   "julia": "keep"
+  }
+ ]
+}

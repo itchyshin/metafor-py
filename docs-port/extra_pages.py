@@ -18,12 +18,22 @@ import status_policy as SP
 
 # ONE vocabulary for the whole site (status_policy.DISPLAY); "Not applicable" exists only on this page.
 NA_LABEL = "Not applicable"
-ALLOWED = tuple(SP.DISPLAY[k] for k in ("measured", "gaps", "recorded", "nv")) + (NA_LABEL,)
+ALLOWED = tuple(SP.DISPLAY[k] for k in ("measured", "matches", "partly", "nv")) + (NA_LABEL,)   # plus "Checked against R (translation test, N of M)" (SP.is_label)
 BASE_ALLOWED = ("confirmed", "confirmed (pattern)", "not confirmed yet")
-_KEY_OF_EFF = {"measured": "measured", "measured with gaps": "gaps", "recorded as matching": "recorded", "not verified": "nv", "not applicable": "na"}
-_CLASS = {**SP.CSS, "na": "partial"}
+_KEY_OF_EFF = {"measured": "measured", "matches": "matches", "partly": "partly", "not verified": "nv", "not applicable": "na"}
+_CLASS = {**SP.CSS, "na": "na"}
 _GLOSS = {**SP.GLOSS, "na": "There is no function to compare: the R entry is a help page or a method with no separate code."}
+ENTRY_NV = None          # set by gen.py: callable(fstem, entry) -> exported names the entry covers that have no record (NOT VERIFIED)
+ENTRY_SUPERSEDED = None  # set by gen.py: callable(fstem, entry) -> True when a fresh comparison has replaced this entry's record for every name it covers
 ENTRY_LABEL = None      # set by gen.py: callable(fstem, entry) -> label key shared with the reference pages (see gen.final_labels)
+NAME_LABEL = None       # set by gen.py: callable(export name) -> label key of that name (the same on every page)
+NAME_DISPLAY = None     # set by gen.py: callable(export name) -> shown label of that name (includes N of M for a translation test)
+R_PAGE_FOR = None       # set by gen.py: callable(R name) -> address of R's own function page, or ""
+R_EXPORTS = None        # set by gen.py: callable(R name) -> exports that a help page names as the Python version of that R function
+
+
+def name_show(n: str) -> str:
+    return NAME_DISPLAY(n) if NAME_DISPLAY is not None else show(NAME_LABEL(n))
 
 
 def show(key: str) -> str:
@@ -88,6 +98,7 @@ def classify(text: str) -> str:
 
 
 _TOL = re.compile(r"\d(?:\.\d+)?e-\d+")
+_GAPWORDS = re.compile(r"not implemented|not checked|not verified|\bdiffers?\b|\b[1-9]\d* fail", re.I)
 _PASSES = re.compile(r"(\d+) (?:Python )?passes against (\d+) R cases")
 _TEXT_FIX = [
     ("plot half only; profile computation NOT VERIFIED.",
@@ -97,11 +108,22 @@ _TEXT_FIX = [
     ("136 of 336 within 1e-4", "136 of the 334 scored cases (336 listed) within 1e-4"),
     ("R cases 336 (MORNING.md writes '336 / 339'; 2 not run in the provenance table))", "R cases 336 listed, 334 scored (MORNING.md writes '336 / 339'; 2 not run in the provenance table))"),
 ]
+# ONE account of the fit statistics, used on the fitstats, logLik, deviance, AIC, BIC, nobs and df_residual reference pages, on Verification
+# and in the fitstats entry here, so the siblings tell the same story.
+FIT_STORY = ("logLik, deviance, AIC, BIC, nobs and df_residual are not named in the recorded test reports against R metafor 5.3-4, so they have no group result of their own "
+             "(fitstats returns logLik, deviance, AIC, BIC and AICc together; its group result is for the result-methods group as a whole, and the reports do not say "
+             "whether these statistics are inside that count). Against R 5.3-4 they were checked in one worked example only (the REML example on the Examples pages): "
+             "logLik and AIC as full-precision numbers, and the printed block (logLik, deviance, AIC, BIC, AICc) as R's rounded printed text, which matches; "
+             "nobs and df_residual were not checked there. A separate R 5.3-4 cross-check on simulated data (first run against R 5.0-1 and re-run against 5.3-4 with identical results; "
+             "it is not one of the recorded test reports, so it does not change any status here) compared logLik, deviance, AIC, BIC, nobs, df_residual and fitted: 72 of 73 checks match, and the one left is fitted for an "
+             "rma_mv ML fit (2.9e-8 relative).")
+NOBS_EXTRA = (" The same cross-check's review found nobs(..., all=True) wrong for rma_mv fits with a subset: it adds up the positions of the kept rows instead of "
+              "counting them (13 kept rows of 14 give 78 instead of 13).")
 _NAME_EXTRA = {
-    "fitstats": " Caution: logLik and AIC were checked against R in one worked example only (the REML example), not in the recorded test reports.",
-    "hatvalues": " Caution: the records disagree for rma.mv, so a match with R for rma.mv hatvalues is not established.",
+    "fitstats": " Caution: " + FIT_STORY,
+    "hatvalues": " Caution: for rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components.",
     "permutest": " Random numbers: permutest uses the code's own copy of R's generator, so a given seed reproduces R's permutations; only if you pass rng= does it use NumPy's generator, which does not match R.",
-    "ranef": " Caution: the records disagree about ranef for rma.mv, so a match with R for rma.mv ranef is not established.",
+    "ranef": " Caution: for rma.mv, ranef is part of the 3 December comparison and the case with moderators is just outside the tolerance; for rma_mh and rma_peto, ranef and blup give different error text from R.",
 }
 
 
@@ -129,16 +151,36 @@ def eff(e: dict) -> tuple[str, str]:
             det = "446 R cases are recorded against 689 or 692 passes"
         t += " " + SP.not_reconciled_sentence(det)
     notol = not _TOL.search(t) or "no cumul-only count" in t
-    if notol:
-        t = t.replace("measured within tolerance", "recorded as matching R; tolerance not recorded")
     lab = classify(e["match_with_R"])
-    if lab in ("measured", "measured with gaps") and unrec:
-        lab = "recorded as matching"
-        if t.lower().startswith("measured with gaps:"):
-            t = "Recorded as matching R, with gaps (" + SP.NOT_RECONCILED.lower() + "):" + t[len("measured with gaps:"):]
-    if lab == "measured" and notol:
-        lab = "recorded as matching"
-    return lab, t
+    # the one site rule (status_policy.RULE): any gap, failure or count that does not agree -> Partly matches R;
+    # otherwise no tolerance -> Matches R, tolerance not recorded; otherwise Measured
+    if lab == "measured with gaps" or (lab == "measured" and (unrec or _GAPWORDS.search(t))):
+        lab = "partly"
+    elif lab == "measured" and notol:
+        lab = "matches"
+    return lab, neutral(t, notol)
+
+
+# The recorded text opens with the recorder's own short verdict ("measured with gaps: ..."). That verdict is not the site's status
+# (the heading gives the status by the one rule), so the body states the same facts without status words.
+_NEUTRAL = [
+    (re.compile(r"^measured with gaps for (\w+) only \(([^)]*)\):"), r"For \1 only, the record lists gaps (\2):"),
+    (re.compile(r"\bmeasured with gaps for (\w+):"), r"For \1 the record lists gaps:"),
+    (re.compile(r"\brecorded as matching\b"), "recorded as agreeing with R"),
+    (re.compile(r"^measured with gaps:"), "The record lists gaps:"),
+    (re.compile(r"^measured within tolerance\b"), "The record reports agreement within tolerance"),
+    (re.compile(r"\bmeasured within tolerance\b"), "agreement within tolerance is recorded"),
+]
+STATUS_WORDS = re.compile(r"measured with gaps|measured within tolerance|recorded as matching|record incomplete|partly matches R|matches R, tolerance not recorded", re.I)
+
+
+def neutral(t: str, notol: bool) -> str:
+    if notol:
+        t = re.sub(r"^measured within tolerance\b", "The record reports agreement with R but gives no numerical tolerance", t)
+        t = re.sub(r"\bmeasured within tolerance\b", "agreement with R is recorded, with no numerical tolerance,", t)
+    for pat, rep_ in _NEUTRAL:
+        t = pat.sub(rep_, t)
+    return t
 
 
 def load_comparison(here: Path) -> list[tuple[str, dict]]:
@@ -171,6 +213,8 @@ def section_for(e: dict, fstem: str, rd_first: dict, namemap: dict) -> str:
 
 
 _TOK = re.compile(r"[A-Za-z_]\w*(?:\.\w+)*")
+# the fitstats help page also documents logLik, AIC and BIC; the data field 'native_name' lists only fitstats, deviance, nobs and df_residual
+_EXTRA_TARGETS = {"fitstats": ("logLik", "AIC", "BIC")}
 
 
 def ref_targets(e: dict, exports: list, namemap: dict) -> list[str]:
@@ -181,6 +225,11 @@ def ref_targets(e: dict, exports: list, namemap: dict) -> list[str]:
         base = tok.split(".")[0]
         if base in ex and base not in found:
             found.append(base)
+    for n in _EXTRA_TARGETS.get(e["r_name"].split(" (")[0].strip(), ()):
+        if n in ex and n not in found:
+            found.append(n)
+    if not found and R_EXPORTS is not None:
+        found = [n for n in R_EXPORTS(e["r_name"].split(" (")[0].strip()) if n in ex]
     if not found:
         head = e["r_name"].split(" (")[0].strip()
         for n, v in namemap.items():
@@ -200,16 +249,17 @@ BASE_FIX = {
     "set.seed / rnorm / runif / sample": {
         "python": "own copy of R's generator (Mersenne-Twister with R's seeding, sample(), inversion normals); NumPy only where stated in the note",
         "note": "Used by permutest (rma.uni and rma.ls: seed, then draws as R does) and by the hettest bootstrap, so a given seed reproduces R's draws. NumPy's generator is used only when permutest is given rng=, and to choose a seed when hettest is given none; those draws do not match R's."},
-    "uniroot": {"note": "Translated from R's method (Brent) so that it follows R's steps. The steps (iterates) were not compared with R. extendInt is handled only in w4_bias.uniroot_ext. Not scipy.brentq."},
+    "uniroot": {"note": "Translated from R's method (Brent) so that it follows R's steps. The steps (iterates) were not compared with R. extendInt is handled only in bias_tests.uniroot_ext. Not scipy.brentq."},
     "optimize": {"note": "Not scipy.optimize.minimize_scalar; translated from R's Brent_fmin. The steps (iterates) were not compared with R."},
-    "rank": {"note": "Returns 1-based ranks (like R). Missing values: R's rank() default is na.last=\"keep\" (an NA stays NA); scipy rankdata propagates NaN in recent SciPy. Other na.last settings were not checked."},
+    "rank": {"note": "Returns 1-based ranks (like R). Missing values: R's rank() default is na.last=TRUE, which gives an NA the last rank (rank(c(3, NA, 1)) is 2 3 1); na.last=\"keep\" keeps it NA. scipy rankdata propagates NaN in recent SciPy, which is neither. How the Python code handles a missing value in a rank was not checked against R."},
     "rowSums / colSums / rowMeans": {"status": "unconfirmed",
         "note": "axis=1 is rows; NaN propagates like R with na.rm=FALSE. Only .sum(axis=1) is at the cited line (_glmm.py:176); the line does not call np.any or np.mean, so those uses are not confirmed there."},
 }
 
 
 def base_rows(here: Path) -> list[dict]:
-    rows = json.loads((here / "base-functions.json").read_text(encoding="utf-8"))
+    # this site names Python and R only: the test folder of the other version is described, not named
+    rows = json.loads((here / "base-functions.json").read_text(encoding="utf-8").replace(" (Metafor.jl test/port/oracle_basefn)", " (a recorded test of R's base functions)"))
     return [{**r, **BASE_FIX.get(r["r"], {})} for r in rows]
 
 
@@ -218,6 +268,7 @@ def base_page(here: Path) -> str:
     n = len(rows)
     cnt = {k: sum(1 for r in rows if base_status(r["status"])[0] == k) for k in BASE_ALLOWED}
     intro = (
+        '<p class="small">This page is for developers and auditors; you do not need it to use metafor.</p>'
         f"<p>R's own functions (<code>qnorm</code>, <code>optim</code>, <code>solve</code> and so on) are not available in Python. "
         f"metafor for Python therefore calls a Python function instead. In most rows below that is a function that already exists in "
         f"NumPy or SciPy, so R's own code is not copied. Where the result depends on the exact steps R takes (the root finder "
@@ -229,9 +280,9 @@ def base_page(here: Path) -> str:
         "<li><strong>Missing values (NA).</strong> Python has no separate NA for whole numbers or logical values. The code stores a missing "
         "value as NaN, and NA and NaN are not told apart.</li>"
         "<li><strong>Random numbers.</strong> The code carries its own copy of R's generator, which reproduces R's <code>set.seed</code> streams. "
-        "It is used by <code>permutest</code> (for <code>rma.uni</code> and <code>rma.ls</code>) and by the bootstrap in <code>hettest</code>. "
+        "It is used by <code>permutest</code> (for <code>rma.uni</code> and <code>rma.ls</code>), by the bootstrap in <code>hettest</code>, by the envelope of <code>qqnorm</code> and by the random subsets of <code>gosh</code>. "
         "NumPy's generator is used in only two places: when you pass <code>rng=</code> to <code>permutest</code> (those draws do not match R), and to pick a seed when you give <code>hettest</code> none. "
-        "The envelope of <code>qqnorm</code> and the random subsets of <code>gosh</code> are not implemented. See the last theme.</li></ul>"
+        "Both of those last two equal R's output on fresh cases with the same seed. See the last theme.</li></ul>"
         "<p>Minimisers differ too: <code>optim</code>, <code>nlminb</code> and <code>nlm</code> are replaced by SciPy or by the code's own "
         "minimiser, so estimates agree only up to the optimiser's tolerance and the iteration paths differ.</p>"
         f'<p class="note"><strong>How to read the last column.</strong> <em>confirmed</em> ({cnt["confirmed"]} rows): the project\'s search of the '
@@ -287,21 +338,50 @@ def compare_page(here: Path, exports: list, stems: dict, namemap: dict, pkg: dic
         cid_ = card_id(e, seen)
         fstem_of[cid_] = fstem
         by_sec[section_for(e, fstem, rd_first, namemap)].append((cid_, e))
-    cnt = {k: 0 for k in ("measured", "gaps", "recorded", "nv", "na")}
+    cnt = {k: 0 for k in ("measured", "matches", "partly", "nv", "na")}
     for _f, e in items:
         cnt[entry_key(_f, e)] += 1
     intro = (
         f"<p>One entry for most R metafor functions or help topics ({len(items)} entries; a few, such as plain <code>rma</code> and <code>profile.rma</code>, have no entry of their own and their reference pages use the label of their group), grouped in the {len(secs)} sections of R metafor's "
         "reference index. Each entry gives the R name, the name used here, renamed arguments, how the returned result differs, "
         "differences in behaviour, and the status of the comparison with R. Every status is worked out by the one site rule (see Verification) from the project's recorded "
-        "comparison data; nothing is added. The Reference index counts group results per exported name, so its counts are not the same as the counts of entries here.</p>"
-        "<p><strong>Status labels.</strong> The same one rule gives the status on every page of this site; a function in a group, or an entry joined to that group, carries the weakest status of the members, so a function never has two different labels.</p><ul>"
-        + "".join(f'<li><span class="badge {_CLASS[k]}">{esc(show(k))}</span> ({cnt[k]}): {esc(_GLOSS[k])}</li>' for k in ("measured", "gaps", "recorded", "nv", "na")) + "</ul>"
+        "comparison data; nothing is added. " + esc(SP.RULE) + " The Reference index counts group results per exported name, so its counts are not the same as the counts of entries here.</p>"
+        "<p><strong>Status labels.</strong> The same one rule gives the status on every page of this site. Each exported name has one status, the same on its reference page, on Verification and here; "
+        "a function in a group carries the weakest status of the group's members. An entry that covers several exported names shows the weakest of their statuses in its heading, "
+        "and each name's own status next to its link under <em>Name here</em>. The text under <em>What was recorded</em> states what the record says; it is not a status.</p><ul>"
+        + "".join(f'<li><span class="badge {_CLASS[k]}">{esc(show(k))}</span> ({cnt[k]}): {esc(_GLOSS[k])}</li>' for k in ("measured", "matches", "partly", "nv", "na")) + "</ul>"
         '<p class="note">Most counts are for a whole group of functions that were tested together, not for one function alone. The '
         "recorded text under <em>What was recorded</em> says which group a count belongs to. An entry marked <em>not confirmed yet</em> "
         "has a record that the project has not finished checking.</p>"
         '<p>Each entry links to its reference page where one exists. There is no search box: use the section list below or your '
-        "browser's find.</p>")
+        "browser's find.</p>"
+        "<p><strong>Differences that apply to many functions.</strong></p><ul>"
+        "<li><strong>Missing values (na_action).</strong> In R, how studies with missing values are handled is set with <code>options(na.action = ...)</code>. "
+        "In Python it is a module option: <code>metafor.set_na_action(&quot;na.exclude&quot;)</code> sets it (and returns the old value, as <code>options()</code> does) and "
+        "<code>metafor.get_na_action()</code> reads it; the default is <code>&quot;na.omit&quot;</code>. <code>rma</code>, <code>rma_uni</code>, <code>rma_mh</code>, <code>rma_peto</code>, "
+        "<code>rma_mv</code> and <code>rma_glmm</code> read the option. <code>na_action</code> is no longer a working argument of these functions: as in R, where it would fall into <code>...</code>, "
+        "it is disregarded with the warning &quot;Extra argument (&#x27;na.action&#x27;) disregarded.&quot; The value in force at fit time is stored on the fit and is the default of the diagnostics, "
+        "many of which keep an <code>na_action</code> keyword that overrides it for one call. <code>forest()</code> reads the option when it is called: with <code>&quot;na.pass&quot;</code> "
+        "it keeps a row for each study with missing values (checked on a six-study example with one missing estimate: rows 1 to 6, against 1 to 5 under <code>&quot;na.omit&quot;</code>).</li>"
+        "<li><strong>Digits of the axis labels (forest, funnel and the cumulative plots).</strong> R drops trailing zeros from axis labels only when <code>digits</code> is an R integer "
+        "(<code>2L</code> gives -1, -0.5, 0) and keeps them when it is a double (<code>digits=2</code> gives -1.00, -0.50, 0.00). Python makes the same distinction. The default is an R-style integer 2, "
+        "so the default labels are those of R. A plain Python int that you pass (<code>digits=1</code>) is read as an R double, as when an R user types <code>digits=1</code>, and the zeros are kept "
+        "(-1.0, -0.5, 0.0). To get R&#x27;s <code>1L</code>, pass a NumPy integer such as <code>numpy.int32(1)</code>. Only the axis labels are affected, not the annotations. "
+        "This is a change of behaviour for calls that pass <code>digits</code> as a plain int: earlier builds of the Python version did not make the distinction.</li>"
+        "<li><strong>Known numerical difference: an uncentred year moderator.</strong> For the BCG data with <code>mods = ~ ablat + year</code> (year about 1948 to 1980, not centred), the weighted "
+        "cross-product matrix of the model, X&#x27;WX, is ill-conditioned in every tool: its condition number is about 2.8e11 with fixed-effect weights and 2.2e11 with REML weights (the model matrix X itself: 4.96e5). Results then differ from R by about 1e-10 in relative terms, "
+        "which is just above the tolerance used for most comparisons: 1.0e-10 to 1.8e-10 on the polygon of the forest plot, up to 9.1e-10 on the p-value of the Q-test, and up to 6.4e-9 in absolute terms "
+        "on the influence diagnostics. The tolerance was not changed, and these cases are counted as differences. Centring year (for example <code>year - 1970</code>) removes the ill-conditioning and is the advice for R too. "
+        "An independent check against an exact reference computed with 100 digits (4 December) found that, for fixed-effect and DL fits, Python is closer to the exact values than R on predictions, confidence-interval bounds and hat values: "
+        "the largest relative error is 3.4e-10 for R and 3.6e-12 for Python on the predictions, and 1.9e-9 for R and 1.6e-11 for Python on the upper confidence bounds. "
+        "This does not extend to REML fits: there R is the nearest to the exact values on the coefficients and the variances. Python itself carries errors of up to about 2e-10 on bounds that are close to zero.</li>"
+        "<li><strong>Known difference from R&#x27;s default output: the Wald-type heterogeneity test of <code>rma_glmm</code> with <code>model=&quot;CM.EL&quot;</code>.</strong> "
+        "For the BCG data R prints 268.45 by default and Python returns 163.0895. An independent check (4 December) found that the R value is a fault in R, which Python does not copy: R takes the statistic from a numerical Hessian (numDeriv), "
+        "and with metafor&#x27;s setting <code>r=16</code> the step is about 5e-8 for coefficients near zero, which is too small. R&#x27;s value changes with the order of the studies (from 177.6 to 275.0). "
+        "The exact value is 163.0895; R with <code>control=list(hessianCtrl=list(r=4))</code> gives 163.0902 and with <code>r=2</code> gives 163.0895. Where this statistic is compared, Python is compared with R at <code>r=4</code>; "
+        "against R&#x27;s default output the case is counted as a difference.</li></ul>"
+        '<p class="small">For developers and auditors: <a href="base-functions.html">R base functions and what the Python code calls instead</a> '
+        "(not needed to use metafor).</p>")
     idx = ['<ul class="toc-list">' + "\n".join(
         f'<li><a href="#{slug(s)}">{esc(s)}</a> ({len(by_sec[s])})</li>' for s in secs) + "</ul>"]
     out = ["---\norphan: true\n---\n", "# Compared with R\n", raw(intro + "\n".join(idx))]
@@ -317,21 +397,48 @@ def compare_page(here: Path, exports: list, stems: dict, namemap: dict, pkg: dic
             rec = eff(e)[1]
             lab = entry_key(fstem_of[cid], e)
             tg = ref_targets(e, exports, namemap)
-            here_name = (f'<code>{esc(e["native_name"])}</code>' if e.get("native_name") else "none (no function of this name here)")
+            _nat = (e.get("native_name") or "").strip()
+            later = [n for n in tg if R_EXPORTS is not None and n in R_EXPORTS(e["r_name"].split(" (")[0].strip())
+                     and n not in _TOK.findall(_nat)]
+            here_name = (f'<code>{esc(_nat)}</code>' if _nat and _nat != "(none)" else
+                         ("none when this record was written; now " + ", ".join(f"<code>{esc(n)}</code>" for n in later)) if later else "none (no function of this name here)")
             if tg:
-                here_name += " &rarr; reference: " + ", ".join(f'<a href="reference/{esc(stems[n])}.html"><code>{esc(n)}</code></a>' for n in tg)
+                here_name += " &rarr; reference: " + ", ".join(
+                    f'<a href="reference/{esc(stems[n])}.html"><code>{esc(n)}</code></a>'
+                    + (f' <span class="badge {_CLASS[NAME_LABEL(n)]}" data-name="{esc(n)}">{esc(name_show(n))}</span>' if NAME_LABEL else "")
+                    for n in tg)
+            upd = (f'<dt>Update</dt><dd>This record was written before {", ".join(f"<code>{esc(n)}</code>" for n in later)} '
+                   f'{"was" if len(later) == 1 else "were"} added, so where it says there is no Python version it is out of date. '
+                   f'{"It is" if len(later) == 1 else "They are"} the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>\n') if later else ""
             beh = e.get("behaviour_differences") or []
             behh = "<ul>" + "".join(f"<li>{_plain(b)}</li>" for b in beh) + "</ul>" if beh else "none recorded"
             conf = ('' if e["status"] == "confirmed" else ' <span class="badge nv">not confirmed yet</span>')
-            weaker = _KEY_OF_EFF[eff(e)[0]] != lab
-            rech = (f'<dt>What was recorded</dt><dd>{_plain(rec)}'
-                    + (' <span class="small">(The status above is the weakest in the group this entry belongs to, so it can be weaker than this sentence.)</span>' if weaker else "")
-                    + '</dd>\n')
+            own_nv = _KEY_OF_EFF[eff(e)[0]] in ("nv", "na")
+            # the heading shows the status of each exported name the entry covers (the same label as on that name's reference page);
+            # when the names differ, one badge per label, weakest first, each with its names.  An entry with no record of its own shows that.
+            by_lab: dict = {}
+            if NAME_LABEL is not None and not own_nv:
+                for n in tg:
+                    by_lab.setdefault(name_show(n), []).append(n)
+            if len(by_lab) > 1:
+                hbadges = " ".join(f'<span class="badge {_CLASS[SP.key_of_display(k)]}">{esc(k)}</span> <span class="small">({esc(", ".join(by_lab[k]))})</span>'
+                                   for k in sorted(by_lab, key=lambda k: SP.ORDER[SP.key_of_display(k)]))
+            else:
+                hbadges = f'<span class="badge {_CLASS[lab]}">{esc(show(lab))}</span>'
+            own_note = (' <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that '
+                        "function's own status, which comes from its own record (a recorded group comparison or a translation test).</span>") if (own_nv and tg and lab == "nv"
+                                                                                                         and NAME_LABEL is not None and any(NAME_LABEL(n) != "nv" for n in tg)) else ""
+            sup_note = (' <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 '
+                        'has replaced it; the status shown here comes from that comparison (see Verification).</span>') if (ENTRY_SUPERSEDED is not None and ENTRY_SUPERSEDED(fstem_of[cid], e)) else ""
+            rech = f'<dt>What was recorded</dt><dd>{_plain(rec)}{own_note}{sup_note}</dd>\n'
             wh = f'<dt>In the source</dt><dd><code>{esc(e["where"])}</code></dd>\n' if e.get("where") else ""
+            _rp = R_PAGE_FOR(e["r_name"].split(" (")[0].strip()) if R_PAGE_FOR is not None else ""
+            if _rp:
+                wh = f'<dt>R page</dt><dd><a href="{esc(_rp)}">R metafor: <code>{esc(e["r_name"].split(" (")[0].strip())}</code></a></dd>\n' + wh
             out.append(raw(
                 f'<article class="cmp" id="{cid}">\n<h3><code>{esc(e["r_name"])}</code> '
-                f'<span class="badge {_CLASS[lab]}">{esc(show(lab))}</span>{conf}</h3>\n<dl class="ev">\n'
-                f'<dt>Name here</dt><dd>{here_name}</dd>\n<dt>Argument renames</dt><dd>{_renames(e)}</dd>\n'
+                f'{hbadges}{conf}</h3>\n<dl class="ev">\n'
+                f'<dt>Name here</dt><dd>{here_name}</dd>\n{upd}<dt>Argument renames</dt><dd>{_renames(e)}</dd>\n'
                 f'<dt>How results differ</dt><dd>{_plain(e["returns_difference"])}</dd>\n'
                 f'<dt>Behaviour differences</dt><dd>{behh}</dd>\n{rech}{wh}</dl>\n</article>'))
     return "\n".join(out)
@@ -395,9 +502,18 @@ def check(root: Path, here: Path, exports: list, stems: dict, namemap: dict) -> 
             continue
         labs = re.findall(r'<h3>.*?<span class="badge [a-z]+">([^<]*)</span>', body, re.S)
         want = show(entry_key(fstem_by_id[cid], e))
-        if not labs or labs[0] not in ALLOWED or labs[0] != want:
+        if not labs or not (labs[0] in ALLOWED or SP.is_label(labs[0])) or labs[0] != want:
             bad.append(f"compared-with-r: {e['r_name']}: status {labs[:1]} is not the allowed label {want!r}")
+        rec_dd = re.search(r"<dt>What was recorded</dt><dd>(.*?)</dd>", body, re.S)
+        if rec_dd and STATUS_WORDS.search(_html.unescape(re.sub(r'<span class="small">.*?</span>', "", rec_dd.group(1), flags=re.S))):
+            bad.append(f"compared-with-r: {e['r_name']}: the recorded text uses a status phrase ({STATUS_WORDS.search(_html.unescape(rec_dd.group(1))).group(0)!r})")
         for n in ref_targets(e, exports, namemap):
+            nb = re.search(r'<span class="badge [a-z]+" data-name="' + re.escape(n) + r'">([^<]*)</span>', body)
+            pg = root / "reference" / f"{stems[n]}.html"
+            if not nb:
+                bad.append(f"compared-with-r: {e['r_name']}: no status shown for {n} under Name here")
+            elif pg.exists() and f"<strong>{nb.group(1)}.</strong>" not in pg.read_text(encoding="utf-8") and not (nb.group(1) == SP.DISPLAY["nv"] and "NOT VERIFIED against R" in pg.read_text(encoding="utf-8")):
+                bad.append(f"compared-with-r: {e['r_name']}: {n} is shown as {nb.group(1)!r}, not the status on its reference page")
             href = f'href="reference/{stems[n]}.html"'
             if href not in body:
                 bad.append(f"compared-with-r: {e['r_name']}: no link to reference page {stems[n]}.html")

@@ -1,0 +1,8 @@
+src/metafor/tr_deltamethod_and_se_generics.py:271: UserWarning: Argument 'vcov' ignored when 'x' is a model object.
+  warnings.warn("Argument 'vcov' ignored when 'x' is a model object.")
+deltamethod(coef(res), vcov(res)): error: Cannot extract coefficients via coef() from 'x'.
+type of coef(res): NamedVec
+with np.asarray: se = 0.05742980893945413
+coef(dm): {'1': np.float64(0.5370921845023745)}
+vcov(dm): [[0.00329818]]
+se(dm): [0.05742981]

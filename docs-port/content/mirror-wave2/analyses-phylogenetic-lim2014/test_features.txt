@@ -1,0 +1,4 @@
+names with 'brlen' in metafor: []
+vcv_phylo on a tree without branch lengths: ValueError The tree has no branch lengths (or some are missing); vcv_phylo() needs them (in R: ape::c
+names with 'brlen' in Metafor: Symbol[]
+vcv_phylo on a tree without branch lengths: ArgumentError: The tree has no branch lengths (as ape::vcv); give it some first, e.g. ape::compute.brlen in R.

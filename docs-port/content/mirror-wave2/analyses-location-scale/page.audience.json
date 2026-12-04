@@ -1,0 +1,48 @@
+{
+ "about": "Hand marks for audience.py (pilot SPLIT-1, 2026-12-01). Each entry names one block of page.md by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "In Python the data are a pandas `DataFrame` and formulas are strings",
+   "python": "In Python the data are a pandas `DataFrame` and formulas are strings; `np.log` and `np.exp` play the role of R's `log` and `exp`.\nThe figures are drawn with base R graphics and matplotlib from the numbers that `predict` and `profile` return.",
+   "julia": "In Julia the data are a DataFrames.jl table, formulas are strings, and `exp` is passed as the transformation.\nThe figures are drawn with base R graphics and Makie from the numbers that `predict` and `profile` return."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 103 quantities.",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 103 quantities. 2 of them differ from R by more than 1e-6 (the tolerance of the check column); the largest difference is 1.0e-03.\nAll model fits, tests, predictions and profile values agree to better than 1e-6. The differences are in two places.",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 103 quantities. 4 of them differ from R by more than 1e-6 (the tolerance of the check column); the largest difference is 2.4e-04.\nAll model fits, tests, predictions and profile values agree to better than 1e-6. The differences are in two places."
+  },
+  {
+   "match": "Python and Julia both give -3.670508",
+   "span": true,
+   "python": "Python gives -3.670508",
+   "julia": "Julia gives -3.670508"
+  },
+  {
+   "match": "**Permutation p values of the scale part.**",
+   "python": "- **Permutation p values of the scale part.** Python runs the same 1000 permutations as R (the `seed` argument reproduces the R draws), and the 1000 refitted scale coefficients agree with R to\n  1.7e-06. In permutation number 590 the permuted data give a slope of almost exactly zero (-0.000036) and a nearly singular Hessian.\n  R still returns a test statistic for the intercept there (-2.984); Python returns none for that permutation. R therefore counts 761 of 1000 permutations as at least as extreme for the scale intercept,\n  and Python 760 of 1000 (0.760). For the slope the counts are the same (56), so R and Python both give 0.056.\n  In 22 other permutations with a slope close to zero, the intercept statistic differs from R by more than 1e-4 (at most 0.012), again because of the near-singular Hessian; none of these changes a count.\n  The p value of interest, the one for the slope, is 0.056 in both to the precision a permutation test has.",
+   "julia": "- **Permutation p values of the scale part.** Julia runs the same 1000 permutations as R (the `seed` argument reproduces the R draws), and the 1000 refitted scale coefficients agree with R to\n  1.2e-06. In permutation number 590 the permuted data give a slope of almost exactly zero (-0.000036) and a nearly singular Hessian.\n  R still returns a test statistic for the intercept there (-2.984); Julia returns none for that permutation and divides by the 999 permutations that have one. R therefore counts 761 of 1000 permutations as at least as extreme for the scale intercept,\n  and Julia 760 of 999 (0.7608). For the slope the counts are the same (56), so R gives 0.056 and Julia 56/999 = 0.0561.\n  In 20 other permutations with a slope close to zero, the intercept statistic differs from R by more than 1e-4 (at most 0.009), again because of the near-singular Hessian; none of these changes a count.\n  The p value of interest, the one for the slope, is 0.056 in both to the precision a permutation test has."
+  },
+  {
+   "match": "**Permutation p values** follow R except",
+   "python": "- **Permutation p values** follow R except in permutations where the permuted fit has a near-singular Hessian, as measured above: Python then returns no test statistic for that permutation.",
+   "julia": "- **Permutation p values** follow R except in permutations where the permuted fit has a near-singular Hessian, as measured above: Julia then returns no test statistic for that permutation and divides by the number of permutations that have one."
+  },
+  {
+   "match": "runs in all three languages.",
+   "span": true,
+   "python": "runs in R and in Python.",
+   "julia": "runs in R and in Julia."
+  },
+  {
+   "match": "- **`link = \"identity\"`** raised a \"not implemented\" error in Python and in Julia when this page was run.",
+   "python": "- **`link = \"identity\"`** raised a \"not implemented\" error in Python when this page was run. It is available now (with the default optimiser `nlminb`; another optimiser still raises a not-implemented error). A second person compared it with R on 28 fresh cases: equal to R, including R's own message \"Error when trying to invert the Hessian.\" and the missing standard errors that go with it. R fits it for these data but reports no standard errors for the scale part.",
+   "julia": "- **`link = \"identity\"`** raised a \"not implemented\" error in Julia when this page was run. It is available now (with the default optimiser `nlminb`; another optimiser still raises a not-implemented error). A second person compared it with R on 24 fresh calls: equal to R, including R's own message \"Error when trying to invert the Hessian.\" and the missing standard errors that go with it. R fits it for these data but reports no standard errors for the scale part."
+  },
+  {
+   "match": "have been added to both packages since",
+   "span": true,
+   "python": "have been added to Python since",
+   "julia": "have been added to Julia since"
+  }
+ ]
+}

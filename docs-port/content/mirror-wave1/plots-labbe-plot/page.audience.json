@@ -1,0 +1,35 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch plots-tips).",
+ "entries": [
+  {
+   "match": "8. Compare the fitted models and the plotted coordinates across the three languages.",
+   "python": "8. Compare the fitted models and the plotted coordinates with R.",
+   "julia": "8. Compare the fitted models and the plotted coordinates with R.",
+   "_by": "split2"
+  },
+  {
+   "match": "The snippets run on their own once the packages are installed.",
+   "python": "The snippets run on their own once the packages are installed. In Python, drawing needs matplotlib (the call itself returns the plot recipe, `draw=False`, and `render()` draws it). The scripts `labbe_plot.R` and `labbe_plot.py` run these snippets and also write the numbers compared below to a results file; `python3 build_page.py` rebuilds this page from those files.",
+   "julia": "The snippets run on their own once the packages are installed. To run the Julia script you need an environment holding Metafor, Metadat and CairoMakie (`] add Metafor Metadat CairoMakie`), and `labbe_plot.jl` also reads the small helper `jsonlite_min.jl` that sits in this folder. In Julia, drawing needs CairoMakie, and the cell counts are passed again as `tables` because the fitted object does not keep them. The scripts `labbe_plot.R` and `labbe_plot.jl` run these snippets and also write the numbers compared below to a results file; `python3 build_page.py` rebuilds this page from those files.",
+   "_by": "split2"
+  },
+  {
+   "match": "Everything exercised on this page runs in all three languages",
+   "python": "Everything exercised on this page runs in both languages, including the person-time measures `IRR` (plot 4), `IRD` and `IRSD` (see the table of other fit types). An earlier version of this page wrongly listed them as missing in Python. The only differences found are these:",
+   "julia": "Everything exercised on this page runs in both languages, including the person-time measures `IRR` (plot 4), `IRD` and `IRSD` (see the table of other fit types). An earlier version of this page wrongly listed them as missing in Julia. The only differences found are these:",
+   "_by": "split2"
+  },
+  {
+   "match": "A prediction band (`pi`) cannot be drawn",
+   "python": "- A prediction band (`pi`) cannot be drawn for a Mantel-Haenszel fit, and a Peto fit is not accepted by `labbe()`. This is not a gap: R behaves the same way (see the table of other fit types), and the Python copy reproduces R's errors. Only the confidence band works for the Mantel-Haenszel fit.",
+   "julia": "- A prediction band (`pi`) cannot be drawn for a Mantel-Haenszel fit, and a Peto fit is not accepted by `labbe()`. This is not a gap: R behaves the same way (see the table of other fit types), and the Julia copy reproduces R's errors. Only the confidence band works for the Mantel-Haenszel fit.",
+   "_by": "split2"
+  },
+  {
+   "match": "Julia draws through CairoMakie as an optional add-on",
+   "python": "drop",
+   "julia": "keep",
+   "_by": "split2"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "`rma.mv` estimates variance components and correlations by maximising a (restricted) likelihood with a numerical optimiser. With many parameters and few data the likelihood surface can be flat or have ridges,",
+   "python": "`rma.mv` estimates variance components and correlations by maximising a (restricted) likelihood with a numerical optimiser. With many parameters and few data the likelihood surface can be flat or have ridges,\nand the optimiser may stop without having converged, stop at a worse point than another optimiser, or fail at the starting values. This page shows how such a problem looks and four things to try: another optimiser,\nmore iterations, different starting values and a simpler covariance structure. It also shows how R and Python behave on the same problem.",
+   "julia": "`rma.mv` estimates variance components and correlations by maximising a (restricted) likelihood with a numerical optimiser. With many parameters and few data the likelihood surface can be flat or have ridges,\nand the optimiser may stop without having converged, stop at a worse point than another optimiser, or fail at the starting values. This page shows how such a problem looks and four things to try: another optimiser,\nmore iterations, different starting values and a simpler covariance structure. It also shows how R and Julia behave on the same problem."
+  },
+  {
+   "match": "The snippets run on their own once the packages are installed and `sim-convergence.csv` is in the working directory. The scripts that produced the saved results (`convergence-problems-rma-mv.R`, `convergence-problems-rma-mv.py`, `convergence-problems-rma-mv.jl`) run these snippets and write",
+   "python": "The snippets run on their own once the packages are installed and `sim-convergence.csv` is in the working directory. The scripts that produced the saved results (`convergence-problems-rma-mv.R`, `convergence-problems-rma-mv.py`) run these snippets and write\nthe numbers to a results file; `build_page.py` turns the results files into this page. The helper `dfround` (round the numeric columns of a data frame) is used in R and Python to print the settings table.",
+   "julia": "The snippets run on their own once the packages are installed and `sim-convergence.csv` is in the working directory. The scripts that produced the saved results (`convergence-problems-rma-mv.R`, `convergence-problems-rma-mv.jl`) run these snippets and write\nthe numbers to a results file; `build_page.py` turns the results files into this page. The helper `dfround` (round the numeric columns of a data frame) is used in R to print the settings table; in Julia the columns are rounded directly."
+  },
+  {
+   "match": "The three-level model was refitted with five optimisers in each language (table below, from the scripts of this page). All fits converged, and the log-likelihoods of the five optimisers differ by at most 1.2e-06 within a language (R 5.2e-08, Python 2.5e-14, Julia 1.2e-06). In R metafor 5.3-4 the variance components are 0.0179 (clusters), 0.0412 (studies) and 0.0259 (effect sizes),",
+   "python": "The three-level model was refitted with five optimisers in each language (table below, from the scripts of this page). All fits converged, and the log-likelihoods of the five optimisers differ by at most 5.2e-08 within a language (R 5.2e-08, Python 2.5e-14). In R metafor 5.3-4 the variance components are 0.0179 (clusters), 0.0412 (studies) and 0.0259 (effect sizes),\nand the REML log-likelihood is -10.4788.",
+   "julia": "The three-level model was refitted with five optimisers in each language (table below, from the scripts of this page). All fits converged, and the log-likelihoods of the five optimisers differ by at most 1.2e-06 within a language (R 5.2e-08, Julia 1.2e-06). In R metafor 5.3-4 the variance components are 0.0179 (clusters), 0.0412 (studies) and 0.0259 (effect sizes),\nand the REML log-likelihood is -10.4788."
+  },
+  {
+   "match": "Python failed in 1 of the 8 settings (impossible starting values) and Julia in 3 (Nelder-Mead; BFGS; impossible starting values). The fits that converged in all three languages agree:",
+   "python": "Python failed in 1 of the 8 settings (impossible starting values). The fits that converged in both R and Python agree:",
+   "julia": "Julia failed in 3 of the 8 settings (Nelder-Mead; BFGS; impossible starting values). The fits that converged in both R and Julia agree:"
+  },
+  {
+   "match": "The settings where the packages differ in whether the fit succeeded: optim, Nelder-Mead (R failed, Python fitted, Julia failed); optim, BFGS (R fitted, Python fitted, Julia failed).",
+   "python": "The setting where Python differs from R in whether the fit succeeded: optim, Nelder-Mead (R failed, Python fitted).",
+   "julia": "The setting where Julia differs from R in whether the fit succeeded: optim, BFGS (R fitted, Julia failed)."
+  },
+  {
+   "match": "- **Python.** Only `nlminb` is a translation of R's routine. The other optimisers (`optim` methods, `nlm`) are SciPy routines that stand in for R's, with their own stopping rules; here they converge in every setting, including those where R's `optim` fails. Python also ignores `maxit` for them and says so: \"Control argument ('maxit') not used: the optimizer here is a stand-in for R's 'optim', so it is ignored.\"",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **Julia.** `nlminb`, Nelder-Mead, BFGS and CG are translations of R's own routines; `nlm` and L-BFGS-B are stand-ins, and Julia warns about that each time they are requested.",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "Nelder-Mead behaves the same in R and Julia: both fail at 500 and 2000 iterations and, at 10000, stop at the same point (log-likelihood -7.223432 in R, -7.223432 in Julia), slightly short of the maximum -7.222957. BFGS does not. R converges with at most 30 iterations (it fails at 20), Julia needs more than 100 and at most 120, and stops at a log-likelihood of -7.2229588, which is 1.6e-06 below R's -7.2229573. With the default limit of 100 iterations R's BFGS therefore converges and Julia's fails. Because Julia's BFGS is a translation of the same routine as R's, the stand-in explanation does not apply here, and we do not know the cause. It may come from tiny differences in the objective function that the numerical gradient amplifies on this flat likelihood, but we did not test that, so treat it as an open difference between the two packages and not as a property of the data.",
+   "python": "With Nelder-Mead and 10000 iterations R stops at a log-likelihood of -7.223432, slightly short of the maximum -7.222957, whereas Python reaches the optimum (its Nelder-Mead is a SciPy stand-in with its own stopping rule, see above).",
+   "julia": "keep"
+  },
+  {
+   "match": "The tables above set the R 5.3-4 value beside the Python and Julia value for 43 quantities. The largest absolute difference from R in any of them is 4.3e-03 (for: Nelder-Mead, maxit = 10000: correlation o1-o2); 11 quantities differ by more than 1e-6 (flagged in the check column). Every value was produced by the scripts in this folder and written to `results_R.json`, `results_Python.json` and `results_Julia.json`. The differences above 1e-6 are all in correlations or in the Nelder-Mead fit that stopped early: on this flat likelihood the correlation o1-o2 differs by up to 4e-6 between Python and R already for the default `nlminb` fit (the log-likelihood agrees to about 1e-9), and the Nelder-Mead fit with `maxit = 10000` stops at a different point in Python (which reaches the optimum) than in R and Julia (which agree with each other and stop slightly short of it).",
+   "python": "The tables above set the R 5.3-4 value beside the Python value for 43 quantities. The largest absolute difference from R in any of them is 4.3e-03 (for: Nelder-Mead, maxit = 10000: correlation o1-o2); 11 quantities differ by more than 1e-6 (flagged in the check column). Every value was produced by the scripts in this folder and written to `results_R.json` and `results_Python.json`. The differences above 1e-6 are all in correlations or in the Nelder-Mead fit that stopped early: on this flat likelihood the correlation o1-o2 differs by up to 4e-6 between Python and R already for the default `nlminb` fit (the log-likelihood agrees to about 1e-9), and the Nelder-Mead fit with `maxit = 10000` stops at a different point in Python (which reaches the optimum) than in R (which stops slightly short of it).",
+   "julia": "The tables above set the R 5.3-4 value beside the Julia value for 43 quantities. The largest absolute difference from R in any of them is 4.9e-06; 3 quantities differ by more than 1e-6 (flagged in the check column). Every value was produced by the scripts in this folder and written to `results_R.json` and `results_Julia.json`. The three differences above 1e-6 are small (at most 4.9e-06): two come from the `L-BFGS-B` fit, which is a stand-in optimiser in Julia (see below), and one is a correlation from the fit with changed starting values."
+  },
+  {
+   "match": "The tolerance check covers the fits that exist in all three languages; the optimiser table above shows where a fit fails in one language and not in another, which cannot be expressed as a numerical difference.",
+   "python": "The tolerance check covers the fits that exist in both languages; the optimiser table above shows where a fit fails in one language and not in the other, which cannot be expressed as a numerical difference.",
+   "julia": "The tolerance check covers the fits that exist in both languages; the optimiser table above shows where a fit fails in one language and not in the other, which cannot be expressed as a numerical difference."
+  },
+  {
+   "match": "- **Starting values.** `tau2.init`, `rho.init` and `sigma2.init` (in Python `tau2_init` and so on) set the starting values. They must describe a valid covariance matrix: correlations of -0.5 for all pairs among four outcomes do not, and the fit fails at once.",
+   "python": "- **Starting values.** `tau2.init`, `rho.init` and `sigma2.init`  (in Python `tau2_init` and so on) set the starting values. They must describe a valid covariance matrix: correlations of -0.5 for all pairs among four outcomes do not, and the fit fails at once.",
+   "julia": "- **Starting values.** `tau2.init`, `rho.init` and `sigma2.init`  set the starting values. They must describe a valid covariance matrix: correlations of -0.5 for all pairs among four outcomes do not, and the fit fails at once."
+  },
+  {
+   "match": "- **Optimisers other than `nlminb` in Python.** The `optim` methods and `nlm` are stand-ins (SciPy routines), so a convergence failure seen in R for those cannot be reproduced there; `nlminb` is a translation of R's routine.",
+   "python": "keep",
+   "julia": "drop"
+  },
+  {
+   "match": "- **`nlm` and L-BFGS-B in Julia.** These two are stand-ins. Nelder-Mead and BFGS (and CG) are translations of R's routines, although BFGS did not behave like R's on this page (see above).",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "- **Control options for stand-in optimisers.** Options such as `maxit` are not used by Python's stand-ins (it warns); R and Julia honour them for the optimisers they implement.",
+   "python": "- **Control options for stand-in optimisers.** Options such as `maxit` are not used by Python's stand-ins (it warns); R honours them for the optimisers it implements.",
+   "julia": "- **Control options for stand-in optimisers.** Options such as `maxit` are honoured by R and Julia for the optimisers they implement."
+  }
+ ]
+}

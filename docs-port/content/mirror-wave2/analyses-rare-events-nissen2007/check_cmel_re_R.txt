@@ -1,0 +1,4 @@
+nlminb (default) | error | Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1).
+Nelder-Mead | fits | estimate 0.35481390 se 0.16624944 tau2 3.1e-05 logLik -32.078202
+BFGS | fits | estimate 0.35483998 se 0.16616864 tau2 5.85e-05 logLik -32.078465
+L-BFGS-B | error | Cannot fit ML model (set 'verbose=TRUE' to obtain further details).

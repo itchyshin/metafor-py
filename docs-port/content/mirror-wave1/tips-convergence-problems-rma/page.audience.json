@@ -1,0 +1,15 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The one disagreement above 1e-6 is the Nelder-Mead fit of `rma.mv()`. R stops at 0.0158575, which is 6.4e-06 from its own default `rma.mv()` fit (0.0158511); the",
+   "python": "The one disagreement above 1e-6 is the Nelder-Mead fit of `rma.mv()`. R stops at 0.0158575, which is 6.4e-06 from its own default `rma.mv()` fit (0.0158511); the\nlikelihood is very flat there, and a derivative-free simplex search stops early.  Python reaches 0.0158511, 6.4e-06 from R, the same\nvalue as its default fit, so its simplex search stops at a different point from R's. Both are valid stopping points of a flat likelihood; the difference is in where the search ends, not in the model. The\nFisher-scoring `rma()` value (0.0158536) lies 2.5e-06 from the default `rma.mv()` value, which is again the stopping threshold.",
+   "julia": "The Nelder-Mead fit of `rma.mv()` is the delicate one. R stops at 0.0158575, which is 6.4e-06 from its own default `rma.mv()` fit (0.0158511); the likelihood is very flat there, and a derivative-free simplex search stops early. Julia reproduces the R Nelder-Mead value to 1.0e-17. The Fisher-scoring `rma()` value (0.0158536) lies 2.5e-06 from the default `rma.mv()` value, which is again the stopping threshold."
+  },
+  {
+   "match": "- Python and Julia accept the same `control` names used on this page. The Python simplex search for Nelder-Mead stops at a different point from R's (see above); no other option on this page is missing.",
+   "python": "- Python accepts the same `control` names used on this page. The Python simplex search for Nelder-Mead stops at a different point from R's (see above); no other option on this page is missing.",
+   "julia": "- Julia accepts the same `control` names used on this page; no option on this page is missing."
+  }
+ ]
+}

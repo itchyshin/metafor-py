@@ -1,0 +1,31 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "The Mantel-Haenszel (MH) method pools 2 x 2 tables from several studies without estimating a between-study variance, and it keeps working",
+   "python": "The Mantel-Haenszel (MH) method pools 2 x 2 tables from several studies without estimating a between-study variance, and it keeps working\nwhen some tables contain zero cells. Because the point estimate is a ratio of simple sums over studies, it is easy to reproduce in any\nprogram. Differences between programs therefore usually come from three choices rather than from the method itself: which variance formula is used for the\nstandard error, whether and where a continuity correction (the \"1/2\") is added, and whether studies with no events in either arm are kept. This page\nfits the MH model with `rma.mh` in R metafor 5.3-4 and with `rma_mh` in metafor for Python, rebuilds the same estimates by hand\nfrom the textbook sums, and shows how the settings change the result. If you compare output from another program (Stata, RevMan, an R package\nthat is not metafor) with these numbers, work down the same three choices first.",
+   "julia": "The Mantel-Haenszel (MH) method pools 2 x 2 tables from several studies without estimating a between-study variance, and it keeps working\nwhen some tables contain zero cells. Because the point estimate is a ratio of simple sums over studies, it is easy to reproduce in any\nprogram. Differences between programs therefore usually come from three choices rather than from the method itself: which variance formula is used for the\nstandard error, whether and where a continuity correction (the \"1/2\") is added, and whether studies with no events in either arm are kept. This page\nfits the MH model with `rma.mh` in R metafor 5.3-4 and with `rma_mh` in metafor for Julia, rebuilds the same estimates by hand\nfrom the textbook sums, and shows how the settings change the result. If you compare output from another program (Stata, RevMan, an R package\nthat is not metafor) with these numbers, work down the same three choices first."
+  },
+  {
+   "match": "5. Compare the three languages, and the hand calculation with `rma.mh`.",
+   "python": "5. Compare Python with R, and the hand calculation with `rma.mh`.",
+   "julia": "5. Compare Julia with R, and the hand calculation with `rma.mh`."
+  },
+  {
+   "match": "The point estimates are ratios of sums over studies. With cell counts a, b (treated events, non-events) and c, d (control), group sizes n1 = a + b and n2 = c + d, and",
+   "python": "keep",
+   "julia": "keep",
+   "reviewed": true
+  },
+  {
+   "match": "Within each language the hand calculation reproduces `rma.mh` (largest absolute gap in any estimate or standard error, over all three languages: 6.7e-16), so a mismatch with",
+   "python": "In each of R and Python the hand calculation reproduces `rma.mh` (largest absolute gap in any estimate or standard error: at most 6.7e-16), so a mismatch with\nanother program is not a sign that either side computes the MH sums wrongly.",
+   "julia": "In each of R and Julia the hand calculation reproduces `rma.mh` (largest absolute gap in any estimate or standard error: at most 6.7e-16), so a mismatch with\nanother program is not a sign that either side computes the MH sums wrongly."
+  },
+  {
+   "match": "Nothing needed for this page is missing in Python or Julia: `rma_mh` supports the three measures and the options used above. Output from Stata, RevMan or other R packages is not reproduced here, because those programs were not run.",
+   "python": "Nothing needed for this page is missing in Python: `rma_mh` supports the three measures and the options used above. Output from Stata, RevMan or other R packages is not reproduced here, because those programs were not run.",
+   "julia": "Nothing needed for this page is missing in Julia: `rma_mh` supports the three measures and the options used above. Output from Stata, RevMan or other R packages is not reproduced here, because those programs were not run."
+  }
+ ]
+}

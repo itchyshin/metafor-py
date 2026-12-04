@@ -1,0 +1,58 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "In R the imputation step is usually done with the mice package. Python and Julia have no copy of mice, so this page writes",
+   "python": "In R the imputation step is usually done with the mice package. Python has no copy of mice, so this page writes\nthe whole procedure out in about forty lines that read the same in R and Python: a chained predictive mean matching\nimputation with a bootstrap step, followed by `rma` on each completed data set and Rubin's rules. The example is\n`dat.bangertdrowns2004` from the metadat companion packages: 48 studies of writing-to-learn interventions, with the\nstandardized mean difference as effect size and seven moderators (length of the intervention and six yes/no programme\nfeatures). Six of the seven moderators have missing values, 11 values in total, and only 41 of the 48\nstudies are complete.",
+   "julia": "In R the imputation step is usually done with the mice package. Julia has no copy of mice, so this page writes\nthe whole procedure out in about forty lines that read the same in R and Julia: a chained predictive mean matching\nimputation with a bootstrap step, followed by `rma` on each completed data set and Rubin's rules. The example is\n`dat.bangertdrowns2004` from the metadat companion packages: 48 studies of writing-to-learn interventions, with the\nstandardized mean difference as effect size and seven moderators (length of the intervention and six yes/no programme\nfeatures). Six of the seven moderators have missing values, 11 values in total, and only 41 of the 48\nstudies are complete."
+  },
+  {
+   "match": "2. Define a small random number generator that produces the same stream in the three languages (a multiplicative congruential generator with multiplier 16807 and modulus 2^31 - 1).",
+   "python": "2. Define a small random number generator that produces the same stream in R and Python (a multiplicative congruential generator with multiplier 16807 and modulus 2^31 - 1).",
+   "julia": "2. Define a small random number generator that produces the same stream in R and Julia (a multiplicative congruential generator with multiplier 16807 and modulus 2^31 - 1)."
+  },
+  {
+   "match": "The snippets run on their own once the packages are installed (the Python snippet uses scipy for the t distribution, the Julia snippet uses Distributions). The scripts that",
+   "python": "The snippets run on their own once the packages are installed (the Python snippet uses scipy for the t distribution). The scripts that\nproduced the saved results (`mi.R`, `mi.py`) run these snippets and write the numbers to a results file; `build_page.py` turns the results files into this page.",
+   "julia": "The snippets run on their own once the packages are installed (the Julia snippet uses Distributions). The scripts that\nproduced the saved results (`mi.R`, `mi.jl`) run these snippets and write the numbers to a results file; `build_page.py` turns the results files into this page."
+  },
+  {
+   "match": "The imputed values themselves are compared, not only the model results: the three languages must draw the same donors for every missing value.",
+   "python": "The imputed values themselves are compared, not only the model results: R and Python must draw the same donors for every missing value.",
+   "julia": "The imputed values themselves are compared, not only the model results: R and Julia must draw the same donors for every missing value."
+  },
+  {
+   "match": "- **How this differs from mice.** mice draws regression parameters from their posterior distribution, offers a separate method for each type of variable (for example logistic regression for",
+   "python": "- **How this differs from mice.** mice draws regression parameters from their posterior distribution, offers a separate method for each type of variable (for example logistic regression for\n  yes/no variables) and has many diagnostics. The code here uses one method for all moderators (predictive mean matching, which only ever imputes values that were observed, so yes/no\n  moderators stay 0 or 1), represents parameter uncertainty by a bootstrap resample, and has no diagnostics. It is meant to show the mechanics and to give identical numbers in R and Python.\n  The R-only table above shows that, for these data, its pooled results are close to those from mice imputations.",
+   "julia": "- **How this differs from mice.** mice draws regression parameters from their posterior distribution, offers a separate method for each type of variable (for example logistic regression for\n  yes/no variables) and has many diagnostics. The code here uses one method for all moderators (predictive mean matching, which only ever imputes values that were observed, so yes/no\n  moderators stay 0 or 1), represents parameter uncertainty by a bootstrap resample, and has no diagnostics. It is meant to show the mechanics and to give identical numbers in R and Julia.\n  The R-only table above shows that, for these data, its pooled results are close to those from mice imputations."
+  },
+  {
+   "match": "Nothing in the three metafor packages is missing for this page. The imputation engine is not part of metafor: R users normally use the mice package, which has no counterpart",
+   "python": "Nothing in metafor for Python is missing for this page. The imputation engine is not part of metafor: R users normally use the mice package, which has no counterpart\ninside the Python package, so the imputation here is the hand-written procedure shown above. Pooled tests of several coefficients at once (the multivariate Wald\ntest that mice provides as `D1`) are not covered.",
+   "julia": "Nothing in metafor for Julia is missing for this page. The imputation engine is not part of metafor: R users normally use the mice package, which has no counterpart\ninside the Julia package, so the imputation here is the hand-written procedure shown above. Pooled tests of several coefficients at once (the multivariate Wald\ntest that mice provides as `D1`) are not covered."
+  },
+  {
+   "match": "- **Using your own imputations.** The Rubin's rules block does not depend on how the completed data sets were made. Imputations from mice in R, from `statsmodels.imputation.mice` in Python or from any other",
+   "python": "keep",
+   "julia": "- **Using your own imputations.** The Rubin's rules block does not depend on how the completed data sets were made. Imputations from mice in R or from any other\n  tool can be passed through the same lines: fit `rma` to each completed data set, collect the coefficients and squared standard errors, and pool."
+  },
+  {
+   "match": "# A small random number generator that gives the same stream in R, Python and Julia\nstate   <- 20261130",
+   "span": true,
+   "python": "# A small random number generator that gives the same stream in R and Python\nstate   <- 20261130",
+   "julia": "# A small random number generator that gives the same stream in R and Julia\nstate   <- 20261130"
+  },
+  {
+   "match": "# A small random number generator that gives the same stream in R, Python and Julia\nstate = 20261130.0",
+   "span": true,
+   "python": "# A small random number generator that gives the same stream in R and Python\nstate = 20261130.0",
+   "julia": "# A small random number generator that gives the same stream in R and Julia\nstate = 20261130.0"
+  },
+  {
+   "match": "# A small random number generator that gives the same stream in R, Python and Julia\nstate = Ref(20261130.0)",
+   "span": true,
+   "python": "# A small random number generator that gives the same stream in R and Python\nstate = Ref(20261130.0)",
+   "julia": "# A small random number generator that gives the same stream in R and Julia\nstate = Ref(20261130.0)"
+  }
+ ]
+}

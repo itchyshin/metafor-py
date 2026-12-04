@@ -1,0 +1,119 @@
+
+Multivariate Meta-Analysis Model (k = 170; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor 
+sigma^2.1  0.1741  0.4172    125     no  article 
+sigma^2.2  0.0091  0.0952    170     no     esid 
+
+Test for Heterogeneity:
+Q(df = 169) = 1823.4239, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub     
+ -0.1159  0.0406  -2.8559  0.0043  -0.1955  -0.0364  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 170; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor 
+sigma^2.1  0.1741  0.4172    125     no  article 
+sigma^2.2  0.0091  0.0952    170     no     esid 
+sigma^2.3  0.0000  0.0000    120     no  species 
+
+Test for Heterogeneity:
+Q(df = 169) = 1823.4239, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub     
+ -0.1159  0.0406  -2.8559  0.0043  -0.1955  -0.0364  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 170; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor    R 
+sigma^2.1  0.1387  0.3725    125     no  article   no 
+sigma^2.2  0.0093  0.0962    170     no     esid   no 
+sigma^2.3  0.0000  0.0000    120     no  species   no 
+sigma^2.4  0.0572  0.2392    120     no    phylo  yes 
+
+Test for Heterogeneity:
+Q(df = 169) = 1823.4239, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.1564  0.1277  -1.2242  0.2209  -0.4067  0.0940    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+        df      AIC      BIC     AICc   logLik    LRT   pval        QE 
+Full     5 177.8373 193.4868 178.2054 -83.9187               1823.4239 
+Reduced  4 184.4803 196.9999 184.7242 -88.2401 8.6429 0.0033 1823.4239 
+
+species variance, 95% profile interval: (np.float64(1.7169631676086084e-10), 0.0, 0.03993296181957925)
+phylogenetic variance, 95% profile interval: (np.float64(0.05721489611982019), 0.009929362637379476, 0.23263085276947293)
+share of the heterogeneity that follows the tree: 0.2788173301194109
+
+    pred   ci.lb  ci.ub   pi.lb  pi.ub 
+ -0.1551 -0.3857 0.0937 -0.7928 0.6447 
+
+
+Multivariate Meta-Analysis Model (k = 170; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor    R 
+sigma^2.1  0.1336  0.3654    125     no  article   no 
+sigma^2.2  0.0087  0.0934    170     no     esid   no 
+sigma^2.3  0.0000  0.0000    120     no  species   no 
+sigma^2.4  0.0544  0.2333    120     no    phylo  yes 
+
+Test for Heterogeneity:
+Q(df = 169) = 1823.4239, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.1643  0.1135  -1.4478  0.1477  -0.3866  0.0581    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 170; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor    R 
+sigma^2.1  0.1415  0.3762    125     no  article   no 
+sigma^2.2  0.0093  0.0965    170     no     esid   no 
+sigma^2.3  0.0000  0.0000    120     no  species   no 
+sigma^2.4  0.0043  0.0655    120     no    phylo  yes 
+
+Test for Heterogeneity:
+Q(df = 169) = 1823.4239, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.1581  0.0971  -1.6289  0.1033  -0.3484  0.0321    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+

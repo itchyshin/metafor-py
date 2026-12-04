@@ -1,0 +1,9 @@
+{
+  "about": "Hand marks for audience.py (pilot SPLIT-1, 2026-12-01). Each entry names one block of page.md by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+  "entries": [
+    {"match": "The largest absolute difference from R in any of them is 3.6e-14;", "span": true,
+     "python": "The largest absolute difference from R in any of them is 2.8e-14;", "julia": "keep"},
+    {"match": "The three forest plots are drawn by the plot function of each package", "span": true,
+     "python": "The two forest plots are drawn by the plot function of each package", "julia": "The two forest plots are drawn by the plot function of each package"}
+  ]
+}

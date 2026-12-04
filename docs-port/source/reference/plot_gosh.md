@@ -4,37 +4,145 @@
 
 # `plot_gosh`
 
-## Signature
-
-```text
-def plot_gosh(x, het='I2', pch=16, cex=None, out=None, col=None, alpha=None, border=None, xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None, adjust=None, lwd=None, labels=None, draw=True, ax=None, **ddd)
+```{raw} html
+<p class="rd-title sig-summary">Plot Method for gosh.rma Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_gosh(</span><span class="sig-l">    x, het=&quot;I2&quot;, pch=16, cex=None, out=None, col=None, alpha=None, border=None,</span><span class="sig-l">    xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None,</span><span class="sig-l">    adjust=None, lwd=None, labels=None, draw=True, ax=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/gosh_plot.py#L356-L580">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: plot.gosh.rma() for intercept-only models (the scatterplot with marginal histograms and densities). The pairs() display of models with moderators is not implemented.</p><p>Returns the value of R&#x27;s final layout(matrix(1)) (1) as <code>res[&quot;value&quot;]</code>, plus <code>trace</code>.</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>plot.gosh.rma</code>.</p>
-<p>Reference topic: <code>plot.gosh.rma</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/plot.gosh.rma.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<p class="small site-pointers">Drawn on the <a href="../plots/gosh.html">plot page <code>gosh</code></a>.</p>
 ```
 
-## Measured against R
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: plot.gosh.rma(): GOSH plot of the results of gosh().
+
+For models without moderators: the scatterplot of the heterogeneity statistic against the pooled estimate
+over all fitted subsets, with marginal histograms and kernel density estimates.  For models with
+moderators: the scatterplot matrix (R&#x27;s ``pairs()``) of the heterogeneity statistic and the model
+coefficients, with histograms and density estimates on the diagonal.
+
+Parameters
+----------
+x : Gosh
+    Result of ``gosh()``.
+het : {&quot;I2&quot;, &quot;QE&quot;, &quot;H2&quot;, &quot;tau2&quot;, &quot;tau&quot;}
+    Heterogeneity statistic to plot (&quot;I^2&quot;, &quot;H^2&quot; and &quot;tau^2&quot; are accepted too).
+pch, cex : plotting symbol and its size (R&#x27;s default size is 0.5).
+out : int, optional
+    Number (1-based) of a study; subsets with and without it are drawn in two colors.
+col : color (or two colors when ``out`` is given; default red and blue).
+alpha : float or list
+    Transparency of the points (default ``nrow ** -0.2``), the histograms (0.5) and the density lines (0.9).
+border, xlim, ylim, xhist, yhist, hh, breaks, adjust, lwd, labels :
+    As in R (``hh``: height of the histograms; ``breaks``, ``adjust``, ``lwd``: one value or one per margin).
+trim : float, list, optional (keyword)
+    Fraction of the subsets to trim from each tail before plotting: rows whose heterogeneity statistic or
+    coefficient lies below the ``trim`` quantile or above the ``1 - trim`` quantile are dropped.  One value
+    per plotted variable can be given, and a list of pairs gives separate lower and upper fractions.
+
+Returns
+-------
+dictionary of plot data
+    ``value`` is what R&#x27;s function returns (1, the value of the final ``layout(matrix(1))``, for models
+    without moderators; None for the scatterplot matrix), plus ``trace`` with every graphics primitive in
+    R&#x27;s order.  For the scatterplot matrix the trace holds the primitives of the diagonal panels followed
+    by one ``pairs`` record (the plotted matrix, symbols, colors and labels).</pre></details><h4 class="py-notes-h">Return value</h4><p>A dict with &quot;value&quot; (1, as returned by R) and &quot;trace&quot; (the recorded plot calls); the figure is drawn when draw=True.</p><h4 class="py-notes-h">Details: the Python version</h4><ul><li>This display is not available in Python yet; plot_gosh() currently raises an error for models with moderators.</li></ul></div>
+```
+
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded; the record lists gaps (see the gap line). Counts not reconciled: 7 of 7 cases are recorded as matching, yet the same record lists a difference from R in 36 of 511 DL subsets. These numbers are not a match count.</p></div>
+<p>Function to plot objects of class gosh.rma.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'gosh.rma'
+plot_gosh(
+    x, het="I2", pch=16, cex=None, out=None, col=None, alpha=None, border=None,
+    xlim=None, ylim=None, xhist=True, yhist=True, hh=0.3, breaks=None,
+    adjust=None, lwd=None, labels=None, draw=True, ax=None, **ddd
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>an object of class gosh.rma obtained with gosh().</td></tr><tr data-args="het" data-r="het"><td><code>het</code></td><td><code>het</code></td><td><code>&quot;I2&quot;</code></td><td>string to specify the heterogeneity measure to plot. Either &quot;I2&quot;, &quot;H2&quot;, &quot;QE&quot;, &quot;tau2&quot;, or &quot;tau&quot; (the last two only for random/mixed-effects models).</td></tr><tr data-args="pch" data-r="pch"><td><code>pch</code></td><td><code>pch</code></td><td><code>16</code></td><td>plotting symbol to use. By default, a borderless filled circle is used (R symbol codes).</td></tr><tr data-args="cex" data-r="cex"><td><code>cex</code></td><td><code>cex</code></td><td><code>None</code></td><td>symbol expansion factor.</td></tr><tr data-args="out" data-r="out"><td><code>out</code></td><td><code>out</code></td><td><code>None</code></td><td>optional integer to specify the number of a study that may be a potential outlier. If specified, subsets containing the specified study are drawn in a different color than those not containing the study.</td></tr><tr data-args="col" data-r="col"><td><code>col</code></td><td><code>col</code></td><td><code>None</code></td><td>optional string to specify the color of the points (if unspecified, points are drawn in black). When out is used, two colors should be specified (if unspecified, red is used for subsets containing the specified study and blue otherwise).</td></tr><tr data-args="alpha" data-r="alpha"><td><code>alpha</code></td><td><code>alpha</code></td><td><code>None</code></td><td>optional alpha transparency value for the points (0 means fully transparent and 1 means opaque). If unspecified, the function sets this to a sensible value.</td></tr><tr data-args="border" data-r="border"><td><code>border</code></td><td><code>border</code></td><td><code>None</code></td><td>optional string to specify the color of the borders of the histogram bars. Set to False to omit the borders.</td></tr><tr data-args="xlim" data-r="xlim"><td><code>xlim</code></td><td><code>xlim</code></td><td><code>None</code></td><td>x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.</td></tr><tr data-args="ylim" data-r="ylim"><td><code>ylim</code></td><td><code>ylim</code></td><td><code>None</code></td><td>y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.</td></tr><tr data-args="xhist" data-r="xhist"><td><code>xhist</code></td><td><code>xhist</code></td><td><code>True</code></td><td>logical to specify whether a histogram should be drawn for the x-axis (the default is True).</td></tr><tr data-args="yhist" data-r="yhist"><td><code>yhist</code></td><td><code>yhist</code></td><td><code>True</code></td><td>logical to specify whether a histogram should be drawn for the y-axis (the default is True).</td></tr><tr data-args="hh" data-r="hh"><td><code>hh</code></td><td><code>hh</code></td><td><code>0.3</code></td><td>numeric value (or vector of two values) to adjust the height of the histogram(s). Must be between 0 and 1, but should not be too close to 0 or 1, as otherwise the plot cannot be drawn.</td></tr><tr data-args="breaks" data-r="breaks"><td><code>breaks</code></td><td><code>breaks</code></td><td><code>None</code></td><td>optional argument for choosing the (number of) breakpoints of the histogram(s), as in R&#x27;s hist().</td></tr><tr data-args="adjust" data-r="adjust"><td><code>adjust</code></td><td><code>adjust</code></td><td><code>None</code></td><td>optional argument for adjusting the bandwidth of the kernel density estimate(s) (values larger than 1 result in more smoothing), as in R&#x27;s density().</td></tr><tr data-args="lwd" data-r="lwd"><td><code>lwd</code></td><td><code>lwd</code></td><td><code>None</code></td><td>optional numeric value to specify the line width of the estimated densities. Set to 0 to omit the line(s).</td></tr><tr data-args="labels" data-r="labels"><td><code>labels</code></td><td><code>labels</code></td><td><code>None</code></td><td>optional argument to specify the x-axis and y-axis labels.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: The R argument trim and other graphical parameters are not available in Python yet.</span></td></tr><tr data-args="draw" data-r=""><td><code>draw</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Draw the figure with matplotlib; with False only the recorded plot calls are returned.</td></tr><tr data-args="ax" data-r=""><td><code>ax</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Optional matplotlib Axes to draw into.</td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>For models without moderators, the function draws a scatter plot of the pooled estimates on the x-axis against the chosen measure of heterogeneity on the y-axis for the various subsets. Histograms of the respective distributions (with kernel density estimates superimposed) are shown in the margins (when xhist=True and yhist=True).</p><p>For models with moderators, R draws a scatter plot matrix (with the pairs() function) of the chosen measure of heterogeneity and each of the model coefficients, with histograms and kernel density estimates along the diagonal.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Olkin, I., Dahabreh, I. J., &amp; Trikalinos, T. A. (2012). GOSH - a graphical display of study heterogeneity. Research Synthesis Methods, 3(3), 214-223. <a href="https://doi.org/10.1002/jrsm.1053">https://doi.org/10.1002/jrsm.1053</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, &amp; I. R. White (Eds.), Handbook of meta-analysis (pp. 219-254). Boca Raton, FL: CRC Press. <a href="https://doi.org/10.1201/9781315119403">https://doi.org/10.1201/9781315119403</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="gosh.html"><code>gosh</code></a>: fit the model to all (or many) subsets of the studies</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/plot.gosh.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python. 1 part that R wraps in <code>\dontrun{}</code> is marked <em>not run by default (as in R)</em>.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset, gosh, plot
+import numpy as np
+from metafor import escalc, rma
+
+### calculate log odds ratios and corresponding sampling variances
+dat = escalc(measure="OR", ai="ai", n1i="n1i", ci="ci", n2i="n2i", data=load_dataset("dat.egger2001"))
+### meta-analysis of all trials including ISIS-4 using an equal-effects model
+res = rma("yi", "vi", data=dat, method="EE")
+
+### fit FE model to all possible subsets (65535 models)
+# ---- not run by default (as in R): R wraps this part in \dontrun{} ----
+sav = gosh(res, progbar=False)
+
+### create GOSH plot
+### red points for subsets that include and blue points
+### for subsets that exclude study 16 (the ISIS-4 trial)
+plot(sav, out=16, breaks=100)
+# ---- end of the part not run by default ----
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html#examples">the examples of the R help page <code>plot.gosh.rma</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: the record lists gaps (see the gap line); no tolerance is recorded. Counts not reconciled: 7 of 7 cases are recorded as matching, yet the same record lists a difference from R in 36 of 511 DL subsets. These numbers are not a match count.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>gosh + plot.gosh</dd>
 <dt>R reference cases</dt><dd>7</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>Recorded in the report (not a match count): 7 (recorded test report only (the plot suite re-ran its own suites; the project team did not))</dd>
-<dt>Unmatched, measured gap</dt><dd>Python refit H2 differs from R for 36 of 511 DL subsets (R uses Q/(k-1)); random subsets, mods pairs layout not implemented. The 7 of 7 count and this recorded difference are not reconciled in the reports.</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>Recorded in the report (not a match count): 7 (recorded test report only (the plot suite re-ran its own suites; the authors did not))</dd>
+<dt>Unmatched, measured gap</dt><dd>Python refit H2 differs from R for 36 of 511 DL subsets (R uses Q/(k-1)); random subsets and the mods pairs layout were not implemented when this was recorded; random subsets are now identical to R&#x27;s (second check, 1 December). The 7 of 7 count and this recorded difference are not reconciled in the reports.</dd>
 <dt>Source</dt><dd><code>project notes (plot comparison record)</code></dd>
 </dl>
 <p class="notice"><strong>Counts not reconciled: 7 of 7 cases are recorded as matching, yet the same record lists a difference from R in 36 of 511 DL subsets. These numbers are not a match count.</strong></p>
@@ -42,22 +150,15 @@ def plot_gosh(x, het='I2', pch=16, cex=None, out=None, col=None, alpha=None, bor
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#p_gosh">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.plot_gosh(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/plot.gosh.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/plot_gosh.html"><code>plot_gosh</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> plot.gosh.rma(trim=) keeps the subsets with a missing value</p></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>plot_gosh</code>)</th><th>Julia (<code>plot_gosh</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>gosh + plot.gosh</td><td>gosh and plot.gosh</td></tr>
-<tr><th>R reference cases</th><td>7</td><td>7</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>Recorded in the report (not a match count): 7 (recorded test report only (the plot suite re-ran its own suites; the project team did not))</td><td>7 matched (recorded test report).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>Python refit H2 differs from R for 36 of 511 DL subsets (R uses Q/(k-1)); random subsets, mods pairs layout not implemented. The 7 of 7 count and this recorded difference are not reconciled in the reports.</td><td>gosh random subsets and the mods pairs layout are not implemented.</td></tr>
-</tbody></table>
-<p class="note"><strong>Numbers: SAME NUMBERS (groups differ).</strong> R reference case count: 7 on both. matched count: 7 on both. The two implementations&#x27; reports divide the functions into different groups, so the group figures cover different sets of functions.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (plot comparison record): | gosh + plot.gosh | 7 | 7 | 7 | Python refit H2 differs from R for 36 of 511 DL subsets (R uses Q/(k-1)); random subsets, mods pairs layout not implemented |
-
-The project notes (plot comparison record): Data and shapes agree with R. Rendering is a re-draw, not a pixel copy.</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>plot.gosh.rma</code>.</p>
+<p>R help page: <a href="topics/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

@@ -1,0 +1,46 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "(the R package, `metadat` for Python and `Metadat.jl` for Julia)",
+   "span": true,
+   "python": "(the R package and `metadat` for Python)",
+   "julia": "(the R package and `Metadat.jl` for Julia)"
+  },
+  {
+   "match": "(Python also needs matplotlib, Julia needs CairoMakie for the figures)",
+   "span": true,
+   "python": "(Python also needs matplotlib for the figures)",
+   "julia": "(Julia needs CairoMakie for the figures)"
+  },
+  {
+   "match": "does not exist in any of the three languages.",
+   "span": true,
+   "python": "does not exist in R or in Python.",
+   "julia": "does not exist in R or in Julia."
+  },
+  {
+   "match": "Python and Julia compute the density inside metafor.",
+   "span": true,
+   "python": "Python computes the density inside metafor.",
+   "julia": "Julia computes the density inside metafor."
+  },
+  {
+   "match": "- In Julia, `llplot` is recorded as partly complete",
+   "python": "drop",
+   "julia": "keep"
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  },
+  {
+   "match": "compared by eye across languages",
+   "span": true,
+   "python": "compared by eye between R and Python",
+   "julia": "compared by eye between R and Julia"
+  }
+ ]
+}

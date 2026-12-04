@@ -1,0 +1,22 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "In Python and Julia `to_wide` and `contrmat` return the package's own small table and matrix types; the snippets turn them into a pandas DataFrame or a DataFrames.jl DataFrame straight away and carry on with the usual idioms of each language.",
+   "python": "In Python `to_wide` and `contrmat` return the package's own small table and matrix types; the snippet turns them into a pandas DataFrame straight away and carries on with the usual Python idioms.",
+   "julia": "In Julia `to_wide` and `contrmat` return the package's own small table and matrix types; the snippet turns them into a DataFrames.jl DataFrame straight away and carries on with the usual Julia idioms.",
+   "span": true
+  },
+  {
+   "match": "Nothing needed for this page is missing in either package:",
+   "python": "Nothing needed for this page is missing in Python: `to_wide`, `escalc`, `bldiag`, `vcalc`, `contrmat` (including `last` and `append`), `rma_mv` with `rho` fixed, `predict` with `newmods`, `anova` for two models and `forest` for a vector of estimates were all tested in R and Python.\nTreatment rankings such as P-scores or SUCRA are not part of metafor in R or in Python.",
+   "julia": "Nothing needed for this page is missing in Julia: `to_wide`, `escalc`, `bldiag`, `vcalc`, `contrmat` (including `last` and `append`), `rma_mv` with `rho` fixed, `predict` with `newmods`, `anova` for two models and `forest` for a vector of estimates were all tested in R and Julia.\nTwo things to know: the name `nrow` is exported by both Metafor and DataFrames, so write `size(dat, 1)` or `DataFrames.nrow(dat)`; and treatment rankings such as P-scores or SUCRA are not part of metafor in R or in Julia."
+  },
+  {
+   "match": "The tables set the R 5.3-4 value beside the Python and Julia value for 488 quantities (rows marked \"values\" stand for many numbers at once). The largest absolute difference from R in any of them is 4.7e-08;",
+   "python": "The tables set the R 5.3-4 value beside the Python value for 488 quantities (rows marked \"values\" stand for many numbers at once). The largest absolute difference from R in any of them is 2.4e-09;",
+   "julia": "The tables set the R 5.3-4 value beside the Julia value for 488 quantities (rows marked \"values\" stand for many numbers at once). The largest absolute difference from R in any of them is 4.7e-08;",
+   "span": true
+  }
+ ]
+}

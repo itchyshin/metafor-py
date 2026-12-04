@@ -3,7 +3,7 @@ metafor-py
 
 **Selected meta-analysis methods, implemented natively in Python.**
 
-``metafor-py`` is an experimental, independently developed port of selected
+``metafor-py`` is an experimental, independently developed Python implementation of selected
 methods from the R package `metafor <https://www.metafor-project.org/>`_. It
 uses Python arrays and results; it is not the R package and does not reproduce
 its full API. The `compatibility table <https://github.com/itchyshin/metafor-py/blob/main/COMPATIBILITY.md>`_
@@ -26,9 +26,9 @@ use versioned fixtures with recorded provenance. A checked fixture establishes
 agreement only for the named data, options, and outputs; it does not establish
 general API parity.
 
-The project team intended for this port is Shinichi Nakagawa, Yefeng Yang, and
+The project team intended for this package is Shinichi Nakagawa, Yefeng Yang, and
 Wolfgang Viechtbauer. Wolfgang Viechtbauer is also the author of the upstream R
-package; that upstream authorship is distinct from this port's intended team.
+package; that upstream authorship is distinct from this package's intended team.
 
 .. toctree::
    :caption: Start here

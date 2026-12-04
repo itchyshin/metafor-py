@@ -1,0 +1,9 @@
+{
+  "mumin_version": "1.48.19",
+  "aicc_maxdiff": 4.9737991503207e-14,
+  "weight_maxdiff": 3.36536354339501e-16,
+  "importance_maxdiff": 6.93889390390723e-16,
+  "avg_maxdiff": 5.55111512312578e-17,
+  "se_maxdiff_buckland": 0.0282807575610627,
+  "se_maxdiff_revised": 8.32667268468867e-17
+}

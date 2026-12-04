@@ -1,0 +1,37 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w2).",
+ "entries": [
+  {
+   "match": "(the Python and Julia data packages hold the same table)",
+   "python": "(the Python data package holds the same table)",
+   "julia": "(the Julia data package holds the same table)",
+   "span": true
+  },
+  {
+   "match": "built with each language's own plotting tools.",
+   "python": "built with the plotting tools of R and Python.",
+   "julia": "built with the plotting tools of R and Julia.",
+   "span": true
+  },
+  {
+   "match": "Idioms differ a little.",
+   "python": "Idioms differ a little. In Python the data stay a pandas data frame and the ordering variable is passed as a NumPy array (`d[\"year\"].to_numpy()`). In R `order = year` is looked up\nin the model data by name.",
+   "julia": "Idioms differ a little. In Julia the data are a `DataFrame`, columns are used as `d.year`, and a back-transformation is given as the function `exp` itself. In R `order = year` is looked up\nin the model data by name."
+  },
+  {
+   "match": "The first figure is the cumulative forest plot drawn by each language's own `forest`",
+   "python": "The first figure is the cumulative forest plot drawn by `forest` for a `cumul` result: the first row is the first trial alone,\nand every later row is the pooled estimate after adding that trial. The second is a plain line plot of the estimate after each publication year\nwith its 95% band, written for this page with base graphics (R) and matplotlib (Python).",
+   "julia": "The first figure is the cumulative forest plot drawn by `forest` for a `cumul` result: the first row is the first trial alone,\nand every later row is the pooled estimate after adding that trial. The second is a plain line plot of the estimate after each publication year\nwith its 95% band, written for this page with base graphics (R) and CairoMakie (Julia)."
+  },
+  {
+   "match": "The tables above set the R value beside the Python and Julia value for 53 columns",
+   "python": "The tables above set the R value beside the Python value for 53 columns or quantities. The largest absolute difference from R in any of them, over all\nsteps, is 9.2e-14; no quantity differs by more than 1e-6, and the order in which the trials are added is identical in R and Python\n(this includes the trials that tie on year, which enter in the order of the data). The tolerance used for the check column is 1e-6. Every value was written by the scripts in this folder to\n`results_R.json` and `results_Python.json`.",
+   "julia": "The tables above set the R value beside the Julia value for 53 columns or quantities. The largest absolute difference from R in any of them, over all\nsteps, is 9.2e-14; no quantity differs by more than 1e-6, and the order in which the trials are added is identical in R and Julia\n(this includes the trials that tie on year, which enter in the order of the data). The tolerance used for the check column is 1e-6. Every value was written by the scripts in this folder to\n`results_R.json` and `results_Julia.json`."
+  },
+  {
+   "match": "- **Not yet available.** Nothing needed for this page was missing",
+   "python": "- **Not yet available.** Nothing needed for this page was missing: `cumul` with `order`, `collapse` and `transf`, `leave1out`, and the cumulative forest plot all ran in R and Python\n  and agree.",
+   "julia": "- **Not yet available.** Nothing needed for this page was missing: `cumul` with `order`, `collapse` and `transf`, `leave1out`, and the cumulative forest plot all ran in R and Julia\n  and agree. One Julia detail: `cumul` stores the entry `slab.null` as true, so `forest(cu)` on its own labels the rows \"Study 1\" to \"Study 33\" even though `cu.slab` holds the trial names. The Julia figure\n  therefore runs `cu[\"slab.null\"] = false` (plain indexing on the result, no internal functions) before `forest(cu; ...)`, which then draws the trial names as R does. Tested: setting `cu[\"slab_null\"]` with an underscore is accepted but has no effect on the labels, and `merge(cu, ...)` raises a `MethodError` (`cu.slab_null` reads the flag without raising). The drop of labels is therefore a property of the stored flag, not of the names themselves."
+  }
+ ]
+}

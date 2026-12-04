@@ -1,24 +1,26 @@
 # Getting started
 
+In R: [`rma.uni`](https://wviechtb.github.io/metafor/reference/rma.uni.html) is the model-fitting function used here, and the metafor project has [worked analyses](https://www.metafor-project.org/doku.php/analyses).
+
 ```{raw} html
-<div class="status-ok"><p><strong>Early local preview.</strong> <code>metafor</code> for Python has not been published: it is <strong>not</strong> on PyPI, so <code>pip install metafor-py</code> will not find it (the Julia package is not published either). You run it from a copy of the project folder (the repository). Clone or copy the project folder you were given. Its recorded Git address is <code>github.com/itchyshin/metafor-py</code>, but it has not been announced as public, so ask the project owner for access if that address does not open for you.</p></div><h2>Try it in four steps</h2><ol><li>Get that project folder (<code>git clone</code> of the address above if you have access, or the copy you were given) and open a terminal in it. It is the folder that contains <code>src/</code> and <code>pyproject.toml</code>.</li><li>Use Python 3.10 or newer with <code>numpy</code> and <code>scipy</code> available (the two packages the project declares as dependencies).</li><li>Copy the code blocks below, in order, into one file called <code>try_metafor.py</code>.</li><li>Run it with <code>PYTHONPATH=src python try_metafor.py</code>. <code>PYTHONPATH=src</code> tells Python where to find the package, because it is not installed. On Windows PowerShell use <code>$env:PYTHONPATH = "src"; python try_metafor.py</code>.</li></ol><p class="small">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with <code>PYTHONPATH=src</code> and was not tested with an install.</p>
+<div class="status-ok"><p><strong>Under development.</strong> <code>metafor</code> for Python is <strong>not</strong> on PyPI yet, so <code>pip install metafor</code> will not find it. You run it from a copy of the repository, which is open to read at <code>github.com/itchyshin/metafor-py</code>.</p></div><h2>Try it in four steps</h2><ol><li>Get the repository (<code>git clone https://github.com/itchyshin/metafor-py.git</code>) and open a terminal in it. It is the folder that contains <code>src/</code> and <code>pyproject.toml</code>.</li><li>Use Python 3.10 or newer. The package itself needs <code>numpy</code> and <code>scipy</code> (the two packages the project declares as dependencies). The code on this page also imports <code>pandas</code> (the meta-regression block) and uses <code>matplotlib</code> (the forest-plot block, through <code>metafor.plot_render</code>), so make sure all four are available, for example with <code>python -m pip install numpy scipy pandas matplotlib</code>.</li><li>Copy the code blocks below, in order, into one file called <code>try_metafor.py</code>.</li><li>Run it with <code>PYTHONPATH=src python try_metafor.py</code>. <code>PYTHONPATH=src</code> tells Python where to find the package, because it is not installed. On Windows PowerShell use <code>$env:PYTHONPATH = "src"; python try_metafor.py</code>.</li></ol><p class="small">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with <code>PYTHONPATH=src</code> and was not tested with an install.</p>
 ```
 
 ```{raw} html
-<p>Every block below was run by the generator when this page was built (2026-11-28, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, package commit <code>54be723</code>, uncommitted changes present: the working copy had edits not yet saved to the project history, so the commit alone may not reproduce this output). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>
+<p>Every block below was run by the generator when this page was built (2026-12-04, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, package commit <code>c3d8df9</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>
 ```
 
 ## Load the module
 
 ```{raw} html
-<p>The Python package is imported as <code>metafor</code> (import <code>metafor</code>); the Julia package is loaded with using Metafor. numpy is the standard Python array library; the examples below use it to type small tables of numbers.</p><pre class="code">import numpy as np
+<p>The Python package is imported as <code>metafor</code> (import <code>metafor</code>). numpy is the standard Python array library; the examples below use it to type small tables of numbers.</p><pre class="code">import numpy as np
 import metafor as mp</pre><p class="small">Output:</p><pre class="out">(no output)</pre>
 ```
 
 ## Effect sizes with escalc
 
 ```{raw} html
-<p>Six invented two-by-two tables, typed here for the example (not a published dataset). The same numbers are used on the Julia site. ai and bi are the numbers of events and non-events in the first (for example treated) group; ci and di are the same for the second (for example control) group. measure=&quot;RR&quot; asks for the log risk ratio, returned as yi (the effect size of each study) together with vi (its sampling variance, the uncertainty of that one study).</p><pre class="code">ai = np.array([6, 18, 3, 14, 25, 9], float);  bi = np.array([94, 102, 87, 96, 175, 86], float)
+<p>Six invented two-by-two tables, typed here for the example (not a published dataset). ai and bi are the numbers of events and non-events in the first (for example treated) group; ci and di are the same for the second (for example control) group. measure=&quot;RR&quot; asks for the log risk ratio, returned as yi (the effect size of each study) together with vi (its sampling variance, the uncertainty of that one study).</p><pre class="code">ai = np.array([6, 18, 3, 14, 25, 9], float);  bi = np.array([94, 102, 87, 96, 175, 86], float)
 ci = np.array([14, 15, 12, 10, 18, 20], float);  di = np.array([86, 105, 78, 100, 182, 75], float)
 dat = mp.escalc(measure=&quot;RR&quot;, ai=ai, bi=bi, ci=ci, di=di)
 print(dat)</pre><p class="small">Output:</p><pre class="out">
@@ -74,8 +76,9 @@ H^2      3.0170  1.1287 21.6166
 ## A meta-regression
 
 ```{raw} html
-<p>One invented moderator (a study-level variable that might explain differences between studies), passed as a one-column matrix.</p><pre class="code">x = np.array([10.0, 20, 30, 40, 50, 60])
-fm = mp.rma_uni(dat[&quot;yi&quot;], dat[&quot;vi&quot;], mods=x.reshape(-1, 1))
+<p>One invented moderator (a study-level variable that might explain differences between studies), passed as a one-column table so that its coefficient is named X1 in the printout.</p><pre class="code">import pandas as pd
+x = np.array([10.0, 20, 30, 40, 50, 60])
+fm = mp.rma_uni(dat[&quot;yi&quot;], dat[&quot;vi&quot;], mods=pd.DataFrame({&quot;X1&quot;: x}))
 print(fm)</pre><p class="small">Output:</p><pre class="out">
 Mixed-Effects Model (k = 6; tau^2 estimator: REML)
 
@@ -111,6 +114,6 @@ print({&quot;zval&quot;: rt[&quot;zval&quot;], &quot;pval&quot;: rt[&quot;pval&q
 ## A forest plot layout
 
 ```{raw} html
-<p>A forest plot shows one row per study (its estimate with a confidence interval) and the pooled result at the bottom. With draw=False, forest() returns the plot data (the layout) without drawing, so no plotting backend is needed; leave draw=False out to draw the figure (this needs matplotlib).</p><pre class="code">layout = mp.forest(fit, draw=False)
-print(type(layout).__name__)</pre><p class="small">Output:</p><pre class="out">PlotData</pre><p class="note"><strong>Reading this.</strong> PlotData is the object that holds the layout (positions, labels, intervals) a plot would be drawn from. Nothing was drawn here.</p>
+<p>With draw=False, forest() returns the plot data (the layout) without drawing, so no plotting backend is needed; leave draw=False out to draw the figure (this needs matplotlib, which this build did not have, so no figure is shown here; the Plots page has the figures).</p><pre class="code">layout = mp.forest(fit, draw=False)
+print(list(layout)[:4])</pre><p class="small">Output:</p><pre class="out">[&#x27;xlim&#x27;, &#x27;alim&#x27;, &#x27;at&#x27;, &#x27;ylim&#x27;]</pre><p class="note"><strong>Reading this.</strong> The result is a dictionary that holds the layout (positions, labels, intervals) a plot would be drawn from; here are the names of its first four entries. Nothing was drawn here.</p>
 ```

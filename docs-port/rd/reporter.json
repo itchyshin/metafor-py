@@ -1,0 +1,187 @@
+{
+  "topic": "reporter",
+  "title": "Dynamically Generated Analysis Reports for 'rma.uni' Objects",
+  "r_functions": [
+    "reporter",
+    "reporter.rma.uni"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "reporter",
+        "r_name": "reporter.rma.uni",
+        "signature": "reporter(x, dir=None, filename=None, format=\"html_document\", open=False, digits=None, forest=None, funnel=None, footnotes=False, verbose=False, object_name=None, call=None)"
+      }
+    ]
+  },
+  "description": "Function to dynamically generate an analysis report for a model fitted with rma_uni. In Python, the function writes the R Markdown (.rmd) source of the report and returns its path; rendering it to html, pdf or docx is not available yet.",
+  "usage": [
+    "reporter(x, dir=None, filename=None, format=\"html_document\", open=False, digits=None, forest=None, funnel=None, footnotes=False, verbose=False)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "a fitted intercept-only model from rma_uni (weighted, with test \"z\" or \"knha\", and no custom weights).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "dir",
+      "native_name": "dir",
+      "default": "None",
+      "description": "optional string to specify the directory for creating the report. If unspecified, the system temporary directory is used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "filename",
+      "native_name": "filename",
+      "default": "None",
+      "description": "optional string to specify the filename (without file extension) for the report. If unspecified, the function sets a filename automatically (\"report_\" followed by object_name).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "format",
+      "native_name": "format",
+      "default": "\"html_document\"",
+      "description": "output format for the report (either \"html_document\", \"pdf_document\", or \"word_document\"). Can be abbreviated. See Note.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "open",
+      "native_name": "open",
+      "default": "False",
+      "description": "logical to specify whether the report should be opened after it has been generated (the default in R is TRUE). Accepted but ignored in Python, since the report is not rendered.",
+      "availability": "not available yet",
+      "note": "Opening the report is not available yet in Python."
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "forest",
+      "native_name": "forest",
+      "default": "None",
+      "description": "either a logical which will suppress the drawing of the forest plot when set to false or a string with arguments to be added to the call to forest for generating the forest plot.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "funnel",
+      "native_name": "funnel",
+      "default": "None",
+      "description": "either a logical which will suppress the drawing of the funnel plot when set to false or a string with arguments to be added to the call to funnel for generating the funnel plot.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "footnotes",
+      "native_name": "footnotes",
+      "default": "False",
+      "description": "logical to specify whether additional explanatory footnotes should be added to the report (the default is false).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "verbose",
+      "native_name": "verbose",
+      "default": "False",
+      "description": "logical to specify whether information on the progress of the report generation should be provided (the default in R is TRUE). Accepted but ignored in Python.",
+      "availability": "not available yet",
+      "note": "Progress messages are not available yet in Python."
+    },
+    {
+      "r_name": "...",
+      "native_name": "",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "not available yet",
+      "note": "There is no catch-all argument in Python; see object_name and call below."
+    },
+    {
+      "r_name": "",
+      "native_name": "object_name",
+      "default": "None",
+      "description": "the name of the model object as it should appear in the report and in the default filename (R takes it from the name of the variable passed as x).",
+      "availability": "available",
+      "note": "Python-only argument."
+    },
+    {
+      "r_name": "",
+      "native_name": "call",
+      "default": "None",
+      "description": "the text of the model-fitting call to show in the report (R takes it from the stored call).",
+      "availability": "available",
+      "note": "Python-only argument."
+    }
+  ],
+  "details": [
+    "The function dynamically generates an analysis report based on the model object. The report includes information about the model that was fitted, the distribution of the effect size estimates, the pooled estimate based on the fitted model, tests and statistics that are informative about potential heterogeneity in the true effects, checks for outliers and/or influential studies, and tests for funnel plot asymmetry. By default, a forest plot and a funnel plot are also provided (these can be suppressed by setting forest=false and/or funnel=false)."
+  ],
+  "value": {
+    "summary": "The path (a string) to the generated R Markdown (.rmd) file. In R, the function generates either a html, pdf, or docx file and returns (invisibly) the path to the generated document; rendering is not available yet in Python.",
+    "fields": []
+  },
+  "note": [
+    "Since the report is created based on an R Markdown document that is generated by the function, rendering it requires R with the rmarkdown package and pandoc. In Python only the .rmd file is written; render it yourself with R's rmarkdown if needed. The files references.bib and apa.csl are not copied and the model is not saved, so these must be supplied for the references to render.",
+    "To render the report into a pdf document (i.e., using format=\"pdf_document\") requires a LaTeX installation. If LaTeX is not already installed, you could try using the R package tinytex to install a lightweight LaTeX distribution based on TeX Live.",
+    "In R, once the report is generated, the function opens the output file (either a .html, .pdf, or .docx file) with an appropriate application (if open=TRUE). This will only work when an appropriate application for the file type is installed and associated with the extension.",
+    "If filename is unspecified, the default is to use report, followed by an underscore (i.e., _) and the name of the object (object_name). In R, both the R Markdown file (with extension .rmd) and the actual report (with extension .html, .pdf, or .docx) are named accordingly, the model object is also saved to a file (with the same filename, but with extension .rdata), and the files references.bib and apa.csl are copied to the same directory (these files are needed to generate the references in APA format).",
+    "Since the report is put together based on predefined text blocks, the writing is not very elegant. Also, using personal pronouns ('I' or 'we') does not make sense for such a report, so a lot of passive voice is used.",
+    "The generated report provides an illustration of how the results of the model can be reported, but is not a substitute for a careful examination of the results."
+  ],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni"
+  ],
+  "examples": {
+    "file": "examples/rd/reporter.py",
+    "note": "",
+    "dontrun": [
+      {
+        "where": "after",
+        "line": "# reporter(res)   # \\dontrun in R",
+        "python": "### generate report\nreporter(res)"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "dir",
+    "filename",
+    "format",
+    "open",
+    "digits",
+    "forest",
+    "funnel",
+    "footnotes",
+    "verbose",
+    "..."
+  ]
+}

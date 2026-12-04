@@ -4,59 +4,206 @@
 
 # `ranktest`
 
-## Signature
-
-```text
-def ranktest(x, vi=None, sei=None, digits=None, **ddd)
+```{raw} html
+<p class="rd-title sig-summary">Rank Correlation Test for Funnel Plot Asymmetry</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.ranktest(</span><span class="sig-l">    x, vi=None, sei=None, digits=None, data=None, subset=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L896-L981">Source on GitHub</a></p></div>
 ```
 
-## Documentation
-
 ```{raw} html
-<div class="docstring"><p>R: ranktest.rma() / ranktest.default() (Begg and Mazumdar).</p></div>
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html"><code>ranktest</code></a> on the R <code>metafor</code> site.</p>
 ```
 
-
-## R <code>metafor</code>
-
 ```{raw} html
-<p>R name(s): <code>ranktest</code>.</p>
-<p>Reference topic: <code>ranktest</code> (R docs, external, not link-checked: <a href="https://wviechtb.github.io/<code>metafor</code>/reference/ranktest.html">wviechtb.github.io/<code>metafor</code></a>). R <code>metafor</code> documentation text is not reproduced on this preview.</p>
-<p>pkgdown section: <a href="index.html#publication-bias">Publication Bias</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e; the same assignment is used on the Julia site).</p>
-<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p>
+<p class="small site-pointers">Worked example: <a href="../examples/regtest-ranktest-bcg.html">regression and rank tests</a>.</p>
 ```
 
-## Measured against R
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Rank correlation test for funnel plot asymmetry (Begg and Mazumdar).
+
+Tests whether the effect size estimates and their sampling variances are correlated
+(Kendall&#x27;s tau); a high correlation indicates funnel plot asymmetry, which may result from
+publication bias. R: ``ranktest()``.
+
+Parameters
+----------
+x : array_like or RmaUni
+    Effect size estimates, or a fitted model from :func:`rma` without moderators.
+vi : array_like or None, default None
+    Sampling variances. Ignored (with a warning) when ``x`` is a model.
+sei : array_like or None, default None
+    Standard errors (only one of ``vi`` and ``sei`` is needed).
+digits : int or None, default None
+    Number of decimal places used when printing.
+data : dict or data frame, optional
+    Data in which column names given for ``x``, ``vi``, ``sei`` and ``subset`` are looked up (R: ``data``).
+subset : array_like or str, optional
+    Studies to include (a boolean mask, 1-based positions, or negative positions to drop), or the
+    name of such a column in ``data``. Only used with vector input; ignored with a warning when
+    ``x`` is a model (R: ``subset``).
+**ddd
+    Further arguments; ``exact`` (bool, default True) selects the exact p-value of
+    Kendall&#x27;s test when there are no ties. Any other argument is disregarded with a warning,
+    as in R.
+
+Returns
+-------
+BiasResult
+    Object with attributes ``tau`` (Kendall&#x27;s rank correlation) and ``pval``.
+
+References
+----------
+Begg, C. B. and Mazumdar, M. (1994). Operating characteristics of a rank correlation test
+for publication bias. Biometrics, 50, 1088-1101.
+
+Examples
+--------
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; import metafor as mf
+&gt;&gt;&gt; yi = [0.45, 0.62, 0.30, 0.81, 0.12, 0.55, 0.95, 0.20, 0.70, 0.38]
+&gt;&gt;&gt; vi = [0.02, 0.05, 0.03, 0.09, 0.04, 0.06, 0.12, 0.015, 0.10, 0.07]
+&gt;&gt;&gt; res = mf.rma(yi, vi)
+&gt;&gt;&gt; rk = mf.ranktest(res)
+&gt;&gt;&gt; round(float(rk.tau), 4), round(float(rk.pval), 4)
+(0.6, 0.0167)
+
+See Also
+--------
+regtest, trimfill</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;ranktest&quot; (a result object with attributes). The results are formatted and printed with render_ranktest.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated to Python.</p></div>
+```
+
+## Description
 
 ```{raw} html
-<div class="notice"><p><strong>Recorded as matching R (details below).</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not plain Measured: no tolerance is recorded.</p></div>
+<p>Function to carry out the rank correlation test for funnel plot asymmetry.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+ranktest(x, vi=None, sei=None, digits=None, data=None, subset=None, **ddd)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>a vector with the effect size estimates or an object of class &quot;rma&quot;.</td></tr><tr data-args="vi" data-r="vi"><td><code>vi</code></td><td><code>vi</code></td><td><code>None</code></td><td>vector with the corresponding sampling variances. Ignored if x is an object of class &quot;rma&quot;.</td></tr><tr data-args="sei" data-r="sei"><td><code>sei</code></td><td><code>sei</code></td><td><code>None</code></td><td>vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).</td></tr><tr data-args="subset" data-r="subset"><td><code>subset</code></td><td><code>subset</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> optional (logical or numeric) vector to specify the subset of studies that should be included in the test. Ignored if x is an object of class &quot;rma&quot;.<br><span class="small">Python: Not available in Python yet: select the studies before the call (e.g., ranktest(yi[mask], vi[mask])).</span></td></tr><tr data-args="data" data-r="data"><td><code>data</code></td><td><code>data</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> optional data frame containing the variables given to the arguments above.<br><span class="small">Python: Not available in Python yet: pass the columns themselves (e.g., ranktest(dat[&quot;yi&quot;], dat[&quot;vi&quot;])).</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded.</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Recognised: exact (see below).</span><br><span class="small">Python: also accepted here: <code>exact</code> (Use the exact p-value of Kendall&#x27;s test when there are no ties (R reads this option from ...).)</span></td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>The function carries out the rank correlation test as described by Begg and Mazumdar (1994). The test can be used to examine whether the effect size estimates and the corresponding sampling variances are correlated. A high correlation would indicate that the funnel plot is asymmetric, which may be a result of publication bias.</p><p>Via argument x, one can either pass a vector with the effect size estimates to the function (and then the corresponding sampling variances via vi or the standard errors via sei) or an object of class &quot;rma&quot;. When passing a model object to argument x, the model must be a model without moderators (i.e., either an equal- or a random-effects model).</p>
+```
+
+## Value
+
+```{raw} html
+<p>An object of class <code>&quot;ranktest&quot;</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>tau</code></td><td><code>tau</code></td><td>the estimated value of Kendall&#x27;s tau rank correlation coefficient.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>the corresponding p-value for the test that the true tau value is equal to zero.</td></tr></tbody></table><p>The results are formatted and printed with the <code>print</code> function.</p>
+```
+
+## Note
+
+```{raw} html
+<p>The method does not depend on the model fitted. Therefore, regardless of the model passed to the function, the results of the rank test will always be the same. See regtest for tests of funnel plot asymmetry that are based on regression models and model dependent.</p><p>The function computes Kendall&#x27;s rank correlation test (as R&#x27;s cor.test with method=&quot;kendall&quot;). If possible, an exact p-value is provided; otherwise, a large-sample approximation is used.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Begg, C. B., &amp; Mazumdar, M. (1994). Operating characteristics of a rank correlation test for publication bias. Biometrics, 50(4), 1088--1101. <a href="https://doi.org/10.2307/2533446">https://doi.org/10.2307/2533446</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## See Also
+
+```{raw} html
+<ul class="see-also"><li><a href="regtest.html"><code>regtest</code></a>: regression test for funnel plot asymmetry</li><li><a href="trimfill.html"><code>trimfill</code></a>: trim and fill method to estimate the number of missing studies</li><li><a href="tes.html"><code>tes</code></a>: test of excess significance</li><li><a href="fsn.html"><code>fsn</code></a>: fail-safe N: how many unpublished null results would overturn the finding</li><li><a href="selmodel.html"><code>selmodel</code></a>: fit a selection model that allows for publication bias</li><li><a href="render_ranktest.html"><code>render_ranktest</code></a>: the printed text of a rank correlation test</li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/ranktest.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+from metafor import load_dataset
+import numpy as np
+from metafor import escalc, rma, ranktest
+
+### calculate log risk ratios and corresponding sampling variances
+dat = escalc(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=load_dataset("dat.bcg"))
+### fit random-effects model
+res = rma("yi", "vi", data=dat)
+### carry out the rank correlation test
+print(ranktest(res))
+### pass the estimates and sampling variances directly
+### can also pass the effect size estimates and corresponding sampling variances to the function
+print(ranktest(dat["yi"], dat["vi"]))   # the package has no data= lookup of names here
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+
+Rank Correlation Test for Funnel Plot Asymmetry
+
+Kendall's tau = 0.0256, p = 0.9524
+
+
+Rank Correlation Test for Funnel Plot Asymmetry
+
+Kendall's tau = 0.0256, p = 0.9524
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html#examples">the examples of the R help page <code>ranktest</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>603 (51 are R errors)</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>603 (re-run when the comparison was recorded)</dd>
-<dt>Unmatched, measured gap</dt><dd>none for Python.</dd>
-<dt>Source</dt><dd><code>project notes (diagnostics comparison record); project notes (overall summary of the recorded R comparison)</code></dd>
+<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
+<dt>R reference cases</dt><dd>603</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">vif(sim) and vif(reestimate) on rma.mv are listed under NOT VERIFIED in the diagnostics record.</p>
+<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
+<dt>R reference cases</dt><dd>47</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p>
 ```
 
-## Compared with Julia
+## Same function elsewhere
 
 ```{raw} html
-<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>. Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.ranktest(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html"><code>ranktest</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/ranktest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/ranktest.html"><code>ranktest</code></a></li></ul></div>
 ```
 
 ```{raw} html
-<table class="ref"><thead><tr><th></th><th>Python (<code>ranktest</code>)</th><th>Julia (<code>ranktest</code>)</th></tr></thead><tbody>
-<tr><th>Status</th><td>Recorded as matching R (details below)</td><td>Julia site wording: Measured against R (group result)</td></tr>
-<tr><th>Group</th><td>publication-bias and diagnostic tests (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</td><td>Publication bias and related tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</td></tr>
-<tr><th>R reference cases</th><td>603 (51 are R errors)</td><td>603 (51 are R errors)</td></tr>
-<tr><th>Matched by <code>metafor</code> for Python</th><td>603 (re-run when the comparison was recorded)</td><td>597 matched (recorded test report; the aggregate suite passes in the run).</td></tr>
-<tr><th>Unmatched, measured gap</th><td>none for Python.</td><td>5 vif reestimate=TRUE cases on rma.mv are not implemented in Julia and are NOT VERIFIED.</td></tr>
-</tbody></table>
-<p class="notice"><strong>Numbers: DIFFER.</strong> R reference case count: 603 on both. matched count DIFFERS: Python 603, Julia 597. DIFFER means the two reports give different numbers for this group; this can come from the two sites counting test cases differently, and does not by itself mean either is wrong.</p>
-<p>R-comparison source (the same lines are shown on both sites):</p><pre class="out">the project notes (diagnostics comparison record): | trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif | 603 (51 R errors) | 603 | 597 | 5 vif reestimate=TRUE on rma.mv NOT IMPLEMENTED (counted as skipped, NOT VERIFIED) |
-
-The project notes (overall summary): | bias: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif | 603 | 603 (re-run) | 597 (suite's own report) | 5 vif reestimate on rma.mv not implemented in Julia, NOT VERIFIED |</pre>
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/ranktest.html"><code>ranktest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>ranktest</code>.</p>
+<p>R help page: <a href="topics/ranktest.html"><code>ranktest</code></a> (translated for Python on this page).</p>
+<p>pkgdown section: <a href="index.html#publication-bias">Publication Bias</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

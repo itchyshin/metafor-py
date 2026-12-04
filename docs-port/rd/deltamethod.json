@@ -1,0 +1,145 @@
+{
+  "topic": "deltamethod",
+  "title": "Apply the (Multivariate) Delta Method",
+  "r_functions": [
+    "deltamethod"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "deltamethod",
+        "r_name": "deltamethod",
+        "signature": "deltamethod(x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to apply the (multivariate) delta method to a set of estimates.",
+  "usage": [
+    "deltamethod(coefs, V, fun=lambda r: ...)",
+    "deltamethod(res, fun=lambda z1, z2, z3, z4, z5, z6: transf_ztor(z1) - transf_ztor(z2))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "Either a vector of estimates (list or numpy array) or a fitted model from which the model coefficients and their variance-covariance matrix can be extracted.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "vcov",
+      "native_name": "vcov",
+      "default": "None",
+      "description": "When x is a vector of estimates, the corresponding variance-covariance matrix (a vector is read as the variances). Ignored, with a warning, when x is a model object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "fun",
+      "native_name": "fun",
+      "default": "None",
+      "description": "A function to apply to the estimates (required).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "order",
+      "native_name": "order",
+      "default": "1",
+      "description": "1, 2, or 3 to determine whether the first-, second-, or third-order delta method should be used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "None",
+      "description": "Numeric value between 0 and 100 to specify the confidence interval level. If unspecified, this either defaults to 95 or, if possible, the corresponding value from the model object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "H0",
+      "native_name": "H0",
+      "default": "0",
+      "description": "Value under the null hypothesis for the Wald-type test(s). Can also be a vector.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Optional integer (or dict with est, se, test, pval, ci) to specify the number of decimal places to which the printed results should be rounded.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "Let $\\hat{\\theta}$ denote a vector of $p$ estimates which can be specified via the x argument and let $\\Sigma$ denote the corresponding $p \\times p$ variance-covariance matrix, which can be specified via the vcov argument. If x is not a vector with estimates, then the function assumes that x is a model object and will try to extract the model coefficients and the corresponding variance-covariance matrix (in this case, the vcov argument is ignored).",
+    "Let $f(\\cdot)$ be a function, specified via the fun argument, with $p$ inputs/arguments (or with a single argument that is assumed to be a vector of length $p$), which returns a numeric vector of $q$ transformed estimates. Then the function computes $f(\\hat{\\theta})$ and the corresponding variance-covariance matrix of the transformed estimates using the multivariate delta method (e.g., van der Vaart, 1998) with $\\text{Var}[f(\\hat{\\theta})] = \\nabla f(\\hat{\\theta})' \\cdot \\Sigma \\cdot \\nabla f(\\hat{\\theta})$ where $\\nabla f(\\hat{\\theta})$ denotes the gradient of $f(\\cdot)$ evaluated at $\\hat{\\theta}$. The function computes the gradient numerically using central finite differences of accuracy order 4 (R uses the derivative function of the calculus package).",
+    "In Python, a function with one parameter receives the estimates as a numpy array; a function with p parameters receives them as p separate floats (matched by position). The function may return a number, a list, a numpy array, or a dict (whose keys then become the names of the transformed estimates).",
+    "When order=2, then the second-order delta method is used. For this, the variance-covariance matrix of the transformed estimates is approximated by $\\text{Var}[f(\\hat{\\theta})] = \\nabla f(\\hat{\\theta})' \\cdot \\Sigma \\cdot \\nabla f(\\hat{\\theta}) + \\tfrac{1}{2} \\text{trace}(H \\cdot \\Sigma \\cdot H \\cdot \\Sigma)$ where $H$ denotes the Hessian matrix evaluated at $\\hat{\\theta}$.",
+    "When order=3, then the third-order delta method is used. For this, the variance-covariance matrix of the transformed estimates is approximated by $\\text{Var}[f(\\hat{\\theta})] = \\text{Cov}(L,L) + \\text{Cov}(Q,Q) + \\text{Cov}(L,C) + \\text{Cov}(C,L) + \\text{Cov}(C,C)$ where $L$, $Q$, and $C$ denote the linear, quadratic, and cubic terms in the Taylor expansion of $f(\\cdot)$.",
+    "The function also computes Wald-type tests and confidence intervals for the $q$ transformed estimates. The level argument can be used to control the confidence interval level."
+  ],
+  "value": {
+    "summary": "A DeltaMethod object. It is printed like R's print method (str() or print_deltamethod); extractor functions include coef_deltamethod and vcov_deltamethod (also the methods .coef() and .vcov()).",
+    "fields": [
+      {
+        "r_name": "tab",
+        "native_name": "tab",
+        "description": "A dict with the row names and the columns estimate, se, zval, pval, ci.lb, ci.ub (transformed estimates, standard errors, test statistics, p-values, and lower/upper confidence interval bounds)."
+      },
+      {
+        "r_name": "vcov",
+        "native_name": "vcov_",
+        "description": "The variance-covariance matrix of the transformed estimates (numpy array; the method .vcov() returns it with names)."
+      },
+      {
+        "r_name": "...",
+        "native_name": null,
+        "description": "Some additional elements (level, digits, vcov_names)."
+      }
+    ]
+  },
+  "note": "",
+  "references": [
+    "van der Vaart, A. W. (1998). Asymptotic statistics. Cambridge, UK: Cambridge University Press.",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "conv_delta",
+    "coef_deltamethod",
+    "vcov_deltamethod",
+    "print_deltamethod"
+  ],
+  "examples": {
+    "file": "examples/rd/deltamethod.py",
+    "note": "The deltamethod() calls of the R example fail in R itself at the pinned version (R metafor 5.3-4)."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "vcov",
+    "fun",
+    "order",
+    "level",
+    "H0",
+    "digits"
+  ]
+}

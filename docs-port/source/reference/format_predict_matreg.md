@@ -1,0 +1,146 @@
+```{raw} html
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+```
+
+# `format_predict_matreg`
+
+```{raw} html
+<p class="rd-title sig-summary">Predicted Values for &#x27;matreg&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.format_predict_matreg(x, digits=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_matreg_methods.py#L336-L358">Source on GitHub</a></p></div>
+```
+
+```{raw} html
+<p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html"><code>predict.matreg</code></a> on the R <code>metafor</code> site.</p>
+```
+
+```{raw} html
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: print.list.rma() for a &#x27;predict.matreg&#x27; object.</pre></details><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="matreg.html"><code>matreg</code></a>: regression fitted from a correlation or covariance matrix</li><li><a href="summary_matreg.html"><code>summary_matreg</code></a>: coefficient table and fit statistics of a matrix regression</li><li><a href="confint_matreg.html"><code>confint_matreg</code></a>: confidence intervals for the coefficients of a matrix regression</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A PredictMatreg object (R class c(&quot;predict.matreg&quot;,&quot;list.rma&quot;)) with attributes pred, se, ci_lb, ci_ub and, with addx=True, X. If vcov=True (and no transf), a dict {&#x27;pred&#x27;: PredictMatreg, &#x27;vcov&#x27;: ndarray, &#x27;vcov_names&#x27;: [...]} is returned instead. The object prints like R&#x27;s print.list.rma; as_data_frame gives a data frame.</p><h4 class="py-notes-h">Examples</h4><p>R&#x27;s example first fits the model with lm() and predict(); that comparison step has no counterpart here.</p></div>
+```
+
+## Description
+
+```{raw} html
+<p>The function computes predicted values, corresponding standard errors, and confidence intervals for objects of class &quot;matreg&quot;.</p>
+```
+
+## Usage
+
+```{code-block} python
+:class: rd-verbatim
+
+# S3 method for class 'matreg'
+predict_matreg(
+    object, newmods=None, intercept=None, addx=False, level=None, adjust=False,
+    digits=None, transf=None, targs=None, vcov=False, names=None,
+    colnames=None, rownames=None, na_action="na.omit"
+)
+```
+
+## Arguments
+
+```{raw} html
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="" data-r="object"><td><em>not an argument of format_predict_matreg</em></td><td><code>object</code></td><td><code>n/a</code></td><td>An object of class &quot;matreg&quot;.<br><span class="small">Python: A Matreg object from matreg().</span><br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>object</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="newmods"><td><em>not an argument of format_predict_matreg</em></td><td><code>newmods</code></td><td><code>n/a</code></td><td>Vector or matrix to specify the values of the moderator/predictor values for which the predicted values should be calculated. See &#x27;Details&#x27;.<br><span class="small">Python: A scalar, 1-D sequence or 2-D array. R&#x27;s element names (c(hp=120, wt=4.2)) are given through names; matrix dimnames through colnames and rownames.</span><br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>newmods</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="intercept"><td><em>not an argument of format_predict_matreg</em></td><td><code>intercept</code></td><td><code>n/a</code></td><td>Logical to specify whether the intercept should be included when calculating the predicted values for newmods. If unspecified, the intercept is automatically added when the model also included an intercept.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>intercept</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="addx"><td><em>not an argument of format_predict_matreg</em></td><td><code>addx</code></td><td><code>n/a</code></td><td>Logical to specify whether the values of the moderator/predictor variables should be added to the returned object.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>addx</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="level"><td><em>not an argument of format_predict_matreg</em></td><td><code>level</code></td><td><code>n/a</code></td><td>Numeric value between 0 and 100 to specify the confidence interval level. If unspecified, the default is to take the value from the object.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>level</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="adjust"><td><em>not an argument of format_predict_matreg</em></td><td><code>adjust</code></td><td><code>n/a</code></td><td>Logical to specify whether the width of confidence intervals should be adjusted using a Bonferroni correction (the default is False).<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>adjust</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded.</td></tr><tr data-args="" data-r="transf"><td><em>not an argument of format_predict_matreg</em></td><td><code>transf</code></td><td><code>n/a</code></td><td>Optional argument to specify a function to transform the predicted values and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.<br><span class="small">Python: A callable, for example np.exp.</span><br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>transf</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="targs"><td><em>not an argument of format_predict_matreg</em></td><td><code>targs</code></td><td><code>n/a</code></td><td>Optional arguments needed by the function specified under transf.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>targs</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="vcov"><td><em>not an argument of format_predict_matreg</em></td><td><code>vcov</code></td><td><code>n/a</code></td><td>Logical to specify whether the variance-covariance matrix of the predicted values should also be returned (the default is False).<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>vcov</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: Not available in Python yet; no further arguments are accepted beyond those listed.</span></td></tr><tr data-args="x" data-r=""><td><code>x</code></td><td><em>not in R</em></td><td><code>required</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="" data-r=""><td><code>names</code><br><em>not an argument of format_predict_matreg</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Names for the elements of a vector newmods (R: the names of a named vector, as in c(hp=120, wt=4.2, am=1)); used to match the values to the model&#x27;s predictors.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>names</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>colnames</code><br><em>not an argument of format_predict_matreg</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Column names for a matrix newmods (R: colnames of the matrix); used to match columns to the model&#x27;s predictors.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>colnames</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>rownames</code><br><em>not an argument of format_predict_matreg</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> Row names for a matrix newmods (R: rownames of the matrix); used to label the predicted values.<br><span class="small">Python: taken by <a href="predict_matreg.html"><code>predict_matreg</code></a> (<code>rownames</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table>
+```
+
+## Details
+
+```{raw} html
+<p>For models including $p&#x27;$ moderator/predictor variables, new moderator/predictor values (for $k_{new}$ hypothetical new studies/cases) must be specified by setting newmods equal to a $k_{new} \times p&#x27;$ matrix with the corresponding new moderator/predictor values (if newmods is a vector, then only a single predicted value is computed unless the model only includes a single moderator/predictor, in which case predicted values corresponding to all the vector values are computed). If the model object includes an intercept (so that the model has $p&#x27; + 1$ coefficients), then it will be automatically added to newmods unless one sets intercept to false; alternatively, if newmods is a $k_{new} \times (p&#x27;+1)$ matrix, then the intercept argument is ignored and the first column of the matrix determines whether the intercept is included when computing the predicted values or not. If the matrix specified via newmods has row names (given here via rownames), then these are used to label the predicted values in the output.</p><p>When computing multiple predicted values, one can set adjust to true to obtain confidence intervals whose width is adjusted based on a Bonferroni correction (e.g., instead of 95% CIs, the function provides (100-5/$k_{new}$)% CIs, where $k_{new}$ denotes the number of predicted values computed).</p>
+```
+
+## Value
+
+```{raw} html
+<p>An object of class <code>c(&quot;predict.matreg&quot;,&quot;list.rma&quot;)</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>pred</code></td><td><code>pred</code></td><td>predicted value(s).</td></tr><tr><td><code>se</code></td><td><code>se</code></td><td>corresponding standard error(s).</td></tr><tr><td><code>ci_lb</code></td><td><code>ci.lb</code></td><td>lower bound of the confidence interval(s).</td></tr><tr><td><code>ci_ub</code></td><td><code>ci.ub</code></td><td>upper bound of the confidence interval(s).</td></tr><tr><td><code>X</code></td><td><code>X</code></td><td>the moderator/predictor value(s) used to calculate the predicted values (only when addx is true).</td></tr><tr><td><code>...</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table><p>If <code>vcov=TRUE</code>, then the returned object is a list with the first element equal to the one as described above and the second element equal to the variance-covariance matrix of the predicted values.</p><p>The object is formatted and printed with the <code>print</code> function. To format the results as a data frame, one can use the <code>as.data.frame</code> function.</p>
+```
+
+## Note
+
+```{raw} html
+<p>Under the &#x27;Regular R Matrix&#x27; case (see matreg), confidence intervals are constructed based on the critical values from a t-distribution with $k-p$ degrees of freedom, where $p$ denotes the total number of coefficients (i.e., including the intercept term if the model includes one). Otherwise, critical values from a standard normal distribution (i.e., $\pm 1.96$ for level=95) are used.</p><p>When using the transf option, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are omitted from the printed output. Also, vcov is ignored when using the transf option.</p>
+```
+
+## Author
+
+```{raw} html
+<p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p>
+```
+
+## References
+
+```{raw} html
+<ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+```
+
+## Examples
+
+```{raw} html
+<p class="small">R's examples translated to Python (from <code>examples/rd/predict.matreg.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
+```
+
+```{code-block} python
+:class: rd-verbatim
+
+import numpy as np
+from metafor import matreg
+from metafor import predict_matreg
+
+# four columns of R's 'mtcars' table (R datasets package), typed in so that the example runs on its own
+_cols = ["mpg", "hp", "wt", "am"]
+mtcars = np.column_stack([
+    [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4,
+     14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4],            # mpg
+    [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215,
+     230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],                              # hp
+    [2.62, 2.875, 2.32, 3.215, 3.44, 3.46, 3.57, 3.19, 3.15, 3.44, 3.44, 4.07, 3.73, 3.78, 5.25, 5.424,
+     5.345, 2.2, 1.615, 1.835, 2.465, 3.52, 3.435, 3.84, 3.845, 1.935, 2.14, 1.513, 3.17, 2.77, 3.57, 2.78],  # wt
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1],          # am
+])
+
+# the lm() fit and predict(lm, ..., interval="confidence") (R line 12) have no counterpart in the package.
+
+### fit a regression model with lm() to the 'mtcars' dataset
+### obtain a predicted value
+### covariance matrix of the dataset
+S = np.cov(mtcars, rowvar=False)
+### fit the same regression model using matreg()
+res = matreg("mpg ~ hp + wt + am", R=(S, _cols), cov=True, means=mtcars.mean(axis=0), n=mtcars.shape[0])
+
+### obtain the same predicted value (named vector newmods=c(hp=120, wt=4.2, am=1))
+### obtain the same predicted value
+print(predict_matreg(res, newmods=[120, 4.2, 1], names=["hp", "wt", "am"]))
+```
+
+```{raw} html
+<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
+```
+
+```{code-block} text
+:class: rd-verbatim
+
+
+    pred     se   ci.lb   ci.ub 
+ 19.4991 1.8083 15.7950 23.2033
+```
+
+```{raw} html
+<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html#examples">the examples of the R help page <code>predict.matreg</code></a>.</p>
+```
+
+## Compared with R
+
+```{raw} html
+<div class="status-tr"><p><strong>Checked against R (translation test, 27 of 27).</strong> This name&#x27;s group (13 exported names) passed a translation test: 27 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 27 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+```
+
+## Same function elsewhere
+
+```{raw} html
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.format_predict_matreg(...)</code>.</p><div class="same-elsewhere"><ul><li>R <code>metafor</code> help page: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html"><code>predict.matreg</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/index.html">the reference index of the Julia version</a></li></ul></div>
+```
+
+```{raw} html
+<details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/predict.matreg.html"><code>predict.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>predict.matreg</code>.</p>
+<p>R help page: <a href="topics/predict.matreg.html"><code>predict.matreg</code></a> (translated for Python on this page).</p>
+<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>predict.matreg</code> under Convenience Functions).</p>
+<p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
+```

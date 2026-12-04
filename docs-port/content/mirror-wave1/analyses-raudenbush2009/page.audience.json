@@ -1,0 +1,29 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "all numbers come from running it in all three.",
+   "span": true,
+   "python": "all numbers come from running it in both.",
+   "julia": "all numbers come from running it in both."
+  },
+  {
+   "match": "The Python and Julia calls take the moderator",
+   "span": true,
+   "python": "The Python calls take the moderator",
+   "julia": "The Julia calls take the moderator"
+  },
+  {
+   "match": "in the Python or Julia copies.",
+   "span": true,
+   "python": "in the Python copy.",
+   "julia": "in the Julia copy."
+  },
+  {
+   "match": "Compare the numbers across languages.",
+   "span": true,
+   "python": "Compare the numbers with R.",
+   "julia": "Compare the numbers with R."
+  }
+ ]
+}

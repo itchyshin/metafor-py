@@ -1,0 +1,40 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "Part 1 uses the 13 BCG vaccine trials (`dat.bcg`, log risk ratios) and compares the weights of an equal-effects and a random-effects model in a forest plot. Part 2 uses the 56 effect sizes from schools nested in districts",
+   "python": "Part 1 uses the 13 BCG vaccine trials (`dat.bcg`, log risk ratios) and compares the weights of an equal-effects and a random-effects model in a forest plot. Part 2 uses the 56 effect sizes from schools nested in districts\n(`dat.konstantopoulos2011`) and a multilevel model with random effects for districts and for schools within districts. The datasets come from the metadat package in R and from its companion package in Python; rows are not printed here.",
+   "julia": "Part 1 uses the 13 BCG vaccine trials (`dat.bcg`, log risk ratios) and compares the weights of an equal-effects and a random-effects model in a forest plot. Part 2 uses the 56 effect sizes from schools nested in districts\n(`dat.konstantopoulos2011`) and a multilevel model with random effects for districts and for schools within districts. The datasets come from the metadat package in R and from its companion package in Julia; rows are not printed here."
+  },
+  {
+   "match": "In Python `weights(fit_ml, type = \"matrix\")` returns the matrix together with the row labels, so the matrix is the first element of the result. In Julia the forest plot is built with the trace recorder (`forest_default_trace`, `addpoly_rma`) and rendered with `render_trace`, which needs CairoMakie.",
+   "python": "In Python `weights(fit_ml, type = \"matrix\")` returns the matrix together with the row labels, so the matrix is the first element of the result. \nThe scripts that produced the saved results (`weights.R`, `weights.py`) run these snippets and write the numbers to the results files. Set `R_LIBS` to the library holding metafor 5.3-4 before running `weights.R`.",
+   "julia": " In Julia the forest plot is built with the trace recorder (`forest_default_trace`, `addpoly_rma`) and rendered with `render_trace`, which needs CairoMakie.\nThe scripts that produced the saved results (`weights.R`, `weights.jl`) run these snippets and write the numbers to the results files. Set `R_LIBS` to the library holding metafor 5.3-4 before running `weights.R`."
+  },
+  {
+   "match": "R 5.3-4 values first, then the three languages side by side.",
+   "python": "R 5.3-4 values first, then Python and R side by side.",
+   "julia": "R 5.3-4 values first, then Julia and R side by side."
+  },
+  {
+   "match": "The three figures show the same trials, weights and pooled estimates; they differ only in styling (fonts, spacing, the wording of the right-hand column heading).",
+   "python": "The two figures show the same trials, weights and pooled estimates; they differ only in styling (fonts, spacing, the wording of the right-hand column heading).",
+   "julia": "The two figures show the same trials, weights and pooled estimates; they differ only in styling (fonts, spacing, the wording of the right-hand column heading)."
+  },
+  {
+   "match": "- **The weight matrix gives the right answer.** W = M^-1 has negative off-diagonal entries within a district: an estimate that agrees with its district neighbours tells us less that is new. The GLS formula with this W returns 0.1847, the model estimate, in all three languages, and 1 / sqrt(sum(W)) gives its standard error (0.0846).",
+   "python": "- **The weight matrix gives the right answer.** W = M^-1 has negative off-diagonal entries within a district: an estimate that agrees with its district neighbours tells us less that is new. The GLS formula with this W returns 0.1847, the model estimate, in both languages, and 1 / sqrt(sum(W)) gives its standard error (0.0846).\n  For an intercept-only model it is a weighted mean with the row sums of W as weights, which is what `weights(type = \"rowsum\")` reports (as percentages), so those row sums are the effective weights.",
+   "julia": "- **The weight matrix gives the right answer.** W = M^-1 has negative off-diagonal entries within a district: an estimate that agrees with its district neighbours tells us less that is new. The GLS formula with this W returns 0.1847, the model estimate, in both languages, and 1 / sqrt(sum(W)) gives its standard error (0.0846).\n  For an intercept-only model it is a weighted mean with the row sums of W as weights, which is what `weights(type = \"rowsum\")` reports (as percentages), so those row sums are the effective weights."
+  },
+  {
+   "match": "Nothing this page needs is missing from the Python or Julia copies: `weights` with the types diagonal, rowsum and matrix, `vcov(type = \"obs\")`, `model_matrix`, `forest` with extra columns and `addpoly` all ran and gave the R values. Two small differences remain. The original page drew a heading over the weight columns with low-level text and line commands; here the two weight columns carry only their own labels (`ilab.lab`) and no joint heading is drawn.",
+   "python": "Nothing this page needs is missing from the Python copy: `weights` with the types diagonal, rowsum and matrix, `vcov(type = \"obs\")`, `model_matrix`, `forest` with extra columns and `addpoly` all ran and gave the R values. Two small differences remain. The original page drew a heading over the weight columns with low-level text and line commands; here the two weight columns carry only their own labels (`ilab.lab`) and no joint heading is drawn.\nIn Python the matrix from `weights(type = \"matrix\")` comes with the row labels (see above), unlike in R, where it is the matrix alone.",
+   "julia": "Nothing this page needs is missing from the Julia copy: `weights` with the types diagonal, rowsum and matrix, `vcov(type = \"obs\")`, `model_matrix`, `forest` with extra columns and `addpoly` all ran and gave the R values. One small difference remains. The original page drew a heading over the weight columns with low-level text and line commands; here the two weight columns carry only their own labels (`ilab.lab`) and no joint heading is drawn.\n"
+  },
+  {
+   "match": "Inspired by the \"Weights in Models Fitted with the rma.mv() Function\" page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models, which covers the same topic for R. The wording, tables, comparisons, figures and code on this page were written for this project, and the code was run in all three languages.",
+   "python": "Inspired by the \"Weights in Models Fitted with the rma.mv() Function\" page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models, which covers the same topic for R. The wording, tables, comparisons, figures and code on this page were written for this project, and the code was run in R and Python.",
+   "julia": "Inspired by the \"Weights in Models Fitted with the rma.mv() Function\" page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models, which covers the same topic for R. The wording, tables, comparisons, figures and code on this page were written for this project, and the code was run in R and Julia."
+  }
+ ]
+}

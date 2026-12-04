@@ -10,7 +10,7 @@
    "The AIC is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); the R arguments k and correct and extra model arguments (...) are not accepted."
   ],
   "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
-  "where": "src/metafor/w5_matreg.py:60",
+  "where": "src/metafor/matreg_fit.py:60",
   "status": "confirmed"
  },
  {
@@ -24,7 +24,7 @@
    "The BIC is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); extra model arguments (...) are not accepted."
   ],
   "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
-  "where": "src/metafor/w5_matreg.py:65",
+  "where": "src/metafor/matreg_fit.py:65",
   "status": "confirmed"
  },
  {
@@ -114,25 +114,25 @@
   "r_signature": "coef.matreg(object, ...)",
   "native_signature": "Matreg.coef(self)",
   "argument_renames": [],
-  "returns_difference": "R returns a named numeric vector. Python returns a plain NumPy array of the coefficients with no names; the names are in the result's rownames.",
+  "returns_difference": "R returns a named numeric vector. Python returns a NamedVec (an ordered name-to-number mapping) from coef().",
   "behaviour_differences": [
-   "Python implements this as a method of the result (coef()), not through the package-level coef() function, which raises a TypeError for a Matreg result."
+   "coef() of a Matreg result works through the package-level coef() function (1 December ledger: Done). This row said that it raised a TypeError."
   ],
   "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
-  "where": "src/metafor/w5_matreg.py:44",
+  "where": "src/metafor/matreg_fit.py:44",
   "status": "confirmed"
  },
  {
   "r_name": "coef.permutest.rma.uni",
-  "native_name": null,
+  "native_name": "coef",
   "r_signature": "coef.permutest.rma.uni(object, ...)",
   "native_signature": null,
   "argument_renames": [],
-  "returns_difference": "Not available: the permutation-test result in Python is a PermutestRmaUni object (not exported at top level) and coef() raises a TypeError for it.",
+  "returns_difference": "Returns a table (an RDataFrame) of the coefficients, as R does.",
   "behaviour_differences": [
-   "Python's coef() does not accept a permutation-test result; read the table from the result object itself."
+   "coef() of a permutation-test result works and equals R (1 December ledger: Done; it was recorded here as raising a TypeError)."
   ],
-  "match_with_R": "not verified",
+  "match_with_R": "measured within tolerance (1 December ledger: coef() of a permutation-test result works and equals R)",
   "where": null,
   "status": "confirmed"
  },
@@ -144,7 +144,7 @@
   "argument_renames": [],
   "returns_difference": "R returns a named numeric vector (a list of beta and alpha for location-scale models). Python returns a NamedVec (an ordered name-to-number mapping) for ordinary models and a plain dict {'beta': ..., 'alpha': ...} for location-scale models; names are the same ('intrcpt', ...).",
   "behaviour_differences": [
-   "The function takes a fitted model and works for the ordinary univariate and Mantel-Haenszel/Peto models only; it raises a TypeError for a summary object, a permutation-test result or a Matreg result (call the object's own method instead).",
+   "The function takes a fitted model; coef() also accepts a summary object, a permutation-test result and a Matreg result (this row said that it raised a TypeError for them).",
    "type is an explicit argument (R reads it from ...); type='beta' or type='alpha' selects one set of coefficients of a location-scale model."
   ],
   "match_with_R": "measured with gaps: recorded only inside the result-methods group (1293 pass against 1295 R cases); the recorded gap is in confint for location-scale models, and coef itself is not itemised",
@@ -153,15 +153,15 @@
  },
  {
   "r_name": "coef.summary.rma",
-  "native_name": null,
+  "native_name": "coef",
   "r_signature": "coef.summary.rma(object, ...)",
   "native_signature": null,
   "argument_renames": [],
-  "returns_difference": "Not available as a separate function: Python's coef() raises a TypeError when given a summary object.",
+  "returns_difference": "Returns the coefficient table (an RDataFrame), as R does.",
   "behaviour_differences": [
-   "In R, coef() applied to summary() output returns the full coefficient table. Python's coef() rejects the summary object; read the table from the fitted model instead."
+   "coef() applied to a summary object returns the full coefficient table, as in R (1 December ledger: Done, 3 fresh R cases; this row said that coef() rejected it)."
   ],
-  "match_with_R": "not verified",
+  "match_with_R": "measured within tolerance (3 fresh R cases, 1 December ledger)",
   "where": null,
   "status": "confirmed"
  },
@@ -234,8 +234,8 @@
    "The data, df, sigma and tran inputs can be passed as keyword arguments; the verbose output is written to the stream given by file (default standard output).",
    "Joint tests and contrasts on the result are not covered by the recorded comparison."
   ],
-  "match_with_R": "measured with gaps: 27 cases within 1e-4; 8 not implemented; joint tests and contrasts not covered",
-  "where": "src/metafor/w6_util.py:253",
+  "match_with_R": "measured with gaps: 27 cases within 1e-4; 8 not implemented when this was recorded (emmprep is Done in the 1 December ledger; only emmeans() on the grid was checked); joint tests and contrasts not covered",
+  "where": "src/metafor/mf_options.py:253",
   "status": "confirmed"
  },
  {
@@ -305,7 +305,7 @@
    "The package does not export formula(); the moderator formula is stored on the fitted model as formula_mods (text) and may be None."
   ],
   "match_with_R": "not verified",
-  "where": "src/metafor/w6_glmm_methods.py:253 (defined, not exported)",
+  "where": "src/metafor/glmm_methods.py:253 (defined, not exported)",
   "status": "confirmed"
  },
  {
@@ -321,7 +321,7 @@
    "Asking for an option when the stored state is not a dict raises an error that mimics R's 'subscript out of bounds'."
   ],
   "match_with_R": "measured with gaps: 58 of 61 getmfopt/setmfopt cases pass and 3 were not run; option effects 11 of 11",
-  "where": "src/metafor/w6_util.py:35",
+  "where": "src/metafor/mf_options.py:35",
   "status": "confirmed"
  },
  {
@@ -335,7 +335,7 @@
    "The log-likelihood is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); extra model arguments (...) are not accepted."
   ],
   "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
-  "where": "src/metafor/w5_matreg.py:55",
+  "where": "src/metafor/matreg_fit.py:55",
   "status": "confirmed"
  },
  {
@@ -353,7 +353,7 @@
    "R arguments with no Python counterpart in the signature: digits."
   ],
   "match_with_R": "measured within tolerance (23 of 23 cases agree to 1e-10; print, summary, confint and predict of the result are recorded as not verified)",
-  "where": "src/metafor/w5_matreg.py:71",
+  "where": "src/metafor/matreg_fit.py:71",
   "status": "confirmed"
  },
  {
@@ -381,7 +381,7 @@
    "Do not use the exported model_matrix to get the design matrix of a fitted model; its arguments are (rhs, data, k) and it expands a formula. The design matrix of a fit is the .X attribute (a NumPy array with k rows). An extractor with the R meaning exists in the code but is not exported."
   ],
   "match_with_R": "not verified",
-  "where": "src/metafor/w2_formula.py:202",
+  "where": "src/metafor/formula_utils.py:202",
   "status": "confirmed"
  },
  {
@@ -453,7 +453,7 @@
    "The default for open is False (R: TRUE)."
   ],
   "match_with_R": "measured with gaps: R Markdown text 11 of 11 lines-for-lines and error messages 13 of 13; reporter to PDF needs pdflatex and is not verified",
-  "where": "src/metafor/w6_util.py:634",
+  "where": "src/metafor/mf_options.py:634",
   "status": "confirmed"
  },
  {
@@ -468,7 +468,7 @@
    "The defaults differ: open is False (R: TRUE), verbose is False (R: TRUE), and footnotes is False as in R."
   ],
   "match_with_R": "measured with gaps: R Markdown text 11 of 11 and error messages 13 of 13; reporter to PDF needs pdflatex and is not verified",
-  "where": "src/metafor/w6_util.py:634",
+  "where": "src/metafor/mf_options.py:634",
   "status": "confirmed"
  },
  {
@@ -483,7 +483,7 @@
    "The checks on the values (space must be logical, digits numeric, theme one of the listed names, fg and bg text) follow R and raise ValueError."
   ],
   "match_with_R": "measured with gaps: 58 of 61 getmfopt/setmfopt cases pass and 3 were not run; option effects 11 of 11",
-  "where": "src/metafor/w6_util.py:70",
+  "where": "src/metafor/mf_options.py:70",
   "status": "confirmed"
  },
  {
@@ -497,7 +497,7 @@
    "The method raises a ValueError unless the regression was fitted from sample sizes with t-tests (test is 't'). The REML argument defaults to True, as in R."
   ],
   "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
-  "where": "src/metafor/w5_matreg.py:50",
+  "where": "src/metafor/matreg_fit.py:50",
   "status": "confirmed"
  },
  {
@@ -1407,10 +1407,10 @@
   "argument_renames": [],
   "returns_difference": "R returns a named matrix. Python returns a plain NumPy array (vb) with no names; the names are in the result's rownames.",
   "behaviour_differences": [
-   "Python implements this as a method of the result (vcov()), not through the package-level vcov() function, which raises a TypeError for a Matreg result."
+   "vcov() of a Matreg result works through the package-level vcov() function (1 December ledger: Done). This row said that it raised a TypeError."
   ],
   "match_with_R": "not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)",
-  "where": "src/metafor/w5_matreg.py:47",
+  "where": "src/metafor/matreg_fit.py:47",
   "status": "confirmed"
  },
  {
@@ -1453,7 +1453,7 @@
    "The package does not export se(); standard errors are available as the .se attribute of the fitted model (an array) and in the coefficient table."
   ],
   "match_with_R": "not verified",
-  "where": "src/metafor/w6_glmm_methods.py:264 (defined, not exported)",
+  "where": "src/metafor/glmm_methods.py:264 (defined, not exported)",
   "status": "confirmed"
  }
 ]

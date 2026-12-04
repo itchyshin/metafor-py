@@ -1,0 +1,85 @@
+{
+  "topic": "formula.rma",
+  "title": "Extract the Model Formula from 'rma' Objects",
+  "r_functions": [
+    "formula",
+    "formula.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "formula_rma",
+        "r_name": "formula.rma",
+        "signature": "formula_rma(x, type=\"mods\", **ddd)"
+      }
+    ]
+  },
+  "description": "Function to extract the model formula from fitted models (R class \"rma\").",
+  "usage": [
+    "formula_rma(x, type=\"mods\")"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": "",
+      "description": "a fitted model (R class \"rma\").",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "type",
+      "native_name": "type",
+      "default": "\"mods\"",
+      "description": "the formula which should be returned; either \"mods\" (default), \"yi\" (in case argument yi was used to specify a formula), or \"scale\" (only for location-scale models). Can be abbreviated.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Accepted and ignored."
+    }
+  ],
+  "details": [],
+  "value": {
+    "summary": "The requested formula, as a string (e.g., \"~ ablat + alloc\"), or None if the model has no such formula (R: NULL).",
+    "fields": []
+  },
+  "note": [],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_glmm",
+    "rma_mv",
+    "model_matrix_rma",
+    "update_rma"
+  ],
+  "examples": {
+    "file": "examples/rd/formula.rma.py",
+    "note": "Translation of the examples of the R help page."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "type",
+    "..."
+  ]
+}

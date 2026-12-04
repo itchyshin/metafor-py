@@ -1,0 +1,428 @@
+{
+  "topic": "funnel",
+  "title": "Funnel Plots",
+  "r_functions": [
+    "funnel",
+    "funnel.rma",
+    "funnel.default"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "funnel",
+        "r_name": "funnel.rma",
+        "signature": "funnel(x, yaxis=\"sei\", xlim=None, ylim=None, xlab=None, ylab=None, slab=None, steps=5, at=None, atransf=None, targs=None, digits=None, level=None, addtau2=False, type=\"rstandard\", back=None, shade=None, hlines=None, refline=None, lty=(3, 3), pch=19, col=\"black\", bg=None, label=False, offset=0.4, legend=False, ax=None, draw=True, **ddd)"
+      },
+      {
+        "native_name": "metafor.funnel_plot.funnel_default",
+        "r_name": "funnel.default",
+        "signature": "metafor.funnel_plot.funnel_default(x, vi=None, sei=None, ni=None, subset=None, yaxis=\"sei\", xlim=None, ylim=None, xlab=None, ylab=None, slab=None, steps=5, at=None, atransf=None, targs=None, digits=None, level=95, back=None, shade=None, hlines=None, refline=0, lty=3, pch=None, col=None, bg=None, label=False, offset=0.4, legend=False, measure=None, trace=None, draw=True, ax=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Function to create funnel plots.",
+  "usage": [
+    "funnel(res)",
+    "funnel(res, atransf=np.exp, label=\"out\")",
+    "funnel(res, level=[90, 95, 99], refline=0)",
+    "funnel(yi, vi)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "A fitted model (from rma_uni, rma_mh, rma_peto, or an intercept-only rma_mv model) for funnel.rma; a vector (list or numpy array) with the effect size estimates for funnel.default.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "vi",
+      "native_name": "vi",
+      "default": "None",
+      "description": "Vector with the corresponding sampling variances (needed if x is a vector with estimates).",
+      "availability": "available",
+      "note": "Only for numbers passed as x (funnel.default)."
+    },
+    {
+      "r_name": "sei",
+      "native_name": "sei",
+      "default": "None",
+      "description": "Vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+      "availability": "available",
+      "note": "Only for numbers passed as x (funnel.default)."
+    },
+    {
+      "r_name": "ni",
+      "native_name": "ni",
+      "default": "None",
+      "description": "Vector with the corresponding sample sizes. Only relevant when passing a vector via x.",
+      "availability": "available",
+      "note": "Only for numbers passed as x (funnel.default)."
+    },
+    {
+      "r_name": "subset",
+      "native_name": "subset",
+      "default": "None",
+      "description": "Optional (boolean or numeric) vector to specify the subset of studies that should be included in the plot. Only relevant when passing a vector via x.",
+      "availability": "available",
+      "note": "Only for numbers passed as x (funnel.default); numeric values are 1-based indices, as in R."
+    },
+    {
+      "r_name": "yaxis",
+      "native_name": "yaxis",
+      "default": "\"sei\"",
+      "description": "Either \"sei\", \"vi\", \"seinv\", \"vinv\", \"ni\", \"ninv\", \"sqrtni\", \"sqrtninv\", \"lni\", or \"wi\" to specify what values should be placed on the y-axis. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlim",
+      "native_name": "xlim",
+      "default": "None",
+      "description": "x-axis limits (a pair of numbers). If unspecified, the function sets the x-axis limits to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylim",
+      "native_name": "ylim",
+      "default": "None",
+      "description": "y-axis limits (a pair of numbers). If unspecified, the function sets the y-axis limits to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlab",
+      "native_name": "xlab",
+      "default": "None",
+      "description": "Title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylab",
+      "native_name": "ylab",
+      "default": "None",
+      "description": "Title for the y-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "slab",
+      "native_name": "slab",
+      "default": "None",
+      "description": "Optional vector with labels for the k studies. If unspecified, the function tries to extract study labels from x.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "steps",
+      "native_name": "steps",
+      "default": "5",
+      "description": "The number of tick marks for the y-axis.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "at",
+      "native_name": "at",
+      "default": "None",
+      "description": "Position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions and labels to some sensible values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "atransf",
+      "native_name": "atransf",
+      "default": "None",
+      "description": "Optional function to transform the x-axis labels (e.g., atransf=numpy.exp; see also the transf_* functions). If unspecified, no transformation is used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "targs",
+      "native_name": "targs",
+      "default": "None",
+      "description": "Optional arguments needed by the function specified via atransf.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Optional integer to specify the number of decimal places to which the tick mark labels of the x- and y-axis should be rounded. Can also be a pair of integers, the first for the x-axis, the second for the y-axis labels (e.g., digits=(2, 3)). If unspecified, the function tries to set the argument to some sensible values.",
+      "availability": "available",
+      "note": "R distinguishes 2L (an integer: trailing zeros of the axis labels are dropped) from 2 (a double: they are kept), and Python makes the same distinction. When digits is not given, R's integer defaults apply (zeros dropped). A plain Python int or float that you pass (digits=1) is read as R's double and keeps the zeros (-1.0, -0.5, 0.0); a NumPy integer such as numpy.int32(1) is read as R's 1L and drops them (-1, -0.5, 0). Only the axis labels are affected. This changes the labels of calls that pass digits as a plain int: earlier builds of the Python version did not make the distinction."
+    },
+    {
+      "r_name": "level",
+      "native_name": "level",
+      "default": "None",
+      "description": "Numeric value between 0 and 100 to specify the level of the pseudo confidence interval region. For a fitted model (funnel.rma), None takes the value from the object (R: level=x$level). May also be a list of values to obtain multiple regions (for contour-enhanced funnel plots).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "addtau2",
+      "native_name": "addtau2",
+      "default": "False",
+      "description": "Whether the amount of heterogeneity should be accounted for when drawing the pseudo confidence interval region. Ignored when x is a meta-regression model and residuals are plotted. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "type",
+      "native_name": "type",
+      "default": "\"rstandard\"",
+      "description": "Either \"rstandard\" or \"rstudent\" to specify whether the usual or deleted residuals should be used in creating the funnel plot when x is a meta-regression model.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "back",
+      "native_name": "back",
+      "default": "None",
+      "description": "Optional color of the plotting region background. None uses the default light gray.",
+      "availability": "available",
+      "note": "R's back=NULL (no background) has no Python equivalent yet."
+    },
+    {
+      "r_name": "shade",
+      "native_name": "shade",
+      "default": "None",
+      "description": "Optional color of the pseudo confidence interval region. When level is a list of values, different shading colors can be specified for each region (a list of colors).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "hlines",
+      "native_name": "hlines",
+      "default": "None",
+      "description": "Optional color of the horizontal reference lines. None uses the default (white).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "refline",
+      "native_name": "refline",
+      "default": "None",
+      "description": "Numeric value to specify the location of the vertical reference line and where the pseudo confidence interval should be centered. None (the default) draws the line at the pooled estimate from an equal- or random-effects model and at zero for meta-regression models (in which case the residuals are plotted).",
+      "availability": "available",
+      "note": "R's refline=NULL (which suppresses the funnel) has no working Python equivalent yet; refline=float(\"nan\") raises an error."
+    },
+    {
+      "r_name": "lty",
+      "native_name": "lty",
+      "default": "(3, 3)",
+      "description": "Line type for the pseudo confidence interval region and the reference line, using R's line type codes (3 = dotted). Can be a single value or a pair to specify the two line types separately.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "pch",
+      "native_name": "pch",
+      "default": "19",
+      "description": "Plotting symbol for the estimates (R's symbol codes). Can also be a vector of values.",
+      "availability": "available",
+      "note": "funnel() accepts the argument, but the drawing always uses circles."
+    },
+    {
+      "r_name": "pch.fill",
+      "native_name": null,
+      "default": null,
+      "description": "Plotting symbol for estimates filled in by the trim and fill method.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet: objects created by trimfill cannot be plotted with funnel() yet."
+    },
+    {
+      "r_name": "col",
+      "native_name": "col",
+      "default": "\"black\"",
+      "description": "Border color of the points. Can also be a vector.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "bg",
+      "native_name": "bg",
+      "default": "None",
+      "description": "Background color of open plot symbols. Can also be a vector. None uses a light gray.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "label",
+      "native_name": "label",
+      "default": "False",
+      "description": "Controls the labeling of the points: True or \"all\" labels all points, \"out\" labels points outside the pseudo confidence region, an integer n labels the n most extreme points. See Details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "offset",
+      "native_name": "offset",
+      "default": "0.4",
+      "description": "Distance between the points and the corresponding labels.",
+      "availability": "available",
+      "note": "funnel() accepts the argument; labels are placed at a fixed small distance from the points."
+    },
+    {
+      "r_name": "legend",
+      "native_name": "legend",
+      "default": "False",
+      "description": "Whether a legend should be added to the plot (R also accepts a position keyword or a list).",
+      "availability": "available",
+      "note": "Accepted, but funnel() does not draw a legend yet."
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "Extra keywords: refline2 (a second reference line with its own funnel), level2 (level for the second funnel), lty2 (its line type, default 3), and ci_res (number of points used to draw a curved region, default 1000). Other names raise an error.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "ax",
+      "default": "None",
+      "description": "A matplotlib Axes to draw into. If None, a new figure is created.",
+      "availability": "available",
+      "note": "Only in Python."
+    },
+    {
+      "r_name": null,
+      "native_name": "draw",
+      "default": "True",
+      "description": "If False, nothing is drawn and only the plot data are computed and returned (matplotlib is then not needed).",
+      "availability": "available",
+      "note": "Only in Python."
+    },
+    {
+      "r_name": null,
+      "native_name": "measure",
+      "default": "None",
+      "description": "The effect size measure of the estimates (R takes it from attr(yi, \"measure\")); used for the x-axis title.",
+      "availability": "available",
+      "note": "Only for numbers passed as x (funnel.default)."
+    },
+    {
+      "r_name": null,
+      "native_name": "trace",
+      "default": "None",
+      "description": "A recorder object that stores the graphics calls.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "For equal- and random-effects models (i.e., models not involving moderators), the plot shows the effect size estimates on the x-axis against the corresponding standard errors (i.e., the square root of the sampling variances) on the y-axis. A vertical line indicates the pooled estimate based on the model (or at the value specified via the refline argument). A pseudo confidence interval region is drawn around this value with bounds equal to $\\pm 1.96 \\text{SE}$ (assuming level=95), where SE is the standard error value from the y-axis. If addtau2=True (only for models fitted with rma_uni), then the bounds of the pseudo confidence interval region are equal to $\\pm 1.96 \\sqrt{\\text{SE}^2 + \\hat{\\tau}^2}$, where $\\hat{\\tau}^2$ is the amount of heterogeneity as estimated by the model.",
+    "The level argument can be an entire vector to highlight multiple pseudo confidence interval regions in the plot. The shade argument can be used to specify the corresponding colors (if unspecified, default colors are chosen). This way, one can draw contour-enhanced funnel plots (Peters et al., 2008).",
+    "For (mixed-effects) meta-regression models (i.e., models involving moderators), the plot shows the residuals on the x-axis against their corresponding standard errors. Either the usual or deleted residuals can be used for that purpose (set via the type argument). See rstandard and rstudent for more details on the different types of residuals.",
+    "With the atransf argument, the labels on the x-axis can be transformed with some suitable function. For example, when plotting log odds ratios, one could use atransf=numpy.exp to obtain a funnel plot with the values on the x-axis corresponding to the odds ratios. See also the transf_* functions for some other useful transformation functions in the context of a meta-analysis.",
+    "Instead of placing the standard errors on the y-axis, several other options are available by setting the yaxis argument to: \"vi\" for the sampling variances, \"seinv\" for the inverse of the standard errors, \"vinv\" for the inverse of the sampling variances, \"ni\" for the sample sizes, \"ninv\" for the inverse of the sample sizes, \"sqrtni\" for the square root of the sample sizes, \"sqrtninv\" for the inverse square root of the sample sizes, \"lni\" for the log of the sample sizes, and \"wi\" for the weights.",
+    "However, only when yaxis=\"sei\" (the default) will the pseudo confidence region have the expected (upside-down) funnel shape with straight lines. Also, when placing (a function of) the sample sizes or the weights on the y-axis, then the pseudo confidence region cannot be drawn. See Sterne and Egger (2001) for more details on the choice of the y-axis.",
+    "If the object passed to the function comes from the trimfill function, the studies that are filled in by the trim and fill method are also added to the funnel plot (in R, the symbol for these studies is set via pch.fill). Plotting objects returned by trimfill is not available in Python yet.",
+    "One can also directly pass a vector with estimates (via x) and the corresponding sampling variances (via vi), standard errors (via sei), and/or sample sizes (via ni) to funnel (the funnel.default method). By default, the vertical reference line is then drawn at zero.",
+    "In R, the arguments back, shade, and hlines can be set to NULL to suppress the shading and the horizontal reference lines, and refline=NULL suppresses the funnel. In Python, None means the default color for back, shade, and hlines, and R's refline=NULL has no working equivalent yet. Using the extra keyword refline2, one can also add a second reference line with a funnel to the plot (see the examples).",
+    "With the label argument, one can control whether points in the plot will be labeled. If label=\"all\" (or label=True), all points in the plot will be labeled. If label=\"out\", points falling outside of the pseudo confidence region will be labeled. Finally, one can also set this argument to a numeric value (between 1 and k) to specify how many of the most extreme points should be labeled (e.g., with label=1 only the most extreme point is labeled, while with label=3, the most extreme, and the second and third most extreme points are labeled). With the offset argument, one can adjust the distance between the labels and the corresponding points.",
+    "In R, setting legend=TRUE adds a legend to the plot (a position keyword or a list with elements x, y, inset, bty, bg, studies, and show can also be given). The Python funnel() accepts the legend argument but does not draw a legend yet."
+  ],
+  "value": {
+    "summary": "A dict with the plotted data (in R, the data frame of the coordinates). The matplotlib figure and axes are available as .fig and .ax when draw=True.",
+    "fields": [
+      {
+        "r_name": "x",
+        "native_name": "x",
+        "description": "The x-axis coordinates of the points that were plotted."
+      },
+      {
+        "r_name": "y",
+        "native_name": "y",
+        "description": "The y-axis coordinates of the points that were plotted."
+      },
+      {
+        "r_name": "slab",
+        "native_name": "slab",
+        "description": "The study labels."
+      },
+      {
+        "r_name": null,
+        "native_name": "refline",
+        "description": "The reference line that was used (not returned by R)."
+      }
+    ]
+  },
+  "note": "Placing (a function of) the sample sizes on the y-axis (i.e., using yaxis=\"ni\", \"ninv\", \"sqrtni\", \"sqrtninv\", or \"lni\") is only possible when information about the sample sizes is actually stored within the object passed to the function. That should automatically be the case when the estimates were computed with escalc or within the model fitting function. Otherwise, pass the sample sizes to rma_uni (for example rma_uni(yi, vi, ni=\"ni\", data=dat)).\n\nWhen using unweighted estimation, using yaxis=\"wi\" will place all points on a horizontal line. When directly passing a vector with the estimates to the function, yaxis=\"wi\" is equivalent to yaxis=\"vinv\", except that the weights are expressed in percent.\n\nFor argument slab and when specifying vectors for arguments pch, col, and/or bg and when x is a fitted model, the variables specified are assumed to be of the same length as the data passed to the model fitting function. Any subsetting and removal of studies with missing values is automatically applied to the variables specified via these arguments.",
+  "references": [
+    "Light, R. J., & Pillemer, D. B. (1984). Summing up: The science of reviewing research. Cambridge, MA: Harvard University Press.",
+    "Peters, J. L., Sutton, A. J., Jones, D. R., Abrams, K. R., & Rushton, L. (2008). Contour-enhanced meta-analysis funnel plots help distinguish publication bias from other causes of asymmetry. Journal of Clinical Epidemiology, 61(10), 991–996. https://doi.org/10.1016/j.jclinepi.2007.11.010",
+    "Sterne, J. A. C., & Egger, M. (2001). Funnel plots for detecting bias in meta-analysis: Guidelines on choice of axis. Journal of Clinical Epidemiology, 54(10), 1046–1055. https://doi.org/10.1016/s0895-4356(01)00377-8",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_mh",
+    "rma_peto",
+    "rma_glmm",
+    "rma_mv",
+    "trimfill",
+    "regtest",
+    "ranktest"
+  ],
+  "examples": {
+    "file": "examples/rd/funnel.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "note",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "x",
+    "vi",
+    "sei",
+    "ni",
+    "subset",
+    "yaxis",
+    "xlim",
+    "ylim",
+    "xlab",
+    "ylab",
+    "slab",
+    "steps",
+    "at",
+    "atransf",
+    "targs",
+    "digits",
+    "level",
+    "addtau2",
+    "type",
+    "back",
+    "shade",
+    "hlines",
+    "refline",
+    "lty",
+    "pch",
+    "pch.fill",
+    "col",
+    "bg",
+    "label",
+    "offset",
+    "legend",
+    "..."
+  ]
+}

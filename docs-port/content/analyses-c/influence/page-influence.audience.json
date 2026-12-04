@@ -1,0 +1,77 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch analyses-w1). Each entry names one block of the page by a unique piece of its text and gives the text for each port ('keep', 'drop' or the new text). span=true replaces only the matched text.",
+ "entries": [
+  {
+   "match": "R metafor 5.3-4, Python metafor and Julia Metafor:",
+   "span": true,
+   "python": "R metafor 5.3-4 and Python metafor:",
+   "julia": "R metafor 5.3-4 and Julia Metafor:"
+  },
+  {
+   "match": "(`plot_infl` in Python and Julia)",
+   "span": true,
+   "python": "(`plot_infl` in Python)",
+   "julia": "(`plot_infl` in Julia)"
+  },
+  {
+   "match": " In Julia the plot needs the optional CairoMakie package (`using CairoMakie`); the numbers do not.",
+   "span": true,
+   "python": "",
+   "julia": "keep"
+  },
+  {
+   "match": "All three print metafor's warning",
+   "span": true,
+   "python": "Both print metafor's warning",
+   "julia": "Both print metafor's warning"
+  },
+  {
+   "match": "(R values; the last row compares Python and Julia with R)",
+   "span": true,
+   "python": "(R values; the last row compares Python with R)",
+   "julia": "(R values; the last row compares Julia with R)"
+  },
+  {
+   "match": "| Largest difference from R (Python, Julia) | 6.8e-14 | 5.9e-14 | 1.4e-13 | 5.8e-16 | 4.4e-14 |",
+   "span": true,
+   "python": "| Largest difference from R (Python) | 6.8e-14 | 5.9e-14 | 1.3e-13 | 5.8e-16 | 4.4e-14 |",
+   "julia": "| Largest difference from R (Julia) | 6.8e-14 | 5.9e-14 | 1.4e-13 | 5.6e-16 | 4.4e-14 |"
+  },
+  {
+   "match": "| Largest difference from R (Python, Julia) | 9.7e-15 | 7.0e-15 | 3.5e-14 | 2.7e-13 | 4.2e-12 |",
+   "span": true,
+   "python": "| Largest difference from R (Python) | 9.7e-15 | 7.0e-15 | 3.5e-14 | 2.7e-13 | 4.2e-12 |",
+   "julia": "| Largest difference from R (Julia) | 9.3e-15 | 7.0e-15 | 3.4e-14 | 2.7e-13 | 4.1e-12 |"
+  },
+  {
+   "match": "| Largest difference from R (Python, Julia) | 5.9e-14 | 3.0e-14 | 6.0e-14 | 2.6e-14 | 0.0e+00 |",
+   "span": true,
+   "python": "| Largest difference from R (Python) | 5.3e-14 | 2.7e-14 | 5.5e-14 | 2.4e-14 | 0.0e+00 |",
+   "julia": "| Largest difference from R (Julia) | 5.9e-14 | 3.0e-14 | 6.0e-14 | 2.6e-14 | 0.0e+00 |"
+  },
+  {
+   "match": "is 4.2e-12 in the Python and Julia versions taken together",
+   "span": true,
+   "python": "is 4.2e-12 in the Python version",
+   "julia": "is 4.1e-12 in the Julia version"
+  },
+  {
+   "match": "The flagged study is the same in all three languages. All steps on this page exist in Python and Julia; nothing was left out. The three influence plots show the same points and cut-offs, but R draws with its base graphics, Python with matplotlib and Julia with CairoMakie, so fonts, sizes and axis ticks differ a little, and the Julia figure arranges the eight panels in three columns rather than two.",
+   "span": true,
+   "python": "The flagged study is the same in R and Python. All steps on this page exist in Python; nothing was left out. The two influence plots show the same points and cut-offs, but R draws with its base graphics and Python with matplotlib, so fonts, sizes and axis ticks differ a little.",
+   "julia": "The flagged study is the same in R and Julia. All steps on this page exist in Julia; nothing was left out. The two influence plots show the same points and cut-offs, but R draws with its base graphics and Julia with CairoMakie, so fonts, sizes and axis ticks differ a little, and the Julia figure arranges the eight panels in three columns rather than two."
+  },
+  {
+   "match": "and with both translations",
+   "span": true,
+   "python": "and with the Python version",
+   "julia": "and with the Julia version"
+  },
+  {
+   "match": "by the full script for each language",
+   "span": true,
+   "python": "by the full script for R and for Python",
+   "julia": "by the full script for R and for Julia"
+  }
+ ]
+}

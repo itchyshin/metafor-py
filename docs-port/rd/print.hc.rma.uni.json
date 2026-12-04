@@ -1,0 +1,89 @@
+{
+  "topic": "print.hc.rma.uni",
+  "title": "Print Method for 'hc.rma.uni' Objects",
+  "r_functions": [
+    "print.hc.rma.uni"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "render_hc",
+        "r_name": "print.hc.rma.uni",
+        "signature": "render_hc(x, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to print the results of hc. In Python, render_hc returns the text that R prints, as a string (print it with print()).",
+  "usage": [
+    "print(render_hc(hc(res)))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "A result obtained with hc.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "Integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "Other arguments.",
+      "availability": "not available yet",
+      "note": "Python does not take extra arguments here."
+    }
+  ],
+  "details": [
+    "The output is a table with two rows, the first (labeled rma) corresponding to the results based on the usual estimation method, the second (labeled hc) corresponding to the results based on the method by Henmi and Copas (2010). The table includes the following variables: the method used to estimate $\\tau^2$ (always DL for hc); the estimated amount of heterogeneity; the pooled estimate; the corresponding standard error (missing when the transf argument has been used, in which case the column is dropped); the lower and upper confidence interval bounds."
+  ],
+  "value": {
+    "summary": "R returns the data frame invisibly. In Python, render_hc returns the printed text as a string.",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "hc"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "..."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "topic": "update.rma",
+  "title": "Model Updating for 'rma' Objects",
+  "r_functions": [
+    "update",
+    "update.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "update_rma",
+        "r_name": "update.rma",
+        "signature": "update_rma(x, formula_=None, evaluate=True, **extras)"
+      },
+      {
+        "native_name": "fit_call",
+        "r_name": "",
+        "signature": "fit_call(fn, *args, **kwargs)"
+      }
+    ]
+  },
+  "description": "Function to update and (by default) refit \"rma\" models. It does this by extracting the call stored in the object, updating the call, and (by default) evaluating that call.",
+  "usage": [
+    "update_rma(x, formula_=None, evaluate=True, **extras)",
+    "res = fit_call(rma, \"yi\", \"vi\", data=dat)",
+    "update_rma(res, \"~ ablat + year\")",
+    "update_rma(res, method=\"ML\")"
+  ],
+  "arguments": [
+    {
+      "r_name": "object",
+      "native_name": "x",
+      "default": "(required)",
+      "description": "An object of class \"rma\".",
+      "availability": "available",
+      "note": "A fitted model created through fit_call(), so that its call is stored."
+    },
+    {
+      "r_name": "formula.",
+      "native_name": "formula_",
+      "default": "None",
+      "description": "Changes to the formula. See 'Details'.",
+      "availability": "available",
+      "note": "A formula string such as \"~ ablat + year\" or \"~ . - year\"; ignored for rma_mh and rma_peto fits, as in R."
+    },
+    {
+      "r_name": "...",
+      "native_name": "**extras",
+      "default": "",
+      "description": "Additional arguments to the call, or arguments with changed values.",
+      "availability": "available",
+      "note": "Any keyword argument of the fitting function, for example method=\"ML\" or mods=\"~ ablat\"."
+    },
+    {
+      "r_name": "evaluate",
+      "native_name": "evaluate",
+      "default": "True",
+      "description": "Logical to specify whether to evaluate the new call or just return the call.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "For models fitted with rma_uni, rma_glmm, and rma_mv, the formula argument can be used to update the set of moderators included in the model (see the example script).",
+    "R stores the call in every fitted object. In Python the call is stored when the model is fitted through fit_call(fn, *args, **kwargs), for example res = fit_call(rma, \"yi\", \"vi\", data=dat); update_rma() raises an error for an object without a stored call."
+  ],
+  "value": {
+    "summary": "If evaluate=True, the refitted model (with its updated call stored); otherwise the updated call, an RmaCall object that can be called to fit the model.",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_mh",
+    "rma_peto",
+    "rma_glmm",
+    "rma_mv",
+    "fit_call"
+  ],
+  "examples": {
+    "file": "examples/rd/update.rma.py",
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Note",
+      "paragraphs": [
+        "Based on R's update.default, with changes made by Wolfgang Viechtbauer so that the formula updating works with the (somewhat non-standard) interface of the rma.uni, rma.glmm, and rma.mv functions."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "object",
+    "formula.",
+    "...",
+    "evaluate"
+  ]
+}

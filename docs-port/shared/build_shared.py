@@ -19,8 +19,8 @@ HERE = Path(__file__).resolve().parent
 WT = HERE.parent.parent
 sys.path.insert(0, str(WT / "src"))
 PINNED = Path(os.environ.get("METAFOR_PINNED",
-    "/private/tmp/claude-503/-Users-z3437171--claude-spares-spare-wRsNKE/890d0f3e-7962-4f8a-92c7-e3a9b7d4511d/scratchpad/pinned/x/metafor-0031b3ea9d76a38fde69961af957a3fe16f40c1a"))
-CONTRACT = Path(os.environ.get("METAFOR_PLAN", "/Users/z3437171/Dropbox/Github Local/metafor-py/planning")) / "m2" / "api-contract.csv"
+    str(Path(os.environ.get("METAFOR_WORK", "~/metafor-work")).expanduser() / "pinned-metafor-0031b3e" / "metafor-0031b3ea9d76a38fde69961af957a3fe16f40c1a")))
+CONTRACT = Path(os.environ.get("METAFOR_PLAN", "~/Dropbox/Github Local/metafor-py/planning")).expanduser() / "m2" / "api-contract.csv"
 
 # ---- 1. pkgdown sections from the pinned _pkgdown.yml -------------------------------------------------------
 yml = (PINNED / "_pkgdown.yml").read_text(encoding="utf-8").splitlines()
@@ -171,8 +171,26 @@ for n in sorted(set(PY) | set(JL), key=str.lower):
             rn.append(r)
     out[n] = {"r_names": rn, "primary_r": p[0] if p else None, "rd": rd, "section": sec, "r_class": TYPE_R.get(n),
               "in_py": n in PY, "in_jl": n in JL}
-json.dump({"pkgdown": "pkgdown-0031b3e.json", "final_section_pattern": "<Language>-side " + FINAL, "names": out},
+# The Julia build extends the same map for its own exports: re-read the file right before writing and MERGE (never overwrite).
+# Names this run did not compute are kept as they are; for a name both have, this run's mapping is used but an in_jl / in_py
+# flag that the file already sets is kept (the other build may know an export that this run's export list does not have yet).
+_prev = {}
+if (HERE / "name-map.json").exists():
+    _prev = json.loads((HERE / "name-map.json").read_text(encoding="utf-8")).get("names", {})
+merged = dict(_prev)
+for n, v in out.items():
+    old = _prev.get(n, {})
+    v = dict(v)
+    v["in_jl"] = bool(v["in_jl"] or old.get("in_jl"))
+    v["in_py"] = bool(v["in_py"] or old.get("in_py"))
+    if not v["r_names"] and old.get("r_names"):          # keep a mapping the other build already found
+        v.update({k: old[k] for k in ("r_names", "primary_r", "rd", "section", "r_class") if k in old})
+    merged[n] = v
+kept = sorted(set(_prev) - set(out))
+merged = {n: merged[n] for n in sorted(merged, key=str.lower)}
+json.dump({"pkgdown": "pkgdown-0031b3e.json", "final_section_pattern": "<Language>-side " + FINAL, "names": merged},
           open(HERE / "name-map.json", "w"), indent=1)
+print("merged with the existing map: kept", len(kept), "names this run did not compute")
 print("sections", len(secs), "| names", len(out), "| py", len(PY), "| jl", len(JL), "| both", len(set(PY) & set(JL)))
 print("no R counterpart (final section):", sum(1 for v in out.values() if v["section"] is None))
 print("shared names where Python-column and Julia-column primary R name or Rd differ:", disagree)

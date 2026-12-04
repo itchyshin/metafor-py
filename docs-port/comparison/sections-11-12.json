@@ -92,33 +92,31 @@
  },
  {
   "r_name": "as.data.frame.list.rma",
-  "native_name": null,
+  "native_name": "as_data_frame_list_rma",
   "r_signature": "as.data.frame(x, ...)",
-  "native_signature": null,
+  "native_signature": "as_data_frame_list_rma(x)",
   "argument_renames": [],
-  "returns_difference": "No Python counterpart found.",
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
   "behaviour_differences": [
-   "I found no Python function for this R method in src/metafor. The Python result of predict() and similar calls (class ListRma) supports only key lookup (x['name']), keys() and to_dict(); the API contract lists a counterpart, but its code was not found.",
-   "Use to_dict() and build a table yourself."
+   "This row said that no Python counterpart was found; as_data_frame_list_rma exists and the 1 December ledger lists it as Done."
   ],
-  "match_with_R": "not verified",
-  "where": "src/metafor/uni_methods.py:33 (class ListRma, no such method found)",
-  "status": "unconfirmed"
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:144",
+  "status": "confirmed"
  },
  {
   "r_name": "as.matrix.list.rma",
-  "native_name": null,
+  "native_name": "as_matrix_list_rma",
   "r_signature": "as.matrix(x, ...)",
-  "native_signature": null,
+  "native_signature": "as_matrix_list_rma(x)",
   "argument_renames": [],
-  "returns_difference": "No Python counterpart found.",
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
   "behaviour_differences": [
-   "I found no Python function for this R method in src/metafor. The Python result of predict() and similar calls (class ListRma) supports only key lookup (x['name']), keys() and to_dict(); the API contract lists a counterpart, but its code was not found.",
-   "Use to_dict() and convert the values yourself."
+   "This row said that no Python counterpart was found; as_matrix_list_rma exists and the 1 December ledger lists it as Done."
   ],
-  "match_with_R": "not verified",
-  "where": "src/metafor/uni_methods.py:33 (class ListRma, no such method found)",
-  "status": "unconfirmed"
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:168",
+  "status": "confirmed"
  },
  {
   "r_name": "[.list.rma",
@@ -137,33 +135,31 @@
  },
  {
   "r_name": "head.list.rma",
-  "native_name": null,
+  "native_name": "head_list_rma",
   "r_signature": "head(x, n=6L, ...)",
-  "native_signature": null,
+  "native_signature": "head_list_rma(x, n=6)",
   "argument_renames": [],
-  "returns_difference": "No Python counterpart found.",
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
   "behaviour_differences": [
-   "I found no Python function for this R method in src/metafor. The Python result of predict() and similar calls (class ListRma) supports only key lookup (x['name']), keys() and to_dict(); the API contract lists a counterpart, but its code was not found.",
-   "Slice the entries yourself."
+   "This row said that no Python counterpart was found; head_list_rma exists and the 1 December ledger lists it as Done. There is no generic head() or tail(): call the function by name."
   ],
-  "match_with_R": "not verified",
-  "where": "src/metafor/uni_methods.py:33 (class ListRma, no such method found)",
-  "status": "unconfirmed"
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:119",
+  "status": "confirmed"
  },
  {
   "r_name": "tail.list.rma",
-  "native_name": null,
+  "native_name": "tail_list_rma",
   "r_signature": "tail(x, n=6L, ...)",
-  "native_signature": null,
+  "native_signature": "tail_list_rma(x, n=6)",
   "argument_renames": [],
-  "returns_difference": "No Python counterpart found.",
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
   "behaviour_differences": [
-   "I found no Python function for this R method in src/metafor. The Python result of predict() and similar calls (class ListRma) supports only key lookup (x['name']), keys() and to_dict(); the API contract lists a counterpart, but its code was not found.",
-   "Slice the entries yourself."
+   "This row said that no Python counterpart was found; tail_list_rma exists and the 1 December ledger lists it as Done. There is no generic head() or tail(): call the function by name."
   ],
-  "match_with_R": "not verified",
-  "where": "src/metafor/uni_methods.py:33 (class ListRma, no such method found)",
-  "status": "unconfirmed"
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:126",
+  "status": "confirmed"
  },
  {
   "r_name": "$<-.list.rma",
@@ -182,18 +178,17 @@
  },
  {
   "r_name": "as.data.frame.confint.rma",
-  "native_name": null,
+  "native_name": "as_data_frame_confint",
   "r_signature": "as.data.frame(x, ...)",
-  "native_signature": null,
+  "native_signature": "as_data_frame_confint(x, fixed=None, random=None)",
   "argument_renames": [],
-  "returns_difference": "No Python counterpart found.",
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
   "behaviour_differences": [
-   "I found no Python function for this R method in src/metafor; the Python confint() and anova() return their own result objects.",
-   "Convert the result with its own fields instead."
+   "This row said that no Python counterpart was found; as_data_frame_confint exists and the 1 December ledger lists it as Done."
   ],
-  "match_with_R": "not verified",
-  "where": "not found in src/metafor",
-  "status": "unconfirmed"
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:436",
+  "status": "confirmed"
  },
  {
   "r_name": "as.data.frame.list.confint.rma",
@@ -227,18 +222,17 @@
  },
  {
   "r_name": "as.data.frame.list.anova.rma",
-  "native_name": null,
+  "native_name": "as_data_frame_list_anova",
   "r_signature": "as.data.frame(x, ...)",
-  "native_signature": null,
+  "native_signature": "as_data_frame_list_anova(x)",
   "argument_renames": [],
-  "returns_difference": "No Python counterpart found.",
+  "returns_difference": "Returns the same content as R (return type not compared in this record).",
   "behaviour_differences": [
-   "I found no Python function for this R method in src/metafor; the Python confint() and anova() return their own result objects.",
-   "Convert the result with its own fields instead."
+   "This row said that no Python counterpart was found; as_data_frame_list_anova exists and the 1 December ledger lists it as Done."
   ],
-  "match_with_R": "not verified",
-  "where": "not found in src/metafor",
-  "status": "unconfirmed"
+  "match_with_R": "measured within tolerance (the 1 December ledger lists it as Done; this record has no case count of its own)",
+  "where": "src/metafor/tr_list_rma_vcovmat.py:374",
+  "status": "confirmed"
  },
  {
   "r_name": "as.data.frame.vif.rma",
@@ -248,18 +242,18 @@
   "argument_renames": [],
   "returns_difference": "Returns a plain dict of columns (spec, coefs, m, vif, sif and rownames), not a data frame; for a model with location and scale parts it returns a dict with beta and alpha entries.",
   "behaviour_differences": [
-   "The function exists in src/metafor/w4_bias.py but is not exported from the package, so it must be imported from metafor.w4_bias.",
+   "It is exported as metafor.as_data_frame_vif (earlier builds did not export it).",
    "The spec column is dropped when every specification is numeric."
   ],
   "match_with_R": "not verified",
-  "where": "src/metafor/w4_bias.py:1851",
+  "where": "src/metafor/bias_tests.py:1851",
   "status": "confirmed"
  },
  {
   "r_name": "print.vcovmat",
   "native_name": null,
   "r_signature": "print(x, digits=4, tol, zero=\".\", na=\"\", ...)",
-  "native_signature": "render_vcovmat(m, digits=4, tol=None) (internal, src/metafor/w2_print.py)",
+  "native_signature": "render_vcovmat(m, digits=4, tol=None) (internal, src/metafor/print_rma.py)",
   "argument_renames": [
    [
     "x",
@@ -272,7 +266,7 @@
    "It is not exported, so ordinary users reach it only through printing a ListRma result."
   ],
   "match_with_R": "not verified",
-  "where": "src/metafor/w2_print.py:327",
+  "where": "src/metafor/print_rma.py:327",
   "status": "unconfirmed"
  },
  {

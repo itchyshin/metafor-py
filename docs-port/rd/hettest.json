@@ -1,0 +1,230 @@
+{
+  "topic": "hettest",
+  "title": "Test for Heteroscedastic Heterogeneity",
+  "r_functions": [
+    "hettest",
+    "print.hettest"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "hettest",
+        "r_name": "hettest",
+        "signature": "hettest(x, vi=None, sei=None, method=\"REML\", test=\"score\", boot=True, progbar=True, digits=None, control=None, **ddd)"
+      },
+      {
+        "native_name": "render_hettest",
+        "r_name": "print.hettest",
+        "signature": "render_hettest(x, digits=None)"
+      }
+    ]
+  },
+  "description": "Function to test if the heterogeneity in the true effects is heteroscedastic.",
+  "usage": [
+    "hettest(res)",
+    "hettest(yi, vi=vi, test=\"lrt\", boot=500, seed=1)",
+    "print(render_hettest(hettest(res)))"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "a list or numpy array with the effect size estimates or a fitted rma model.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "vi",
+      "native_name": "vi",
+      "default": "None",
+      "description": "list or numpy array with the corresponding sampling variances. Ignored if x is a model object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sei",
+      "native_name": "sei",
+      "default": "None",
+      "description": "list or numpy array with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": null,
+      "default": null,
+      "description": "",
+      "availability": "not available yet",
+      "note": "Selecting a subset of studies is not available in Python yet; subset the vectors before calling the function."
+    },
+    {
+      "r_name": "data",
+      "native_name": null,
+      "default": null,
+      "description": "",
+      "availability": "not available yet",
+      "note": "A data argument is not available in Python yet; pass the vectors themselves."
+    },
+    {
+      "r_name": "method",
+      "native_name": "method",
+      "default": "\"REML\"",
+      "description": "character string to specify whether the test should be based on maximum likelihood (\"ML\") or restricted maximum likelihood (\"REML\") estimation. The default is \"REML\". Ignored if x is a model object.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "test",
+      "native_name": "test",
+      "default": "\"score\"",
+      "description": "character string (case insensitive) to specify which test to run. See 'Details'.",
+      "availability": "available",
+      "note": "Several tests can be requested at once by giving a list of strings."
+    },
+    {
+      "r_name": "boot",
+      "native_name": "boot",
+      "default": "True",
+      "description": "logical to specify whether bootstrapping should be used (the default is True). Can also be a number to specify the number of bootstrap samples to take.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "progbar",
+      "native_name": "progbar",
+      "default": "True",
+      "description": "logical to specify whether a progress bar should be shown when using bootstrapping (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "None",
+      "description": "optional integer to specify the number of decimal places to which the printed results should be rounded.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "control",
+      "native_name": "control",
+      "default": "None",
+      "description": "optional dict of control values. See 'Note'.",
+      "availability": "available",
+      "note": "Use the names tau2i_init, threshold and maxiter (R's tau2i.init is also accepted)."
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments, for example seed (seed of the bootstrap random number generator, for reproducibility) and mom.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "The standard random-effects model (that can be fitted with the rma_uni function) assumes that the heterogeneity in the true effects is homoscedastic. This function can be used to test this assumption.",
+    "Via argument x, one can either pass a list or numpy array with the effect size estimates to the function (and then the corresponding sampling variances via vi or the standard errors via sei) or a fitted rma model. When passing a model object to argument x, the model must be a standard random-effects model that was fitted with either maximum likelihood (ML) or restricted maximum likelihood (REML) estimation.",
+    "When x is a vector with the effect size estimates, then argument method can be used to select whether the test should be based on ML or REML estimation. The latter is the default. On the other hand, if x is a model object, then the estimation method that was used for fitting the model determines on which estimation method the test is based.",
+    "The test to run is determined by the test argument and can either be: test=\"lrt\" for a likelihood ratio test, test=\"wald\" for a Wald-type test, test=\"score\" for a score test.",
+    "The likelihood ratio test compares the fit of the standard random-effects model with a saturated random-effects model where each study has a study-specific $\\tau^2_i$ value. The Wald-type test directly tests all $k-1$ contrasts between the estimated $\\tau^2_i$ values. Finally, the score test evaluates whether allowing study-specific $\\tau^2_i$ values would improve model fit based on the score vector and the information matrix evaluated under the standard random-effects model, without requiring estimation of the saturated model. This tends to make this test more stable, yielding better control of the Type I error rate, and therefore is the default option.",
+    "However, the assumed null distribution for all of these tests (a chi-square distribution with $k-1$ degrees of freedom) is not correct. Therefore, when boot=True (the default), the function uses parametric bootstrapping to obtain a p-value for a given test. By default, 1000 bootstrap samples are taken, but one can also specify the number of samples to take via the boot argument. When progbar=True, a progress bar is shown to indicate the progress of the bootstrapping.",
+    "One can also use the function to carry out several goodness-of-fit tests based on the Pearson residuals obtained from the standard random-effects model (see also residuals, which can compute such residuals). If the assumptions underlying the model are correct (including the assumption that the heterogeneity is homoscedastic), then the Pearson residuals are asymptotically standard normal. Accordingly, one can use the Kolmogorov-Smirnov (KS) test or the Anderson-Darling (AD) test to test if this assumption holds. Alternatively, one can use these tests to test if the squared Pearson residuals are chi-square distributed with one degree of freedom. Therefore, additional options for the test argument are: test=\"ksn\" to test if the Pearson residuals are standard normal using the KS test, test=\"ksx2\" to test if the squared Pearson residuals are chi-squared distributed with one degree of freedom using the KS test, test=\"adn\" to test if the Pearson residuals are standard normal using the AD test, test=\"adx2\" to test if the squared Pearson residuals are chi-squared distributed with one degree of freedom using the AD test.",
+    "In the present context, we cannot rely on known properties of these tests to obtain the corresponding p-values. Therefore, bootstrapping is always used for these tests to examine how extreme the observed statistics of the KS and AD tests are under their corresponding bootstrap distributions."
+  ],
+  "value": {
+    "summary": "An object of class \"hettest\" (attributes can also be read with result[\"name\"]). The results are formatted with render_hettest.",
+    "fields": [
+      {
+        "r_name": "statistic",
+        "native_name": "statistic",
+        "description": "the test statistic (one per requested test)."
+      },
+      {
+        "r_name": "df",
+        "native_name": "df",
+        "description": "the degrees of freedom."
+      },
+      {
+        "r_name": "pval",
+        "native_name": "pval",
+        "description": "the p-value."
+      },
+      {
+        "r_name": "tau2i",
+        "native_name": "tau2i",
+        "description": "the estimated $\\tau^2_i$ values from the saturated random-effects model."
+      },
+      {
+        "r_name": "se.tau2i",
+        "native_name": "se_tau2i",
+        "description": "the corresponding standard errors (only when running a Wald-type test)."
+      },
+      {
+        "r_name": "statistic.boot",
+        "native_name": "statistic_boot",
+        "description": "the bootstrap values of the test statistic (only when bootstrapping)."
+      },
+      {
+        "r_name": "...",
+        "native_name": "method, test, boot, iter",
+        "description": "some additional elements/values."
+      }
+    ]
+  },
+  "note": [
+    "The saturated random-effects model is fitted with an iterative algorithm, alternating between the computation of the $\\tau^2_i$ estimates and the estimate of $\\mu$. By default, the initial $\\tau^2_i$ values are set equal to the $\\tau^2$ estimate from the standard random-effects model. This process continues for a maximum of 1000 iterations until the change in all of the estimated $\\tau^2_i$ values is smaller than $10^{-8}$ from one iteration to the next. The starting $\\tau^2_i$ values, threshold, and maximum number of iterations can be adjusted via the control argument by setting control={\"tau2i_init\": values, \"threshold\": value, \"maxiter\": value}.",
+    "When bootstrapping, the iterative algorithm must be run for each bootstrap sample. In rare cases, the algorithm may not converge. The output shows for how many bootstrap samples the calculations could be completed (this should usually be '1000 / 1000').",
+    "The print method arguments of R's print.hettest (x, digits=x$digits, ...) correspond to render_hettest(x, digits=None)."
+  ],
+  "references": [],
+  "see_also": [],
+  "examples": {
+    "file": "examples/rd/hettest.py",
+    "note": "",
+    "dontrun": [
+      {
+        "where": "after",
+        "line": "# hettest(res) is in \\dontrun{} in the R example: not translated",
+        "python": "### test for heteroscedastic heterogeneity\nnp.random.seed(1234)  # R: set.seed(1234)\nprint(hettest(res))"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "See also",
+      "see_also": [
+        "rma_uni",
+        "residuals",
+        "render_hettest"
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "vi",
+    "sei",
+    "subset",
+    "data",
+    "method",
+    "test",
+    "boot",
+    "progbar",
+    "digits",
+    "control",
+    "..."
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "topic": "to.table",
+  "title": "Convert Data from Vector to Table Format",
+  "r_functions": [
+    "to.table"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "to_table",
+        "r_name": "to.table",
+        "signature": "to_table(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None, data=None, slab=None, subset=None, add=0.5, to=\"none\", drop00=False, rows=None, cols=None, **kwargs)"
+      }
+    ]
+  },
+  "description": "Function to convert summary data in vector format to the corresponding table format.",
+  "usage": [
+    "to_table(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None, data=None, slab=None, subset=None, add=0.5, to=\"none\", drop00=False, rows=None, cols=None, **kwargs)",
+    "to_table(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, slab=slab, rows=[\"Vaccinated\", \"Not Vaccinated\"], cols=[\"TB+\", \"TB-\"])"
+  ],
+  "arguments": [
+    {
+      "r_name": "measure",
+      "native_name": "measure",
+      "default": "None",
+      "description": "String to specify the effect size measure corresponding to the summary data given. See Details and escalc for the options.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ai",
+      "native_name": "ai",
+      "default": "None",
+      "description": "Vector with the 2x2 table frequencies (upper left cell) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "bi",
+      "native_name": "bi",
+      "default": "None",
+      "description": "Vector with the 2x2 table frequencies (upper right cell) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ci",
+      "native_name": "ci",
+      "default": "None",
+      "description": "Vector with the 2x2 table frequencies (lower left cell) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "di",
+      "native_name": "di",
+      "default": "None",
+      "description": "Vector with the 2x2 table frequencies (lower right cell) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n1i",
+      "native_name": "n1i",
+      "default": "None",
+      "description": "Vector with the group sizes or row totals (first group/row) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n2i",
+      "native_name": "n2i",
+      "default": "None",
+      "description": "Vector with the group sizes or row totals (second group/row) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x1i",
+      "native_name": "x1i",
+      "default": "None",
+      "description": "Vector with the number of events (first group) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x2i",
+      "native_name": "x2i",
+      "default": "None",
+      "description": "Vector with the number of events (second group) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "t1i",
+      "native_name": "t1i",
+      "default": "None",
+      "description": "Vector with the total person-times (first group) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "t2i",
+      "native_name": "t2i",
+      "default": "None",
+      "description": "Vector with the total person-times (second group) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "m1i",
+      "native_name": "m1i",
+      "default": "None",
+      "description": "Vector with the means (first group or time point) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "m2i",
+      "native_name": "m2i",
+      "default": "None",
+      "description": "Vector with the means (second group or time point) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sd1i",
+      "native_name": "sd1i",
+      "default": "None",
+      "description": "Vector with the standard deviations (first group or time point) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sd2i",
+      "native_name": "sd2i",
+      "default": "None",
+      "description": "Vector with the standard deviations (second group or time point) (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xi",
+      "native_name": "xi",
+      "default": "None",
+      "description": "Vector with the frequencies of the event of interest (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "mi",
+      "native_name": "mi",
+      "default": "None",
+      "description": "Vector with the frequencies of the complement of the event of interest or the group means (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ri",
+      "native_name": "ri",
+      "default": "None",
+      "description": "Vector with the raw correlation coefficients (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ti",
+      "native_name": "ti",
+      "default": "None",
+      "description": "Vector with the total person-times (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sdi",
+      "native_name": "sdi",
+      "default": "None",
+      "description": "Vector with the standard deviations (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ni",
+      "native_name": "ni",
+      "default": "None",
+      "description": "Vector with the sample/group sizes (array_like (list or numpy array), or a column name of data).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "Optional data frame containing the variables given to the arguments above.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "slab",
+      "native_name": "slab",
+      "default": "None",
+      "description": "Optional vector with labels for the studies.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "subset",
+      "native_name": "subset",
+      "default": "None",
+      "description": "Optional (logical or 1-based numeric) vector to specify the subset of studies that should be included in the returned array.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "add",
+      "native_name": "add",
+      "default": "0.5",
+      "description": "See escalc.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "to",
+      "native_name": "to",
+      "default": "\"none\"",
+      "description": "See escalc.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "drop00",
+      "native_name": "drop00",
+      "default": "False",
+      "description": "See escalc.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "rows",
+      "native_name": "rows",
+      "default": "None",
+      "description": "Optional vector with row/group names.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cols",
+      "native_name": "cols",
+      "default": "None",
+      "description": "Optional vector with column/outcome names.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "**kwargs",
+      "default": null,
+      "description": "Not used; unknown arguments raise a TypeError.",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "escalc describes a wide variety of effect size measures that can be computed for a meta-analysis. The summary data used to compute them are usually held in vectors, each element corresponding to a study. to_table takes this information and builds an array of $k$ tables from these data.",
+    "For example, in various fields (such as the health and medical sciences), the response variable is often dichotomous (binary), so the data from a study comparing two groups can be expressed as a 2x2 table: rows group 1 and group 2; columns outcome 1, outcome 2 and total; group 1 has cells ai, bi and total n1i, group 2 has cells ci, di and total n2i. Here ai, bi, ci and di are the cell frequencies (the number of individuals falling into a category) and n1i and n2i the row totals (the group sizes).",
+    "The cell frequencies of $k$ such 2x2 tables can be given via ai, bi, ci and di (or via ai, ci, n1i and n2i). The function then creates the corresponding $2 \\times 2 \\times k$ array of tables. measure should be set to one of the effect size measures that can be computed from this type of data, such as \"RR\", \"OR\" or \"RD\" (which one does not matter, as long as it fits the summary data). See escalc for the data formats available.",
+    "The examples illustrate the use of this function."
+  ],
+  "value": {
+    "summary": "An RArray of shape (nrow, ncol, k): $k$ tables, each with 1 or 2 rows and an appropriate number of columns, with the dimension names (rows, columns, study labels) in its dimnames attribute.",
+    "fields": []
+  },
+  "note": "",
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "escalc",
+    "to_long"
+  ],
+  "examples": {
+    "file": "examples/rd/to.table.py",
+    "note": "The R examples of this help page, translated line by line."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "measure",
+    "ai",
+    "bi",
+    "ci",
+    "di",
+    "n1i",
+    "n2i",
+    "x1i",
+    "x2i",
+    "t1i",
+    "t2i",
+    "m1i",
+    "m2i",
+    "sd1i",
+    "sd2i",
+    "xi",
+    "mi",
+    "ri",
+    "ti",
+    "sdi",
+    "ni",
+    "data",
+    "slab",
+    "subset",
+    "add",
+    "to",
+    "drop00",
+    "rows",
+    "cols"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "topic": "methods.vcovmat",
+  "title": "Methods for 'vcovmat' Objects",
+  "r_functions": [
+    "print.vcovmat",
+    "[.vcovmat"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "format_vcovmat",
+        "r_name": "print.vcovmat",
+        "signature": "format_vcovmat(x, digits=4, tol=None, zero=\".\", na=\"NA\")  # returns the printed text"
+      },
+      {
+        "native_name": "subset_vcovmat",
+        "r_name": "[.vcovmat",
+        "signature": "subset_vcovmat(x, i=None, j=None, drop=True)"
+      }
+    ]
+  },
+  "description": "Methods for objects of class \"vcovmat\".",
+  "usage": [
+    "format_vcovmat(x, digits=4, tol=None, zero=\".\", na=\"NA\")  # returns the printed text",
+    "subset_vcovmat(x, i=None, j=None, drop=True)"
+  ],
+  "arguments": [
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an object of class \"vcovmat\".",
+      "availability": "available",
+      "note": "A matrix made with as_vcovmat (or returned by vcalc, rcalc or vcov_mat); a plain 2-D array also works."
+    },
+    {
+      "r_name": "digits",
+      "native_name": "digits",
+      "default": "4",
+      "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is 4).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "tol",
+      "native_name": "tol",
+      "default": "None",
+      "description": "numeric value giving the tolerance for values that will be considered to be zeros.",
+      "availability": "available",
+      "note": "None means 10 times the machine epsilon, as in R."
+    },
+    {
+      "r_name": "zero",
+      "native_name": "zero",
+      "default": "\".\"",
+      "description": "character string to represent zero values.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "na",
+      "native_name": "na",
+      "default": "\"NA\"",
+      "description": "character string to represent missing values.",
+      "availability": "available",
+      "note": "Differs from R, whose default is \"\" (missing values printed as blanks); pass na=\"\" to get R's output."
+    },
+    {
+      "r_name": "i,j",
+      "native_name": "i, j",
+      "default": "None",
+      "description": "indices to select rows/columns.",
+      "availability": "available",
+      "note": "0-based integer positions, boolean masks, slices, or row/column names."
+    },
+    {
+      "r_name": "...",
+      "native_name": "(none)",
+      "default": "None",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Only the explicit arguments listed here are accepted."
+    },
+    {
+      "r_name": null,
+      "native_name": "drop",
+      "default": "True",
+      "description": "subset_vcovmat: as in R's matrix subsetting, a single row or column gives a named vector and a single cell a number; drop=False keeps a matrix.",
+      "availability": "available",
+      "note": "Explicit Python argument (R passes it through ...)."
+    }
+  ],
+  "details": [
+    "When printing a \"vcovmat\" object, values equal to zero are printed by default as a period. This makes it easier to see the structure of the variance-covariance matrix, which often has a block-diagonal structure. Values sufficiently close to zero are also treated as zero. This is controlled by the tol argument, which, if unspecified, is set by default to 10 times the machine epsilon.",
+    "In Python, the print method is the function format_vcovmat, which returns the text; print it with print(format_vcovmat(V))."
+  ],
+  "value": {
+    "summary": "",
+    "fields": []
+  },
+  "note": [
+    "To turn a matrix x of class \"vcovmat\" into a regular matrix, use np.asarray(x).",
+    "The R print method is based on the code from print.table with some minor tweaks."
+  ],
+  "references": [
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "vcalc",
+    "rcalc",
+    "as_vcovmat",
+    "vcov_mat"
+  ],
+  "examples": {
+    "file": null,
+    "note": ""
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "note",
+    "author",
+    "references",
+    "seealso"
+  ],
+  "sections": {},
+  "python_notes": [
+    {
+      "heading": "Return value",
+      "value": {
+        "summary": "format_vcovmat returns the printed text as a string; subset_vcovmat returns the selected part (a vcovmat matrix while the result is still a matrix).",
+        "fields": []
+      }
+    },
+    {
+      "heading": "Examples",
+      "paragraphs": [
+        "The R help page has no examples section for this topic."
+      ]
+    }
+  ],
+  "rd_arguments": [
+    "x",
+    "digits",
+    "tol",
+    "zero",
+    "na",
+    "i",
+    "j",
+    "..."
+  ]
+}

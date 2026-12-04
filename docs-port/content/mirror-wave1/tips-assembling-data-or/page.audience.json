@@ -1,0 +1,20 @@
+{
+ "about": "Hand marks for audience.py (SPLIT-2 batch notes, 2026-12-01). Each entry names one block of page.md by its first line and gives the text for each port (keep, drop or the new text).",
+ "entries": [
+  {
+   "match": "Two small differences between the languages. In Python and R, `conv_wald` can take its inputs from a data frame; in Julia it takes plain vectors, and the result",
+   "python": "One small point about the inputs. In Python, as in R, `conv_wald` can take its inputs from a data frame, and the transformation is passed as a function (`np.log` in Python, `log` in R).",
+   "julia": "One small difference from R. In R `conv_wald` can take its inputs from a data frame; in Julia it takes plain vectors, and the result is a small table object whose columns are read with `Metafor.getcol(x, \"yi\")`. In Julia the transformation is passed as a function (`log`), as in R."
+  },
+  {
+   "match": "The three forest plots show the assembled data on the odds ratio scale, produced by each package's own `forest` function (code below; the three trials entered as odds ratio and CI are marked in the labels).",
+   "python": "The two forest plots show the assembled data on the odds ratio scale, produced by each package's own `forest` function (code below; the three trials entered as odds ratio and CI are marked in the labels).",
+   "julia": "The two forest plots show the assembled data on the odds ratio scale, produced by each package's own `forest` function (code below; the three trials entered as odds ratio and CI are marked in the labels)."
+  },
+  {
+   "match": "- **Not yet available.** None for this page: every function used here works in all three languages.",
+   "python": "- **Not yet available.** None for this page: every function used here works in R and Python.",
+   "julia": "- **Not yet available.** None for this page: every function used here works in R and Julia."
+  }
+ ]
+}

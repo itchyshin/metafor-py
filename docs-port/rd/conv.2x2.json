@@ -1,0 +1,240 @@
+{
+  "topic": "conv.2x2",
+  "title": "Reconstruct Cell Frequencies of 2×2 Tables",
+  "r_functions": [
+    "conv.2x2"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "conv_2x2",
+        "r_name": "conv.2x2",
+        "signature": "conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None, spec=None, ppv=None, npv=None, correct=True, drop01=True, data=None, include=None, var_names=(\"ai\", \"bi\", \"ci\", \"di\"), append=True, replace=\"ifna\", **ddd)"
+      }
+    ]
+  },
+  "description": "Function to reconstruct the cell frequencies of 2×2 tables based on other summary statistics.",
+  "usage": [
+    "conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None, spec=None, ppv=None, npv=None, correct=True, drop01=True, data=None, include=None, var_names=(\"ai\", \"bi\", \"ci\", \"di\"), append=True, replace=\"ifna\", **ddd)"
+  ],
+  "arguments": [
+    {
+      "r_name": "ori",
+      "native_name": "ori",
+      "default": "None",
+      "description": "optional vector with the odds ratios corresponding to the tables (array_like, or a column name (str) when data is given).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ri",
+      "native_name": "ri",
+      "default": "None",
+      "description": "optional vector with the phi coefficients corresponding to the tables.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "x2i",
+      "native_name": "x2i",
+      "default": "None",
+      "description": "optional vector with the (signed) chi-square statistics corresponding to the tables.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ni",
+      "native_name": "ni",
+      "default": "None",
+      "description": "vector with the total sample sizes.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n1i",
+      "native_name": "n1i",
+      "default": "None",
+      "description": "vector with the marginal counts for the outcome of interest on the first variable.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "n2i",
+      "native_name": "n2i",
+      "default": "None",
+      "description": "vector with the marginal counts for the outcome of interest on the second variable.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "sens",
+      "native_name": "sens",
+      "default": "None",
+      "description": "optional vector with the sensitivities corresponding to the tables.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "spec",
+      "native_name": "spec",
+      "default": "None",
+      "description": "optional vector with the specificities corresponding to the tables.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ppv",
+      "native_name": "ppv",
+      "default": "None",
+      "description": "optional vector with the positive predictive values corresponding to the tables.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "npv",
+      "native_name": "npv",
+      "default": "None",
+      "description": "optional vector with the negative predictive values corresponding to the tables.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "correct",
+      "native_name": "correct",
+      "default": "True",
+      "description": "optional logical (or vector thereof) to specify whether chi-square statistics were computed using Yates's correction for continuity (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "drop01",
+      "native_name": "drop01",
+      "default": "True",
+      "description": "logical to specify whether studies where sens, spec, ppv, and/or npv is equal to 0 or 1 should be dropped (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "data",
+      "native_name": "data",
+      "default": "None",
+      "description": "optional data frame containing the variables given to the arguments above (a pandas DataFrame, an RFrame or a dict of columns).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "include",
+      "native_name": "include",
+      "default": "None",
+      "description": "optional (logical or numeric) vector to specify the subset of studies for which the cell frequencies should be reconstructed (numeric positions are 1-based, as in R).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "var.names",
+      "native_name": "var_names",
+      "default": "(\"ai\", \"bi\", \"ci\", \"di\")",
+      "description": "character vector with four elements to specify the names of the variables for the reconstructed cell frequencies.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "append",
+      "native_name": "append",
+      "default": "True",
+      "description": "logical to specify whether the data frame provided via the data argument should be returned together with the reconstructed values (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "replace",
+      "native_name": "replace",
+      "default": "\"ifna\"",
+      "description": "character string or logical to specify how values in var_names should be replaced (only relevant when using the data argument and if variables in var_names already exist in the data frame). See the Value section for more details.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": null,
+      "description": "other arguments. Only method is recognized, for the diagnostic case: \"optim\" (the default), \"simple\" or \"search\".",
+      "availability": "available",
+      "note": ""
+    }
+  ],
+  "details": [
+    "For meta-analyses based on 2×2 table data, the problem often arises that some studies do not directly report the cell frequencies. The present function allows the reconstruction of such tables based on other summary statistics.",
+    "In particular, assume that the data of interest for a particular study are of the form:\n\n|                      | variable 2, outcome + | variable 2, outcome - | total |\n|----------------------|-----------------------|-----------------------|-------|\n| variable 1, outcome + | ai | bi | n1i |\n| variable 1, outcome - | ci | di |     |\n| total                | n2i |    | ni  |",
+    "where ai, bi, ci, and di denote the cell frequencies (i.e., the number of individuals falling into a particular category), n1i (i.e., ai+bi) and n2i (i.e., ai+ci) are the marginal totals for the outcome of interest on the first and second variable, respectively, and ni is the total sample size (i.e., ai+bi+ci+di) of the study.",
+    "For example, if variable 1 denotes two different groups (e.g., treated versus control) and variable 2 indicates whether a particular outcome of interest has occurred or not (e.g., death, complications, failure to improve under the treatment), then n1i denotes the number of individuals in the treatment group, but n2i is not the number of individuals in the control group, but the total number of individuals who experienced the outcome of interest on variable 2. Note that the meaning of n2i is therefore different here compared to the escalc function (where n2i denotes ci+di).",
+    "If a study does not report the cell frequencies, but it reports the total sample size (which can be specified via the ni argument), the two marginal counts (which can be specified via the n1i and n2i arguments), and some other statistic corresponding to the table, then it may be possible to reconstruct the cell frequencies. The present function currently allows this for three different cases:",
+    "1. If the odds ratio $OR = \\frac{a_i d_i}{b_i c_i}$ is known, then the cell frequencies can be reconstructed (Bonett, 2007). Odds ratios can be specified via the ori argument.\n2. If the phi coefficient $\\phi = \\frac{a_i d_i - b_i c_i}{\\sqrt{n_{1i}(n_i-n_{1i})n_{2i}(n_i-n_{2i})}}$ is known, then the cell frequencies can again be reconstructed (own derivation). Phi coefficients can be specified via the ri argument.\n3. If the chi-square statistic from Pearson's chi-square test of independence is known (which can be specified via the x2i argument), then it can be used to recalculate the phi coefficient and hence again the cell frequencies can be reconstructed. However, the chi-square statistic does not carry information about the sign of the phi coefficient. Therefore, values specified via the x2i argument can be positive or negative, which allows the specification of the correct sign. Also, when using a chi-square statistic as input, it is assumed that it was computed using Yates's correction for continuity (unless correct=False). If the chi-square statistic is not known, but its p-value, one can first back-calculate the chi-square statistic using scipy.stats.chi2.isf(<p-value>, df=1).",
+    "Typically, the odds ratio, phi coefficient, or chi-square statistic (or its p-value) that can be extracted from a study will be rounded to a certain degree. The calculations underlying the function are exact only for unrounded values. Rounding can therefore introduce some discrepancies between the actual cell frequencies and the reconstructed ones.",
+    "If a marginal total is unknown, then external information needs to be used to 'guestimate' the number of individuals that experienced the outcome of interest on this variable. Depending on the accuracy of such an estimate, the reconstructed cell frequencies will be more or less accurate and need to be treated with due caution.",
+    "The true marginal counts also put constraints on the possible values for the odds ratio, phi coefficient, and chi-square statistic. If a marginal count is replaced by a guestimate which is not compatible with the given statistic, one or more reconstructed cell frequencies may be negative. The function issues a warning if this happens and sets the cell frequencies to missing for such a study.",
+    "If only one of the two marginal counts is unknown but a 95% CI for the odds ratio is also available, then the R package estimraw can also be used to reconstruct the corresponding cell frequencies (Di Pietrantonj, 2006; but see Veroniki et al., 2013, for some cautions).",
+    {
+      "heading": "Diagnostic Studies",
+      "paragraphs": [
+        "The present function can also be used to reconstruct 2×2 table data for diagnostic studies. Here, the table is assumed to be of the form:\n\n|       | case | control |\n|-------|------|---------|\n| test+ | ai | bi |\n| test- | ci | di |",
+        "where ai denotes the number of true positives, bi the number of false positives, ci the number of false negatives, and di the number of true negatives.",
+        "If the total sample size (ni = ai + bi + ci + di) and the marginal totals are known (i.e, the number of positive tests, n1i, and the number of cases, n2i), then the diagnostic odds ratio (i.e., ori = ai * di / (bi * ci)) would be sufficient to reconstruct the table and the present function can be used as described above.",
+        "On the other hand, if the total sample size of the study (i.e., ni = ai + bi + ci + di), the sensitivity (i.e., sens = ai / (ai + ci)), specificity (i.e., spec = di / (bi + di)), positive predictive value (i.e., ppv = ai / (ai + bi)), and negative predictive value (i.e., npv = di / (ci + di)) are known, then this is also sufficient information to recreate the table. Actually, only three of the four diagnostic accuracy measures are needed to reconstruct the table.",
+        "In practice, when such accuracy measures are reported, the values are typically rounded to some extent. This introduces inaccuracies into the reconstruction. The present function uses optimization methods to reconstruct the table counts so that the discrepancy between the reported measures and the reconstructed ones are minimized. This is not guaranteed to reconstruct the actual table exactly, but should usually yield a close match, especially if all four measures are available. In some rare cases, the reconstruction may also fail even if all four measures are reported. This often happens if at least one of the reported accuracy measures is equal to 0 or 1. By default (i.e., when drop01=True), such studies are automatically dropped (i.e., the reconstructed cell frequencies are set to missing)."
+      ]
+    }
+  ],
+  "value": {
+    "summary": "If the data argument was not specified or append=False, a data frame with four variables called var_names with the reconstructed cell frequencies.\n\nIf data was specified and append=True, then the original data frame is returned. If var_names[j] (for j in {1, ..., 4}) is a variable in data and replace=\"ifna\" (or replace=False), then only missing values in this variable are replaced with the estimated frequencies (where possible) and otherwise a new variable called var_names[j] is added to the data frame.\n\nIf replace=\"all\" (or replace=True), then all values in var_names[j] where a reconstructed cell frequency can be computed are replaced, even for cases where the value in var_names[j] is not missing. However, non-missing values are never replaced with missing values. To also allow this (i.e., to completely replace all values), use replace=\"complete\".",
+    "fields": []
+  },
+  "note": null,
+  "references": [
+    "Bonett, D. G. (2007). Transforming odds ratios into correlations for meta-analytic research. American Psychologist, 62(3), 254–255. https://doi.org/10.1037/0003-066x.62.3.254",
+    "Di Pietrantonj, C. (2006). Four-fold table cell frequencies imputation in meta analysis. Statistics in Medicine, 25(13), 2299–2322. https://doi.org/10.1002/sim.2287",
+    "Veroniki, A. A., Pavlides, M., Patsopoulos, N. A., & Salanti, G. (2013). Reconstructing 2 x 2 contingency tables from odds ratios using the Di Pietrantonj method: Difficulties, constraints and impact in meta-analysis results. Research Synthesis Methods, 4(1), 78–94. https://doi.org/10.1002/jrsm.1061",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+  ],
+  "see_also": [
+    "escalc"
+  ],
+  "examples": {
+    "file": "examples/rd/conv.2x2.py",
+    "note": "The examples of the R help page, translated line by line."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "ori",
+    "ri",
+    "x2i",
+    "ni",
+    "n1i",
+    "n2i",
+    "sens",
+    "spec",
+    "ppv",
+    "npv",
+    "correct",
+    "drop01",
+    "data",
+    "include",
+    "var.names",
+    "append",
+    "replace",
+    "..."
+  ]
+}

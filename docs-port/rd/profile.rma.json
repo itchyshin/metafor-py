@@ -1,0 +1,465 @@
+{
+  "topic": "profile.rma",
+  "title": "Profile Likelihood Plots for 'rma' Objects",
+  "r_functions": [
+    "profile",
+    "profile.rma.uni",
+    "profile.rma.mv",
+    "profile.rma.uni.selmodel",
+    "profile.rma.ls",
+    "print.profile.rma",
+    "plot.profile.rma"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "profile",
+        "r_name": "profile",
+        "signature": "profile(fitted, *args, **kw)  # dispatches to profile_rma_uni or profile_rma_mv"
+      },
+      {
+        "native_name": "profile_rma_uni",
+        "r_name": "profile.rma.uni",
+        "signature": "profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, sqrt=False, exp=False, **ddd)"
+      },
+      {
+        "native_name": "metafor.profile_likelihood.profile_rma_mv",
+        "r_name": "profile.rma.mv",
+        "signature": "profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, exp=False, refit=None, **ddd)"
+      },
+      {
+        "native_name": "profile_selmodel",
+        "r_name": "profile.rma.uni.selmodel",
+        "signature": "profile_selmodel(fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, exp=False, **ddd)"
+      },
+      {
+        "native_name": "profile_rma_ls",
+        "r_name": "profile.rma.ls",
+        "signature": "profile_rma_ls(fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, exp=False, **ddd)"
+      },
+      {
+        "native_name": "render_profile",
+        "r_name": "print.profile.rma",
+        "signature": "render_profile(x)  # returns the printed text; use print(render_profile(x))"
+      },
+      {
+        "native_name": "plot_profile",
+        "r_name": "plot.profile.rma",
+        "signature": "plot_profile(x, xlim=None, ylim=None, pch=19, xlab=None, ylab=None, main=None, refline=True, cline=False, draw=True, ax=None, **ddd)"
+      }
+    ]
+  },
+  "description": "Functions to profile the (restricted) log-likelihood for objects of class \"rma.uni\", \"rma.mv\", \"rma.uni.selmodel\", and \"rma.ls\".",
+  "usage": [
+    "profile(fitted, *args, **kw)  # dispatches to profile_rma_uni or profile_rma_mv",
+    "profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, sqrt=False, exp=False, **ddd)",
+    "profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, exp=False, refit=None, **ddd)",
+    "profile_selmodel(fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, exp=False, **ddd)",
+    "profile_rma_ls(fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar=True, parallel=\"no\", ncpus=1, cl=None, plot=False, exp=False, **ddd)",
+    "render_profile(x)  # returns the printed text; use print(render_profile(x))",
+    "plot_profile(x, xlim=None, ylim=None, pch=19, xlab=None, ylab=None, main=None, refline=True, cline=False, draw=True, ax=None, **ddd)"
+  ],
+  "arguments": [
+    {
+      "r_name": "fitted",
+      "native_name": "fitted",
+      "default": null,
+      "description": "an object of class \"rma.uni\", \"rma.mv\", \"rma.uni.selmodel\", or \"rma.ls\".",
+      "availability": "available",
+      "note": "An RmaUni, RmaMv, RmaUniSelmodel or RmaLs object."
+    },
+    {
+      "r_name": "x",
+      "native_name": "x",
+      "default": null,
+      "description": "an object of class \"profile.rma\" (for plot and print).",
+      "availability": "available",
+      "note": "The dict returned by the profile functions."
+    },
+    {
+      "r_name": "sigma2",
+      "native_name": "sigma2",
+      "default": "None",
+      "description": "optional integer to specify for which σ² parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "rma.mv only."
+    },
+    {
+      "r_name": "tau2",
+      "native_name": "tau2",
+      "default": "None",
+      "description": "optional integer to specify for which τ² parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "rma.mv and selection models (for selection models: tau2=True profiles only τ²)."
+    },
+    {
+      "r_name": "rho",
+      "native_name": "rho",
+      "default": "None",
+      "description": "optional integer to specify for which ρ parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "rma.mv only."
+    },
+    {
+      "r_name": "gamma2",
+      "native_name": "gamma2",
+      "default": "None",
+      "description": "optional integer to specify for which γ² parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "rma.mv only."
+    },
+    {
+      "r_name": "phi",
+      "native_name": "phi",
+      "default": "None",
+      "description": "optional integer to specify for which φ parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "rma.mv only."
+    },
+    {
+      "r_name": "delta",
+      "native_name": "delta",
+      "default": "None",
+      "description": "optional integer to specify for which δ parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "Selection models only."
+    },
+    {
+      "r_name": "alpha",
+      "native_name": "alpha",
+      "default": "None",
+      "description": "optional integer to specify for which α parameter the likelihood should be profiled.",
+      "availability": "available",
+      "note": "Location-scale models only."
+    },
+    {
+      "r_name": "xlim",
+      "native_name": "xlim",
+      "default": "None",
+      "description": "optional vector to specify the lower and upper limit of the parameter over which the profiling should be done. If unspecified, the function sets these limits automatically.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylim",
+      "native_name": "ylim",
+      "default": "None",
+      "description": "optional vector to specify the y-axis limits when plotting the profiled likelihood. If unspecified, the function sets these limits automatically.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "steps",
+      "native_name": "steps",
+      "default": "20",
+      "description": "number of points between xlim[1] and xlim[2] (inclusive) for which the likelihood should be evaluated (the default is 20). Can also be a numeric vector of length 2 or longer to specify for which parameter values the likelihood should be evaluated (in this case, xlim is automatically set to the range of steps if unspecified).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "lltol",
+      "native_name": "lltol",
+      "default": "1e-03",
+      "description": "numerical tolerance used when comparing values of the profiled log-likelihood with the log-likelihood of the fitted model (the default is 1e-03).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "progbar",
+      "native_name": "progbar",
+      "default": "True",
+      "description": "logical to specify whether a progress bar should be shown (the default is True).",
+      "availability": "available",
+      "note": "Accepted for compatibility; no progress bar is shown."
+    },
+    {
+      "r_name": "parallel",
+      "native_name": "parallel",
+      "default": "\"no\"",
+      "description": "character string to specify whether parallel processing should be used (the default is \"no\"). For parallel processing, set to either \"snow\" or \"multicore\". See Details.",
+      "availability": "available",
+      "note": "Accepted but ignored: the profile is always computed in one process; results do not depend on it."
+    },
+    {
+      "r_name": "ncpus",
+      "native_name": "ncpus",
+      "default": "1",
+      "description": "integer to specify the number of processes to use in the parallel processing.",
+      "availability": "available",
+      "note": "Accepted but ignored."
+    },
+    {
+      "r_name": "cl",
+      "native_name": "cl",
+      "default": "None",
+      "description": "optional cluster to use if parallel=\"snow\". If unspecified, a cluster on the local machine is created for the duration of the call.",
+      "availability": "available",
+      "note": "Accepted but ignored."
+    },
+    {
+      "r_name": "plot",
+      "native_name": "plot",
+      "default": "False",
+      "description": "logical to specify whether the profile plot should be drawn after profiling is finished (the default in R is TRUE).",
+      "availability": "available",
+      "note": "Differs from R: the profile functions never draw. Call plot_profile on the result to draw the plot."
+    },
+    {
+      "r_name": "pch",
+      "native_name": "pch",
+      "default": "19",
+      "description": "plotting symbol to use. By default, a filled circle is used.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "refline",
+      "native_name": "refline",
+      "default": "True",
+      "description": "logical to specify whether the value of the parameter estimate should be indicated by a dotted vertical line and its log-likelihood value by a dotted horizontal line (the default is True).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "cline",
+      "native_name": "cline",
+      "default": "False",
+      "description": "logical to specify whether a horizontal reference line should be added to the plot that indicates the log-likelihood value corresponding to the 95% profile confidence interval (the default is False). Can also be a numeric value between 0 and 100 to specify the confidence interval level.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "xlab",
+      "native_name": "xlab",
+      "default": "None",
+      "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "ylab",
+      "native_name": "ylab",
+      "default": "None",
+      "description": "title for the y-axis. If unspecified, the function sets an appropriate axis title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "main",
+      "native_name": "main",
+      "default": "None",
+      "description": "title for the plot. If unspecified, the function sets an appropriate title.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "...",
+      "native_name": "**ddd",
+      "default": "None",
+      "description": "other arguments.",
+      "availability": "available",
+      "note": "Unknown names raise an error."
+    },
+    {
+      "r_name": null,
+      "native_name": "sqrt",
+      "default": "False",
+      "description": "Profile τ instead of τ² (an option R reads from its ... argument).",
+      "availability": "available",
+      "note": "profile_rma_uni only."
+    },
+    {
+      "r_name": null,
+      "native_name": "exp",
+      "default": "False",
+      "description": "Show the likelihood instead of the log-likelihood (an option R reads from its ... argument).",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": null,
+      "native_name": "refit",
+      "default": "None",
+      "description": "A function refit(**vc) / refit(; vc...) that refits the rma.mv model with the given variance-component values.",
+      "availability": "available",
+      "note": "profile_rma_mv only; by default the model is refitted from the inputs stored in the object."
+    },
+    {
+      "r_name": null,
+      "native_name": "draw",
+      "default": "True",
+      "description": "plot_profile: whether to render the figure (otherwise only the drawing record is built).",
+      "availability": "available",
+      "note": "Python only argument."
+    },
+    {
+      "r_name": null,
+      "native_name": "ax",
+      "default": "None",
+      "description": "plot_profile: an existing matplotlib Axes to draw into.",
+      "availability": "available",
+      "note": "Python only argument."
+    }
+  ],
+  "details": [
+    "The function fixes a particular parameter of the model and then computes the maximized (restricted) log-likelihood over the remaining parameters of the model. By fixing the parameter of interest to a range of values, a profile of the (restricted) log-likelihood is constructed.",
+    {
+      "heading": "Selecting the Parameter(s) to Profile",
+      "paragraphs": [
+        "The parameters that can be profiled depend on the model object:",
+        "For objects of class \"rma.uni\" obtained with the rma_uni function, the function profiles over τ² (not for equal-effects models).",
+        "For objects of class \"rma.mv\" obtained with the rma_mv function, profiling is done by default over all variance and correlation components of the model. Alternatively, one can use the sigma2, tau2, rho, gamma2, or phi arguments to specify over which parameter the profiling should be done. Only one of these arguments can be used at a time. A single integer is used to specify the number of the parameter.",
+        "For selection model objects of class \"rma.uni.selmodel\" obtained with the selmodel function, profiling is done by default over τ² (for models where this is an estimated parameter) and all selection model parameters. Alternatively, one can choose to profile only τ² by setting tau2=True or one can select one of the selection model parameters to profile by specifying its number via the delta argument.",
+        "For location-scale model objects of class \"rma.ls\" obtained with the rma_uni function, profiling is done by default over all α parameters that are part of the scale model. Alternatively, one can select one of the parameters to profile by specifying its number via the alpha argument."
+      ]
+    },
+    {
+      "heading": "Interpreting Profile Likelihood Plots",
+      "paragraphs": [
+        "A profile likelihood plot should show a single peak at the corresponding ML/REML estimate. If refline=True (the default), the value of the parameter estimate is indicated by a dotted vertical line and its log-likelihood value by a dotted horizontal line. Hence, the intersection of these two lines should correspond to the peak (assuming that the model was fitted with ML/REML estimation).",
+        "When profiling a variance component (or some other parameter that cannot be negative), the peak may be at zero (if this corresponds to the ML/REML estimate of the parameter). In this case, the profiled log-likelihood should be a monotonically decreasing function of the parameter. Similarly, when profiling a correlation component, the peak may be at -1 or +1.",
+        "If the profiled log-likelihood has multiple peaks, this indicates that the likelihood surface is not unimodal. In such cases, the ML/REML estimate may correspond to a local optimum (when the intersection of the two dotted lines is not at the highest peak).",
+        "If the profile is flat (over the entire parameter space or large portions of it), then this suggests that at least some of the parameters of the model are not identifiable (and the parameter estimates obtained are to some extent arbitrary). See Raue et al. (2009) for some further discussion of parameter identifiability and the use of profile likelihoods to check for this.",
+        "The function checks whether any profiled log-likelihood value is actually larger than the log-likelihood of the fitted model (using a numerical tolerance of lltol). If so, a warning is issued as this might indicate that the optimizer did not identify the actual ML/REML estimate of the parameter profiled."
+      ]
+    },
+    {
+      "heading": "Parallel Processing",
+      "paragraphs": [
+        "Profiling requires repeatedly refitting the model, which can be slow when k is large and/or the model is complex (the latter especially applies to \"rma.mv\" objects and also to certain \"rma.uni.selmodel\" or \"rma.ls\" objects). In R, on machines with multiple cores, one can try to speed things up by delegating the model fitting to separate worker processes, that is, by setting parallel=\"snow\" or parallel=\"multicore\" and ncpus to some value larger than 1. In Python, parallel processing is not available yet; these arguments are accepted and ignored."
+      ]
+    },
+    "plot_profile draws the profile of one parameter. Drawing the profiles of several components at once (a result with comps > 1) is not available in Python yet; profile each component separately (e.g., tau2=1, tau2=2, rho=1) and plot each result."
+  ],
+  "value": {
+    "summary": "An object of class \"profile.rma\": a dict keyed with R's names (only one of the parameter keys, depending on the parameter that was actually profiled). When several components are profiled, the result is {\"parts\": [...], \"comps\": n} with one such dict per component. In R, the list is returned invisibly.",
+    "fields": [
+      {
+        "r_name": "sigma2",
+        "native_name": "sigma2",
+        "description": "values of σ² over which the likelihood was profiled."
+      },
+      {
+        "r_name": "tau2",
+        "native_name": "tau2",
+        "description": "values of τ² over which the likelihood was profiled."
+      },
+      {
+        "r_name": "rho",
+        "native_name": "rho",
+        "description": "values of ρ over which the likelihood was profiled."
+      },
+      {
+        "r_name": "gamma2",
+        "native_name": "gamma2",
+        "description": "values of γ² over which the likelihood was profiled."
+      },
+      {
+        "r_name": "phi",
+        "native_name": "phi",
+        "description": "values of φ over which the likelihood was profiled."
+      },
+      {
+        "r_name": "delta",
+        "native_name": "delta",
+        "description": "values of δ over which the likelihood was profiled."
+      },
+      {
+        "r_name": "alpha",
+        "native_name": "alpha",
+        "description": "values of α over which the likelihood was profiled."
+      },
+      {
+        "r_name": "ll",
+        "native_name": "ll",
+        "description": "(restricted) log-likelihood values at the corresponding parameter values."
+      },
+      {
+        "r_name": "beta",
+        "native_name": "beta",
+        "description": "a matrix with the estimated model coefficients at the corresponding parameter values."
+      },
+      {
+        "r_name": "ci.lb",
+        "native_name": "ci.lb",
+        "description": "a matrix with the lower confidence interval bounds of the model coefficients at the corresponding parameter values."
+      },
+      {
+        "r_name": "ci.ub",
+        "native_name": "ci.ub",
+        "description": "a matrix with the upper confidence interval bounds of the model coefficients at the corresponding parameter values."
+      },
+      {
+        "r_name": "...",
+        "native_name": "comps, xlim, ylim, method, vc, maxll, I2, H2, warnings",
+        "description": "some additional elements/values."
+      }
+    ]
+  },
+  "note": null,
+  "references": [
+    "Raue, A., Kreutz, C., Maiwald, T., Bachmann, J., Schilling, M., Klingmuller, U., & Timmer, J. (2009). Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. Bioinformatics, 25(15), 1923--1929. https://doi.org/10.1093/bioinformatics/btp358",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03",
+    "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697--715. https://doi.org/10.1002/jrsm.1562"
+  ],
+  "see_also": [
+    "rma_uni",
+    "rma_mv",
+    "selmodel",
+    "confint",
+    "plot_profile",
+    "render_profile"
+  ],
+  "examples": {
+    "file": "examples/rd/profile.rma.py",
+    "note": "The examples of the R help page, translated to Python.",
+    "dontrun": [
+      {
+        "where": "after",
+        "line": "# Python: the profile() calls for tau^2_1, tau^2_2 and rho are \\dontrun in R and are not translated",
+        "python": "# R: par(mfrow=c(2,2)) (four panels)\nprofile(res, tau2=1)\nprofile(res, tau2=2)\nprofile(res, rho=1, xlim=[0.90, 0.98])"
+      }
+    ]
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "fitted",
+    "x",
+    "sigma2",
+    "tau2",
+    "rho",
+    "gamma2",
+    "phi",
+    "delta",
+    "alpha",
+    "xlim",
+    "ylim",
+    "steps",
+    "lltol",
+    "progbar",
+    "parallel",
+    "ncpus",
+    "cl",
+    "plot",
+    "pch",
+    "refline",
+    "cline",
+    "xlab",
+    "ylab",
+    "main",
+    "..."
+  ]
+}

@@ -1,0 +1,40 @@
+
+   pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7968 0.0423 0.7138 0.8797 0.5306 1.0629 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7575 0.6605 0.8337 0.4661 0.9179 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.8130 0.7040 0.9016 0.4145 0.9995 
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.8029 0.7022 0.8893 0.4646 0.9989 
+
+
+Random-Effects Model (k = 14; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.5893
+tau (square root of estimated tau^2 value):      0.7677
+I^2 (total heterogeneity / total variability):   67.79%
+H^2 (total variability / sampling variability):  3.10
+
+Tests for Heterogeneity:
+Wld(df = 13) = 25.0979, p-val = 0.0224
+LRT(df = 13) = 42.2324, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.3766  0.2884  4.7735  <.0001  0.8114  1.9418  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7984 0.6924 0.8746 0.4426 0.9518 
+

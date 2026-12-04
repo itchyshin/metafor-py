@@ -1,0 +1,422 @@
+{
+ "coef.permutest.rma.uni": [
+  [
+   "coef(sav)",
+   0,
+   "pandas"
+  ]
+ ],
+ "coef.rma": [
+  [
+   "coef(res)",
+   0,
+   "format"
+  ]
+ ],
+ "contrmat": [
+  [
+   "dat",
+   0,
+   "format"
+  ],
+  [
+   "dat",
+   1,
+   "format"
+  ]
+ ],
+ "conv.2x2": [
+  [
+   "dat",
+   1,
+   "pandas"
+  ],
+  [
+   "dat",
+   2,
+   "pandas"
+  ],
+  [
+   "conv_2x2(ri=0.54, ni=400, n1i=200, n2i=248)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(ri=0.54, ni=400, n1i=200, n2i=200)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(ri=0.54, ni=400, n1i=200, n2i=50)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(x2i=-chisq, ni=200, n1i=100, n2i=100)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(x2i=chisq, ni=200, n1i=100, n2i=100)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40)",
+   1,
+   "pandas"
+  ],
+  [
+   "conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40, correct=False)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40)",
+   2,
+   "pandas"
+  ],
+  [
+   "conv_2x2(ori=dor, n1i=pos, n2i=cases, ni=n)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(sens=sens, spec=spec, ppv=ppv, ni=n)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(sens=sens, spec=spec, npv=npv, ni=n)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(sens=sens, ppv=ppv, npv=npv, ni=n)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(spec=spec, ppv=ppv, npv=npv, ni=n)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_2x2(ori=dor, n1i=pos, n2i=cases, ni=n)",
+   1,
+   "pandas"
+  ],
+  [
+   "conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n)",
+   1,
+   "pandas"
+  ]
+ ],
+ "conv.delta": [
+  [
+   "conv_delta(dat[\"yi\"], dat[\"vi\"], transf=transf_logit)",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_delta(\"yi\", \"vi\", data=dat, transf=transf_logit, var_names=(\"yi.t\", \"vi.t\"))",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_delta(\"yi\", \"vi\", data=dat, transf=transf_logit, replace=\"all\")",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_delta(\"yi\", \"vi\", data=dat, transf=transf_dtolnor_norm, replace=\"all\")",
+   0,
+   "pandas"
+  ],
+  [
+   "conv_delta(\"yi\", \"vi\", data=dat, transf=transf_dtorpb, n1i=\"n1i\", n2i=\"n2i\", replace=\"all\")",
+   0,
+   "pandas"
+  ],
+  [
+   "dat",
+   4,
+   "pandas"
+  ],
+  [
+   "dat",
+   5,
+   "pandas"
+  ],
+  [
+   "dat",
+   7,
+   "pandas"
+  ],
+  [
+   "dat",
+   8,
+   "pandas"
+  ],
+  [
+   "dat",
+   12,
+   "pandas"
+  ],
+  [
+   "dat",
+   14,
+   "pandas"
+  ],
+  [
+   "dat",
+   15,
+   "pandas"
+  ],
+  [
+   "dat",
+   16,
+   "pandas"
+  ]
+ ],
+ "conv.fivenum": [
+  [
+   "dat",
+   1,
+   "pandas"
+  ],
+  [
+   "conv_fivenum(min=\"min\", q1=\"q1\", median=\"median\", q3=\"q3\", max=\"max\", n=\"n\", data=dat)",
+   0,
+   "pandas"
+  ],
+  [
+   "dat",
+   5,
+   "pandas"
+  ],
+  [
+   "dat",
+   6,
+   "pandas"
+  ]
+ ],
+ "conv.wald": [
+  [
+   "dat",
+   1,
+   "pandas"
+  ],
+  [
+   "dat2",
+   2,
+   "pandas"
+  ]
+ ],
+ "dfround": [
+  [
+   "tab",
+   0,
+   "pandas"
+  ],
+  [
+   "dfround(tab, digits=[2, 3, 2, 3, 2, 2])",
+   0,
+   "pandas"
+  ]
+ ],
+ "methods.anova.rma": [
+  [
+   "as_data_frame(sav)",
+   0,
+   "format"
+  ],
+  [
+   "as_data_frame(sav)",
+   1,
+   "format"
+  ],
+  [
+   "as_data_frame(sav)",
+   2,
+   "format"
+  ]
+ ],
+ "permutest": [
+  [
+   "permutest(res, rng=rng)",
+   0,
+   "permutest"
+  ],
+  [
+   "permutest(res, exact=True)",
+   0,
+   "permutest"
+  ],
+  [
+   "permres",
+   0,
+   "permutest"
+  ],
+  [
+   "permutest(res, btt=\"alloc\", rng=rng)",
+   0,
+   "permutest"
+  ]
+ ],
+ "plot.permutest.rma.uni": [
+  [
+   "permres",
+   0,
+   "permutest"
+  ],
+  [
+   "permres",
+   1,
+   "permutest"
+  ]
+ ],
+ "rcalc": [
+  [
+   "dat",
+   0,
+   "format"
+  ],
+  [
+   "dat",
+   1,
+   "format"
+  ],
+  [
+   "dat",
+   2,
+   "format"
+  ],
+  [
+   "dat",
+   4,
+   "format"
+  ],
+  [
+   "dat",
+   5,
+   "format"
+  ]
+ ],
+ "rma.mv": [
+  [
+   "dl",
+   0,
+   "format"
+  ]
+ ],
+ "se": [
+  [
+   "coef(res)",
+   0,
+   "format"
+  ],
+  [
+   "se(res)",
+   0,
+   "format"
+  ]
+ ],
+ "simulate.rma": [
+  [
+   "newdat",
+   0,
+   "pandas"
+  ]
+ ],
+ "to.long": [
+  [
+   "dat_long",
+   0,
+   "format"
+  ],
+  [
+   "dat",
+   0,
+   "format"
+  ],
+  [
+   "dat_long",
+   1,
+   "format"
+  ],
+  [
+   "dat_long",
+   2,
+   "format"
+  ],
+  [
+   "dat_long",
+   3,
+   "format"
+  ],
+  [
+   "dat_long",
+   4,
+   "format"
+  ]
+ ],
+ "to.wide": [
+  [
+   "dat",
+   1,
+   "format"
+  ],
+  [
+   "dat",
+   3,
+   "format"
+  ]
+ ],
+ "anova.rma": [
+  [
+   "anova(res3, btt=[[2], [3], [4, 5]])",
+   0,
+   "list_anova"
+  ],
+  [
+   "anova(res3, btt=[[2], [3], [4, 5]], adjust=\"bonf\")",
+   0,
+   "list_anova"
+  ]
+ ],
+ "influence.rma.mv": [
+  [
+   "x",
+   0,
+   "values"
+  ],
+  [
+   "x",
+   1,
+   "values"
+  ]
+ ],
+ "methods.vif.rma": [
+  [
+   "as_data_frame_vif(sav)",
+   0,
+   "format"
+  ],
+  [
+   "as_data_frame_vif(sav)",
+   1,
+   "format"
+  ]
+ ]
+}

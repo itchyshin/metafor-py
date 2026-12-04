@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE.parent / "src"))
 sys.path.insert(0, str(HERE))
 import metafor as mp  # noqa: E402
 
-ROOT = HERE / "_build" / "html"
+ROOT = Path(__import__("os").environ.get("SITE_HTML", str(HERE / "_build" / "html")))   # SITE_HTML: check a build in another folder
 
 
 class P(HTMLParser):
@@ -82,13 +82,13 @@ for n in names:
     if f'href="{stem[n]}.html"' not in idx:
         noidx.append(n)
     t = pg.read_text(encoding="utf-8")
-    if "NOT VERIFIED against R" not in t and not _re0.search(r"<strong>(Measured\.|Measured with gaps\.|Recorded as matching R \(details below\)\.)</strong>", t):
+    if "NOT VERIFIED against R" not in t and not _re0.search(r"<strong>(Measured\.|Matches R, tolerance not recorded\.|Partly matches R\.|Checked against R \(translation test, \d+ of \d+\)\.)</strong>", t):
         nolabel.append(n)
-    if "Compared with Julia" not in t:
+    if "Compared with Julia" in t or '<div class="same-elsewhere">' not in t:   # each function page links R and the Julia version in one box, and shows no Julia comparison
         nocross.append(n)
 
-import re as _re, json as _json
-NAV_WANT = ["Home", "Getting started", "Examples", "Reference", "Verification", "Compared with R", "Base functions", "Plots", "Limitations", "News"]
+import re as _re, json as _json, inspect as _insp0
+NAV_WANT = ["Getting started", "Reference", "Analysis examples", "Plots", "Function map", "Tips", "Tips and notes", "Recipes", "Datasets", "Help", "FAQ", "Features", "Compared with R", "How closely we match R", "Verification", "Limitations", "News", "Updates", "Credits and links"]
 badnav, nogpl = [], []
 for f in pages:
     t = f.read_text(encoding="utf-8")
@@ -96,39 +96,73 @@ for f in pages:
     got = _re.findall(r">([^<]+)</a>", m.group(1)) if m else []
     if got != NAV_WANT:
         badnav.append(str(f.relative_to(ROOT)))
-    if f.name != "search.html" and not ("GPL-2.0-or-later" in t and "Wolfgang Viechtbauer" in t):
+    if f.name != "search.html" and not ("GPL-2.0-only" in t and "Wolfgang Viechtbauer" in t):
         nogpl.append(str(f.relative_to(ROOT)))
+    if "Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only." not in _re.sub(r"\s+", " ", t):
+        nogpl.append(str(f.relative_to(ROOT)) + " (copyright footer)")
 PK = _json.loads((HERE / "shared" / "pkgdown-0031b3e.json").read_text())
 want_h2 = [s["title"] for s in PK["sections"]] + ["Python-side types and helpers"]
+import gen  # noqa: E402
+want_h2 = [w for w in want_h2 if any(gen.section_of(n) == w and not _insp0.isclass(getattr(mp, n)) for n in names)]   # a section with no Python name is not shown
 ids = [_re.sub(r"[^a-z0-9]+", "-", w.lower()) for w in want_h2]
 badsec = [i for i in ids if f'id="{i}"' not in idx]
-print(f"navbar order wrong on {len(badnav)} pages; pages without GPL notice and credit: {len(nogpl)}; reference sections missing: {badsec}; pages without cross-port block: {len(nocross)}")
+print(f"navbar order wrong on {len(badnav)} pages; pages without GPL notice and credit: {len(nogpl)}; reference sections missing: {badsec}; function pages without the 'Same function elsewhere' box (or still with a Julia section): {len(nocross)}")
 for x in badnav[:5]:
     print("  NAV", x)
 
 # ---- examples: every page exists, is linked from the Examples index, and every claimed match is backed by a number in the spec
 import html as _html
+import gen  # noqa: E402  (records, the status policy and the example specs as the site uses them; importing it writes nothing)
 EXD = HERE / "examples"
-specs = {f.stem: _json.loads(f.read_text()) for f in sorted(EXD.glob("*.json"))}
-exidx_f = ROOT / "examples" / "index.html"
+# the specs as shown on the site: gen.py may only make an example label more cautious (EX_NV_ADD), never stronger
+specs = {i: gen.EXAMPLES[i] for i in sorted(gen.EXAMPLES)}
+for _sid in sorted(f.stem for f in EXD.glob("*.json")):
+    _raw = _json.loads((EXD / f"{_sid}.json").read_text())
+    if _sid not in specs:
+        print(f"  EXAMPLE {_sid}: spec not used by the site")
+    elif _raw["status"] == "partly measured" and specs[_sid]["status"] == "measured":
+        print(f"  EXAMPLE {_sid}: the site shows a stronger label than the spec")
+exidx_f = ROOT / "r-check" / "examples" / "index.html"      # the evidence index; the lesson index is examples/index.html
 exidx = exidx_f.read_text(encoding="utf-8") if exidx_f.exists() else ""
 ex_problems = []
 if not specs:
     ex_problems.append("no example specs")
 for sid, sp in specs.items():
-    pg = ROOT / "examples" / f"{sid}.html"
+    pg = ROOT / "r-check" / "examples" / f"{sid}.html"     # the evidence page keeps the R code, the R output and the comparison tables
     if not pg.exists():
-        ex_problems.append(f"{sid}: page missing")
+        ex_problems.append(f"{sid}: evidence page missing")
         continue
     if f'href="{sid}.html"' not in exidx:
-        ex_problems.append(f"{sid}: not linked from examples/index.html")
+        ex_problems.append(f"{sid}: not linked from r-check/examples/index.html")
+    # the lesson at the original address: Python only, linked both ways, listed on the lessons index
+    _lp = ROOT / "examples" / f"{sid}.html"
+    if not _lp.exists():
+        ex_problems.append(f"{sid}: lesson page missing")
+    else:
+        _lt = _lp.read_text(encoding="utf-8")
+        _lidx = (ROOT / "examples" / "index.html").read_text(encoding="utf-8")
+        if f'href="{sid}.html"' not in _lidx:
+            ex_problems.append(f"{sid}: lesson not linked from examples/index.html")
+        if f'href="../r-check/examples/{sid}.html' not in _lt:
+            ex_problems.append(f"{sid}: lesson does not link to its evidence page")
+        if f'href="../../examples/{sid}.html' not in pg.read_text(encoding="utf-8"):
+            ex_problems.append(f"{sid}: evidence page does not link back to the lesson")
+        if 'class="tabs"' in _lt or "tabpanel" in _lt or 'class="language-r' in _lt or "highlight-r" in _lt:
+            ex_problems.append(f"{sid}: lesson shows language tabs or R code")
+        _ltxt = " ".join(_html.unescape(_re.sub(r"<[^>]+>", "", _lt)).split())
+        _lcode = (HERE / "outputs" / f"examples-{sid}.py").read_text(encoding="utf-8")   # the lesson reads the data by name (load_dataset); the output must equal the spec's
+        for key, want in (("python_code", _lcode), ("python_output", sp["python_output"])):
+            if " ".join(want.split()) not in _ltxt:
+                ex_problems.append(f"{sid}: lesson does not show {key} verbatim")
+        if "<th>R</th>" in _lt or "Python minus R" in _lt:
+            ex_problems.append(f"{sid}: lesson shows an R column")
     t = pg.read_text(encoding="utf-8")
-    want_badge = ">measured</span>" if sp["status"] == "measured" else ">partly measured</span>"
+    want_badge = ">example: fully compared</span>" if sp["status"] == "measured" else ">example: partly compared</span>"
     if want_badge not in t:
         ex_problems.append(f"{sid}: status badge '{want_badge}' missing")
-    if sp["status"] != "measured" and ">measured</span>" in t:
+    if sp["status"] != "measured" and ">example: fully compared</span>" in t:
         ex_problems.append(f"{sid}: page says measured but spec status is {sp['status']!r}")
-    if f">{'measured' if sp['status'] == 'measured' else 'partly measured'}</span>" not in exidx.split(f'href="{sid}.html"')[-1][:600]:
+    if f">{'example: fully compared' if sp['status'] == 'measured' else 'example: partly compared'}</span>" not in exidx.split(f'href="{sid}.html"')[-1].split("</tr>")[0]:
         ex_problems.append(f"{sid}: Examples index badge does not match spec status")
     if sp["status"] == "measured":
         if any("5.0-1" in str(r_.get("r_provenance", "")) for r_ in sp["comparison"]):
@@ -142,15 +176,17 @@ for sid, sp in specs.items():
         ex_problems.append(f"{sid}: blanket R 5.3-4 sentence still present")
     if "R metafor 5.3-4 reference output</h2>" in t and not all(str(r_["r_provenance"]).startswith("5.3-4") for r_ in sp["comparison"]):
         ex_problems.append(f"{sid}: heading claims 5.3-4 reference output but some rows are not 5.3-4")
-    _pre = _re.findall(r'<pre class="code">(.*?)</pre>', t, _re.S)
-    if len(_pre) < 2 or _html.unescape(_pre[1]) != sp["python_code"]:
+    _pre = _re.findall(r'<div class="tabpanel p-(?:py|r)"><pre><code>(.*?)</code></pre></div>', t, _re.S)   # one tab pair: Python first, R second
+    if len(_pre) < 2 or _html.unescape(_pre[0]) != sp["python_code"] or _html.unescape(_pre[1]) != sp["r_code"]:
         ex_problems.append(f"{sid}: Python code block differs from the spec")
-    for key in ("r_code", "python_code", "r_output", "python_output", "julia_output"):
+    for key in ("r_code", "python_code", "python_output"):    # the R console output is not repeated: the compared numbers are the evidence
         if _html.escape(sp[key], quote=True) not in t:
             ex_problems.append(f"{sid}: {key} not shown verbatim")
+    if sp.get("julia_output") and sp["julia_output"] not in (sp["python_output"] + sp["r_output"]) and _html.escape(sp["julia_output"], quote=True) in t:
+        ex_problems.append(f"{sid}: the Julia output is shown (this site shows Python and R)")
     if "data_access" in sp and _html.escape(sp["data_access"], quote=True) not in t:
         ex_problems.append(f"{sid}: data_access note missing")
-    if not ("GPL-2.0-or-later" in t and "Wolfgang Viechtbauer" in t):
+    if not ("GPL-2.0-only" in t and "Wolfgang Viechtbauer" in t):
         ex_problems.append(f"{sid}: GPL notice or credit missing")
     for nvtxt in sp["not_verified"]:
         if _html.escape(nvtxt, quote=True) not in t and nvtxt not in _html.unescape(_re.sub(r"</?code>", "", t)):
@@ -206,10 +242,12 @@ for x in jargon_pages[:10]:
     print("  JARGON", x)
 # ---- wording: no internal work-stream jargon anywhere in page text (all pages; quotes included, scripts and styles excluded)
 _strip_all = _re.compile(r"<script\b.*?</script>|<style\b.*?</style>|<[^>]+>", _re.S)
-JARGON_ALL = _re.compile(r"\b[WS][1-6]\b|MORNING|W\d-REPORT|PROVENANCE-|\blanes?\b|\bthe lead\b|planning/|\bm2/|development streams?")
+JARGON_ALL = _re.compile(r"\bW(?:1[0-6]|[1-9])\b|[A-Za-z0-9_]+-REPORT\.md|\b(?:FINDINGS|CHECKED|SPEC)\.md\b|batch2-plots|\bS[1-6]\b(?! (?:methods?|classes|class|generics?))|MORNING|W\d-REPORT|PROVENANCE-|\blanes?\b|\bthe lead\b|planning/|\bm2/|development streams?|\bledgers?\b|\bsecond[- ]person\b|\bproject team\b|\bPY(?:FIX|GAP)\d|\bJL(?:FIX|GAP)\d|POSSIBLE-R-ISSUES|LEDGER-(?:python|julia)")
 jargon_all = []
 for f in pages:
-    m_ = JARGON_ALL.search(_html.unescape(_strip_all.sub(" ", f.read_text(encoding="utf-8"))))
+    # verbatim code blocks (the translated example scripts, kept with every comment as in the repository) are not page prose
+    _h0 = _re.sub(r'<div class="rd-verbatim[^"]*">.*?</pre></div>\s*</div>', " ", f.read_text(encoding="utf-8"), flags=_re.S)
+    m_ = JARGON_ALL.search(_html.unescape(_strip_all.sub(" ", _h0)))
     if m_:
         jargon_all.append(f"{f.relative_to(ROOT)}: {m_.group(0)}")
 print(f"pages with internal work-stream jargon in page text: {len(jargon_all)}")
@@ -229,24 +267,48 @@ gs = (ROOT / "getting-started.html").read_text(encoding="utf-8")
 ri = (ROOT / "reference" / "index.html").read_text(encoding="utf-8")
 import_problems = []
 for nm_, tx in (("getting-started", gs), ("reference/index", ri)):
-    if "import metafor" not in tx or "using Metafor" not in tx:
+    if "import metafor" not in tx:
         import_problems.append(nm_)
 for n in names:
     tx = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
-    if "import metafor" not in tx or "using Metafor" not in tx:
+    if "import metafor" not in tx:
         import_problems.append(f"reference/{n}")
-print(f"pages missing 'import metafor' / 'using Metafor': {len(import_problems)}")
+print(f"pages missing 'import metafor': {len(import_problems)}")
+# stricter, case-sensitive pass over the whole page including code blocks: lower-case or capitalised 'port' as a word
+# (PORT, the optimizer name, is upper case and allowed)
+_wholeport = []
+for f in pages:
+    _raw = _html.unescape(_re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<[^>]+>", " ", f.read_text(encoding="utf-8"), flags=_re.S))
+    if _re.search(r"(?<![\w/.-])(?:port|Port)(?![\w/.-])", _raw):
+        _wholeport.append(str(f.relative_to(ROOT)))
+portpages = sorted(set(portpages) | set(_wholeport))
 print(f"pages with the word 'port' in page text: {len(portpages)}")
 for x in portpages[:10]:
     print("  PORT", x)
+# ---- lane-prefixed names anywhere in the built HTML, including code blocks, scripts and attributes: identifiers such as
+# a lane letter, digit and underscore prefix, module names such as W4Influence, root file names such as PROVENANCE-W4-bias or W4-EXPORTS-bias,
+# and lane names in prose ("wave 3", "lane W2", "W2-REPORT").  A local weight sum named W1 in shown math code is not matched
+# W1 alone is not a pattern; a bare W2 to W6 is.
+LANE_RX = _re.compile(r"(?<![A-Za-z0-9])_?[wW][1-6]_[A-Za-z0-9_]+|(?<![A-Za-z0-9])W[1-6][A-Z][a-z]\w*|"
+                      r"PROVENANCE-W[1-6]|(?<![A-Za-z0-9])W[1-6]-(?:EXPORTS|REPORT)|(?<![A-Za-z])(?:wave|lane|slice)\s+W?[1-6]\b|"
+                      r"\bW[1-6]\s+(?:lane|group|plots?\b)|planning/w[1-6]\b|(?<![A-Za-z0-9_])W[2-6](?![A-Za-z0-9_])")
+lane_hits = []
+for f in sorted(ROOT.rglob("*")):
+    if f.suffix not in (".html", ".js", ".json", ".txt", ".py", ".R", ".jl", ".md", ".csv", ".svg", ".xml"):
+        continue
+    m_ = LANE_RX.search(f.read_text(encoding="utf-8", errors="replace"))
+    if m_:
+        lane_hits.append(f"{f.relative_to(ROOT)}: {m_.group(0)}")
+print(f"files with lane-prefixed names (identifiers, modules, root file names, lane words) anywhere, code blocks included: {len(lane_hits)}")
+for x in lane_hits[:20]:
+    print("  LANE", x)
 import extra_pages  # noqa: E402
-import gen  # noqa: E402  (records and the status policy; importing it writes nothing)
 extra_pages.ENTRY_LABEL = gen.entry_label_for
 
 # ---- ONE status policy: the same function must carry the same label on every page ------------------------------------------
 label_problems = []
 SP_ = gen.SP
-LABELS_SHOWN = set(SP_.DISPLAY.values())
+LABELS_SHOWN = set(SP_.DISPLAY.values()) - {SP_.DISPLAY["tr"]}     # plus "Checked against R (translation test, N of M)": SP_.is_label
 ref_label, idx_label, ver_label = {}, {}, {}
 _vt = (ROOT / "verification.html").read_text(encoding="utf-8")
 for _m in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>', _vt, _re.S):
@@ -256,10 +318,12 @@ for _m in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>'
         label_problems.append(f"verification: group {_m.group(1)} badge {_b.group(1)!r} is not the label for its key {_m.group(2)!r}")
 for n in names:
     t = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
-    i0 = t.find("Measured against R")
-    hm = _re.search(r'<div class="(?:status-ok|notice|status-nv)"><p><strong>([^<]*)</strong>', t[i0:]) if i0 >= 0 else None
+    i0 = t.find('id="compared-with-r"')
+    hm = _re.search(r'<div class="(?:status-ok|notice|status-nv|status-tr|status-py)"><p><strong>([^<]*)</strong>', t[i0:]) if i0 >= 0 else None
     head = hm.group(1).rstrip(".") if hm else None
-    if head is not None and head not in LABELS_SHOWN:
+    if head is None:
+        label_problems.append(f"reference/{n}: no 'Compared with R' status block")
+    elif not SP_.is_label(head):
         label_problems.append(f"reference/{n}: headline {head!r} is not one of the shared labels")
     ref_label[n] = head
     im = _re.search(r'<tr><td><a href="' + _re.escape(stem[n]) + r'\.html"><code>' + _re.escape(n) + r'</code></a>(?:(?!</tr>).)*?<span class="badge [a-z]+"[^>]*>([^<]*)</span>', idx, _re.S)
@@ -288,6 +352,35 @@ for k in gen.REC:
         for n in names:
             if k in gen.ASSIGN[n][1] and SP_.NOT_RECONCILED not in (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8"):
                 label_problems.append(f"reference/{n}: group {k} has counts that disagree but the page lacks the 'Counts not reconciled' sentence")
+# every label shown for a function: Compared-with-R headings (each name's badge, or the one heading badge), Name-here badges and the Plots table
+for _m in _re.finditer(r'<article class="cmp" id="([^"]+)">(.*?)</article>', _cf, _re.S):
+    _h3 = _re.search(r"<h3>(.*?)</h3>", _m.group(2), _re.S).group(1)
+    _hb = _re.findall(r'<span class="badge [a-z]+">([^<]*)</span>(?: <span class="small">\(([^)]*)\)</span>)?', _h3)
+    _hb = [(l, n) for l, n in _hb if l != "not confirmed yet"]
+    _named = {}
+    for _l in _re.findall(r'href="reference/([^"]+)\.html"', _m.group(2)):
+        _n = next((x for x in names if stem[x] == _l), None)
+        if _n is not None:
+            _named[_n] = ref_label.get(_n)
+    if len(_hb) > 1:
+        for _l, _ns in _hb:
+            for _n in [x.strip() for x in _ns.split(",")]:
+                if _named.get(_n) != _l:
+                    label_problems.append(f"Compared with R entry {_m.group(1)}: heading shows {_l!r} for {_n}, its reference page says {_named.get(_n)!r}")
+    elif _hb and _hb[0][0] not in (SP_.DISPLAY["nv"], "Not applicable"):
+        for _n, _rl in _named.items():
+            if _rl != _hb[0][0]:
+                label_problems.append(f"Compared with R entry {_m.group(1)}: heading shows {_hb[0][0]!r}, the reference page of {_n} says {_rl!r}")
+    for _n, _l in _re.findall(r'<span class="badge [a-z]+" data-name="([^"]+)">([^<]*)</span>', _m.group(2)):
+        if ref_label.get(_n) != _l:
+            label_problems.append(f"Compared with R entry {_m.group(1)}: Name here shows {_l!r} for {_n}, its reference page says {ref_label.get(_n)!r}")
+    if _re.search(r"status in the heading is the weakest|status above can be weaker", _m.group(2)):
+        label_problems.append(f"Compared with R entry {_m.group(1)}: carries a 'status can be weaker' disclaimer")
+for _n, _l in _re.findall(r'<tr data-name="([^"]+)"><td>.*?</td><td><span class="badge [a-z]+"[^>]*>([^<]*)</span>', (ROOT / "plots.html").read_text(encoding="utf-8")):
+    if ref_label.get(_n) != _l:
+        label_problems.append(f"plots: {_n} shows {_l!r}, its reference page says {ref_label.get(_n)!r}")
+if len(_re.findall(r'<tr data-name="', (ROOT / "plots.html").read_text(encoding="utf-8"))) != len(gen.PLOT_NAMES):
+    label_problems.append("plots: not every plot function has a Status cell")
 print(f"status-policy problems (same function, different label on different pages): {len(label_problems)}")
 for x in label_problems[:30]:
     print("  LABEL", x)
@@ -303,26 +396,27 @@ for pg in ("limitations.html", "verification.html", "compared-with-r.html", "bas
         if _re.search(pat, tx):
             claim_problems.append(f"{pg}: {what}")
 _vtxt = _html.unescape(_strip_all.sub(" ", _vt))
-_pm = _re.search(r"Pairs: (\d+); DIFFER: (\d+); SAME: (\d+) \((\d+) of these.*?NOT COMPARABLE: (\d+)", _vtxt)
-_flags = _re.findall(r"<td><strong>(DIFFER|SAME NUMBERS \(groups differ\)|SAME|NOT COMPARABLE)</strong>", _vt)
+_tw = (ROOT / "three-way.html").read_text(encoding="utf-8")      # the evidence-group pairs moved to the three-way page
+_pm = _re.search(r"Pairs: (\d+); DIFFER: (\d+); SAME: (\d+) \((\d+) of these.*?NOT COMPARABLE: (\d+).*?TYPE VS FUNCTIONS: (\d+)", _html.unescape(_strip_all.sub(" ", _tw)))
+_flags = _re.findall(r"<td><strong>(DIFFER|SAME NUMBERS \(groups differ\)|SAME|NOT COMPARABLE|TYPE VS FUNCTIONS)</strong>", _tw)
 if not _pm:
-    claim_problems.append("verification: Julia pair summary sentence not found")
+    claim_problems.append("three-way: Julia pair summary sentence not found")
 else:
-    got = (len(_flags), _flags.count("DIFFER"), _flags.count("SAME") + _flags.count("SAME NUMBERS (groups differ)"), _flags.count("SAME NUMBERS (groups differ)"), _flags.count("NOT COMPARABLE"))
+    got = (len(_flags), _flags.count("DIFFER"), _flags.count("SAME") + _flags.count("SAME NUMBERS (groups differ)"), _flags.count("SAME NUMBERS (groups differ)"), _flags.count("NOT COMPARABLE"), _flags.count("TYPE VS FUNCTIONS"))
     if tuple(int(x) for x in _pm.groups()) != got:
-        claim_problems.append(f"verification: Julia pair summary {_pm.groups()} does not match the table {got}")
-_nv_idx = sum(1 for n in names if idx_label.get(n) == SP_.DISPLAY["nv"])
+        claim_problems.append(f"three-way: Julia pair summary {_pm.groups()} does not match the table {got}")
+_nv_idx = sum(1 for n in names if SP_.key_of_display(idx_label.get(n)) in ("nv", "tr"))
 _hm = _re.search(r"Against R: (\d+) of the (\d+) names", _html.unescape(_strip_all.sub(" ", (ROOT / "index.html").read_text(encoding="utf-8"))))
 if not _hm or (int(_hm.group(1)), int(_hm.group(2))) != (len(names) - _nv_idx, len(names)):
     claim_problems.append(f"index: 'Against R' count {_hm.groups() if _hm else None} does not match the Reference index ({len(names) - _nv_idx} of {len(names)})")
 for sid, sp in specs.items():
-    pgt = (ROOT / "examples" / f"{sid}.html").read_text(encoding="utf-8")
+    pgt = (ROOT / "r-check" / "examples" / f"{sid}.html").read_text(encoding="utf-8")
     _rows = len(_re.findall(r"<tr><td><code>", pgt))
     _cm = _re.search(r"(\d+) compared quantities|(\d+) rows, (\d+) numeric comparisons", pgt)
     if _cm and int(_cm.group(1) or _cm.group(2)) != _rows:
         claim_problems.append(f"example {sid}: header says {_cm.group(0)!r} but the table has {_rows} rows")
     if sp["status"] != "measured":
-        if "Why partly measured" not in pgt:
+        if "Why partly compared" not in pgt:
             claim_problems.append(f"example {sid}: partly measured but the page gives no reasons")
     _flat = " ".join(_html.unescape(_strip_all.sub(" ", pgt)).split())
     if "r_live" not in sp or " ".join(sp["r_live"].split()) not in _flat:
@@ -342,13 +436,619 @@ for _m in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="measured">(.*?)</tr>'
 for pg in ("limitations.html", "plots.html", "index.html", "compared-with-r.html"):
     if _re.search(r"Every status is copied|are copied from the project", _html.unescape(_strip_all.sub(" ", (ROOT / pg).read_text(encoding="utf-8")))):
         claim_problems.append(f"{pg}: says statuses or counts are 'copied', but the labels are derived by the site rule")
+# ---- the one status rule, recomputed here from the structured records WITHOUT calling status_policy.policy() ----------------------
+class _KD(dict):
+    def get(self, k, d=None):
+        return SP_.key_of_display(k) or d
+_KEY_OF_DISPLAY = _KD()
+def _rule(st):
+    # Measured: tolerance, cases, passes == cases, no gaps.  Matches R, tolerance not recorded: the same without a tolerance.
+    # Partly matches R: anything else that has a record (a failure, a gap, a missing count, more passes than cases, reports that disagree).
+    allm = st["cases"] is not None and st["passes"] is not None and st["passes"] == st["cases"] and not st.get("unrec") and not st["gaps"]
+    return "partly" if not allm else ("matches" if st["tol"] is None else "measured")
+_rows = {m_.group(1): (m_.group(2), m_.group(3)) for m_ in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>', _vt, _re.S)}
+for k, st in gen.STRUCT.items():
+    want = _rule(st)
+    if gen.REC_STATUS[k][0] != want:
+        claim_problems.append(f"rule: group {k} has own status {gen.REC_STATUS[k][0]!r}, the stated rule gives {want!r}")
+    if k not in _rows:
+        claim_problems.append(f"rule: group {k} has no Verification row")
+        continue
+    lab, body = _rows[k]
+    if SP_.ORDER[lab] > SP_.ORDER[want]:
+        claim_problems.append(f"rule: Verification row {k} says {lab!r}, stronger than the rule gives ({want!r})")
+    if lab != gen.final_labels()["key"][k]:
+        claim_problems.append(f"rule: Verification row {k} says {lab!r}, the weakest-member label is {gen.final_labels()['key'][k]!r}")
+    _tl = _re.search(r'<span class="small tol">Tolerance: ([^<]*)</span>', body)
+    if not _tl:
+        claim_problems.append(f"rule: Verification row {k} has no Tolerance line")
+        continue
+    _tline = _html.unescape(_tl.group(1))
+    if ("no tolerance is recorded" in body or _tline == "none recorded") and lab == "measured":
+        claim_problems.append(f"rule: Verification row {k} records no tolerance but is labelled {lab!r}")
+    if lab == "partly" and not _re.search(r"[Mm]atched: \d+ of \d+ recorded R cases|number of R cases is not stated|" + SP_.NOT_RECONCILED, body):
+        claim_problems.append(f"rule: Verification row {k} is {SP_.DISPLAY['partly']!r} but does not say how many of how many matched")
+    if st["tol"] is None and not st.get("tol_part") and _tline != "none recorded" and not any(k in f[4] for f in gen.TOL_FAMILIES):
+        claim_problems.append(f"rule: Verification row {k} shows a tolerance ({_tline!r}) the record does not give")
+# every tolerance the paragraph lists is shown on the row(s) it belongs to, and no such row says 'no tolerance is recorded' without qualification
+for _n, _t, _e, _m, _keys in gen.TOL_FAMILIES:
+    for k in _keys:
+        _tl = _re.search(r'<span class="small tol">Tolerance: ([^<]*)</span>', _rows.get(k, ("", ""))[1])
+        if not _tl or _t not in _html.unescape(_tl.group(1)):
+            claim_problems.append(f"tolerance paragraph lists {_n!r} ({_t!r}) but row {k} does not show it")
+        if "no tolerance is recorded" in _rows.get(k, ("", ""))[1] and "for the whole group" not in _rows.get(k, ("", ""))[1]:
+            claim_problems.append(f"row {k} says 'no tolerance is recorded' although the tolerance paragraph lists {_n!r}")
+for pg in ("verification.html", "compared-with-r.html"):
+    if " ".join(SP_.RULE.split()) not in " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / pg).read_text(encoding="utf-8"))).split()):
+        claim_problems.append(f"{pg}: the stated status rule (status_policy.RULE) is not printed")
+# an entry that covers several exported names is never stronger than the weakest of their reference pages (NOT VERIFIED included)
+for _m in _re.finditer(r'<article class="cmp" id="([^"]+)">(.*?)</article>', _cf, _re.S):
+    _lab = _re.search(r'<h3>.*?<span class="badge [a-z]+">([^<]*)</span>', _m.group(2), _re.S)
+    _lk = _KEY_OF_DISPLAY.get(_lab.group(1)) if _lab else None
+    if _lk is None:
+        continue
+    for _l in _re.findall(r'href="reference/([^"]+)\.html"', _m.group(2)):
+        _n = next((x for x in names if stem[x] == _l), None)
+        _rk = _KEY_OF_DISPLAY.get(ref_label.get(_n)) if _n else None
+        if _rk is not None and SP_.ORDER[_lk] > SP_.ORDER[_rk]:
+            claim_problems.append(f"Compared with R entry {_m.group(1)} says {_lab.group(1)!r}, stronger than the reference page of {_n} ({ref_label.get(_n)!r})")
+# the fit-statistic siblings tell one story
+_story = " ".join(extra_pages.FIT_STORY.split())
+for _n in ("fitstats", "logLik", "deviance", "AIC", "BIC", "nobs", "df_residual", "fitted"):
+    if _story not in " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8"))).split()):
+        claim_problems.append(f"reference/{_n}: the shared fit-statistics account is missing")
+if _story not in " ".join(_vtxt.split()):
+    claim_problems.append("verification: the shared fit-statistics account is missing")
+# page-wide arithmetic and wording rules
+for f in pages:
+    _t = " ".join(_html.unescape(_strip_all.sub(" ", f.read_text(encoding="utf-8"))).split())
+    _rel = str(f.relative_to(ROOT))
+    for _mm in _re.finditer(r"(\d+) match, (\d+) unmatched, (\d+) R errors", _t):
+        _sum = sum(int(x) for x in _mm.groups())
+        if f"= {_sum}, which is" not in _t:
+            claim_problems.append(f"{_rel}: Julia parts {_mm.group(0)!r} add up to {_sum}, but the page does not state the remainder")
+    if _re.search(r"\b4 not implemented\b", _t) and "counts R cases" not in _t and "counts these 4 R cases" not in _t:
+        claim_problems.append(f"{_rel}: '4 not implemented' without saying it counts R cases, not optimisers")
+    if _re.search(r"\b\d+ of 89\b|\b89 (?:checks|gates)\b|gate scripts", _t):
+        claim_problems.append(f"{_rel}: release-checklist count that nothing shipped can verify")
+    if _rel != "news.html" and _re.search(r"[Ss]tatus(?:es)? (?:is|are) copied|[Ee]very status is copied", _t):
+        claim_problems.append(f"{_rel}: says statuses are copied; they are derived by the stated rule")
+_pl = (ROOT / "plots.html").read_text(encoding="utf-8")
+if _re.search(r"(?:table|list) below", _html.unescape(_strip_all.sub(" ", _pl))) or 'href="verification.html' not in _pl:
+    claim_problems.append("plots.html: gaps must be cited on the Verification page (with a link), not 'below'")
+_it = " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / "index.html").read_text(encoding="utf-8"))).split())
+_cm3 = _re.search(r"(\d+) exported names: (\d+) functions, (\d+) constants and (\d+) types", _it)
+if not _cm3 or tuple(int(x) for x in _cm3.groups()) != (len(names), _fn, len(names) - _fn - _cls, _cls):
+    claim_problems.append(f"index: typed name counts {_cm3.groups() if _cm3 else None} do not match the package")
+for _mm in _re.finditer(r"\b(\d+) functions\b", _it):
+    if int(_mm.group(1)) not in (_fn,):
+        claim_problems.append(f"index: '{_mm.group(0)}' but the package has {_fn} functions")
+_bf = " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / "base-functions.html").read_text(encoding="utf-8"))).split())
+if "_simplex" in _bf and "R's Nelder-Mead option for selection models is a different thing" not in _bf:
+    claim_problems.append("base-functions: the optim Nelder-Mead row does not say it differs from the selection-model optimiser")
+# round-2 audit rules: no label that claims a match where the record does not establish one; no stray or repeated reason text
+_allt = {str(f.relative_to(ROOT)): " ".join(_html.unescape(_strip_all.sub(" ", f.read_text(encoding="utf-8"))).split()) for f in pages}
+for _rel, _t in _allt.items():
+    if _re.search(r"Recorded as matching R", _t):
+        claim_problems.append(f"{_rel}: old label 'Recorded as matching R' (the record does not establish a match)")
+    if _re.search(r'<span class="small">\s*; also\b', (ROOT / _rel).read_text(encoding="utf-8")):
+        claim_problems.append(f"{_rel}: a reason line starts with a stray '; also'")
+    if "itemised the Julia suite" in _t:
+        claim_problems.append(f"{_rel}: broken grammar 'itemised the Julia suite'")
+    for _mm in _re.finditer(r"Why the label is not plain Measured: ([^.]*(?:\.\d[^.]*)*)\.", _t):
+        _rs = [x.strip() for x in _mm.group(1).split(";")]
+        if len(_rs) != len(set(_rs)):
+            claim_problems.append(f"{_rel}: a reason is repeated in 'Why the label is not plain Measured'")
+for _rel in [r for r in _allt if r.startswith("reference/")]:
+    _t = _allt[_rel]
+    if "Numbers: NOT COMPARABLE" in _t and "DIFFER means" in _t and "Numbers: DIFFER" not in _t:
+        claim_problems.append(f"{_rel}: says NOT COMPARABLE and then explains DIFFER")
+for _rel in [r for r in _allt if r.startswith("reference/")]:
+    _h = (ROOT / _rel).read_text(encoding="utf-8")
+    _jb = _h.split("Compared with Julia", 1)[-1]
+    if "<th>Matched by metafor for Python</th>" in _jb:
+        claim_problems.append(f"{_rel}: the Compared-with-Julia table labels the Julia column 'Matched by metafor for Python'")
+_bf2 = _allt.get("base-functions.html", "")
+if 'na.last="keep" (an NA stays NA)' in _bf2 and "default is na.last=TRUE" not in _bf2:
+    claim_problems.append("base-functions: R's rank() default is na.last=TRUE, not 'keep'")
+_ex_idx = _allt.get("r-check/examples/index.html", "")
+for _sid, _sp in specs.items():
+    _call = _sp["r_functions"].split("; ")[0]
+    if _call.count("(") == _call.count(")") and _call not in _ex_idx:
+        claim_problems.append(f"examples index: the R call of {_sid} is not shown in full")
+    _pt = _allt.get(f"r-check/examples/{_sid}.html", "")
+    if _re.search(r"\b[a-z]+_[a-z0-9_]+\b", " ".join(_re.findall(r"<th>([^<]*)</th>", (ROOT / "r-check" / "examples" / f"{_sid}.html").read_text(encoding="utf-8")))):
+        claim_problems.append(f"example {_sid}: a table column header is a raw field name")
+    if "None recorded in the spec" in _pt or "list near the end of this page" in _pt:
+        claim_problems.append(f"example {_sid}: internal wording about the spec / the NOT VERIFIED list")
+if "15 significant digits of the reference values" in _allt.get("r-check/examples/escalc-smd-normand.html", ""):
+    claim_problems.append("example escalc-smd-normand: claims 15 significant digits, the table shows relative differences up to 2e-12")
+if "clearly harmful" in _allt.get("r-check/examples/rma-reml-confint-predict-bcg.html", ""):
+    claim_problems.append("example rma-reml: 'clearly harmful' overstates a prediction interval whose upper limit is RR 1.55")
+_pl2 = _allt.get("plots.html", "")
+if "Compared with R page records no tolerance" in _pl2:
+    claim_problems.append("plots: the Tolerance lines are on Verification, not Compared with R")
+_qq = _pl2.split("qqnorm", 1)[-1][:2000] if "qqnorm" in _pl2 else ""
+if "qqnorm" in _pl2 and "envelope" in _qq.split("Called with", 2)[1 if "Called with" in _qq else 0][:600] and "the default call fails" not in _pl2:
+    claim_problems.append("plots: qqnorm's default call fails but the page does not say so")
+for _n in ("hatvalues", "cumul"):
+    _t = _allt.get(f"reference/{stem[_n]}.html", "")
+    if "matched influence group (reports of 689" in _t:
+        claim_problems.append(f"reference/{_n}: attributes the 689 / 692 suite totals to rma.mv hatvalues")
+if "matched influence group (reports of 689" in _allt.get("limitations.html", ""):
+    claim_problems.append("limitations: attributes the 689 / 692 suite totals to rma.mv hatvalues")
 print(f"claim and count problems: {len(claim_problems)}")
 for x in claim_problems[:30]:
     print("  CLAIM", x)
+# ---- R help pages, checked against R's own Rd files (the pinned man/*.Rd), not against our translation in rd/*.json ----
+# Every topic page and every function page with a help topic shows exactly R's top-level sections, in the Rd file's order
+# (R's \section{...} blocks stay top-level, in R's position); sub-headings are R's \subsection titles, exactly; everything the
+# site adds (the status against R and Julia included) sits in the one "Notes for Python users" box.  Usage: one entry per
+# entry of R's \usage, each the live signature.  Arguments: one row per R argument, live defaults, no rows for names that are
+# not parameters, R-name cells only R's argument names, one wording for Python-only and passed-through-... arguments.  Value:
+# R's items in R's order and R's own paragraphs.  Author: R's own text.  No sentence about the Python version in R's prose.
+# Examples: every \dontrun block is shown (translated, marked "not run by default (as in R)"); a call of R's example missing
+# from the translation is named.
+import rdsrc  # noqa: E402
+rd_problems = []
+if not rdsrc.available():
+    rd_problems.append(f"pinned R help files not found at {rdsrc.MAN} (set METAFOR_RD_MAN)")
+_H2 = _re.compile(r'<section id="([a-z0-9-]+)">\s*<h2>')
+_ex_ok = _re.compile(r'class="rd-verbatim|examples-missing')
+_norm = lambda s: _re.sub(r"[^a-z0-9]", "", _html.unescape(_re.sub(r"<[^>]+>", "", s)).lower())  # noqa: E731
+_BAD_ARG_WORDS = _re.compile(r"Python: Python:|Native argument|Native-only|Only in Python|Python-specific|Argument not in|Arguments not in|Python and Julia only|"
+                             r"Python only argument|Python-only argument|Explicit argument of|Given through \*\*ddd|the other keyword arguments", _re.I)
+_PY_BOX = 'class="py-notes"'
+_STATUS_IDS = ["compared-with-r", "same-function-elsewhere"]     # the site's status sections: top level, after R's sections, on function pages
+_txt = lambda s: _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()  # noqa: E731
+_INTERNAL = _re.compile(r"\bW\d+Result\b|\bPlotData\b|\bW\d\b(?= (?:influence|one|version|pair))|(?<![\w.])(?:" + "|".join(sorted(gen._HIDDEN_IMPL)) + r")\b")
+
+
+def _is_s3(ln):
+    return ln.startswith("# S3 method for class ") or ln == "# Default S3 method"
+
+
+def _box_of(h):
+    return h.split(_PY_BOX, 1)[1].split('<section id="', 1)[0] if _PY_BOX in h else ""
+
+
+def _usage_ok(line):
+    """A Usage line is the live signature of an export, of a generic with one of its methods, or of a result object's method."""
+    if line in _LIVE_CALLS:
+        return True
+    m = _re.match(r"^(\w+)\.(\w+)(\(.*\))$", line)
+    return bool(m) and any(_insp.isclass(getattr(mp, c)) and callable(getattr(getattr(mp, c), m.group(2), None))
+                           and gen.method_sig(getattr(mp, c), m.group(2)) == m.group(3) for c in names)
+
+
+_LIVE_CALLS = {gen.live_call(n) for n in names if callable(getattr(mp, n)) and not _insp.isclass(getattr(mp, n))} | \
+    {gen.live_call(g, gen._impl(mod, fn)) for g, ents in gen.DISPATCH.items() for _mt, mod, fn, _w in ents}
+
+
+def _txt_pre(body):
+    """Lines of the code blocks in ``body``; a call that gen.wrap_sig broke over several lines (hanging indent, a line
+    break after an argument's comma, the closing parenthesis on its own line) is joined back into one line first."""
+    out = []
+    for m in _re.finditer(r"<pre>(.*?)</pre>", body, _re.S):
+        for ln in _html.unescape(_re.sub(r"<[^>]+>", "", m.group(1))).splitlines():
+            if out and (ln.startswith(" ") or ln.startswith(")")) and out[-1].count("(") > out[-1].count(")"):
+                out[-1] += ("" if out[-1].endswith("(") or ln.startswith(")") else " ") + ln.strip()
+            else:
+                out.append(ln)
+    return out
+
+
+def _sec_body(h, sid):
+    m = _re.search(r'<section id="' + _re.escape(sid) + r'">(.*?)(?=<section id="[a-z0-9-]+">\s*<h2>|</article>|<footer|$)', h, _re.S)
+    return m.group(1) if m else ""
+
+
+def _rd_page_checks(where, h, t, fn=None):
+    want = [rdsrc.section_id(k) for k in rdsrc.section_order(t)]
+    got = _H2.findall(h)
+    # a function with an example of its own (docs-port/own_examples.py) shows it under Examples also when R's help page has none
+    own_ex = fn is not None and gen.own_example(fn) is not None
+    extra_ex = ["examples"] if own_ex and "examples" not in want else []
+    want_page = want + extra_ex + (_STATUS_IDS if fn is not None else [])
+    if got != want_page:
+        rd_problems.append(f"{where}: sections {got} differ from R's Rd file {t}.Rd {want} plus the status sections {_STATUS_IDS if fn is not None else []}")
+    if gen.RD[t]["rd_sections"] != rdsrc.section_order(t):
+        rd_problems.append(f"{where}: rd/{t}.json section order is not the Rd file's")
+    for sid in want:
+        if not _re.sub(r"<[^>]+>|\s", "", _sec_body(h, sid).split("</h2>", 1)[-1]):
+            rd_problems.append(f"{where}: R's section {sid!r} is empty")
+    subs = {_re.sub(r"\s+", " ", x).replace("$", "") for k in rdsrc.section_order(t) for x in rdsrc.subsections(t, k)}
+    for k in rdsrc.section_order(t):
+        body = _sec_body(h, rdsrc.section_id(k))
+        if _re.search(r"<h[1-6][^>]*class=\"[^\"]*rd-method", body):
+            rd_problems.append(f"{where}: a method heading in R's section {k} (method tables belong in the Python box)")
+        if k not in ("arguments", "usage", "examples") and gen.PY_ADD.search(_txt(_re.sub(r"<pre\b.*?</pre>|<span class=\"small\">Python:.*?</span>|<p class=\"small py-credit\">.*?</p>", " ", body, flags=_re.S))):
+            rd_problems.append(f"{where}: R's section {k} speaks about the Python version "
+                               f"({gen.PY_ADD.search(_txt(_re.sub(r'<pre.*?</pre>|<span class=.small.>Python:.*?</span>|<p class=.small py-credit.>.*?</p>', ' ', body, flags=_re.S))).group(0)!r}); that belongs in the Python box")
+        if k == "arguments":
+            continue
+        for hd in _re.findall(r'<h[34] class="rd-sub">(.*?)</h[34]>', body, _re.S):
+            if _txt(hd).replace("$", "") not in subs:
+                rd_problems.append(f"{where}: heading {_txt(hd)!r} in {k} is not an R \\subsection of {t}.Rd (exactly)")
+    _box = _box_of(h)
+    if _re.search(r'id="compared-with-(?:r|julia)"', _box):
+        rd_problems.append(f"{where}: the status against R or Julia sits in the Python box (it is a top-level section after R's sections)")
+    if "author" not in want and gen.PY_CREDIT not in _html.unescape(_box):
+        rd_problems.append(f"{where}: the Python box does not say who made the Python version")
+    if "usage" in want:
+        _ul = [ln for ln in _txt_pre(_sec_body(h, "usage")) if ln.strip() and not _is_s3(ln)]
+        _ue = rdsrc.usage_entries(t)
+        if len(_ul) != len(_ue):
+            rd_problems.append(f"{where}: Usage has {len(_ul)} entries, R's \\usage in {t}.Rd has {len(_ue)}")
+        for ln in _ul:
+            if not ln.startswith(gen.USAGE_NA) and not _usage_ok(ln):
+                rd_problems.append(f"{where}: Usage line {ln[:70]!r} is not a live signature")
+                break
+        _s3 = [ln for ln in _txt_pre(_sec_body(h, "usage")) if _is_s3(ln)]
+        if _s3 != [gen.s3_label(c) for _r, _g, c, _a in _ue if c]:
+            rd_problems.append(f"{where}: Usage does not introduce R's S3 methods as R does")
+    if "value" in want:
+        _vb = _sec_body(h, "value")
+        _vi = [_html.unescape(x) for x in _re.findall(r"<tr><td><code>[^<]*</code></td><td><code>([^<]*)</code></td>", _vb)]
+        if _vi != rdsrc.value_items(t):
+            rd_problems.append(f"{where}: Value lists {_vi[:4]}... but R's \\value items of {t}.Rd are {rdsrc.value_items(t)[:4]}... (in order)")
+        if _re.search(r"<td><code>_+</code></td>", _vb):
+            rd_problems.append(f"{where}: a Value field reads '___'")
+        _vp = [_txt(x) for x in _re.findall(r"<p>(.*?)</p>", _vb, _re.S)]
+        _rp = [_txt(gen.rd_inline(x[1])) for x in rdsrc.value_parts(t) if x[0] == "text"]
+        if _vp != _rp:
+            rd_problems.append(f"{where}: the Value text is not R's own ({(_vp or [''])[0][:50]!r})")
+    if "author" in want:
+        _ab = _sec_body(h, "author")
+        if [_txt(x) for x in _re.findall(r"<p>(.*?)</p>", _ab, _re.S)] != [_txt(gen.rd_inline(x)) for x in rdsrc.author_text(t)]:
+            rd_problems.append(f"{where}: the Author section does not start with R's own text")
+        if 'class="small py-credit"' not in _ab or gen.PY_CREDIT not in _html.unescape(_ab):
+            rd_problems.append(f"{where}: the Author section does not carry the Python and Julia author line after R's text")
+    _pt = _html.unescape(_strip_all.sub(" ", _re.sub(r'<div class="same-elsewhere">.*?</div>', " ", h, flags=_re.S)))   # the Julia names in the link box may differ
+    if _INTERNAL.search(_pt):
+        rd_problems.append(f"{where}: an internal name in page text ({_INTERNAL.search(_pt).group(0)!r})")
+    if _re.search(r"draw=False|_harness|\\dontrun|helper functions", _html.unescape(_re.sub(r"<[^>]+>", " ", _box.split('class="py-notes-h">Examples', 1)[-1].split('class="py-notes-h', 1)[0] if 'py-notes-h">Examples' in _box else ""))):
+        rd_problems.append(f"{where}: the Examples note in the Python box describes the test run, not the shown code")
+    if h.count(_PY_BOX) > 1:
+        rd_problems.append(f"{where}: more than one 'Notes for Python users' box")
+    if _PY_BOX in h and "Notes for Python users" not in h:
+        rd_problems.append(f"{where}: the Python box is not labelled")
+    _ag = _sec_body(h, "arguments") if "arguments" in want else (h.split(_PY_BOX, 1)[-1] if _PY_BOX in h else "")
+    first = _ag.split('rd-method"', 1)[0]
+    rset = set(_html.unescape(x) for x in _re.findall(r'data-r="([^"]*)"', first))
+    _rargs = set(rdsrc.arg_names(t))
+    if rset - _rargs - {""}:
+        rd_problems.append(f"{where}: R-name cells {sorted(rset - _rargs - {''})} are not arguments in {t}.Rd")
+    for a in rdsrc.arg_names(t):
+        if a not in rset:
+            rd_problems.append(f"{where}: R argument {a!r} of {t}.Rd has no row")
+    if _BAD_ARG_WORDS.search(_html.unescape(_re.sub(r"<[^>]+>", " ", _ag))):
+        rd_problems.append(f"{where}: an argument label outside the one wording ({_BAD_ARG_WORDS.search(_html.unescape(_re.sub(r'<[^>]+>', ' ', _ag))).group(0)!r})")
+    for cells in _re.findall(r"<tr data-args=\"[^\"]*\" data-r=\"[^\"]*\"><td>.*?</td><td>.*?</td><td>(.*?)</td>", _ag, _re.S):
+        v = _html.unescape(_re.sub(r"<[^>]+>", "", cells)).strip()
+        if v in ("", "none", "(none)", "nothing", "None (required)", "(required)", "not set"):
+            rd_problems.append(f"{where}: a Default cell reads {v!r}")
+            break
+    if "examples" in want:
+        ex = _sec_body(h, "examples")
+        if not _ex_ok.search(ex):
+            rd_problems.append(f"{where}: Examples section shows no example")
+        nd = len(rdsrc.dontrun(t))
+        shown = _html.unescape(_re.sub(r"<[^>]+>", "", ex.split("The same example in R")[0]))
+        if shown.count("not run by default (as in R)") < nd:
+            rd_problems.append(f"{where}: R's example has {nd} \\dontrun block(s); {shown.count('not run by default (as in R)')} shown as not run by default")
+        rex = gen.reader_example(t)
+        if rex is not None and gen.r_example_code(t) and "The same example in R" not in ex:
+            rd_problems.append(f"{where}: translated example shown without R's example")
+        if rex is not None:
+            for ln in rex.splitlines():
+                if ln.strip() and ln.strip() not in shown:
+                    rd_problems.append(f"{where}: a line of the translated example is not shown ({ln.strip()[:60]!r})")
+                    break
+            miss = gen.missing_calls(t, rex)
+            note = ex.split("examples-missing", 1)[-1].split("</p>", 1)[0] if "examples-missing" in ex else ""
+            for f_ in miss:
+                if f"<code>{_html.escape(f_)}()</code>" not in note:
+                    rd_problems.append(f"{where}: R's example calls {f_}() but the translation does not, and the page does not say so")
+            if _re.search(r"_harness|from rdrec|\brec\(\"|example server|\bw\d_\w+\.|^\s*from metafor import \w+ as _", rex, _re.M):
+                rd_problems.append(f"{where}: the shown example still carries test-run lines or internal module names")
+    elif "examples" in got and not extra_ex:
+        rd_problems.append(f"{where}: an Examples section although {t}.Rd has none")
+    if own_ex:
+        code = gen.own_example(fn)
+        ex = _html.unescape(_re.sub(r"<[^>]+>", "", _sec_body(h, "examples")))
+        if any(ln.strip() and ln.strip() not in ex for ln in code.splitlines()):
+            rd_problems.append(f"{where}: the function's own example is not shown in full")
+        if not _re.search(r"(?<![\w.])" + _re.escape(fn) + r"\(", "\n".join(ln.split("#", 1)[0] for ln in code.splitlines())):
+            rd_problems.append(f"{where}: the function's own example never calls {fn}()")
+
+
+for t in gen.RD:
+    pg = ROOT / "reference" / "topics" / f"{t}.html"
+    if not pg.exists():
+        rd_problems.append(f"topic {t}: page missing")
+        continue
+    h = pg.read_text(encoding="utf-8")
+    if (rdsrc.MAN / f"{t}.Rd").exists():
+        _rd_page_checks(f"topic {t}", h, t)
+    else:
+        rd_problems.append(f"topic {t}: no Rd file {t}.Rd in the pinned R source")
+    if f'href="topics/{t}.html"' not in idx:
+        rd_problems.append(f"topic {t}: not linked from the Reference index")
+n_fn_topic = 0
+for n in names:
+    obj = getattr(mp, n)
+    if _insp.isclass(obj) or not callable(obj):
+        continue
+    h = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
+    ids = _H2.findall(h)
+    _area = _sec_body(h, "arguments") if "arguments" in ids else (h.split(_PY_BOX, 1)[-1] if _PY_BOX in h else "")
+    if not _area:
+        rd_problems.append(f"reference/{n}: no arguments table")
+    else:
+        have = set(" ".join(_re.findall(r'data-args="([^"]*)"', _area)).split())
+        try:
+            want = [q.name for q in _insp.signature(obj).parameters.values()]
+        except (TypeError, ValueError):
+            want = []
+        miss = [q for q in want if q not in have]
+        if miss:
+            rd_problems.append(f"reference/{n}: Arguments lacks {miss} of its signature")
+        live = set(want) | {p.name for _mt, f_, _fn, _w in gen._dispatch(n) for p in (gen._sig_params(f_) or [])}
+        extra_ = sorted(have - live)
+        if extra_:
+            rd_problems.append(f"reference/{n}: argument rows for names that are not parameters: {extra_}")
+    if gen.TOPIC[n] and n in gen.SHORT_REF:      # a transformation function: short page, R's sections are on the help page (checked above as a topic)
+        n_fn_topic += 1
+        _want_s = ["arguments"] + (["examples"] if gen.own_example(n) else []) + _STATUS_IDS
+        if _H2.findall(h) != _want_s:
+            rd_problems.append(f"reference/{n}: short page sections {_H2.findall(h)} differ from {_want_s}")
+        if f'href="topics/{gen.TOPIC[n]}.html#{n}"' not in h:
+            rd_problems.append(f"reference/{n}: no link to its entry on the help page {gen.TOPIC[n]}")
+        _tp = (ROOT / "reference" / "topics" / f"{gen.TOPIC[n]}.html").read_text(encoding="utf-8")
+        if f'id="{n}"' not in _tp:
+            rd_problems.append(f"topic {gen.TOPIC[n]}: no entry (id={n}) for the function")
+    elif gen.TOPIC[n]:
+        n_fn_topic += 1
+        _rd_page_checks(f"reference/{n}", h, gen.TOPIC[n], n)
+        if f'href="topics/{gen.TOPIC[n]}.html"' not in h:
+            rd_problems.append(f"reference/{n}: no link to its help page {gen.TOPIC[n]}")
+        if "No R function of this name" in h:
+            rd_problems.append(f"reference/{n}: says there is no R function although its help page is {gen.TOPIC[n]}")
+        for mt, *_r in gen.DISPATCH.get(n, []):
+            if mt != gen.TOPIC[n] and f'href="topics/{mt}.html"><code>{mt}</code></a> (used when' not in _box_of(h):
+                rd_problems.append(f"reference/{n}: the arguments of its method {mt} are not in the Python box")
+    elif gen.NO_RD_FN not in h:
+        rd_problems.append(f"reference/{n}: no help page and no '{gen.NO_RD_FN}' note")
+for n in names:
+    if _insp.isclass(getattr(mp, n)) and gen.NO_RD_TYPE not in (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8"):
+        rd_problems.append(f"reference/{n}: type page lacks the '{gen.NO_RD_TYPE}' note")
+# site-wide: one availability wording, math is typeset, no internal module names or build-environment notes in reader text
+for f in pages:
+    h = f.read_text(encoding="utf-8")
+    rel = str(f.relative_to(ROOT))
+    if "Python: Python:" in _html.unescape(_re.sub(r"<[^>]+>", " ", h)).replace("  ", " "):
+        rd_problems.append(f"{rel}: doubled 'Python: Python:'")
+    txt = _html.unescape(_strip.sub(" ", h))
+    if _re.search(r"\$[^$\s][^$]*\$", txt) and "mathjax" not in h.lower():
+        rd_problems.append(f"{rel}: math in the text but no math renderer is loaded")
+    if _re.search(r"\bmetafor\.w\d_\w+|\bw\d_[a-z]+\.(?:py\b|[a-z_]+\()", txt):
+        rd_problems.append(f"{rel}: an internal module name in page text ({_re.search(r'metafor\.w\d_\w+|w\d_[a-z]+\.[a-z_(]+', txt).group(0)})")
+    if _re.search(r"example server|not installed in the [\w ]*venv", _html.unescape(_re.sub(r"<[^>]+>", " ", h))):
+        rd_problems.append(f"{rel}: a note about the build environment")
+    if "pkgdown section: <a" in h and "Python-side types and helpers</a> (R metafor" in h:
+        rd_problems.append(f"{rel}: calls this site's own group a section of R's _pkgdown.yml")
+    if "(its text is shown on this page)" in h:
+        rd_problems.append(f"{rel}: claims R's text is shown verbatim")
+_ds = _re.search(r"(No dataset is bundled\.|contains dataset files)", (ROOT / "index.html").read_text(encoding="utf-8"))
+if _ds and (gen.N_DATA_FILES > 0) != (_ds.group(1) == "contains dataset files"):
+    rd_problems.append("footer: the dataset line does not match this build of the package")
+# the Compared-with-Julia Status row: the Python cell is this page's own label; the Julia cell uses the same vocabulary (no other site's wording)
+for n in names:
+    h = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
+    m_ = _re.search(r'<tr class="status-row"><th>Status</th><td data-py-label="([^"]*)">(.*?)</td><td>(.*?)</td></tr>', h, _re.S)
+    if "<th>Status</th>" in h and not m_:
+        rd_problems.append(f"reference/{n}: Compared-with-Julia Status row not in the shared form")
+        continue
+    if m_:
+        if _html.unescape(m_.group(1)) != ref_label.get(n):
+            rd_problems.append(f"reference/{n}: Compared-with-Julia Status row says {m_.group(1)!r}, the page says {ref_label.get(n)!r}")
+        _jb = _re.findall(r'<span class="badge [a-z]+">([^<]*)</span>', m_.group(3))
+        if m_.group(3).strip() and (not _jb or not SP_.is_label(_html.unescape(_jb[0]))):
+            rd_problems.append(f"reference/{n}: Julia Status cell {m_.group(3)[:60]!r} is not one of this site's labels")
+        if "Julia site wording" in m_.group(3) or "group result)" in m_.group(3):
+            rd_problems.append(f"reference/{n}: Julia Status cell uses the other site's wording")
+# one distinct badge colour per status label, and every badge of a label uses its colour
+if len(set(SP_.CSS.values())) != len(SP_.CSS):
+    rd_problems.append(f"status_policy.CSS: two labels share a badge colour {SP_.CSS}")
+_css = (HERE / "_theme" / "pydata_like" / "static" / "pydata-like.css").read_text(encoding="utf-8")
+for _k, _c in SP_.CSS.items():
+    if f".badge.{_c} " not in _css:
+        rd_problems.append(f"theme: no badge colour for {_k} (.badge.{_c})")
+for f in pages:
+    h = f.read_text(encoding="utf-8")
+    for _c, _l in _re.findall(r'<span class="badge ([a-z]+)"[^>]*>([^<]*)</span>', h):
+        _k = SP_.key_of_display(_html.unescape(_l))
+        if _k is not None and SP_.CSS[_k] != _c:
+            rd_problems.append(f"{f.relative_to(ROOT)}: badge {_l!r} has colour class {_c!r}, not {SP_.CSS[_k]!r}")
+            break
+    if "\u2014" in _html.unescape(_strip_all.sub(" ", h)):
+        rd_problems.append(f"{f.relative_to(ROOT)}: an em dash in page text")
+# a translation-test label only where the test record shows a passing group
+for n in names:
+    k_ = SP_.key_of_display(ref_label.get(n))
+    if k_ == "tr":
+        g_ = gen.TR_GROUPS.get(gen._TR_OF.get(n))
+        if not g_ or g_["fail"] or not g_["passes"] or ref_label[n] != SP_.tr_label(g_["passes"], g_["cases"]):
+            rd_problems.append(f"reference/{n}: label {ref_label[n]!r} is not backed by a passing translation test in the test record")
+        if "has not yet been compared with R" in (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8"):
+            rd_problems.append(f"reference/{n}: translation-test page still says it has not been compared with R")
+# an internal module imported in a shown example (e.g. a data loader that is not exported yet): reported, not fatal, while
+# the package lanes still move names between modules; the example code comes from examples/rd/, outside this site
+_imp_warn = sorted({m.group(0) for t in gen.RD for m in [_re.search(r"(?m)^\s*from metafor\.\w+ import [^\n#]+", gen.reader_example(t) or "")] if m})
+for _w in _imp_warn:
+    print(f"  WARN a shown example imports from an internal module: {_w.strip()}")
+import ast as _ast  # noqa: E402
+# a correction of a shown example (docs-port/example_fixes.py) whose text is no longer found: the fix it made may be undone
+for _t, _what in sorted(set(gen.example_fixes.STALE)):
+    rd_problems.append(f"topic {_t}: a correction of the shown example no longer applies ({_what!r})")
+# the shown examples carry no call that only the test harness defines
+for _t in gen.RD:
+    _rex = gen.reader_example(_t) or ""
+    _code = "\n".join(ln.split("#", 1)[0] for ln in _rex.splitlines())
+    if _re.search(r"(?<![\w.])(?:rec|data|step)\(", _code):
+        rd_problems.append(f"topic {_t}: the shown example still calls a helper of the test run (rec, data, step)")
+    try:
+        _bad_kw = [k.arg for nd in _ast.walk(_ast.parse(_rex)) if isinstance(nd, _ast.Call) and isinstance(nd.func, _ast.Name)
+                   and nd.func.id == "print" for k in nd.keywords if k.arg not in ("sep", "end", "file", "flush")]
+    except SyntaxError as _e:
+        rd_problems.append(f"topic {_t}: the shown example is not valid Python ({_e})")
+        _bad_kw = []
+    if _bad_kw:
+        rd_problems.append(f"topic {_t}: a print() call of the shown example has arguments that print() does not take {_bad_kw}")
+# ---- one site per version: Python and R only. The other version is named only on three-way.html, in links, in the
+# 'Same function elsewhere' box of a function page and in the 'Also available' box of the home page.
+_OTHER = _re.compile(r"\bJulia\b|\bMetafor\.jl\b|(?<![\w/])\w+\.jl\b|\bMakie\b|\bCairoMakie\b|\bMixedModels\b|\bDataFrames\.jl\b")
+_ALLOWED_BOX = _re.compile(r'<div class="(?:same-elsewhere|also-available)">.*?</div>', _re.S)
+other_pages = []
+for f in pages:
+    _rel = str(f.relative_to(ROOT))
+    if _rel in ("three-way.html", "search.html"):
+        continue
+    _h = f.read_text(encoding="utf-8")
+    _h = _re.sub(r"<(script|style)\b.*?</\1>", " ", _h, flags=_re.S)
+    _h = _ALLOWED_BOX.sub(" ", _h)
+    _h = _re.sub(r"<a\b[^>]*>.*?</a>", " ", _h, flags=_re.S)                # link text may name the other version
+    _m = _OTHER.search(_html.unescape(_re.sub(r"<[^>]+>", " ", _h)))
+    if _m:
+        _tx = _html.unescape(_re.sub(r"<[^>]+>", " ", _h))
+        other_pages.append(f"{_rel}: names the other version: ...{' '.join(_tx[max(0, _m.start() - 50):_m.end() + 40].split())}...")
+print(f"pages that name the Julia version outside three-way.html, links and the two link boxes: {len(other_pages)}")
+for x in other_pages[:40]:
+    print("  OTHER", x)
+# ---- cross links: well-formed, and each points at a page that exists (local file test, no network)
+sys.path.insert(0, str(guide_pages_dir := (Path(__import__("os").environ.get("METAFOR_WORK", "~/metafor-work")).expanduser() / "content-shared" / "_tools")))
+import links as _links  # noqa: E402
+_ls = _links.settings()
+_jl_bases = {_ls["sites"]["julia"]["public"], _ls["sites"]["julia"]["local"]}
+_rd_stems = {x.stem for x in _links.R_MAN.glob("*.Rd")}
+_rref = _re.compile(_re.escape(_ls["r"]["reference_page"]).replace(_re.escape("{rd}"), r"([^/\"#?]+)") + "$")
+link_problems = []
+for f in pages:
+    _rel = str(f.relative_to(ROOT))
+    for _u in _re.findall(r'href="([^"]+)"', f.read_text(encoding="utf-8")):
+        _u = _html.unescape(_u)
+        if "<code>" in _u or "%3Ccode" in _u:
+            link_problems.append(f"{_rel}: an address with code formatting inside it: {_u[:80]}")
+        for _b in _jl_bases:
+            if _u.startswith(_b):
+                _path = _u[len(_b):].split("#")[0] or "index.html"
+                if not _re.match(r"^[\w./-]+\.html$", _path):
+                    link_problems.append(f"{_rel}: malformed link into the Julia site: {_u}")
+                elif not (_links.JL_HTML / _path).is_file():
+                    link_problems.append(f"{_rel}: the Julia site has no page {_path}")
+        if _u.startswith("https://wviechtb.github.io/metafor/reference/") and not _u.endswith("/reference/index.html"):
+            _mm = _rref.match(_u.split("#")[0])
+            if not _mm or _mm.group(1) not in _rd_stems:
+                link_problems.append(f"{_rel}: link to an R function page that R metafor 5.3-4 does not have: {_u}")
+        if "metafor-project.org" in _u and not (_u.rstrip("/") == "https://www.metafor-project.org" or _u.startswith("https://www.metafor-project.org/")):
+            link_problems.append(f"{_rel}: malformed metafor-project.org address: {_u}")
+_bad_links = sorted(set(link_problems))
+print(f"cross links (Julia site, R function pages, metafor-project.org): problems: {len(_bad_links)}")
+for x in _bad_links[:30]:
+    print("  XLINK", x)
+print(f"R help pages: {len(gen.RD)} topics, {n_fn_topic} function pages with a help page; problems: {len(rd_problems)}")
+for x in rd_problems[:(None if __import__("os").environ.get("CHECK_ALL") else 40)]:
+    print("  RD", x)
 extra_problems = extra_pages.check(ROOT, HERE, names, stem, _json.loads((HERE / "shared" / "name-map.json").read_text())["names"])
+import plots_pages
+plot_problems = plots_pages.check(ROOT, HERE, stem)
+print(f"plot pages: {len(plots_pages.PLOTS)} expected, problems: {len(plot_problems)}")
+for x in plot_problems[:30]:
+    print("  PLOT", x)
+import guide_pages
+guide_problems = guide_pages.check(ROOT, HERE)
+print(f"analysis examples, function map, features, tips, cheat sheet: problems: {len(guide_problems)}")
+for x in guide_problems[:40]:
+    print("  GUIDE", x)
 print(f"base-functions / compared-with-r problems: {len(extra_problems)}")
 for x in extra_problems[:30]:
     print("  EXTRA", x)
+
+# ---- badge counts: the numbers in a lesson's badge are the numbers its R check page prints (one count, one data source)
+badge_problems = []
+_nbadge = 0
+for _f in sorted(ROOT.rglob("*.html")):
+    _rel = str(_f.relative_to(ROOT))
+    if _rel.startswith(("r-check/", "reference/", "_")):
+        continue
+    _lt = _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", "", _f.read_text(encoding="utf-8"))))
+    _bm = _re.search(r"Checked against R metafor 5\.3-4: (\d+) values?(?:, (\d+) of them above the tolerance of the check \(largest difference ([0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\)|, largest difference ([0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?))", _lt)
+    if not _bm:
+        continue
+    _nbadge += 1
+    _bn, _bb, _bbig = int(_bm.group(1)), int(_bm.group(2) or 0), _bm.group(3) or _bm.group(4)
+    _tw = ROOT / "r-check" / _rel
+    if not _tw.exists():
+        badge_problems.append(f"{_rel}: badge but no R check page")
+        continue
+    _th = _tw.read_text(encoding="utf-8")
+    _cm = _re.search(r'class="count-line" data-n="(\d+)" data-big="([^"]+)" data-bad="(\d+)"', _th)
+    if not _cm:
+        badge_problems.append(f"r-check/{_rel}: no count line (the page the badge links to must print the same counts)")
+        continue
+    if (int(_cm.group(1)), _cm.group(2), int(_cm.group(3))) != (_bn, _bbig, _bb):
+        badge_problems.append(f"{_rel}: badge says {_bn} values, largest {_bbig}, {_bb} above; the R check page says {_cm.group(1)}, {_cm.group(2)}, {_cm.group(3)}")
+    _rows = 0
+    for _tb in _re.findall(r"<table\b.*?</table>", _th, _re.S):
+        _hd = [_re.sub(r"<[^>]+>", "", x).strip() for x in _re.findall(r"<th[^>]*>(.*?)</th>", _tb, _re.S)]
+        _di = next((i for i, x in enumerate(_hd) if x.startswith("Python minus R")), None)
+        if _di is None:
+            continue
+        for _tr in _re.findall(r"<tr[^>]*>(.*?)</tr>", _tb, _re.S):
+            _cc = [_re.sub(r"<[^>]+>", "", x).strip() for x in _re.findall(r"<td[^>]*>(.*?)</td>", _tr, _re.S)]
+            try:
+                float(_cc[_di])
+                _rows += 1
+            except (ValueError, IndexError):
+                pass
+    if _rows and _rows != _bn:
+        badge_problems.append(f"{_rel}: badge says {_bn} values; the tables of its R check page have {_rows} rows with a difference")
+print(f"lesson badges compared with their R check page: {_nbadge}; problems: {len(badge_problems)}")
+for x in badge_problems[:30]:
+    print("  BADGE", x)
+
+# ---- sitemap.xml and canonical links: every sitemap address exists in the build, every page (lessons and R check pages included) is listed and indexable
+sitemap_problems = []
+_base = __import__("os").environ.get("METAFOR_SITE_URL", "https://itchyshin.github.io/metafor-py").rstrip("/")
+_sm = ROOT / "sitemap.xml"
+if not _sm.exists():
+    sitemap_problems.append("sitemap.xml missing")
+else:
+    _locs = _re.findall(r"<loc>([^<]+)</loc>", _sm.read_text(encoding="utf-8"))
+    for _l in _locs:
+        if not _l.startswith(_base + "/"):
+            sitemap_problems.append(f"sitemap address outside the base: {_l}")
+            continue
+        _rel = _l[len(_base) + 1:] or "index.html"
+        if not (ROOT / _rel).exists():
+            sitemap_problems.append(f"sitemap address not in the build: {_l}")
+    _have = {(_l[len(_base) + 1:] or "index.html") for _l in _locs}
+    for _f in ROOT.rglob("*.html"):
+        _r = str(_f.relative_to(ROOT))
+        if _r == "search.html" or _r.startswith("_"):
+            continue
+        _t = _f.read_text(encoding="utf-8")
+        if _r not in _have:
+            sitemap_problems.append(f"page not in the sitemap: {_r}")
+        _cu = _base + "/" + ("" if _r == "index.html" else _r)
+        if f'<link rel="canonical" href="{_cu}">' not in _t:
+            sitemap_problems.append(f"{_r}: canonical link missing or wrong")
+        if _re.search(r'noindex', _t):
+            sitemap_problems.append(f"{_r}: noindex")
+print(f"sitemap and canonical links: {len(_locs) if _sm.exists() else 0} addresses; problems: {len(sitemap_problems)}")
+for x in sitemap_problems[:20]:
+    print("  SITEMAP", x)
 print(f"html pages: {len(pages)} (reference pages: {sum(1 for f in pages if f.parent.name == 'reference' and f.name != 'index.html')})")
 print(f"exports: {len(names)}; without page: {len(nopage)}; not in reference index: {len(noidx)}; without status label: {len(nolabel)}")
 print(f"links: internal {internal} (with fragment {frag}), external {external} (not fetched); broken internal: {len(bad)}")
@@ -357,4 +1057,4 @@ for b in bad[:30]:
 for lst, nm in ((nopage, "no page"), (noidx, "not in index"), (nolabel, "no label")):
     if lst:
         print(nm, lst)
-sys.exit(1 if (bad or nopage or noidx or nolabel or nocross or badnav or nogpl or badsec or ex_problems or portpages or jargon_pages or jargon_all or import_problems or defn_problems or extra_problems or label_problems or claim_problems) else 0)
+sys.exit(1 if (other_pages or _bad_links or bad or nopage or noidx or nolabel or nocross or badnav or nogpl or badsec or ex_problems or portpages or jargon_pages or jargon_all or import_problems or defn_problems or extra_problems or plot_problems or label_problems or claim_problems or rd_problems or lane_hits or guide_problems or sitemap_problems or badge_problems) else 0)

@@ -1,0 +1,85 @@
+{
+  "about": "How the build compares the saved R, Python and Julia results of the worked pages. A value is compared as |a - b| / max(1, |a|). A page fails the build when its largest difference from R, in Python or in Julia, is above its tolerance. Only the pages listed under pages need a wider tolerance or exclusions; every other page must agree to the default.",
+  "default_tol": 1e-06,
+  "pages": {
+    "analyses-stijnen2010": {
+      "tol": 0.002,
+      "reason": "rma.glmm: the packages use their own fitting engine instead of lme4 and BiasedUrn, so UM.FS and CM.EL standard errors differ in the third decimal (shown on the page)."
+    },
+    "analyses-vanhouwelingen1993": {
+      "tol": 0.001,
+      "reason": "rma.glmm CM.EL: standard errors differ by up to 3.7e-4 (shown on the page)."
+    },
+    "tips-different-tau2-across-subgroups": {
+      "tol": 0.01,
+      "reason": "Permutation p values differ by 0.005 in Python and scale-coefficient standard errors by up to 1.3e-4 (shown on the page)."
+    },
+    "tips-testing-factors-lincoms": {
+      "tol": 0.0001,
+      "exclude": [
+        "permr_"
+      ],
+      "reason": "The exact permutation test differs from R by 3.6e-5 in Python. Random permutations (permr_) cannot reproduce R's random stream and are not compared."
+    },
+    "tips-two-stage-analysis": {
+      "tol": 0.0001,
+      "reason": "Mixed-model variance components from other packages (statsmodels, MixedModels.jl) differ from R's nlme by about 1e-5."
+    },
+    "tips-convergence-problems-rma": {
+      "tol": 1e-05,
+      "reason": "A Nelder-Mead fit stops 6.4e-6 from R in Python."
+    },
+    "tips-convergence-problems-rma-mv": {
+      "tol": 0.005,
+      "exclude": [
+        "/ok$"
+      ],
+      "reason": "Optimisers other than nlminb are stand-ins and stop at different points (shown on the page). The ok flags (did the optimiser converge, 1 or 0) are not compared."
+    },
+    "tips-speeding-up-model-fitting": {
+      "exclude": [
+        "/t_"
+      ],
+      "reason": "Run times are not compared."
+    },
+    "analyses-cluster-robust": {
+      "tol": 0.5,
+      "reason": "Disclosed disagreements shown on the page: after robust(clubSandwich=TRUE), anova() in Python reuses the stored degrees of freedom (contrast df 6.20 against R 10.34), and predict(newmods) in Python and Julia uses single-coefficient degrees of freedom (interval limits up to 0.083 from R). The other 112 quantities agree within 1e-6."
+    },
+    "analyses-ishak2007": {
+      "tol": 1e-05,
+      "reason": "Heteroscedastic autoregressive (HAR) model: R's default nlminb stops 1.3e-10 lower in log-likelihood than Python and Julia, so tau2 differs by 2.5e-6 (shown on the page)."
+    },
+    "analyses-location-scale": {
+      "tol": 0.002,
+      "reason": "The permutation p value of the scale intercept is 0.761 in R, 0.760 in Python and 0.7608 in Julia: in one permutation with a nearly singular Hessian R returns a test statistic and the others do not (shown on the page). A profile limit differs by 3.8e-6."
+    },
+    "analyses-proportions-glmm": {
+      "tol": 0.05,
+      "reason": "Python difference shown on the page: when the saved results were made, one-step rma(measure=PAS or PFT) added 1/2 to studies with xi equal to ni, where R and Julia do not (estimate differs by 2.9e-2). The default has since been changed to R's rule and checked independently against R; the saved results on the page have not been regenerated. The page uses escalc and then rma; Julia agrees with R to 3e-8."
+    },
+    "analyses-rare-events-nissen2007": {
+      "tol": 0.5,
+      "exclude": [
+        "^/rows\\[14[12]\\]/v$"
+      ],
+      "reason": "Exact conditional likelihood (CM.EL) with heterogeneity: Python fits where R's default optimiser fails and reports a log-likelihood of -18.88 against R's -32.08; Julia fails with every optimiser (shown on the page). The two flags that record which optimiser stopped with an error are not compared. The other 143 quantities agree within 1e-4."
+    },
+    "plots-permutation-distribution": {
+      "exclude": [
+        "/m5/pval_perm$"
+      ],
+      "reason": "The p value of a random permutation test cannot follow R's random stream (0.011 in R, 0.004 in Python and Julia, Monte Carlo) and is not compared. The exact tests agree to 2.2e-14."
+    },
+    "plots-profile-likelihood-multilevel": {
+      "exclude": [
+        "/p/rho_range/(n_na|ll_sum)$"
+      ],
+      "reason": "At one grid point of the rho profile (rho = -0.39357) R and Python give NA and Julia fits; the count of NA points and the sum of the log-likelihoods over the grid are therefore not compared (shown on the page)."
+    },
+    "updates": {
+      "tol": 0.001,
+      "reason": "Standard errors of scale coefficients in location-scale models differ by up to 5.9e-4 in Julia, and rma.glmm UM.FS by up to 2.2e-5 (both listed on the page)."
+    }
+  }
+}

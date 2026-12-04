@@ -1,0 +1,178 @@
+{
+  "topic": "influence.rma.mv",
+  "title": "Model Diagnostics for 'rma.mv' Objects",
+  "r_functions": [
+    "cooks.distance.rma.mv",
+    "dfbetas.rma.mv",
+    "hatvalues.rma.mv"
+  ],
+  "native": {
+    "functions": [
+      {
+        "native_name": "cooks_distance",
+        "r_name": "cooks.distance.rma.mv",
+        "signature": "cooks_distance(x, cluster=None, reestimate=True, btt=None, na_action=\"na.omit\")"
+      },
+      {
+        "native_name": "dfbetas",
+        "r_name": "dfbetas.rma.mv",
+        "signature": "dfbetas(x, cluster=None, reestimate=True, na_action=\"na.omit\")"
+      },
+      {
+        "native_name": "hatvalues",
+        "r_name": "hatvalues.rma.mv",
+        "signature": "hatvalues(x, type=\"diagonal\", na_action=\"na.omit\")"
+      }
+    ]
+  },
+  "description": "Functions to compute various outlier and influential study diagnostics (some of which indicate the influence of deleting one study at a time on the model fit or the fitted/residual values) for models fitted with rma_mv.",
+  "usage": [
+    "cooks_distance(res)",
+    "cooks_distance(res, cluster=dat[\"district\"])",
+    "dfbetas(res)",
+    "hatvalues(res)",
+    "hatvalues(res, type=\"matrix\")"
+  ],
+  "arguments": [
+    {
+      "r_name": "model",
+      "native_name": "x",
+      "default": null,
+      "description": "A model fitted with rma_mv.",
+      "availability": "available",
+      "note": "Named x in Python."
+    },
+    {
+      "r_name": "progbar",
+      "native_name": null,
+      "default": null,
+      "description": "Whether a progress bar should be shown (R default FALSE).",
+      "availability": "not available yet",
+      "note": "Not available in Python yet: progress bars are not implemented."
+    },
+    {
+      "r_name": "cluster",
+      "native_name": "cluster",
+      "default": "None",
+      "description": "Optional vector (list or numpy array) to specify a clustering variable to use for computing the Cook's distances and DFBETAS values. If unspecified, these measures are computed based on the individual estimates.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "reestimate",
+      "native_name": "reestimate",
+      "default": "True",
+      "description": "Whether variance/correlation components should be re-estimated after deletion of the $i$th case.",
+      "availability": "available",
+      "note": ""
+    },
+    {
+      "r_name": "parallel",
+      "native_name": null,
+      "default": null,
+      "description": "Whether parallel processing should be used (R: \"no\", \"snow\", or \"multicore\").",
+      "availability": "not available yet",
+      "note": "Not available in Python yet: the refits always run one after the other."
+    },
+    {
+      "r_name": "ncpus",
+      "native_name": null,
+      "default": null,
+      "description": "Number of processes to use in the parallel processing.",
+      "availability": "not available yet",
+      "note": "Not available in Python yet: there is no parallel processing."
+    },
+    {
+      "r_name": "cl",
+      "native_name": null,
+      "default": null,
+      "description": "Optional cluster to use if parallel=\"snow\".",
+      "availability": "not available yet",
+      "note": "Not available in Python yet: there is no parallel processing."
+    },
+    {
+      "r_name": "type",
+      "native_name": "type",
+      "default": "\"diagonal\"",
+      "description": "Whether only the diagonal of the hat matrix (\"diagonal\") or the entire hat matrix (\"matrix\") should be returned.",
+      "availability": "available",
+      "note": "hatvalues only."
+    },
+    {
+      "r_name": "...",
+      "native_name": null,
+      "default": null,
+      "description": "Other arguments.",
+      "availability": "not available yet",
+      "note": "Python does not take extra arguments here."
+    },
+    {
+      "r_name": null,
+      "native_name": "btt",
+      "default": "None",
+      "description": "Which model coefficients are used in the Cook's distance (indices or a string to search for in the coefficient names). If unspecified, all coefficients are used.",
+      "availability": "available",
+      "note": "Native argument (cooks_distance only); R passes it through ..."
+    },
+    {
+      "r_name": null,
+      "native_name": "na_action",
+      "default": "\"na.omit\"",
+      "description": "How cases with missing values are handled in the result: \"na.omit\", \"na.exclude\", \"na.pass\", or \"na.fail\" (R takes this from options(na.action)).",
+      "availability": "available",
+      "note": "Only in Python."
+    }
+  ],
+  "details": [
+    "The term 'case' below refers to a particular row from the dataset used in the model fitting (when argument cluster is not specified) or each level of the variable specified via cluster.",
+    "Cook's distance for the $i$th case can be interpreted as the Mahalanobis distance between the entire set of predicted values once with the $i$th case included and once with the $i$th case excluded from the model fitting.",
+    "The DFBETAS value(s) essentially indicate(s) how many standard deviations the estimated coefficient(s) change(s) after excluding the $i$th case from the model fitting."
+  ],
+  "value": {
+    "summary": "cooks_distance returns a numpy array (one value per case). dfbetas returns a table with one column per model coefficient (one row per case). hatvalues returns either a numpy array with the diagonal elements of the hat matrix or the entire hat matrix (a 2-D numpy array).",
+    "fields": []
+  },
+  "note": "The variable specified via cluster is assumed to be of the same length as the data originally passed to the rma_mv function. Any subsetting and removal of studies with missing values that was applied during the model fitting is also automatically applied to the variable specified via the cluster argument.\n\nLeave-one-out diagnostics are calculated by refitting the model $k$ times (where $k$ denotes the number of cases). Depending on how large $k$ is, it may take a few moments to finish the calculations. For complex models fitted with rma_mv, this can become computationally expensive.\n\nIn R, one can speed things up on machines with multiple cores by setting parallel=\"snow\" or parallel=\"multicore\" and ncpus to some value larger than 1. Parallel processing is not available in Python yet; the refits run one after the other.\n\nAlternatively, one can also set reestimate=False, in which case any variance/correlation components in the model are not re-estimated after deleting the $i$th case from the dataset. Doing so only yields an approximation to the Cook's distances and DFBETAS values that ignores the influence of the $i$th case on the variance/correlation components, but is considerably faster (and often yields similar results).\n\nIt may not be possible to fit the model after deletion of the $i$th case from the dataset. This will result in NaN values for that case.",
+  "references": [
+    "Belsley, D. A., Kuh, E., & Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.",
+    "Cook, R. D., & Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.",
+    "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+    "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403",
+    "Viechtbauer, W., & Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112–125. https://doi.org/10.1002/jrsm.11"
+  ],
+  "see_also": [
+    "rstudent",
+    "weights",
+    "rma_mv"
+  ],
+  "examples": {
+    "file": "examples/rd/influence.rma.mv.py",
+    "note": "The base-R plot() calls of the R example are left out."
+  },
+  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+  "rd_sections": [
+    "description",
+    "usage",
+    "arguments",
+    "details",
+    "value",
+    "note",
+    "author",
+    "references",
+    "seealso",
+    "examples"
+  ],
+  "sections": {},
+  "python_notes": [],
+  "rd_arguments": [
+    "model",
+    "progbar",
+    "cluster",
+    "reestimate",
+    "parallel",
+    "ncpus",
+    "cl",
+    "type",
+    "..."
+  ]
+}

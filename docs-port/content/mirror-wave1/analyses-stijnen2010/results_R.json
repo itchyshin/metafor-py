@@ -1,0 +1,601 @@
+{
+  "language": "R",
+  "version": "5.3.4",
+  "rows": [
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: estimate",
+      "v": -3.29152379510535
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: standard error",
+      "v": 0.230691807287223
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: CI lower",
+      "v": -3.74367142891676
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: CI upper",
+      "v": -2.83937616129394
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: tau^2",
+      "v": 0.60733585889796
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: log-likelihood",
+      "v": -25.6449895896011
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: back-transformed estimate",
+      "v": 0.0358631204050615
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: back-transformed CI lower",
+      "v": 0.0231198723202765
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Normal model: back-transformed CI upper",
+      "v": 0.0552330821459255
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: estimate",
+      "v": -3.49644344896767
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: standard error",
+      "v": 0.256990600176905
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: CI lower",
+      "v": -4.00013576967974
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: CI upper",
+      "v": -2.9927511282556
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: tau^2",
+      "v": 0.812354118690896
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: log-likelihood",
+      "v": -29.5782595377196
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: back-transformed estimate",
+      "v": 0.0294135949621922
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: back-transformed CI lower",
+      "v": 0.017983812059055
+    },
+    {
+      "s": "Control-arm risk (logit scale)",
+      "l": "Binomial model: back-transformed CI upper",
+      "v": 0.047754429429761
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: estimate",
+      "v": -0.96642731960327
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: standard error",
+      "v": 0.236242155793738
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: CI lower",
+      "v": -1.4294534365891
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: CI upper",
+      "v": -0.503401202617443
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: tau^2",
+      "v": 0
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: log-likelihood",
+      "v": -25.1814332792845
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: back-transformed estimate",
+      "v": 0.380439802842607
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: back-transformed CI lower",
+      "v": 0.239439755495633
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "Normal model: back-transformed CI upper",
+      "v": 0.604471230298936
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: estimate",
+      "v": -1.2369202799437
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: standard error",
+      "v": 0.280409009256752
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: CI lower",
+      "v": -1.78651183902749
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: CI upper",
+      "v": -0.687328720859905
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: tau^2",
+      "v": 0.319793683515054
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: log-likelihood",
+      "v": -49.5186278417301
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: back-transformed estimate",
+      "v": 0.290276814086645
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: back-transformed CI lower",
+      "v": 0.16754357052135
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.FS: back-transformed CI upper",
+      "v": 0.50291770990732
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: estimate",
+      "v": -1.28122354658757
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: standard error",
+      "v": 0.329646538637102
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: CI lower",
+      "v": -1.92731888994458
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: CI upper",
+      "v": -0.635128203230555
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: tau^2",
+      "v": 0.725845538093078
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: log-likelihood",
+      "v": -74.8577152710118
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: back-transformed estimate",
+      "v": 0.277697316898283
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: back-transformed CI lower",
+      "v": 0.14553787893276
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "UM.RS: back-transformed CI upper",
+      "v": 0.529867553230822
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: estimate",
+      "v": -1.30265302740631
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: standard error",
+      "v": 0.338640913523996
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: CI lower",
+      "v": -1.96637702160509
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: CI upper",
+      "v": -0.638929033207537
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: tau^2",
+      "v": 0.600684714204133
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: log-likelihood",
+      "v": -17.9758337583009
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: back-transformed estimate",
+      "v": 0.271809716985306
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: back-transformed CI lower",
+      "v": 0.139963021751883
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.AL: back-transformed CI upper",
+      "v": 0.527857439221358
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: estimate",
+      "v": -1.35315828263219
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: standard error",
+      "v": 0.351150851852224
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: CI lower",
+      "v": -2.04140130540311
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: CI upper",
+      "v": -0.66491525986127
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: tau^2",
+      "v": 0.693459265446835
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: log-likelihood",
+      "v": -24.9444576107541
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: back-transformed estimate",
+      "v": 0.258422798201348
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: back-transformed CI lower",
+      "v": 0.129846628549584
+    },
+    {
+      "s": "Log odds ratio",
+      "l": "CM.EL: back-transformed CI upper",
+      "v": 0.514317109163238
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: estimate",
+      "v": 1.46516057775806
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: standard error",
+      "v": 0.229617560156472
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: CI lower",
+      "v": 1.01511842963341
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: CI upper",
+      "v": 1.9152027258827
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: tau^2",
+      "v": 0.318405161730515
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: log-likelihood",
+      "v": -9.19271611509786
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: back-transformed estimate",
+      "v": 4.32823820328851
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: back-transformed CI lower",
+      "v": 2.75969020712348
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Normal model: back-transformed CI upper",
+      "v": 6.78831482463128
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: estimate",
+      "v": 1.40069322231383
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: standard error",
+      "v": 0.231014082651538
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: CI lower",
+      "v": 0.947913940395254
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: CI upper",
+      "v": 1.8534725042324
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: tau^2",
+      "v": 0.316526219845501
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: log-likelihood",
+      "v": -18.1189382306352
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: back-transformed estimate",
+      "v": 4.05801209655164
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: back-transformed CI lower",
+      "v": 2.58032133698073
+    },
+    {
+      "s": "Control-arm rate (log scale)",
+      "l": "Poisson model: back-transformed CI upper",
+      "v": 6.3819424114937
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: estimate",
+      "v": -0.365491785800454
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: standard error",
+      "v": 0.206984444548797
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: CI lower",
+      "v": -0.771173842476123
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: CI upper",
+      "v": 0.0401902708752151
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: tau^2",
+      "v": 0.0369570218984957
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: log-likelihood",
+      "v": -9.46042999408033
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: back-transformed estimate",
+      "v": 0.693855338755461
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: back-transformed CI lower",
+      "v": 0.462469882774144
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "Normal model: back-transformed CI upper",
+      "v": 1.04100882901076
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: estimate",
+      "v": -0.458767106608828
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: standard error",
+      "v": 0.22481701914011
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: CI lower",
+      "v": -0.899400367235095
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: CI upper",
+      "v": -0.0181338459825613
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: tau^2",
+      "v": 0.0955855529179512
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: log-likelihood",
+      "v": -34.6464144767569
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: back-transformed estimate",
+      "v": 0.632062430922474
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: back-transformed CI lower",
+      "v": 0.40681352533739
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.FS: back-transformed CI upper",
+      "v": 0.982029582847082
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: estimate",
+      "v": -0.467552043649606
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: standard error",
+      "v": 0.223335358762175
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: CI lower",
+      "v": -0.905281303297801
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: CI upper",
+      "v": -0.0298227840014102
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: tau^2",
+      "v": 0.0912369268374128
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: log-likelihood",
+      "v": -48.6844638326936
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: back-transformed estimate",
+      "v": 0.626534120743366
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: back-transformed CI lower",
+      "v": 0.404428102141152
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "UM.RS: back-transformed CI upper",
+      "v": 0.970617527262382
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: estimate",
+      "v": -0.476239431645412
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: standard error",
+      "v": 0.237700429803512
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: CI lower",
+      "v": -0.942123713169986
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: CI upper",
+      "v": -0.0103551501208384
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: tau^2",
+      "v": 0.122561384357192
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: log-likelihood",
+      "v": -15.1293945099543
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: back-transformed estimate",
+      "v": 0.621114749915997
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: back-transformed CI lower",
+      "v": 0.389799134153303
+    },
+    {
+      "s": "Log incidence rate ratio",
+      "l": "CM.EL: back-transformed CI upper",
+      "v": 0.989698279861974
+    },
+    {
+      "s": "Sample",
+      "l": "Trials in part 1 (odds ratio models)",
+      "v": 17
+    },
+    {
+      "s": "Sample",
+      "l": "Trials in part 2",
+      "v": 9
+    }
+  ]
+}
