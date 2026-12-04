@@ -121,6 +121,14 @@
           <li><a href="profile.html"><code>profile</code></a></li>
           <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
           <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
           <li><a href="plot.html"><code>plot</code></a></li>
           <li><a href="points.html"><code>points</code></a></li>
         </ul></details></li>
@@ -149,6 +157,10 @@
           <li><a href="cumul.html"><code>cumul</code></a></li>
           <li><a href="hettest.html"><code>hettest</code></a></li>
           <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
           <li><a href="update.html"><code>update</code></a></li>
           <li><a href="simulate.html"><code>simulate</code></a></li>
         </ul></details></li>
@@ -168,6 +180,7 @@
           <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
           <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
           <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
           <li><a href="summary.html"><code>summary</code></a></li>
         </ul></details></li>
         <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
@@ -177,7 +190,12 @@
           <li><a href="AIC.html"><code>AIC</code></a></li>
           <li><a href="BIC.html"><code>BIC</code></a></li>
           <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
           <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
           <li><a href="sigma.html"><code>sigma</code></a></li>
           <li><a href="formula.html"><code>formula</code></a></li>
         </ul></details></li>
@@ -213,6 +231,19 @@
           <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
           <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
           <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
           <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
           <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
           <li><a href="head.html"><code>head</code></a></li>
@@ -238,37 +269,16 @@
           <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
           <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
           <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
-          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
-          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
           <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
-          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
           <li><a href="se_default.html"><code>se_default</code></a></li>
-          <li><a href="se_rma.html"><code>se_rma</code></a></li>
-          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
-          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
-          <li><a href="update_rma.html"><code>update_rma</code></a></li>
-          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
           <li><a href="update_formula.html"><code>update_formula</code></a></li>
           <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
           <li><a href="fit_call.html"><code>fit_call</code></a></li>
           <li><a href="rnorm.html"><code>rnorm</code></a></li>
-          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
-          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
-          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
-          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
-          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
-          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
           <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
           <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
-          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
-          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
-          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
-          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
           <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
           <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
-          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
-          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
-          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
           <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
           <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
           <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
@@ -282,7 +292,6 @@
           <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
           <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
           <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
-          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
           <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
           <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
           <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
@@ -303,15 +312,6 @@
           <li><a href="render_profile.html"><code>render_profile</code></a></li>
           <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
           <li><a href="format_real.html"><code>format_real</code></a></li>
-          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
-          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
-          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
-          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
-          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
-          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
-          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
-          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
-          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
           <li><a href="get_na_action.html"><code>get_na_action</code></a></li>
           <li><a href="set_na_action.html"><code>set_na_action</code></a></li>
           <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
@@ -361,15 +361,15 @@
 <p class="note">Section mapping source: R <code>metafor</code> commit 0031b3ea9d76a38fde69961af957a3fe16f40c1a (directory name of the extracted source archive); DESCRIPTION Version 5.3-4; <code>_pkgdown.yml</code> sha256 <code>5cf9b29dbc13</code>, topics resolved to Rd files through the <code>\alias{}</code> entries of the pinned <code>man/*.Rd</code>. Not independently checked against GitHub (no network use); see the project notes in the repository.</p>
 <ul class="toc-list"><li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
 <li><a href="#model-fitting">Model Fitting</a> (6)</li>
-<li><a href="#plots-figures">Plots / Figures</a> (20)</li>
+<li><a href="#plots-figures">Plots / Figures</a> (28)</li>
 <li><a href="#publication-bias">Publication Bias</a> (7)</li>
-<li><a href="#inference-methods">Inference Methods</a> (17)</li>
+<li><a href="#inference-methods">Inference Methods</a> (21)</li>
 <li><a href="#model-diagnostics">Model Diagnostics</a> (10)</li>
-<li><a href="#print-methods">Print Methods</a> (4)</li>
-<li><a href="#extractor-functions">Extractor Functions</a> (9)</li>
+<li><a href="#print-methods">Print Methods</a> (5)</li>
+<li><a href="#extractor-functions">Extractor Functions</a> (14)</li>
 <li><a href="#convenience-functions">Convenience Functions</a> (81)</li>
-<li><a href="#other-methods">Other Methods</a> (11)</li>
-<li><a href="#python-side-types-and-helpers">Python-side types and helpers</a> (94)</li><li><a href="#data-types">Data types</a> (30)</li></ul><section id="effect-sizes-outcome-measures-data-prep">
+<li><a href="#other-methods">Other Methods</a> (24)</li>
+<li><a href="#python-side-types-and-helpers">Python-side types and helpers</a> (63)</li><li><a href="#data-types">Data types</a> (30)</li></ul><section id="effect-sizes-outcome-measures-data-prep">
 <h2>Effect Sizes / Outcome Measures / Data Prep<a class="headerlink" href="#effect-sizes-outcome-measures-data-prep" title="Link to this heading">¶</a></h2>
 <p>Functions to compute various types of effect sizes / outcome measures and for data preparation.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
@@ -414,6 +414,14 @@
 <tr><td><a href="profile.html"><code>profile</code></a></td><td>profile.rma.uni, profile.rma.mv</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></td><td>profile.rma.ls</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="profile_selmodel.html"><code>profile_selmodel</code></a></td><td>profile.rma.uni.selmodel</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="plot_selmodel.html"><code>plot_selmodel</code></a></td><td>plot.rma.uni.selmodel</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="plot_permutest.html"><code>plot_permutest</code></a></td><td>plot.permutest.rma.uni</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="plot_vif.html"><code>plot_vif</code></a></td><td>plot.vif.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="points_regplot.html"><code>points_regplot</code></a></td><td>points.regplot</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></td><td>plot.rma.mv</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></td><td>plot.rma.glmm</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></td><td>qqnorm.rma.mv</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></td><td>qqnorm.rma.glmm</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="plot.html"><code>plot</code></a></td><td>plot.cumul.rma, plot.gosh.rma, plot.infl.rma.uni, ...</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="points.html"><code>points</code></a></td><td>points.regplot</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 </tbody></table></section>
@@ -448,6 +456,10 @@
 <tr><td><a href="cumul.html"><code>cumul</code></a></td><td>cumul, cumul.rma.mh, cumul.rma.peto, ...</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="hettest.html"><code>hettest</code></a></td><td>hettest</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="permutest_ls.html"><code>permutest_ls</code></a></td><td>permutest.rma.ls</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="update_rma.html"><code>update_rma</code></a></td><td>update.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
+<tr><td><a href="simulate_rma.html"><code>simulate_rma</code></a></td><td>simulate.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
+<tr><td><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></td><td>confint.rma.mv</td><td><span class="badge tr" title="Checked against R (translation test, 2 of 2)">Checked against R (translation test, 2 of 2)</span></td></tr>
+<tr><td><a href="confint_selmodel.html"><code>confint_selmodel</code></a></td><td>confint.rma.uni.selmodel</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="update.html"><code>update</code></a></td><td>update.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="simulate.html"><code>simulate</code></a></td><td>simulate.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 </tbody></table></section>
@@ -473,6 +485,7 @@
 <tr><td><a href="summary_escalc.html"><code>summary_escalc</code></a></td><td>summary.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="print_escalc.html"><code>print_escalc</code></a></td><td>print.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="format_escalc.html"><code>format_escalc</code></a></td><td>format.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
+<tr><td><a href="print_deltamethod.html"><code>print_deltamethod</code></a></td><td>print.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="summary.html"><code>summary</code></a></td><td>summary.escalc, summary.matreg, summary.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 </tbody></table></section>
 <section id="extractor-functions">
@@ -485,7 +498,12 @@
 <tr><td><a href="AIC.html"><code>AIC</code></a></td><td>AIC.matreg, AIC.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="BIC.html"><code>BIC</code></a></td><td>BIC.matreg, BIC.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="model_matrix.html"><code>model_matrix</code></a></td><td>model.matrix.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="se.html"><code>se</code></a></td><td>se, se.default, se.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></td><td>coef.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></td><td>vcov.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="se.html"><code>se</code></a></td><td>se</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="se_rma.html"><code>se_rma</code></a></td><td>se.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="formula_rma.html"><code>formula_rma</code></a></td><td>formula.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
+<tr><td><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></td><td>model.matrix.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
 <tr><td><a href="sigma.html"><code>sigma</code></a></td><td>sigma.matreg</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="formula.html"><code>formula</code></a></td><td>formula.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 </tbody></table></section>
@@ -527,6 +545,19 @@
 <tr><td><a href="cbind_escalc.html"><code>cbind_escalc</code></a></td><td>cbind.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="rbind_escalc.html"><code>rbind_escalc</code></a></td><td>rbind.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="head_escalc.html"><code>head_escalc</code></a></td><td>head.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
+<tr><td><a href="subset_list_rma.html"><code>subset_list_rma</code></a></td><td>[.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="set_list_rma.html"><code>set_list_rma</code></a></td><td>$&lt;-.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="head_list_rma.html"><code>head_list_rma</code></a></td><td>head.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="tail_list_rma.html"><code>tail_list_rma</code></a></td><td>tail.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></td><td>as.data.frame.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></td><td>as.matrix.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></td><td>[.vcovmat</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="format_vcovmat.html"><code>format_vcovmat</code></a></td><td>print.vcovmat</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></td><td>as.data.frame.anova.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></td><td>as.data.frame.list.anova.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></td><td>as.data.frame.confint.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></td><td>as.data.frame.list.confint.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
+<tr><td><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></td><td>as.data.frame.vif.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="as_data_frame.html"><code>as_data_frame</code></a></td><td>as.data.frame.anova.rma, as.data.frame.confint.rma, as.data.frame.list.anova.rma, ...</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="as_matrix.html"><code>as_matrix</code></a></td><td>as.matrix.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="head.html"><code>head</code></a></td><td>head.list.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
@@ -555,37 +586,16 @@
 <tr><td><a href="list_datasets.html"><code>list_datasets</code></a></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="dataset_info.html"><code>dataset_info</code></a></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="vcv_phylo.html"><code>vcv_phylo</code></a></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></td><td>coef.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></td><td>vcov.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="render_deltamethod.html"><code>render_deltamethod</code></a></td><td>print.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="print_deltamethod.html"><code>print_deltamethod</code></a></td><td>print.deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="se_default.html"><code>se_default</code></a></td><td>se.default</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="se_rma.html"><code>se_rma</code></a></td><td>se.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="formula_rma.html"><code>formula_rma</code></a></td><td>formula.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
-<tr><td><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></td><td>model.matrix.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
-<tr><td><a href="update_rma.html"><code>update_rma</code></a></td><td>update.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
-<tr><td><a href="simulate_rma.html"><code>simulate_rma</code></a></td><td>simulate.rma</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
 <tr><td><a href="update_formula.html"><code>update_formula</code></a></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
 <tr><td><a href="deparse_formula.html"><code>deparse_formula</code></a></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
 <tr><td><a href="fit_call.html"><code>fit_call</code></a></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
 <tr><td><a href="rnorm.html"><code>rnorm</code></a></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
-<tr><td><a href="subset_list_rma.html"><code>subset_list_rma</code></a></td><td>[.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="set_list_rma.html"><code>set_list_rma</code></a></td><td>$&lt;-.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="head_list_rma.html"><code>head_list_rma</code></a></td><td>head.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="tail_list_rma.html"><code>tail_list_rma</code></a></td><td>tail.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></td><td>as.data.frame.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></td><td>as.matrix.list.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="as_vcovmat.html"><code>as_vcovmat</code></a></td><td>vcov.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="vcov_mat.html"><code>vcov_mat</code></a></td><td>vcov.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></td><td>[.vcovmat</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="format_vcovmat.html"><code>format_vcovmat</code></a></td><td>print.vcovmat</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></td><td>as.data.frame.anova.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></td><td>as.data.frame.list.anova.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="format_list_anova.html"><code>format_list_anova</code></a></td><td>print.list.anova.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="print_list_anova.html"><code>print_list_anova</code></a></td><td>print.list.anova.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></td><td>as.data.frame.confint.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></td><td>as.data.frame.list.confint.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></td><td>as.data.frame.vif.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="summary_matreg.html"><code>summary_matreg</code></a></td><td>summary.matreg</td><td><span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></td></tr>
 <tr><td><a href="format_matreg.html"><code>format_matreg</code></a></td><td>print.matreg</td><td><span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></td></tr>
 <tr><td><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></td><td>print.summary.matreg</td><td><span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></td></tr>
@@ -599,7 +609,6 @@
 <tr><td><a href="render_rma_mv.html"><code>render_rma_mv</code></a></td><td>print.rma.mv</td><td><span class="badge tr" title="Checked against R (translation test, 84 of 85)">Checked against R (translation test, 84 of 85)</span></td></tr>
 <tr><td><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></td><td>print.summary.rma</td><td><span class="badge tr" title="Checked against R (translation test, 84 of 85)">Checked against R (translation test, 84 of 85)</span></td></tr>
 <tr><td><a href="abbreviate.html"><code>abbreviate</code></a></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 84 of 85)">Checked against R (translation test, 84 of 85)</span></td></tr>
-<tr><td><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></td><td>confint.rma.mv</td><td><span class="badge tr" title="Checked against R (translation test, 2 of 2)">Checked against R (translation test, 2 of 2)</span></td></tr>
 <tr><td><a href="ranef_mv.html"><code>ranef_mv</code></a></td><td>ranef.rma.mv</td><td><span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></td></tr>
 <tr><td><a href="weights_mv.html"><code>weights_mv</code></a></td><td>weights.rma.mv</td><td><span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></td></tr>
 <tr><td><a href="residuals_mv.html"><code>residuals_mv</code></a></td><td>residuals.rma</td><td><span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></td></tr>
@@ -620,15 +629,6 @@
 <tr><td><a href="render_profile.html"><code>render_profile</code></a></td><td>print.profile.rma</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="render_selmodel.html"><code>render_selmodel</code></a></td><td>print.rma.uni</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
 <tr><td><a href="format_real.html"><code>format_real</code></a></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></td></tr>
-<tr><td><a href="confint_selmodel.html"><code>confint_selmodel</code></a></td><td>confint.rma.uni.selmodel</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="plot_selmodel.html"><code>plot_selmodel</code></a></td><td>plot.rma.uni.selmodel</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="plot_permutest.html"><code>plot_permutest</code></a></td><td>plot.permutest.rma.uni</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="plot_vif.html"><code>plot_vif</code></a></td><td>plot.vif.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="points_regplot.html"><code>points_regplot</code></a></td><td>points.regplot</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></td><td>plot.rma.mv</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></td><td>plot.rma.glmm</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></td><td>qqnorm.rma.mv</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></td><td>qqnorm.rma.glmm</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="get_na_action.html"><code>get_na_action</code></a></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="set_na_action.html"><code>set_na_action</code></a></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
@@ -660,7 +660,7 @@
 <tr><td><a href="Matreg-class.html"><code>Matreg</code></a> <span class="tag">type</span></td><td>class matreg</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="EmmGrid.html"><code>EmmGrid</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="MetaforWarning.html"><code>MetaforWarning</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
-<tr><td><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
+<tr><td><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a> <span class="tag">type</span></td><td>class deltamethod</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 <tr><td><a href="RmaCall.html"><code>RmaCall</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></td></tr>
 <tr><td><a href="SummaryMatreg.html"><code>SummaryMatreg</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></td></tr>
 <tr><td><a href="ConfintMatreg.html"><code>ConfintMatreg</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></td></tr>

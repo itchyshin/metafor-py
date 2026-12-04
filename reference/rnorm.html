@@ -121,6 +121,14 @@
           <li><a href="profile.html"><code>profile</code></a></li>
           <li><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></li>
           <li><a href="profile_selmodel.html"><code>profile_selmodel</code></a></li>
+          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
+          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
+          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
+          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
+          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
+          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
+          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
+          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
           <li><a href="plot.html"><code>plot</code></a></li>
           <li><a href="points.html"><code>points</code></a></li>
         </ul></details></li>
@@ -149,6 +157,10 @@
           <li><a href="cumul.html"><code>cumul</code></a></li>
           <li><a href="hettest.html"><code>hettest</code></a></li>
           <li><a href="permutest_ls.html"><code>permutest_ls</code></a></li>
+          <li><a href="update_rma.html"><code>update_rma</code></a></li>
+          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
+          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
+          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
           <li><a href="update.html"><code>update</code></a></li>
           <li><a href="simulate.html"><code>simulate</code></a></li>
         </ul></details></li>
@@ -168,6 +180,7 @@
           <li><a href="summary_escalc.html"><code>summary_escalc</code></a></li>
           <li><a href="print_escalc.html"><code>print_escalc</code></a></li>
           <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
+          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
           <li><a href="summary.html"><code>summary</code></a></li>
         </ul></details></li>
         <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
@@ -177,7 +190,12 @@
           <li><a href="AIC.html"><code>AIC</code></a></li>
           <li><a href="BIC.html"><code>BIC</code></a></li>
           <li><a href="model_matrix.html"><code>model_matrix</code></a></li>
+          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
+          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
           <li><a href="se.html"><code>se</code></a></li>
+          <li><a href="se_rma.html"><code>se_rma</code></a></li>
+          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
+          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
           <li><a href="sigma.html"><code>sigma</code></a></li>
           <li><a href="formula.html"><code>formula</code></a></li>
         </ul></details></li>
@@ -213,6 +231,19 @@
           <li><a href="cbind_escalc.html"><code>cbind_escalc</code></a></li>
           <li><a href="rbind_escalc.html"><code>rbind_escalc</code></a></li>
           <li><a href="head_escalc.html"><code>head_escalc</code></a></li>
+          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
+          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
+          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
+          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
+          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
+          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
+          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
+          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
+          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
+          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
+          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
+          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
+          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
           <li><a href="as_data_frame.html"><code>as_data_frame</code></a></li>
           <li><a href="as_matrix.html"><code>as_matrix</code></a></li>
           <li><a href="head.html"><code>head</code></a></li>
@@ -238,37 +269,16 @@
           <li><a href="list_datasets.html"><code>list_datasets</code></a></li>
           <li><a href="dataset_info.html"><code>dataset_info</code></a></li>
           <li><a href="vcv_phylo.html"><code>vcv_phylo</code></a></li>
-          <li><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></li>
-          <li><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></li>
           <li><a href="render_deltamethod.html"><code>render_deltamethod</code></a></li>
-          <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
           <li><a href="se_default.html"><code>se_default</code></a></li>
-          <li><a href="se_rma.html"><code>se_rma</code></a></li>
-          <li><a href="formula_rma.html"><code>formula_rma</code></a></li>
-          <li><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></li>
-          <li><a href="update_rma.html"><code>update_rma</code></a></li>
-          <li><a href="simulate_rma.html"><code>simulate_rma</code></a></li>
           <li><a href="update_formula.html"><code>update_formula</code></a></li>
           <li><a href="deparse_formula.html"><code>deparse_formula</code></a></li>
           <li><a href="fit_call.html"><code>fit_call</code></a></li>
           <li><a href="#" aria-current="page"><code>rnorm</code></a></li>
-          <li><a href="subset_list_rma.html"><code>subset_list_rma</code></a></li>
-          <li><a href="set_list_rma.html"><code>set_list_rma</code></a></li>
-          <li><a href="head_list_rma.html"><code>head_list_rma</code></a></li>
-          <li><a href="tail_list_rma.html"><code>tail_list_rma</code></a></li>
-          <li><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li>
-          <li><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></li>
           <li><a href="as_vcovmat.html"><code>as_vcovmat</code></a></li>
           <li><a href="vcov_mat.html"><code>vcov_mat</code></a></li>
-          <li><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></li>
-          <li><a href="format_vcovmat.html"><code>format_vcovmat</code></a></li>
-          <li><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li>
-          <li><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></li>
           <li><a href="format_list_anova.html"><code>format_list_anova</code></a></li>
           <li><a href="print_list_anova.html"><code>print_list_anova</code></a></li>
-          <li><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li>
-          <li><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></li>
-          <li><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></li>
           <li><a href="summary_matreg.html"><code>summary_matreg</code></a></li>
           <li><a href="format_matreg.html"><code>format_matreg</code></a></li>
           <li><a href="format_summary_matreg.html"><code>format_summary_matreg</code></a></li>
@@ -282,7 +292,6 @@
           <li><a href="render_rma_mv.html"><code>render_rma_mv</code></a></li>
           <li><a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a></li>
           <li><a href="abbreviate.html"><code>abbreviate</code></a></li>
-          <li><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></li>
           <li><a href="ranef_mv.html"><code>ranef_mv</code></a></li>
           <li><a href="weights_mv.html"><code>weights_mv</code></a></li>
           <li><a href="residuals_mv.html"><code>residuals_mv</code></a></li>
@@ -303,15 +312,6 @@
           <li><a href="render_profile.html"><code>render_profile</code></a></li>
           <li><a href="render_selmodel.html"><code>render_selmodel</code></a></li>
           <li><a href="format_real.html"><code>format_real</code></a></li>
-          <li><a href="confint_selmodel.html"><code>confint_selmodel</code></a></li>
-          <li><a href="plot_selmodel.html"><code>plot_selmodel</code></a></li>
-          <li><a href="plot_permutest.html"><code>plot_permutest</code></a></li>
-          <li><a href="plot_vif.html"><code>plot_vif</code></a></li>
-          <li><a href="points_regplot.html"><code>points_regplot</code></a></li>
-          <li><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></li>
-          <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
-          <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
-          <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
           <li><a href="get_na_action.html"><code>get_na_action</code></a></li>
           <li><a href="set_na_action.html"><code>set_na_action</code></a></li>
           <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
