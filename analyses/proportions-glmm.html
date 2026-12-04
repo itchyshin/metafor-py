@@ -244,7 +244,7 @@ are then pooled as if they were normally distributed with known variances. The s
 <span class="n">glmm_ee</span>      <span class="o">=</span> <span class="n">mf</span><span class="o">.</span><span class="n">rma_glmm</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"PLO"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">,</span> <span class="o">**</span><span class="n">counts</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+<p>These snippets run on their own from the project folder (see Getting started).</p>
 <p>The R snippet keeps one data frame per scale, as <code class="docutils literal notranslate"><span class="pre">escalc</span></code> returns the data with <code class="docutils literal notranslate"><span class="pre">yi</span></code> and <code class="docutils literal notranslate"><span class="pre">vi</span></code> added. The Python snippet
 holds the four results in a dictionary built by a comprehension and unpacks the four fits from a generator; the counts
 travel as keyword arguments (<code class="docutils literal notranslate"><span class="pre">**counts</span></code>).</p>

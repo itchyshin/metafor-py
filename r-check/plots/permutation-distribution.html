@@ -226,7 +226,7 @@ permr3 &lt;- permutest(res3, iter = 2000, progbar = FALSE)
 permr3
 png(&quot;perm_bcg_R.png&quot;, width = 7, height = 4.5, units = &quot;in&quot;, res = 200)
 plot(permr3, lwd = c(2, 2, 0, 4), legend = TRUE)
-dev.off()</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.py</span></code>) run these snippets and
+dev.off()</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-permutation-distribution.py</span></code>) run these snippets and
 additionally write the numbers to a results file. In Python the arguments are <code class="docutils literal notranslate"><span class="pre">mf.permutest(res,</span> <span class="pre">exact=True)</span></code> and <code class="docutils literal notranslate"><span class="pre">mf.plot_permutest(perm)</span></code> (R’s <code class="docutils literal notranslate"><span class="pre">plot</span></code> method is a function of its own there).</p>
 </section>
 <section id="figures">

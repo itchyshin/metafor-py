@@ -179,7 +179,7 @@ sapply(fit_lmer, fixef); sapply(fit_lmer, function(f) as.numeric(VarCorr(f)$stud
 # With a moderator (mean age of the sample)
 res_age &lt;- rma(yi, vi, mods = ~ meanage, data = dat, method = &quot;REML&quot;)
 lm_age  &lt;- lm(yi ~ meanage, weights = 1/(vi + res_age$tau2), data = dat)
-coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started) (nlme and lme4 for the R mixed-model fits, <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> for the Python regression). The scripts that produced the saved results
+coef(res_age); coef(lm_age)</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started) (nlme and lme4 for the R mixed-model fits, <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> for the Python regression). The scripts that produced the saved results
 (<code class="docutils literal notranslate"><span class="pre">tips-rma-vs-lm-lme-lmer.R</span></code>, <code class="docutils literal notranslate"><span class="pre">tips-rma-vs-lm-lme-lmer.py</span></code>) run these snippets and additionally write the numbers to a results file.</p>
 </section>
 <section id="results">

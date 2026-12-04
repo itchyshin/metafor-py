@@ -221,7 +221,7 @@ events out of patients, Poisson for events over person-time. These are generaliz
 <span class="nb">print</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">irr_el</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+<p>These snippets run on their own from the project folder (see Getting started).</p>
 <p>In R the default for <code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> with odds ratios takes the noncentral hypergeometric density from the BiasedUrn package. That
 package was not installed here, so the R snippet asks for the density that <code>metafor</code> computes itself
 (<code class="docutils literal notranslate"><span class="pre">control</span> <span class="pre">=</span> <span class="pre">list(dnchgcalc</span> <span class="pre">=</span> <span class="pre">&quot;dnoncenhypergeom&quot;)</span></code>). This is the same model.</p>

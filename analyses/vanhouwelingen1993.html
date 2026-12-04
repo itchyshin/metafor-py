@@ -232,7 +232,7 @@ or recurrent bleeding, which 25 of the 27 trials give for both arms.</p>
 <span class="n">ll_common</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">condlik</span><span class="p">(</span><span class="o">*</span><span class="n">cell</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">el_ee</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="mi">0</span><span class="p">])))</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">)</span>   <span class="c1"># check against el_ee</span>
 </pre></div>
 </div>
-<p>These snippets run on their own from a clone of the repository (see Getting started).</p>
+<p>These snippets run on their own from the project folder (see Getting started).</p>
 <p>In R the default for <code class="docutils literal notranslate"><span class="pre">CM.EL</span></code> takes the noncentral hypergeometric density from the BiasedUrn package. That package was not
 installed here, so the R snippet asks for the density that <code>metafor</code> computes itself (<code class="docutils literal notranslate"><span class="pre">control</span> <span class="pre">=</span> <span class="pre">list(dnchgcalc</span> <span class="pre">=</span> <span class="pre">&quot;dnoncenhypergeom&quot;)</span></code>).
 This is the same model.</p>

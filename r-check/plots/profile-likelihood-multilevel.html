@@ -257,7 +257,7 @@ tidy &lt;- function(sav, labels, file, width) {
   dev.off()
 }
 tidy(sav, c(&quot;district variance&quot;, &quot;school variance&quot;), &quot;profile_three_level_tidy_R.png&quot;, 9)
-tidy(savb, c(&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;), &quot;profile_multivariate_tidy_R.png&quot;, 12)</code></pre></div></div><p>These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.py</span></code>) run these snippets and
+tidy(savb, c(&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;), &quot;profile_multivariate_tidy_R.png&quot;, 12)</code></pre></div></div><p>These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.R</span></code>, <code class="docutils literal notranslate"><span class="pre">plots-profile-likelihood-multilevel.py</span></code>) run these snippets and
 additionally write the numbers to a results file. In Python the plot function is <code class="docutils literal notranslate"><span class="pre">mf.plot_profile(profile_object)</span></code> (R calls <code class="docutils literal notranslate"><span class="pre">plot</span></code> on the profile object); it
 returns the recorded drawing, and the figure is a matplotlib figure.</p>
 </section>

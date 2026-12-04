@@ -243,7 +243,7 @@ pr &lt;- predict(res)
 pdf(NULL)   # draw on a throwaway device
 fonts_status &lt;- tryCatch({ forest(res, fonts = c(&quot;serif&quot;, &quot;sans&quot;)); &quot;accepted&quot; }, error = function(e) paste(&quot;error:&quot;, conditionMessage(e)))
 invisible(dev.off())
-cat(&quot;fonts:&quot;, fonts_status, &quot;\n&quot;)</code></pre></div></div><p>The first three snippets run on their own from a clone of the repository (see Getting started); the second-figure snippets continue from them. In Python, <code class="docutils literal notranslate"><span class="pre">textstyle.py</span></code> (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does
+cat(&quot;fonts:&quot;, fonts_status, &quot;\n&quot;)</code></pre></div></div><p>The first three snippets run on their own from the project folder (see Getting started); the second-figure snippets continue from them. In Python, <code class="docutils literal notranslate"><span class="pre">textstyle.py</span></code> (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does
 not do that by itself. The scripts that produced the saved results (<code class="docutils literal notranslate"><span class="pre">bmj.R</span></code>, <code class="docutils literal notranslate"><span class="pre">bmj.py</span></code>) run these snippets and additionally write the numbers to a results file.</p>
 </section>
 <section id="results">
