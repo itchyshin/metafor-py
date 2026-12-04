@@ -1,0 +1,40 @@
+name: Coverage
+
+# Prepared for review, never run. Pull requests and manual runs only (no push trigger), Linux only,
+# to keep GitHub Actions minutes low. The upload needs the repository secret CODECOV_TOKEN: the owner adds it in
+# Settings > Secrets and variables > Actions. The token value is a secret and must never be written into a file.
+on: [pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coverage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: python -m pip install -e ".[test,tables,plot]" coverage pytest-cov
+      - name: Run tests with coverage
+        # The tests also import the metadat data package; see tests/port for the sibling checkout they expect.
+        run: python -m pytest tests -q -p no:cacheprovider --cov=src/metafor --cov-report=xml --cov-report=term
+      - name: Upload to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
