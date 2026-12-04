@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of to.long(), to.table(), to.wide(), rcalc(), blsplit() and bldiag()
+# Python version of to.long(), to.table(), to.wide(), rcalc(), blsplit() and bldiag()
 # from the R package 'metafor' 5.3-4 (to.long.r, to.table.r, to.wide.r, rcalc.r,
 # blsplit.r, bldiag.r and the internal helpers they call; pinned commit 0031b3e).
 # The computations, argument names, defaults and error messages follow the R source;
-# original R code Copyright (C) Wolfgang Viechtbauer.  This port is distributed under
-# the same licence (GPL-2.0-or-later).  See PROVENANCE-W1-reshape.md.
-"""Reshaping helpers (group 'reshape'): to_long, to_table, to_wide, rcalc, blsplit, bldiag.
+# original R code Copyright (C) Wolfgang Viechtbauer.  This version is distributed under
+# the same licence (GPL-2.0-or-later).  See PROVENANCE-reshape.md.
+"""Reshaping helpers: to_long, to_table, to_wide, rcalc, blsplit, bldiag.
+
+Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 
 Data representation
 -------------------
@@ -186,6 +188,11 @@ class RArray(np.ndarray):
     def colnames(self):
         return None if self.dimnames is None or len(self.dimnames) < 2 else self.dimnames[1]
 
+    def format(self):
+        """What R's print() of this matrix / array writes (one ', , k' block per trailing slice)."""
+        from ._rformat import array_lines
+        return "\n".join(array_lines(np.asarray(self), self.dimnames))
+
 
 RMatrix = RArray
 
@@ -235,11 +242,13 @@ class RSparse:
 class RFrame:
     """Minimal R data.frame: ordered columns (names may repeat), row names, numpy/Factor columns."""
 
-    def __init__(self, names, columns, row_names=None):
+    def __init__(self, names, columns, row_names=None, attrs=None, col_attrs=None):
         self._names = [str(n) for n in names]
         self._cols = list(columns)
         n = self._len(self._cols[0]) if self._cols else 0
         self.row_names = list(row_names) if row_names is not None else [str(i + 1) for i in range(n)]
+        self.attrs = dict(attrs or {})  # R: attributes(df) beyond names / row.names / class
+        self.col_attrs = dict(col_attrs or {})  # R: attributes(df$col), keyed by column name
 
     @staticmethod
     def _len(c):
@@ -279,10 +288,10 @@ class RFrame:
         return self._cols[i]
 
     def to_dict(self):
-        out = {}
-        for n, c in zip(self._names, self._cols):
-            out.setdefault(n, c)
-        return out
+        """The columns by name.  A name that occurs more than once (R keeps both columns, for example when
+        to_long() adds a column ``n`` to data that already has one) gets R's make.unique() suffix (``n.1``), so
+        no column is lost; ``x["n"]`` still returns the first one, as ``x$n`` does in R."""
+        return dict(zip(_make_unique(self._names, "."), self._cols))
 
     def take(self, idx):
         idx = np.asarray(idx, dtype=int)
@@ -300,7 +309,17 @@ class RFrame:
             self._cols.append(col)
 
     def copy(self):
-        return RFrame(self._names, list(self._cols), self.row_names)
+        return RFrame(self._names, list(self._cols), self.row_names, self.attrs, self.col_attrs)
+
+    def head(self, n=6):
+        """R head.data.frame: the first n rows (n < 0: all but the last |n|)."""
+        n = min(n, self.nrow) if n >= 0 else max(self.nrow + n, 0)
+        return self.take(np.arange(n))
+
+    def format(self):
+        """What R's print.data.frame() writes."""
+        from ._rformat import frame_lines
+        return "\n".join(frame_lines(self._names, self._cols, self.row_names))
 
     def __repr__(self):
         return "RFrame(names=%r, nrow=%d)" % (self._names, self.nrow)
@@ -339,6 +358,8 @@ def _as_frame(data):
         names = cn if cn is not None else ["X%d" % (j + 1) for j in range(data.shape[1])]
         a = np.asarray(data)
         return RFrame(names, [_as_col(a[:, j]) for j in range(a.shape[1])])
+    if hasattr(data, "columns") and hasattr(data, "to_dict") and not isinstance(data, dict):
+        data = {c: data[c].to_numpy() for c in data.columns}  # pandas DataFrame
     if hasattr(data, "to_dict") and hasattr(data, "keys") and not isinstance(data, dict):
         data = data.to_dict()
     if isinstance(data, dict):
@@ -490,36 +511,9 @@ def _any(x):
 
 
 def _chksubset(x, k, stoponk0=True):
-    """R: .chksubset (numeric subsets are 1-based positions); returns a boolean mask or None."""
-    if x is None:
-        return None
-    arr = np.atleast_1d(np.asarray(x))
-    if arr.size == 0:
-        raise ValueError("Argument 'subset' is of length 0.")
-    if arr.dtype.kind in "US" or (arr.dtype.kind == "O" and any(isinstance(z, str) for z in arr)):
-        raise ValueError("Argument 'subset' is not a logical or numeric vector.")
-    if arr.dtype.kind == "b" or (arr.dtype.kind == "O" and all(z is None or isinstance(z, (bool, np.bool_)) for z in arr)):
-        mask = np.array([False if z is None else bool(z) for z in arr], dtype=bool)
-        if len(mask) != k:
-            raise ValueError("Length of the 'subset' argument (%d) is not of length k = %d." % (len(mask), k))
-    else:
-        v = np.array([np.nan if _isna(z) else float(z) for z in arr], dtype=float)
-        v = v[~np.isnan(v)]
-        v = np.round(v).astype(int)
-        v = v[v != 0]
-        if (v > 0).any() and (v < 0).any():
-            raise ValueError("Cannot mix positive and negative values in 'subset' argument.")
-        if (v > 0).all():
-            if (v > k).any():
-                raise ValueError("Argument 'subset' includes values larger than k = %d." % k)
-            mask = np.isin(np.arange(1, k + 1), v)
-        else:
-            if (v < -k).any():
-                raise ValueError("Argument 'subset' includes values larger than k = %d." % k)
-            mask = ~np.isin(np.arange(1, k + 1), np.abs(v))
-    if stoponk0 and not mask.any():
-        raise ValueError("Stopped because k = 0 after subsetting.")
-    return mask
+    """R: .chksubset(); the shared helper in _rhelp (1-based numbers, negative drops, boolean masks)."""
+    from ._rhelp import chksubset
+    return chksubset(x, k, "subset", stoponk0=stoponk0)
 
 
 def _sub(x, mask):
@@ -870,12 +864,112 @@ def to_long(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None
             t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None,
             ti=None, sdi=None, ni=None, data=None, slab=None, subset=None, add=0.5, to="none",
             drop00=False, vlong=False, append=True, var_names=None):
-    """Convert summary data to the long format (R: to.long()).
+    """Convert summary data from vector format to long format.
 
-    Returns an :class:`RFrame`.  ``ai``, ``bi``, ... (and ``slab``) are arrays or names of columns
-    of ``data``; ``subset`` is a logical mask or 1-based positions (R semantics); ``append`` is
-    True/False, 1-based column positions or (partial) column names; ``var_names`` replaces R's
-    ``var.names``.  The na.action is read from :data:`OPTIONS`.
+    Takes summary data held in vectors (one element per study), as used by
+    ``escalc``, and builds the corresponding long-format data set (R:
+    ``to.long()``).
+
+    For 2x2 table data (``ai``, ``bi``, ``ci``, ``di``, or ``ai``, ``ci``,
+    ``n1i``, ``n2i``), the long format has two rows per study: a factor
+    ``study``, a group indicator ``group`` (coded 1 and 2) and the counts
+    ``out1`` and ``out2`` of the two outcomes. With ``vlong=True`` there
+    are four rows per study: ``study``, ``group``, an outcome indicator
+    ``outcome`` (1 and 2) and the frequency ``freq``.
+
+    Parameters
+    ----------
+    measure : str
+        Effect size measure matching the supplied summary data (for example
+        ``"OR"``, ``"RR"`` or ``"RD"`` for 2x2 tables). Which specific measure
+        is chosen does not matter, as long as it corresponds to the type of
+        summary data given. See ``escalc`` for the data types.
+    ai, bi, ci, di : array_like or str, optional
+        Cell frequencies of 2x2 tables (upper left, upper right, lower left,
+        lower right).
+    n1i, n2i : array_like or str, optional
+        Group sizes or row totals (first and second group/row).
+    x1i, x2i : array_like or str, optional
+        Numbers of events in the first and second group.
+    t1i, t2i : array_like or str, optional
+        Total person-times in the first and second group.
+    m1i, m2i : array_like or str, optional
+        Means in the first and second group (or at the first and second time
+        point).
+    sd1i, sd2i : array_like or str, optional
+        Standard deviations in the first and second group (or time point).
+    xi : array_like or str, optional
+        Frequencies of the event of interest.
+    mi : array_like or str, optional
+        Frequencies of the complement of the event of interest, or group
+        means.
+    ri : array_like or str, optional
+        Raw correlation coefficients.
+    ti : array_like or str, optional
+        Total person-times.
+    sdi : array_like or str, optional
+        Standard deviations.
+    ni : array_like or str, optional
+        Sample or group sizes.
+    data : data frame, dict or None, optional
+        Data containing the variables named in the arguments above.
+    slab : array_like or str, optional
+        Study labels.
+    subset : array_like, optional
+        Logical vector or 1-based positions selecting the studies to keep.
+    add, to, drop00 :
+        As in ``escalc`` (continuity correction amount, when to apply it, and
+        whether to drop studies with two zero cells). Defaults 0.5, "none",
+        False.
+    vlong : bool, default False
+        Whether to use a very long format (only for 2x2 or 1x2 table data).
+    append : bool, int, str or array_like, default True
+        If True and ``data`` is given, the long-format data are appended to
+        ``data`` (rows repeated as needed). A vector of 1-based column
+        positions or (partial) column names selects which variables of
+        ``data`` to append. False appends nothing.
+    var_names : sequence of str, optional
+        Variable names for the long-format data (the length depends on the
+        data type). If None, defaults are used.
+
+    Returns
+    -------
+    RFrame
+        A data frame with ``k``, ``2 * k`` or ``4 * k`` rows (``k`` studies)
+        and a number of columns that depends on the data type. Use
+        ``.to_dict()`` to get the columns.
+
+    See Also
+    --------
+    to_table : Convert summary data to an array of tables.
+    to_wide : Convert arm-level data from long to wide format.
+    escalc : Compute effect sizes from the same inputs.
+
+    References
+    ----------
+    Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor
+    package. *Journal of Statistical Software*, 36(3), 1-48.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> out = mf.to_long(measure="OR", ai=[10, 12], bi=[90, 88],
+    ...                  ci=[20, 25], di=[80, 75])
+    >>> out.nrow
+    4
+    >>> list(out.to_dict())
+    ['study', 'group', 'out1', 'out2']
+    >>> out["out1"].tolist()
+    [10.0, 20.0, 12.0, 25.0]
+
+    The very long format:
+
+    >>> out = mf.to_long(measure="OR", ai=[10, 12], bi=[90, 88],
+    ...                  ci=[20, 25], di=[80, 75], vlong=True)
+    >>> out.nrow
+    8
+    >>> out["freq"].tolist()
+    [10.0, 90.0, 20.0, 80.0, 12.0, 88.0, 25.0, 75.0]
     """
     na_act = _setup(measure, None, None, None, None, add, to, drop00, False)
     has_data = data is not None
@@ -1032,11 +1126,101 @@ def to_table(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=Non
              t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None,
              ti=None, sdi=None, ni=None, data=None, slab=None, subset=None, add=0.5, to="none",
              drop00=False, rows=None, cols=None, **kwargs):
-    """Convert summary data to an array of (k) tables (R: to.table()); returns an :class:`RArray`
-    of shape (nrow, ncol, k) with dimnames (rows, cols, study labels).
+    """Convert summary data from vector format to table format.
 
-    R has no ``append``/``vlong``/``var.names`` arguments for this function; passing them raises
-    the same 'unused argument' error as R.
+    Takes summary data held in vectors (one element per study), as used by
+    ``escalc``, and builds an array of ``k`` tables, one per study (R:
+    ``to.table()``). For 2x2 table data the result has shape ``(2, 2, k)``.
+
+    Parameters
+    ----------
+    measure : str
+        Effect size measure matching the supplied summary data (for example
+        ``"OR"``, ``"RR"`` or ``"RD"`` for 2x2 tables). Which specific measure
+        is chosen does not matter, as long as it corresponds to the type of
+        summary data given. See ``escalc`` for the data types.
+    ai, bi, ci, di : array_like or str, optional
+        Cell frequencies of 2x2 tables (upper left, upper right, lower left,
+        lower right).
+    n1i, n2i : array_like or str, optional
+        Group sizes or row totals (first and second group/row).
+    x1i, x2i : array_like or str, optional
+        Numbers of events in the first and second group.
+    t1i, t2i : array_like or str, optional
+        Total person-times in the first and second group.
+    m1i, m2i : array_like or str, optional
+        Means in the first and second group (or at the first and second time
+        point).
+    sd1i, sd2i : array_like or str, optional
+        Standard deviations in the first and second group (or time point).
+    xi : array_like or str, optional
+        Frequencies of the event of interest.
+    mi : array_like or str, optional
+        Frequencies of the complement of the event of interest, or group
+        means.
+    ri : array_like or str, optional
+        Raw correlation coefficients.
+    ti : array_like or str, optional
+        Total person-times.
+    sdi : array_like or str, optional
+        Standard deviations.
+    ni : array_like or str, optional
+        Sample or group sizes.
+    data : data frame, dict or None, optional
+        Data containing the variables named in the arguments above.
+    slab : array_like or str, optional
+        Study labels.
+    subset : array_like, optional
+        Logical vector or 1-based positions selecting the studies to keep.
+    add, to, drop00 :
+        As in ``escalc`` (continuity correction amount, when to apply it, and
+        whether to drop studies with two zero cells). Defaults 0.5, "none",
+        False.
+    rows : sequence of str, optional
+        Row (group) names for the tables.
+    cols : sequence of str, optional
+        Column (outcome) names for the tables.
+    **kwargs
+        Not used. Unsupported arguments (for example ``append``, ``vlong``,
+        ``var_names``) raise an "unused argument" ``TypeError``.
+
+    Returns
+    -------
+    RArray
+        An array of shape ``(nrow, ncol, k)`` (1 or 2 rows, and a number of
+        columns that depends on the data type) with dimension names (rows,
+        columns, study labels) in the ``dimnames`` attribute.
+
+    See Also
+    --------
+    to_long : Convert summary data to long format.
+    escalc : Compute effect sizes from the same inputs.
+
+    References
+    ----------
+    Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor
+    package. *Journal of Statistical Software*, 36(3), 1-48.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> tab = mf.to_table(measure="OR", ai=[10, 12], bi=[90, 88],
+    ...                   ci=[20, 25], di=[80, 75], slab=["s1", "s2"])
+    >>> tab.shape
+    (2, 2, 2)
+    >>> np.asarray(tab)[:, :, 0].tolist()
+    [[10.0, 90.0], [20.0, 80.0]]
+    >>> [str(s) for s in tab.dimnames[2]]
+    ['s1', 's2']
+
+    With row and column names:
+
+    >>> tab = mf.to_table(measure="OR", ai=[10, 12], bi=[90, 88],
+    ...                   ci=[20, 25], di=[80, 75],
+    ...                   rows=["trt", "ctl"], cols=["yes", "no"])
+    >>> tab.dimnames[:2]
+    [['trt', 'ctl'], ['yes', 'no']]
     """
     if kwargs:
         def rv(v):
@@ -1146,11 +1330,81 @@ def _scalar_arg(v):
 
 def to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=(".1", ".2"), addid=True,
             addcomp=True, adddesign=True, minlen=2, var_names=("id", "comp", "design")):
-    """Restructure arm-level data to a wide (one row per contrast) format (R: to.wide()).
+    """Convert data from long format to wide format.
 
-    ``study``/``grp`` are a column name (partial matching, as R's charmatch) or a 1-based
-    position; ``grpvars`` a list of names/positions.  Studies with a single arm get NA in the
-    second set of columns.  Returns an :class:`RFrame`.
+    Restructures arm-level (long format) data, with one row per study group
+    (for example treatment arm), to a wide format in which each group of a
+    study is contrasted against a reference group (R: ``to.wide()``).
+
+    A two-group study gives one row (first group against the second, the
+    reference). A study with more than two groups gives several rows, with
+    the reference group repeated as often as needed. If a study does not
+    contain the reference group, another group of that study is used: the
+    last level (of the factor ``grp``) that occurs in the study. The names of
+    the group-level variables get the strings in ``postfix`` appended for the
+    first and second group.
+
+    Parameters
+    ----------
+    data : data frame or dict
+        Data in long format.
+    study : str or int
+        Name (partial matching is allowed) or 1-based position of the study
+        variable.
+    grp : str or int
+        Name (partial matching is allowed) or 1-based position of the group
+        variable.
+    ref : str, optional
+        Reference group (must be one of the groups in ``grp``). If None, the
+        most frequently occurring group is used.
+    grpvars : sequence of str or int
+        Names or 1-based positions of the group-level variables. The other
+        variables are treated as study-level variables.
+    postfix : sequence of str, default (".1", ".2")
+        Two strings appended to the names of the group-level variables for
+        the first and second group.
+    addid : bool, default True
+        Whether to add a row id variable.
+    addcomp : bool, default True
+        Whether to add a comparison id variable (which two groups are
+        compared).
+    adddesign : bool, default True
+        Whether to add a design id variable (which groups the study
+        included).
+    minlen : int, default 2
+        Minimum length of the shortened group names used in the comparison
+        and design variables (they may be longer to stay unique).
+    var_names : sequence of str, default ("id", "comp", "design")
+        Names of the id, comparison and design variables.
+
+    Returns
+    -------
+    RFrame
+        A data frame with rows contrasting groups against a reference group
+        and columns for the study-level variables, the two sets of
+        group-level variables and the requested id variables. Studies with
+        a single group get missing values in the second set of columns.
+
+    See Also
+    --------
+    to_long : Convert summary data to long format.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = {"study": [1, 1, 2, 2, 2],
+    ...        "trt": ["A", "B", "A", "B", "C"],
+    ...        "n": [20, 22, 30, 31, 29],
+    ...        "mean": [1.0, 1.5, 2.0, 2.2, 2.9]}
+    >>> out = mf.to_wide(dat, study="study", grp="trt",
+    ...                  grpvars=["n", "mean"])
+    >>> out.nrow
+    3
+    >>> list(out.to_dict())  # doctest: +NORMALIZE_WHITESPACE
+    ['study', 'trt.1', 'n.1', 'mean.1', 'trt.2', 'n.2', 'mean.2', 'id',
+     'comp', 'design']
+    >>> out["comp"].tolist()
+    ['B-A', 'B-A', 'C-A']
     """
     if data is None:
         raise ValueError("Argument 'data' must be specified.")
@@ -1335,6 +1589,11 @@ class RList(list):
         super().__init__(items)
         self.names = None if names is None else list(names)
 
+    def format(self, prefix=""):
+        """What R's print() of this list writes ('$name' / '[[i]]' tags; nested lists get compound tags)."""
+        from ._rformat import list_lines
+        return "\n".join(list_lines(list(self), self.names, prefix))
+
 
 def _wide_all_onearm(data, gpos, rows, nvars, postfix, addid, addcomp, adddesign, vn):
     """to.wide() when every study has a single arm: R returns a malformed unnamed list-matrix, flattened
@@ -1429,14 +1688,48 @@ def _to_dense(x):
 
 
 def bldiag(*blocks, order=None, order_called=False):
-    """Construct a block-diagonal matrix (R: bldiag()).
+    """Construct a block-diagonal matrix.
 
-    ``bldiag(m1, m2, ...)`` or ``bldiag([m1, m2, ...])``.  Scalars/vectors become diagonal
-    matrices, sparse inputs are densified, 0x? / ?x0 matrices are skipped.  ``order`` permutes
-    rows and columns as in R: ``out[s, s] <- out`` with ``s = order(order)``, except when
-    ``order_called`` is True (R decides this from the expression ``order(...)``; set it when
-    ``order`` is itself the result of ``order()``), in which case ``s = order``.
-    Returns an :class:`RArray` (class 'vcovmat' is kept when any input has it).
+    Builds a block-diagonal matrix from individual matrices or a list of
+    matrices (R: ``bldiag()``). Off-diagonal blocks are filled with zeros.
+    Scalars and vectors become diagonal matrices, sparse inputs are
+    converted to dense matrices, and empty (0 x n or n x 0) matrices are
+    skipped.
+
+    Parameters
+    ----------
+    *blocks : array_like or list of array_like
+        Matrices, either as separate arguments (``bldiag(m1, m2)``) or as a
+        single list (``bldiag([m1, m2])``).
+    order : array_like, optional
+        A variable by which the rows and columns of the (square) result are
+        reordered, for example a cluster or time variable of the stacked
+        blocks. The rows and columns are permuted as in R by
+        ``out[s, s] <- out`` with ``s = order(order)``.
+    order_called : bool, default False
+        In R the ordering is applied differently when ``order`` is given as
+        the expression ``order(...)``; set this to True to mimic that case.
+
+    Returns
+    -------
+    ndarray
+        The block-diagonal matrix.
+
+    See Also
+    --------
+    blsplit : Split a block-diagonal matrix into its blocks.
+    rma_mv : Model fitting function that accepts such a matrix for ``V``.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> b1 = np.array([[1.0, 0.5], [0.5, 1.0]])
+    >>> b2 = np.array([[2.0]])
+    >>> np.asarray(mf.bldiag(b1, b2)).tolist()
+    [[1.0, 0.5, 0.0], [0.5, 1.0, 0.0], [0.0, 0.0, 2.0]]
+    >>> np.asarray(mf.bldiag([b1, b2])).shape
+    (3, 3)
     """
     mlist = list(blocks)
     if len(mlist) == 1 and isinstance(mlist[0], (list, tuple, dict)):
@@ -1531,11 +1824,58 @@ def _resolve_fun(fun):
 
 
 def blsplit(x, cluster=None, fun=None, args=None, sort=False):
-    """Split a (block-diagonal) matrix into a dict of blocks by cluster (R: blsplit()).
+    """Split a block-diagonal matrix into a list of sub-matrices.
 
-    Keys are the cluster labels (as.character); ``None`` is the key of an NA cluster.  ``fun`` is a
-    callable (or the name of a numpy function) applied to each block; ``args`` is a dict (named
-    extra arguments), a list/tuple (positional extra arguments) or None.
+    Splits a (block-diagonal) matrix into the blocks belonging to each value
+    of a clustering variable (R: ``blsplit()``).
+
+    Parameters
+    ----------
+    x : array_like
+        A square symmetric matrix (typically block diagonal). Sparse
+        matrices are accepted.
+    cluster : array_like
+        Clustering variable (one value per row of ``x``) used for the
+        split.
+    fun : callable or str, optional
+        A function (or the name of a numpy function) applied to each
+        sub-matrix.
+    args : dict, list, tuple or None, optional
+        Additional arguments for ``fun``: a dict gives named arguments, a
+        list or tuple gives positional arguments.
+    sort : bool, default False
+        Whether to sort the result by the unique cluster values. If False,
+        blocks are in order of first appearance.
+
+    Returns
+    -------
+    dict
+        Sub-matrices (or the results of ``fun``) keyed by the cluster
+        label (as a string; the key ``None`` stands for a missing cluster
+        value).
+
+    Raises
+    ------
+    ValueError
+        If ``cluster`` is missing, or ``x`` is not a symmetric matrix.
+
+    See Also
+    --------
+    bldiag : Construct a block-diagonal matrix.
+    vcalc : Construct a variance-covariance matrix of dependent estimates.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> V = mf.bldiag(np.array([[1.0, 0.5], [0.5, 1.0]]), np.array([[2.0]]))
+    >>> blocks = mf.blsplit(V, cluster=[1, 1, 2])
+    >>> list(blocks)
+    ['1', '2']
+    >>> np.asarray(blocks["1"]).tolist()
+    [[1.0, 0.5], [0.5, 1.0]]
+    >>> {k: v.tolist() for k, v in mf.blsplit(V, [1, 1, 2], fun=np.diag).items()}
+    {'1': [1.0, 1.0], '2': [2.0]}
     """
     if cluster is None:
         raise ValueError("Must specify the 'cluster' variable.")
@@ -1608,7 +1948,7 @@ def _blsub(x, dense, dn, idx, is_sparse):
     na = [idx[i] is None for i in sel]
     if is_sparse:
         if any(na):
-            raise ValueError("Cannot use NA indices with a sparse matrix in this port.")
+            raise ValueError("Cannot use NA indices with a sparse matrix.")
         return x.subset(sel, sel)
     a = np.asarray(dense, dtype=float)
     out = a[np.ix_(sel, sel)].copy()
@@ -1661,12 +2001,110 @@ def _r_atanh(r):
 
 
 def rcalc(x, ni=None, data=None, rtoz=False, nfun="min", sparse=False, **kwargs):
-    """Construct correlation-coefficient data and its var-cov matrix (R: rcalc()).
+    """Calculate the variance-covariance matrix of dependent correlations.
 
-    ``x`` is a formula string ('ri ~ var1 + var2 | study'), a square matrix or a list/dict of
-    matrices.  Returns ``{'dat': RFrame, 'V': RArray}`` (or the list of such dicts if
-    ``simplify=False``; ``{'dat': None, 'V': None}`` for a 0x0/1x1 matrix).  Optional keyword
-    arguments (R's ``...``): upper, simplify, rowid, vnames, noid.
+    Builds a data set of correlation coefficients, and the matching
+    variance-covariance matrix, for correlations computed from the same
+    sample of subjects (R: ``rcalc()``). The result can then be analyzed
+    with ``rma_mv``.
+
+    Two cases are distinguished when computing the covariance of two
+    correlations: *overlapping* (one variable in common, as in ``r12`` and
+    ``r13``; the covariance depends on ``r23``) and *non-overlapping* (no
+    variable in common, as in ``r12`` and ``r34``; it depends on ``r13``,
+    ``r14``, ``r23`` and ``r24``). The equations are in Steiger (1980) and
+    Olkin and Finn (1990). Raw correlations use ``n - 1`` in the
+    denominator, consistent with the usual sampling variance of a
+    correlation.
+
+    Parameters
+    ----------
+    x : str, array_like or list of array_like
+        A formula string of the form ``"ri ~ var1 + var2 | study"`` (the
+        study part may be omitted for a single study), or a correlation
+        matrix, or a list (or dict) of correlation matrices.
+    ni : array_like, scalar or str
+        Sample sizes on which the correlations are based. With a formula,
+        the name of the sample size variable in ``data``. With a matrix, the
+        (common) sample size. With a list of matrices, one value per matrix.
+    data : data frame, dict or None, optional
+        Data containing the variables of the formula (and the sample sizes).
+    rtoz : bool, default False
+        If True, use Fisher's r-to-z transformation and compute the
+        variance-covariance matrix for the transformed values.
+    nfun : {"min", "harmonic", "mean"} or callable, default "min"
+        How the common sample size within a study is computed when the sample
+        sizes differ across the correlations of the study. ``"min"`` (the
+        default) is conservative; ``"harmonic"`` and ``"mean"`` give the
+        harmonic and arithmetic mean.
+    sparse : bool, default False
+        Whether to return the variance-covariance matrix as a sparse matrix.
+    **kwargs
+        Further options. ``upper`` (bool, default False): for a matrix input,
+        read the correlations from the upper instead of the lower triangle.
+        ``simplify`` (bool, default True): for a list of matrices, combine
+        the results into one data set and one block-diagonal matrix instead
+        of returning a list. ``rowid``, ``vnames`` and ``noid`` are
+        used internally for the formula interface. Other names are ignored
+        with a warning.
+
+    Returns
+    -------
+    dict
+        A dict with components ``"dat"`` (data frame with study, variable
+        and variable-pair identifiers, the correlations, possibly
+        r-to-z transformed, and the common sample sizes) and ``"V"`` (the
+        variance-covariance matrix; sparse when ``sparse=True``). For a
+        matrix of size 1 x 1 or smaller both are None. With
+        ``simplify=False`` and several matrices, a list of such dicts.
+
+    Notes
+    -----
+    A covariance can only be computed if all correlations in its equation
+    are in the data; otherwise it is missing. Matrices are computed only for
+    studies with a common sample size of at least 5.
+
+    See Also
+    --------
+    rma_mv : Fit multivariate/multilevel models using the result.
+    escalc : Compute effect sizes from correlations.
+
+    References
+    ----------
+    Fisher, R. A. (1921). On the "probable error" of a coefficient of
+    correlation deduced from a small sample. *Metron*, 1, 1-32.
+
+    Olkin, I., & Finn, J. D. (1990). Testing correlated correlations.
+    *Psychological Bulletin*, 108(2), 330-333.
+
+    Steiger, J. H. (1980). Tests for comparing elements of a correlation
+    matrix. *Psychological Bulletin*, 87(2), 245-251.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> R = np.array([[1.0, 0.3, 0.4],
+    ...               [0.3, 1.0, 0.5],
+    ...               [0.4, 0.5, 1.0]])
+    >>> out = mf.rcalc(R, ni=100)
+    >>> out["dat"]["var1.var2"].tolist()
+    ['x1.x2', 'x1.x3', 'x2.x3']
+    >>> out["dat"]["yi"].tolist()
+    [0.3, 0.4, 0.5]
+    >>> np.round(np.diag(out["V"]), 4).tolist()
+    [0.0084, 0.0071, 0.0057]
+
+    With the formula interface and Fisher's r-to-z transformation:
+
+    >>> dat = {"study": [1, 1, 1], "v1": ["a", "a", "b"],
+    ...        "v2": ["b", "c", "c"], "ri": [0.3, 0.4, 0.5],
+    ...        "ni": [100, 100, 100]}
+    >>> out = mf.rcalc("ri ~ v1 + v2 | study", ni="ni", data=dat, rtoz=True)
+    >>> np.round(out["dat"]["yi"], 4).tolist()
+    [0.3095, 0.4236, 0.5493]
+    >>> np.asarray(out["V"]).shape
+    (3, 3)
     """
     if not (isinstance(x, (str, list, tuple, dict)) or (isinstance(x, np.ndarray) and x.ndim == 2)):
         raise ValueError("Argument 'x' must be either a formula, a matrix, or a list of matrices.")

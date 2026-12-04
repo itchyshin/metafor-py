@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of the methods for objects of class "escalc" from the R package
+# Python version of the methods for objects of class "escalc" from the R package
 # 'metafor' 5.3-4 (pinned commit 0031b3e): methods.escalc.r ("[.escalc", "$<-.escalc",
 # cbind.escalc, rbind.escalc), summary.escalc.r, print.escalc.r, aggregate.escalc.r, plus
 # the pieces of base R / metafor helpers they rely on (data.frame row-name rules, make.names,
 # make.unique, .level, .get.digits, .chksubset, .psort, .applyolim, .anyNAv, .chkpd).
-# Original R code Copyright (C) Wolfgang Viechtbauer; this port is distributed under the same
-# licence (GPL-2.0-or-later).  See PROVENANCE-W1-escalc-methods.md.
+# Original R code Copyright (C) Wolfgang Viechtbauer; this version is distributed under the same
+# licence (GPL-2.0-or-later).  See PROVENANCE-escalc-methods.md.
 """Methods of the ``escalc`` class: ``[``, ``$<-``, cbind, rbind, summary, print/head, aggregate.
 
 Design
@@ -22,6 +22,8 @@ All functions are module level; ``register_escalc_methods()`` attaches them to `
 (``[`` as ``__getitem__`` / ``__setitem__``, ``summary``, ``aggregate``, ``print``, ``format``,
 ``head``, ``__len__``, ``__str__``, and static ``cbind`` / ``rbind``).  ``unregister_escalc_methods()``
 restores the original attributes.  Construct fully attributed objects with :func:`new_escalc`.
+
+Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 
 Conventions
 -----------
@@ -172,7 +174,32 @@ def _level(level):
 
 
 def default_digits(v=4):
-    """The full named ``digits`` vector escalc() stores (all entries equal to ``v``)."""
+    """Default ``digits`` setting stored in an ``Escalc`` object.
+
+    Parameters
+    ----------
+    v : int, default 4
+        Number of decimal places.
+
+    Returns
+    -------
+    dict
+        Dictionary with the entries ``est``, ``se``, ``test``, ``pval``, ``ci``, ``var``, ``sevar``,
+        ``fit`` and ``het`` (the groups of quantities that are printed), all set to ``v``.
+
+    See Also
+    --------
+    escalc : The ``digits`` argument sets these values.
+    format_escalc : Uses them when formatting an ``Escalc`` object.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> mf.default_digits(3)["est"]
+    3
+    >>> sorted(mf.default_digits())
+    ['ci', 'est', 'fit', 'het', 'pval', 'se', 'sevar', 'test', 'var']
+    """
     return {n: v for n in _DIGIT_NAMES}
 
 
@@ -362,7 +389,8 @@ def _make_escalc(t):
         cols.setdefault(nm, c)
     try:
         x = Escalc(cols, measure=measure, ni=None if ni is None else np.asarray(ni, dtype=float),
-                   yi_name=first_yi or "yi", vi_name=first_vi or "vi")
+                   yi_name=first_yi or "yi", vi_name=first_vi or "vi",
+                   row_names=list(t.rn), attrs=_copy.deepcopy(t.attrs))
     except TypeError:  # constructor changed
         x = Escalc(cols)
     x._cols = cols
@@ -438,14 +466,61 @@ def _table(x):
 
 def new_escalc(columns, *, kinds=None, colattrs=None, attrs=None, row_names=None, auto=None, levels=None,
                cls=("escalc", "data.frame"), digits=_MISSING):
-    """Build an Escalc object carrying the full set of R attributes.
+    """Build an ``Escalc`` object with the full set of attributes.
 
-    columns   : ordered dict name -> array-like (or list of (name, array) pairs, so names may repeat)
-    kinds     : name -> 'double' | 'integer' | 'logical' | 'character' | 'factor' (default: inferred)
-    colattrs  : name -> dict of column attributes, e.g. {'ni': [...], 'slab': [...], 'measure': ['RR']}
-    attrs     : object attributes (``yi.names``, ``vi.names``, ``sei.names`` ..., ``digits``)
-    row_names : list of row names (ints or strings); default 1..n (automatic)
-    digits    : value of the ``digits`` attribute (default: all 4; ``None`` for none)
+    Use this to turn ordinary columns into an object that behaves like the output of
+    :func:`~metafor.escalc`, with control over column types, per-column attributes (such as ``ni``,
+    ``slab``, ``measure``), row names and object attributes such as ``yi.names`` and ``digits``.
+    Most users get such objects from :func:`~metafor.escalc` and do not need this function.
+
+    Parameters
+    ----------
+    columns : dict or list of tuple
+        Ordered mapping of column name to array_like, or a list of ``(name, array)`` pairs (so that
+        names may repeat).
+    kinds : dict, optional
+        Column name to storage type: ``"double"``, ``"integer"``, ``"logical"``, ``"character"``
+        or ``"factor"``. The default is to infer the type from the values.
+    colattrs : dict, optional
+        Column name to a dict of column attributes, for example
+        ``{"yi": {"ni": [...], "slab": [...], "measure": ["RR"]}}``.
+    attrs : dict, optional
+        Object attributes, for example ``yi.names``, ``vi.names``, ``sei.names``, ``zi.names``,
+        ``pval.names``, ``ci.lb.names``, ``ci.ub.names`` (lists of the column names that hold these
+        quantities) and ``digits``.
+    row_names : list, optional
+        Row names (int or str). Default is 1, 2, ... (automatic).
+    auto : bool, optional
+        Whether the row names are automatic. Inferred from ``row_names`` when None.
+    levels : dict, optional
+        Column name to the levels of a ``"factor"`` column.
+    cls : tuple of str, default ("escalc", "data.frame")
+        Class labels stored on the object.
+    digits : int or dict or None, optional
+        Value of the ``digits`` attribute. If not given, all groups use 4 decimals; None stores no
+        ``digits`` attribute.
+
+    Returns
+    -------
+    Escalc
+        The new object.
+
+    See Also
+    --------
+    escalc : Compute effect sizes and sampling variances.
+    escalc_info : Inspect the attributes of an object.
+    copy_escalc : Deep copy of an object.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.new_escalc({"yi": [0.1, 0.2], "vi": [0.01, 0.02]},
+    ...                     attrs={"yi.names": ["yi"], "vi.names": ["vi"]},
+    ...                     row_names=["s1", "s2"], digits=2)
+    >>> mf.escalc_info(dat)["row_names"]
+    ['s1', 's2']
+    >>> len(dat)
+    2
     """
     items = list(columns.items()) if hasattr(columns, "items") else list(columns)
     names = [n for n, _ in items]
@@ -483,12 +558,69 @@ def new_escalc(columns, *, kinds=None, colattrs=None, attrs=None, row_names=None
 
 
 def copy_escalc(x):
-    """Deep copy (R has copy-on-modify semantics; the mutating functions here work in place)."""
+    """Return a deep copy of an ``Escalc`` object.
+
+    The functions that modify an object (:func:`dollar_assign_escalc` and item assignment) work in
+    place, so copy first when the original must stay unchanged.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to copy.
+
+    Returns
+    -------
+    Escalc
+        Independent copy that includes all column and object attributes.
+
+    See Also
+    --------
+    dollar_assign_escalc : Add, replace or remove a column in place.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2], vi=[0.01, 0.02])
+    >>> dat2 = mf.copy_escalc(dat)
+    >>> dat2 = mf.dollar_assign_escalc(dat2, "year", [2000, 2001])
+    >>> dat2.keys()
+    ['yi', 'vi', 'year']
+    >>> dat.keys()
+    ['yi', 'vi']
+    """
     return _make_escalc(_table(x).copy())
 
 
 def escalc_info(x):
-    """Introspection used by tests: names, kinds, column attributes, row names and object attributes."""
+    """Summarise the structure and attributes of an ``Escalc`` object.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to inspect.
+
+    Returns
+    -------
+    dict
+        With keys ``names`` (column names), ``kinds`` (storage types), ``cattrs`` (column
+        attributes), ``levels`` (factor levels), ``row_names``, ``row_names_auto`` (whether the row
+        names are the automatic 1, 2, ...), ``attrs`` (object attributes such as ``digits`` and
+        ``yi.names``), ``class`` and ``nrow``.
+
+    See Also
+    --------
+    new_escalc : Build an object with explicit attributes.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2], vi=[0.01, 0.02])
+    >>> info = mf.escalc_info(dat)
+    >>> info["names"], info["nrow"], info["class"]
+    (['yi', 'vi'], 2, ['escalc', 'data.frame'])
+    >>> info["attrs"]["yi.names"]
+    ['yi']
+    """
     t = _table(x)
     return {"names": list(t.names), "kinds": list(t.kinds), "cattrs": _copy.deepcopy(t.cattrs),
             "levels": _copy.deepcopy(t.levels), "row_names": list(t.rn), "row_names_auto": t.auto,
@@ -580,7 +712,54 @@ def _resolve_cols(j, t):
 
 
 def getitem_escalc(x, i=_MISSING, j=_MISSING, drop=_MISSING, list_style=False):
-    """R: ``x[i, j, drop]`` ("[.escalc").  ``list_style=True`` is R's ``x[j]`` (columns, no drop)."""
+    """Select rows and columns of an ``Escalc`` object.
+
+    Equivalent of ``x[i, j, drop]`` for objects of class ``escalc`` in R (``"[.escalc"``). Attributes
+    such as ``ni``, ``slab`` and ``measure`` are carried along with the selected rows. The same
+    selection is available as ``x[...]`` on an ``Escalc`` object.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to subset.
+    i : array_like or slice or callable, optional
+        Rows to keep: 0-based integers, a boolean mask (``None`` entries are missing), a slice, a
+        list of row names (str), or a function ``f(columns)`` that receives a dict of the columns
+        and returns one of these (this replaces R's evaluation of ``i`` inside the object, for
+        example ``lambda c: c["alloc"] == "random"``). Out-of-range or missing indices give an
+        all-missing row named ``"NA"``. Negative-index exclusion as in R is not offered; use a mask.
+    j : str or int or list or slice, optional
+        Columns to keep: names, 0-based integers, a boolean mask or a slice.
+    drop : bool, optional
+        Whether to return a single selected column as a vector. The default is True when only
+        columns are selected (and only one remains) and False otherwise.
+    list_style : bool, default False
+        True mimics R's ``x[j]`` (select columns only, never drop).
+
+    Returns
+    -------
+    Escalc or AttrArray
+        An ``Escalc`` object with the selected rows and columns, or the column itself (a numpy
+        array that carries its attributes) when a single column is dropped to a vector.
+
+    See Also
+    --------
+    dollar_assign_escalc : Assign a column.
+    head_escalc : First rows of an object.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2, 0.3], vi=[0.01, 0.02, 0.03],
+    ...                 data={"alloc": ["random", "random", "alternate"]})
+    >>> sub = mf.getitem_escalc(dat, lambda c: c["alloc"] == "random")
+    >>> len(sub)
+    2
+    >>> mf.getitem_escalc(dat, [0, 2]).keys()
+    ['alloc', 'yi', 'vi']
+    >>> mf.getitem_escalc(dat, j="yi").tolist()
+    [0.1, 0.2, 0.3]
+    """
     t = _table(x)
     if "escalc" not in t.cls and "data.frame" not in t.cls:
         raise ValueError("Argument 'x' must be an object of class \"escalc\".")
@@ -597,7 +776,7 @@ def getitem_escalc(x, i=_MISSING, j=_MISSING, drop=_MISSING, list_style=False):
             return AttrArray(t.cols[k].copy(), _copy.deepcopy(t.cattrs[k]), t.kinds[k])
         return AttrArray(_take(t.cols[k], t.kinds[k], rows), None, t.kinds[k])
     if drop and rows is not None and len(rows) == 1 and len(cols) > 1:
-        raise NotImplementedError("drop=TRUE with a single row returns a list in R (not ported).")
+        raise NotImplementedError("drop=TRUE with a single row returns a list in R (not implemented).")
     new_cols, new_cattrs = [], []
     for k in cols:
         if rows is None:
@@ -658,7 +837,44 @@ def getitem_escalc(x, i=_MISSING, j=_MISSING, drop=_MISSING, list_style=False):
 # ---------------------------------------------------------------------------------------------
 
 def dollar_assign_escalc(x, name, value):
-    """R: ``x$name <- value`` ("$<-.escalc"); ``value=None`` removes the variable.  Works in place."""
+    """Add, replace or remove a column of an ``Escalc`` object, in place.
+
+    Equivalent of ``x$name <- value`` for objects of class ``escalc`` in R. If an estimate
+    column (one named in ``yi.names`` and similar attributes) is removed, the attributes that name it
+    are updated. The object is also changed by ``x[name] = value``.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to modify (changed in place).
+    name : str
+        Name of the column.
+    value : array_like or None
+        New values. A scalar or a vector whose length divides the number of rows is recycled;
+        any other length raises an error. None removes the column.
+
+    Returns
+    -------
+    Escalc
+        The modified object ``x``.
+
+    See Also
+    --------
+    getitem_escalc : Select rows and columns.
+    cbind_escalc : Combine objects column-wise.
+    copy_escalc : Copy before modifying.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2], vi=[0.01, 0.02])
+    >>> dat = mf.dollar_assign_escalc(dat, "year", [2000, 2001])
+    >>> dat.keys()
+    ['yi', 'vi', 'year']
+    >>> dat = mf.dollar_assign_escalc(dat, "year", None)
+    >>> dat.keys()
+    ['yi', 'vi']
+    """
     t = _table(x)
     if value is None:
         while name in t.names:
@@ -724,10 +940,38 @@ def _as_table(a):
 
 
 def cbind_escalc(*args, **named):
-    """R: cbind(...) with dispatch on the first argument (cbind.escalc / cbind.data.frame).
+    """Combine ``Escalc`` objects and variables column-wise.
 
-    Positional arguments are Escalc objects or dicts of columns; keyword arguments are either
-    1-d vectors/scalars (a new variable, recycled) or tables (columns get the prefix ``name.``).
+    R: ``cbind()`` applied to objects of class ``escalc``. The first positional argument sets the
+    class and attributes of the result (as in R, where dispatch is on the first argument).
+
+    Parameters
+    ----------
+    *args : Escalc or dict
+        Objects or dicts of columns to combine, in order. All must have the same number of rows.
+    **named : array_like or Escalc or dict
+        Named arguments. A vector or scalar becomes a new column (recycled to the number of rows);
+        a table is added with the argument name as a prefix (``name.column``) when it has more than
+        one column.
+
+    Returns
+    -------
+    Escalc
+        Object with the columns of all arguments side by side.
+
+    See Also
+    --------
+    rbind_escalc : Stack objects row-wise.
+    dollar_assign_escalc : Add a single column in place.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2], vi=[0.01, 0.02])
+    >>> mf.cbind_escalc(dat, {"year": [2000, 2001]}).keys()
+    ['yi', 'vi', 'year']
+    >>> mf.cbind_escalc(dat, extra=[1, 2]).keys()
+    ['yi', 'vi', 'extra']
     """
     items = [(None, a) for a in args] + list(named.items())
     first_is_escalc = isinstance(items[0][1], Escalc)
@@ -821,7 +1065,40 @@ def _concat(parts, kinds):
 
 
 def rbind_escalc(*args, deparse_level=1):
-    """R: rbind.escalc() (rbind.data.frame plus the 'ni' / 'slab' bookkeeping of the yi variables)."""
+    """Stack ``Escalc`` objects row-wise.
+
+    R: ``rbind()`` applied to objects of class ``escalc``. The columns are matched by name, and
+    the ``ni`` and ``slab`` attributes of the estimate columns are combined along with the rows.
+
+    Parameters
+    ----------
+    *args : Escalc or dict
+        Objects (or dicts of columns) with the same set of column names.
+    deparse_level : int, default 1
+        Kept for compatibility with R's ``rbind``; it has no effect.
+
+    Returns
+    -------
+    Escalc
+        Object with all rows of the arguments. Row names are made unique.
+
+    Raises
+    ------
+    ValueError
+        If no arguments are given, or the columns of the arguments do not match.
+
+    See Also
+    --------
+    cbind_escalc : Combine objects column-wise.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> a = mf.escalc("GEN", yi=[0.1, 0.2], vi=[0.01, 0.02])
+    >>> b = mf.escalc("GEN", yi=[0.3], vi=[0.03])
+    >>> len(mf.rbind_escalc(a, b))
+    3
+    """
     if not args:
         raise ValueError("no arguments")
     tabs = []
@@ -926,8 +1203,78 @@ def _set_col(t, name, value, kind="double", attrs=None):
 
 def summary_escalc(object, out_names=("sei", "zi", "pval", "ci.lb", "ci.ub"), var_names=None, H0=0, append=True,
                    replace=True, level=95, olim=None, digits=_MISSING, transf=None, **transf_args):
-    """R: summary.escalc().  ``transf`` is a callable applied elementwise (extra keyword arguments are
-    passed on, as ``...`` is in R's mapply); the result is a new Escalc object."""
+    """Add standard errors, test statistics and confidence intervals to an ``Escalc`` object.
+
+    R: ``summary.escalc()``. For each estimate the function computes the standard error, the Wald
+    test statistic for the null value ``H0``, its p-value and a Wald-type confidence interval. These
+    are appended to the object (or returned alone). The same function is available as the
+    ``summary`` method of an ``Escalc`` object.
+
+    Parameters
+    ----------
+    object : Escalc
+        Object created by :func:`~metafor.escalc`.
+    out_names : sequence of str, default ("sei", "zi", "pval", "ci.lb", "ci.ub")
+        Names of the new columns (standard errors, test statistics, p-values, lower and upper
+        confidence bounds). Must have length 5; invalid names are adjusted with a warning.
+    var_names : sequence of str, optional
+        Names of the columns that hold the estimates and sampling variances. By default they are taken
+        from the object.
+    H0 : float, default 0
+        Value of the estimate under the null hypothesis.
+    append : bool, default True
+        Whether to keep the columns of ``object`` and add the new columns to them.
+    replace : bool, default True
+        Whether existing values in columns named by ``out_names`` are overwritten (True) or only
+        missing values are replaced (False).
+    level : float, default 95
+        Confidence level in percent (between 0 and 100). A value between 0.5 and 1 is read as a
+        proportion (0.95 means 95).
+    olim : sequence of float, optional
+        Limits ``(lower, upper)`` to which the estimates and confidence bounds are truncated.
+    digits : int or dict, optional
+        Number of decimal places used for printing. Default is the value stored in ``object``.
+    transf : callable, optional
+        Function applied elementwise to the estimates and confidence bounds (for example
+        ``numpy.exp``). The variances, standard errors, test statistics and p-values refer to the
+        untransformed estimates and are then not included.
+    **transf_args
+        Extra keyword arguments passed on to ``transf``.
+
+    Returns
+    -------
+    Escalc
+        New object with the estimates, sampling variances and the columns named by ``out_names``.
+        If ``transf`` is given, only the transformed estimates and the confidence bounds are added.
+
+    Notes
+    -----
+    The intervals are Wald-type intervals, which may not be the most accurate choice for every
+    outcome measure; for example, for log risk ratios it is usual to use ``transf=numpy.exp`` to
+    report them on the ratio scale.
+
+    See Also
+    --------
+    escalc : Compute the estimates and sampling variances.
+    print_escalc : Print an ``Escalc`` object.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> dat = mf.escalc("RR", ai=[4, 6, 3, 10], bi=[119, 300, 228, 200],
+    ...                 ci=[11, 29, 11, 30], di=[128, 274, 209, 190])
+    >>> s = mf.summary_escalc(dat)
+    >>> np.round(np.asarray(s["sei"]), 4)
+    array([0.5706, 0.4411, 0.6445, 0.3522])
+    >>> np.round(np.asarray(s["ci.lb"]), 4)
+    array([-2.0077, -2.45  , -2.6113, -1.7423])
+    >>> sr = mf.summary_escalc(dat, transf=np.exp)
+    >>> sr.keys()
+    ['yi', 'ci.lb', 'ci.ub']
+    >>> np.round(np.asarray(sr["yi"]), 4)
+    array([0.4109, 0.2049, 0.2597, 0.3492])
+    """
     t0 = _table(object)
     _chkclass(t0, "object")
     t = t0.copy()
@@ -1103,10 +1450,43 @@ def _layout(rownames, colnames, cols, width, right=True, show_rn=True):
 
 
 def format_escalc(x, digits=None, row_names=True, right=True, max=None, width=80):
-    """Text that R's print.escalc() writes (leading/trailing blank lines included).
+    """Return the text that printing an ``Escalc`` object produces.
 
-    ``width`` is R's ``getOption("width")``; ``row_names``, ``right`` and ``max`` are the
-    ``print.data.frame`` arguments passed on through ``...``.
+    The estimates, sampling variances, standard errors, test statistics, p-values and confidence
+    bounds are rounded to the number of digits stored in the object (or ``digits``); other columns
+    are formatted as they are. The values in the object itself are not rounded. Also available as
+    the ``format`` method of an ``Escalc`` object.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to format.
+    digits : int or dict, optional
+        Number of decimal places. Default is the value stored in ``x`` (4 unless set otherwise).
+    row_names : bool, default True
+        Whether to show the row names.
+    right : bool, default True
+        Whether to right-align the columns (False left-aligns).
+    max : int, optional
+        Maximum number of cells to print; further rows are omitted.
+    width : int, default 80
+        Line width in characters. Wide tables are wrapped over several blocks of columns.
+
+    Returns
+    -------
+    str
+        Formatted table, starting and ending with a blank line.
+
+    See Also
+    --------
+    print_escalc : Write this text to a stream.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1234, 0.2], vi=[0.01, 0.02])
+    >>> mf.format_escalc(dat, digits=2).split()
+    ['yi', 'vi', '1', '0.12', '0.01', '2', '0.20', '0.02']
     """
     t = _table(x)
     _chkclass(t, "x")
@@ -1161,13 +1541,75 @@ builtins_max = max
 
 
 def print_escalc(x, digits=None, file=None, **kwargs):
-    """R: print.escalc()."""
+    """Print an ``Escalc`` object.
+
+    R: ``print.escalc()``. Writes the text from :func:`format_escalc`, so the estimates and
+    sampling variances are shown rounded (to 4 decimals by default) while the stored values keep
+    full precision. Also available as the ``print`` method of an ``Escalc`` object.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to print.
+    digits : int or dict, optional
+        Number of decimal places. Default is the value stored in ``x``.
+    file : file-like, optional
+        Object with a ``write`` method. Default is standard output.
+    **kwargs
+        Further arguments for :func:`format_escalc` (``row_names``, ``right``, ``max``, ``width``).
+
+    Returns
+    -------
+    None
+
+    See Also
+    --------
+    format_escalc : Return the printed text as a string.
+    summary_escalc : Add confidence intervals before printing.
+
+    Examples
+    --------
+    >>> import io
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1234, 0.2], vi=[0.01, 0.02])
+    >>> buf = io.StringIO()
+    >>> mf.print_escalc(dat, digits=2, file=buf)
+    >>> buf.getvalue().split()
+    ['yi', 'vi', '1', '0.12', '0.01', '2', '0.20', '0.02']
+    """
     import sys
     (file or sys.stdout).write(format_escalc(x, digits, **kwargs))
 
 
 def head_escalc(x, n=6):
-    """R: head(<escalc>) -- ``x[seq_len(n), , drop=FALSE]``."""
+    """First rows of an ``Escalc`` object.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object to subset.
+    n : int, default 6
+        Number of rows. A negative value drops that many rows from the end.
+
+    Returns
+    -------
+    Escalc
+        Object with the selected rows and all columns and attributes. Also available as the
+        ``head`` method of an ``Escalc`` object.
+
+    See Also
+    --------
+    getitem_escalc : General row and column selection.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2, 0.3], vi=[0.01, 0.02, 0.03])
+    >>> len(mf.head_escalc(dat, 2))
+    2
+    >>> len(mf.head_escalc(dat, -1))
+    2
+    """
     k = _table(x).n
     n = int(n)
     m = min(n, k) if n >= 0 else builtins_max(k + n, 0)
@@ -1191,35 +1633,9 @@ def _getx(arg, t, name):
 
 
 def _chksubset(subset, k):
-    """R: .chksubset(subset, k) for a user-supplied logical / numeric vector."""
-    if subset is None:
-        return None
-    s = np.asarray(subset, dtype=object) if not isinstance(subset, np.ndarray) else subset
-    if len(s) == 0:
-        raise ValueError("Argument 'subset' is of length 0.")
-    if s.dtype.kind in "US" or any(isinstance(v, str) for v in s):
-        raise ValueError("Argument 'subset' is not a logical or numeric vector.")
-    if all(isinstance(v, (bool, np.bool_)) or v is None for v in s):
-        if len(s) != k:
-            raise ValueError("Length of the 'subset' argument (%d) is not of length k = %d." % (len(s), k))
-        x = np.array([bool(v) if v is not None else False for v in s], dtype=bool)
-    else:
-        v = np.array([float(a) for a in s if a is not None and not (isinstance(a, float) and math.isnan(a))])
-        v = np.round(v).astype(int)
-        v = v[v != 0]
-        if (v > 0).any() and (v < 0).any():
-            raise ValueError("Cannot mix positive and negative values in 'subset' argument.")
-        if v.size == 0 or (v > 0).all():
-            if (v > k).any():
-                raise ValueError("Argument 'subset' includes values larger than k = %d." % k)
-            x = np.isin(np.arange(1, k + 1), v)
-        else:
-            if (v < -k).any():
-                raise ValueError("Argument 'subset' includes values larger than k = %d." % k)
-            x = ~np.isin(np.arange(1, k + 1), np.abs(v))
-    if not x.any():
-        raise ValueError("Stopped because k = 0 after subsetting.")
-    return x
+    """R: .chksubset(subset, k); the shared helper in _rhelp."""
+    from ._rhelp import chksubset
+    return chksubset(subset, k, "subset", stoponk0=True)
 
 
 def _anynav(V):
@@ -1260,8 +1676,94 @@ def _assemble(res):
 def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", rho=None, phi=None, weighted=True,
                      checkpd=True, fun=None, na_rm=True, addk=False, subset=None, select=None, digits=_MISSING,
                      var_names=None):
-    """R: aggregate.escalc().  See the module docstring for how ``cluster``/``time``/``obs``/``V``/
-    ``subset`` are interpreted; ``select`` is a list of column names or 0-based positions."""
+    """Aggregate multiple estimates within studies (or other clusters) into one.
+
+    R: ``aggregate.escalc()``. Estimates that belong to the same cluster (for example, several
+    effect sizes from one study) are combined into a single estimate using inverse-variance
+    (generalized least squares) weighting, taking into account the assumed correlation between the
+    sampling errors. Other variables are aggregated too: numeric ones are averaged, logical ones
+    averaged (giving the proportion), and others take the most frequent value. Also available as
+    the ``aggregate`` method of an ``Escalc`` object.
+
+    Ideally, dependent estimates are analyzed with a multilevel or multivariate model (see
+    :func:`~metafor.rma_mv`); aggregation is a simpler alternative.
+
+    Parameters
+    ----------
+    x : Escalc
+        Object created by :func:`~metafor.escalc` (a plain table does not work).
+    cluster : array_like or str or callable
+        Clustering variable (for example the study). A str is the name of a column of ``x``; a
+        callable receives a dict of the columns and returns the variable (R: an expression
+        evaluated in the data); anything else is taken as values. Missing values are not allowed.
+    time : array_like or str or callable, optional
+        Time points of the estimates; needed for ``struct`` ``"CAR"``, ``"CS+CAR"`` and ``"CS*CAR"``.
+    obs : array_like or str or callable, optional
+        Variable that distinguishes estimates at the same time point; needed for ``"CS*CAR"``.
+    V : array_like or str or dict or Escalc, optional
+        Variance-covariance matrix of the sampling errors (a full matrix, or a vector of variances),
+        for example from :func:`~metafor.vcalc`. If given, ``struct``, ``time``, ``obs``, ``rho`` and
+        ``phi`` are ignored.
+    struct : {"CS", "ID", "CAR", "CS+CAR", "CS*CAR"}, default "CS"
+        Structure of the correlations among the sampling errors within a cluster: independent
+        (``"ID"``), compound symmetric (``"CS"``, correlation ``rho``), continuous-time autoregressive
+        (``"CAR"``, correlation ``phi ** |time difference|``), or one of the two combinations.
+    rho : float or array_like, optional
+        Correlation within clusters (for ``"CS"``, ``"CS+CAR"``, ``"CS*CAR"``). Can have one value
+        per cluster.
+    phi : float or array_like, optional
+        Autocorrelation within clusters (for ``"CAR"``, ``"CS+CAR"``, ``"CS*CAR"``). Can have one
+        value per cluster.
+    weighted : bool, default True
+        True: inverse-variance weighting. False: unweighted averages (the correlations are still
+        used for the variance of the aggregated estimate).
+    checkpd : bool, default True
+        Whether to check that the variance-covariance matrices within clusters are positive definite.
+    fun : sequence of three callables, optional
+        Functions used to aggregate other variables: for numeric, logical and all other types.
+    na_rm : bool or sequence of two bool, default True
+        Whether to drop missing values before aggregating; two values apply to the estimates and to
+        the other variables respectively.
+    addk : bool, default False
+        Whether to add the cluster size as a column ``ki``.
+    subset : array_like or str or callable, optional
+        Logical or numeric vector (R conventions: 1-based, negative values exclude) selecting
+        the rows to aggregate.
+    select : list of str or int, optional
+        Names (or 0-based positions) of the columns to keep in the result.
+    digits : int or dict, optional
+        Number of decimal places used for printing. Default is the value stored in ``x``.
+    var_names : sequence of str, optional
+        Names of the columns that hold the estimates and sampling variances. Detected from ``x`` by
+        default.
+
+    Returns
+    -------
+    Escalc
+        Object with one row per cluster, holding the aggregated estimates, sampling variances and
+        the aggregated other variables.
+
+    See Also
+    --------
+    escalc : Create ``Escalc`` objects.
+    summary_escalc : Confidence intervals for the aggregated estimates.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> dat = mf.escalc("GEN", yi=[0.2, 0.4, 0.1, 0.5], vi=[0.04, 0.04, 0.02, 0.06],
+    ...                 data={"study": ["a", "a", "b", "b"]})
+    >>> agg = mf.aggregate_escalc(dat, cluster="study", struct="ID", addk=True)
+    >>> agg["study"].tolist()
+    ['a', 'b']
+    >>> np.round(np.asarray(agg["yi"]), 4)
+    array([0.3, 0.2])
+    >>> np.round(np.asarray(agg["vi"]), 4)
+    array([0.02 , 0.015])
+    >>> agg["ki"].tolist()
+    [2, 2]
+    """
     t = _table(x)
     _chkclass(t, "x")
     if struct not in ("ID", "CS", "CAR", "CS+CAR", "CS*CAR"):
@@ -1586,12 +2088,35 @@ def _esc_print(self, digits=None, file=None, **kw):
 
 
 def register_escalc_methods(cls=Escalc):
-    """Attach the escalc methods to ``Escalc`` (the lead calls this once, e.g. from ``__init__``).
+    """Attach the method functions to the ``Escalc`` class.
 
-    Adds / replaces: ``__getitem__`` (R ``[`` and ``[[``/``$`` for a string key), ``__setitem__``
-    (R ``$<-``; ``None`` removes), ``__len__`` (number of rows), ``__str__``/``__repr__`` and
-    ``format``/``print`` (print.escalc), ``head``, ``summary``, ``aggregate`` and the static
-    ``cbind`` / ``rbind``.  ``unregister_escalc_methods`` undoes this.
+    After this call an ``Escalc`` object supports ``x[...]`` indexing and item assignment
+    (:func:`getitem_escalc`, :func:`dollar_assign_escalc`), ``len(x)``, ``str(x)`` and ``repr(x)``,
+    and the methods ``x.summary()``, ``x.aggregate()``, ``x.print()``, ``x.format()``, ``x.head()``
+    and the static ``Escalc.cbind`` and ``Escalc.rbind``. The package calls this function on import,
+    so it is only needed after :func:`unregister_escalc_methods`.
+
+    Parameters
+    ----------
+    cls : type, default Escalc
+        Class to modify.
+
+    Returns
+    -------
+    None
+
+    See Also
+    --------
+    unregister_escalc_methods : Undo this function.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> mf.unregister_escalc_methods()
+    >>> mf.register_escalc_methods()
+    >>> dat = mf.escalc("GEN", yi=[0.1, 0.2], vi=[0.01, 0.02])
+    >>> len(dat), dat.head(1).keys()
+    (2, ['yi', 'vi'])
     """
     table = {
         "__getitem__": _esc_getitem, "__setitem__": _esc_setitem, "__len__": _esc_len, "__str__": _esc_str,
@@ -1606,6 +2131,32 @@ def register_escalc_methods(cls=Escalc):
 
 
 def unregister_escalc_methods(cls=Escalc):
+    """Restore the attributes that :func:`register_escalc_methods` replaced.
+
+    Methods that the class did not have before are removed again, and replaced ones are put
+    back. Calling it twice does nothing the second time.
+
+    Parameters
+    ----------
+    cls : type, default Escalc
+        Class to restore.
+
+    Returns
+    -------
+    None
+
+    See Also
+    --------
+    register_escalc_methods : Attach the method functions.
+
+    Examples
+    --------
+    >>> import metafor as mf
+    >>> mf.unregister_escalc_methods()
+    >>> mf.register_escalc_methods()
+    >>> mf.escalc("GEN", yi=[0.1], vi=[0.01])["yi"].tolist()
+    [0.1]
+    """
     for name in _ATTACH:
         key = (cls, name)
         if key in _SAVED:

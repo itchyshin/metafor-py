@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 # Likelihood engine for slice S6 (rma_glmm), replacing the R calls glm() and lme4::glmer() used by
-# rma.glmm() in metafor 5.3-4 (pinned commit 0031b3e).  See PROVENANCE-S6.md.
+# rma.glmm() in metafor 5.3-4 (pinned commit 0031b3e).  See src/metafor/PROVENANCE-S6.md.
 """Binomial-logit GLM (IRLS) and clustered binomial-logit mixed models in plain numpy/scipy.
 
 Every study i is a cluster of two binomial cells j = 0 (group 1), 1 (group 2).  Conditional on the
@@ -13,7 +13,7 @@ and the cluster likelihood is integrated by adaptive Gauss-Hermite quadrature (d
 the Laplace approximation (nAGQ = 1, any d), exactly the two integrators glmer() offers.  The log
 likelihood returned includes the binomial coefficient, i.e. it is on the scale of logLik(glm()).
 
-W6 extension: a cluster may hold any number of cells (one cell per cluster gives the "one random effect per
+Extension: a cluster may hold any number of cells (one cell per cluster gives the "one random effect per
 observation" models of CM.AL, CM.EL (IRR), PLO and IRLN), the family is binomial(logit) or poisson(log), and
 every cell may carry an offset (``Clusters(..., off=)``; the offset is added to ``eta0`` inside the engine).
 """

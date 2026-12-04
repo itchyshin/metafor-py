@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Methods for objects of class rma.uni, ported from metafor 5.3-4 (pinned commit 0031b3e):
+# Methods for objects of class rma.uni, translated from metafor 5.3-4 (pinned commit 0031b3e):
 # predict.rma.r, confint.rma.uni.r, anova.rma.r, fitstats.rma.r, logLik.rma.r,
 # leave1out.rma.uni.r, blup.rma.uni.r, ranef.rma.uni.r, rstandard.rma.uni.r,
 # influence.rma.uni.r (rstudent / cooks.distance / dfbetas), hatvalues.rma.uni.r,
@@ -18,9 +18,9 @@ from ._optim import uniroot
 from . import transf as _T
 from ._rhelp import r_round
 from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
-from .rma_uni import (NotImplementedInPort, RmaLs, RmaUni, _QE_func, _chol_quad, _invcalc, _level, _set_btt, _tr,
-                      rma_uni)
-from .w2_util import match_arg, p_adjust, r_make_names, r_num_str
+from .rma_uni import (NotImplementedInPort, RmaLs, RmaUni, _GENQ_func, _QE_func, _chol_quad, _invcalc, _level,
+                      _set_btt, _tr, rma_uni)
+from .rma_util import match_arg, p_adjust, r_make_names, r_num_str
 
 
 class NamedVec(dict):
@@ -28,6 +28,73 @@ class NamedVec(dict):
 
     def __array__(self, dtype=None, copy=None):
         return np.array(list(self.values()), dtype=float if dtype is None else dtype)
+
+    # R indexes a named vector by name or by position: a number, slice, mask or index array selects by position.
+    def __getitem__(self, key):
+        if isinstance(key, (int, np.integer, slice, list, tuple, np.ndarray)) and not (
+                isinstance(key, (int, np.integer)) and dict.__contains__(self, key)):
+            return np.asarray(self)[key]
+        return dict.__getitem__(self, key)
+
+    @property
+    def shape(self):
+        return (len(self),)
+
+    @property
+    def size(self):
+        return len(self)
+
+    @property
+    def ndim(self):
+        return 1
+
+    @property
+    def dtype(self):
+        return np.asarray(self).dtype
+
+    def sum(self, *a, **k):
+        return np.asarray(self).sum(*a, **k)
+
+    def mean(self, *a, **k):
+        return np.asarray(self).mean(*a, **k)
+
+    def tolist(self):
+        return np.asarray(self).tolist()
+
+    __array_priority__ = 1000
+
+    def head(self, n=6):
+        """R head(): the first n elements (n < 0: all but the last |n|)."""
+        items = list(self.items())
+        return NamedVec(items[:n] if n >= 0 else items[:max(len(items) + n, 0)])
+
+    def format(self):
+        """What R's print() of this named numeric vector writes."""
+        from ._rformat import named_lines, atomic_strings
+        cells, right = atomic_strings(list(self.values()))
+        return "\n".join(named_lines([str(k) for k in self.keys()], cells, right))
+
+
+def _nv_binop(op, rev=False):
+    def f(self, other):
+        a = np.asarray(self)
+        o = other if np.isscalar(other) else np.asarray(other)
+        out = op(o, a) if rev else op(a, o)
+        if isinstance(out, np.ndarray) and out.shape == a.shape and out.dtype != bool:
+            return NamedVec(zip(self.keys(), out))
+        return out
+    return f
+
+
+import operator as _op
+for _n, _f in (("add", _op.add), ("sub", _op.sub), ("mul", _op.mul), ("truediv", _op.truediv), ("pow", _op.pow),
+               ("floordiv", _op.floordiv), ("mod", _op.mod)):
+    setattr(NamedVec, "__%s__" % _n, _nv_binop(_f))
+    setattr(NamedVec, "__r%s__" % _n, _nv_binop(_f, rev=True))
+for _n, _f in (("lt", _op.lt), ("le", _op.le), ("gt", _op.gt), ("ge", _op.ge)):
+    setattr(NamedVec, "__%s__" % _n, _nv_binop(_f))
+NamedVec.__neg__ = lambda self: NamedVec(zip(self.keys(), -np.asarray(self)))
+NamedVec.__abs__ = lambda self: NamedVec(zip(self.keys(), np.abs(np.asarray(self))))
 
 
 class ListRma:
@@ -39,6 +106,10 @@ class ListRma:
         self.__dict__.update(kw)
 
     def __getitem__(self, key):
+        if not isinstance(key, str):
+            # R: x[i] on a list.rma object selects rows (0-based positions, a slice, a boolean mask or a function)
+            from .tr_list_rma_vcovmat import subset_list_rma
+            return subset_list_rma(self, key)
         if key in self.__dict__:
             return self.__dict__[key]
         return self.__dict__[key.replace(".", "_")]
@@ -57,14 +128,14 @@ class ListRma:
 
     def format(self, digits=None):
         """Text that R's print() would write for list.rma / predict.rma / confint.rma / anova.rma objects."""
-        from . import w2_print
+        from . import print_rma
         d = self.__dict__
         if d.get("type") in ("Wald.btt", "Wald.Xb", "Wald.att", "Wald.Za", "LRT"):
-            return w2_print.render_anova(self, digits)
+            return print_rma.render_anova(self, digits)
         if "parts" in d or "random_cols" in d or "fixed_cols" in d:
-            return w2_print.render_confint(self, digits)
+            return print_rma.render_confint(self, digits)
         if "slab" in d or ("pred" in d and "vcov" in d):
-            return w2_print.render_list(self, digits)
+            return print_rma.render_list(self, digits)
         raise TypeError("No print method for this result.")
 
     def print(self, digits=None, file=None):
@@ -95,7 +166,16 @@ def _psort(a, b):
     return a2, b2
 
 
+def _check_targs(transf, targs):
+    """R: a function that takes one argument cannot be given extra arguments via targs."""
+    if targs is None:
+        return
+    if isinstance(transf, np.ufunc) and transf.nin == 1:
+        raise TypeError("2 arguments passed to '%s' which requires 1" % transf.__name__)
+
+
 def _apply_transf(transf, targs, *vals):
+    _check_targs(transf, targs)
     out = []
     for v in vals:
         v = np.asarray(v, dtype=float)
@@ -108,9 +188,11 @@ def _apply_transf(transf, targs, *vals):
 # ---------------------------------------------------------------------------
 
 def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None, targs=None, control=None, **ddd):
-    """R: confint.rma.uni(); types 'qp' (default), 'pl', 'ht', 'wald', 'wald.log', 'wald.sqrt'.
-    ('genq' needs CompQuadForm and is not ported.)"""
+    """R: confint.rma.uni(); types 'qp' (default), 'genq', 'pl', 'ht', 'wald', 'wald.log', 'wald.sqrt'.
+    ('genq' uses the AS 204 translation of CompQuadForm::farebrother in _farebrother.py.)"""
     _need_uni(x)
+    from ._rhelp import chkdots
+    chkdots(ddd.keys(), ("time", "xlim", "extint"))
     k, p, yi, vi, X = x.k, x.p, x.yi, x.vi, x.X
     lvl = _level(x.level if level is None else level)
     control = dict(control or {})
@@ -138,8 +220,6 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
             raise ValueError("Model does not contain a random-effects component.")
         if x.tau2_fix:
             raise ValueError("Model does not contain an estimated random-effects component.")
-        if type == "genq":
-            raise NotImplementedInPort("confint(type='genq') needs CompQuadForm::farebrother and is not ported.")
         xc_min = ctl.get("tau2.min", ctl.get("tau2_min"))
         xc_max = ctl.get("tau2.max", ctl.get("tau2_max"))
         if xc_min is not None and xc_min == -np.min(x.vi):
@@ -198,6 +278,55 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
                         tau2_lb = uniroot(lambda t: _QE_func(t, Y, vi, X, k, crit_u),
                                           interval=(con["tau2_min"], con["tau2_max"]), tol=con["tol"],
                                           maxiter=con["maxiter"])["root"]
+                        lb_conv = True
+                    except ValueError:
+                        pass
+        if type == "genq":
+            weights = x.weights
+            if weights is None:
+                raise ValueError("Cannot extract weights from the model object.")
+            A = np.diag(weights)
+            stXAX = _invcalc(X, A, k)
+            P = A - A @ X @ stXAX @ X.T @ A
+            Q = float(Y @ P @ Y)
+
+            def gq(t, lev, low):
+                return _GENQ_func(t, P, vi, Q, lev, k, p, low)
+
+            g_max = gq(con["tau2_max"], 0, True)
+            g_min = gq(con["tau2_min"], 0, True)
+            if g_min > 1 - lvl / 2:
+                tau2_lb = tau2_ub = con["tau2_min"]
+                lb_sign = ub_sign = "<"
+                lb_conv = ub_conv = True
+                if con["tau2_min"] <= 0:
+                    ci_null = True
+            else:
+                if g_max < 1 - lvl / 2:
+                    tau2_ub = con["tau2_max"]
+                    ub_sign = ">"
+                    ub_conv = True
+                else:
+                    try:
+                        tau2_ub = uniroot(lambda t: gq(t, lvl / 2, False),
+                                          interval=(con["tau2_min"], con["tau2_max"]))["root"]
+                        ub_conv = True
+                    except ValueError:
+                        pass
+            if g_max < lvl / 2:
+                tau2_lb = tau2_ub = con["tau2_max"]
+                lb_sign = ub_sign = ">"
+                lb_conv = ub_conv = True
+            else:
+                if g_min > lvl / 2:
+                    tau2_lb = con["tau2_min"]
+                    lb_conv = True
+                    if con["tau2_min"] > 0:
+                        lb_sign = "<"
+                else:
+                    try:
+                        tau2_lb = uniroot(lambda t: gq(t, lvl / 2, True),
+                                          interval=(con["tau2_min"], con["tau2_max"]))["root"]
                         lb_conv = True
                     except ValueError:
                         pass
@@ -336,8 +465,10 @@ def _lis(x):
     return np.where(np.isinf(tau2f), 1.0, tau2f / (tau2f + x.vi_f))
 
 
-def _blup_common(x, kind, level=None, transf=None, targs=None):
+def _blup_common(x, kind, level=None, transf=None, targs=None, na_action=None):
     _need_uni(x, notav=())
+    from .influence_diagnostics import _na
+    na = _na(na_action, x)
     lvl = _level(x.level if level is None else level)
     crit = stats.t.isf(lvl / 2, x.ddf) if x.test in ("knha", "adhoc", "t") else stats.norm.isf(lvl / 2)
     if x.weights is not None or not x.weighted:
@@ -364,19 +495,37 @@ def _blup_common(x, kind, level=None, transf=None, targs=None):
         pred, pi_lb, pi_ub = _apply_transf(transf, targs, pred, pi_lb, pi_ub)
         se = np.full(x.k_f, np.nan)
     pi_lb, pi_ub = _psort(pi_lb, pi_ub)
-    nn = x.not_na
+    nn = np.asarray(x.not_na, dtype=bool)
+    if na == "na.fail" and not nn.all():
+        raise ValueError("Missing values in results.")
+    if na != "na.omit":   # R: na.exclude and na.pass keep the studies with missing values (as NA)
+        nn = np.ones(x.k_f, dtype=bool)
     return ListRma(pred=pred[nn], se=se[nn], pi_lb=pi_lb[nn], pi_ub=pi_ub[nn], slab=np.asarray(x.slab)[nn],
                    transf=callable(transf))
 
 
-def blup(x, level=None, transf=None, targs=None):
-    """R: blup.rma.uni()."""
-    return _blup_common(x, "blup", level, transf, targs)
+def blup(x, level=None, transf=None, targs=None, na_action=None):
+    """R: blup.rma.uni().  ``na_action`` plays R's ``options(na.action)``; by default the value the model was
+    fitted with ("na.omit" unless given)."""
+    klass = _klass(x)
+    if klass in ("mv", "glmm") or isinstance(x, (RmaMh, RmaPeto)):   # R: no blup() method for these classes
+        _no_method("blup", x)
+    if klass == "sel":
+        _not_avail(x)
+    return _blup_common(x, "blup", level, transf, targs, na_action)
 
 
-def ranef(x, level=None, transf=None, targs=None):
-    """R: ranef.rma.uni()."""
-    return _blup_common(x, "ranef", level, transf, targs)
+def ranef(x, level=None, transf=None, targs=None, **ddd):
+    """R: ranef.rma.uni() and ranef.rma.mv() (extra keywords of the latter: digits, verbose, expand, vcov)."""
+    klass = _klass(x)
+    if klass == "mv":
+        from .tr_other_rma_mv_extractor_diagnostic_methods import ranef_mv
+        return ranef_mv(x, level=level, transf=transf, targs=targs, **ddd)
+    if klass == "glmm" or isinstance(x, (RmaMh, RmaPeto)):   # R: no ranef() method for these classes
+        _no_method("ranef", x)
+    if klass == "sel":
+        _not_avail(x)
+    return _blup_common(x, "ranef", level, transf, targs, ddd.get("na_action"))
 
 
 def hatvalues(x, type="diagonal"):
@@ -394,7 +543,7 @@ def hatvalues(x, type="diagonal"):
     if type == "diagonal":
         hii = np.diag(H).copy()
         hii[hii > 1 - 10 * np.finfo(float).eps] = 1.0
-        return hii
+        return _named(x, hii)
     return H
 
 
@@ -451,9 +600,57 @@ def _chk_rma(x, notav=()):
 
 
 def _is_rma_any(x):
-    """rma.uni/rma.mh/rma.peto/rma.ls plus rma.mv (R: class "rma" is shared by all of them)."""
+    """rma.uni/rma.mh/rma.peto/rma.ls plus rma.mv and rma.glmm (R: class "rma" is shared by all of them)."""
     from .rma_mv import RmaMv
-    return _is_rma(x) or isinstance(x, RmaMv)
+    from .rma_glmm import RmaGlmm
+    return _is_rma(x) or isinstance(x, (RmaMv, RmaGlmm))
+
+
+# ---------------------------------------------------------------------------
+# class dispatch (R: S3 dispatch of the generics on class(x)).  The generics below route rma.mv, rma.glmm,
+# matreg and selection-model fits to their R methods; rma.uni / rma.ls / rma.mh / rma.peto use the code here.
+# ---------------------------------------------------------------------------
+
+def _klass(x):
+    """'mv' (rma.mv, also robust), 'glmm', 'matreg', 'sel' (rma.uni.selmodel) or None."""
+    from .rma_mv import RmaMv
+    from .rma_glmm import RmaGlmm
+    from .matreg_fit import Matreg
+    from ._selmodel import RmaUniSelmodel
+    if isinstance(x, RmaMv):
+        return "mv"
+    if isinstance(x, RmaGlmm):
+        return "glmm"
+    if isinstance(x, Matreg):
+        return "matreg"
+    if isinstance(x, RmaUniSelmodel):
+        return "sel"
+    return None
+
+
+def _is_robust(x):
+    """R: inherits(x, "robust.rma")."""
+    return type(x).__name__.startswith("Robust")
+
+
+def _rcls(x):
+    """R's class(x); robust fits are c("robust.rma", "rma", "rma.uni"/"rma.mv") as in R."""
+    from .tr_rma_model_object_utilities import _rclass
+    cls = _rclass(x)
+    if cls and cls[0] == "robust.rma":
+        cls = ["robust.rma", "rma"] + [c for c in cls[1:] if c != "rma"]
+    return cls
+
+
+def _no_method(name, x):
+    """R's error when no S3 method exists for class(x)."""
+    raise TypeError("no applicable method for '%s' applied to an object of class \"c('%s')\""
+                    % (name, "', '".join(_rcls(x))))
+
+
+def _not_avail(x):
+    """R: .chkclass(..., notav = ...): 'Method not available for objects of class "<class>".'"""
+    raise ValueError("Method not available for objects of class \"%s\"." % _rcls(x)[0])
 
 
 def _chk_rma_any(x):
@@ -472,7 +669,10 @@ def _t_test(x):
 
 
 def _slab(x):
-    return np.array([str(z) for z in np.asarray(x.slab).ravel()], dtype=object)
+    a = np.asarray(x.slab).ravel()
+    if a.dtype.kind in "iuf":   # R: without 'slab' the labels are the study numbers (a number vector, not text)
+        return a
+    return np.array([str(z) for z in a], dtype=object)
 
 
 _INT_FUNS = tuple(getattr(_T, n) for n in (
@@ -493,18 +693,89 @@ def _vec2(a):
     return np.atleast_1d(np.asarray(a, dtype=float))
 
 
+def _match_names(given, names, what):
+    """R (predict.rma): match the names of 'newmods' to the coefficient names.  A given name may be abbreviated: it
+    fits a coefficient name when that name can be made from it by inserting characters (adist() with infinite
+    cost for substitutions and deletions), and the coefficient needing the fewest insertions is taken.  Returns
+    the given names in the order of ``names``."""
+    def ins(short, full):
+        it = iter(full)
+        return len(full) - len(short) if all(ch in it for ch in short) else math.inf
+    pos = []
+    for g in given:
+        d = [ins(str(g), n) for n in names]
+        if all(math.isinf(v) for v in d):
+            raise ValueError("Could not find variable '%s' in the model." % g)
+        best = [j for j, v in enumerate(d) if v == min(d)]
+        if len(best) > 1:
+            raise ValueError("Could not match up variable '%s' uniquely to a variable in the model." % g)
+        pos.append(best[0])
+    dups = []
+    for i, j in enumerate(pos):
+        if j in pos[:i] and given[i] not in dups:
+            dups.append(given[i])
+    if dups:
+        raise ValueError("Found multiple matches for the same variable name (%s)." % ", ".join(str(g) for g in dups))
+    miss = [n for j, n in enumerate(names) if j not in pos]
+    if len(miss) > 3:
+        raise ValueError("Argument '%s' does not specify values for these variables: %s, ..." % (what, ", ".join(miss[:3])))
+    if len(miss) > 1:
+        raise ValueError("Argument '%s' does not specify values for these variables: %s" % (what, ", ".join(miss)))
+    if len(miss) == 1:
+        raise ValueError("Argument '%s' does not specify values for this variable: %s" % (what, miss[0]))
+    return [given[pos.index(j)] for j in range(len(names))]
+
+
+def _str_names(names):
+    """Names as R sees them: a list of strings, or None when absent or not all strings (e.g. a default index)."""
+    if names is None:
+        return None
+    names = list(names)
+    return names if names and all(isinstance(n, str) for n in names) else None
+
+
+def _resolve_named(new, p, int_incl, X_names, what):
+    """R (predict.rma, predict.rma.ls): a 'newmods' / 'newscale' with names is matched to the model terms by name.
+
+    A dict is always matched by its keys.  Otherwise the names R would see are used: the index of a pandas Series
+    (R: a named vector) and the columns of a pandas DataFrame or the column names of an RArray (R: a matrix with
+    column names).  As in R, names are only used when the model has more than one term besides the intercept
+    (no matching for a single moderator) and when all of them are non-empty.  Returns a plain array with the
+    columns in the order of the model terms; input without names is returned unchanged."""
+    names = list(X_names[1:] if int_incl else X_names)
+    if isinstance(new, dict):
+        return np.column_stack([np.asarray(new[key], dtype=float) for key in _match_names(list(new), names, what)])
+    vnames = cnames = None
+    if hasattr(new, "columns") and hasattr(new, "to_numpy"):        # pandas DataFrame
+        cnames, arr = _str_names(new.columns), new.to_numpy()
+    elif hasattr(new, "index") and hasattr(new, "to_numpy"):        # pandas Series
+        vnames, arr = _str_names(new.index), new.to_numpy()
+    else:
+        dn = getattr(new, "dimnames", None)                          # RArray
+        if dn is None:
+            return new
+        arr = np.asarray(new).view(np.ndarray)
+        if arr.ndim == 1 and len(dn) >= 1:
+            vnames = _str_names(dn[0])
+        elif arr.ndim == 2 and len(dn) >= 2:
+            cnames = _str_names(dn[1])
+    ncol_ = 1 if arr.ndim < 2 else arr.shape[1]
+    singlemod = (ncol_ == 1) and ((not int_incl and p == 1) or (int_incl and p == 2))
+    given = vnames if arr.ndim < 2 else cnames
+    if singlemod or given is None or any(g == "" for g in given) or arr.ndim > 2:
+        return arr
+    if arr.ndim < 2:
+        arr = arr.reshape(1, -1)
+    order = _match_names(given, names, what)
+    return arr[:, [given.index(g) for g in order]]
+
+
 def _new_matrix(new, p, int_incl, X_names, what, intercept, int_spec, special_int_only=False, nr_for_special=None,
                  other_given=False, only_if_names=None):
     """Shared handling of 'newmods' (what='newmods') or 'newscale' (what='newscale').
 
     Returns (k_new, X_new, rnames) following the R code in predict.rma / predict.rma.ls."""
-    nm = new
-    if isinstance(nm, dict):
-        names = list(X_names[1:] if int_incl else X_names)
-        miss = [n for n in names if n not in nm]
-        if miss:
-            raise ValueError("Argument '%s' does not specify values for these variables: %s" % (what, ", ".join(miss)))
-        nm = np.column_stack([np.asarray(nm[n], dtype=float) for n in names])
+    nm = _resolve_named(new, p, int_incl, X_names, what)
     if isinstance(nm, (list, tuple)):
         nm = np.asarray(nm)
     nm = np.asarray(nm)
@@ -548,6 +819,7 @@ def _ci_crit(lvl, adjust, k_new, ddf, t_dist):
 
 
 def _apply_tf(transf, targs, vals):
+    _check_targs(transf, targs)
     if targs is None:
         return [np.array([transf(z) for z in np.atleast_1d(v)], dtype=float) for v in vals]
     return [np.array([transf(z, targs) for z in np.atleast_1d(v)], dtype=float) for v in vals]
@@ -560,10 +832,10 @@ def _check_adjust_logical(adjust):
 
 def _parse_predtype(ddd):
     import re
-    ok = {"pi_type", "predtype", "newvi", "verbose"}
+    ok = {"pi_type", "predtype", "newvi", "verbose", "na_action"}   # na_action: the port's options("na.action")
     bad = [k for k in ddd if k not in ok]
     if bad:
-        warnings.warn("Extra argument(s) (%s) disregarded." % ", ".join(bad))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
     pi_type = "default" if ddd.get("pi_type") is None else str(ddd["pi_type"]).lower()
     predtype = pi_type if ddd.get("predtype") is None else str(ddd["predtype"]).lower()
     spec_pi_ddf = None
@@ -592,7 +864,26 @@ def _sym(A):
 def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=None, hetvar=None, prob=None,
             addx=False, level=None, adjust=False, digits=None, transf=None, targs=None, vcov=False, newscale=None,
             addz=False, **ddd):
-    """R: predict.rma() (rma.uni, rma.mh, rma.peto) and predict.rma.ls() (rma.ls)."""
+    """R: predict.rma() (rma.uni, rma.mh, rma.peto, rma.mv, rma.glmm), predict.rma.ls() (rma.ls) and
+    predict.matreg().
+
+    For rma, rma_mh, rma_peto and rma_glmm fits ``na_action`` plays R's ``options(na.action)``; by default the
+    value the model was fitted with ("na.omit" unless given).  Without ``newmods`` and with moderators in the
+    model: "na.omit" gives one row per study of the fit, "na.exclude" one row per study of the data with NaN for
+    the studies left out, "na.pass" one row per study of the data (a prediction wherever the moderators are
+    known).  "na.fail" stops when the fit left out studies."""
+    klass = _klass(x)
+    if klass == "mv":   # R's predict.rma() also serves rma.mv fits (its rma.mv branch)
+        return _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob, addx, level, adjust,
+                           digits, transf, targs, vcov, ddd)
+    if klass == "glmm":
+        from . import glmm_methods as _G
+        return predict(_G._view(x), newmods=newmods, intercept=intercept, hetvar=hetvar, prob=prob, addx=addx,
+                       level=level, adjust=adjust, digits=digits, transf=transf, targs=targs, vcov=vcov, **ddd)
+    if klass == "matreg":
+        from .tr_matreg_methods import predict_matreg
+        return predict_matreg(x, newmods=newmods, intercept=intercept, addx=addx, level=level, adjust=adjust,
+                              digits=digits, transf=transf, targs=targs, vcov=vcov, **ddd)
     _chk_rma(x)
     kind = _kind(x)
     if kind == "ls":
@@ -600,6 +891,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
                            vcov, ddd)
     if newscale is not None or addz:
         raise TypeError("predict() got an unexpected keyword argument 'newscale'/'addz' (only for rma.ls).")
+    na = _na_of(x, ddd)
     int_spec = intercept is not None
     if intercept is None:
         intercept = x.intercept
@@ -695,14 +987,20 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
         slab = np.arange(1, k_new + 1)
     if k_new == 1 and rnames is None:
         slab = np.array([""], dtype=object)
-    if newmods is None and not x.int_only:
-        not_na = np.asarray(x.not_na, dtype=bool)
-    else:
-        not_na = ~np.isnan(pred)
+    x_not_na = np.asarray(x.not_na, dtype=bool)
+    per_study = newmods is None and not x.int_only
+    not_na = np.ones(k_new, dtype=bool)
+    if na == "na.omit":
+        not_na = x_not_na if per_study else ~np.isnan(pred)
+    if na == "na.fail" and not x_not_na.all():
+        raise ValueError("Missing values in results.")
     out = ListRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
                   pi_lb=pi_lb[not_na], pi_ub=pi_ub[not_na], cr_lb=pi_lb[not_na], cr_ub=pi_ub[not_na])
     if prob is not None:
         out.prob = probval[not_na]
+    if na == "na.exclude" and per_study:   # R: one row per study of the data, NA for the studies left out
+        for nme in list(out.keys()):
+            setattr(out, nme, np.where(x_not_na, np.asarray(getattr(out, nme), dtype=float), np.nan))
     if addx:
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.X_names)
@@ -722,8 +1020,119 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
             delattr(out, nme)
     if vcov and not do_transf:
         vc = vcovpred[np.ix_(not_na, not_na)]
+        if na == "na.exclude" and per_study:
+            vc = np.array(vc, dtype=float)
+            vc[~x_not_na, :] = np.nan
+            vc[:, ~x_not_na] = np.nan
         return ListRma(pred=out, vcov=_with_dimnames(vc, out.slab))
     return out
+
+
+def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob, addx, level, adjust, digits,
+                transf, targs, vcov, ddd):
+    """R: predict.rma() for rma.mv fits.  The intervals come from rma_mv.predict_rma_mv(); this applies the
+    steps of R's predict.rma() after them: prob, transf/targs, na.omit, digits, addx and vcov."""
+    from .rma_mv import predict_rma_mv
+    if hetvar is not None:
+        if tau2_levels is not None or gamma2_levels is not None:
+            tau2_levels = gamma2_levels = None
+            warnings.warn("Arguments 'tau2.levels' and 'gamma2.levels' ignored when specifying the 'hetvar' "
+                          "argument.")
+        if not np.issubdtype(np.asarray(hetvar).dtype, np.number):
+            raise ValueError("Argument 'hetvar' must be a numeric vector.")
+    _check_adjust_logical(adjust)
+    na = _na_of(x, ddd)
+    predtype, spec_pi_ddf = _parse_predtype(ddd)
+    if predtype == "tdf":
+        predtype = "t%d" % spec_pi_ddf if float(spec_pi_ddf).is_integer() else "t" + str(spec_pi_ddf)
+    kw = {k: v for k, v in ddd.items() if k == "newvi"}
+    r = predict_rma_mv(x, newmods=newmods, intercept=intercept, tau2_levels=tau2_levels,
+                       gamma2_levels=gamma2_levels, hetvar=hetvar, addx=True, level=level, adjust=adjust,
+                       predtype=predtype, **kw)
+    pred = np.asarray(r["pred"], dtype=float)
+    k_new = len(pred)
+    se, ci_lb, ci_ub = (np.asarray(r[k], dtype=float) for k in ("se", "ci_lb", "ci_ub"))
+    no_pi = "pi_lb" not in r  # R: struct "GEN" / "GDIAG" (the prediction interval is removed from the result)
+    pi_lb, pi_ub = ((np.full(k_new, np.nan), np.full(k_new, np.nan)) if no_pi
+                    else (np.asarray(r["pi_lb"], dtype=float), np.asarray(r["pi_ub"], dtype=float)))
+    X_new = np.asarray(r["X"], dtype=float)
+    pi_se = r.get("pi_se")
+    probval = None
+    if prob is not None:
+        if adjust:
+            raise ValueError("Cannot use 'prob' argument when adjust=TRUE.")
+        if pi_se is not None:
+            probval = _prob_val(prob, pred, np.asarray(pi_se, dtype=float), r["pi_dist"], r.get("pi_ddf"))
+        if probval is None:
+            prob = None
+    vcovpred = _sym(X_new @ x.vb @ X_new.T) if vcov else None
+    do_transf = callable(transf)
+    if do_transf:
+        if targs is not None and not _accepts_targs(transf):
+            raise ValueError("Function specified via 'transf' does not appear to have an argument for 'targs'.")
+        pred, ci_lb, ci_ub, pi_lb, pi_ub = _apply_tf(transf, targs, [pred, ci_lb, ci_ub, pi_lb, pi_ub])
+        se = np.full(k_new, np.nan)
+    ci_lb, ci_ub = _psort(ci_lb, ci_ub)
+    pi_lb, pi_ub = _psort(pi_lb, pi_ub)
+    x_not_na = np.asarray(x.not_na, dtype=bool)
+    per_study = newmods is None and not x.int_only
+    if per_study:
+        slab = np.asarray(x.slab, dtype=object)
+    else:
+        slab = np.arange(1, k_new + 1)
+    not_na = np.ones(k_new, dtype=bool)
+    if na == "na.omit":
+        not_na = x_not_na if per_study else ~np.isnan(pred)
+    if na == "na.fail" and not x_not_na.all():
+        raise ValueError("Missing values in results.")
+    vslab = slab
+    if k_new == 1:
+        slab = np.array([""], dtype=object)
+    out = ListRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
+                  pi_lb=pi_lb[not_na], pi_ub=pi_ub[not_na], cr_lb=pi_lb[not_na], cr_ub=pi_ub[not_na])
+    if prob is not None:
+        out.prob = probval[not_na]
+    if na == "na.exclude" and per_study:   # R: one row per study of the data, NA for the studies left out
+        for nme in list(out.keys()):
+            setattr(out, nme, np.where(x_not_na, np.asarray(getattr(out, nme), dtype=float), np.nan))
+    for nm in ("tau2_level", "gamma2_level"):
+        if nm in r:
+            setattr(out, nm, r[nm])
+    if addx:
+        out.X = X_new[not_na].reshape(-1, x.p)
+        out.X_names = list(x.xnames)
+    out.slab = slab[not_na]
+    out.digits = x.digits if digits is None else _digits_of(x, digits)
+    out.method = x.method
+    out.transf = do_transf
+    out.pred_type = "location"
+    if x.test != "z":
+        out.ddf = r["ddf"]
+    out.pi_dist = r["pi_dist"]
+    if out.pi_dist == "t":
+        out.pi_ddf = r["pi_ddf"]
+    out.pi_se = pi_se
+    if no_pi or (do_transf and any(transf is f for f in _INT_FUNS)):
+        for nme in ("cr_lb", "cr_ub", "pi_lb", "pi_ub"):
+            delattr(out, nme)
+    if vcov and not do_transf:
+        vc = vcovpred[np.ix_(not_na, not_na)]
+        if na == "na.exclude" and per_study:
+            vc = np.array(vc, dtype=float)
+            vc[~x_not_na, :] = np.nan
+            vc[:, ~x_not_na] = np.nan
+        return ListRma(pred=out, vcov=_with_dimnames(vc, np.asarray(vslab)[not_na]))
+    return out
+
+
+def _accepts_targs(f):
+    """R: !(length(formals(transf)) == 1L) for a non-primitive function (numpy ufuncs count as primitives)."""
+    import inspect
+    try:
+        ps = inspect.signature(f).parameters.values()
+    except (TypeError, ValueError):
+        return True
+    return sum(p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD, p.VAR_POSITIONAL) for p in ps) != 1
 
 
 def _default_targs_for(x, transf, targs):
@@ -762,6 +1171,7 @@ def _with_dimnames(m, names):
 
 
 def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust, digits, transf, targs, vcov, ddd):
+    na = _na_of(x, ddd)
     int_spec = intercept is not None
     lvl = _level(x.level if level is None else level)
     _check_adjust_logical(adjust)
@@ -915,14 +1325,24 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
         slab = _slab(x) if newscale is None else np.arange(1, k_new + 1)
     if k_new == 1 and rnames is None:
         slab = np.array([""], dtype=object)
-    if pred_mui:
-        not_na = np.asarray(x.not_na, dtype=bool) if newmods is None else ~np.isnan(pred)
-    else:
-        not_na = np.asarray(x.not_na, dtype=bool) if newscale is None else ~np.isnan(pred)
+    x_not_na = np.asarray(x.not_na, dtype=bool)
+    not_na = np.ones(k_new, dtype=bool)
+    if na == "na.omit":
+        if pred_mui:
+            not_na = x_not_na if newmods is None else ~np.isnan(pred)
+        else:
+            not_na = x_not_na if newscale is None else ~np.isnan(pred)
+    if na == "na.fail" and not x_not_na.all():
+        raise ValueError("Missing values in results.")
     out = ListRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
                   pi_lb=pi_lb[not_na], pi_ub=pi_ub[not_na], cr_lb=pi_lb[not_na], cr_ub=pi_ub[not_na])
     if prob is not None:
         out.prob = probval[not_na]
+    na_excl = na == "na.exclude" and newmods is None
+    if na_excl:   # R: ifelse(x$not.na, val, NA), one value per study of the data (val is recycled)
+        for nme in list(out.keys()):
+            val = np.resize(np.asarray(getattr(out, nme), dtype=float), len(x_not_na))
+            setattr(out, nme, np.where(x_not_na, val, np.nan))
     if addx:
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.X_names)
@@ -945,7 +1365,14 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
             out.pi_ddf = pi_ddf
         out.pi_se = pi_se
     if vcov and not do_transf:
-        return ListRma(pred=out, vcov=_with_dimnames(vcovpred[np.ix_(not_na, not_na)], out.slab))
+        vc = vcovpred[np.ix_(not_na, not_na)]
+        if na_excl:
+            vc = np.array(vc, dtype=float)
+            if vc.shape[0] < len(x_not_na):   # 'newscale' given: R indexes the small matrix with x$not.na
+                raise ValueError("(subscript) logical subscript too long")
+            vc[~x_not_na, :] = np.nan
+            vc[:, ~x_not_na] = np.nan
+        return ListRma(pred=out, vcov=_with_dimnames(vc, out.slab))
     return out
 
 
@@ -962,7 +1389,25 @@ def _scalar_crit(lvl, adjust, k_new, ddf, t_dist):
 
 def confint(x, level=None, fixed=False, random=True, type=None, transf=None, targs=None, control=None, alpha=None,
             parm=None, digits=None, verbose=False, **ddd):
-    """R: confint.rma.uni(), confint.rma.ls(), confint.rma.mh(), confint.rma.peto()."""
+    """R: confint.rma.uni(), confint.rma.ls(), confint.rma.mh(), confint.rma.peto(), confint.rma.mv(),
+    confint.rma.uni.selmodel() and confint.matreg(); confint.rma.glmm() refuses, as in R.
+
+    For rma.mv and selection models the variance components are named by keyword (``sigma2=``, ``tau2=``,
+    ``rho=``, ``gamma2=``, ``phi=``, ``delta=``)."""
+    klass = _klass(x)
+    if klass == "matreg":
+        from .tr_matreg_methods import confint_matreg
+        return confint_matreg(x, parm=parm, level=level, digits=digits)
+    if klass == "glmm":
+        _not_avail(x)
+    if klass == "mv":
+        from .tr_confint_rma_mv import confint_rma_mv
+        return confint_rma_mv(x, parm=parm, level=level, fixed=fixed, digits=digits, transf=transf, targs=targs,
+                              verbose=verbose, control=control, **ddd)
+    if klass == "sel":
+        from .tr_selmodel_confint_plot import confint_selmodel
+        return confint_selmodel(x, parm=parm, level=level, fixed=fixed, digits=digits, transf=transf, targs=targs,
+                                verbose=verbose, control=control, **ddd)
     _chk_rma(x)
     kind = _kind(x)
     if digits is not None:
@@ -973,9 +1418,11 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
             r.digits = newd
         return res
     if kind in ("mh", "peto"):
+        from ._rhelp import chkdots
+        chkdots(ddd.keys(), ("time",))
         return _confint_mh(x, level, transf, targs, parm)
     if kind == "ls":
-        from .w2_confint_ls import confint_ls
+        from .confint_ls_methods import confint_ls
         return confint_ls(x, level=level, fixed=fixed, alpha=alpha, transf=transf, targs=targs, control=control,
                           verbose=verbose, **ddd)
     if parm is not None:
@@ -1018,9 +1465,43 @@ def _use_reml(x, REML):
     return bool(REML)
 
 
+def _matreg_stat(x, REML, row, what):
+    """R: logLik.matreg() / AIC.matreg() / BIC.matreg(): only for models fitted with test = "t" (the 'n' route);
+    otherwise R warns and returns NULL (None here)."""
+    if x["test"] != "t":
+        warnings.warn("Cannot compute %s for this type of model object." % what)
+        return None
+    return float(x["fit.stats"]["REML" if REML else "ML"][row])
+
+
 def logLik(x, REML=None):
+    if _klass(x) == "matreg":
+        return _matreg_stat(x, bool(REML), "ll", "log-likelihood")
     _chk_rma_any(x)
     return x.fit_stats["REML" if _use_reml(x, REML) else "ML"]["ll"]
+
+
+def sigma(x, REML=None, **ddd):
+    """R: sigma.matreg() for matreg fits (REML = TRUE default); every other rma object goes through
+    stats::sigma.default(): sqrt(deviance(x) / (nobs(x) - sum(!is.na(coef(x)))))."""
+    if _klass(x) == "matreg":
+        if x["test"] != "t":
+            warnings.warn("Model does not contain a 'sigma' estimate.")
+            return None
+        REML = True if REML is None else REML
+        return float(np.sqrt(x["sigma2.reml"] if REML else x["sigma2.ml"]))
+    if not _is_rma_any(x):
+        raise TypeError("no applicable method for 'sigma' applied to an object of class \"c('%s')\""
+                        % "', '".join(_rcls(x) or [type(x).__name__]))
+    cf = coef(x)
+    if isinstance(cf, dict):
+        # R: is.na() on a list (rma.ls, selmodel) is TRUE only for length-1 NA elements, so p counts list elements
+        p = sum(0 if (np.size(v) == 1 and np.isnan(float(np.asarray(v, dtype=float).ravel()[0]))) else 1
+                for v in cf.values())
+    else:
+        p = int(np.sum(~np.isnan(np.asarray(cf, dtype=float))))
+    with np.errstate(all="ignore"):
+        return float(np.sqrt(deviance(x, REML) / (nobs(x) - p)))
 
 
 def deviance(x, REML=None):
@@ -1052,12 +1533,32 @@ def _ic(x, others, correct, k, label, names):
             ".rownames": rn}
 
 
-def AIC(x, *others, k=2, correct=False, names=None):
-    """R: AIC.rma(); with several models returns data.frame-like dict(df, AIC)."""
+def _ic_matreg(x, others, row, label, REML, names):
+    if x["test"] != "t":
+        warnings.warn("Cannot compute %s for this type of model object." % label)
+        return None
+    col = "REML" if REML else "ML"
+    if not others:
+        return float(x["fit.stats"][col][row])
+    objs = (x,) + tuple(others)
+    rn = names if names is not None else ["obj%d" % (i + 1) for i in range(len(objs))]
+    return {"df": np.array([o["parms"] for o in objs], dtype=float),
+            label if row != "AICc" else "AICc": np.array([o["fit.stats"][col][row] for o in objs], dtype=float),
+            ".rownames": rn}
+
+
+def AIC(x, *others, k=2, correct=False, names=None, REML=False):
+    """R: AIC.rma() and AIC.matreg() (``REML`` is used for matreg only); with several models returns a
+    data.frame-like dict(df, AIC)."""
+    if _klass(x) == "matreg":
+        return _ic_matreg(x, others, "AICc" if correct else "AIC", "AIC", REML, names)
     return _ic(x, others, correct, k, "AIC", names)
 
 
-def BIC(x, *others, names=None):
+def BIC(x, *others, names=None, REML=False):
+    """R: BIC.rma() and BIC.matreg() (``REML`` is used for matreg only)."""
+    if _klass(x) == "matreg":
+        return _ic_matreg(x, others, "BIC", "BIC", REML, names)
     _chk_rma_any(x)
     col = "REML" if x.method == "REML" else "ML"
     if not others:
@@ -1088,7 +1589,9 @@ def fitstats(x, *others, REML=None, names=None):
         if names is None:
             names = ["obj%d" % (i + 1) for i in range(len(objs))]
         _chk_same_data(objs)
-    return {n: NamedVec((r2, o.fit_stats[col][r1]) for r1, r2 in zip(_FS_ROWS, _FS_NAMES)) for n, o in zip(names, objs)}
+    from ._display import FitstatsTable    # prints as R's data frame
+    return FitstatsTable({n: NamedVec((r2, o.fit_stats[col][r1]) for r1, r2 in zip(_FS_ROWS, _FS_NAMES))
+                          for n, o in zip(names, objs)})
 
 
 # ---------------------------------------------------------------------------
@@ -1134,7 +1637,17 @@ def _as_rows(M, name):
 
 def anova(x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=None, digits=None, refit=False,
           **ddd):
-    """R: anova.rma() for rma.uni and rma.ls: Wald tests (btt, att, X, Z) and full-versus-reduced comparisons."""
+    """R: anova.rma() for rma.uni, rma.ls and rma.mv (anova_mv): Wald tests (btt, att, X, Z) and
+    full-versus-reduced comparisons."""
+    klass = _klass(x)
+    if klass == "mv":
+        if att is not None or Z is not None:
+            raise ValueError("Can only specify '%s' for location-scale models." % ("att" if att is not None else "Z"))
+        from .tr_other_rma_mv_extractor_diagnostic_methods import anova_mv
+        return anova_mv(x, object2=object2, btt=btt, X=X, rhs=rhs, adjust=adjust, digits=digits, refit=refit,
+                        **ddd)
+    if klass == "glmm":
+        _not_avail(x)
     _chk_rma(x)
     kind = _kind(x)
     if kind in ("mh", "peto"):
@@ -1142,7 +1655,7 @@ def anova(x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=
     ok = {"test", "L", "verbose", "fixed", "df", "abbrev"}
     bad = [k for k in ddd if k not in ok]
     if bad:
-        warnings.warn("Extra argument(s) (%s) disregarded." % ", ".join(bad))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
     dg = _get_dg(x, digits)
     if ddd.get("L") is not None:
         X = ddd["L"]
@@ -1384,16 +1897,24 @@ def _anova_models(x, object2, ddd, refit, dg):
     same_X = _same_arr(model_f.X, model_r.X)
     if test == "LRT" and model_f.method == "REML" and not same_X:
         if refit:
-            if isinstance(model_f, RmaLs):
-                raise NotImplementedInPort("anova(refit=TRUE) for location-scale models is not ported.")
-
             def _re(mod):
+                if isinstance(mod, RmaLs):
+                    # R: update(model, method="ML") for models other than plain rma.uni fits
+                    from .tr_rma_model_object_utilities import update_rma
+                    return update_rma(mod, method="ML")
                 return rma_uni(mod.yi, mod.vi, weights=mod.weights, mods=_xdict(mod), intercept=False, method="ML",
                                weighted=mod.weighted, test=mod.test, level=mod.level,
                                tau2=mod.tau2 if mod.tau2_fix else None, control=mod.control, skipr2=True)
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                model_f, model_r = _re(model_f), _re(model_r)
+                try:
+                    model_f = _re(model_f)
+                except Exception:
+                    raise ValueError("Refitting the full model with ML estimation failed.") from None
+                try:
+                    model_r = _re(model_r)
+                except Exception:
+                    raise ValueError("Refitting the reduced model with ML estimation failed.") from None
             parms_f, parms_r = model_f.parms, model_r.parms
         else:
             warnings.warn("REML comparisons not meaningful for models with different fixed effects\n"
@@ -1445,12 +1966,68 @@ def _nn(x):
     return np.asarray(x.not_na, dtype=bool)
 
 
+def _coef_table(x, type=None):
+    """R: coef.summary.rma() and coef.permutest.rma.uni(): the coefficient table as a data frame (estimate, se,
+    zval or tval and df, pval, ci.lb, ci.ub); for rma.ls and selmodel fits a dict of tables (beta, alpha / delta)."""
+    from ._rhelp import RDataFrame
+    o = x._obj if hasattr(x, "_obj") else x
+
+    def tab(est, se, zv, pv, lb, ub, ddf, names, t):
+        est = np.atleast_1d(np.asarray(est, dtype=float))
+        cols = {"estimate": est, "se": np.atleast_1d(np.asarray(se, dtype=float))}
+        if t:
+            cols["tval"] = np.atleast_1d(np.asarray(zv, dtype=float))
+            cols["df"] = np.broadcast_to(np.atleast_1d(np.asarray(ddf, dtype=float)), est.shape).copy()
+        else:
+            cols["zval"] = np.atleast_1d(np.asarray(zv, dtype=float))
+        cols["pval"] = np.atleast_1d(np.asarray(pv, dtype=float))
+        cols["ci.lb"] = np.atleast_1d(np.asarray(lb, dtype=float))
+        cols["ci.ub"] = np.atleast_1d(np.asarray(ub, dtype=float))
+        return RDataFrame(cols, row_names=names)
+
+    t = o.test in ("knha", "adhoc", "t")
+    names = getattr(o, "beta_names", None) or getattr(o, "xnames", None)
+    out = tab(o.beta, o.se, o.zval, o.pval, o.ci_lb, o.ci_ub, o.ddf if t else None, names, t)
+    if type == "beta":
+        return out
+    if isinstance(o, RmaLs):
+        a = tab(o.alpha, o.se_alpha, o.zval_alpha, o.pval_alpha, o.ci_lb_alpha, o.ci_ub_alpha,
+                getattr(o, "ddf_alpha", None) if t else None, o.alpha_names, t)
+        return a if type == "alpha" else {"beta": out, "alpha": a}
+    if _klass(o) == "sel":
+        d = np.atleast_1d(np.asarray(o.delta, dtype=float))
+        dn = ["delta"] if len(d) == 1 else ["delta.%d" % (i + 1) for i in range(len(d))]
+        dl = tab(d, o.se_delta, o.zval_delta, o.pval_delta, o.ci_lb_delta, o.ci_ub_delta, None, dn, False)
+        return dl if type == "delta" else {"beta": out, "delta": dl}
+    return out
+
+
 def coef(x, type=None, **ddd):
-    """R: coef.rma(): named vector of the model coefficients (ls: list(beta, alpha))."""
+    """R: coef.rma(): named vector of the model coefficients (ls: list(beta, alpha); selmodel: list(beta, delta));
+    also coef.matreg()."""
+    klass = _klass(x)
+    from .rma_uni import SummaryRma
+    from ._permutest import PermutestRmaUni
+    from .tr_deltamethod_and_se_generics import DeltaMethod, coef_deltamethod
+    if isinstance(x, DeltaMethod):
+        return coef_deltamethod(x)
+    if isinstance(x, (SummaryRma, PermutestRmaUni)):
+        return _coef_table(x, type)
+    if klass == "matreg":
+        return NamedVec(zip(x["rownames"], np.asarray(x["tab"]["beta"], dtype=float).ravel()))
+    if klass in ("mv", "glmm"):
+        names = x.xnames if klass == "mv" else x.beta_names
+        return NamedVec(zip(names, np.asarray(x.beta, dtype=float).ravel()))
     _chk_rma(x)
     cb = NamedVec(zip(x.beta_names, np.asarray(x.beta, dtype=float).ravel()))
     if type == "beta":
         return cb
+    if klass == "sel":
+        d = np.asarray(x.delta, dtype=float).ravel()
+        cd = NamedVec(zip(["delta"] if len(d) == 1 else ["delta.%d" % (i + 1) for i in range(len(d))], d))
+        if type == "delta":
+            return cd
+        return {"beta": cb, "delta": cd}
     if isinstance(x, RmaLs):
         ca = NamedVec(zip(x.alpha_names, np.asarray(x.alpha, dtype=float).ravel()))
         if type == "alpha":
@@ -1459,13 +2036,71 @@ def coef(x, type=None, **ddd):
     return cb
 
 
+def _vcov_na(x, mat, kind, na):
+    """R: the na.action handling of vcov.rma() for type "obs"/"marginal" (mat is k x k, padded to k.f x k.f),
+    "fitted" (mat is k.f x k.f) and "resid" (mat is k x k).  na.omit keeps the rows of the studies used,
+    na.exclude/na.pass pad with NA, na.fail stops for "obs" when a study has missing values (R computes "fitted"
+    for all k.f rows, and stops with "object 'out' not found" for "resid", a fault in R not copied here: the k x k
+    matrix is returned)."""
+    nn = _nn(x)
+    slab = np.asarray(x.slab)
+    mat = np.asarray(mat, dtype=float)
+    if kind in ("obs", "resid") and mat.shape[0] == int(nn.sum()):
+        full = np.full((len(nn), len(nn)), np.nan)
+        full[np.ix_(nn, nn)] = mat
+    else:
+        full = np.array(mat, dtype=float)
+    if kind == "obs" and na == "na.fail" and not nn.all():
+        raise ValueError("Missing values in data.")
+    if na == "na.omit" or (kind == "resid" and na == "na.fail"):
+        return _with_dimnames(full[np.ix_(nn, nn)], slab[nn])
+    if kind == "fitted" and na == "na.fail":
+        return _with_dimnames(full, slab)
+    if kind == "fitted":
+        full[~nn, :] = np.nan
+        full[:, ~nn] = np.nan
+    return _with_dimnames(full, slab)
+
+
 def vcov(x, type="fixed", **ddd):
-    """R: vcov.rma()."""
+    """R: vcov.rma() (all rma classes), vcov.matreg() and vcov.deltamethod()."""
+    from .tr_deltamethod_and_se_generics import DeltaMethod, vcov_deltamethod
+    if isinstance(x, DeltaMethod):
+        return vcov_deltamethod(x)
+    klass = _klass(x)
+    if klass == "matreg":
+        return x["vb"]
+    if klass in ("mv", "glmm"):
+        type = match_arg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
+        if type in ("fixed", "beta"):
+            return x.vb
+        if type == "alpha":
+            raise ValueError("Can only extract var-cov matrix of alpha coefficients for location-scale models.")
+        if type == "delta":
+            raise ValueError("Can only extract var-cov matrix of delta coefficients for selection models.")
+        nn = _nn(x)
+        na = _na_of(x, ddd)
+        if type in ("obs", "marginal"):
+            if klass == "glmm":
+                raise ValueError("Extraction of marginal var-cov matrix not available for objects of this class.")
+            return _vcov_na(x, x.M, "obs", na)
+        if type == "fitted":
+            return _vcov_na(x, x.X_f @ x.vb @ x.X_f.T, "fitted", na)
+        if _is_robust(x):
+            raise ValueError("Extraction of var-cov matrix of the residuals not available for objects of this type.")
+        if klass == "glmm":
+            _no_method("hatvalues", x)
+        from .influence_diagnostics import hatvalues as _hat
+        H = np.asarray(_hat(x, type="matrix", na_action="na.omit"), dtype=float)
+        ImH = np.eye(x.k) - H
+        return _vcov_na(x, ImH @ np.asarray(x.M, dtype=float) @ ImH.T, "resid", na)
     _chk_rma(x)
     type = match_arg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
     if type == "fixed":
         if isinstance(x, RmaLs):
             return ListRma(beta=x.vb, alpha=x.va)
+        if klass == "sel":
+            return ListRma(beta=x.vb, delta=x.vd)
         return x.vb
     if type == "beta":
         return x.vb
@@ -1474,28 +2109,34 @@ def vcov(x, type="fixed", **ddd):
             raise ValueError("Can only extract var-cov matrix of alpha coefficients for location-scale models.")
         return x.va
     if type == "delta":
+        if klass == "sel":
+            return x.vd
         raise ValueError("Can only extract var-cov matrix of delta coefficients for selection models.")
     if type in ("obs", "marginal"):
         if not isinstance(x, RmaUni):
             raise ValueError("Extraction of marginal var-cov matrix not available for objects of this class.")
-        return np.asarray(x.M, dtype=float)
+        return _vcov_na(x, x.M, "obs", _na_of(x, ddd))
     if type == "fitted":
-        out = x.X_f @ x.vb @ x.X_f.T
-        nn = _nn(x)
-        return out[np.ix_(nn, nn)]
+        return _vcov_na(x, x.X_f @ x.vb @ x.X_f.T, "fitted", _na_of(x, ddd))
     # resid
+    if _is_robust(x):
+        raise ValueError("Extraction of var-cov matrix of the residuals not available for objects of this type.")
+    if klass == "sel":   # R: hatvalues() refuses rma.uni.selmodel fits
+        _not_avail(x)
     H = hatvalues(x, type="matrix")
     ImH = np.eye(x.k) - H
-    return ImH @ np.asarray(x.M, dtype=float) @ ImH.T
+    return _vcov_na(x, ImH @ np.asarray(x.M, dtype=float) @ ImH.T, "resid", _na_of(x, ddd))
 
 
 def fitted(x, **ddd):
-    """R: fitted.rma() (rma.ls: dict(location, scale))."""
+    """R: fitted.rma() (rma.ls: dict(location, scale)).  ``na_action`` plays R's ``options(na.action)``; by
+    default the value the model was fitted with ("na.omit" unless given)."""
     _chk_rma_any(x)
-    out = (x.X_f @ x.beta)[_nn(x)]
+    na = _na_of(x, ddd)
+    out = _na_vec(x.X_f @ x.beta, _nn(x), na)
     if isinstance(x, RmaLs):
-        return {"location": out, "scale": (x.Z_f @ x.alpha)[_nn(x)]}
-    return out
+        return {"location": _named(x, out), "scale": _named(x, _na_vec(x.Z_f @ x.alpha, _nn(x), na))}
+    return _named(x, out)
 
 
 def df_residual(x, **ddd):
@@ -1509,7 +2150,7 @@ def nobs(x, all=False, **ddd):
         sub = getattr(x, "subset", None)
         if sub is not None:
             sub = np.asarray(sub)
-            # R stores a logical mask (sum = number kept); the port may hold a 0-based index array (count = length)
+            # R stores a logical mask (sum = number kept); this version may hold a 0-based index array (count = length)
             sub = int(np.sum(sub)) if sub.dtype == bool else int(sub.size)
         return NamedVec([("studies", x.k), ("data", x.k_all), ("subset", 0 if sub is None else sub),
                          ("not.na", int(np.sum(x.not_na))), ("effective", x.k_eff),
@@ -1523,18 +2164,68 @@ def _clean0(v):
     return v
 
 
+def _na_of(x, ddd):
+    """The na.action in force: ``na_action`` of the call, else the one the model was fitted with, else "na.omit"."""
+    from .influence_diagnostics import _na
+    return _na(ddd.get("na_action"), x)
+
+
+def _named(x, out):
+    """R names a per-study result by the study labels (slab, or 1..k); the port wraps it as a NamedVec.  Duplicated
+    labels cannot be dict keys, so such a result is returned as the plain array."""
+    out = np.asarray(out, dtype=float)
+    sl = _slab(x)
+    if len(sl) != out.size:
+        nn = _nn(x)
+        sl = sl[nn] if int(np.sum(nn)) == out.size else None
+    if sl is None or len(set(sl)) != out.size:
+        return out
+    return NamedVec(zip([str(z) for z in sl], out))
+
+
+def _na_vec(out, nn, na):
+    """R: out[not.na] (na.omit), out[!not.na] <- NA (na.exclude), stop (na.fail), out as it is (na.pass)."""
+    out = np.array(out, dtype=float)
+    if na == "na.omit":
+        return out[nn]
+    if na == "na.exclude":
+        out[~nn] = np.nan
+    if na == "na.fail" and not nn.all():
+        raise ValueError("Missing values in results.")
+    return out
+
+
 def residuals(x, type="response", **ddd):
-    """R: residuals.rma()."""
+    """R: residuals.rma() (all rma classes; rma.mv via residuals_mv, rma.glmm via glmm_methods).  ``na_action``
+    plays R's ``options(na.action)``; by default the value the model was fitted with ("na.omit" unless given)."""
+    klass = _klass(x)
+    if klass == "mv":
+        from .tr_other_rma_mv_extractor_diagnostic_methods import residuals_mv
+        return residuals_mv(x, type=type, **{k: v for k, v in ddd.items() if k == "na_action"})
+    if klass == "glmm":
+        from . import glmm_methods as _G
+        return _G.residuals(x, type=type, **ddd)
     _chk_rma(x)
     type = match_arg(type, ("response", "rstandard", "rstudent", "pearson", "cholesky"))
     mhp = isinstance(x, RmaMh)
     if mhp and type == "pearson":
         type = "rstandard"
     nn = _nn(x)
-    if type == "rstandard":
-        return np.asarray(rstandard(x).z, dtype=float)
-    if type == "rstudent":
-        return np.asarray(rstudent(x).z, dtype=float)
+    na = _na_of(x, ddd)
+    if mhp and type in ("rstandard", "rstudent"):
+        # R returns the z values of rstandard() / rstudent() as they are.  Those drop the studies without yi
+        # (not.na.yivi) under na.omit and keep all k.f studies otherwise, which is not the 'nn' of this function.
+        from . import influence_diagnostics as _idg
+        return np.asarray((_idg.rstandard if type == "rstandard" else _idg.rstudent)(x, na_action=na).z, dtype=float)
+    if type in ("rstandard", "rstudent"):   # R returns the z values of rstandard() / rstudent(), which apply na.action
+        if klass == "sel" or _is_robust(x):   # R: rstandard() / rstudent() refuse these classes
+            _not_avail(x)
+        z = np.asarray((rstandard if type == "rstandard" else rstudent)(x).z, dtype=float)
+        if na == "na.omit":
+            return z
+        out = np.full(x.k_f, np.nan)
+        out[nn] = z
+        return _na_vec(out, nn, na)
     if type == "response":
         out = _clean0(x.yi_f - x.X_f @ x.beta)
     elif type == "pearson":
@@ -1553,7 +2244,7 @@ def residuals(x, type="response", **ddd):
             raise ValueError("Could not take Cholesky decomposition of the marginal var-cov matrix.")
         out = np.full(x.k_f, np.nan)
         out[nn] = L @ e
-    return out[nn]
+    return _named(x, _na_vec(out, nn, na))
 
 
 def _wi_mhpeto(x):
@@ -1577,22 +2268,36 @@ def _wi_mhpeto(x):
 
 
 def weights(x, type="diagonal", **ddd):
-    """R: weights.rma.uni() / weights.rma.mh() / weights.rma.peto()."""
+    """R: weights.rma.uni() / weights.rma.mh() / weights.rma.peto() / weights.rma.mv().
+
+    For rma.mh and rma.peto fits ``na_action`` ("na.omit" by default, "na.exclude", "na.pass" or "na.fail") controls
+    how studies with missing values are handled, as options(na.action) does in R."""
+    klass = _klass(x)
+    if klass == "mv":
+        from .tr_other_rma_mv_extractor_diagnostic_methods import weights_mv
+        return weights_mv(x, type=type, **{k: v for k, v in ddd.items() if k == "na_action"})
+    if klass in ("glmm", "sel"):
+        _not_avail(x)
     _chk_rma(x)
     type = match_arg(type, ("diagonal", "matrix"))
-    if isinstance(x, RmaMh):
+    if isinstance(x, (RmaMh, RmaPeto)):
+        from .influence_diagnostics import _na, _pad_vec, _pad_mat
+        if getattr(x, "outdat", None) is None:
+            raise ValueError("Information needed to compute the weights is not available in the model object.")
+        na = _na(ddd.get("na_action"), x)
         wi = np.asarray(_wi_mhpeto(x), dtype=float)
-        W = np.diag(wi)
+        nn = np.asarray(x.not_na, dtype=bool)
+        if type == "diagonal":
+            return _pad_vec(wi / np.sum(wi) * 100, nn, na, "Missing values in weights.")
+        return _pad_mat(np.diag(wi), nn, na)
+    if x.weighted:
+        wi = np.asarray(1 / (x.vi + x.tau2) if x.weights is None else x.weights, dtype=float)
+        wi = np.broadcast_to(wi, (x.k,)).copy()
     else:
-        if x.weighted:
-            wi = np.asarray(1 / (x.vi + x.tau2) if x.weights is None else x.weights, dtype=float)
-            wi = np.broadcast_to(wi, (x.k,)).copy()
-        else:
-            wi = np.full(x.k, 1.0 / x.k)
-        W = np.diag(wi)
+        wi = np.full(x.k, 1.0 / x.k)
     if type == "diagonal":
-        return wi / np.sum(wi) * 100
-    return W
+        return _named(x, wi / np.sum(wi) * 100)
+    return np.diag(wi)
 
 
 # ---------------------------------------------------------------------------
@@ -1695,7 +2400,7 @@ def influence(x, digits=None, progbar=False, **ddd):
         raise ValueError("Stopped because k = 1.")
     bad = [k_ for k_ in ddd if k_ not in ("btt", "measure", "time", "code1", "code2")]
     if bad:
-        warnings.warn("Extra argument(s) disregarded.")
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
     k, p = x.k, x.p
     btt = _set_btt(ddd.get("btt"), p, False, x.X_names)
     m = len(btt)
@@ -1723,7 +2428,7 @@ def influence(x, digits=None, progbar=False, **ddd):
         stXX = _invcalc(x.X, np.eye(k), k)
         H = x.X @ stXX @ x.X.T
     hat = hatvalues(x)
-    wt = weights(x)
+    wt = weights(x, na_action="na.omit")
     for i in range(k):
         mask = np.ones(k, dtype=bool)
         mask[i] = False
@@ -1873,7 +2578,7 @@ def leave1out(x, cluster=None, digits=None, transf=None, targs=None, progbar=Fal
         out["tau2"] = v["tau2"]
     out["I2"], out["H2"] = v["I2"], v["H2"]
     if misscluster:
-        out["slab"] = np.array(["-" + s for s in _slab(x)[nn]], dtype=object)
+        out["slab"] = np.array(["-" + str(s) for s in _slab(x)[nn]], dtype=object)
     else:
         out["slab"] = np.array(["-" + str(s) for s in ids], dtype=object)
     if kind == "uni" and _t_test(x):

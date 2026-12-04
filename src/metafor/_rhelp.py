@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Shared helpers for the W1 "helpers" group (transf.*, conv.*, fmt*, replmiss, dfround):
+# Shared helpers for the "helpers" group (transf.*, conv.*, fmt*, replmiss, dfround):
 # emulation of the small pieces of R base/stats that metafor relies on
 # (round(), formatC(), integrate(), optimize(), uniroot(), optim(method="BFGS"), seq(),
 # make.names(), noquote) plus light data-frame / vector containers.
 #
-# Ported from R-core (GPL-2.0-or-later): src/nmath/fround.c, src/appl/fmin.c (Brent_fmin),
+# Translated from R-core (GPL-2.0-or-later): src/nmath/fround.c, src/appl/fmin.c (Brent_fmin),
 # src/library/stats/src/zeroin.c (R_zeroin2), src/appl/optim.c (vmmin, numerical gradient),
 # R/formatC.R.  metafor itself: Copyright (C) Wolfgang Viechtbauer (GPL-2.0-or-later).
-"""R-compatibility helpers for the W1 helpers group."""
+"""R-compatibility helpers for the helpers group."""
 
 import math
 import re
@@ -20,7 +20,9 @@ import numpy as np
 from scipy import integrate as _sp_integrate
 from scipy import special as _sp_special
 
-# R's NA_real_ is a NaN whose low word is 1954; reproducing the payload lets the port tell NA
+from ._fma import fma as _fma
+
+# R's NA_real_ is a NaN whose low word is 1954; reproducing the payload lets this version tell NA
 # from NaN where R does (formatC / fmtx output).  Plain np.nan counts as NaN.
 R_NA = struct.unpack("<d", struct.pack("<Q", 0x7FF00000000007A2))[0]
 
@@ -37,11 +39,11 @@ def is_r_na(v):
 DBL_EPSILON = sys.float_info.epsilon
 DBL_MAX = sys.float_info.max
 
-try:  # the pilot defines the shared "not ported" exception
+try:  # the pilot defines the shared "not implemented" exception
     from .rma_uni import NotImplementedInPort  # noqa: F401
 except Exception:  # pragma: no cover - keeps this module importable on its own
     class NotImplementedInPort(NotImplementedError):
-        """Raised for R functionality that is deliberately not ported."""
+        """Raised for R functionality that is deliberately not implemented."""
 
 
 # ---------------------------------------------------------------------------
@@ -84,6 +86,11 @@ class RFactor:
 
     def as_list(self):
         return [None if c < 0 else self.levels[c] for c in self.codes]
+
+    def format(self):
+        """What R's print.factor() writes."""
+        from ._rformat import factor_lines
+        return "\n".join(factor_lines(self.as_list(), self.levels))
 
     def copy(self):
         out = RFactor([], self.levels)
@@ -218,6 +225,116 @@ class RDataFrame:
         return "RDataFrame(%s; nrow=%d)" % (", ".join(self.names), self.nrow)
 
 
+PANDAS_NI_KEY = "metafor.ni"
+PANDAS_MEASURE_KEY = "metafor.measure"
+
+
+def _ni_cell_key(v):
+    """A plain, exactly comparable string for one cell (missing values compare equal to each other)."""
+    try:
+        if v is None or v != v:
+            return "\x00NA"
+    except (TypeError, ValueError):
+        pass
+    if isinstance(v, (bool, np.bool_)):
+        return repr(bool(v))
+    if isinstance(v, (int, float, np.integer, np.floating)):
+        return repr(float(v))
+    return "s:" + str(v)
+
+
+def ni_row_keys(df, names):
+    """Per-row fingerprints of a pandas DataFrame ``df`` over the columns ``names`` (a tuple of tuples of strings)."""
+    cols = [[_ni_cell_key(v) for v in df[c].tolist()] for c in names]
+    return tuple(zip(*cols)) if cols else tuple(() for _ in range(len(df)))
+
+
+def pandas_ni(obj, name):
+    """R: ``attr(data[[name]], "ni")`` for a pandas DataFrame or an ``RDataFrame`` ``obj`` and column name ``name``.
+
+    ``load_dataset()`` keeps R's per-study ``ni`` attribute of an escalc data set in ``DataFrame.attrs[PANDAS_NI_KEY]``
+    as ``{column: {"labels": tuple, "ni": tuple, "names": tuple, "rows": tuple}}`` (plain tuples, so that pandas can
+    compare ``attrs`` with ``==`` in concat / merge; ``rows`` holds a fingerprint of every row over the columns
+    ``names``); pandas copies ``attrs`` to subsets, reordered frames and copies (not reliably to a column taken with
+    ``df["yi"]``, so a bare column has no ``ni``, unlike R's ``dat$yi``).  R moves the attribute with the rows
+    (``[.escalc``); here the rows are matched by their labels, and the attribute is used only when (1) the labels are
+    unique and known, (2) every row still holds, in every stored column that the frame still has, the values stored for
+    its label, and (3) no row could be confused with another stored row of a different sample size (two stored rows
+    equal in all those columns but with different ``ni``).  Otherwise there is no ``ni`` (never a guessed one): e.g.
+    after relabelling (``reset_index`` after a reorder), after a change to any stored column, or when the remaining
+    columns cannot tell rows apart."""
+    if isinstance(obj, RDataFrame):     # e.g. the output of conv_delta() / conv_wald(): attr(x[[name]], "ni")
+        ni = obj.col_attrs.get(name, {}).get("ni") if name in obj.names else None
+        return None if ni is None else np.atleast_1d(np.asarray(ni, dtype=float)).copy()
+    attrs = getattr(obj, "attrs", None)
+    if not isinstance(attrs, dict) or PANDAS_NI_KEY not in attrs or not hasattr(obj, "index"):
+        return None
+    try:
+        col = obj[name]
+    except (KeyError, IndexError, TypeError):
+        return None
+    ent = attrs[PANDAS_NI_KEY].get(name) if isinstance(attrs[PANDAS_NI_KEY], dict) else None
+    if not isinstance(ent, dict) or getattr(col, "ndim", 0) != 1:
+        return None
+    try:
+        import pandas as pd
+        lab = pd.Index(ent["labels"])
+        sni = np.asarray(ent["ni"], dtype=float)
+        names, rows = tuple(ent["names"]), tuple(ent["rows"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    idx = obj.index
+    if len(sni) != len(lab) or len(rows) != len(lab) or name not in names:
+        return None
+    if not idx.is_unique or not lab.is_unique or not idx.isin(lab).all():
+        return None
+    # the stored columns the frame still has (a column now holding several columns cannot be compared: left out)
+    cols = [j for j, c in enumerate(names) if c in obj.columns and getattr(obj[c], "ndim", 0) == 1]
+    if names.index(name) not in cols:
+        return None
+    try:
+        cur = ni_row_keys(obj, [names[j] for j in cols])
+    except (TypeError, ValueError):
+        return None
+    pos = lab.get_indexer(idx)
+    stored = [tuple(rows[i][j] for j in cols) for i in range(len(rows))]
+    if any(cur[r] != stored[pos[r]] for r in range(len(pos))):
+        return None
+    seen = {}
+    for i, key in enumerate(stored):
+        seen.setdefault(key, set()).add(repr(float(sni[i])))
+    if any(len(seen[stored[p]]) > 1 for p in pos):
+        return None
+    return sni[pos].copy()
+
+
+def pandas_measure(obj, name):
+    """R: ``attr(data[[name]], "measure")`` for a bundled data set loaded with ``load_dataset()``.
+
+    The measure is kept in ``DataFrame.attrs[PANDAS_MEASURE_KEY]`` as ``{column: {"measure", "labels", "vals"}}`` and is
+    returned only when the column still holds exactly the stored values at the stored row labels (a replaced or
+    recomputed column has no ``measure``).  Otherwise ``None``."""
+    attrs = getattr(obj, "attrs", None)
+    if not isinstance(attrs, dict) or PANDAS_MEASURE_KEY not in attrs or not hasattr(obj, "index"):
+        return None
+    ent = attrs[PANDAS_MEASURE_KEY].get(name) if isinstance(attrs[PANDAS_MEASURE_KEY], dict) else None
+    if not isinstance(ent, dict):
+        return None
+    try:
+        import pandas as pd
+        col = obj[name]
+        if getattr(col, "ndim", 0) != 1:
+            return None
+        lab = pd.Index(ent["labels"])
+        if not obj.index.is_unique or not lab.is_unique or not obj.index.isin(lab).all():
+            return None
+        pos = lab.get_indexer(obj.index)
+        cur = [_ni_cell_key(v) for v in col.tolist()]
+        return ent["measure"] if all(cur[r] == ent["vals"][pos[r]] for r in range(len(pos))) else None
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None
+
+
 def as_frame(data):
     """R: ``data.frame(data)`` for the inputs the helper functions accept."""
     if isinstance(data, RDataFrame):
@@ -244,7 +361,12 @@ def as_frame(data):
         cols = {str(c): np.asarray(data[c]) for c in data.columns}
         idx = list(data.index)
         auto = idx == list(range(len(idx)))
-        return RDataFrame(cols, row_names=None if auto else idx)
+        fr = RDataFrame(cols, row_names=None if auto else idx)
+        for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni")
+            ni = pandas_ni(data, c)
+            if ni is not None:
+                fr.col_attrs.setdefault(c, {})["ni"] = ni
+        return fr
     if isinstance(data, dict):
         cols = {}
         n = max([np.size(v) for v in data.values()] + [0])
@@ -321,17 +443,32 @@ def maxlength(*arrs):
 
 
 def chksubset(x, k, argname="include", stoponk0=False):
-    """R: ``.chksubset()`` (logical or numeric index to logical mask of length k)."""
+    """R: ``.chksubset()`` (logical or numeric index to logical mask of length k).
+
+    This is the one helper behind every ``subset=`` (and ``include=``) argument.  As in R, numbers
+    are 1-based study positions, negative numbers drop those studies (positive and negative values
+    cannot be mixed), 0 and NaN are ignored, and a boolean mask of length k is used as given (None in
+    a mask counts as False).  The result is always a boolean mask, so the order of the numbers does
+    not matter and the studies keep their original order."""
     if x is None:
         return None
     x = np.atleast_1d(np.asarray(x))
     if len(x) == 0:
         raise ValueError("Argument '%s' is of length 0." % argname)
+    if x.dtype.kind == "O":
+        if any(isinstance(v, str) for v in x):
+            raise ValueError("Argument '%s' is not a logical or numeric vector." % argname)
+        if all(v is None or isinstance(v, (bool, np.bool_)) for v in x):
+            x = np.array([False if v is None else bool(v) for v in x], dtype=bool)
+        else:
+            x = np.array([np.nan if v is None else float(v) for v in x], dtype=float)
     if x.dtype.kind in "OUS":
         raise ValueError("Argument '%s' is not a logical or numeric vector." % argname)
     if x.dtype.kind == "b":
         if len(x) != k:
             raise ValueError("Length of the '%s' argument (%d) is not of length k = %d." % (argname, len(x), k))
+        if stoponk0 and not np.any(x):
+            raise ValueError("Stopped because k = 0 after subsetting.")
         return x.copy()
     x = x.astype(float)
     x = x[~np.isnan(x)]
@@ -352,11 +489,46 @@ def chksubset(x, k, argname="include", stoponk0=False):
     return out
 
 
+def quantile7(x, probs, na_rm=False):
+    """R: ``quantile(x, probs, type = 7, names = FALSE)``, transcribed from R 4.6.0 ``stats::quantile.default``.
+
+    R interpolates as ``(1 - h) * x[lo] + h * x[hi]`` (no fuzz for type 7), and only where ``x[hi] != x[lo]``;
+    numpy's 'linear' method uses a different expression and can differ from R in the last few bits.  With
+    ``na_rm=True`` NaN values are removed first (R: ``na.rm = TRUE``); otherwise a NaN is an error, as in R.
+    A scalar ``probs`` gives a float, a vector an array."""
+    x = np.asarray(x, dtype=float).ravel()
+    nan = np.isnan(x)
+    if nan.any():
+        if not na_rm:
+            raise ValueError("missing values and NaN's not allowed if 'na.rm' is FALSE")
+        x = x[~nan]
+    scalar = np.ndim(probs) == 0
+    p = np.atleast_1d(np.asarray(probs, dtype=float)).copy()
+    eps = 100 * np.finfo(float).eps
+    if np.any((p < -eps) | (p > 1 + eps)):
+        raise ValueError("'probs' outside [0,1]")
+    p = np.maximum(0.0, np.minimum(1.0, p))
+    n = len(x)
+    if n == 0:
+        qs = np.full(len(p), np.nan)
+    else:
+        xs = np.sort(x)
+        index = 1 + max(n - 1, 0) * p
+        lo = np.floor(index).astype(int)
+        hi = np.ceil(index).astype(int)
+        qs = xs[lo - 1].copy()
+        xhi = xs[hi - 1]
+        i = (index > lo) & (xhi != qs)
+        h = (index - lo)[i]
+        qs[i] = (1 - h) * qs[i] + h * xhi[i]
+    return float(qs[0]) if scalar else qs
+
+
 def chkdots(extra_names, ok):
     """R: ``.chkdots()`` (warns about unused ``...`` arguments)."""
     bad = [n for n in extra_names if n not in ok]
     if bad:
-        warnings.warn("Extra argument%s (%s) disregarded." % (
+        warnings.warn("Extra argument%s(%s) disregarded." % (
             "s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), stacklevel=3)
 
 
@@ -510,7 +682,7 @@ def r_round(x, digits=0):
     out = np.empty(len(xa))
     for i, (xv, dv) in enumerate(zip(xa, da)):
         if xv != xv or dv != dv:
-            out[i] = xv + dv
+            out[i] = float(xv) + float(dv)    # python float add: R's NA + x is silent, np.float64 add warns
         elif math.isinf(dv):
             out[i] = xv if dv > 0 else 0.0
         else:
@@ -594,7 +766,7 @@ def brent_fmin(f, ax, bx, tol):
     c = (3.0 - math.sqrt(5.0)) * 0.5
     eps = math.sqrt(DBL_EPSILON)
     a, b = ax, bx
-    v = math.fma(c, b - a, a)  # R is built with fused multiply-add (arm64); see PROVENANCE-W1-helpers.md
+    v = _fma(c, b - a, a)  # R is built with fused multiply-add (arm64); see PROVENANCE-helpers.md
     w = v
     x = v
     d = 0.0
@@ -605,7 +777,7 @@ def brent_fmin(f, ax, bx, tol):
     tol3 = tol / 3.0
     while True:
         xm = (a + b) * 0.5
-        tol1 = math.fma(eps, abs(x), tol3)
+        tol1 = _fma(eps, abs(x), tol3)
         t2 = tol1 * 2.0
         if abs(x - xm) <= t2 - (b - a) * 0.5:
             break
@@ -615,7 +787,7 @@ def brent_fmin(f, ax, bx, tol):
         if abs(e) > tol1:
             r = (x - w) * (fx - fv)
             q = (x - v) * (fx - fw)
-            p = math.fma(x - v, q, -((x - w) * r))
+            p = _fma(x - v, q, -((x - w) * r))
             q = (q - r) * 2.0
             if q > 0.0:
                 p = -p
@@ -705,7 +877,7 @@ def zeroin2(f, ax, bx, fa, fb, tol, maxit):
                 fa = fb
                 fb = fc
                 fc = fa
-            tol_act = math.fma(2 * EPS, abs(b), tol / 2)
+            tol_act = _fma(2 * EPS, abs(b), tol / 2)
             new_step = (c - b) / 2
             if abs(new_step) <= tol_act or fb == 0.0:
                 return float(b), maxit - maxit_left
@@ -719,13 +891,13 @@ def zeroin2(f, ax, bx, fa, fb, tol, maxit):
                     q = fa / fc
                     t1 = fb / fc
                     t2 = fb / fa
-                    p = t2 * math.fma(cb * q, q - t1, -((b - a) * (t1 - 1.0)))
+                    p = t2 * _fma(cb * q, q - t1, -((b - a) * (t1 - 1.0)))
                     q = (q - 1.0) * (t1 - 1.0) * (t2 - 1.0)
                 if p > 0:
                     q = -q
                 else:
                     p = -p
-                if p < math.fma(0.75 * cb, q, -(abs(tol_act * q) / 2)) and p < abs(prev_step * q / 2):
+                if p < _fma(0.75 * cb, q, -(abs(tol_act * q) / 2)) and p < abs(prev_step * q / 2):
                     new_step = p / q
             if abs(new_step) < tol_act:
                 new_step = tol_act if new_step > 0 else -tol_act
@@ -766,7 +938,7 @@ def uniroot_root(f, lower, upper, tol=DBL_EPSILON ** 0.25, maxiter=1000):
     fu = DBL_MAX if f_upper == math.inf else (-DBL_MAX if f_upper == -math.inf else f_upper)
     root, it = zeroin2(f2, lower, upper, fl, fu, tol, maxiter)
     if it < 0:
-        warnings.warn("_NOT_ converged in %d iterations" % maxiter, stacklevel=3)
+        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")), stacklevel=3)
     return root
 
 
@@ -848,24 +1020,24 @@ def optim_bfgs(fn, par, maxit=100, reltol=math.sqrt(DBL_EPSILON), abstol=-math.i
         for i in range(n):
             s = 0.0
             for j in range(i + 1):
-                s = math.fma(-B[i, j], g[j], s)
+                s = _fma(-B[i, j], g[j], s)
             for j in range(i + 1, n):
-                s = math.fma(-B[j, i], g[j], s)
+                s = _fma(-B[j, i], g[j], s)
             t[i] = s
-            gradproj = math.fma(s, g[i], gradproj)
+            gradproj = _fma(s, g[i], gradproj)
         if gradproj < 0.0:
             steplength = 1.0
             accpoint = False
             while True:
                 count = 0
                 for i in range(n):
-                    b[i] = math.fma(steplength, t[i], X[i])
+                    b[i] = _fma(steplength, t[i], X[i])
                     if reltest + X[i] == reltest + b[i]:
                         count += 1
                 if count < n:
                     f = fminfn(b)
                     funcount += 1
-                    accpoint = math.isfinite(f) and (f <= math.fma(gradproj * steplength, acctol, Fmin))
+                    accpoint = math.isfinite(f) and (f <= _fma(gradproj * steplength, acctol, Fmin))
                     if not accpoint:
                         steplength *= stepredn
                 if count == n or accpoint:
@@ -883,21 +1055,21 @@ def optim_bfgs(fn, par, maxit=100, reltol=math.sqrt(DBL_EPSILON), abstol=-math.i
                 for i in range(n):
                     t[i] = steplength * t[i]
                     c[i] = g[i] - c[i]
-                    D1 = math.fma(t[i], c[i], D1)
+                    D1 = _fma(t[i], c[i], D1)
                 if D1 > 0:
                     D2 = 0.0
                     for i in range(n):
                         s = 0.0
                         for j in range(i + 1):
-                            s = math.fma(B[i, j], c[j], s)
+                            s = _fma(B[i, j], c[j], s)
                         for j in range(i + 1, n):
-                            s = math.fma(B[j, i], c[j], s)
+                            s = _fma(B[j, i], c[j], s)
                         X[i] = s
-                        D2 = math.fma(s, c[i], D2)
+                        D2 = _fma(s, c[i], D2)
                     D2 = 1.0 + D2 / D1
                     for i in range(n):
                         for j in range(i + 1):
-                            B[i, j] += math.fma(-t[i], X[j], math.fma(D2 * t[i], t[j], -(X[i] * c[j]))) / D1
+                            B[i, j] += _fma(-t[i], X[j], _fma(D2 * t[i], t[j], -(X[i] * c[j]))) / D1
                 else:
                     ilast = gradcount
             else:
@@ -920,7 +1092,7 @@ def optim_bfgs(fn, par, maxit=100, reltol=math.sqrt(DBL_EPSILON), abstol=-math.i
 
 
 def optim_bfgs_blas(fn, par, maxit=100, reltol=math.sqrt(DBL_EPSILON), abstol=-math.inf, ndeps=1e-3):
-    """R: ``optim(par, fn, method="BFGS")`` with the arithmetic of the Julia port (``_optim_bfgs``).
+    """R: ``optim(par, fn, method="BFGS")`` with the arithmetic of the Julia version (``_optim_bfgs``).
 
     Same algorithm as :func:`optim_bfgs`, but the inner products and ``B %*% v`` are fused multiply-add
     chains (as BLAS ``ddot``/``dgemv`` give) while the line-search step and the rank-2 update of ``B`` are
@@ -952,7 +1124,7 @@ def optim_bfgs_blas(fn, par, maxit=100, reltol=math.sqrt(DBL_EPSILON), abstol=-m
     def dot(u, v):
         s = 0.0
         for i in range(n):
-            s = math.fma(u[i], v[i], s)
+            s = _fma(u[i], v[i], s)
         return s
 
     def gemv(M, v):

@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Text output for metafor objects, ported from metafor 5.3-4 (pinned commit 0031b3e):
+# Text output for metafor objects, translated from metafor 5.3-4 (pinned commit 0031b3e):
 # print.rma.uni.r, print.summary.rma.r, print.escalc.r, print.list.rma.r, print.confint.rma.r,
 # print.anova.rma.r, formatters.r (fmtx, fmtp, fmtt) and the helpers .print.vector, .print.table,
 # .format.btt, .get.digits in misc.func.hidden.r.  Original R code Copyright (C) Wolfgang
-# Viechtbauer; distributed here under GPL-2.0-or-later.  See PROVENANCE-S5.md.
+# Viechtbauer; distributed here under GPL-2.0-or-later.  See src/metafor/PROVENANCE-S5.md.
 """Character-for-character re-implementation of metafor's print methods (no colour styling).
 
 Every ``render_*`` function returns what R's ``print()`` would write to the console, including
@@ -40,11 +40,28 @@ def get_digits(xdigits=None, digits=None):
 
     if xdigits is not None:
         _apply(xdigits)
+    o = mfopt_digits()
+    if o is not None:
+        _apply(o)
     if digits is not None:
         _apply(digits)
     if res["pval"] <= 1:
         res["pval"] = 2
     return res
+
+
+def mfopt_digits():
+    """The ``digits`` package option (``setmfopt(digits=...)``) or None.  R's .get.digits() applies it after the
+    digits stored in the object and before an explicit ``digits`` argument; an unnamed vector longer than one
+    element has no names to match and is ignored, as in R."""
+    from . import mf_options
+    if not isinstance(mf_options._STATE["value"], dict):
+        return None
+    o = mf_options.getmfopt("digits")
+    if isinstance(o, (list, tuple, np.ndarray)):
+        o = list(np.ravel(o))
+        return o[0] if len(o) == 1 else None
+    return o
 
 
 # ---------------------------------------------------------------------------
@@ -60,6 +77,8 @@ def fmtx1(v, digits=4, postfix="", thresh=None):
         return "NA" + postfix
     if thresh is not None and abs(v) <= thresh:
         digits = 0
+    if math.isinf(v):  # R: formatC(Inf, format="f", digits=d) is "Inf" (or "-Inf") right-justified to width d + 1
+        return ("Inf" if v > 0 else "-Inf").rjust(int(digits) + 1) + postfix
     return "%.*f" % (int(digits), float(v)) + postfix
 
 
@@ -218,7 +237,7 @@ def table_text(lines):
 def render_rma_uni(x, digits=None, showfit=False, signif_stars=True, signif_legend=None, num=False):
     from .rma_uni import NotImplementedInPort
     if getattr(x, "model", "rma.uni") != "rma.uni":
-        raise NotImplementedInPort("Printing of models of type '%s' is not ported (only rma.uni)." % x.model)
+        raise NotImplementedInPort("Printing of models of type '%s' is not implemented (only rma.uni)." % x.model)
     if signif_legend is None:
         signif_legend = signif_stars
     dg = get_digits(getattr(x, "digits", None), digits)
@@ -449,6 +468,6 @@ def render_anova(x, digits=None):
         cols.append(["", fmtx1(x.R2, dg["het"], "%")])
         out.append(table_text(df_lines(["Full", "Reduced"], names, cols, gap=1)))
     else:
-        raise NotImplementedInPort("Printing of anova type '%s' is not ported." % x.type)
+        raise NotImplementedInPort("Printing of anova type '%s' is not implemented." % x.type)
     out.append("\n")
     return "".join(out)

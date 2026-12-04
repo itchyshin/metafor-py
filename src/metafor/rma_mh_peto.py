@@ -1,23 +1,24 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of rma.mh() and rma.peto() from the R package 'metafor' 5.3-4 (rma.mh.r,
+# Python version of rma.mh() and rma.peto() from the R package 'metafor' 5.3-4 (rma.mh.r,
 # rma.peto.r; pinned commit 0031b3e).  Original R code Copyright (C) Wolfgang Viechtbauer;
 # distributed here under GPL-2.0-or-later.  See PROVENANCE.md (section S2).
 """rma_mh() (Mantel-Haenszel; OR, RR, RD, IRR, IRD) and rma_peto() (Peto's one-step method).
 
-W2: faithful line-by-line port of rma.mh.r / rma.peto.r (slab, subset, drop00, add/to pairs, k.pos, IRR/IRD).
+faithful line-by-line translation of rma.mh.r / rma.peto.r (slab, subset, drop00, add/to pairs, k.pos, IRR/IRD).
 """
 
 import math
+import sys
 import warnings
 
 import numpy as np
 from scipy import stats
 
-from .escalc import escalc
+from .escalc import escalc, NA as _R_NA
 from ._rhelp import getx as _getx, chksubset as _chksubset, RFactor
 from .rma_uni import FitStats, NotImplementedInPort, _level
-from .w2_util import r_make_unique, slab_has_na, slab_as_list
+from .rma_util import r_make_unique, slab_has_na, slab_as_list, na_action_arg
 
 
 class RmaMh:
@@ -31,7 +32,7 @@ class RmaMh:
 
     def format(self, digits=None, showfit=False, signif_stars=True, signif_legend=None, num=False):
         """Text that R's print() would write (print.rma.mh / print.rma.peto)."""
-        from .w2_print import render_rma
+        from .print_rma import render_rma
         return render_rma(self, digits=digits, showfit=showfit)
 
     def __str__(self):
@@ -148,32 +149,52 @@ def _add_to(cols, to2, add2, test_cols=None):
     return cols
 
 
-def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop00, extra_esc, fn):
+def _vm(verbose, msg):
+    """R: if (verbose) message(msg) -- to stderr."""
+    if verbose:
+        sys.stderr.write(msg + "\n")
+
+
+def _recycle_sub(a, b):
+    """R: a - b, recycling the shorter vector to the length of the longer one (R warns when the lengths are not
+    multiples of each other); a zero-length operand gives a zero-length result."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    if len(a) == 0 or len(b) == 0:
+        return np.zeros(0)
+    n = max(len(a), len(b))
+    if n % len(a) or n % len(b):
+        warnings.warn("longer object length is not a multiple of shorter object length")
+    return a[np.arange(n) % len(a)] - b[np.arange(n) % len(b)]
+
+
+def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop00, extra_esc, fn, verbose=False,
+            na_action="na.omit"):
     ai, bi, ci, di, n1i, n2i = (_getx(nm, v, data, checknumeric=True) for nm, v in
                                 (("ai", ai), ("bi", bi), ("ci", ci), ("di", di), ("n1i", n1i), ("n2i", n2i)))
     slab = _getx("slab", slab, data) if isinstance(slab, str) else slab
     if isinstance(subset, str):
         subset = _getx("subset", subset, data)
     if bi is None and n1i is not None and ai is not None:
-        bi = n1i - ai
+        bi = _recycle_sub(n1i, ai)
     if di is None and n2i is not None and ci is not None:
-        di = n2i - ci
+        di = _recycle_sub(n2i, ci)
     if any(v is None or len(v) == 0 for v in (ai, bi, ci, di)):
         raise ValueError("Must specify arguments ai, bi, ci, di (or ai, ci, n1i, n2i)%s." % (" for this measure" if fn == "rma.mh" else ""))
     if len({len(ai), len(bi), len(ci), len(di)}) > 1:
-        # R recycles in arithmetic only for multiples; unequal lengths later fail inside escalc()
-        raise ValueError("Cannot compute outcomes. Check that all of the required information is specified\n"
-                         "via the appropriate arguments.")
+        # R recycles in the arithmetic (with a warning when the lengths are not multiples) and then escalc() stops
+        raise ValueError("Supplied data vectors are not all of the same length.")
     ni = ai + bi + ci + di
     k = len(ai)
     k_all = k
     ids = np.arange(1, k + 1)
+    _vm(verbose, "Generating/extracting the study labels ...")
     slab, slab_null = _labels(slab, k, subset, ids)
     if slab is None:
-        slab = [str(i) for i in ids]
+        slab = list(ids)    # R: slab <- ids (integers)
     subset_m = None
     if subset is not None:
-        subset_m = _chksubset(subset, k, "subset")
+        _vm(verbose, "Subsetting ...")
+        subset_m = _chksubset(subset, k, "subset", stoponk0=True)
         ai, bi, ci, di, ni, ids = (v[subset_m] for v in (ai, bi, ci, di, ni, ids))
         slab = [s for s, m in zip(slab, subset_m) if m]
         k = len(ai)
@@ -192,6 +213,9 @@ def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop
     has_na = np.isnan(ai) | np.isnan(bi) | np.isnan(ci) | np.isnan(di)
     not_na = ~has_na
     if has_na.any():
+        _vm(verbose, "Handling NAs in the table data ...")
+        if na_action == "na.fail":
+            raise ValueError("Missing values in tables.")
         ai, bi, ci, di = ai[not_na], bi[not_na], ci[not_na], di[not_na]
         k = len(ai)
         warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"))
@@ -200,6 +224,9 @@ def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop
     yivi_na = np.isnan(yi) | np.isnan(vi)
     not_na_yivi = ~yivi_na
     if yivi_na.any():
+        _vm(verbose, "Handling NAs in yi/vi ...")
+        if na_action == "na.fail":
+            raise ValueError("Missing yi/vi values.")
         yi, vi, ni = yi[not_na_yivi], vi[not_na_yivi], ni[not_na_yivi]
         warnings.warn("Some yi/vi values are NA.")
     k_yi = len(yi)
@@ -210,7 +237,8 @@ def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop
                 slab_null=slab_null, subset=subset_m)
 
 
-def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, extra_esc):
+def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, extra_esc, verbose=False,
+           na_action="na.omit"):
     x1i, x2i, t1i, t2i = (_getx(nm, v, data, checknumeric=True) for nm, v in
                           (("x1i", x1i), ("x2i", x2i), ("t1i", t1i), ("t2i", t2i)))
     slab = _getx("slab", slab, data) if isinstance(slab, str) else slab
@@ -219,24 +247,28 @@ def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, ext
     if any(v is None or len(v) == 0 for v in (x1i, x2i, t1i, t2i)):
         raise ValueError("Must specify arguments x1i, x2i, t1i, t2i for this measure.")
     if len({len(x1i), len(x2i), len(t1i), len(t2i)}) > 1:
-        raise ValueError("Cannot compute outcomes. Check that all of the required information is specified\n"
-                         "via the appropriate arguments.")
+        raise ValueError("Supplied data vectors are not all of the same length.")
     ni = t1i + t2i
     k = len(x1i)
     k_all = k
     ids = np.arange(1, k + 1)
+    _vm(verbose, "Generating/extracting the study labels ...")
     slab, slab_null = _labels(slab, k, subset, ids)
     if slab is None:
-        slab = [str(i) for i in ids]
+        slab = list(ids)    # R: slab <- ids (integers)
     subset_m = None
     if subset is not None:
-        subset_m = _chksubset(subset, k, "subset")
+        _vm(verbose, "Subsetting ...")
+        subset_m = _chksubset(subset, k, "subset", stoponk0=True)
         x1i, x2i, t1i, t2i, ni, ids = (v[subset_m] for v in (x1i, x2i, t1i, t2i, ni, ids))
         slab = [s for s, m in zip(slab, subset_m) if m]
         k = len(x1i)
     slab = r_make_unique(slab) if len(set(slab)) < len(slab) else slab
-    dat = escalc(measure, x1i=x1i, x2i=x2i, t1i=t1i, t2i=t2i, add=add[0], to=to[0], drop00=drop00[0], cutoff=_NA,
-                 **extra_esc)
+    # A missing value of the data is R's NA here: escalc() reads numpy.nan as R's NaN, which would blank vi as
+    # well, while R keeps the vi of IRR (1/x1i + 1/x2i) when only a person-time is missing.
+    dat = escalc(measure, **{nm: np.where(np.isnan(v), _R_NA, v) for nm, v in
+                             (("x1i", x1i), ("x2i", x2i), ("t1i", t1i), ("t2i", t2i))},
+                 add=add[0], to=to[0], drop00=drop00[0], cutoff=_NA, **extra_esc)
     yi, vi = np.array(dat.yi, dtype=float), np.array(dat.vi, dtype=float)
     if drop00[1]:
         with np.errstate(invalid="ignore"):
@@ -250,6 +282,9 @@ def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, ext
     has_na = np.isnan(x1i) | np.isnan(x2i) | np.isnan(t1i) | np.isnan(t2i)
     not_na = ~has_na
     if has_na.any():
+        _vm(verbose, "Handling NAs in the table data ...")
+        if na_action == "na.fail":
+            raise ValueError("Missing values in tables.")
         x1i, x2i, t1i, t2i = x1i[not_na], x2i[not_na], t1i[not_na], t2i[not_na]
         k = len(x1i)
         warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"))
@@ -258,6 +293,9 @@ def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, ext
     yivi_na = np.isnan(yi) | np.isnan(vi)
     not_na_yivi = ~yivi_na
     if yivi_na.any():
+        _vm(verbose, "Handling NAs in yi/vi ...")
+        if na_action == "na.fail":
+            raise ValueError("Missing yi/vi values.")
         yi, vi, ni = yi[not_na_yivi], vi[not_na_yivi], ni[not_na_yivi]
         warnings.warn("Some yi/vi values are NA.")
     k_yi = len(yi)
@@ -271,7 +309,7 @@ def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, ext
 def _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, fit_stats, tab, measure):
     with np.errstate(all="ignore"):
         crit = stats.norm.isf(level / 2)
-        zval = beta / se
+        zval = float(np.float64(beta) / np.float64(se))   # R: 0/0 is NaN (a fit of studies without events), not an error
         res.pval = 2 * stats.norm.sf(abs(zval))
         res.ci_lb, res.ci_ub = beta - crit * se, beta + crit * se
     res.beta = res.b = np.array([beta], dtype=float)
@@ -294,6 +332,7 @@ def _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, fit_stats, tab,
     res.btt, res.m, res.level = [1], 1, level
     res.fit_stats = fit_stats
     res.outdat, res.outdat_f = tab["outdat"], tab["outdat_f"]
+    res.formula_yi = res.formula_mods = None  # R: always NULL for rma.mh / rma.peto
     res.X = np.ones((tab["k"], 1))
     res.X_names = ["intrcpt"]
     res.digits = None
@@ -316,25 +355,41 @@ def _het(yi, vi, beta, k_yi):
 
 def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None,
            measure="OR", data=None, slab=None, subset=None, add=0.5, to="only0", drop00=True, correct=True,
-           level=95, verbose=False, digits=None, **ddd):
-    """R: rma.mh() (OR, RR, RD, IRR, IRD)."""
+           level=95, verbose=False, digits=None, na_action=None, **ddd):
+    """R: rma.mh() (OR, RR, RD, IRR, IRD).
+
+    ``subset`` follows R: 1-based study numbers (``subset=[1, 2, 3]``), negative numbers drop studies
+    (``subset=[-1]``), or a boolean mask of length k.
+
+    ``options(na.action)`` is :func:`set_na_action` ("na.omit", "na.exclude", "na.pass": studies with
+    missing values are left out of the fit; "na.fail": they are an error); as in R, an ``na_action`` argument is
+    disregarded with a warning.  The value is kept and is the default
+    ``na_action`` of residuals(), rstandard(), rstudent(), weights(), leave1out(), cumul() and the other
+    diagnostics."""
     if measure not in ("OR", "RR", "RD", "IRR", "IRD"):
         raise ValueError("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD.")
     add, to, drop00 = _args(add, to, drop00, "rma.mh")
+    na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
+    if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
+        raise ValueError("Unknown 'na.action' specified under options().")
     unused = [k_ for k_ in ddd if k_ not in ("outlist", "onlyo1", "addyi", "addvi", "time")]
     if unused:
-        warnings.warn("Extra argument%s (%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)))
     extra = {k_: ddd[k_] for k_ in ("onlyo1", "addyi", "addvi") if k_ in ddd}
+    if verbose:
+        sys.stdout.write("\n")
+    _vm(verbose, "Extracting the data and computing yi/vi values ...")
     nan = _NA
     CO = COp = MH = MHp = BD = BDp = TA = TAp = nan
     k_pos = None
     if measure in ("OR", "RR", "RD"):
-        tab = _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop00, extra, "rma.mh")
+        tab = _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop00, extra, "rma.mh", verbose, na_action)
     else:
-        tab = _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, extra)
+        tab = _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, extra, verbose, na_action)
     yi, vi, k_yi = tab["yi"], tab["vi"], tab["k_yi"]
     level = _level(level)
     crit = stats.norm.isf(level / 2)
+    _vm(verbose, "Model fitting ...")
     with np.errstate(all="ignore"):
         if measure in ("OR", "RR", "RD"):
             ai, bi, ci, di = tab["ai"], tab["bi"], tab["ci"], tab["di"]
@@ -415,27 +470,50 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
             else:
                 beta = float(_rsum((x1i * t2i - x2i * t1i) / Ti) / _rsum((t1i / Ti) * t2i))
                 se = float(np.sqrt(_rsum(((t1i / Ti) * t2i) ** 2 * (x1i / t1i ** 2 + x2i / t2i ** 2))) / _rsum((t1i / Ti) * t2i))
+    _vm(verbose, "Heterogeneity testing ...")
     QE, QEp, I2, H2 = _het(yi, vi, beta, k_yi)
+    _vm(verbose, "Computing fit statistics and log-likelihood ...")
+    fstats = _fit_stats(yi, vi, QE)
+    _vm(verbose, "Preparing the output ...")
     res = RmaMh()
-    _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, _fit_stats(yi, vi, QE), tab, measure)
+    _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, fstats, tab, measure)
     res.CO, res.COp, res.MH, res.MHp, res.BD, res.BDp, res.TA, res.TAp = CO, COp, MH, MHp, BD, BDp, TA, TAp
     res.k_pos = k_pos
     res.add, res.to, res.drop00, res.correct = add, to, drop00, correct
+    res.na_action = na_action
+    res.digits = digits   # R: kept with the fit; print(), cumul(), leave1out() and the other methods use it
+    res.data = data
+    if verbose:
+        sys.stdout.write("\n")
     return res
 
 
 def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, slab=None, subset=None, add=0.5,
-             to="only0", drop00=True, level=95, verbose=False, digits=None, **ddd):
-    """R: rma.peto()."""
+             to="only0", drop00=True, level=95, verbose=False, digits=None, na_action=None, **ddd):
+    """R: rma.peto().
+
+    ``subset`` follows R: 1-based study numbers (``subset=[1, 2, 3]``), negative numbers drop studies
+    (``subset=[-1]``), or a boolean mask of length k.
+
+    ``options(na.action)`` is :func:`set_na_action`, as in :func:`rma_mh` (an ``na_action`` argument is disregarded with a
+    warning, as in R); the value in force is kept and is the
+    default ``na_action`` of the diagnostics."""
     add, to, drop00 = _args(add, to, drop00, "rma.peto")
+    na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
+    if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
+        raise ValueError("Unknown 'na.action' specified under options().")
     unused = [k_ for k_ in ddd if k_ not in ("outlist", "time")]
     if unused:
-        warnings.warn("Extra argument%s (%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)))
-    tab = _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, "PETO", add, to, drop00, {}, "rma.peto")
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)))
+    if verbose:
+        sys.stdout.write("\n")
+    _vm(verbose, "Extracting the data and computing yi/vi values ...")
+    tab = _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, "PETO", add, to, drop00, {}, "rma.peto", verbose, na_action)
     ai, bi, ci, di, yi, vi, k_yi = tab["ai"], tab["bi"], tab["ci"], tab["di"], tab["yi"], tab["vi"], tab["k_yi"]
     n1i, n2i = ai + bi, ci + di
     Ni = ai + bi + ci + di
     level = _level(level)
+    _vm(verbose, "Model fitting ...")
     with np.errstate(all="ignore"):
         xt, yt = ai + ci, bi + di
         Ei = xt * n1i / Ni
@@ -447,6 +525,7 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
         se = float(np.sqrt(1 / sumVi))
         k_pos = int(_rsum(Vi > 0))
         Vi = np.where(Vi == 0, np.nan, Vi)
+        _vm(verbose, "Heterogeneity testing ...")
         QE = _rmax0(_rsum_na((ai - Ei) ** 2 / Vi) - _rsum(ai - Ei) ** 2 / _rsum_na(Vi))
         if k_pos > 1:
             QEp = stats.chi2.sf(QE, k_yi - 1)
@@ -454,10 +533,18 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
             H2 = QE / (k_yi - 1)
         else:
             QEp, I2, H2 = 1.0, 0.0, 1.0
+        _vm(verbose, "Computing fit statistics and log-likelihood ...")
         wi = 1 / vi
         RSS = _rsum(wi * (yi - beta) ** 2)
+    fstats = _fit_stats(yi, vi, RSS, guard=False)
+    _vm(verbose, "Preparing the output ...")
     res = RmaPeto()
-    _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, _fit_stats(yi, vi, RSS, guard=False), tab, "PETO")
+    _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, fstats, tab, "PETO")
     res.k_pos = k_pos
     res.add, res.to, res.drop00 = add, to, drop00
+    res.na_action = na_action
+    res.digits = digits   # R: kept with the fit; print(), cumul(), leave1out() and the other methods use it
+    res.data = data
+    if verbose:
+        sys.stdout.write("\n")
     return res

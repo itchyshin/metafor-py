@@ -1,10 +1,15 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Port of conv.2x2.r, misc.func.hidden.conv.2x2.r, conv.delta.r, conv.wald.r and conv.fivenum.r
+# Translation of conv.2x2.r, misc.func.hidden.conv.2x2.r, conv.delta.r, conv.wald.r and conv.fivenum.r
 # from the R package 'metafor' (5.3-4, commit 0031b3e).  Original R code Copyright (C) Wolfgang
-# Viechtbauer; numDeriv::grad (Richardson) follows the numDeriv package (Paul Gilbert, Ravi Varadhan).
-# This Python port is distributed under the same licence (GPL-2.0-or-later).
-"""conv_2x2, conv_delta, conv_wald and conv_fivenum."""
+# Viechtbauer; numDeriv::grad (Richardson) follows the numDeriv package (Paul Gilbert, Ravi Varadhan; GPL-2, "only"),
+# so this module carries GPL-2.0-only (the metafor code in it is GPL-2.0-or-later and may be combined into it).
+"""Convert reported statistics to effect sizes and sampling variances.
+
+Contains ``conv_2x2``, ``conv_delta``, ``conv_wald`` and ``conv_fivenum``.
+
+Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
+"""
 
 import inspect
 import math
@@ -13,6 +18,7 @@ import warnings
 
 import numpy as np
 
+from ._warn import chkviarg as _chkviarg
 from ._rhelp import (NamedVector, NotImplementedInPort, R_NA, RDataFrame, RFactor, as_frame, check_var_names,
                      chkdots, chksubset, col_attrs_of, dnorm, equal_length, expand1, getx, is_na_arr,
                      is_r_na, match_arg, match_arg_replace, maxlength, optim_bfgs_blas, pnorm, qnorm, r_integrate,
@@ -41,6 +47,19 @@ def _nan_not_na(a):
     return np.array([bool(v != v and not is_r_na(v)) for v in a.ravel()], dtype=bool).reshape(a.shape)
 
 
+def _na_input(a):
+    """A NaN in the user's inputs is a missing value (R's NA), as everywhere in this package; only a NaN that
+    the computations produce counts as R's NaN (which escalc() uses to wipe the yi / vi pair)."""
+    if a is None:
+        return None
+    a = np.asarray(a, dtype=float)
+    nan = _nan_not_na(a)
+    if np.any(nan):
+        a = a.copy()
+        a[nan] = R_NA
+    return a
+
+
 def _prep_data(data):
     """R: ``has.data`` and the data-frame coercion."""
     has_data = data is not None
@@ -66,12 +85,15 @@ def _set_col(fr, name, value):
 
 
 def _assign_mask_null(old, mask, vals):
-    """R: ``x[[nm]][mask] <- vals`` when ``x[[nm]]`` may be NULL (``old is None``)."""
+    """R: ``x[[nm]][mask] <- vals`` when ``x[[nm]]`` may be NULL (``old is None``).
+
+    On a NULL column a logical index of length k gives a vector of length k (NA where the mask is FALSE); with no
+    TRUE in the mask R's result stays NULL, so None is returned and the column is not created."""
     if old is None:
-        idx = np.where(mask)[0]
-        n = (idx.max() + 1) if len(idx) else 0
-        out = np.full(n, R_NA)
-        out[idx] = vals
+        if not np.any(mask):
+            return None
+        out = np.full(len(mask), R_NA)
+        out[mask] = vals
         return out
     out = np.array(old, dtype=float, copy=True)
     out[mask] = vals
@@ -106,13 +128,16 @@ def _yivi_names(x, var_names, mstop=True):
 def _apply_replace(x, name, new, replace):
     """The ifna / all / complete update of column ``name`` of frame ``x`` (conv.delta / conv.wald)."""
     old = x[name] if name in x else None
+    if old is not None and np.asarray(old).dtype.kind == "f":
+        old = _na_input(old)     # a NaN already in the data is a missing value (R: NA)
     if replace == "ifna":
         res = replmiss_vec(None if old is None else np.asarray(old, dtype=float), new)
         _set_col(x, name, res) if old is None else _inplace(x, name, res)
     elif replace == "all":
         mask = ~np.isnan(new)
         res = _assign_mask_null(old, mask, new[mask])
-        _set_col(x, name, res) if old is None else _inplace(x, name, res)
+        if res is not None:
+            _set_col(x, name, res) if old is None else _inplace(x, name, res)
     else:
         _set_col(x, name, np.array(new, dtype=float)) if old is None else _inplace(x, name, np.array(new, float), drop=True)
 
@@ -129,6 +154,10 @@ def _inplace(x, name, value, drop=False):
 
 def _gen_finalize(x, yi_name, vi_name, measure):
     """The final ``escalc(measure, data=x, yi=x[[yi.name]], vi=x[[vi.name]], var.names=...)`` call."""
+    # R: a target column that replace="all" never created is NULL, and escalc() stops on it
+    for nm, arg, lab in ((yi_name, "yi", "yi.name"), (vi_name, "vi", "vi.name")):
+        if nm not in x:
+            raise ValueError("The object/variable ('x[[%s]]') specified for the '%s' argument is NULL." % (lab, arg))
     yi = np.array(x[yi_name], dtype=float, copy=True)
     vi = np.array(x[vi_name], dtype=float, copy=True)
     is_inf = np.isinf(yi) | np.isinf(vi)
@@ -180,19 +209,22 @@ def _col_ni(x, name):
 # ---------------------------------------------------------------------------
 
 def _numderiv_grad(func, x):
-    f = func(x)
-    if np.size(f) != 1:
-        raise ValueError("grad assumes a scalar valued function.")
-    d, eps, zero_tol, r, v = 1e-4, 1e-4, math.sqrt(DBL_EPSILON / 7e-7), 4, 2
-    a = np.empty(r)
-    h = abs(d * x) + eps * (abs(x) < zero_tol)
-    for k in range(r):
-        a[k] = (float(np.ravel(func(x + h))[0]) - float(np.ravel(func(x - h))[0])) / (2 * h)
-        if a[k] != a[k]:
-            raise ValueError("function returns NA at %s distance from x." % h)
-        h = h / v
-    for m in range(1, r):
-        a = (a[1:r + 1 - m] * (4.0 ** m) - a[0:r - m]) / (4.0 ** m - 1)
+    # R's arithmetic is silent on Inf - Inf (an infinite x, so x - h with h = Inf, or a transform that is infinite at
+    # a step point) and on 0 / 0: no numpy warning anywhere here (R's own warnings come from conv_delta, not this)
+    with np.errstate(all="ignore"):
+        f = func(x)
+        if np.size(f) != 1:
+            raise ValueError("grad assumes a scalar valued function.")
+        d, eps, zero_tol, r, v = 1e-4, 1e-4, math.sqrt(DBL_EPSILON / 7e-7), 4, 2
+        a = np.empty(r)
+        h = abs(d * x) + eps * (abs(x) < zero_tol)
+        for k in range(r):
+            a[k] = (float(np.ravel(func(x + h))[0]) - float(np.ravel(func(x - h))[0])) / (2 * h)
+            if a[k] != a[k]:
+                raise ValueError("function returns NA at %s distance from x." % h)
+            h = h / v
+        for m in range(1, r):
+            a = (a[1:r + 1 - m] * (4.0 ** m) - a[0:r - m]) / (4.0 ** m - 1)
     return float(a[0])
 
 
@@ -211,7 +243,109 @@ def _pmatch_any(names, table):
 
 def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, var_names=None, append=True,
                replace="ifna", **dots):
-    """R: ``conv.delta(yi, vi, ni, data, include, transf, var.names, append, replace, ...)``."""
+    """Transform estimates and their sampling variances with the delta method.
+
+    Transforms effect size estimates ``yi`` and their sampling variances
+    ``vi`` through a function ``transf`` using the delta method (R:
+    ``conv.delta()``). The transformed estimate is ``f(yi)`` and the
+    transformed sampling variance is ``vi * f'(yi)**2``, where ``f'`` is the
+    derivative of ``f`` evaluated at ``yi``. The derivative is computed
+    numerically (Richardson extrapolation, as in R's ``numDeriv::grad``).
+
+    This is useful in data preparation when one type of effect size has to
+    be converted to another, for example when some studies report a
+    standardized mean difference and others a correlation.
+
+    Parameters
+    ----------
+    yi : array_like or str
+        Effect size estimates. A string is taken as a column name in ``data``.
+    vi : array_like or str
+        Corresponding sampling variances (or a column name in ``data``).
+    ni : array_like or str, optional
+        Total sample sizes of the studies. They play no role in the
+        calculations, but are stored with the estimates and can be used by
+        other functions (for example to put sample sizes on the y-axis of a
+        funnel plot). If ``ni`` is also an argument of ``transf``, it is passed
+        on to ``transf`` as well.
+    data : data frame, dict or None, optional
+        Data containing the variables named in the other arguments.
+    include : array_like or str, optional
+        Logical or 1-based numeric vector selecting the studies for which the
+        transformation is carried out. Other studies get missing values.
+    transf : callable
+        Function used for the transformation. Its first argument must be the
+        effect size estimates. Additional arguments are given via ``**dots``.
+        Their names must not clash with the argument names of
+        ``numDeriv::grad()`` (``func``, ``method``, ``side``).
+    var_names : sequence of str, optional
+        Two names for the transformed estimates and their sampling variances.
+        If ``data`` is an ``escalc`` object, the names are taken from it;
+        otherwise the defaults are ``"yi"`` and ``"vi"``.
+    append : bool, default True
+        If True and ``data`` is given, return ``data`` together with the new
+        values. If False, return only the two new variables.
+    replace : {"ifna", "all", "complete"} or bool, default "ifna"
+        How existing values in ``var_names`` are handled (only relevant when
+        ``data`` is given and the variables already exist). ``"ifna"`` (or
+        False) replaces only missing values. ``"all"`` (or True) replaces all
+        values for which a transformed value can be computed, but never
+        overwrites a non-missing value with a missing one. ``"complete"``
+        replaces everything, including with missing values.
+    **dots
+        Further arguments for ``transf`` (for example ``n1i`` and ``n2i`` for
+        ``transf_dtorpb``). Each may be a scalar, a vector or a column name
+        in ``data``.
+
+    Returns
+    -------
+    data frame
+        If ``data`` is None or ``append=False``: an escalc-type data frame
+        with two variables (``var_names[0]``, ``var_names[1]``) holding the
+        transformed estimates and sampling variances. Otherwise ``data``
+        with these variables added or filled in, following ``replace``.
+
+    Notes
+    -----
+    The delta method gives approximately the same results as the analytic
+    formulas used by ``escalc`` (for instance, logit-transforming raw
+    proportions reproduces the ``"PLO"`` measure).
+
+    See Also
+    --------
+    escalc : Compute effect sizes and sampling variances.
+    conv_wald : Back-calculate sampling variances from CIs and tests.
+    conv_2x2 : Reconstruct 2x2 table cell frequencies.
+    conv_fivenum : Estimate means and SDs from five-number summaries.
+
+    References
+    ----------
+    van der Vaart, A. W. (1998). *Asymptotic statistics*. Cambridge
+    University Press.
+
+    Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor
+    package. *Journal of Statistical Software*, 36(3), 1-48.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> dat = mf.escalc(measure="PR", xi=[5, 12], ni=[40, 80])
+    >>> out = mf.conv_delta(dat["yi"], dat["vi"], transf=mf.transf_logit)
+    >>> np.round(out["yi"], 4).tolist()
+    [-1.9459, -1.7346]
+    >>> np.round(out["vi"], 4).tolist()
+    [0.2286, 0.098]
+
+    Using ``data`` with new variable names; the original columns are kept:
+
+    >>> out = mf.conv_delta("yi", "vi", data=dat, transf=mf.transf_logit,
+    ...                     var_names=("yi_t", "vi_t"))
+    >>> list(out.to_dict())
+    ['yi', 'vi', 'yi_t', 'vi_t']
+    >>> np.round(out["yi_t"], 4).tolist()
+    [-1.9459, -1.7346]
+    """
     if yi is None or vi is None:
         raise ValueError("Must specify the 'yi' and 'vi' arguments.")
     if transf is None:
@@ -232,9 +366,10 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
         raise ValueError("Length of 'yi' and 'vi' are not the same.")
     if not equal_length(yi_, vi_, ni_):
         raise ValueError("Supplied data vectors are not all of the same length.")
+    _chkviarg(vi)    # R: .chkviarg(mf$vi) (only a column name can be checked)
     k = len(yi_)
-    yi_, vi_ = _num(yi_), _num(vi_)
-    ni_ = _na_vec(k) if ni_ is None else _num(ni_)
+    yi_, vi_ = _na_input(_num(yi_)), _na_input(_num(vi_))
+    ni_ = _na_vec(k) if ni_ is None else _na_input(_num(ni_))
     inc = np.ones(k, dtype=bool) if inc is None else inc
     inc = chksubset(inc, k, stoponk0=False)
     yi_[~inc] = R_NA
@@ -260,8 +395,11 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
     yi_t = _na_vec(k)
     vi_t = _na_vec(k)
     for i in range(k):
-        kw = {n: float(v[i]) for n, v in dotarglist.items()}
-        xi = float(yi_[i])
+        # numpy floats, so a transform written with Python operators follows R's arithmetic (1/0 is Inf, not an error)
+        kw = {n: np.float64(v[i]) for n, v in dotarglist.items()}
+        xi = np.float64(yi_[i])
+        if xi != xi:     # a missing yi stays missing (R: transf(NA) is NA); a transf may return a plain NaN for it
+            continue
 
         def fun(z, kw=kw):
             with warnings.catch_warnings():
@@ -277,7 +415,7 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
             yi_t[i] = R_NA
         try:
             g = _numderiv_grad(fun, xi)
-            vi_t[i] = vi_[i] * g ** 2
+            vi_t[i] = R_NA if vi_[i] != vi_[i] else vi_[i] * g ** 2
         except Exception:
             vi_t[i] = R_NA
 
@@ -289,6 +427,8 @@ def conv_delta(yi=None, vi=None, ni=None, data=None, include=None, transf=None, 
     ni2 = replmiss_vec(ni_, yi_attr_ni)
     ni2 = replmiss_vec(ni2, _col_ni(x, yi_name))
     if np.any(~np.isnan(ni2)):
+        if yi_name not in x:     # R: attr(x[[yi.name]], "ni") <- ni on a NULL column
+            raise ValueError("attempt to set an attribute on NULL")
         x.col_attrs.setdefault(yi_name, {})["ni"] = ni2
 
     _apply_replace(x, vi_name, vi_t, replace)
@@ -312,7 +452,121 @@ def _level_to_alpha(level):
 
 def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, data=None, include=None,
               level=95, transf=False, check=True, var_names=None, append=True, replace="ifna", **ddd):
-    """R: ``conv.wald(out, ci.lb, ci.ub, zval, pval, n, data, include, level, transf, check, ...)``."""
+    """Convert Wald-type confidence intervals and tests to sampling variances.
+
+    Back-calculates sampling variances from reported confidence interval
+    (CI) bounds, test statistics or p-values, assuming they come from Wald-type
+    CIs and tests (R: ``conv.wald()``). Reported estimates (``out``) can be
+    substituted for missing effect size estimates, optionally after a
+    transformation such as ``numpy.log``.
+
+    With bounds from a Wald-type CI ``y_i +/- z_crit * sqrt(v_i)`` (on the
+    transformed scale, if ``transf`` is given), the sampling variance is
+    ``v_i = ((ci_ub - ci_lb) / (2 * z_crit))**2``. If ``ci_lb`` is missing,
+    ``v_i = ((ci_ub - yi) / z_crit)**2`` is used, which is often more accurate
+    for rounded, log-transformed bounds. With a test statistic
+    ``zval = y_i / sqrt(v_i)`` (or a two-sided p-value, converted to
+    ``zval = qnorm(1 - pval / 2)``), ``v_i = (y_i / zval)**2``. If both CI
+    bounds and a test statistic (or p-value) are available, the CI is used.
+
+    Parameters
+    ----------
+    out : array_like or str, optional
+        Reported effect size estimates (or a column name in ``data``).
+    ci_lb : array_like or str, optional
+        Lower bounds of the corresponding Wald-type CIs.
+    ci_ub : array_like or str, optional
+        Upper bounds of the corresponding Wald-type CIs.
+    zval : array_like or str, optional
+        Wald-type test statistics.
+    pval : array_like or str, optional
+        Two-sided p-values of the Wald-type tests.
+    n : array_like or str, optional
+        Total sample sizes of the studies. They play no role in the
+        calculations, but are stored with the estimates and can be used by
+        other functions (for example in funnel plots).
+    data : data frame, dict or None, optional
+        Data containing the variables named in the other arguments.
+    include : array_like or str, optional
+        Logical or 1-based numeric vector selecting the studies for which the
+        conversion is carried out.
+    level : float or array_like, default 95
+        Confidence level(s) of the CIs. A vector allows different levels for
+        different studies.
+    transf : callable or False, default False
+        Optional function (for example ``numpy.log``) applied to ``out``,
+        ``ci_lb`` and ``ci_ub`` before the calculations. False means no
+        transformation.
+    check : bool, default True
+        If True, warn when the estimate is not (approximately) halfway
+        between the CI bounds on the transformed scale, which may signal a
+        non-Wald CI or heavy rounding.
+    var_names : sequence of str, optional
+        Two names for the estimates and their sampling variances. If ``data``
+        is an ``escalc`` object, the names are taken from it; otherwise the
+        defaults are ``"yi"`` and ``"vi"``.
+    append : bool, default True
+        If True and ``data`` is given, return ``data`` together with the new
+        values; if False, return only the two new variables.
+    replace : {"ifna", "all", "complete"} or bool, default "ifna"
+        How existing values in ``var_names`` are handled (only relevant when
+        ``data`` is given and the variables already exist). ``"ifna"`` (or
+        False) fills only missing values. ``"all"`` (or True) replaces all
+        values for which a new value can be computed, but never overwrites a
+        non-missing value with a missing one. ``"complete"`` replaces
+        everything, including with missing values.
+    **ddd
+        Only ``cifac`` is recognized (default 0.1): the largest allowed
+        distance of the estimate from the CI midpoint, as a fraction of the CI
+        width, before ``check`` warns.
+
+    Returns
+    -------
+    data frame
+        If ``data`` is None or ``append=False``: an escalc-type data frame
+        with the (transformed) estimates and the back-calculated sampling
+        variances (``var_names``). Otherwise ``data`` with these variables
+        added or filled in, following ``replace``.
+
+    Notes
+    -----
+    Apart from the optional ``check``, nothing can tell whether the
+    back-calculation is appropriate. It is valid only for Wald-type CIs and
+    tests; for anything else the results are not meaningful. A p-value given
+    as a threshold (``p < 0.01``) is conservative if entered as 0.01.
+
+    See Also
+    --------
+    escalc : Compute effect sizes and sampling variances.
+    conv_delta : Transform estimates and variances with the delta method.
+
+    References
+    ----------
+    Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor
+    package. *Journal of Statistical Software*, 36(3), 1-48.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> nan = np.nan
+    >>> dat = {"oddsratio": [nan, 0.64, nan], "lower": [nan, 0.33, nan],
+    ...        "upper": [nan, 1.22, nan]}
+    >>> dat = mf.escalc(measure="OR", ai=[23, nan, 4], n1i=[194, 183, 46],
+    ...                 ci=[38, nan, 7], n2i=[201, 188, 44], data=dat)
+    >>> out = mf.conv_wald(out="oddsratio", ci_lb="lower", ci_ub="upper",
+    ...                    data=dat, transf=np.log)
+    >>> np.round(out["yi"], 4).tolist()
+    [-0.55, -0.4463, -0.6864]
+    >>> np.round(out["vi"], 4).tolist()
+    [0.0818, 0.1113, 0.4437]
+
+    From an estimate and a two-sided p-value only:
+
+    >>> out = mf.conv_wald(out=[0.64], pval=[0.17], transf=np.log)
+    >>> round(float(out["vi"][0]), 4)
+    0.1058
+    """
     if out is None and ci_lb is None and ci_ub is None and zval is None and pval is None:
         raise ValueError("Must specify at least some of these arguments: 'out', 'ci.lb', 'ci.ub', 'zval', 'pval'.")
     replace = match_arg_replace(replace)
@@ -333,7 +587,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
     if not equal_length(out_, lb, ub, zv, pv, nn):
         raise ValueError("Supplied data vectors are not all of the same length.")
     k = maxlength(out_, lb, ub, zv, pv, nn)
-    out_, lb, ub, zv, pv, nn = [_na_vec(k) if a is None else _num(a) for a in (out_, lb, ub, zv, pv, nn)]
+    out_, lb, ub, zv, pv, nn = [_na_vec(k) if a is None else _na_input(_num(a)) for a in (out_, lb, ub, zv, pv, nn)]
     inc = np.ones(k, dtype=bool) if inc is None else inc
     inc = chksubset(inc, k, stoponk0=False)
     for a in (out_, lb, ub, zv, pv, nn):
@@ -356,7 +610,10 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
             for v in a:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
-                    res.append(float(np.ravel(np.asarray(transf(float(v)), dtype=float))[0]))
+                    with np.errstate(all="ignore"):   # R: 1/0 is Inf, log(0) is -Inf (numpy float semantics)
+                        res.append(float(np.ravel(np.asarray(transf(np.float64(v)), dtype=float))[0]))
+                if res[-1] != res[-1] and v == v:     # R's sapply(x, transf) passes on e.g. log()'s warning
+                    warnings.warn("NaNs produced", stacklevel=3)
             return np.array(res)
         out_, lb, ub = sap(out_), sap(lb), sap(ub)
 
@@ -369,13 +626,18 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
     if ni_old is not None:
         x.col_attrs[yi_name]["ni"] = replmiss_vec(np.asarray(ni_old, dtype=float), nn)
     elif np.any(~np.isnan(nn)):
+        if yi_name not in x:     # R: attr(x[[yi.name]], "ni") <- n on a NULL column
+            raise ValueError("attempt to set an attribute on NULL")
         x.col_attrs.setdefault(yi_name, {})["ni"] = nn
 
     with np.errstate(all="ignore"):
         vi = np.where(np.isnan(lb), ((ub - out_) / crit) ** 2, ((ub - lb) / (2 * crit)) ** 2)
 
+    # R: x[[yi.name]] is NULL when replace="all" created no column; NULL arithmetic gives numeric(0), which neither
+    # warns below nor fills any vi, the same as an all-missing column
+    yv = np.asarray(x[yi_name], dtype=float) if yi_name in x else _na_vec(k)
+
     if check:
-        yv = np.asarray(x[yi_name], dtype=float)
         with np.errstate(all="ignore"):
             diffs = np.abs((ub + lb) / 2 - yv) / (ub - lb)
             large = diffs > cifac
@@ -390,7 +652,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
 
     with np.errstate(all="ignore"):
         zv = replmiss_vec(zv, -qnorm(pv / 2))
-        vi = replmiss_vec(vi, (np.asarray(x[yi_name], dtype=float) / zv) ** 2)
+        vi = replmiss_vec(vi, (yv / zv) ** 2)
 
     _apply_replace(x, vi_name, vi, replace)
 
@@ -452,7 +714,137 @@ def _largestremaindermethod(x, n):
 def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None, spec=None, ppv=None, npv=None,
              correct=True, drop01=True, data=None, include=None, var_names=("ai", "bi", "ci", "di"), append=True,
              replace="ifna", **ddd):
-    """R: ``conv.2x2(...)``; ``method`` ("simple", "optim", "search") comes through ``...``."""
+    """Reconstruct cell frequencies of 2x2 tables from summary statistics.
+
+    Reconstructs the cell counts ``ai``, ``bi``, ``ci``, ``di`` of 2x2 tables
+    from other statistics (R: ``conv.2x2()``). The table layout is::
+
+                       variable 2, outcome +   variable 2, outcome -   total
+        variable 1, +          ai                      bi               n1i
+        variable 1, -          ci                      di
+        total                  n2i                                      ni
+
+    Note that ``n2i`` here is the total number with the outcome of interest
+    on variable 2 (``ai + ci``). This differs from ``escalc``, where ``n2i``
+    is the size of the second group.
+
+    The table can be reconstructed from the total sample size ``ni``, both
+    marginal counts ``n1i`` and ``n2i``, and one of: the odds ratio
+    (``ori``; Bonett, 2007), the phi coefficient (``ri``) or a (signed)
+    chi-square statistic (``x2i``). For diagnostic studies, ``ni`` plus
+    (at least three of) sensitivity, specificity, positive and negative
+    predictive value are enough; the counts are then found by optimization
+    so that the reconstructed measures match the reported ones as closely as
+    possible.
+
+    Parameters
+    ----------
+    ori : array_like or str, optional
+        Odds ratios of the tables.
+    ri : array_like or str, optional
+        Phi coefficients of the tables.
+    x2i : array_like or str, optional
+        Chi-square statistics of Pearson's test of independence. The sign
+        gives the sign of the phi coefficient, which the statistic itself
+        does not carry. If only a p-value is known, convert it first with
+        a chi-square quantile function (1 df).
+    ni : array_like or str, optional
+        Total sample sizes.
+    n1i : array_like or str, optional
+        Marginal counts with the outcome of interest on the first variable.
+    n2i : array_like or str, optional
+        Marginal counts with the outcome of interest on the second variable.
+    sens : array_like or str, optional
+        Sensitivities (``ai / (ai + ci)``).
+    spec : array_like or str, optional
+        Specificities (``di / (bi + di)``).
+    ppv : array_like or str, optional
+        Positive predictive values (``ai / (ai + bi)``).
+    npv : array_like or str, optional
+        Negative predictive values (``di / (ci + di)``).
+    correct : bool or array_like, default True
+        Whether the chi-square statistics were computed with Yates's
+        continuity correction. May be a vector.
+    drop01 : bool, default True
+        If True, studies where ``sens``, ``spec``, ``ppv`` or ``npv`` equals 0
+        or 1 are dropped (their cell frequencies are set to missing), because
+        reconstruction often fails then.
+    data : data frame, dict or None, optional
+        Data containing the variables named in the other arguments.
+    include : array_like or str, optional
+        Logical or 1-based numeric vector selecting the studies for which
+        the cell frequencies are reconstructed.
+    var_names : sequence of str, default ("ai", "bi", "ci", "di")
+        Four names for the reconstructed cell frequencies.
+    append : bool, default True
+        If True and ``data`` is given, return ``data`` together with the
+        reconstructed values; if False, return only the four new variables.
+    replace : {"ifna", "all", "complete"} or bool, default "ifna"
+        How existing values in ``var_names`` are handled (only relevant when
+        ``data`` is given and the variables already exist). ``"ifna"`` (or
+        False) fills only missing values. ``"all"`` (or True) replaces all
+        values for which a reconstruction is possible, but never overwrites a
+        non-missing value with a missing one. ``"complete"`` replaces
+        everything, including with missing values.
+    **ddd
+        Only ``method`` is recognized, for the diagnostic case: ``"optim"``
+        (default), ``"simple"`` or ``"search"``.
+
+    Returns
+    -------
+    data frame
+        If ``data`` is None or ``append=False``: a data frame with the four
+        reconstructed cell frequencies (``var_names``). Otherwise ``data``
+        with these variables added or filled in, following ``replace``.
+
+    Notes
+    -----
+    The calculations are exact only for unrounded inputs. Rounded odds
+    ratios, phi coefficients and chi-square statistics can therefore give
+    slightly different counts than the true ones. If a marginal count is a
+    guess that is incompatible with the statistic, one or more counts come
+    out negative; a warning is issued and the cells of that study are set to
+    missing. Treat reconstructed tables with care.
+
+    See Also
+    --------
+    escalc : Compute effect sizes from 2x2 table data.
+    conv_delta : Transform estimates and variances with the delta method.
+
+    References
+    ----------
+    Bonett, D. G. (2007). Transforming odds ratios into correlations for
+    meta-analytic research. *American Psychologist*, 62(3), 254-255.
+
+    Di Pietrantonj, C. (2006). Four-fold table cell frequencies imputation
+    in meta analysis. *Statistics in Medicine*, 25(13), 2299-2322.
+
+    Veroniki, A. A., Pavlides, M., Patsopoulos, N. A., & Salanti, G. (2013).
+    Reconstructing 2 x 2 contingency tables from odds ratios using the Di
+    Pietrantonj method. *Research Synthesis Methods*, 4(1), 78-94.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> out = mf.conv_2x2(ori=[2.5, 3.0], ni=[100, 200], n1i=[40, 80],
+    ...                   n2i=[30, 50])
+    >>> {k: np.round(v, 1).tolist() for k, v in out.to_dict().items()}
+    {'ai': [17.0, 30.0], 'bi': [23.0, 50.0], 'ci': [13.0, 20.0], 'di': [47.0, 100.0]}
+
+    From a phi coefficient:
+
+    >>> out = mf.conv_2x2(ri=[0.3], ni=[100], n1i=[40], n2i=[30])
+    >>> [round(float(out[k][0])) for k in ("ai", "bi", "ci", "di")]
+    [19, 21, 11, 49]
+
+    A diagnostic study (counts are found by optimization):
+
+    >>> out = mf.conv_2x2(sens=[0.8], spec=[0.9], ppv=[0.85], npv=[0.86],
+    ...                   ni=[200])
+    >>> [round(float(out[k][0])) for k in ("ai", "bi", "ci", "di")]
+    [67, 12, 17, 104]
+    """
     replace = match_arg_replace(replace)
     chkdots(list(ddd.keys()), ["method"])
     method = "optim" if ddd.get("method") is None else match_arg(ddd["method"], ["simple", "optim", "search"])
@@ -637,8 +1029,165 @@ def _is_unsorted_narm(vals):
 def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data=None, include=None,
                  method="default", dist="norm", transf=True, test=True, var_names=("mean", "sd"), append=True,
                  replace="ifna", **ddd):
-    """R: ``conv.fivenum(...)``.  Methods "qe", "bc", "mln" and "blue" need R packages and raise
-    ``NotImplementedInPort``."""
+    """Estimate means and SDs from five-number summary values.
+
+    Estimates means and standard deviations (SDs) from the minimum, lower
+    quartile, median, upper quartile and maximum of a sample, together with
+    the sample size (R: ``conv.fivenum()``). This is useful when studies
+    report such summaries instead of means and SDs. Only a subset of the
+    values need be available for a study.
+
+    With ``method="default"`` (the same as ``"luo/wan/shi"``), three cases
+    are distinguished:
+
+    * min, median, max: mean from Luo et al. (2016), eq. 7; SD from Wan et
+      al. (2014), eq. 9.
+    * q1, median, q3: mean from Luo et al. (2016), eq. 11; SD from Wan et
+      al. (2014), eq. 16.
+    * all five values: mean from Luo et al. (2016), eq. 15; SD from Shi et
+      al. (2020a), eq. 10.
+
+    The median is not needed for the SD, so an SD can be estimated even if the
+    median is missing. The sample size must be at least 5; other studies
+    are skipped. The function checks that ``min <= q1 <= median <= q3 <= max``
+    and raises an error otherwise.
+
+    Parameters
+    ----------
+    min : array_like or str, optional
+        Minimum values (or a column name in ``data``).
+    q1 : array_like or str, optional
+        Lower (first) quartiles.
+    median : array_like or str, optional
+        Medians.
+    q3 : array_like or str, optional
+        Upper (third) quartiles.
+    max : array_like or str, optional
+        Maximum values.
+    n : array_like or str, optional
+        Sample sizes.
+    data : data frame, dict or None, optional
+        Data containing the variables named in the other arguments.
+    include : array_like or str, optional
+        Logical or 1-based numeric vector selecting the studies for which
+        means and SDs are estimated.
+    method : str, default "default"
+        ``"default"`` (same as ``"luo/wan/shi"``), ``"hozo2005"``,
+        ``"wan2014"``, ``"bland2015"``, ``"luo2016"``, ``"shi2020"``,
+        ``"walter2007"``, or one of the methods of the R packages estmeansd
+        and metaBLUE, translated here: ``"qe"`` (quantile estimation),
+        ``"bc"`` (Box-Cox), ``"mln"`` (unknown non-normal distribution) and
+        ``"blue"`` (best linear unbiased estimators). ``"bc"`` and ``"mln"``
+        are Monte Carlo methods that use R's random number generator (set
+        ``seed`` for reproducible results; with the same seed they give R's
+        values). For ``"qe"``, ``"bc"`` and ``"mln"`` the skewness test is not
+        applied (except for ``"qe"`` with negative values), and a study for
+        which the method fails gets NA.
+    dist : {"norm", "lnorm"} or array_like, default "norm"
+        Assumed distribution of the data: normal or log-normal. A vector
+        allows different distributions for different studies. Only used
+        with ``method="default"``.
+    transf : bool, default True
+        If True and ``dist="lnorm"``, back-transform the estimated mean and
+        SD of the log-transformed data to the raw scale with the
+        bias-corrected method of Shi et al. (2020b).
+    test : bool, default True
+        If True, exclude studies for which the test for skewness
+        (Shi et al., 2023) is significant. Set False to include all studies;
+        accuracy will tend to be poorer for apparently skewed data.
+    var_names : sequence of str, default ("mean", "sd")
+        Names for the estimated means and SDs.
+    append : bool, default True
+        If True and ``data`` is given, return ``data`` together with the
+        estimates; if False, return only the two new variables.
+    replace : {"ifna", "all", "complete"} or bool, default "ifna"
+        How existing values in ``var_names`` are handled (only relevant when
+        ``data`` is given and the variables already exist). ``"ifna"`` (or
+        False) fills only missing values. ``"all"`` (or True) replaces all
+        values for which an estimate can be computed, but never overwrites a
+        non-missing value with a missing one. ``"complete"`` replaces
+        everything, including with missing values.
+    **ddd
+        Only ``verbose`` and ``seed`` are accepted (they matter only for the
+        R-package-based methods).
+
+    Returns
+    -------
+    data frame
+        If ``data`` is None or ``append=False``: a data frame with the
+        estimated means and SDs (``var_names``). Otherwise ``data`` with
+        these variables added or filled in, following ``replace``. When
+        missing values are filled in, the column carries an ``"est"``
+        attribute flagging the estimated values, and the means column also
+        carries the skewness test results (``"tval"``, ``"crit"``, ``"sig"``)
+        and the assumed distribution (``"dist"``).
+
+    Notes
+    -----
+    The estimates are approximately unbiased under the distributional
+    assumptions, but more variable than directly reported means and SDs
+    (especially in the min/median/max case). Sampling variances computed as
+    if they were reported values therefore tend to be too small, so effect
+    sizes based on estimated means and SDs deserve a sensitivity analysis
+    (McGrath et al., 2023). Research on these methods is active, so
+    ``"default"`` may change; set ``method="luo/wan/shi"`` explicitly for
+    reproducibility.
+
+    See Also
+    --------
+    escalc : Compute effect sizes from means and SDs.
+    conv_delta : Transform estimates and variances with the delta method.
+
+    References
+    ----------
+    Luo, D., Wan, X., Liu, J., & Tong, T. (2016). Optimally estimating the
+    sample mean from the sample size, median, mid-range, and/or mid-quartile
+    range. *Statistical Methods in Medical Research*, 27(6), 1785-1805.
+
+    Wan, X., Wang, W., Liu, J., & Tong, T. (2014). Estimating the sample
+    mean and standard deviation from the sample size, median, range and/or
+    interquartile range. *BMC Medical Research Methodology*, 14, 135.
+
+    Shi, J., Luo, D., Weng, H., et al. (2020a). Optimally estimating the
+    sample standard deviation from the five-number summary. *Research
+    Synthesis Methods*, 11(5), 641-654.
+
+    Shi, J., Tong, T., Wang, Y., & Genton, M. G. (2020b). Estimating the mean
+    and variance from the five-number summary of a log-normal distribution.
+    *Statistics and Its Interface*, 13(4), 519-531.
+
+    Shi, J., Luo, D., Wan, X., et al. (2023). Detecting the skewness of data
+    from the five-number summary and its application in meta-analysis.
+    *Statistical Methods in Medical Research*, 32(7), 1338-1360.
+
+    McGrath, S., Katzenschlager, S., Zimmer, A. J., Seitel, A., Steele, R.,
+    & Benedetti, A. (2023). Standard error estimation in meta-analysis of
+    studies reporting medians. *Statistical Methods in Medical Research*,
+    32(2), 373-388.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> nan = np.nan
+    >>> out = mf.conv_fivenum(min=[2.0, 1.0], q1=[4.0, nan],
+    ...                       median=[6.0, 5.0], q3=[8.0, nan],
+    ...                       max=[10.0, 9.5], n=[40, 50])
+    >>> np.round(out["mean"], 3).tolist()
+    [6.0, 5.044]
+    >>> np.round(out["sd"], 3).tolist()
+    [2.331, 1.895]
+
+    Skewed summaries are skipped unless ``test=False``:
+
+    >>> out = mf.conv_fivenum(min=[2.0], median=[6.0], max=[15.0], n=[40])
+    >>> bool(np.isnan(out["mean"][0]))
+    True
+    >>> out = mf.conv_fivenum(min=[2.0], median=[6.0], max=[15.0], n=[40],
+    ...                       test=False)
+    >>> bool(np.isnan(out["mean"][0]))
+    False
+    """
     if min is None and q1 is None and median is None and q3 is None and max is None:
         raise ValueError("Must specify at least some of these arguments: 'min', 'q1', 'median', 'q3', 'max'.")
     replace = match_arg_replace(replace)
@@ -715,16 +1264,19 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
             method = ["luo/wan/shi", "luo/wan/shi"]
             warnings.warn("Switching to method='luo/wan/shi' (since dist='lnorm' for one or more studies).",
                           stacklevel=2)
+    test = testarg
     if method[0] in ("qe", "bc", "mln"):
         if method[0] != method[1]:
             raise ValueError("Must use the same 'method' for estimating means and SDs.")
-        raise NotImplementedInPort("conv.fivenum(method='%s') needs the R package 'estmeansd' (not ported)." % method[0])
+        test = False
     if method[0] == "blue":
         if method[0] != method[1]:
             raise ValueError("Must use the same 'method' for estimating means and SDs.")
-        raise NotImplementedInPort("conv.fivenum(method='blue') needs the R package 'metaBLUE' (not ported).")
-    if method[1] in ("qe", "bc", "mln", "blue"):
-        raise ValueError("Must use the same 'method' for estimating means and SDs.")
+    pkg = method[0] if method[0] in ("qe", "bc", "mln", "blue") else None
+    if ddd.get("seed") is not None:
+        from . import r_rng as _r_rng
+        _r_rng.set_seed(ddd["seed"])
+    verbose = bool(ddd.get("verbose", False))
 
     means, sds = _na_vec(k), _na_vec(k)
     tval, crit = _na_vec(k), _na_vec(k)
@@ -734,8 +1286,20 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
     def qn(p):
         return float(qnorm(p))
 
+    r_next = False
     for i in range(k):
+        # R quirk, reproduced: for method "qe", R sets test <- TRUE for a row with negative values and resets it to
+        # FALSE only at the END of a row ([a] in conv.fivenum.r).  A row that is skipped by the skewness test
+        # (`next`) never reaches the reset, so test stays TRUE for the following rows until one of them completes.
+        if pkg == "qe" and not r_next:
+            test = False
+        r_next = False
         mn, a1, md, a3, mx, ns = min_[i], q1_[i], med_[i], q3_[i], max_[i], n_[i]
+        if pkg in ("bc", "mln") and any((v == v and v <= 0) for v in (mn, a1, md, a3, mx)):
+            raise ValueError("Cannot use method with non-positive values (found in row %d)." % (i + 1))
+        if pkg == "qe" and any((v == v and v < 0) for v in (mn, a1, md, a3, mx)) and testarg:
+            test = True
+        test_i = test
         if _is_unsorted_narm([mn, a1, md, a3, mx]):
             raise ValueError("Found 'min <= q1 <= median <= q3 <= max' not true in row %d." % (i + 1))
         if dist_[i] == "lnorm":
@@ -751,7 +1315,8 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                 tval[i] = abs((mn + mx - 2 * md) / (mx - mn))
                 crit[i] = 1 / math.log(ns + 9) + 2.5 / (ns + 1) if ns == ns else np.nan
                 sig[i] = bool(tval[i] >= crit[i]) if (tval[i] == tval[i] and crit[i] == crit[i]) else False
-                if test and sig[i]:
+                if test_i and sig[i]:
+                    r_next = True     # R: next
                     continue
                 if method[0] in ("luo/wan/shi", "luo2016"):
                     w = 4 / (4 + ns ** 0.75)
@@ -767,6 +1332,9 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     means[i] = (mn + 2 * md + mx) / 4
                 if method[0] == "walter2007":
                     means[i] = md
+                if pkg is not None:
+                    means[i], sds[i], dists[i] = _fivenum_pkg(pkg, "S1", mn, math.nan, md, math.nan, mx, ns, verbose)
+                    continue
                 xi = 2 * qn((ns - 0.375) / (ns + 0.25))
                 if method[1] in ("luo/wan/shi", "wan2014"):
                     z1 = 1 if dist_[i] == "norm" else 1.01 + 0.25 / math.log(ns) ** 2
@@ -787,6 +1355,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     try:
                         f = r_integrate(intfun, -math.inf, math.inf)
                     except Exception:
+                        r_next = True     # R: next
                         continue
                     sds[i] = (mx - mn) / f
                 if dist_[i] == "lnorm" and transf:
@@ -801,13 +1370,17 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                 tval[i] = abs((a1 + a3 - 2 * md) / (a3 - a1))
                 crit[i] = 2.65 / math.sqrt(ns) - 6 / ns ** 2 if ns == ns else np.nan
                 sig[i] = bool(tval[i] >= crit[i]) if (tval[i] == tval[i] and crit[i] == crit[i]) else False
-                if test and sig[i]:
+                if test_i and sig[i]:
+                    r_next = True     # R: next
                     continue
                 if method[0] in ("luo/wan/shi", "luo2016"):
                     w = 0.7 + 0.39 / ns
                     means[i] = w * (a1 + a3) / 2 + (1 - w) * md
                 if method[0] == "wan2014":
                     means[i] = (a1 + md + a3) / 3
+                if pkg is not None:
+                    means[i], sds[i], dists[i] = _fivenum_pkg(pkg, "S2", math.nan, a1, md, a3, math.nan, ns, verbose)
+                    continue
                 eta = 2 * qn((0.75 * ns - 0.125) / (ns + 0.25))
                 if method[1] in ("luo/wan/shi", "wan2014"):
                     z2 = 1 if dist_[i] == "norm" else 1 + 1.58 / ns
@@ -825,7 +1398,8 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                                abs((a1 + a3 - 2 * md) / (a3 - a1)))
                 crit[i] = 3 / math.sqrt(ns) - 40 / ns ** 3 if ns == ns else np.nan
                 sig[i] = bool(tval[i] >= crit[i]) if (tval[i] == tval[i] and crit[i] == crit[i]) else False
-                if test and sig[i]:
+                if test_i and sig[i]:
+                    r_next = True     # R: next
                     continue
                 if method[0] in ("luo/wan/shi", "luo2016"):
                     w1 = 2.2 / (2.2 + ns ** 0.75)
@@ -833,6 +1407,9 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
                     means[i] = w1 * (mn + mx) / 2 + w2 * (a1 + a3) / 2 + (1 - w1 - w2) * md
                 if method[0] in ("wan2014", "bland2015"):
                     means[i] = (mn + 2 * a1 + 2 * md + 2 * a3 + mx) / 8
+                if pkg is not None:
+                    means[i], sds[i], dists[i] = _fivenum_pkg(pkg, "S3", mn, a1, md, a3, mx, ns, verbose)
+                    continue
                 if method[1] in ("luo/wan/shi", "shi2020", "wan2014"):
                     xi = 2 * qn((ns - 0.375) / (ns + 0.25))
                     eta = 2 * qn((0.75 * ns - 0.125) / (ns + 0.25))
@@ -886,6 +1463,41 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
     ca["sig"] = sig
     ca["dist"] = [d.replace("log-normal", "lnorm") if d is not None else None for d in dists]
     return data
+
+
+def _fivenum_pkg(pkg, scen, mn, a1, md, a3, mx, ns, verbose):
+    """conv.fivenum's calls of estmeansd::{qe,bc,mln}.mean.sd and metaBLUE::BLUE_s for one study.
+
+    Returns (mean, sd, dist).  As in R, an error in the estmeansd functions gives NA (and dist NA for "qe");
+    warnings and messages are suppressed unless verbose."""
+    if pkg == "blue":
+        from ._metablue import blue_s
+        X = {"S1": [mn, md, mx], "S2": [a1, md, a3], "S3": [mn, a1, md, a3, mx]}[scen]
+        mu, sg = blue_s(X, ns, scen)
+        return mu, sg, "norm"
+    try:
+        import metafor_estmeansd as _em
+    except ImportError as e:  # the add-on is optional: it is GPL-3.0-or-later, this package GPL-2.0-only
+        import os
+        _loc = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            "addons", "estmeansd")
+        if not os.path.isdir(_loc):
+            _loc = "./addons/estmeansd"
+        raise ImportError(
+            'conv_fivenum(method="%s") needs the optional add-on metafor-estmeansd (a translation of the R package '
+            'estmeansd, GPL-3.0-or-later), which is not installed. Install it with: pip install "%s" '
+            "(the folder addons/estmeansd of the metafor-py checkout)." % (pkg, _loc)) from e
+    fun = {"qe": _em.qe_mean_sd, "bc": _em.bc_mean_sd, "mln": _em.mln_mean_sd}[pkg]
+    try:
+        with warnings.catch_warnings():
+            if not verbose:
+                warnings.simplefilter("ignore")
+            res = fun(mn, a1, md, a3, mx, ns)
+    except Exception as e:  # R: try(...) -> NA
+        if verbose:
+            warnings.warn("Error in estmeansd::%s.mean.sd(): %s" % (pkg, e), stacklevel=3)
+        return np.nan, np.nan, (None if pkg == "qe" else "norm")
+    return res["est_mean"], res["est_sd"], (res["selected_dist"] if pkg == "qe" else "norm")
 
 
 def max_r(a, b):

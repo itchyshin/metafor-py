@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Port of R's pnorm() (Cody 1969 rational approximations; nmath/pnorm.c),
+"""Translation of R's pnorm() (Cody 1969 rational approximations; nmath/pnorm.c),
 lower tail, non-log.  Needed so that tetrachoric results reproduce R to the
 last bit (mvtnorm's bivariate code calls R's pnorm)."""
 
 import math
+
+from ._fma import fma as _fma0
 
 _A = (2.2352520354606839287, 161.02823106855587881, 1067.6894854603709582,
       18154.981253343561249, 0.065682337918207449113)
@@ -49,7 +51,7 @@ def pnorm(x):
             xnum = (xnum + _C[i]) * y
             xden = (xden + _D[i]) * y
         temp = (xnum + _C[7]) / (xden + _D[7])
-    elif -37.5193 < x < 8.2924:
+    elif -38.4674 < x < 8.2924:      # R >= 4.5 (denormals allowed); up to R 4.4.x the bound was -37.5193
         xsq = 1.0 / (x * x)
         xnum = _P[5] * xsq
         xden = xsq
@@ -67,17 +69,19 @@ def pnorm(x):
     return ccum if x > 0 else cum
 
 
-def _horner(r, coefs):
+def _horner(r, coefs, fma=_fma0):
     """((((c[0]*r + c[1])*r + c[2])*r ...) with each multiply-add fused, as
     in R's clang build (-ffp-contract=on)."""
     v = coefs[0]
     for c in coefs[1:]:
-        v = math.fma(v, r, c)
+        v = fma(v, r, c)
     return v
 
 
-def qnorm(p):
-    """Port of R's qnorm() (Wichura's AS 241), lower tail, non-log."""
+def qnorm(p, fma=_fma0):
+    """Translation of R's qnorm() (Wichura's AS 241), lower tail, non-log.  ``fma`` is the multiply-add used (fused, as
+    in the arm64 macOS R build the stored values come from; selmodel() passes the platform's choice)."""
+    _fma = fma
     if math.isnan(p) or p < 0 or p > 1:
         return math.nan
     if p == 0:
@@ -86,13 +90,13 @@ def qnorm(p):
         return math.inf
     q = p - 0.5
     if abs(q) <= 0.425:
-        r = math.fma(-q, q, 0.180625)
+        r = _fma(-q, q, 0.180625)
         num = _horner(r, (2509.0809287301226727, 33430.575583588128105, 67265.770927008700853,
                           45921.953931549871457, 13731.693765509461125, 1971.5909503065514427,
-                          133.14166789178437745, 3.387132872796366608))
+                          133.14166789178437745, 3.387132872796366608), fma)
         den = _horner(r, (5226.495278852854561, 28729.085735721942674, 39307.89580009271061,
                           21213.794301586595867, 5394.1960214247511077, 687.1870074920579083,
-                          42.313330701600911252, 1.0))
+                          42.313330701600911252, 1.0), fma)
         return q * num / den
     r = p if q < 0 else 1.0 - p
     r = math.sqrt(-math.log(r))
@@ -100,17 +104,17 @@ def qnorm(p):
         r -= 1.6
         num = _horner(r, (7.7454501427834140764e-4, 0.0227238449892691845833, 0.24178072517745061177,
                           1.27045825245236838258, 3.64784832476320460504, 5.7694972214606914055,
-                          4.6303378461565452959, 1.42343711074968357734))
+                          4.6303378461565452959, 1.42343711074968357734), fma)
         den = _horner(r, (1.05075007164441684324e-9, 5.475938084995344946e-4, 0.0151986665636164571966,
                           0.14810397642748007459, 0.68976733498510000455, 1.6763848301838038494,
-                          2.05319162663775882187, 1.0))
+                          2.05319162663775882187, 1.0), fma)
     else:
         r -= 5.0
         num = _horner(r, (2.01033439929228813265e-7, 2.71155556874348757815e-5, 0.0012426609473880784386,
                           0.026532189526576123093, 0.29656057182850489123, 1.7848265399172913358,
-                          5.4637849111641143699, 6.6579046435011037772))
+                          5.4637849111641143699, 6.6579046435011037772), fma)
         den = _horner(r, (2.04426310338993978564e-15, 1.4215117583164458887e-7, 1.8463183175100546818e-5,
                           7.868691311456132591e-4, 0.0148753612908506148525, 0.13692988092273580531,
-                          0.59983220655588793769, 1.0))
+                          0.59983220655588793769, 1.0), fma)
     val = num / den
     return -val if q < 0 else val

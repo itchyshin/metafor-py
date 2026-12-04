@@ -1,26 +1,19 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of forest.rma() from the R package 'metafor' 5.3-4 (forest.rma.r, forest.r;
+# Python version of forest.rma() from the R package 'metafor' 5.3-4 (forest.rma.r, forest.r;
 # pinned commit 0031b3e).  Original R code Copyright (C) Wolfgang Viechtbauer.  Same
-# licence (GPL-2.0-or-later).  See PROVENANCE-S4S7.md for what is copied versus adapted.
-"""forest(): forest plot (matplotlib) that also returns the plot-layout list R returns.
+# licence (GPL-2.0-or-later).  See src/metafor/PROVENANCE-S4S7.md for what is copied versus adapted.
+"""forest(): the R generic.  It sends ``x`` to the method R would pick:
 
-The numeric return value (xlim, alim, at, ylim, rows, cex, textpos, areas, ...) is the parity
-target.  The drawing re-implements the same layout in matplotlib with R's 7 x 7 inch device and
-R's margins, but it is not a pixel copy.
+* a fitted model (rma.uni, rma.uni.selmodel, rma.mh, rma.peto, rma.mv, rma.glmm): forest.rma()
+* the result of cumul(): forest.cumul.rma()
+* numbers (``forest(yi, vi)``, ``forest(yi, sei=)``, ``forest(yi, ci_lb=, ci_ub=)``): forest.default()
 
-Not ported: predstyle "shade"/"dist", rma.mv-specific branches, trim-and-fill, ``fonts``,
-``tabfig``, ``rowadj``/``xlabadj`` fine-tuning beyond what is listed in the signature.
+Every method records R's graphics calls in order (see plot_trace), draws them with matplotlib and
+returns R's invisible list plus ``trace``.  The last forest plot stays open for addpoly(), as in R.
 """
 
 import numpy as np
-from scipy import stats
-
-from ._plot_utils import PlotData, coladj_light, fmtx, r_pretty, setlab
-from .rma_uni import NotImplementedInPort, _level
-from . import uni_methods
-
-_MLAB = {"FE": "Fixed-Effect Model", "EE": "Equal-Effects Model", "CE": "Common-Effect Model"}
 
 
 def _fname(f):
@@ -52,641 +45,363 @@ def _expand(v, n, name):
     return v
 
 
-def _apply(f, v, targs):
-    return np.array([np.nan if (t is None or (isinstance(t, float) and np.isnan(t))) else
-                     (f(t) if targs is None else f(t, targs)) for t in np.atleast_1d(v)], float)
+def _is_cumul(x):
+    """A cumul() result: the list.rma/cumul.rma columns (estimate, se, ci.lb, ci.ub, slab), not a fitted model."""
+    if hasattr(x, "yi_f") or isinstance(x, (np.ndarray, list, tuple)) or np.isscalar(x):
+        return False
+    try:
+        return all(k in x for k in ("estimate", "ci_lb", "ci_ub", "slab"))
+    except TypeError:
+        return False
 
 
-def forest(x, annotate=True, addfit=True, addpred=False, predstyle="line", showweights=False, header=True,
-           xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=None, refline=0, digits=2,
-           width=None, xlab=None, slab=None, mlab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None,
-           order=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=None,
-           plim=(0.5, 1.5), colout="black", colci=None, col=None, border=None, shade=None, colshade=None,
-           lty=None, cex=None, cex_lab=None, cex_axis=None, ax=None, draw=True, **ddd):
-    """R: forest() / forest.rma().  Returns a PlotData (dict) like R's invisible list; ``.fig``/``.ax`` added.
-
-    ``order`` may be one of R's keywords or a vector of sort keys (length k_all).  ``draw=False`` only
-    computes the layout.  ``textpos``, ``top``, ``rowadj``, ``decreasing``, ``at_lab``, ``predtype`` and
-    ``pi_type`` are accepted through ``**ddd`` as in R's dots.
-    """
-    if getattr(x, "yi_f", None) is None or getattr(x, "vi_f", None) is None or getattr(x, "X_f", None) is None:
+def forest(x, *args, **kw):
+    """R: forest().  Dispatches on ``x`` like R (forest.rma, forest.cumul.rma, forest.default); see the module
+    docstring.  ``draw=False`` only records the plot.  Returns R's invisible list with ``trace`` (and ``fig``/``ax``
+    when drawn)."""
+    from . import forest_plot
+    if hasattr(x, "yi_f") or (hasattr(x, "beta") and hasattr(x, "method")):
+        return forest_plot.forest_rma(x, *args, **kw)
+    if _is_cumul(x):
+        return forest_plot.forest_cumul(x, *args, **kw)
+    if hasattr(x, "beta") or hasattr(x, "int_only"):
         raise ValueError("Information needed to construct the plot is not available in the model object.")
-    if getattr(x, "model", "") in ("rma.ls", "rma.gen") or x.__class__.__name__ in ("RmaLs", "RmaMv"):
-        raise NotImplementedInPort("forest() is only ported for rma.uni (and rma.uni.selmodel) objects.")
-    if callable(transf) and callable(atransf):
-        raise ValueError("Use either 'transf' or 'atransf' to specify a transformation (not both).")
-    transf_char, atransf_char = _fname(transf), _fname(atransf)
-    if predstyle not in ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"):
-        raise ValueError("'arg' should be one of 'line', 'line2', 'polygon', 'diamond', 'bar', 'shade', 'dist'")
-    if predstyle in ("shade", "dist"):
-        raise NotImplementedInPort("predstyle='%s' is not ported." % predstyle)
-    if predstyle != "line" and addpred is False:
-        addpred = True            # R: specifying predstyle sets addpred=TRUE automatically
-    ddd = dict(ddd)
-    textpos_arg = ddd.pop("textpos", None)
-    top = ddd.pop("top", 3)
-    rowadj = ddd.pop("rowadj", 0)
-    decreasing = ddd.pop("decreasing", False)
-    at_lab = ddd.pop("at_lab", None)
-    predtype = ddd.pop("predtype", ddd.pop("pi_type", "default"))
-    if "clim" in ddd:
-        olim = ddd.pop("clim")
-    if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
-    rowadj = np.r_[rowadj, rowadj, 0.0][:3] if np.ndim(rowadj) == 0 else np.r_[list(rowadj), [0.0] * 3][:3]
+    if (hasattr(x, "keys") or isinstance(x, str)) and not args and all(kw.get(a) is None for a in ("vi", "sei", "ci_lb", "ci_ub")):
+        # R: forest(dat) with an escalc() data frame goes to forest.default(), which needs the variances
+        raise ValueError("Must specify either 'vi', 'sei', or ('ci.lb','ci.ub').")
+    return forest_plot.forest_default(x, *args, **kw)
 
-    lvl = _level(x.level if level is None else level)
-    if np.ndim(digits) == 0:
-        digits = [int(digits)] * 3
-    digits = list(digits)
-    if len(digits) == 2:
-        digits = digits + [digits[0]]
 
-    efac = list(np.r_[efac] if np.ndim(efac) else [efac])
-    if len(efac) == 1:
-        efac = efac * 4
-    if len(efac) == 2:
-        efac = [efac[0], efac[0], efac[1], efac[1]]
-    if len(efac) == 3:
-        efac = efac + [efac[2]]
-    efac = [np.nan if e == 0 else e for e in efac]
+# ---------------------------------------------------------------------------------------------------------
+# Predictive distribution (predstyle = "shade" / "dist", preddist=, predlim=, predtail=), shared by
+# forest.rma() and addpoly.default(): the same block appears in both R functions.
+# ---------------------------------------------------------------------------------------------------------
 
-    if lty is None:
-        lty = ["-", ":", "-"]
+# R: funlist of forest.rma() / addpoly.default(): which transformation is used (1 to 10).  R compares the
+# deparsed function; here the function name is compared.  plogis and pnorm are R's own functions, so their
+# scipy counterparts (expit, ndtr) are accepted under the same kind.
+_TRANSF_KIND = {"exp": 1, "transf_ztor": 2, "tanh": 3, "transf_ilogit": 4, "plogis": 5, "expit": 5,
+                "transf_iarcsin": 6, "transf_iprobit": 7, "pnorm": 8, "ndtr": 8, "transf_iahw": 9,
+                "transf_iabt": 10}
+
+
+def transf_kind(transf):
+    """R: funmatch.  0 when ``transf`` is not a function; error when it is not one of the ten supported."""
+    if not callable(transf):
+        return 0
+    kind = _TRANSF_KIND.get(_fname(transf))
+    if kind is None:
+        raise ValueError("Chosen transformation not (currently) possible with this 'predstyle'.")
+    return kind
+
+
+def _predlim_inverse(kind, v):
+    """R: the back-transformation applied to 'predlim' (log, atanh, qlogis, transf.arcsin, qnorm, transf.ahw,
+    transf.abt); values outside the domain give NaN as in R (suppressWarnings)."""
+    v = np.asarray(v, float)
+    with np.errstate(all="ignore"):
+        if kind == 1:
+            return np.log(v)
+        if kind in (2, 3):
+            return np.arctanh(v)
+        if kind in (4, 5):
+            return np.log(v / (1 - v))
+        if kind == 6:
+            return np.arcsin(np.sqrt(v))
+        if kind in (7, 8):
+            from scipy import stats
+            return stats.norm.ppf(v)
+        if kind == 9:
+            return 1 - (1 - v) ** (1.0 / 3)
+        return -np.log(1 - v)
+
+
+def _is_numvec(v):
+    try:
+        a = np.asarray(v, float)
+    except (TypeError, ValueError):
+        return False
+    return a.ndim == 1
+
+
+def process_preddist(pd, predlevel):
+    """R: the processing of 'preddist' in forest.rma() / addpoly.default().
+
+    ``pd`` is one of: a numeric vector of draws (R: density() of it; the PI bounds are its quantiles), a pair
+    ``(xs, ys)`` of equal length (R: a list; a third element may be a dict with ``level``, ``pi_lb``, ``pi_ub``),
+    or a dict with ``x`` and ``y`` (or ``xs`` and ``ys``) plus the optional ``level``, ``pi_lb`` and ``pi_ub``
+    (R: the elements of the list), or a dict with ``samples`` (R: a numeric vector carrying the attributes
+    'level', 'pi.lb' and 'pi.ub').  Returns dict(xs, ys, pi_lb, pi_ub, level, density); pi_lb / pi_ub are None
+    when 'preddist' does not carry them (the bounds then come from its cdf, see preddist_bounds())."""
+    from .rma_uni import _level
+    from .r_graphics_funs import r_density
+
+    def get(o, *names):
+        for nm in names:
+            if hasattr(o, "keys") and nm in o:
+                return o[nm]
+        return None
+
+    level = predlevel
+    if hasattr(pd, "keys") and get(pd, "samples") is not None:
+        s = get(pd, "samples")
+        if not _is_numvec(s):
+            raise ValueError("Argument 'preddist' must be a numeric vector.")
+        s = np.asarray(s, float)
+        lv = get(pd, "level")
+        if lv is not None:
+            level = _level(lv)
+        try:
+            if np.any(np.isnan(s)):
+                raise ValueError("NA")
+            d = r_density(s)
+        except Exception:
+            raise ValueError("Could not construct the density from the 'preddist' values.")
+        out = dict(xs=np.asarray(d["x"], float), ys=np.asarray(d["y"], float), pi_lb=None, pi_ub=None,
+                   level=level, density=d)
+        # R only tests that the attributes exist; when they do the bounds come from the cdf of the density
+        if get(pd, "pi_lb") is None or get(pd, "pi_ub") is None:
+            out["pi_lb"] = float(np.quantile(s, level / 2))
+            out["pi_ub"] = float(np.quantile(s, 1 - level / 2))
+        return out
+    if hasattr(pd, "keys"):
+        xs, ys = get(pd, "x", "xs"), get(pd, "y", "ys")
+        if xs is None or ys is None:
+            raise ValueError("Argument 'preddist' must be a list of length >= 2.")
+        meta = pd
+    elif isinstance(pd, (list, tuple)) and len(pd) >= 1 and not _is_numvec(pd):
+        if len(pd) < 2:
+            raise ValueError("Argument 'preddist' must be a list of length >= 2.")
+        xs, ys = pd[0], pd[1]
+        meta = pd[2] if len(pd) > 2 and hasattr(pd[2], "keys") else {}
     else:
-        lty = [lty] if np.ndim(lty) == 0 else list(lty)
-        lty = (lty + [":", "-"])[:3] if len(lty) == 1 else (lty + ["-"])[:3]
+        if not _is_numvec(pd):
+            raise ValueError("Argument 'preddist' must be a numeric vector.")
+        s = np.asarray(pd, float)
+        try:
+            if np.any(np.isnan(s)):
+                raise ValueError("NA")
+            d = r_density(s)
+        except Exception:
+            raise ValueError("Could not construct the density from the 'preddist' values.")
+        return dict(xs=np.asarray(d["x"], float), ys=np.asarray(d["y"], float),
+                    pi_lb=float(np.quantile(s, level / 2)), pi_ub=float(np.quantile(s, 1 - level / 2)),
+                    level=level, density=d)
+    xs, ys = np.asarray(xs, float).ravel(), np.asarray(ys, float).ravel()
+    if len(xs) != len(ys):
+        raise ValueError("Length of 'preddist[[1]]' does not match the length of 'preddist[[2]]'.")
+    lv = get(meta, "level")
+    if lv is not None:
+        level = _level(lv)
+    lb, ub = get(meta, "pi_lb"), get(meta, "pi_ub")
+    return dict(xs=xs, ys=ys, pi_lb=None if lb is None else float(np.ravel(lb)[0]),
+                pi_ub=None if ub is None else float(np.ravel(ub)[0]), level=level, density=None)
 
-    measure = x.measure
-    estlab = setlab(measure, transf_char, atransf_char, 3, short=True)
-    pct = lambda: ("%g" % round(100 * (1 - lvl), digits[0]))
-    annosym = [" [", ", ", "]"]
-    header_right = estlab + annosym[0] + pct() + "% CI" + annosym[2]
-    if isinstance(header, bool):
-        if header:
-            header_left = "Study"
-        else:
-            header_left = header_right = None
+
+def preddist_cdf_bounds(pdo, level):
+    """R: PI bounds from the cdf of the supplied density (trapezoid rule) at level/2 and 1 - level/2."""
+    pdxs, pdys = pdo["xs"], pdo["ys"]
+    cdf = np.cumsum(np.diff(pdxs) * (pdys[1:] + pdys[:-1]) / 2)
+    cdf = cdf / np.max(cdf)
+    return (float(pdxs[int(np.argmin(np.abs(cdf - level / 2)))]),
+            float(pdxs[int(np.argmin(np.abs(cdf - (1 - level / 2))))]))
+
+
+_TAIL_NS = {"log": np.log, "exp": np.exp, "sqrt": np.sqrt, "log10": np.log10, "log2": np.log2,
+            "tanh": np.tanh, "atanh": np.arctanh, "pi": np.pi, "abs": abs, "Inf": np.inf}
+
+
+def parse_predtail(predtail, pred):
+    """R: predtail handling of predstyle='dist'.  Returns (tail0, pred_lower_tail).  None gives 0 with the lower
+    tail shaded when the estimate is above it; a string such as '<0', '>log(1.5)' gives the cutoff (the expression
+    after removing <, = and >) and the lower tail when '<' occurs; an unparsable string gives NaN."""
+    if predtail is None:
+        tail0 = 0.0
+        return tail0, bool(pred > tail0)
+    txt = str(predtail)
+    lower = "<" in txt
+    expr = "".join(ch for ch in txt if ch not in "<=>")
+    try:
+        tail0 = float(eval(expr, {"__builtins__": {}}, dict(_TAIL_NS)))  # noqa: S307 (restricted namespace)
+    except Exception:
+        tail0 = np.nan
+    return tail0, lower
+
+
+def draw_pred_distribution(tr, predstyle, rowy, drow, pred0, pse, pdist, pddf, pdo, predlim, tail0, lower_tail,
+                           predlevel, transf, alim, olim, col, border, barheight, efac4, pi_lb, pi_ub):
+    """R: the predstyle 'shade' / 'dist' block of forest.rma() (rowy = -2, drow = -2.5) and addpoly.default()
+    (rowy = rows[2], drow = rows[2] - 0.5).  ``pred0``, ``pse``, ``pdist``, ``pddf``: centre, SE, distribution
+    ('norm' or 't') and df of the predictive distribution on the untransformed scale; ``pdo``: the processed
+    'preddist' or None; ``tail0`` / ``lower_tail`` from parse_predtail(); ``pi_lb`` / ``pi_ub``: the PI bounds on
+    the plotted scale (what R compares with)."""
+    import warnings
+    from scipy import stats
+    from .plot_trace import NA, rseq
+    from .r_graphics_funs import color_ramp, rgb_255
+
+    kind = transf_kind(transf)
+    if pdo is None and pdist != "norm" and pddf <= 1:
+        raise ValueError("Cannot draw/shade the predictive distribution when df <= 1.")
+    x_len = 10000
+    if predstyle == "shade":
+        q_lo, q_hi = predlevel / 2, 1 - predlevel / 2
     else:
-        header = [header] if isinstance(header, str) else list(header)
-        header_left = header[0]
-        if len(header) > 1:
-            header_right = header[1]
-    if not annotate:
-        header_right = None
+        q_lo, q_hi = 0.0001, 0.9999
 
-    if olim is not None:
-        olim = sorted(olim)
+    def dens(v):
+        if pdist == "norm":
+            return stats.norm.pdf(v, loc=pred0, scale=pse)
+        return stats.t.pdf((v - pred0) / pse, df=pddf) / pse
 
-    int_only = bool(x.int_only)
-    meth = x.method
-    colout_default = colout
-    if int_only:
-        col_ = ["black", "black", coladj_light(-0.2), None]
-        if col is not None:
-            col = [col] if np.ndim(col) == 0 else list(col)
-            col_ = col + col_[len(col):]
-        col = col_
-        border = ["black", "black"] if border is None else ([border, "black"] if np.ndim(border) == 0 else list(border))
-    else:
-        col = coladj_light(-0.2) if col is None else col
-        border = coladj_light(-0.3) if border is None else border
-    colshade = coladj_light(-0.1) if colshade is None else colshade
-
-    # ---- data ----
-    yi = np.asarray(x.yi_f, float).copy()
-    vi = np.asarray(x.vi_f, float).copy()
-    X = np.asarray(x.X_f, float).copy()
-    k = len(yi)
-    not_na0 = np.asarray(x.not_na, bool)
-
-    slab_null = False
-    if slab is None:
-        if x.slab_null:
-            slab_ = ["Study %s" % i for i in x.ids]
-            slab_null = True
-        else:
-            slab_ = list(x.slab)
-    else:
-        if np.ndim(slab) == 0 and (slab is None or (isinstance(slab, float) and np.isnan(slab))):
-            slab_ = [""] * x.k_all
-            slab_null = True
-        else:
-            slab_ = list(slab)
-            if len(slab_) != x.k_all:
-                raise ValueError("Length of the 'slab' argument (%d) does not correspond to the size of the "
-                                 "original dataset (%d)." % (len(slab_), x.k_all))
-        if x.subset is not None:
-            sub = np.asarray(x.subset)
-            slab_ = [s for s, m in zip(slab_, sub) if m] if sub.dtype == bool else [slab_[i] for i in sub]
-    slab_ = np.array(slab_, dtype=object)
-    if len(slab_) != k:
-        slab_ = slab_[:k]
-
-    def _sub(v, name):
-        v = _expand(v, x.k_all, name)
-        if x.subset is not None:
-            sub = np.asarray(x.subset)
-            v = [s for s, m in zip(v, sub) if m] if sub.dtype == bool else [v[i] for i in sub]
-        return np.array(v, dtype=object)
-
-    ilab_m = None
-    if ilab is not None:
-        ilab_m = np.asarray(ilab, dtype=object)
-        if ilab_m.ndim == 1:
-            ilab_m = ilab_m[:, None]
-        if ilab_m.shape[0] != x.k_all:
-            raise ValueError("Length of the 'ilab' argument (%d) does not correspond to the size of the original "
-                             "dataset (%d)." % (ilab_m.shape[0], x.k_all))
-        if x.subset is not None:
-            ilab_m = ilab_m[np.asarray(x.subset)]
-    pch_ = _sub(pch, "pch")
-    psize_ = None if psize is None else np.array(_sub(psize, "psize"), float)
-    colout_ = _sub(colout, "colout")
-    colci_ = _sub(colout_default if colci is None else colci, "colci")
-    shade_type = "none"
-    if isinstance(shade, str):
-        shade_type = "character"
-        if shade not in ("zebra", "zebra1", "zebra2", "all"):
-            raise ValueError("Unknown option specified for the 'shade' argument.")
-    elif shade is True:
-        shade, shade_type = "zebra", "character"
-    elif shade is not None and np.ndim(shade) > 0:
-        shade = np.asarray(shade)
-        shade_type = "logical" if shade.dtype == bool else "numeric"
-        if shade_type == "logical":
-            shade = np.array(_sub(shade, "shade"), bool)
-
-    # fitted values (na.pass: full length k)
-    pred_full = X @ np.asarray(x.beta, float).ravel()
-    pred = pred_full.copy()
-    if int_only:
-        pred_ci_lb = np.full(k, np.nan)
-        pred_ci_ub = np.full(k, np.nan)
-    else:
-        pr = uni_methods.predict(x, level=lvl, predtype=predtype) if predtype != "default" else \
-            uni_methods.predict(x, level=lvl)
-        pred = np.full(k, np.nan)
-        pred_ci_lb = np.full(k, np.nan)
-        pred_ci_ub = np.full(k, np.nan)
-        pred[not_na0] = np.asarray(pr["pred"], float)
-        lb, ub = (pr["pi_lb"], pr["pi_ub"]) if addpred is True else (pr["ci_lb"], pr["ci_ub"])
-        pred_ci_lb[not_na0] = np.asarray(lb, float)
-        pred_ci_ub[not_na0] = np.asarray(ub, float)
-    weights = np.full(k, np.nan)
-    weights[not_na0] = uni_methods.weights(x)
-    if x.__class__.__name__ == "RmaUni" and getattr(x, "model", "") == "rma.uni.selmodel":
-        weights = np.ones(k)
-
-    # ---- ordering ----
-    if order is not None:
-        if isinstance(order, str):
-            if order not in ("rev", "est", "obs", "yi", "fit", "prec", "vi", "resid", "rstandard", "abs.resid",
-                             "abs.rstandard"):
-                raise ValueError("'arg' should be one of 'rev', 'est', 'obs', 'yi', 'fit', 'prec', 'vi', 'resid', "
-                                 "'rstandard', 'abs.resid', 'abs.rstandard'")
-            if order == "rev":
-                sv = np.arange(k - 1, -1, -1)
-            elif order in ("est", "obs", "yi"):
-                sv = np.argsort(yi, kind="stable")
-            elif order == "fit":
-                sv = np.argsort(pred, kind="stable")
-            elif order in ("prec", "vi"):
-                sv = np.lexsort((yi, vi))
-            elif order == "resid":
-                sv = np.lexsort((yi, yi - pred))
-            elif order == "abs.resid":
-                sv = np.lexsort((yi, np.abs(yi - pred)))
+    if pdo is None:
+        if predlim is None or predstyle == "shade":
+            if pdist == "norm":
+                c1, c2 = stats.norm.ppf([q_lo, q_hi], loc=pred0, scale=pse)
             else:
-                z = np.full(k, np.nan)
-                z[not_na0] = uni_methods.rstandard(x)["z"]
-                sv = np.lexsort((yi, np.abs(z) if order == "abs.rstandard" else z))
+                c1, c2 = stats.t.ppf([q_lo, q_hi], df=pddf) * pse + pred0
+            xs = rseq(c1, c2, x_len)
+            ys = dens(xs)
         else:
-            keys = np.array(_sub(order, "order"), float)
-            sv = np.argsort(-keys if decreasing else keys, kind="stable")
-        yi, vi, X, slab_, pred, pred_ci_lb, pred_ci_ub, weights = (a[sv] for a in
-                                                                  (yi, vi, X, slab_, pred, pred_ci_lb, pred_ci_ub, weights))
-        if ilab_m is not None:
-            ilab_m = ilab_m[sv]
-        pch_, colout_, colci_ = pch_[sv], colout_[sv], colci_[sv]
-        if psize_ is not None:
-            psize_ = psize_[sv]
-        if shade_type == "logical":
-            shade = shade[sv]
-
-    # ---- rows ----
-    if rows is None:
-        rows_ = np.arange(k, 0, -1).astype(float)
-    elif np.ndim(rows) == 0:
-        rows_ = np.arange(rows, rows - k, -1).astype(float)
+            if len(predlim) != 2:
+                raise ValueError("Argument 'predlim' must be of length 2.")
+            xs = rseq(predlim[0], predlim[1], x_len)
+            if kind:
+                xs = _predlim_inverse(kind, xs)
+                xs = xs[np.isfinite(xs)]
+            ys = dens(xs)
     else:
-        rows_ = np.asarray(rows, float)
-    if len(rows_) != k:
-        raise ValueError("Length of the 'rows' argument (%d) does not correspond to the number of outcomes (%d)."
-                         % (len(rows_), k))
-    rev = slice(None, None, -1)
-    yi, vi, X, slab_, pred, pred_ci_lb, pred_ci_ub, weights, pch_, colout_, colci_, rows_ = (
-        a[rev] for a in (yi, vi, X, slab_, pred, pred_ci_lb, pred_ci_ub, weights, pch_, colout_, colci_, rows_))
-    if ilab_m is not None:
-        ilab_m = ilab_m[rev]
-    if psize_ is not None:
-        psize_ = psize_[rev]
-    if shade_type == "logical":
-        shade = shade[rev]
+        xs, ys = np.array(pdo["xs"], float), np.array(pdo["ys"], float)
+        if predlim is None:
+            if predstyle == "shade":
+                s = (xs >= pi_lb) & (xs <= pi_ub)
+                ys, xs = ys[s], xs[s]
+        else:
+            if len(predlim) != 2:
+                raise ValueError("Argument 'predlim' must be of length 2.")
+            pl = np.asarray(predlim, float)
+            if kind:
+                pl = _predlim_inverse(kind, pl)
+            with np.errstate(invalid="ignore"):
+                s = (xs > pl[0]) & (xs < pl[1])
+            ys, xs = ys[s], xs[s]
 
-    # ---- NAs (na.action = "na.omit") ----
-    na = np.isnan(yi) | np.isnan(vi) | np.any(np.isnan(X), axis=1)
-    if na.any():
-        keep = ~na
-        rows_new = rows_.copy()
-        for r in rows_[na]:
-            rows_new[rows_ >= r] -= 1
-        rows_ = rows_new[keep]
-        yi, vi, X, slab_, pred, pred_ci_lb, pred_ci_ub, weights, pch_, colout_, colci_ = (
-            a[keep] for a in (yi, vi, X, slab_, pred, pred_ci_lb, pred_ci_ub, weights, pch_, colout_, colci_))
-        if ilab_m is not None:
-            ilab_m = ilab_m[keep]
-        if psize_ is not None:
-            psize_ = psize_[keep]
-        if shade_type == "logical":
-            shade = shade[keep]
-    k = len(yi)
-
-    crit = stats.norm.isf(lvl / 2)
-    ci_lb = yi - crit * np.sqrt(vi)
-    ci_ub = yi + crit * np.sqrt(vi)
-    if callable(transf):
-        yi, ci_lb, ci_ub, pred, pred_ci_lb, pred_ci_ub = (_apply(transf, a, targs) for a in
-                                                         (yi, ci_lb, ci_ub, pred, pred_ci_lb, pred_ci_ub))
-    ci_lb, ci_ub = _psort(ci_lb, ci_ub)
-    pred_ci_lb, pred_ci_ub = _psort(pred_ci_lb, pred_ci_ub)
-    if olim is not None:
-        yi, ci_lb, ci_ub, pred, pred_ci_lb, pred_ci_ub = (_applyolim(a, olim) for a in
-                                                         (yi, ci_lb, ci_ub, pred, pred_ci_lb, pred_ci_ub))
-
-    if psize_ is None:
-        plim = list(plim)
-        wi = np.sqrt(weights)
-        psize_ = None
-        if not np.isnan(plim[0]) and not np.isnan(plim[1]):
-            rng = np.nanmax(wi) - np.nanmin(wi)
-            if rng <= np.finfo(float).eps ** 0.5:
-                psize_ = np.ones(k)
+    with np.errstate(invalid="ignore"):
+        sel_l0 = xs < tail0
+        sel_g0 = xs > tail0
+    if kind:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            xs = np.array([np.nan if np.isnan(v) else float(transf(float(v))) for v in xs])
+        with np.errstate(all="ignore"):
+            x_lo, x_hi = 0.01, 0.99
+            if kind == 1:
+                ys = ys / xs
+                x_hi = np.inf
+            elif kind in (2, 3):
+                ys = ys / (1 - xs ** 2)
+                x_lo = -0.99
+            elif kind in (4, 5):
+                ys = ys / (xs * (1 - xs))
+            elif kind == 6:
+                ys = ys / (2 * np.sqrt(xs * (1 - xs)))
+            elif kind in (7, 8):
+                ys = ys / stats.norm.pdf(stats.norm.ppf(xs))
+            elif kind == 9:
+                ys = ys / (3 * (1 - xs) ** (2.0 / 3))
             else:
-                psize_ = (wi - np.nanmin(wi)) / rng * (plim[1] - plim[0]) + plim[0]
-        if np.isnan(plim[0]) and not np.isnan(plim[1]):
-            psize_ = wi / np.nanmax(wi) * plim[1]
-            if len(plim) == 3:
-                psize_[psize_ <= plim[2]] = plim[2]
-        if not np.isnan(plim[0]) and np.isnan(plim[1]) and psize_ is None:
-            psize_ = wi / np.nanmin(wi) * plim[0]
-            if len(plim) == 3:
-                psize_[psize_ >= plim[2]] = plim[2]
-        if psize_ is None or np.all(np.isnan(psize_)):
-            psize_ = np.ones(k)
+                ys = ys / (1 - xs)
+        if predlim is None:
+            with np.errstate(invalid="ignore"):
+                sel = (xs > x_lo) & (xs < x_hi)
+            sel_l0, sel_g0, ys, xs = sel_l0[sel], sel_g0[sel], ys[sel], xs[sel]
 
-    # ---- axis limits ----
-    if at is not None:
-        at = np.asarray(at, float)
-        if np.any(np.isnan(at)):
-            raise ValueError("Argument 'at' cannot contain NAs.")
-        if np.any(np.isinf(at)):
-            raise ValueError("Argument 'at' cannot contain +-Inf values.")
-    lo_all, hi_all = np.nanmin(ci_lb), np.nanmax(ci_ub)
-    alim_spec = True
-    if alim is None:
-        if at is None:
-            pr_ = r_pretty(lo_all, hi_all, n=steps - 1)
-            alim = [pr_.min(), pr_.max()]
-            alim_spec = False
-        else:
-            alim = [at.min(), at.max()]
-    else:
-        if len(alim) != 2:
-            raise ValueError("Argument 'alim' must be of length 2.")
-        alim = list(alim)
-    alim = sorted(alim)
-    if np.any(np.isnan(alim)):
-        raise ValueError("Argument 'alim' cannot contain NAs.")
-    if at is None:
-        at = np.linspace(alim[0], alim[1], steps) if alim_spec else r_pretty(lo_all, hi_all, n=steps - 1)
-    else:
-        at = np.clip(at, alim[0], alim[1])
-        _, first = np.unique(at, return_index=True)
-        at = at[np.sort(first)]
-    if at_lab is None:
-        av = _apply(atransf, at, targs) if callable(atransf) else at
-        at_lab = fmtx(av, digits[1], drop0ifint=True)
-
-    ncol_ilab = 0 if ilab_m is None else ilab_m.shape[1]
-    area_slab = 25.0 if slab_null else 40.0
-    area_anno = (30.0 if showweights else 25.0) if annotate else 10.0
-    iadd = 5.0
-    area_slab += iadd * ncol_ilab
-    area_forest = 100 + iadd * ncol_ilab - area_slab - area_anno
-    denom = 100 + iadd * ncol_ilab
-    area_slab, area_anno, area_forest = area_slab / denom, area_anno / denom, area_forest / denom
-    mult_l, mult_r = area_slab / area_forest, area_anno / area_forest
-
-    if xlim is None:
-        f1 = alim[0] if lo_all < alim[0] else lo_all
-        f2 = alim[1] if hi_all > alim[1] else hi_all
-        rng = f2 - f1
-        xlim = [f1 - rng * mult_l, f2 + rng * mult_r]
-        xlim = [float(np.round(v, digits[1])) for v in xlim]
-    elif len(xlim) != 2:
-        raise ValueError("Argument 'xlim' must be of length 2.")
-    xlim = sorted(xlim)
-    textpos = list(xlim) if textpos_arg is None else list(textpos_arg)
-    if len(textpos) != 2:
-        raise ValueError("Argument 'textpos' must be of length 2.")
-    if np.isnan(textpos[0]):
-        textpos[0] = xlim[0]
-    if np.isnan(textpos[1]):
-        textpos[1] = xlim[1]
-
-    rmax = np.nanmax(rows_) if len(rows_) else 0.0
-    if ylim is None:
-        if int_only and addfit:
-            ylim = [-2.0 - (0 if predstyle == "line" else 1), rmax + top]
-        else:
-            ylim = [0.0, rmax + top]
-    elif np.ndim(ylim) == 0 or len(ylim) == 1:
-        ylim = [float(np.ravel(ylim)[0]), rmax + top]
-    else:
-        ylim = sorted(ylim)
-    ylim = [float(v) for v in ylim]
-
-    # ---- cex (R: depends on the height of the figure and strheight("O") on a 7 x 7 inch device) ----
-    height = ylim[1] - ylim[0]
-    fig_w, fig_h = 7.0, 7.0
-    m_l, m_b, m_r, m_t = 1.1 * 0.2, 5.1 * 0.2, 1.1 * 0.2, 3.1 * 0.2        # inches, R mar c(5.1,1.1,3.1,1.1)
-    plot_h_in = fig_h - m_b - m_t
-    lheight = (0.72 * 12 / 72) / plot_h_in * height                           # strheight("O"), 12 pt
-    cex_adj = height / (1.25 * k * lheight) if k * lheight > height * 0.8 else 1.0
-    if cex is None:
-        cex = 1.0 * cex_adj
-    else:
-        if cex_lab is None:
-            cex_lab = 1.0 * cex
-        if cex_axis is None:
-            cex_axis = cex
-    if cex_lab is None:
-        cex_lab = 1.0 * cex_adj
-    if cex_axis is None:
-        cex_axis = 1.0 * cex_adj
-
-    if ilab_m is not None and ilab_xpos is None:
-        dist = np.nanmin(ci_lb) - xlim[0]
-        fr = {1: [0.75], 2: [0.65, 0.85], 3: [0.60, 0.75, 0.90]}.get(ncol_ilab)
-        ilab_xpos = list(xlim[0] + dist * np.array(fr)) if fr else \
-            list(np.linspace(xlim[0] + dist * 0.5, xlim[0] + dist * 0.9, ncol_ilab))
-    if ilab_m is not None:
-        if len(ilab_xpos) != ncol_ilab:
-            raise ValueError("Number of 'ilab' columns (%d) does not match the length of the 'ilab.xpos' argument "
-                             "(%d)." % (ncol_ilab, len(ilab_xpos)))
-        if ilab_pos is not None and np.ndim(ilab_pos) == 0:
-            ilab_pos = [ilab_pos] * ncol_ilab
-        if ilab_lab is not None and len(ilab_lab) != ncol_ilab:
-            raise ValueError("Number of 'ilab' columns (%d) does not match the length of the 'ilab.lab' argument "
-                             "(%d)." % (ncol_ilab, len(ilab_lab)))
-
-    res = PlotData(xlim=list(xlim), alim=list(alim), at=np.asarray(at, float), ylim=list(ylim), rows=rows_.copy(),
-                   cex=cex, **{"cex.lab": cex_lab, "cex.axis": cex_axis,
-                               "ilab.xpos": None if ilab_m is None else list(ilab_xpos),
-                               "ilab.pos": None if ilab_m is None else ilab_pos,
-                               "textpos": list(textpos), "areas": [area_slab, area_forest, area_anno]})
-    # summary-estimate quantities (needed for annotation and the drawing)
-    beta = beta_ci_lb = beta_ci_ub = beta_pi_lb = beta_pi_ub = np.nan
-    if addfit and int_only:
-        pr = uni_methods.predict(x, level=lvl) if predtype == "default" else uni_methods.predict(x, level=lvl, predtype=predtype)
-        vals = [float(np.ravel(pr[n])[0]) for n in ("pred", "ci_lb", "ci_ub", "pi_lb", "pi_ub")]
-        if callable(transf):
-            vals = [float(_apply(transf, v, targs)[0]) for v in vals]
-        beta, beta_ci_lb, beta_ci_ub, beta_pi_lb, beta_pi_ub = vals
-        beta_ci_lb, beta_ci_ub = (float(v[0]) for v in _psort([beta_ci_lb], [beta_ci_ub]))
-        beta_pi_lb, beta_pi_ub = (float(v[0]) for v in _psort([beta_pi_lb], [beta_pi_ub]))
+    if predstyle == "shade":
+        intensity = 1 - (ys - ys.min()) / (ys.max() - ys.min())
+        sel = (xs >= alim[0]) & (xs <= alim[1])
         if olim is not None:
-            beta, beta_ci_lb, beta_ci_ub, beta_pi_lb, beta_pi_ub = (float(_applyolim(v, olim)) for v in
-                                                                   (beta, beta_ci_lb, beta_ci_ub, beta_pi_lb, beta_pi_ub))
-    if not draw:
-        return res
-
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Polygon, Rectangle
-    if ax is None:
-        fig = plt.figure(figsize=(fig_w, fig_h))
-        ax = fig.add_axes([m_l / fig_w, m_b / fig_h, 1 - (m_l + m_r) / fig_w, plot_h_in / fig_h])
+            sel = sel & (xs > olim[0]) & (xs < olim[1])
+        ys, xs, intensity = ys[sel], xs[sel], intensity[sel]
+        m = color_ramp([col[1], col[2]], intensity)
+        rectcol = np.array([rgb_255(*r) for r in m], dtype=object)
+        tr.rect(xs[1:], rowy - barheight, xs[:-1], rowy + barheight, col=rectcol, border=rectcol)
+        return
+    ys = ys / np.max(ys)
+    sel = (ys > 0.005) if predlim is None else np.ones(len(ys), bool)
+    ys = ys * efac4
+    sel = sel & (xs >= alim[0]) & (xs <= alim[1])
+    if olim is not None:
+        sel = sel & (xs > olim[0]) & (xs < olim[1])
+    if np.isnan(tail0):
+        # R: an unparsable predtail gives NA, so xs[NA & sel] is NA at every selected position
+        m = int(sel.sum())
+        xl0 = xg0 = yl0 = yg0 = np.full(m, np.nan)
     else:
-        fig = ax.figure
-    ax.set_xlim(*xlim)
-    ax.set_ylim(*ylim)
-    for s in ("top", "right", "left", "bottom"):
-        ax.spines[s].set_visible(False)
-    ax.set_yticks([])
-    ax.set_xticks([])
-    pt = 12.0                                  # R's default pointsize
-    colshade_ = colshade
+        xl0, xg0 = xs[sel_l0 & sel], xs[sel_g0 & sel]
+        yl0, yg0 = ys[sel_l0 & sel], ys[sel_g0 & sel]
+    xs, ys = xs[sel], ys[sel]
+    ys = ys + drow
+    yl0, yg0 = yl0 + drow, yg0 + drow
 
-    if shade_type == "character":
-        tmp = {"zebra": [True, False], "zebra1": [True, False], "zebra2": [False, True], "all": [True]}[shade]
-        shade = np.array([tmp[i % len(tmp)] for i in range(k)])
-        shade_type = "logical"
-    if shade_type == "logical":
-        for i in range(k):
-            if shade[i]:
-                ax.add_patch(Rectangle((xlim[0], rows_[i] - 0.5), xlim[1] - xlim[0], 1, fc=colshade_, ec=colshade_, lw=0.5, zorder=0))
-    elif shade_type == "numeric":
-        for r in shade:
-            ax.add_patch(Rectangle((xlim[0], r - 0.5), xlim[1] - xlim[0], 1, fc=colshade_, ec=colshade_, lw=0.5, zorder=0))
+    def _isna(c):
+        return c is NA or c is None or (isinstance(c, float) and np.isnan(c))
 
-    ax.axhline(ylim[1] - (top - 1), ls=lty[2], color="black", lw=0.8)
-    if np.ndim(refline) == 0 and refline is not None and not (isinstance(refline, float) and np.isnan(refline)):
-        ax.plot([refline, refline], [ylim[0], ylim[1] - (top - 1)], ls=":", color="black", lw=0.8)
+    def _bd(c):
+        return NA if _isna(c) else border[1]
 
-    polylen = 10000
-    polheight = (height / 100) * cex * efac[2]
+    c3, c4 = col[2], col[3]
+    first, second = ((xg0, yg0, c4), (xl0, yl0, c3)) if lower_tail else ((xg0, yg0, c3), (xl0, yl0, c4))
+    tr.polygon(x=np.r_[first[0], first[0][::-1]], y=np.r_[first[1], np.full(len(first[1]), drow)], col=first[2],
+               border=_bd(first[2]))
+    tr.polygon(x=np.r_[second[0], second[0][::-1]], y=np.r_[second[1], np.full(len(second[1]), drow)], col=second[2],
+               border=_bd(second[2]))
+    for lo_side in (True, False):
+        s = (xs <= pi_lb) if lo_side else (xs >= pi_ub)
+        tr.polygon(x=np.r_[xs[s], xs[s][::-1]], y=np.r_[ys[s], np.full(int(s.sum()), drow)], col=col[1],
+                   border=_bd(col[1]))
+    tr.lines(xs, np.full(len(ys), drow), col=border[1])
+    tr.lines(xs, ys, col=border[1])
 
-    def diamond(lo, mid, hi, y, ph, fc, ec):
-        xs = np.r_[np.linspace(lo, mid, polylen), np.linspace(mid, hi, polylen),
-                   np.linspace(hi, mid, polylen), np.linspace(mid, lo, polylen)]
-        ad = np.arange(polylen) * (ph / (polylen - 1))
-        ys = np.r_[y + ad, y + ph - ad, y - ad, y - ph + ad]
-        sel = (xs > alim[0]) & (xs < alim[1])
-        ax.add_patch(Polygon(np.c_[xs[sel], ys[sel]], closed=True, fc=fc, ec=ec, lw=0.8, zorder=3))
 
-    if addfit and not int_only:
-        for i in range(k):
-            if np.isnan(pred[i]):
-                continue
-            diamond(pred_ci_lb[i], pred[i], pred_ci_ub[i], rows_[i], polheight, col, border)
+# ---------------------------------------------------------------------------
+# fonts (forest.rma / forest.default / forest.cumul.rma / addpoly.default)
+# ---------------------------------------------------------------------------
 
-    ciendheight = height / 150 * cex * efac[0]
-    arrowwidth = 1.4 / 100 * cex * (xlim[1] - xlim[0])
-    arrowheight = height / 150 * cex * efac[1]
-    barheight = min(0.25, height / 150 * cex * efac[3])
-    pipolheight = (height / 100) * cex * efac[3]
+# Height of "M" in em for the font families of R's pdf() and postscript() devices (plain, bold, italic, bold
+# italic), which is what strheight() returns there for a one-line string.
+_M_HEIGHT = {"helvetica": (0.718, 0.718, 0.718, 0.718), "times": (0.662, 0.676, 0.653, 0.669),
+             "courier": (0.562, 0.562, 0.562, 0.562), "palatino": (0.692, 0.681, 0.692, 0.681),
+             "avantgarde": (0.740, 0.740, 0.740, 0.740), "bookman": (0.681, 0.681, 0.681, 0.681),
+             "newcenturyschoolbook": (0.722, 0.722, 0.722, 0.722), "helvetica-narrow": (0.718, 0.718, 0.718, 0.718)}
+_FAMILY_ALIAS = {"": "helvetica", "sans": "helvetica", "serif": "times", "mono": "courier"}
 
-    def seg(x0, y0, x1, y1, **kw):
-        ax.plot([x0, x1], [y0, y1], solid_capstyle="butt", zorder=4, **kw)
 
-    def arrow(side, y, ah, color):
-        a0 = alim[0] if side == "l" else alim[1]
-        sg = 1 if side == "l" else -1
-        ax.add_patch(Polygon([[a0, y], [a0 + sg * arrowwidth, y + ah], [a0 + sg * arrowwidth, y - ah]], closed=True,
-                             fc=color, ec=color, lw=0.8, zorder=4))
+def strheight_em(family="", font=1):
+    """R: strheight("O", units="inches") * 72 / pointsize on the pdf device for par(family=, font=).  A family the
+    pdf device does not know gets the value of the default family (Helvetica)."""
+    key = str(family).lower()
+    key = _FAMILY_ALIAS.get(key, key)
+    font = int(font) if int(font) in (1, 2, 3, 4) else 1
+    return _M_HEIGHT.get(key, _M_HEIGHT["helvetica"])[font - 1]
 
-    mlab_ = None
-    if addfit and int_only:
-        if mlab is None:
-            mlab_ = [_MLAB.get(meth, "Random-Effects Model")]
-        else:
-            mlab_ = [mlab] if isinstance(mlab, str) else list(mlab)
-        if len(mlab_) == 1 and predstyle in ("line2", "polygon", "diamond", "bar"):
-            mlab_.append("Prediction Interval" + annosym[0] + pct() + "% PI" + annosym[2])
-        if meth not in ("FE", "EE", "CE") and addpred:
-            if predstyle in ("line", "line2"):
-                seg(max(beta_pi_lb, alim[0]), -1, min(beta_pi_ub, alim[1]), -1, ls=lty[1], color=col[1], lw=0.8)
-                if beta_pi_lb >= alim[0]:
-                    seg(beta_pi_lb, -1 - ciendheight, beta_pi_lb, -1 + ciendheight, color=col[1], lw=0.8)
-                else:
-                    arrow("l", -1, arrowheight, col[1])
-                if beta_pi_ub <= alim[1]:
-                    seg(beta_pi_ub, -1 - ciendheight, beta_pi_ub, -1 + ciendheight, color=col[1], lw=0.8)
-                else:
-                    arrow("r", -1, arrowheight, col[1])
-            if predstyle in ("polygon", "diamond"):
-                diamond(beta_pi_lb, beta, beta_pi_ub, -2, pipolheight, col[1], border[1])
-            if predstyle == "bar":
-                for lim, sd, side in ((beta_pi_lb, -1, "l"), (beta_pi_ub, 1, "r")):
-                    inside = lim >= alim[0] if side == "l" else lim <= alim[1]
-                    e = lim if inside else (alim[0] + arrowwidth if side == "l" else alim[1] - arrowwidth)
-                    ax.add_patch(Rectangle((min(e, beta), -2 - barheight), abs(beta - e), 2 * barheight,
-                                           fc=col[1], ec=border[1], lw=0.8, zorder=3))
-                    if not inside:
-                        arrow(side, -2, barheight, col[1])
-        diamond(beta_ci_lb, beta, beta_ci_ub, -1, polheight, col[0], border[0])
-        ax.text(textpos[0], -1 + rowadj[0], mlab_[0], ha="left", va="center", fontsize=pt * cex, zorder=5)
-        if predstyle in ("line2", "polygon", "diamond", "bar"):
-            ax.text(textpos[0], -2 + rowadj[0], mlab_[1], ha="left", va="center", fontsize=pt * cex, zorder=5)
 
-    # x-axis
-    ax.spines["bottom"].set_visible(True)
-    ax.spines["bottom"].set_bounds(float(np.min(at)), float(np.max(at)))
-    ax.spines["bottom"].set_position(("data", ylim[0]))
-    ax.set_xticks(at)
-    ax.set_xticklabels(at_lab, fontsize=pt * cex_axis)
-    ax.tick_params(axis="x", length=5, width=0.8)
-    if xlab is None:
-        xlab = setlab(measure, transf_char, atransf_char, 1)
-    xl = [xlab] if isinstance(xlab, str) else list(xlab)
-    xc = float(np.min(at)) + (float(np.max(at)) - float(np.min(at))) / 2
-    for txt, xpos, ha in (([(xl[0], xc, "center")] if len(xl) == 1 else
-                           [(xl[0], float(np.min(at)), "left"), (xl[-1], float(np.max(at)), "right")] +
-                           ([(xl[1], xc, "center")] if len(xl) == 3 else []))):
-        ax.annotate(txt, xy=(xpos, 0), xycoords=("data", "axes fraction"), xytext=(0, -32), textcoords="offset points",
-                    ha=ha, va="center", fontsize=pt * cex_lab, annotation_clip=False)
+def process_fonts(fonts, n, family=""):
+    """R: the 'fonts' argument of forest() (n = 3: study labels, annotations, 'ilab') and addpoly() (n = 2).
 
-    # CIs
-    for i in range(k):
-        if np.isnan(yi[i]) or np.isnan(vi[i]):
-            continue
-        c = colci_[i]
-        if ci_lb[i] >= alim[1]:
-            arrow("r", rows_[i], arrowheight, c)
-            continue
-        if ci_ub[i] <= alim[0]:
-            arrow("l", rows_[i], arrowheight, c)
-            continue
-        seg(max(ci_lb[i], alim[0]), rows_[i], min(ci_ub[i], alim[1]), rows_[i], ls=lty[0], color=c, lw=0.8)
-        if ci_lb[i] >= alim[0]:
-            seg(ci_lb[i], rows_[i] - ciendheight, ci_lb[i], rows_[i] + ciendheight, color=c, lw=0.8)
-        else:
-            arrow("l", rows_[i], arrowheight, c)
-        if ci_ub[i] <= alim[1]:
-            seg(ci_ub[i], rows_[i] - ciendheight, ci_ub[i], rows_[i] + ciendheight, color=c, lw=0.8)
-        else:
-            arrow("r", rows_[i], arrowheight, c)
-
-    for i in range(k):
-        ax.text(textpos[0], rows_[i] + rowadj[0], str(slab_[i]), ha="left", va="center", fontsize=pt * cex, zorder=5)
-
-    if ilab_m is not None:
-        for l in range(ncol_ilab):
-            ha = {None: "center", 1: "center", 2: "right", 3: "left", 4: "left"}  # R pos codes (approx.)
-            hh = "center" if ilab_pos is None or ilab_pos[l] is None else {2: "right", 4: "left"}.get(ilab_pos[l], "center")
-            for i in range(k):
-                ax.text(ilab_xpos[l], rows_[i] + rowadj[2], str(ilab_m[i, l]), ha=hh, va="center", fontsize=pt * cex, zorder=5)
-            if ilab_lab is not None:
-                ax.text(ilab_xpos[l], ylim[1] - (top - 1) + 1 + rowadj[2], ilab_lab[l], ha=hh, va="center",
-                        fontsize=pt * cex, fontweight="bold", zorder=5)
-
-    # annotations
-    if annotate:
-        f = (lambda v: _apply(atransf, v, targs)) if callable(atransf) else (lambda v: np.asarray(v, float))
-        if addfit and int_only:
-            est = np.r_[yi, beta]
-            lo_ = np.r_[ci_lb, beta_ci_lb]
-            hi_ = np.r_[ci_ub, beta_ci_ub]
-            if predstyle in ("line2", "polygon", "diamond", "bar"):
-                est, lo_, hi_ = np.r_[est, np.nan], np.r_[lo_, beta_pi_lb], np.r_[hi_, beta_pi_ub]
-        else:
-            est, lo_, hi_ = yi, ci_lb, ci_ub
-        est, lo_, hi_ = f(est), f(lo_), f(hi_)
-        if callable(atransf):
-            lo_, hi_ = _psort(lo_, hi_)
-        cols = [est, lo_, hi_]
-        wcol = None
-        if showweights:
-            wv = np.asarray(weights, float)
-            if addfit and int_only:
-                wv = np.r_[wv, 100.0]
-                if predstyle in ("line2", "polygon", "diamond", "bar"):
-                    wv = np.r_[wv, np.nan]
-            wcol = wv
-            cols = [wv] + cols
-        dg = ([digits[2]] if showweights else []) + [digits[0]] * 3
-        txt = [fmtx(c, d) for c, d in zip(cols, dg)]
-        if showweights and addfit and int_only:
-            txt[0][len(yi)] = "100"
-        if width is None:
-            wd = [max(len(s) for s in c) for c in txt]
-        else:
-            wd = list(np.r_[width] if np.ndim(width) else [width] * len(txt))
-        txt = [[s.rjust(w) for s in c] for c, w in zip(txt, wd)]
-        nrow = len(txt[0])
-        lines = []
-        for r in range(nrow):
-            if showweights:
-                lines.append(txt[0][r] + "%   " + txt[1][r] + annosym[0] + txt[2][r] + annosym[1] + txt[3][r] + annosym[2])
-            else:
-                lines.append(txt[0][r] + annosym[0] + txt[1][r] + annosym[1] + txt[2][r] + annosym[2])
-        lines = ["" if "NA" in s else s for s in lines]
-        if predstyle in ("line2", "polygon", "diamond", "bar") and addfit and int_only:
-            lines[-1] = (txt[0][-1] + annosym[0] + txt[1][-1] + annosym[1] + txt[2][-1] + annosym[2]).replace("NA", "")
-        if addfit and int_only:
-            ys_ = list(rows_) + [-1] + ([-2] if predstyle in ("line2", "polygon", "diamond", "bar") else [])
-        else:
-            ys_ = list(rows_)
-        for yv, s in zip(ys_, lines):
-            ax.text(textpos[1], yv + rowadj[1], s, ha="right", va="center", fontsize=pt * cex * 0.78,
-                    family="monospace", zorder=5)
-
-    for i in range(k):
-        if np.isnan(yi[i]):
-            continue
-        if alim[0] <= yi[i] <= alim[1]:
-            ax.scatter([yi[i]], [rows_[i]], s=(pt * cex * psize_[i] * 0.55) ** 2, marker={15: "s", 19: "o", 16: "o", 17: "^", 18: "D"}.get(pch_[i], "s"),
-                       color=colout_[i], zorder=5, linewidths=0)
-
-    if int_only and addfit:
-        ax.axhline(0, ls=lty[2], color="black", lw=0.8)
-    if header_left is not None:
-        ax.text(textpos[0], ylim[1] - (top - 1) + 1 + rowadj[0], header_left, ha="left", va="center",
-                fontsize=pt * cex, fontweight="bold", zorder=5)
-    if header_right is not None:
-        ax.text(textpos[1], ylim[1] - (top - 1) + 1 + rowadj[1], header_right, ha="right", va="center",
-                fontsize=pt * cex, fontweight="bold", zorder=5)
-    res["fig"] = fig
-    res["ax"] = ax
-    return res
+    R takes a character vector of font families or a named vector whose names are the families and whose values are
+    the font faces (1 plain, 2 bold, 3 italic, 4 bold italic).  Here: a string, a sequence of strings, a dict
+    ``{family: face}`` or a sequence of ``(family, face)`` pairs.  ``None`` keeps the current family (``family``)
+    with face 1, as R does.  Returns a list of n ``(family, face)`` pairs."""
+    if fonts is None:
+        return [(family, 1)] * n
+    if isinstance(fonts, str):
+        out = [(fonts, 1)]
+    elif isinstance(fonts, dict):
+        out = [(str(f), int(v)) for f, v in fonts.items()]
+    else:
+        out = [(f, 1) if isinstance(f, str) else (str(f[0]), int(f[1])) for f in fonts]
+    if len(out) == 1:
+        out = out * n
+    if n == 3 and len(out) == 2:
+        out = out + [out[0]]
+    return out

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of permutest.rma.uni() from the R package 'metafor' 5.3-4 (permutest.rma.uni.r,
+# Python version of permutest.rma.uni() from the R package 'metafor' 5.3-4 (permutest.rma.uni.r,
 # misc.func.hidden.permutest.r; pinned commit 0031b3e).  Original R code Copyright (C) Wolfgang
-# Viechtbauer.  Same licence (GPL-2.0-or-later).  See PROVENANCE-S4S7.md.
+# Viechtbauer.  Same licence (GPL-2.0-or-later).  See src/metafor/PROVENANCE-S4S7.md.
 """permutest(): permutation test for rma.uni models.
 
 Exact enumeration (2^k sign flips for intercept-only models; all distinct row permutations of the
@@ -17,7 +17,7 @@ import warnings
 
 import numpy as np
 
-from . import w4_rrng
+from . import r_rng
 from ._optim import uniroot
 from ._selmodel import _match_arg
 from .rma_uni import RmaUni, _cols_dict, _level, _set_btt, rma_uni
@@ -84,7 +84,7 @@ def _exact_iter(x):
     num = math.factorial(k)
     for c in counts:
         num //= math.factorial(int(c))
-    return int(num)
+    return int(num) if num <= 2 ** 53 else float(num)   # R: a double (prod() / prod() is rounded to 53 bits)
 
 
 def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, digits=None, control=None,
@@ -103,13 +103,14 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     if getattr(x, "yi", None) is None or getattr(x, "vi", None) is None:
         raise ValueError("Information needed to carry out permutation test is not available in the model object.")
     bad = [a for a in ddd if a not in ("tol", "time", "seed", "verbose", "fixed", "code1", "code2")]
-    if bad:      # W4: R .chkdots() wording
+    if bad:      # R .chkdots() wording
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)))
     fixed = bool(ddd.get("fixed", False))
     iter = int(round(iter))
     if iter <= 1:
         raise ValueError("Argument 'iter' must be >= 2.")
 
+    beta_names = list(getattr(x, "beta_names", None) or [])   # R: the refit below keeps the column names of x$X
     if btt is not None:
         btt = _set_btt(btt, x.p, x.int_incl, x.X_names, fixed=fixed)
         x = _refit(x, np.asarray(x.yi, float), np.asarray(x.X, float), False, btt)
@@ -127,14 +128,14 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
         match = [c for c in con if c.startswith(kname)]
         if len(match) == 1:
             con[match[0]] = v
-    # W4: R match.arg() (partial matching, R's wording)
+    # R match.arg() (partial matching, R's wording)
     con["alternative"] = _match_arg(con["alternative"], ["two.sided", "less", "greater"])
     con["p2defn"] = _match_arg(con["p2defn"], ["abs", "px2"])
     con["stat"] = _match_arg(con["stat"], ["test", "coef"])
     if "tol" in ddd:
         con["comptol"] = ddd["tol"]
 
-    # W4: the random version uses a port of R's own generator (w4_rrng: Mersenne-Twister, set.seed(), sample()
+    # the random version uses a translation of R's own generator (r_rng: Mersenne-Twister, set.seed(), sample()
     # with "Rejection" sampling), so permutest(x, iter=..., seed=s) reproduces R's draws exactly.  As in R, a
     # seed is first drawn from the running stream (as.integer(runif(1)*2e9)) and used when 'seed' is not given.
     # Passing a numpy Generator / integer as `rng` keeps the earlier (non-R) numpy draws.
@@ -143,8 +144,8 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
         if use_np:
             gen = rng if isinstance(rng, np.random.Generator) else np.random.default_rng(rng)
         else:
-            seed0 = w4_rrng.seed_draw()
-            w4_rrng.set_seed(ddd["seed"] if ddd.get("seed") is not None else seed0)
+            seed0 = r_rng.seed_draw()
+            r_rng.set_seed(ddd["seed"] if ddd.get("seed") is not None else seed0)
 
     yi = np.asarray(x.yi, float)
     k, p = x.k, x.p
@@ -175,7 +176,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
             i = 0
             while i < X_iter:
                 signs = gen.choice([-1.0, 1.0], size=k, replace=True) if use_np else \
-                    w4_rrng.sample_replace([-1.0, 1.0], k)
+                    r_rng.sample_replace([-1.0, 1.0], k)
                 try:
                     res = _refit(x, signs * yi, None, True, [1])
                 except Exception:
@@ -200,7 +201,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
             i = 0
             while i < X_iter:
                 try:
-                    perm = gen.permutation(k) if use_np else w4_rrng.sample_perm(k)
+                    perm = gen.permutation(k) if use_np else r_rng.sample_perm(k)
                     res = _refit(x, yi, Xs[perm, :], False, list(x.btt))
                 except Exception:
                     continue
@@ -216,7 +217,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     if x.int_only:
         pval = float(pval[0])        # R: a scalar for intercept-only models
     comptol = con["comptol"]
-    QMp = float(np.nanmean(QM_perm >= QM_obs - comptol))
+    QMp = _mean_narm(QM_perm, QM_perm >= QM_obs - comptol, QM_obs)
 
     ci_lb = np.array(np.ravel(x.ci_lb), float)
     ci_ub = np.array(np.ravel(x.ci_ub), float)
@@ -264,9 +265,21 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     out.int_only, out.int_incl, out.digits, out.exact_iter = x.int_only, x.int_incl, digits, X_exact_iter
     out.permci, out.alternative, out.p2defn, out.stat = permci, alt_out, con["p2defn"], con["stat"]
     out.skip_beta = False
+    out.beta_names = beta_names
     out.exact = X_exact
     out.QM_perm, out.zval_perm, out.beta_perm = QM_perm, zval_perm, beta_perm
     return out
+
+
+def _mean_narm(v, hit, obs=None):
+    """R: mean(<comparison on v>, na.rm=TRUE).  A comparison with NaN is NA in R and is dropped; in numpy it is
+    False, so the permutations whose refit failed (NaN in ``v``) must be removed before taking the mean."""
+    if obs is not None and math.isnan(float(obs)):   # R: the observed statistic is NA, so every comparison is NA
+        return float("nan")
+    keep = ~np.isnan(np.asarray(v, float))
+    if not keep.any():
+        return float("nan")
+    return float(np.mean(np.asarray(hit, bool)[keep]))
 
 
 def _pvals(con, zval_perm, beta_perm, zval_obs, beta_obs):
@@ -281,15 +294,15 @@ def _pvals(con, zval_perm, beta_perm, zval_obs, beta_obs):
         v = perm[:, j]
         if alt == "two.sided":
             if p2 == "abs":
-                out[j] = np.nanmean(np.abs(v) >= abs(obs[j]) - comptol)
+                out[j] = _mean_narm(v, np.abs(v) >= abs(obs[j]) - comptol, obs[j])
             elif obs[j] > np.nanmedian(v):
-                out[j] = 2 * np.nanmean(v >= obs[j] - comptol)
+                out[j] = 2 * _mean_narm(v, v >= obs[j] - comptol, obs[j])
             else:
-                out[j] = 2 * np.nanmean(v <= obs[j] + comptol)
+                out[j] = 2 * _mean_narm(v, v <= obs[j] + comptol, obs[j])
         elif alt == "less":
-            out[j] = np.nanmean(v <= obs[j] + comptol)
+            out[j] = _mean_narm(v, v <= obs[j] + comptol, obs[j])
         else:
-            out[j] = np.nanmean(v >= obs[j] - comptol)
+            out[j] = _mean_narm(v, v >= obs[j] - comptol, obs[j])
     out[out > 1] = 1.0
     return out
 
@@ -299,7 +312,7 @@ def _permci(val, obj, j, exact, iter_, level, con, rng, ddd):
     Xm = np.asarray(obj.X, float)
     res = _refit(obj, np.asarray(obj.yi, float) - val * Xm[:, j], Xm, False, None)
     sub = dict(ddd)
-    # W4: R calls permutest(res, exact, iter, progbar=FALSE, control) without a seed (it draws one from the
+    # R calls permutest(res, exact, iter, progbar=FALSE, control) without a seed (it draws one from the
     # running stream); the numpy path (rng given) keeps passing rng.
     pr = permutest(res, exact=exact, iter=iter_, progbar=False, control=con, rng=rng)
     diff = np.ravel(pr.pval)[j] - level / (1 if con["alternative"] == "two.sided" else 2)

@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Port of replmiss.r and dfround.r from the R package 'metafor' (5.3-4, commit 0031b3e).
-# Original R code Copyright (C) Wolfgang Viechtbauer; this Python port is distributed under
+# Translation of replmiss.r and dfround.r from the R package 'metafor' (5.3-4, commit 0031b3e).
+# Original R code Copyright (C) Wolfgang Viechtbauer; this Python translation is distributed under
 # the same licence (GPL-2.0-or-later).
-"""replmiss and dfround."""
+"""Small data helpers: ``replmiss`` and ``dfround``.
+
+Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
+"""
 
 import warnings
 
@@ -30,8 +33,52 @@ def _fill(xa, ya):
 
 
 def replmiss(x, y, data=None):
-    """R: ``replmiss(x, y, data)``.  ``x`` / ``y`` may be vectors, matrices, data frames, an R list
-    (a Python ``list``), a factor, or a ``str`` naming a column of ``data``."""
+    """Replace missing values in a vector.
+
+    Replaces the missing values (NaN / None) in ``x`` with the corresponding
+    values of ``y`` (R: ``replmiss()``). Non-missing values of ``x`` are never
+    changed.
+
+    Parameters
+    ----------
+    x : array_like, str or None
+        Vector that may contain missing values. Matrices, data frames, lists
+        and factors are also accepted (elementwise replacement). A string is
+        taken as a column name in ``data``.
+    y : array_like, scalar or str
+        Either a single value or a vector of the same length as ``x`` with
+        the replacement values. A string is taken as a column name in
+        ``data``. If ``y`` is empty, ``x`` is returned unchanged.
+    data : data frame, dict or None, optional
+        Data containing the variables named in ``x`` and ``y``.
+
+    Returns
+    -------
+    array_like
+        ``x`` with its missing values replaced by the values of ``y``
+        (a named vector stays named). Raises ``ValueError`` if the lengths of
+        ``x`` and ``y`` differ and ``y`` is not a single value.
+
+    See Also
+    --------
+    conv_delta, conv_wald : Functions that fill in missing effect sizes.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> x = np.array([1.0, np.nan, 3.0])
+    >>> mf.replmiss(x, 0.0).tolist()
+    [1.0, 0.0, 3.0]
+    >>> mf.replmiss(x, np.array([9.0, 8.0, 7.0])).tolist()
+    [1.0, 8.0, 3.0]
+
+    With column names and ``data``:
+
+    >>> dat = {"a": [1.0, np.nan, 3.0], "b": [4.0, 5.0, np.nan]}
+    >>> mf.replmiss("a", "b", data=dat).tolist()
+    [1.0, 5.0, 3.0]
+    """
     if data is not None and not isinstance(data, RDataFrame):
         data = as_frame(data)
     if isinstance(x, str) or isinstance(y, str):
@@ -124,7 +171,58 @@ def replmiss(x, y, data=None):
 
 
 def dfround(x, digits=None, drop0=True):
-    """R: ``dfround(x, digits, drop0)``."""
+    """Round the numeric variables in a data frame.
+
+    A convenience function to round the numeric variables of a data frame,
+    possibly to different numbers of digits (R: ``dfround()``). Non-numeric
+    variables are left as they are.
+
+    Parameters
+    ----------
+    x : data frame
+        A data frame (``RDataFrame`` or a pandas ``DataFrame``). A matrix is
+        also accepted and treated as a data frame.
+    digits : int or array_like, optional
+        Either a single integer (used for all numeric variables) or a vector
+        with one value per column of ``x``. For non-numeric columns any
+        value (or missing) can be given. Defaults to 0.
+    drop0 : bool or array_like of bool, default True
+        Whether trailing zeros after the decimal mark are removed. May be a
+        vector with one value per column.
+
+    Returns
+    -------
+    data frame
+        A copy of ``x`` with the numeric variables rounded. Variables for
+        which ``drop0=False`` are formatted to exactly ``digits`` decimals
+        and are returned as character (string) variables.
+
+    Raises
+    ------
+    ValueError
+        If ``x`` is not a data frame, or if ``digits`` or ``drop0`` have a
+        length that does not match the number of columns.
+
+    See Also
+    --------
+    replmiss : Replace missing values.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+    >>> dat = mf.RDataFrame({"yi": np.array([0.12345, -0.5]),
+    ...                      "vi": np.array([0.0123, 0.2])})
+    >>> out = mf.dfround(dat, 2)
+    >>> out["yi"].tolist(), out["vi"].tolist()
+    ([0.12, -0.5], [0.01, 0.2])
+
+    Different digits per column, keeping trailing zeros (gives text):
+
+    >>> out = mf.dfround(dat, [2, 3], drop0=False)
+    >>> out["yi"].tolist(), out["vi"].tolist()
+    (['0.12', '-0.50'], ['0.012', '0.200'])
+    """
     if isinstance(x, RMatrix) or (isinstance(x, np.ndarray) and x.ndim == 2):
         m = x if isinstance(x, RMatrix) else RMatrix(x)
         cn = m.colnames if m.colnames is not None else [str(j + 1) for j in range(m.values.shape[1])]

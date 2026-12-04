@@ -1,20 +1,27 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of rma.mv() from the R package 'metafor' 5.3-4 (rma.mv.r,
+# Python version of rma.mv() from the R package 'metafor' 5.3-4 (rma.mv.r,
 # misc.func.hidden.rma.mv.r, predict.rma.r; pinned commit 0031b3e).  Original R code
-# Copyright (C) Wolfgang Viechtbauer.  This port is distributed under the same licence
+# Copyright (C) Wolfgang Viechtbauer.  This version is distributed under the same licence
 # (GPL-2.0-or-later).  See PROVENANCE.md (section S3) for what is copied versus adapted.
 """rma_mv(): multilevel / multivariate random- and mixed-effects meta-analysis models.
 
 Supported: random = '~ 1 | a', '~ 1 | a/b/c' (nested), '~ inner | outer' (one or two such
-terms) with struct in CS, HCS, UN, ID, DIAG, AR, HAR, CAR; V as vector / matrix / list of
-matrices; W; mods (formula, matrix, dict of columns); REML, ML, FE/EE/CE; test 'z', 't', 'knha'/
-'adhoc' (with dfs 'residual' / 'contain' / numeric); fixed values for sigma2, tau2, rho, gamma2,
-phi (NaN = estimate); predict().
+terms) with struct in CS, HCS, UN, ID, DIAG, AR, HAR, CAR, GEN, GDIAG and the spatial structures
+SPEXP, SPGAU, SPLIN, SPRAT, SPSPH (distances "euclidean", "maximum", "manhattan", great-circle "gcd",
+a function or a matrix; numeric or character inner variables); V as vector / matrix / list of
+matrices; W; known correlation matrices ``R`` with ``Rscale``; mods (formula, matrix, dict of columns);
+REML, ML, FE/EE/CE; test 'z', 't', 'knha' / 'adhoc' (with dfs 'residual' / 'contain' / numeric); fixed
+values for sigma2, tau2, rho, gamma2, phi (NaN = estimate); ``cvvc``; control ``nearpd``; and R's
+'...' arguments ``vccon`` (equality constraints on variance components), ``beta`` (fixed coefficients),
+``optbeta`` (coefficients optimised with the variance components) and ``lambda1`` / ``lambda2``
+(lasso / ridge penalties on the coefficients); predict().
 
-Not ported (raise NotImplementedError / NotImplementedInPort): R-matrix argument ``R``,
-struct in UNR/GEN/GDIAG/SP*/PHY*, ``sparse``, ``vccon``, ``optbeta`` (penalised/free beta),
-``cvvc`` (Hessian of the variance components), hatvalues/ranef/rstandard & co. for rma.mv.
+Optimizers: nlminb (the default) and optim with method "BFGS" or "Nelder-Mead" are translations of R's
+routines and take R's control arguments; the other optimizer names run same-family scipy routines.
+
+Not implemented (raise NotImplementedError / NotImplementedInPort): struct "UNR" and the phylogenetic
+structures PHY*; ``sparse=True`` is accepted and works with dense arrays.
 
 Conventions follow rma_uni (attribute names are the R names with '.' -> '_'; ``btt`` is 1-based;
 ``level`` is stored as the tail probability).  Grouping variables, ``yi``, ``V``, ``mods`` may be
@@ -27,16 +34,23 @@ import re
 import warnings
 
 import numpy as np
+from ._rhelp import quantile7 as _q7
 from scipy import linalg as _sla
 from scipy import stats
 
 from . import _mv_optim as _mo
-from ._optim import numderiv_hessian
+from ._control import match_control as _match_control
+from . import _numderiv
+from ._warn import warn as _mfwarn
 from ._print import get_digits as _get_digits
-from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubset, _is_intercept, _level,
-                      _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
+from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
+from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubset, _is_intercept, _level, _chk_test_type, _chk_digits,
+                      _col, _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
+
+from .rma_util import slab_has_na
 
 _EPS = np.finfo(float).eps
+_KNHA_MV_WARN = True
 
 
 # ---------------------------------------------------------------------------
@@ -61,8 +75,16 @@ def _lab(v):
     return str(v)
 
 
-def _factor(values):
-    """R: factor(x) -> (integer codes 0..n-1, labels); levels sorted (numeric or lexical)."""
+def _factor(values, levels=None):
+    """R: factor(x) -> (integer codes 0..n-1, labels); levels sorted (numeric or lexical).  When ``x`` was a factor,
+    ``levels`` are its levels: R's factor(<factor>) keeps their order and drops the unused ones."""
+    if levels is not None:
+        labs = [_lab(v) for v in np.asarray(values, dtype=object).ravel()]
+        present = set(labs)
+        lv = [l for l in (_lab(v) for v in levels) if l in present]
+        pos = {v: i for i, v in enumerate(lv)}
+        if all(l in pos for l in labs):
+            return np.array([pos[l] for l in labs], dtype=int), lv
     a = np.asarray(values)
     if a.dtype.kind in "iufb":
         u, codes = np.unique(a, return_inverse=True)
@@ -88,24 +110,77 @@ def _indicator(codes, n):
     return Z
 
 
-def _getdata(name, data):
+def _getdata(name, data, arg=None):
+    """A named variable of ``data``; with ``arg`` (the argument it was given to) a missing variable stops with R's text
+    from .getx()."""
+    if arg is not None:
+        try:
+            if data is None:
+                raise KeyError(name)
+            return data[name]
+        except (KeyError, IndexError, TypeError):
+            raise ValueError("Cannot find the object/variable ('%s') specified for the '%s' argument." % (name, arg))
     if data is None:
-        raise ValueError("Cannot find variable '%s' (no 'data' specified)." % name)
+        raise ValueError("object '%s' not found" % name)
     try:
         return data[name]
     except (KeyError, IndexError, TypeError):
-        raise ValueError("Cannot find variable '%s' in the data." % name)
+        raise ValueError("object '%s' not found" % name)
+
+
+def _interaction_args(token):
+    """R: interaction(a, b, ...) in a 'random' formula; the argument names, or None for any other token."""
+    m = re.fullmatch(r"interaction\((.*)\)", token.strip())
+    if not m:
+        return None
+    args = [a.strip() for a in m.group(1).split(",")]
+    return args if len(args) >= 1 and all(re.fullmatch(r"[A-Za-z_.][A-Za-z0-9_.]*", a) for a in args) else None
 
 
 def _resolve_var(token, data):
-    """A variable in a 'random' formula: a column name or factor(<name>)."""
+    """A variable in a 'random' formula: a column name, factor(<name>) or interaction(<name>, <name>, ...)."""
     token = token.strip()
+    ia = _interaction_args(token)
+    if ia is not None:   # R: factor with levels "a.b" (the first factor varies fastest); NA when any component is NA
+        cols = [np.asarray(_getdata(a, data)) for a in ia]
+        labs = [[None if na else _lab(v) for v, na in zip(c.ravel(), _isna_arr(c).ravel())] for c in cols]
+        out = [None if any(l is None for l in ls) else ".".join(ls) for ls in zip(*labs)]
+        return np.array(out, dtype=object)
     m = re.fullmatch(r"factor\(([A-Za-z_.][A-Za-z0-9_.]*)\)", token)
     name = m.group(1) if m else token
+    mf = re.fullmatch(r"([A-Za-z_.][A-Za-z0-9_.]*)\(([A-Za-z_.][A-Za-z0-9_.]*)\)", token)
+    if mf and not m:   # a function of one variable: the variable is looked up first (R: object not found)
+        col = np.asarray(_getdata(mf.group(2), data))
+        fn = {"log": np.log, "sqrt": np.sqrt, "exp": np.exp, "as.character": lambda z: z.astype(str),
+              "as.factor": lambda z: z, "as.numeric": lambda z: z.astype(float), "as.integer": lambda z: z.astype(int)
+              }.get(mf.group(1))
+        if fn is not None:
+            with np.errstate(all="ignore"):
+                return np.asarray(fn(col))
     if not re.fullmatch(r"[A-Za-z_.][A-Za-z0-9_.]*", name):
         raise NotImplementedInPort("Term '%s' in 'random' is not a plain column name or factor(<name>)." % token)
     v = np.asarray(_getdata(name, data))
     return v
+
+
+def _var_levels(token, data):
+    """Levels of a factor column named in a 'random' formula (None for a plain vector)."""
+    ia = _interaction_args(token)
+    if ia is not None:
+        per = []
+        for a in ia:
+            col = np.asarray(_getdata(a, data))
+            lv_a = _var_levels(a, data)
+            per.append(lv_a if lv_a is not None else _factor(col[~_isna_arr(col)])[1])
+        import itertools
+        # R order: the first factor varies fastest, so the last one is the slowest
+        return [".".join(reversed(c)) for c in itertools.product(*[[_lab(x) for x in lv_a] for lv_a in reversed(per)])]
+    m = re.fullmatch(r"factor\(([A-Za-z_.][A-Za-z0-9_.]*)\)", token.strip())
+    try:
+        lv = getattr(_getdata(m.group(1) if m else token.strip(), data), "levels", None)
+    except ValueError:
+        return None
+    return list(lv) if isinstance(lv, (list, tuple, np.ndarray)) else None
 
 
 def _parse_random(random, data, k, structs):
@@ -119,7 +194,7 @@ def _parse_random(random, data, k, structs):
     s_terms, g_terms, formulas = [], [], []
     for f in random:
         if not isinstance(f, str):
-            raise ValueError("All elements of 'random' must be formulas (strings like '~ 1 | study').")
+            raise ValueError("All elements of 'random' must be formulas.")
         t = f.replace(" ", "")
         if "|" not in t:
             raise ValueError("All formulas in 'random' must contain a grouping variable after the | symbol.")
@@ -139,7 +214,7 @@ def _parse_random(random, data, k, structs):
                 if len(c) != k:
                     raise ValueError("Length of the variables specified via the 'random' argument does not match the length of the data.")
             # prefixes a, a/b, a/b/c (R: interaction(..., lex.order=TRUE)), each its own sigma^2
-            fac = [_factor(c) for c in cols]
+            fac = [_factor(c, _var_levels(v, data)) for c, v in zip(cols, vars_)]
             codes_list = [f_[0] for f_ in fac]
             names = []
             for p in range(1, len(vars_) + 1):
@@ -169,12 +244,18 @@ def _parse_random(random, data, k, structs):
             if len(co) != k or any(len(c) != k for c in inner_cols):
                 raise ValueError("Length of the variables specified via the 'random' argument does not match the length of the data.")
             g_terms.append(dict(formula=f, inner_names=list(inner_names), inner_cols=inner_cols, outer_name=outer,
-                                outer_raw=co, kind=kind))
+                                outer_raw=co, kind=kind,
+                                inner_levels=_var_levels(inner_names[0], data) if kind == "factor" else None,
+                                outer_levels=_var_levels(outer, data)))
         formulas.append(f)
     return s_terms, g_terms
 
 
 def _is_sym(a):
+    na = np.isnan(a)
+    if (na != na.T).any():   # R: isSymmetric() compares with all.equal(), so NAs must sit at mirrored positions
+        return False
+    a = np.where(na, 0.0, a)
     d = np.abs(a - a.T)
     sc = np.mean(np.abs(a))
     return bool(np.mean(d) <= 100 * _EPS * (sc if sc > 0 else 1.0))
@@ -195,6 +276,8 @@ def _prep_R(R, s_names, s_labels):
             continue
         if isinstance(v, tuple) and len(v) == 2 and not np.isscalar(v[0]):
             M, dn = np.asarray(v[0], dtype=float), [str(x) for x in v[1]]
+        elif hasattr(v, "index") and hasattr(v, "columns"):   # data frame: its row labels are the dimension names
+            M, dn = np.asarray(v, dtype=float), [str(x) for x in v.index]
         else:
             M, dn = np.atleast_2d(np.asarray(v, dtype=float)), None
         if M.ndim != 2 or M.shape[0] != M.shape[1]:
@@ -273,7 +356,7 @@ def _process_term(tidx, term, struct, tau2, rho, subset_idx, k_sub, isG, tau2_na
     """R: .process.G.aftersub for one '~ inner | outer' term (data handling part)."""
     kind = term["kind"]
     if struct not in _mo._STRUCTS:
-        raise NotImplementedInPort("struct='%s' is not ported (supported: %s)." % (struct, ", ".join(_mo._STRUCTS)))
+        raise NotImplementedInPort("struct='%s' is not implemented (available: %s)." % (struct, ", ".join(_mo._STRUCTS)))
     if kind == "factor" and len(term["inner_cols"]) != 1:
         raise ValueError("Only a single inner variable allowed for an '~ inner | outer' term when 'struct=\"%s\"'." % struct)
     inner_cols = [_getsubset(np.asarray(c), subset_idx) for c in term["inner_cols"]]
@@ -286,7 +369,8 @@ def _process_term(tidx, term, struct, tau2, rho, subset_idx, k_sub, isG, tau2_na
             raise ValueError("Inner variable in '~ inner | outer' term must be numeric for 'struct=\"CAR\"'.")
         g_values = np.unique(np.round(np.asarray(inner_cols[0], dtype=float), 8))
     return dict(formula=term["formula"], names=list(term["inner_names"]) + [term["outer_name"]], inner_cols=inner_cols,
-                inner_raw=inner_cols[0], outer_raw=outer_raw, g_values=g_values, struct=struct, kind=kind)
+                inner_raw=inner_cols[0], outer_raw=outer_raw, g_values=g_values, struct=struct, kind=kind,
+                inner_levels=term.get("inner_levels"), outer_levels=term.get("outer_levels"))
 
 
 def _row_keys(cols):
@@ -314,10 +398,8 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
         if not np.allclose(D, D.T, rtol=1.5e-8, atol=0):
             raise ValueError("Distance matrices specified via 'dist' must be symmetric matrices.")
         keys = [t[0] for t in _row_keys([info["inner_cols"][0]])]
-        if dn is None:  # dimension names = the sorted levels of the inner variable
-            dn = _factor(info["inner_cols"][0])[1]
-            if len(dn) != D.shape[0]:
-                raise ValueError("Cannot match the rows/columns of the 'dist' matrix to the levels of the inner variable (give the dimension names as a tuple (matrix, names)).")
+        if dn is None:  # R: a matrix without dimension names has no rows/columns to match the levels of the inner variable
+            dn = []
         if len(set(dn)) != len(dn):
             raise ValueError("Distance matrices specified via 'dist' must have unique dimension names.")
         if any(kk not in dn for kk in keys):
@@ -325,12 +407,20 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
         pos = {n: i for i, n in enumerate(dn)}
         idx = np.array([pos[kk] for kk in keys])
         return D[np.ix_(idx, idx)]
+    # R: Cmat <- model.matrix(~ <inner variables> - 1): a numeric variable is one column; of the character / factor
+    # variables the first one gets an indicator column per level and each later one drops its first level
     Cmat = []
+    first_factor = True
     for c in Cmat_cols:
         c = np.asarray(c)
-        if c.dtype.kind not in "iuf":
-            raise NotImplementedInPort("Character/factor inner variables with the SP* structures are not ported (numeric coordinates only).")
-        Cmat.append(c.astype(float))
+        if c.dtype.kind in "iufb":
+            Cmat.append(c.astype(float))
+            continue
+        labs = np.array([_lab(v) for v in c])
+        levs = sorted(set(labs))
+        for lv in (levs if first_factor else levs[1:]):
+            Cmat.append((labs == lv).astype(float))
+        first_factor = False
     Cmat = np.column_stack(Cmat)
     if callable(distspec):
         return np.asarray(distspec(Cmat), dtype=float)
@@ -341,37 +431,129 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
         return diff.max(axis=2)
     if distspec == "manhattan":
         return diff.sum(axis=2)
-    raise NotImplementedInPort("dist='%s' (great-circle distances need the 'sp' package) is not ported." % (distspec,))
+    if distspec == "gcd":
+        return _gcd_matrix(Cmat)
+    raise ValueError("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan', or 'gcd'.")
+
+
+def _gcd_matrix(Cmat):
+    """R: sp::spDists(Cmat, longlat=TRUE): great-circle distances in kilometres on the WGS84 ellipsoid between
+    points given as (longitude, latitude) in degrees (sp_gcdist() in the sp package, the formula of Meeus)."""
+    if Cmat.shape[1] != 2:
+        raise ValueError("Great-circle distances need exactly two inner variables (longitude and latitude).")
+    n = Cmat.shape[0]
+    a_, f_ = 6378.137, 1.0 / 298.257223563
+    de2ra = math.pi / 180
+    D = np.zeros((n, n))
+    for i in range(n):
+        for j in range(n):
+            lon1, lat1, lon2, lat2 = Cmat[i, 0], Cmat[i, 1], Cmat[j, 0], Cmat[j, 1]
+            if abs(lat1 - lat2) < _EPS and abs(math.fmod(lon1 - lon2, 360.0)) < _EPS:
+                continue
+            F = (lat1 * de2ra + lat2 * de2ra) / 2.0
+            G = (lat1 * de2ra - lat2 * de2ra) / 2.0
+            L = (lon1 * de2ra - lon2 * de2ra) / 2.0
+            sinG2, cosG2 = math.sin(G) ** 2, math.cos(G) ** 2
+            sinF2, cosF2 = math.sin(F) ** 2, math.cos(F) ** 2
+            sinL2, cosL2 = math.sin(L) ** 2, math.cos(L) ** 2
+            S = sinG2 * cosL2 + cosF2 * sinL2
+            C = cosG2 * cosL2 + sinF2 * sinL2
+            w = math.atan(math.sqrt(S / C))
+            R = math.sqrt(S * C) / w
+            H1 = (3 * R - 1) / (2 * C)
+            H2 = (3 * R + 1) / (2 * S)
+            D[i, j] = 2 * w * a_ * (1 + f_ * H1 * sinF2 * cosG2 - f_ * H2 * cosF2 * sinG2)
+    return D
 
 
 def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None, random=None, struct=None,
            intercept=True, method="REML", test="z", dfs="residual", level=95, btt=None, R=None, Rscale="cor",
            sigma2=None, tau2=None, rho=None, gamma2=None, phi=None, cvvc=False, sparse=False, verbose=False,
-           control=None, digits=None, **ddd):
-    """Fit a multilevel/multivariate meta-analytic model (R: rma.mv)."""
+           control=None, digits=None, na_action=None, **ddd):
+    """Fit a multilevel/multivariate meta-analytic model (R: rma.mv).
+
+    ``subset`` follows R: 1-based study numbers (``subset=[1, 2, 3]``), negative numbers drop studies
+    (``subset=[-1]``), or a boolean mask of length k.
+
+    ``options(na.action)`` is :func:`set_na_action`; an ``na_action`` argument is disregarded with a warning, as in R ("na.omit", "na.exclude", "na.pass": rows with
+    missing values are dropped with a warning; "na.fail": stop).  The value is kept with the fit and is the
+    default ``na_action`` of residuals(), hatvalues(), weights(), rstandard() and the other diagnostics."""
+    from .rma_util import na_action_arg
+    na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
+    if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
+        raise ValueError("Unknown 'na.action' specified under options().")
+    if not (np.ndim(verbose) == 0 and (isinstance(verbose, (bool, np.bool_, int, float, np.integer, np.floating)))):
+        raise ValueError("Argument 'verbose' must be a scalar (logical or numeric/integer).")
+    # R: .chkdots(ddd, c(...)): unknown '...' arguments are disregarded with a warning
+    _bad = [n for n in ddd if n not in ("cutoff", "tdist", "outlist", "time", "dist", "abbrev", "restart",
+                                        "optbeta", "beta", "vccon", "retopt", "lambda1", "lambda2")]
+    if _bad:
+        warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(_bad) > 1 else "",
+                                                              ", ".join("'%s'" % b for b in _bad)))
+    if not isinstance(method, str):
+        if np.ndim(method) != 0 and len(method) > 1:
+            raise ValueError("the condition has length > 1")
+        raise ValueError("Unknown 'method' specified.")
+    _chk_digits(digits)
     if method not in ("FE", "EE", "CE", "ML", "REML"):
         raise ValueError("Unknown 'method' specified.")
     struct_given = struct is not None
     if struct is None:
         struct = "CS"
+    if not isinstance(struct, (str, list, tuple, np.ndarray)):
+        raise ValueError("Unknown 'struct' specified.")
     structs = [struct, struct] if isinstance(struct, str) else list(struct)
     if len(structs) == 1:
         structs = structs * 2
     allowed = ("CS", "HCS", "UN", "AR", "HAR", "CAR", "ID", "DIAG", "SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "GEN", "GDIAG")
     if any(s not in allowed for s in structs):
         raise ValueError("Unknown 'struct' specified.")
-    for bad in ("optbeta", "beta", "vccon", "lambda1", "lambda2"):
-        if ddd.get(bad) not in (None, False, 0):
-            raise NotImplementedInPort("Argument '%s' is not ported." % bad)
+    # R: the '...' arguments lambda1 / lambda2 (penalties on the coefficients), vccon (equality constraints on the
+    # variance components), beta (fixed coefficients) and optbeta (coefficients optimised with the components)
+    def _none_as_na(v):  # R: NA entries in sigma2, tau2, rho, gamma2, phi mean "estimate"; None inside a list is NA
+        if isinstance(v, (list, tuple)) and any(t is None for t in v):
+            return np.array([np.nan if t is None else t for t in v], dtype=float)
+        return v
+
+    sigma2, tau2, rho, gamma2, phi = (_none_as_na(v_) for v_ in (sigma2, tau2, rho, gamma2, phi))
+    lambda1 = 0.0 if ddd.get("lambda1") is None else float(ddd["lambda1"])
+    lambda2 = 0.0 if ddd.get("lambda2") is None else float(ddd["lambda2"])
+    vccon = None
+    if ddd.get("vccon") is not None:
+        vccon = {str(n_): np.asarray(v_) for n_, v_ in dict(ddd["vccon"]).items() if v_ is not None}
+
+        def _chkvccon(name, vals):  # R: .chkvccon(): fixed values with the same id are set to their mean
+            ids = vccon.get(name)
+            if ids is None or vals is None:
+                return vals
+            vals = np.atleast_1d(np.asarray(vals, dtype=float)).copy()
+            if len(ids) != len(vals):
+                raise ValueError("Length of 'vccon$%s' (%d) does not match the length of %s (%d)."
+                                 % (name, len(ids), name, len(vals)))
+            for g_ in np.unique(ids):
+                sel_ = ids == g_
+                vals[sel_] = np.nanmean(vals[sel_]) if not np.all(np.isnan(vals[sel_])) else np.nan
+            return vals
+
+        sigma2, tau2, rho = _chkvccon("sigma2", sigma2), _chkvccon("tau2", tau2), _chkvccon("rho", rho)
+        gamma2, phi = _chkvccon("gamma2", gamma2), _chkvccon("phi", phi)
+    for _nm, _v in (("sigma2", sigma2), ("tau2", tau2)):   # R: the value is used in arithmetic
+        if _v is not None and (isinstance(_v, (str, dict)) or np.asarray(_v).dtype.kind in "OUS"
+                           or (isinstance(_v, (list, tuple)) and any(isinstance(t, (list, tuple, dict)) for t in _v))):
+            raise TypeError("non-numeric argument to binary operator")
     # R: Rscale (character, logical or integer)
     if isinstance(Rscale, str):
         cands = [c for c in ("none", "cor", "cor0", "cov0") if c == Rscale] or \
             [c for c in ("none", "cor", "cor0", "cov0") if c.startswith(Rscale)]
         if len(cands) != 1:
-            raise ValueError("'arg' should be one of 'none', 'cor', 'cor0', 'cov0'")
+            raise ValueError("'arg' should be one of “none”, “cor”, “cor0”, “cov0”")
         Rscale = cands[0]
     elif isinstance(Rscale, (bool, np.bool_)):
         Rscale = "cor" if Rscale else "none"
+    elif np.ndim(Rscale) != 0 and len(Rscale) > 1:
+        raise ValueError("the condition has length > 1")
+    elif np.ndim(Rscale) == 0 and np.isnan(float(Rscale)):
+        Rscale = "none"   # R: NA falls through every branch and is unused without an R matrix
     else:
         Rscale = int(round(float(Rscale)))
         if Rscale > 3 or Rscale < 0:
@@ -394,7 +576,12 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                 if len(m_) != 1:
                     raise ValueError("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan', or 'gcd'.")
                 distspec[j] = m_[0]
-    control = dict(control or {})
+    control = dict(control) if isinstance(control, dict) else {}   # R ignores what is not a named list
+    if control.get("hessian") is True:
+        raise ValueError("$ operator is invalid for atomic vectors")
+    if isinstance(control.get("cholesky"), str):
+        raise ValueError("invalid 'x' type in 'x && y'")
+    _chk_test_type(test)
     test = test.lower()
     if ddd.get("tdist") is False:
         test = "z"
@@ -406,30 +593,59 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         test = "knha"
     if isinstance(dfs, str):
         if dfs not in ("residual", "contain"):
-            raise ValueError("Unknown option for 'dfs'.")
+            raise ValueError("'arg' should be one of “residual”, “contain”")
     if test == "z" and (not isinstance(dfs, str) or dfs == "contain"):
         test = "t"
 
     # control (R: defaults replaced by user values via pmatch(); everything else is optimiser control)
-    con = dict(_CON_DEFAULTS)
-    for key, val in control.items():
-        if key in con:
-            con[key] = val
-    optcontrol = {kk: vv for kk, vv in control.items() if kk not in _CON_DEFAULTS}
+    con, optcontrol = _match_control(control, _CON_DEFAULTS)
     _optimizers = ("optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "hjk", "nmk", "mads", "ucminf", "lbfgsb3c",
                    "subplex", "BBoptim", "optimParallel", "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent", "Rcgmin", "Rvmmin")
     _o = [x for x in _optimizers if x == con["optimizer"]] or [x for x in _optimizers if x.startswith(str(con["optimizer"]))]
     if len(_o) != 1:
-        raise ValueError("'arg' should be one of %s" % ", ".join("'%s'" % x for x in _optimizers))
+        raise ValueError("'arg' should be one of %s" % ", ".join("“%s”" % x for x in _optimizers))
     con["optimizer"] = _o[0]
+    if con["optmethod"] is None:
+        con["optmethod"] = "Nelder-Mead"  # R: match.arg(NULL, c("Nelder-Mead", "BFGS", ...)) is the first choice
+    _r_optim = (con["optimizer"] in ("Nelder-Mead", "BFGS")
+                or (con["optimizer"] == "optim" and any(x.startswith(str(con["optmethod"])) for x in ("Nelder-Mead", "BFGS"))))
+    if optcontrol and con["optimizer"] != "nlminb" and not _r_optim:
+        # R hands these to the optimizer.  nlminb() and optim() with method "BFGS" or "Nelder-Mead" honour them here as
+        # in R (rel.tol, iter.max, eval.max, x.tol; maxit, reltol, abstol, ndeps); the other optimizers are stand-ins
+        # for R's, so they cannot be honoured
+        _mfwarn("Control argument%s (%s) not used: the optimizer here is a stand-in for R's '%s', so %s ignored." % (
+            "s" if len(optcontrol) > 1 else "", ", ".join("'%s'" % n for n in optcontrol), con["optimizer"],
+            "they are" if len(optcontrol) > 1 else "it is"))
     _om = [x for x in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent") if x.startswith(str(con["optmethod"]))]
     if len(_om) != 1:
-        raise ValueError("'arg' should be one of 'Nelder-Mead', 'BFGS', 'CG', 'L-BFGS-B', 'SANN', 'Brent'")
+        raise ValueError("'arg' should be one of “Nelder-Mead”, “BFGS”, “CG”, “L-BFGS-B”, “SANN”, “Brent”")
     con["optmethod"] = _om[0]
+    # R: match.arg() on 'hesspack' always; the package must be installed when the Hessian is needed
+    _hp = [x for x in ("numDeriv", "pracma", "calculus") if x == con["hesspack"]] or \
+        [x for x in ("numDeriv", "pracma", "calculus") if isinstance(con["hesspack"], str) and con["hesspack"]
+         and x.startswith(con["hesspack"])]
+    if len(_hp) != 1:
+        raise ValueError("'arg' should be one of “numDeriv”, “pracma”, “calculus”")
+    con["hesspack"] = _hp[0]
+    # R: ncpus > 1 switches to optimParallel(); a given cluster must be a SOCKcluster (there is none in this port)
+    if con["optimizer"] == "optimParallel" or (isinstance(con["ncpus"], (int, float)) and con["ncpus"] > 1):
+        if con["cl"] is None:
+            if int(con["ncpus"]) < 1:
+                raise ValueError("Control argument 'ncpus' must be >= 1.")
+        else:
+            raise ValueError("Specified cluster is not of class 'SOCKcluster'.")
 
     # ---- yi / V / W / mods ------------------------------------------------
     formula_yi = None
     formula_mods = None
+    measure = "GEN"
+    ni = None
+    slab_src = None   # R: attr(yi, "slab"), the study labels given to escalc()
+    if isinstance(yi, str) and "~" not in yi and hasattr(data, "yi_name") and yi == data.yi_name:
+        # R: the yi column of an escalc data frame carries the 'measure' and 'ni' attributes
+        measure = data.measure or "GEN"
+        ni = data.ni
+        slab_src = getattr(data, "slab", None)
     if isinstance(yi, str) and "~" in yi:
         formula_yi = yi
         lhs, rhs = yi.split("~", 1)
@@ -437,26 +653,54 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         mods = "~" + rhs
         intercept = False
     elif isinstance(yi, str):
-        yi = _getdata(yi, data)
-    if hasattr(yi, "yi") and not isinstance(yi, np.ndarray):  # Escalc-like
+        if ni is None:      # R: attr(yi, "ni") of a column of a bundled escalc data set (pandas)
+            ni = pandas_ni(data, yi)
+        if not hasattr(data, "yi_name"):
+            measure = pandas_measure(data, yi) or measure
+        yi = _getdata(yi, data, "yi")
+    if hasattr(yi, "yi") and not isinstance(yi, np.ndarray) and not hasattr(yi, "iloc"):  # Escalc-like
+        measure = getattr(yi, "measure", None) or "GEN"
+        ni = getattr(yi, "ni", None)
+        slab_src = getattr(yi, "slab", None)
         yi = yi.yi
-    yi = np.asarray(yi, dtype=float).ravel()
+    if hasattr(yi, "columns") and hasattr(yi, "iloc"):   # R: a data frame passed to 'yi'
+        if yi.shape[1] == 1:
+            yi = yi.iloc[:, 0]
+        else:
+            raise ValueError("The object/variable specified for the 'yi' argument is a data frame with multiple columns.")
+    yi = np.asarray(yi)
+    if yi.ndim == 2:
+        if yi.shape[0] == 1 or yi.shape[1] == 1:
+            yi = yi.ravel()
+        else:
+            raise ValueError("The object/variable specified for the 'yi' argument is a matrix with multiple rows/columns.")
+    if yi.ndim > 2:
+        raise ValueError("The object/variable specified for the 'yi' argument is an array.")
+    if yi.dtype.kind not in "fiub":
+        raise ValueError("The object/variable specified for the 'yi' argument is not numeric.")
+    yi = yi.astype(float).ravel()
     k = len(yi)
     k_all = k
+    if ni is not None:
+        ni = np.atleast_1d(np.asarray(ni, dtype=float))
+        if len(ni) != k:
+            ni = None
     if V is None:
         raise ValueError("Must specify the 'V' argument.")
     if isinstance(V, str):
-        V = _getdata(V, data)
+        V = _getdata(V, data, "V")
     if isinstance(V, (list, tuple)) and len(V) and all(isinstance(m, np.ndarray) and m.ndim == 2 for m in V):
         if any(m.shape[0] != m.shape[1] for m in V):
             raise ValueError("All list elements in 'V' must be square matrices.")
         V = _bldiag(V)
+    if np.asarray(V).dtype.kind in "OUS":
+        raise ValueError("The object/variable specified for the 'V' argument is not numeric.")
     V = np.asarray(V, dtype=float)
     V0 = bool(V.ndim <= 1 and np.all(V == 0))
     if V.ndim == 0 or V.ndim == 1 or V.shape[0] == 1 or V.shape[1] == 1:
         vv = V.ravel()
-        if len(vv) == 1:
-            vv = np.repeat(vv, k)
+        if len(vv) != k and len(vv) > 0:
+            vv = np.resize(vv, k)   # R: diag(as.vector(V), nrow = k, ncol = k) recycles (or truncates) the vector
         V = np.diag(vv)
     if V.shape[0] != V.shape[1]:
         raise ValueError("'V' must be a square matrix.")
@@ -467,7 +711,9 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     A = None
     if W is not None:
         if isinstance(W, str):
-            W = _getdata(W, data)
+            W = _getdata(W, data, "W")
+        if np.asarray(W).dtype.kind in "OUS":
+            raise ValueError("The object/variable specified for the 'W' argument is not numeric.")
         W = np.asarray(W, dtype=float)
         if W.ndim <= 1 or W.shape[0] == 1 or W.shape[1] == 1:
             ww = W.ravel()
@@ -476,11 +722,12 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             A = np.diag(ww)
         else:
             A = W
-        if A.shape != (k, k):
-            raise ValueError("Length of 'yi' (%d) and length/dimensions of 'W' (%d) are not the same." % (k, A.shape[0]))
+        if A.shape[0] != A.shape[1]:
+            raise ValueError("'W' must be a square matrix.")
         if not np.allclose(A, A.T, equal_nan=True):
             raise ValueError("'W' must be a symmetric matrix.")
-    ni = None
+        if A.shape[0] != k:
+            raise ValueError("Length of 'yi' (%d) and length/dimensions of 'W' (%d) are not the same." % (k, A.shape[0]))
 
     # ---- model matrix -----------------------------------------------------
     if mods is not None and not isinstance(mods, str) and isinstance(mods, (list, tuple)) and len(mods) and \
@@ -512,16 +759,14 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         warnings.warn("Model does not contain an '~ inner | outer' term, so 'struct' argument is disregaded.")
     if method in ("FE", "EE", "CE") and random is not None:
         warnings.warn("The 'random' argument is disregaded when method=\"%s\"." % method)
-    ids = np.arange(k)
+    ids = np.arange(1, k + 1)   # R: ids <- seq_len(k) (1-based, before subsetting)
     subset_idx = None
+    subset_m = None
     if subset is not None:
-        sb = np.asarray(subset)
-        if sb.dtype == bool:
-            if len(sb) != k:
-                raise ValueError("Length of the 'subset' argument does not match the size of the data.")
-            subset_idx = np.where(sb)[0]
-        else:
-            subset_idx = sb.astype(int)
+        if isinstance(subset, str):
+            subset = _col(data, subset)
+        subset_m = _chksubset(subset, k, "subset", stoponk0=True)
+        subset_idx = np.where(subset_m)[0]
         yi = yi[subset_idx]
         V = V[np.ix_(subset_idx, subset_idx)]
         if A is not None:
@@ -529,16 +774,24 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         if X0 is not None:
             X0 = X0[subset_idx]
         ids = ids[subset_idx]
+        ni = _getsubset(ni, subset_idx)
         k = len(yi)
     # slab
+    if slab is None and slab_src is not None and len(slab_src) == k_all:   # R: another length is not trusted
+        slab = slab_src
+    slab_null = slab is None
     if slab is None:
-        slab_arr = np.arange(1, k + 1)
+        slab_arr = ids.copy()   # R: slab <- ids before subsetting, so the labels keep the original numbers
     else:
-        slab_arr = np.asarray(slab)
+        if isinstance(slab, str):
+            slab = _getdata(slab, data, "slab")
+        if slab_has_na(slab):
+            raise ValueError("NAs in study labels.")
+        slab_arr = np.atleast_1d(np.asarray(slab))
         if subset_idx is not None and len(slab_arr) == k_all:
             slab_arr = slab_arr[subset_idx]
         if len(slab_arr) != k:
-            raise ValueError("Length of the 'slab' argument does not correspond to the size of the dataset.")
+            raise ValueError("Length of the 'slab' argument (%d) does not correspond to the size of the dataset (%d)." % (len(slab_arr), k))
 
     # S terms: codes after subsetting
     s_codes, s_names, s_na, s_labels = [], [], [], []
@@ -611,9 +864,9 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         term = g_terms[idx]
         st = structs[idx]
         info = _process_term(idx, term, st, None, None, subset_idx, k, isG, "tau2" if isG else "gamma2")
-        ocodes, olabs = _factor(info["outer_raw"])
+        ocodes, olabs = _factor(info["outer_raw"], info.get("outer_levels"))
         if info["kind"] == "factor":
-            icodes, ilabs = _factor(info["inner_raw"])
+            icodes, ilabs = _factor(info["inner_raw"], info.get("inner_levels"))
             info.update(inner_codes=icodes, inner_levels_f=ilabs)
         else:
             # SP*/GEN/GDIAG: the 'levels' of the inner term are the distinct rows of the inner variables
@@ -627,6 +880,14 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         a, b = _counts(st, len(ilabs), len(info["inner_cols"]))
         info["vs"], info["rs"] = a, b
         v_arg, r_arg = (tau2, rho) if isG else (gamma2, phi)
+        if isinstance(r_arg, str):   # R: strings are compared as text (range message) or fail in arithmetic
+            try:
+                float(r_arg)
+            except ValueError:
+                raise ValueError("Specified value(s) of %s must be in %s." % ("rho" if isG else "phi", "[0,1]" if st == "CAR" else "[-1,1]"))
+            raise TypeError("non-numeric argument to binary operator")
+        if isinstance(r_arg, (list, tuple)) and any(isinstance(t, (list, tuple, dict)) for t in r_arg):
+            raise TypeError("non-numeric argument to binary operator")
         v_arg = np.full(a, np.nan) if v_arg is None else _expand1(v_arg, a)
         r_arg = np.full(b, np.nan) if r_arg is None else _expand1(r_arg, b)
         nm_v, nm_r = ("tau2", "rho") if isG else ("gamma2", "phi")
@@ -667,8 +928,12 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         has_na |= np.isnan(A).any(axis=1)
     not_na = ~has_na
     yi_f, V_f, X0_f, A_f = yi, V, X0, A
+    ni_f = ni
     k_f = k
     if has_na.any():
+        if na_action == "na.fail":
+            raise ValueError("Missing values in data.")
+        ni = None if ni is None else ni[not_na]
         yi = yi[not_na]
         V = V[np.ix_(not_na, not_na)]
         if A is not None:
@@ -703,12 +968,17 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if X0 is None and not intercept:
         warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.")
         intercept = True
+    if X0 is not None and X0.shape[1] == 0:
+        warnings.warn("Cannot fit model with an empty model matrix. Coerced an intercept into the model.")
+        intercept = True
     if intercept:
         X = np.column_stack([np.ones(k)] + ([X0] if X0 is not None else []))
         X_f = np.column_stack([np.ones(k_f)] + ([X0_f] if X0_f is not None else []))
         xnames = ["intrcpt"] + (list(mods_names) if mods_names else [])
     else:
         X, X_f, xnames = X0, X0_f, list(mods_names)
+    if np.any(np.isinf(yi)):   # R: the lm() call used to check for redundant predictors stops
+        raise ValueError("Error in check for redundant predictors.")
     coef_na = _lm_coef_na(X)
     if coef_na.any():
         warnings.warn("Redundant predictors dropped from the model.")
@@ -875,7 +1145,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             ii = dict(info)
             ii["inner_cols"] = keep_cols
             Dmat = _dist_matrix(distspec[0 if isG else 1], ii, keep_cols, info["names"])
-            rho_init = float(np.quantile(Dmat[np.tril_indices(Dmat.shape[0], -1)], 0.25))
+            rho_init = _q7(Dmat[np.tril_indices(Dmat.shape[0], -1)], 0.25)   # R: quantile(Dmat[lower.tri(Dmat)], probs=.25)
         info.update(Z1=Z1, Z2=Z2, g_levels_r=g_levels_r, g_levels_k=g_levels_k, g_levels_comb_k=g_levels_comb_k,
                     v_fix=v_arg, r_fix=r_arg, nlev=(nl_inner, nl_outer), icodes=icodes, ocodes=ocodes,
                     Dmat=Dmat, rho_init=rho_init)
@@ -922,6 +1192,30 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             return np.full(n, default)
         v = _expand1(v, n)
         return v
+
+    # R: no missing values in user-supplied starting values, and (for a term that is in the model) as many values
+    # as there are components
+    for nm_, n_, on_, what_ in (("sigma2.init", sigma2s, withS, "variance components"),
+                                ("tau2.init", tau2s, withG, "variance components"), ("rho.init", rhos, withG, "correlations"),
+                                ("gamma2.init", gamma2s, withH, "variance components"), ("phi.init", phis, withH, "correlations")):
+        if con[nm_] is None:
+            continue
+        v_ = np.atleast_1d(np.asarray(con[nm_], dtype=float))
+        if np.any(np.isnan(v_)):
+            raise ValueError("No missing values allowed in '%s'." % nm_)
+        if on_ and len(v_) not in (1, n_):
+            st_ = structs[0] if nm_ == "rho.init" else structs[1]
+            ch_ = con["cholesky"]
+            ch_ = True if ch_ is None else bool(np.atleast_1d(ch_)[0 if nm_ == "rho.init" else -1])
+            if nm_ in ("rho.init", "phi.init") and st_ in ("UN", "GEN") and ch_:
+                # R: with the Cholesky parametrisation the starting correlations are written into the lower triangle
+                # of a matrix first (R[lower.tri(R)] <- cors), which recycles or truncates them without an error
+                con[nm_] = np.resize(v_, n_)
+                continue
+            raise ValueError("Length of the '%s' argument (%d) does not match the actual number of %s (%d)."
+                             % (nm_, len(v_), what_, n_))
+        if not on_:
+            con[nm_] = None
 
     sigma2_init = _init(con["sigma2.init"], sigma2s, total / denom)
     tau2_init = _init(con["tau2.init"], tau2s, total / denom)
@@ -995,35 +1289,91 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     reml = method == "REML"
     lik = _mo.MVLik(Y, V, X, D_S if withS else None, sigma2_arg, Gterm, Hterm, reml, REMLf=con["REMLf"])
 
+    # R: beta (fixed coefficients), optbeta, vccon
+    if ddd.get("beta") is None:
+        beta_arg = np.full(p, np.nan)
+    else:
+        beta_arg = np.atleast_1d(np.asarray(ddd["beta"], dtype=float))
+        if len(beta_arg) != p:
+            raise ValueError("Length of the 'beta' argument (%d) does not match the actual number of fixed effects (%d)."
+                             % (len(beta_arg), p))
+        lik.beta_arg = beta_arg
+    beta_est = np.isnan(beta_arg)
+    optbeta = ddd.get("optbeta") is True
+    if optbeta and A is not None:
+        raise ValueError("Cannot use custom weights when 'optbeta=TRUE'.")
+    if lambda1 > 0 or lambda2 > 0:
+        optbeta = True
+    lik.optbeta, lik.lambda1, lik.lambda2, lik.intercept = optbeta, lambda1, lambda2, bool(intercept)
+    if vccon is not None:
+        # a constraint vector must have one id per component (R recycles a shorter one without a check)
+        for nm_, n_ in (("sigma2", sigma2s if withS else None), ("tau2", tau2s if withG else None),
+                        ("rho", rhos if withG else None), ("gamma2", gamma2s if withH else None),
+                        ("phi", phis if withH else None)):
+            if vccon.get(nm_) is not None and n_ is not None and len(vccon[nm_]) != n_:
+                raise ValueError("Length of 'vccon$%s' (%d) does not match the length of %s (%d)."
+                                 % (nm_, len(vccon[nm_]), nm_, n_))
+        lik.vccon = vccon
+    if con["nearpd"]:  # R: Matrix::nearPD() on the UN / GEN matrices and on the marginal var-cov matrix
+        lik.nearpd = True
+        for T_ in (Gterm, Hterm):
+            if T_ is not None:
+                T_.nearpd = True
+    if (optbeta or vccon is not None or con["nearpd"]) and con["optimizer"] != "nlminb" and not (
+            _r_optim and not optbeta):
+        raise NotImplementedInPort("Arguments 'optbeta', 'lambda1', 'lambda2' and 'vccon' and control 'nearpd' are "
+                                   "implemented for the default optimizer (nlminb) only.")
+
     # ---- fit ------------------------------------------------------------
     opt_info = dict(converged=True, gnorm=0.0, nfree=0)
-    if method not in ("FE", "EE", "CE") and (withS or withG or withH):
+    beta_opt = optfun = optx = None
+    if optbeta:
+        # R: nlminb() over c(beta, variance parameters), also for a model without random effects
+        beta_opt, par, optfun, optx = lik.optimise_optbeta(par0, optcontrol=optcontrol)
+        opt_info = dict(converged=True, gnorm=np.nan, nfree=int(lik.free.sum()) + p, optimizer="nlminb", engine="nlminb")
+    elif method not in ("FE", "EE", "CE") and (withS or withG or withH):
         if lik.free.any():
-            starts = []
-            plateau_pos = []
-            for T_, sl_ in ((Gterm, lik.g_r_sl), (Hterm, lik.h_r_sl)):
-                if T_ is not None and T_.struct in _mo._SP and np.isnan(T_.r_arg[0]) and con["rho.init"] is None and con["phi.init"] is None:
-                    plateau_pos += list(np.arange(len(par0))[sl_])
-                    for fac in (0.1, 0.3, 3.0):
-                        pp = par0.copy()
-                        pp[sl_] = pp[sl_] + np.log(fac)
-                        starts.append(pp)
-            par, opt_info = lik.optimise(par0, optimizer=con["optimizer"], optmethod=con["optmethod"], optcontrol=optcontrol,
-                                         extra_starts=starts, plateau_pos=(np.array(plateau_pos, dtype=int) if plateau_pos else None))
-            if not opt_info["converged"] and con["optimizer"] == "nlminb":
-                # R: stopifnot(opt.res$convergence == 0): the optimum sits on a kink (no vanishing gradient), nlminb stops
-                raise ValueError("Optimizer (nlminb) did not achieve convergence (max |gradient| = %.2e)." % opt_info["gnorm"])
-            if not opt_info["converged"]:
-                warnings.warn("Optimizer (BFGS+Newton) did not reach a stationary point (max |gradient| = %.2e)." % opt_info["gnorm"])
+            # nlminb: R's optimizer, R's convergence check and R's error message (raised inside optimise)
+            par, opt_info = lik.optimise(par0, optimizer=con["optimizer"], optmethod=con["optmethod"], optcontrol=optcontrol)
         else:
             par = par0  # all fixed: nothing to optimise
         if p == k:
             pass  # saturated model: R fixes unestimated components to 0; not needed in the dense path
     else:
         par = par0
-    fitres = lik.fit(par, A=A)
+    fitres = lik.fit(par, A=A, beta_par=beta_opt)
     beta = fitres["beta"]
     vb = fitres["vb"]
+    if optbeta:
+        # R: the variances of the coefficients come from the numerical Hessian of the objective at the optimum,
+        # over R's whole parameter vector; rows that are (almost) zero belong to fixed elements and are dropped
+        vb = np.full((p, p), np.nan)
+        try:
+            with np.errstate(all="ignore"):
+                Hb = _numderiv.hessian_by_pack(optfun, optx, con["hesspack"], con.get("hessianCtrl"), allow_calculus=True)
+            if not np.all(np.isfinite(Hb)):
+                raise ArithmeticError
+        except Exception:  # noqa: BLE001
+            warnings.warn("Error when trying to compute the Hessian.")
+            Hb = None
+        if Hb is not None:
+            hest_b = ~np.all(np.abs(Hb) <= con["hesstol"], axis=1)
+            if hest_b.any():
+                try:
+                    Hsub = Hb[np.ix_(hest_b, hest_b)]
+                    Lh = np.linalg.cholesky(Hsub)
+                    Lhi = np.linalg.inv(Lh)
+                    vvc_b = Lhi.T @ Lhi
+                    if not np.all(np.isfinite(vvc_b)):
+                        raise np.linalg.LinAlgError
+                    nb = int(hest_b[:p].sum())
+                    vb[np.ix_(hest_b[:p], hest_b[:p])] = vvc_b[:nb, :nb]
+                except np.linalg.LinAlgError:
+                    warnings.warn("Error when trying to invert the Hessian.")
+    else:
+        vb = np.array(vb, dtype=float)
+        vb[~beta_est, :] = np.nan
+        vb[:, ~beta_est] = np.nan
     parts = fitres["parts"]
     M = fitres["M"]
     llvals = fitres["llvals"]
@@ -1045,7 +1395,11 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         ddf = np.full(p, np.nan)
     s2w = 1.0
     if test in ("knha", "adhoc"):
-        warnings.warn("Use of the Knapp and Hartung method for 'rma.mv()' models is experimental.")
+        global _KNHA_MV_WARN
+        if _KNHA_MV_WARN:   # R: .metafor$knha.rma.mv.warn, issued once per session
+            warnings.warn("Use of the Knapp and Hartung method for 'rma.mv()' models is experimental.\nNote: This warning "
+                          "is only issued once per session (ignore at your peril).")
+            _KNHA_MV_WARN = False
         rr = Y - X @ beta
         RSS = float(rr @ np.linalg.inv(M) @ rr)
         s2w = 0.0 if RSS <= _EPS else RSS / (k - p)
@@ -1088,7 +1442,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     hessian_, vvc = None, None
     if cvvc is True:
         cvvc = "varcor"
-    if (method not in ("FE", "EE", "CE") and random is not None and isinstance(cvvc, str)
+    if (not optbeta and method not in ("FE", "EE", "CE") and random is not None and isinstance(cvvc, str)
             and cvvc in ("varcor", "varcov", "transf")):
         sigma2_fx = (~np.isnan(sigma2_arg)) if withS else np.zeros(0, dtype=bool)
         any_fix = bool(sigma2_fx.any()) or any(bool((~np.isnan(T["v_fix"])).any() or (~np.isnan(T["r_fix"])).any())
@@ -1118,7 +1472,9 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             vtr, vcc = cvvc == "transf", cvvc == "varcov"
             try:
                 with np.errstate(all="ignore"):
-                    Hs = numderiv_hessian(lambda x_: lik.negll(x_, vctransf=vtr, vccov=vcc, chol=cholh), xh, r=8)
+                    # R: numDeriv::hessian(func=.ll.rma.mv, x=..., method.args=con$hessianCtrl, ...), r = 8 by default
+                    Hs = _numderiv.hessian_by_pack(lambda x_: lik.negll(x_, vctransf=vtr, vccov=vcc, chol=cholh), xh,
+                                                   con["hesspack"], con.get("hessianCtrl"), allow_calculus=True)
             except Exception:
                 Hs = None
             if Hs is None or not np.all(np.isfinite(Hs)):
@@ -1153,14 +1509,22 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                     vvc = np.nan
 
     # ---- fit statistics ---------------------------------------------------
-    p_est = p
+    p_est = int(beta_est.sum())  # R: p <- sum(beta.est)
     sigma2_fix = (~np.isnan(sigma2_arg)) if withS else np.zeros(0, dtype=bool)
     tau2_fix = (~np.isnan(G_info["v_fix"])) if withG else np.zeros(0, dtype=bool)
     rho_fix = (~np.isnan(G_info["r_fix"])) if withG else np.zeros(0, dtype=bool)
     gamma2_fix = (~np.isnan(H_info["v_fix"])) if withH else np.zeros(0, dtype=bool)
     phi_fix = (~np.isnan(H_info["r_fix"])) if withH else np.zeros(0, dtype=bool)
-    parms = p_est + int((~sigma2_fix).sum()) + int((~tau2_fix).sum()) + int((~rho_fix).sum()) + \
-        int((~gamma2_fix).sum()) + int((~phi_fix).sum())
+    parms = p_est
+    for nm_, fx_ in (("sigma2", sigma2_fix), ("tau2", tau2_fix), ("rho", rho_fix), ("gamma2", gamma2_fix), ("phi", phi_fix)):
+        if vccon is not None and vccon.get(nm_) is not None and len(fx_):
+            # one parameter per id that has an estimated component.  R: length(unique(vccon$x)) - sum(x.fix), the
+            # same number unless components are fixed (then R's count can drop below the number of coefficients)
+            parms += len(np.unique(vccon[nm_][~fx_]))
+        else:
+            # R counts nothing for a component that has no entry in 'vccon' once 'vccon' is given, which leaves
+            # estimated components out of the count; they are counted here (see the notes on R)
+            parms += int((~fx_).sum())
     ll_ML, ll_REML = llvals
     dev_ML = -2 * (ll_ML - ll_QE) if allvipos else -2 * ll_ML
     AIC_ML = -2 * ll_ML + 2 * parms
@@ -1168,8 +1532,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     AICc_ML = -2 * ll_ML + 2 * parms * max(k, parms + 2) / (max(k, parms + 2) - parms - 1)
     dev_REML = -2 * ll_REML
     AIC_REML = -2 * ll_REML + 2 * parms
-    BIC_REML = -2 * ll_REML + parms * math.log(k - p)
-    AICc_REML = -2 * ll_REML + 2 * parms * max(k - p, parms + 2) / (max(k - p, parms + 2) - parms - 1)
+    BIC_REML = -2 * ll_REML + parms * math.log(k - p_est)
+    AICc_REML = -2 * ll_REML + 2 * parms * max(k - p_est, parms + 2) / (max(k - p_est, parms + 2) - parms - 1)
     fit_stats = FitStats(ML=dict(ll=ll_ML, dev=dev_ML, AIC=AIC_ML, BIC=BIC_ML, AICc=AICc_ML),
                          REML=dict(ll=ll_REML, dev=dev_REML, AIC=AIC_REML, BIC=BIC_REML, AICc=AICc_REML))
 
@@ -1183,13 +1547,15 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.int_only, res.int_incl, res.intercept, res.allvipos, res.coef_na = int_only, int_incl, intercept, allvipos, coef_na
     res.yi, res.vi, res.V, res.W, res.X = yi, vi, V, A, X
     res.yi_f, res.V_f, res.X_f, res.W_f, res.ni = yi_f, V_f, X_f, A_f, ni
-    res.vi_f, res.ni_f, res.digits = np.diag(V_f).copy(), ni, _get_digits(digits)   # R: vi.f, ni.f, digits (.set.digits: full named vector)
+    res.vi_f, res.ni_f, res.digits = np.diag(V_f).copy(), ni_f, _get_digits(digits)   # R: vi.f, ni.f, digits (.set.digits: full named vector)
     res.s_levels = s_levels if withS else None                           # R: s.levels (levels present after NA removal)
     res.s_levels_f = s_levels_f if withS else None                      # R: s.levels.f (levels before NA removal)
     res.slab_null = slab is None                                         # R: slab.null
     res.M, res.G, res.H = M, G_mat, H_mat
-    res.ids, res.not_na, res.subset, res.slab = ids, not_na, subset_idx, slab_arr
-    res.measure, res.method, res.weighted, res.optbeta = "GEN", method, True, False
+    res.ids, res.not_na, res.subset, res.slab, res.slab_null = ids, not_na, subset_m, slab_arr, slab_null
+    res.measure, res.method, res.weighted, res.optbeta = measure, method, True, optbeta
+    res.vccon, res.beta_fix, res.lambda1, res.lambda2 = vccon, ~beta_est, lambda1, lambda2
+    res.na_action = na_action
     res.opt_res = dict(par=par, **opt_info)
     res.test, res.dfs, res.ddf, res.s2w, res.btt, res.m = test, dfs, ddf, s2w, btt_, m
     res.level, res.control, res.verbose = lvl, control, verbose
@@ -1199,6 +1565,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.withS, res.withG, res.withH, res.withR = withS, withG, withH, withR
     res.hessian, res.vvc, res.cvvc = hessian_, vvc, cvvc
     res.Rfix, res.R, res.Rscale = Rfix, ([None if rr is None else rr[0] for rr in R_in] if withR else None), Rscale
+    res.R_names = [None if rr is None else rr[1] for rr in R_in] if withR else None   # row/column names of res.R
     res.sigma2s, res.tau2s, res.rhos, res.gamma2s, res.phis = sigma2s, tau2s, rhos, gamma2s, phis
     res.s_names = s_names if withS else None
     res.g_names = G_info["names"] if withG else None
@@ -1227,6 +1594,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.Z_H1, res.Z_H2 = (H_info["Z1"], H_info["Z2"]) if withH else (None, None)
     res.formula_yi, res.formula_mods = formula_yi, formula_mods
     res.xnames = xnames
+    res.beta_names = xnames   # alias, the name rma uses
     res.data = data
     res.dist = ddd.get("dist")
     res.sparse = bool(sparse)
@@ -1301,15 +1669,20 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
         predtype = "tdf"
     if predtype not in ("default", "simple", "riley", "t", "tdf"):
         raise ValueError("Unknown option specified for the 'predtype' argument.")
-    if x.withG and any(s in ("GEN", "GDIAG") for s in x.struct):
-        raise NotImplementedInPort("predict() for struct GEN/GDIAG is not ported.")
+    # R: for struct "GEN" / "GDIAG" the predicted values are obtained as for a model without an inner factor (the
+    # intercept, or one value per study), and no prediction interval is returned
+    gen = any(s in ("GEN", "GDIAG") for s in x.struct)
+    if gen:
+        tau2_levels = gamma2_levels = None
 
     def _levels_arr(v):
         return None if v is None else (list(v) if not np.isscalar(v) else [v])
 
     tau2_levels, gamma2_levels = _levels_arr(tau2_levels), _levels_arr(gamma2_levels)
     rnames = None
-    if newmods is None:
+    if newmods is None and gen:
+        k_new, X_new = (1, np.ones((1, 1))) if x.int_only else (x.k_f, x.X_f)
+    elif newmods is None:
         if x.int_only:
             if not x.withG:
                 k_new, X_new = 1, np.ones((1, 1))
@@ -1342,7 +1715,11 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
             if x.withH:
                 gamma2_levels = [x.h_levels_f[0][c] for c in x.mf_h_f["inner"]]
     else:
-        nm = np.asarray(newmods, dtype=float)
+        from .uni_methods import _resolve_named   # names matched to the model terms as in R
+        nm = _resolve_named(newmods, x.p, x.int_incl, x.xnames, "newmods")
+        if np.asarray(nm).dtype.kind in "OUS":
+            raise ValueError("Argument 'newmods' should only contain numeric variables.")
+        nm = np.asarray(nm, dtype=float)
         singlemod = (nm.ndim <= 1 or nm.shape[1] == 1) and ((not x.int_incl and x.p == 1) or (x.int_incl and x.p == 2))
         if singlemod:
             nm = nm.ravel()
@@ -1378,9 +1755,9 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
             return levels
         return [1] * k_new
 
-    if x.withG:
+    if x.withG and not gen:
         tau2_levels = _fix_levels(tau2_levels, x.tau2s, x.g_levels_f[0], x.g_nlevels_f[0], "tau2.levels")
-    if x.withH:
+    if x.withH and not gen:
         gamma2_levels = _fix_levels(gamma2_levels, x.gamma2s, x.h_levels_f[0], x.h_nlevels_f[0], "gamma2.levels")
 
     # confidence intervals
@@ -1435,6 +1812,8 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if hetvar is not None:
         hv = _expand1(hetvar, k_new)
         pi_se = np.sqrt(vpred + hv + newvi_)
+    elif gen:
+        pi_se = None
     else:
         s2 = float(np.sum(x.sigma2)) if x.withS else 0.0
         if not x.withG:
@@ -1468,9 +1847,12 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if k_new == 1 and rnames is None:
         slab = [""]
     out = PredMv(pred=pred, se=se, ci_lb=ci_lb, ci_ub=ci_ub, pi_lb=pi_lb, pi_ub=pi_ub, cr_lb=pi_lb, cr_ub=pi_ub)
-    if x.withG and x.tau2s > 1:
+    if gen:
+        for key_ in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"):
+            del out[key_]
+    if x.withG and x.tau2s > 1 and not gen:
         out["tau2_level"] = tau2_levels
-    if x.withH and x.gamma2s > 1:
+    if x.withH and x.gamma2s > 1 and not gen:
         out["gamma2_level"] = gamma2_levels
     if addx:
         out["X"] = X_new

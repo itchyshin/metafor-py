@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Port of formatters.r from the R package 'metafor' (5.3-4, commit 0031b3e):
+# Translation of formatters.r from the R package 'metafor' (5.3-4, commit 0031b3e):
 # fmtp, fmtp2, fmtx and fmtt.  Original R code Copyright (C) Wolfgang Viechtbauer;
-# this Python port is distributed under the same licence (GPL-2.0-or-later).
+# this Python translation is distributed under the same licence (GPL-2.0-or-later).
 """Formatters: fmtp (p-values), fmtp2, fmtx (numbers), fmtt (test statistic strings)."""
 
 import math

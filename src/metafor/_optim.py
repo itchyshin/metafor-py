@@ -1,20 +1,24 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Numerical helpers for the port of rma.uni() (metafor 5.3-4, pinned commit 0031b3e).
-# `zeroin2`/`uniroot` are ported from R-core (src/library/stats/src/zeroin.c and
+# Numerical helpers for the translation of rma.uni() (metafor 5.3-4, pinned commit 0031b3e).
+# `zeroin2`/`uniroot` are translated from R-core (src/library/stats/src/zeroin.c and
 # R/nlm.R) because metafor uses uniroot() for the PM/PMM/GENQM estimators and for the
 # Q-profile CI; the iterates (not just the root) matter because uniroot() stops at the
-# default tolerance .Machine$double.eps^0.25.  `numderiv_hessian` is a port of
-# numDeriv::hessian(method="Richardson") (Paul Gilbert / Ravi Varadhan), used by
-# rma.uni(scale=) for the Hessian of the location-scale likelihood.  `minimize_newton`
-# replaces R's nlminb() (PORT library), which is NOT ported; see PROVENANCE.md.
-"""uniroot (Brent zeroin), numDeriv Richardson Hessian, tight BFGS+Newton minimiser."""
+# default tolerance .Machine$double.eps^0.25.  `numderiv_hessian` calls the translation of
+# numDeriv::hessian(method="Richardson") (Paul Gilbert and Ravi Varadhan) in _numderiv.py and is
+# kept under its old name for existing callers.  `nlminb` runs the
+# translation of R's nlminb() (PORT library, module _nlminb.py) the way metafor calls it.
+# `minimize_newton` (BFGS, then Newton steps) is kept only as the stand-in for the optimizers
+# that are not translated (optim and the others).  See PROVENANCE.md.
+"""uniroot (Brent zeroin), numDeriv Richardson Hessian, nlminb as metafor calls it, BFGS+Newton stand-in."""
 
 import math
 import sys
 import warnings
 
 import numpy as np
+
+from . import _numderiv
 
 _DBL_EPSILON = sys.float_info.epsilon
 _DBL_MAX = sys.float_info.max
@@ -82,7 +86,7 @@ def uniroot(f, interval=None, lower=None, upper=None, tol=_DBL_EPSILON ** 0.25,
     if not (lower < upper):  # R: stop("lower < upper  is not fulfilled")
         raise ValueError("lower < upper  is not fulfilled")
     if extend_int != "no":
-        raise NotImplementedError("uniroot(extendInt != 'no') is not ported.")
+        raise NotImplementedError("uniroot(extendInt != 'no') is not implemented.")
     if not (tol > 0):
         raise ValueError("'tol' must be strictly positive")  # R: stopifnot(tol > 0)
 
@@ -107,65 +111,60 @@ def uniroot(f, interval=None, lower=None, upper=None, tol=_DBL_EPSILON ** 0.25,
     root, it, prec = zeroin2(fcn, lower, upper, f_lower, f_upper, tol, int(maxiter))
     if it < 0:
         if check_conv:
-            raise ValueError("_NOT_ converged in %d iterations" % maxiter)
-        warnings.warn("_NOT_ converged in %d iterations" % maxiter)
+            raise ValueError(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")))
+        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")))
         it = maxiter
     return {"root": root, "f_root": float(f(root)), "iter": it, "estim_prec": prec}
 
 
 def numderiv_hessian(func, x, d=0.1, eps=1e-4, zero_tol=None, r=4, v=2):
-    """numDeriv::hessian(method="Richardson") (genD.default); metafor uses r=8."""
-    x = np.asarray(x, dtype=float)
-    if zero_tol is None:
-        zero_tol = math.sqrt(_DBL_EPSILON / 7e-7)
-    p = len(x)
-    f0 = float(func(x))
-    h0 = np.abs(d * x) + eps * (np.abs(x) < zero_tol)
-    Hdiag = np.zeros(p)
-    D1 = np.zeros(p)
-    for i in range(p):
-        h = h0.copy()
-        Da = np.zeros(r)
-        Ha = np.zeros(r)
-        e = np.zeros(p)
-        e[i] = 1.0
-        for k in range(r):
-            f1 = float(func(x + e * h))
-            f2 = float(func(x - e * h))
-            Da[k] = (f1 - f2) / (2 * h[i])
-            Ha[k] = (f1 - 2 * f0 + f2) / h[i] ** 2
-            h = h / v
-        for m in range(1, r):
-            for k in range(r - m):
-                Da[k] = (Da[k + 1] * (4 ** m) - Da[k]) / (4 ** m - 1)
-                Ha[k] = (Ha[k + 1] * (4 ** m) - Ha[k]) / (4 ** m - 1)
-        D1[i] = Da[0]
-        Hdiag[i] = Ha[0]
-    H = np.zeros((p, p))
-    for i in range(p):
-        H[i, i] = Hdiag[i]
-        for j in range(i):
-            h = h0.copy()
-            Da = np.zeros(r)
-            ei = np.zeros(p)
-            ei[i] = 1.0
-            ej = np.zeros(p)
-            ej[j] = 1.0
-            for k in range(r):
-                f1 = float(func(x + ei * h + ej * h))
-                f2 = float(func(x - ei * h - ej * h))
-                Da[k] = (f1 - 2 * f0 + f2 - Hdiag[i] * h[i] ** 2 - Hdiag[j] * h[j] ** 2) / (2 * h[i] * h[j])
-                h = h / v
-            for m in range(1, r):
-                for k in range(r - m):
-                    Da[k] = (Da[k + 1] * (4 ** m) - Da[k]) / (4 ** m - 1)
-            H[i, j] = H[j, i] = Da[0]
-    return H
+    """numDeriv::hessian(method="Richardson"); kept for callers of the old name (see _numderiv.hessian)."""
+    args = {"d": d, "eps": eps, "r": r, "v": v}
+    if zero_tol is not None:
+        args["zero.tol"] = zero_tol
+    return _numderiv.hessian(func, x, method_args=args)
+
+
+def nlminb(start, objective, control=None, fun="rma", check=True):
+    """R: opt.res <- try(suppressWarnings(nlminb(start, objective, control=optcontrol))) followed by .chkconv().
+
+    ``start`` is the complete parameter vector that R hands to nlminb() (fixed parameters included: R leaves
+    them in the vector and the objective ignores them), ``control`` the optimizer control list (R names,
+    for example ``rel.tol``, ``iter.max``, ``eval.max``, ``x.tol``; '_' may be written for '.').  The
+    optimizer is the translation of the PORT routine DRMNF in _nlminb.py: same iterates and same stopping
+    point as R.  The convergence code agrees with R's in ordinary fits; on a flat likelihood (a variance component
+    at zero, for example) it can differ, so R and this function can disagree about whether a fit stops with
+    singular (7) or false (8) convergence (see COMPATIBILITY.md).  Raises ValueError with R's messages when the optimizer fails
+    or stops with a convergence code other than 0 (``check=False`` returns such a result to the caller
+    instead, with nlminb's own return code in ``iv1``).  Returns R's value as a dict (par, objective,
+    convergence, iterations, evaluations, message)."""
+    from ._nlminb import nlminb as _port_nlminb
+
+    ctl = {str(k_).replace("_", "."): v_ for k_, v_ in dict(control or {}).items()}
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            res = _port_nlminb(np.asarray(start, dtype=float), objective, control=ctl or None)
+    except (ValueError, TypeError, ArithmeticError, np.linalg.LinAlgError):
+        raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(%s) for more details on "
+                         "the optimization routines." % fun) from None
+    if check and res["convergence"] != 0:
+        raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
+    return res
 
 
 def minimize_newton(fun, x0, jac, maxiter=200, gtol=1e-13):
     """Minimise a smooth function: BFGS (scipy) from x0, then Newton polishing with a
-    finite-difference Hessian of the analytic gradient.  Not R's nlminb()."""
+    finite-difference Hessian of the analytic gradient.  Not R's nlminb().
+
+    Floating-point warnings are silenced: a bounded objective returns inf outside its bounds, and the
+    overflow that this causes inside the line search is part of normal operation (R's optimizers do not
+    report it either).  Results are unchanged."""
+    with np.errstate(all="ignore"):
+        return _minimize_newton(fun, x0, jac, maxiter, gtol)
+
+
+def _minimize_newton(fun, x0, jac, maxiter, gtol):
     from scipy import optimize
 
     x0 = np.asarray(x0, dtype=float)

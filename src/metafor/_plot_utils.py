@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Helpers shared by forest() and funnel() in the Python port of 'metafor' 5.3-4
+# Helpers shared by forest() and funnel() in the Python version of 'metafor' 5.3-4
 # (pinned commit 0031b3e).  Original R code Copyright (C) Wolfgang Viechtbauer.
-# Same licence (GPL-2.0-or-later).  See PROVENANCE-S4S7.md.
+# Same licence (GPL-2.0-or-later).  See src/metafor/PROVENANCE-S4S7.md.
 """R's pretty(), the light-theme colour adjustment, number formatting and axis labels."""
 
 import math

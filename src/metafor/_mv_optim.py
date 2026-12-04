@@ -1,23 +1,25 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Likelihood machinery for the port of rma.mv() (metafor 5.3-4, pinned commit 0031b3e).
-# Ported from misc.func.hidden.rma.mv.r: .con.vcov.UN, .con.vcov.UN.chol, .con.E and
-# .ll.rma.mv (dense matrices only; vccon, optbeta, lambda penalties, the phylogenetic
-# structures and UNR are not ported; wave W5 added the SP* spatial structures, GEN/GDIAG,
-# the untransformed/Hessian mode of .con.E and the optimiser dispatch).  Original R code
-# Copyright (C) Wolfgang Viechtbauer; this port is distributed under the same licence
-# (GPL-2.0-or-later).  See PROVENANCE.md (section S3) and PROVENANCE-W5-mv.md.
+# Likelihood machinery for the translation of rma.mv() (metafor 5.3-4, pinned commit 0031b3e).
+# Translated from misc.func.hidden.rma.mv.r: .con.vcov.UN, .con.vcov.UN.chol, .con.E and
+# .ll.rma.mv (dense matrices only; the phylogenetic structures and UNR are not implemented; later
+# work added the SP* spatial structures, GEN/GDIAG, the untransformed/Hessian mode of .con.E, the
+# optimiser dispatch, and vccon, fixed beta, optbeta, the lambda penalties and nearPD).  Original R code
+# Copyright (C) Wolfgang Viechtbauer; this version is distributed under the same licence
+# (GPL-2.0-or-later).  See PROVENANCE.md (section S3) and PROVENANCE-rma-mv.md.
 #
-# R minimises -1 times the (restricted) log-likelihood with nlminb() (PORT library, not
-# ported) over transformed parameters (log variances, atanh correlations, Cholesky factors
-# for struct="UN").  The objective below is the same function of the same parameters; the
-# optimiser is different: BFGS with an analytic gradient followed by Newton polishing
-# (`_optim.minimize_newton`), run to a gradient of ~1e-12, i.e. to the exact optimum.
+# R minimises -1 times the (restricted) log-likelihood with nlminb() (PORT library) over
+# transformed parameters (log variances, atanh correlations, Cholesky factors for struct="UN").
+# The objective below is the same function of the same parameters, and the default optimiser is
+# the translation of nlminb() in _nlminb.py (same steps and same stopping point as R; the
+# analytic gradient below is used only by the other optimisers and for reporting).
 """-2 log-likelihood style objective, analytic gradient and optimiser for rma_mv()."""
+
+import warnings
 
 import numpy as np
 
-from ._optim import minimize_newton
+from ._optim import minimize_newton, nlminb
 
 _EPS = np.finfo(float).eps
 _SP = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH")
@@ -68,12 +70,74 @@ def _cov2cor(E):
     return E / np.outer(s, s)
 
 
+def near_pd(x, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit=100):
+    """R: as.matrix(Matrix::nearPD(x)$mat) with the defaults (corr=FALSE, keepDiag=FALSE, doDykstra=TRUE,
+    do2eigen=TRUE, conv.norm.type="I"): Higham's (2002) alternating projections with Dykstra's correction, then the
+    floor on the eigenvalues."""
+    x = np.asarray(x, dtype=float)
+    x = (x + x.T) / 2
+    n = x.shape[1]
+    D_S = np.zeros_like(x)
+    X = x.copy()
+    it, converged = 0, False
+
+    def nrm(a):
+        return np.max(np.sum(np.abs(a), axis=1))
+
+    while it < maxit and not converged:
+        Y = X
+        R = Y - D_S
+        d, Q = np.linalg.eigh(R)
+        d, Q = d[::-1], Q[:, ::-1]
+        pos = d > eig_tol * d[0]
+        if not pos.any():
+            raise ValueError("Matrix seems negative semi-definite")
+        Q = Q[:, pos]
+        X = (Q * d[pos]) @ Q.T
+        D_S = X - R
+        conv = nrm(Y - X) / nrm(Y)
+        it += 1
+        converged = conv <= conv_tol
+    if not converged:
+        warnings.warn("'nearPD()' did not converge in %d iterations" % it)
+    d, Q = np.linalg.eigh(X)
+    d, Q = d[::-1], Q[:, ::-1]
+    Eps = posd_tol * abs(d[0])
+    if d[n - 1] < Eps:
+        d = np.where(d < Eps, Eps, d)
+        o_diag = np.diag(X).copy()
+        X = Q @ (d[:, None] * Q.T)
+        D = np.sqrt(np.maximum(Eps, o_diag) / np.diag(X))
+        X = D[:, None] * X * D[None, :]
+    return X
+
+
+
+def _chol_or_stop(S):
+    """R: chol(S) of a (symmetrised) matrix; a failure is reported as R does inside chol2inv(chol(.))."""
+    S = np.asarray(S, dtype=float)
+    S = (S + S.T) / 2
+    try:
+        np.linalg.cholesky(S)
+    except np.linalg.LinAlgError:
+        n = S.shape[0]
+        order = n
+        for j in range(1, n + 1):
+            try:
+                np.linalg.cholesky(S[:j, :j])
+            except np.linalg.LinAlgError:
+                order = j
+                break
+        raise ValueError("error in evaluating the argument 'x' in selecting a method for function 'chol2inv': "
+                         "the leading minor of order %d is not positive" % order)
+
+
 class Term:
     """One '~ inner | outer' term (R: the G or the H part)."""
 
     def __init__(self, struct, Z1, Z2, levels_r, values, v_arg, r_arg, cholesky, Dmat=None):
         if struct not in _STRUCTS:
-            raise NotImplementedError("struct='%s' is not ported (supported: %s)." % (struct, ", ".join(_STRUCTS)))
+            raise NotImplementedError("struct='%s' is not implemented (supported: %s)." % (struct, ", ".join(_STRUCTS)))
         self.struct = struct
         self.Z1 = Z1
         self.Z2 = Z2
@@ -86,6 +150,7 @@ class Term:
         self.nv = len(self.v_arg)
         self.nr = len(self.r_arg)
         self.ZZ2 = Z2 @ Z2.T
+        self.nearpd = False  # R: control$nearpd (Matrix::nearPD on the UN / GEN matrix)
 
     def E(self, vpar, rpar, vctransf=True, vccov=False, cholesky=None):
         """R: .con.E(..., nearpd=FALSE).  Returns (v, r, E).  ``vctransf=False`` is the
@@ -139,6 +204,10 @@ class Term:
                 if n > 1:
                     r[~np.isnan(r_arg)] = r_arg[~np.isnan(r_arg)]
             E = con_vcov_UN(v, r, vccov)
+            if self.nearpd:
+                E = near_pd(E)
+                v = np.diag(E).copy()
+                r = _cov2cor(E)[lower_tri_idx(n)] if n > 1 else r
         elif st == "GDIAG":
             E = np.diag(v)
         elif st in ("ID", "DIAG"):
@@ -179,45 +248,6 @@ class Term:
 
 
 
-def _bfgs_capped(fun, jac, x0, maxstep=1.0, gtol=1e-9, maxiter=1000):
-    """BFGS with a cap on the step length (a crude trust region, in the spirit of nlminb's PORT trust region).
-    Port of Metafor.jl's _bfgs_tr; used for the spatial structures, where the likelihood can have several modes and
-    the step-capped path ends where R's nlminb ends."""
-    x = np.asarray(x0, dtype=float).copy()
-    n = len(x)
-    fx = fun(x)
-    gx = np.asarray(jac(x), dtype=float)
-    B = np.eye(n)
-    for _ in range(maxiter):
-        if np.max(np.abs(gx)) < gtol:
-            break
-        d = -B @ gx
-        if d @ gx >= 0:
-            B = np.eye(n)
-            d = -gx
-        nd = np.linalg.norm(d)
-        if nd > maxstep:
-            d = d * (maxstep / nd)
-        t, ok = 1.0, False
-        while t > 1e-20:
-            xn = x + t * d
-            fn = fun(xn)
-            if np.isfinite(fn) and fn <= fx + 1e-4 * t * (gx @ d):
-                ok = True
-                break
-            t /= 2
-        if not ok:
-            break
-        gn = np.asarray(jac(xn), dtype=float)
-        sv, yv = xn - x, gn - gx
-        sy = sv @ yv
-        if sy > 1e-14:
-            r = 1.0 / sy
-            I = np.eye(n)
-            B = (I - r * np.outer(sv, yv)) @ B @ (I - r * np.outer(yv, sv)) + r * np.outer(sv, sv)
-        x, fx, gx = xn, fn, gn
-    return x
-
 class MVLik:
     """-1 * (restricted) log-likelihood of an rma.mv model as a function of the packed
     transformed parameter vector ``par`` = [sigma2 | tau2 | rho | gamma2 | phi] (only the
@@ -252,6 +282,16 @@ class MVLik:
             pos += H.nr
         self.npar = pos
         self.free = self._free_mask()
+        # R's '...' arguments of rma.mv(): vccon (equality constraints: components with the same id are set to their
+        # mean), beta (fixed coefficients, NaN = estimated), optbeta (the coefficients are optimised together with
+        # the variance components) and the penalties lambda1 (lasso) and lambda2 (ridge) on the coefficients
+        self.vccon = None
+        self.nearpd = False   # R: control$nearpd (Matrix::nearPD on the marginal var-cov matrix M)
+        self.beta_arg = None
+        self.optbeta = False
+        self.lambda1 = 0.0
+        self.lambda2 = 0.0
+        self.intercept = True
 
     # ------------------------------------------------------------------
     def _free_mask(self):
@@ -279,12 +319,24 @@ class MVLik:
             s = np.where(s < 0, 0.0, s)
         return np.where(s <= _EPS * 10, 0.0, s)
 
+    @staticmethod
+    def _con_mean(v, ids):
+        """R: for (id in unique(ids)) v[ids == id] <- mean(v[ids == id])."""
+        v = np.array(v, dtype=float)
+        for g in np.unique(ids):
+            sel = ids == g
+            v[sel] = np.mean(v[sel])
+        return v
+
     def build(self, par, vctransf=True, vccov=False, chol=(None, None)):
         """Return (M, parts) with parts holding sigma2, tau2, rho, G, gamma2, phi, H."""
         M = self.V.copy()
         parts = {}
+        vccon = self.vccon or {}
         if self.ns:
             s = self._sigma2(par, vctransf)
+            if vccon.get("sigma2") is not None:
+                s = self._con_mean(s, vccon["sigma2"])
             parts["sigma2"] = s
             for j in range(self.ns):
                 M = M + s[j] * self.D_S[j]
@@ -293,8 +345,17 @@ class MVLik:
             if T is None:
                 continue
             v, r, E = T.E(par[vs], par[rs], vctransf=vctransf, vccov=vccov, cholesky=ch)
+            if vccon.get(nv) is not None or vccon.get(nr) is not None:
+                # R: average within the ids, then .con.E() again on the natural scale (cholesky=FALSE, vctransf=FALSE)
+                if vccon.get(nv) is not None:
+                    v = self._con_mean(v, vccon[nv])
+                if vccon.get(nr) is not None:
+                    r = self._con_mean(r, vccon[nr])
+                v, r, E = T.E(v, r, vctransf=False, vccov=vccov, cholesky=False)
             parts[nv], parts[nr], parts[nE] = v, r, E
             M = M + T.M_part(E)
+        if self.nearpd:
+            M = near_pd(M)
         return M, parts
 
     # ------------------------------------------------------------------
@@ -311,7 +372,21 @@ class MVLik:
         logdetM = 2.0 * np.sum(np.log(np.diag(L)))
         return W, logdetM
 
-    def fit(self, par, A=None, dofit=True):
+    def _beta_and_rss(self, beta, W, beta_par):
+        """R: beta is taken from the parameter vector when optbeta=TRUE, fixed coefficients replace the estimates,
+        and the penalty lambda1 * sum(|beta|) + lambda2 * sum(beta^2) (without the intercept) is added to the RSS."""
+        if beta_par is not None:
+            beta = np.asarray(beta_par, dtype=float)
+        if self.beta_arg is not None:
+            beta = np.where(np.isnan(self.beta_arg), beta, self.beta_arg)
+        r = self.Y - self.X @ beta
+        RSS = float(r @ W @ r)
+        if beta_par is not None and (self.lambda1 > 0 or self.lambda2 > 0):
+            b = beta[1:] if self.intercept else beta
+            RSS += float(self.lambda1 * np.sum(np.abs(b)) + self.lambda2 * (b @ b))
+        return beta, RSS
+
+    def fit(self, par, A=None, dofit=True, beta_par=None):
         """R: .ll.rma.mv(dofit=TRUE).  Returns dict(beta, vb, M, llvals, parts)."""
         M, parts = self.build(par)
         sol = self._solve(M)
@@ -326,12 +401,13 @@ class MVLik:
             beta = stXWX @ (X.T @ W @ Y)
             vb = stXWX
         else:
-            stXAX = np.linalg.inv(X.T @ A @ X)
+            XAX = X.T @ A @ X
+            _chol_or_stop(XAX)      # R: chol2inv(chol(crossprod(X, A) %*% X)) stops if it is not positive definite
+            stXAX = np.linalg.inv(XAX)
             stXAX = (stXAX + stXAX.T) / 2
             beta = stXAX @ (X.T @ A @ Y)
             vb = stXAX @ X.T @ A @ M @ A @ X @ stXAX
-        r = Y - X @ beta
-        RSS = float(r @ W @ r)
+        beta, RSS = self._beta_and_rss(beta, W, beta_par)
         ll_ml = -0.5 * k * np.log(2 * np.pi) - 0.5 * logdetM - 0.5 * RSS
         ld_xwx = np.linalg.slogdet(XWX)[1]
         ld_xx = np.linalg.slogdet(X.T @ X)[1]
@@ -339,7 +415,7 @@ class MVLik:
                    - 0.5 * logdetM - 0.5 * ld_xwx - 0.5 * RSS)
         return dict(beta=beta, vb=vb, M=M, llvals=(ll_ml, ll_reml), parts=parts)
 
-    def negll(self, par, vctransf=True, vccov=False, chol=(None, None)):
+    def negll(self, par, vctransf=True, vccov=False, chol=(None, None), beta_par=None):
         """R: .ll.rma.mv(dofit=FALSE) (returns -1 * llval; Inf if M is not positive definite)."""
         M, _ = self.build(par, vctransf, vccov, chol)
         sol = self._solve(M)
@@ -353,8 +429,7 @@ class MVLik:
         except np.linalg.LinAlgError:
             return np.inf
         beta = np.linalg.solve(XWX, X.T @ W @ Y)
-        r = Y - X @ beta
-        RSS = float(r @ W @ r)
+        beta, RSS = self._beta_and_rss(beta, W, beta_par)
         if self.reml:
             ld_xwx = 2.0 * np.sum(np.log(np.diag(Lx)))
             ll = (-0.5 * (k - p) * np.log(2 * np.pi) + (0.5 * np.linalg.slogdet(X.T @ X)[1] if self.REMLf else 0.0)
@@ -420,12 +495,52 @@ class MVLik:
         return g
 
     # ------------------------------------------------------------------
-    def optimise(self, par0, optimizer="nlminb", optmethod="BFGS", optcontrol=None, extra_starts=None, plateau_pos=None):
+    def _r_start(self, par0):
+        """R's starting vector c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init): a group that is not in the
+        model is a single 0.  Returns (start, pos) with start[pos] == par0."""
+        start, pos = [], []
+        for present, sl in ((self.ns > 0, self.s_sl), (self.G is not None, self.g_v_sl), (self.G is not None, self.g_r_sl),
+                            (self.H is not None, self.h_v_sl), (self.H is not None, self.h_r_sl)):
+            vals = par0[sl] if present else np.zeros(0)
+            if len(vals) == 0:
+                start.append(0.0)
+                continue
+            pos += list(range(len(start), len(start) + len(vals)))
+            start += list(vals)
+        return np.array(start, dtype=float), np.array(pos, dtype=int)
+
+    def optimise_optbeta(self, par0, optcontrol=None):
+        """R: nlminb(start=c(rep(0,p), sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv, ...,
+        optbeta=TRUE) followed by .chkconv().  Returns (beta, par, fun, x): the coefficients, the packed variance
+        parameters, the objective as a function of R's whole vector, and that vector at the optimum (for the
+        Hessian from which R takes the variances of the coefficients)."""
+        par0 = np.asarray(par0, dtype=float).copy()
+        fr = np.where(self.free)[0]
+        start_vc, pos = self._r_start(par0)
+        p = self.p
+
+        def fun(x):
+            pp = par0.copy()
+            if len(fr):
+                pp[fr] = x[p:][pos][fr]
+            return self.negll(pp, beta_par=x[:p])
+
+        res = nlminb(np.concatenate([np.zeros(p), start_vc]), fun, control=optcontrol, fun="rma.mv")
+        x = np.asarray(res["par"], dtype=float)
+        par = par0.copy()
+        if len(fr):
+            par[fr] = x[p:][pos][fr]
+        return x[:p].copy(), par, fun, x
+
+    def optimise(self, par0, optimizer="nlminb", optmethod="BFGS", optcontrol=None):
         """Minimise negll over the free parameters.  Returns (par, info).
 
-        ``optimizer`` follows R's control$optimizer.  Only the default ('nlminb', here the
-        exact BFGS+Newton engine) reaches the optimum to ~1e-12; the others are the
-        same-family scipy routines (see PROVENANCE-W5-mv.md for the per-optimizer status)."""
+        ``optimizer`` follows R's control$optimizer.  The default ('nlminb') is the translation of R's nlminb()
+        (PORT library, module _nlminb.py) and honours ``optcontrol`` as R does; it stops where R stops and raises
+        R's error when the convergence code is not 0, with one deliberate difference from R (COMPATIBILITY.md):
+        after singular (7) or false (8) convergence the fit is rerun from the starting values with the BFGS +
+        Newton optimizer and a warning is given.  The other optimizers are same-family scipy routines that
+        run to the optimum (see PROVENANCE-rma-mv.md for the per-optimizer status)."""
         par0 = np.asarray(par0, dtype=float).copy()
         fr = np.where(self.free)[0]
         if len(fr) == 0:
@@ -444,46 +559,97 @@ class MVLik:
             return self.grad(embed(x))[fr]
 
         if not np.isfinite(self.negll(par0)):
-            raise ValueError("Initial variance-covariance matrix is not positive definite.")
+            # R: .ll.rma.mv() is -Inf at the starting values.  nlminb() and most other optimizers return, and the final
+            # evaluation stops; optim() stops inside the optimizer (a try-error)
+            if optimizer in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent") or \
+                    (optimizer == "optim"):
+                raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more "
+                                 "details on the optimization routines.")
+            raise ValueError("Final variance-covariance matrix is not positive definite.")
         x0 = par0[fr]
-        engine = "BFGS+Newton (exact)"
         if optimizer in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B"):
             optmethod, optimizer = optimizer, "optim"
         if optimizer == "nlminb":
-            if plateau_pos is not None:   # spatial structure: follow the step-capped path first
-                x0_ = _bfgs_capped(fun, jac, x0)
-                x, f = minimize_newton(fun, x0_, jac)
-            else:
+            # R: nlminb(start=c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv, control=optcontrol)
+            # followed by .chkconv().  R keeps every component in the vector: a fixed one stays (the objective ignores
+            # it) and a term that is not in the model contributes a single 0.  The same vector is used here, so the
+            # optimizer takes the same steps; an objective value is reused when only ignored entries change.
+            start, pos = self._r_start(par0)
+            cache = {}
+
+            def fun_r(x):
+                xf = x[pos][fr]
+                key = xf.tobytes()
+                if key not in cache:
+                    cache[key] = self.negll(embed(xf))   # Inf when the marginal matrix is not positive definite
+                return cache[key]
+
+            no_grad = self.vccon is not None or self.nearpd
+            res = nlminb(start, fun_r, control=optcontrol, fun="rma.mv", check=no_grad)
+            if no_grad:  # the analytic gradient below does not know about the constraints or about nearPD()
+                x = res["par"][pos][fr]
+                return embed(x), dict(converged=True, gnorm=np.nan, nfree=len(fr), optimizer="nlminb", engine="nlminb",
+                                      convergence=res["convergence"], message=res["message"],
+                                      iterations=res["iterations"], evaluations=res["evaluations"])
+            if res["convergence"] != 0:
+                # Singular (7) or false (8) convergence: on a flat likelihood (a variance component at zero, for
+                # example) the last bits of the objective decide whether nlminb returns one of these codes or a
+                # convergence code, so R stops with an error in some such fits and not in others.  Any other code
+                # (iteration or evaluation limit) is an error, as in R.
+                code = res["iv1"]
+                if code not in (7, 8):
+                    raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
+                # Deliberate difference from R (COMPATIBILITY.md): say so, so that nobody reads the result as R's.
+                warnings.warn("nlminb returned convergence code %d (%s). R may stop with an error in this situation "
+                              "('Optimizer (nlminb) did not achieve convergence'); this fit instead retried with the "
+                              "BFGS + Newton optimizer from the starting values. This often happens when a variance "
+                              "component is at or near zero. Check the estimates, or try another optimizer or starting "
+                              "values." % (code, "singular convergence" if code == 7 else "false convergence"))
                 x, f = minimize_newton(fun, x0, jac)
-            if extra_starts and plateau_pos is not None:
-                # Restart only when the first fit sits on the flat plateau (the objective is unchanged when the range is shrunk
-                # towards 0).  A fit that is already a genuine local optimum is kept, because R stops at such optima too
-                # (sp-SPGAU, where a higher mode exists but R's nlminb does not reach it).
-                pp_ = embed(x)
-                pp_[plateau_pos] = pp_[plateau_pos] - 5.0
-                f_flat = self.negll(pp_)
-                if not (np.isfinite(f_flat) and abs(f_flat - f) < 1e-7 * max(1.0, abs(f))):
-                    extra_starts = None
-            if extra_starts:
-                # multi-start (port addition, not in R): the SP* likelihood can have a boundary plateau
-                # (range -> 0) next to the interior optimum; take the best of several starts
-                for xs in extra_starts:
-                    try:
-                        x_, f_ = minimize_newton(fun, np.asarray(xs, dtype=float)[fr] if len(xs) == len(par0) else np.asarray(xs, dtype=float), jac)
-                    except Exception:
-                        continue
-                    if f_ < f - 1e-12:
-                        x, f = x_, f_
-            gn = float(np.max(np.abs(jac(x))))
-            if gn >= 1e-6:
-                # non-smooth likelihood (e.g. SPLIN/SPSPH at a kink): finish with a simplex search
-                x2, ok2 = _simplex(fun, x)
-                if fun(x2) < fun(x):
-                    x = x2
-                    engine = "BFGS+Newton, then Nelder-Mead (non-smooth likelihood)"
                 gn = float(np.max(np.abs(jac(x))))
-            return embed(x), dict(converged=gn < 1e-6, gnorm=gn,
-                                  nfree=len(fr), optimizer="nlminb", engine=engine)
+                if not (np.isfinite(f) and gn < 1e-5):
+                    raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
+                return embed(x), dict(converged=True, gnorm=gn, nfree=len(fr), optimizer="nlminb",
+                                      engine="BFGS+Newton (fallback, after nlminb code %d)" % code,
+                                      convergence=0, nlminb_code=code, nlminb_message=res["message"])
+            x = res["par"][pos][fr]
+            return embed(x), dict(converged=True, gnorm=float(np.max(np.abs(jac(x)))), nfree=len(fr), optimizer="nlminb",
+                                  engine="nlminb", convergence=res["convergence"], message=res["message"],
+                                  iterations=res["iterations"], evaluations=res["evaluations"])
+        if optimizer == "optim" and optmethod in ("Nelder-Mead", "BFGS", "L-BFGS-B"):
+            # R: optim(par=c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv, method=optmethod,
+            # control=optcontrol) followed by .chkconv().  The routines are the translations of nmmin() and vmmin()
+            # (R's src/appl/optim.c) and of lbfgsb.c (_lbfgsb.optim_lbfgsb, no bounds) with optim()'s finite-difference
+            # gradient; the vector is R's (see nlminb above).
+            from ._lbfgsb import optim_lbfgsb
+            from ._selmodel import _sel_optim_bfgs, _sel_optim_nm
+
+            start, pos = self._r_start(par0)
+            ctl = {str(k_).replace("_", "."): v_ for k_, v_ in dict(optcontrol or {}).items()}
+            if "fnscale" in ctl or "parscale" in ctl:
+                raise NotImplementedError("optim control arguments 'fnscale' and 'parscale' are not implemented.")
+            keys = ("maxit", "reltol", "abstol") + (("ndeps",) if optmethod == "BFGS" else ())
+            kw = {k_: (float(np.ravel(v_)[0]) if k_ != "maxit" else int(v_)) for k_, v_ in ctl.items() if k_ in keys}
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    if optmethod == "L-BFGS-B":
+                        lkeys = ("maxit", "factr", "pgtol", "lmm", "ndeps", "REPORT", "trace")
+                        res = optim_lbfgsb(lambda z: self.negll(embed(np.asarray(z, dtype=float)[pos][fr])), start,
+                                           control={k_: v_ for k_, v_ in ctl.items() if k_ in lkeys})
+                    else:
+                        res = (_sel_optim_bfgs if optmethod == "BFGS" else _sel_optim_nm)(
+                            lambda z: self.negll(embed(z[pos][fr])), start, **kw)
+            except (RuntimeError, ArithmeticError, np.linalg.LinAlgError, ValueError):
+                raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more "
+                                 "details on the optimization routines.") from None
+            if res["convergence"] != 0:
+                raise ValueError("Optimizer (optim) did not achieve convergence (convergence = %d)." % res["convergence"])
+            x = np.asarray(res["par"], dtype=float)[pos][fr]
+            no_grad = self.vccon is not None or self.nearpd
+            return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
+                                  nfree=len(fr), optimizer="optim", engine="optim %s" % optmethod, convergence=0,
+                                  counts=res["counts"])
         from scipy import optimize
         if optimizer == "optim":
             if optmethod == "Nelder-Mead":
@@ -493,14 +659,35 @@ class MVLik:
                 opts = {"BFGS": dict(gtol=1e-9, maxiter=10000), "CG": dict(gtol=1e-9, maxiter=10000),
                         "L-BFGS-B": dict(ftol=1e-15, gtol=1e-10, maxiter=10000, maxfun=100000)}.get(optmethod)
                 if opts is None:
-                    raise NotImplementedError("optmethod='%s' is not ported." % optmethod)
+                    raise NotImplementedError("optmethod='%s' is not implemented." % optmethod)
                 res = optimize.minimize(fun, x0, jac=jac, method=optmethod, options=opts)
                 x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
+                if not ok and optmethod == "BFGS" and res.status == 2 and np.isfinite(res.fun):
+                    # The line search found no further decrease ("precision loss").  R's optim(method="BFGS") handles
+                    # this by restarting from the steepest-descent direction and returns convergence 0 when the restart
+                    # does not lower the function by more than reltol * (|f| + reltol).  The same rule is applied here.
+                    reltol = float((optcontrol or {}).get("reltol", np.sqrt(_EPS)))
+                    for _ in range(5):
+                        f_old = float(res.fun)
+                        res = optimize.minimize(fun, res.x, jac=jac, method="BFGS", options=opts)
+                        x = res.x
+                        if res.success or abs(f_old - float(res.fun)) <= reltol * (abs(f_old) + reltol):
+                            ok = np.isfinite(res.fun)
+                            break
                 engine = "scipy %s (analytic gradient)" % optmethod
         elif optimizer == "nlm":
             res = optimize.minimize(fun, x0, jac=jac, method="BFGS", options=dict(gtol=1e-9, maxiter=10000))
             x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
             engine = "scipy BFGS (stand-in for nlm)"
+        elif optimizer == "ucminf":
+            res = optimize.minimize(fun, x0, jac=jac, method="BFGS", options=dict(gtol=1e-9, maxiter=10000))
+            x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
+            engine = "scipy BFGS (stand-in for ucminf)"
+        elif optimizer == "optimParallel":
+            res = optimize.minimize(fun, x0, jac=jac, method="L-BFGS-B",
+                                    options=dict(ftol=1e-15, gtol=1e-10, maxiter=10000, maxfun=100000))
+            x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
+            engine = "scipy L-BFGS-B (stand-in for optimParallel)"
         elif optimizer in ("uobyqa", "newuoa", "bobyqa", "nloptr"):
             try:
                 res = optimize.minimize(fun, x0, method="COBYQA", options=dict(final_tr_radius=1e-10, maxiter=100000))
@@ -513,7 +700,7 @@ class MVLik:
             x, ok = _simplex(fun, x0)
             engine = "scipy Nelder-Mead (stand-in for subplex)"
         else:
-            raise NotImplementedError("optimizer='%s' is not ported." % optimizer)
+            raise NotImplementedError("optimizer='%s' is not implemented." % optimizer)
         gn = float(np.max(np.abs(jac(x))))
         if not ok:
             raise ValueError("Optimizer (%s) did not achieve convergence." % optimizer)

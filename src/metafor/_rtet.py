@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Port of .rtet() from metafor 5.3-4 (misc.func.hidden.escalc.r, commit 0031b3e;
-# Copyright (C) Wolfgang Viechtbauer) together with ports of the R-core
+# Translation of .rtet() from metafor 5.3-4 (misc.func.hidden.escalc.r, commit 0031b3e;
+# Copyright (C) Wolfgang Viechtbauer) together with translations of the R-core
 # routines it relies on (stats::optimize = Brent fmin, stats::optim
 # Nelder-Mead = nmmin, optimhess, pnorm and qnorm) and of mvtnorm's bivariate
 # normal probability (Genz's BVU, reached through pmvnorm).  The reference R is
 # compiled with fused multiply-add contraction, so the arithmetic is reproduced
-# operation by operation (math.fma) to follow R's iteration path to the last bit:
+# operation by operation (math.fma, or an exact fallback on
+# Python < 3.13) to follow R's iteration path to the last bit:
 # the Nelder-Mead path and the finite-difference Hessian amplify 1-ulp
 # differences to ~1e-10 in the variance.
 """Tetrachoric correlation and its sampling variance (measure 'RTET')."""
@@ -15,12 +16,13 @@ import math
 import warnings
 
 import numpy as np
+from ._fma import fma as _fma
 from ._rtet_pnorm import pnorm, qnorm
 
 _DBL_MAX = 1.7976931348623157e308
 _BIG = 1.0e35
 _BT = True
-_BP = lambda a, q, b, r: math.fma(a, q, -(b * r))  # noqa: E731
+_BP = lambda a, q, b, r: _fma(a, q, -(b * r))  # noqa: E731
 
 
 # Gauss-Legendre tables as tabulated in Genz's BVU (negative nodes, 6/12/20-point rules)
@@ -45,11 +47,11 @@ _GL = {
 def _bvu(sh, sk, r):
     """P(X > sh, Y > sk), standard bivariate normal with correlation r.
 
-    Port of Genz's BVU (mvtnorm's mvt.f).  The reference build is compiled with
+    Translation of Genz's BVU (mvtnorm's mvt.f).  The reference build is compiled with
     fused multiply-add contraction, which is reproduced with math.fma so that
     results agree with R to the last bit.
     """
-    fma = math.fma
+    fma = _fma
     twopi = 2 * math.pi
     ar = abs(r)
     # the Fortran literals 0.3 and 0.925 are single precision
@@ -118,9 +120,9 @@ def _pmv2(lo1, up1, lo2, up2, rho):
     v = [(lo1, up1, marg(lo1, up1)), (lo2, up2, marg(lo2, up2))]
     if v[1][2] < v[0][2]:
         v.reverse()
-    l22 = math.sqrt(math.fma(-rho, rho, 1.0))
+    l22 = math.sqrt(_fma(-rho, rho, 1.0))
     c = rho / l22
-    dd = math.sqrt(math.fma(c, c, 1.0))
+    dd = math.sqrt(_fma(c, c, 1.0))
     r = c / dd
     (l1, u1, _), (l2, u2, _) = v
     l2s = l2 / l22 / dd
@@ -160,7 +162,7 @@ def _brent_fmin(f, ax, bx, tol):
     tol3 = tol / 3.0
     while True:
         xm = (a + b) * 0.5
-        tol1 = (math.fma(eps, abs(x), tol3) if _BT else eps * abs(x) + tol3)
+        tol1 = (_fma(eps, abs(x), tol3) if _BT else eps * abs(x) + tol3)
         t2 = tol1 * 2.0
         if abs(x - xm) <= t2 - (b - a) * 0.5:
             break

@@ -1,18 +1,21 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of escalc() from the R package 'metafor' 5.3-4 (escalc.r, pinned
+# Python version of escalc() from the R package 'metafor' 5.3-4 (escalc.r, pinned
 # commit 0031b3e).  The computations, argument names, defaults and error
 # messages follow the R source; original R code Copyright (C) Wolfgang
-# Viechtbauer.  This port is distributed under the same licence
-# (GPL-2.0-or-later).  See PROVENANCE.md and PROVENANCE-W1-escalc.md for what
+# Viechtbauer.  This version is distributed under the same licence
+# (GPL-2.0-or-later).  See PROVENANCE.md and PROVENANCE-escalc.md for what
 # is copied vs adapted.
 """escalc(): effect sizes and sampling variances for all 90 measure codes of metafor 5.3-4.
 
 Missing values: R distinguishes ``NA`` from ``NaN`` and escalc() depends on it in places (a finite yi with
 an NA vi is kept; a NaN in yi or vi wipes both).  ``NA`` below is R's ``NA_real_`` (a NaN with R's payload
 1954); ``None`` in any input is converted to it, ``numpy.nan`` is R's ``NaN``.
+
+Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
+import functools
 import math
 import re
 import warnings
@@ -296,6 +299,28 @@ def _convp2f(pval, df1, df2):
     return _keepna(stats.f.isf(pval, df1, df2), pval, df1, df2)
 
 
+_ALGMCS = (+.1666389480451863247205729650822e+0, -.1384948176067563840732986059135e-4,
+           +.9810825646924729426157171547487e-8, -.1809129475572494194263306266719e-10,
+           +.6221098041892605227126015543416e-13)
+
+
+def _rlgamma(x):
+    """R's lgammafn() for x > 10 (nmath/lgamma.c with lgammacor.c and chebyshev_eval, 5 terms), same operation order."""
+    x = np.asarray(x, dtype=float)
+    lx = np.array([math.log(v) for v in np.ravel(x)]).reshape(x.shape)      # libm log, as R
+    base = 0.918938533204672741780329736406 + (x - 0.5) * lx - x      # M_LN_SQRT_2PI
+    t = 10 / x
+    z = t * t * 2 - 1
+    twox = z * 2
+    b0 = b1 = b2 = 0.0
+    for i in range(1, 6):
+        b2, b1 = b1, b0
+        b0 = twox * b1 - b2 + _ALGMCS[5 - i]
+    cor = (b0 - b2) * 0.5 / x
+    cor = np.where(x >= 94906265.62425156, 1 / (x * 12), cor)
+    return np.where(x > 4934720.0, base, base + cor)
+
+
 def _cmicalc(mi, method=True):
     """R: cmicalc(); ``method`` is TRUE/FALSE or (partially matched) 'exact' / 'approx'."""
     if isinstance(method, (bool, np.bool_)) or method is None:
@@ -313,6 +338,11 @@ def _cmicalc(mi, method=True):
     with np.errstate(all="ignore"):
         if method == "exact":
             cmi = np.exp(special.gammaln(mi / 2) - np.log(np.sqrt(mi / 2)) - special.gammaln((mi - 1) / 2))
+            # for large mi the two lgamma terms cancel and scipy's gammaln differs from R's lgamma() (up to 1e-8
+            # relative in cmi); use a translation of R's lgammafn() for arguments > 10
+            big = mi > 22
+            cmi = np.where(big, np.exp(_rlgamma(np.where(big, mi, 40.0) / 2) - np.log(np.sqrt(np.where(big, mi, 40.0) / 2))
+                                       - _rlgamma((np.where(big, mi, 40.0) - 1) / 2)), cmi)
         else:
             cmi = 1 - 3 / (4 * mi - 1)
     return np.where(mi <= 1, NA, cmi)
@@ -363,39 +393,9 @@ def _same_len(*arrs):
 
 
 def _chksubset(x, k, argname, stoponk0=True):
-    """R: .chksubset(): turn a logical / numeric (1-based, possibly negative) vector into a logical vector."""
-    if x is None:
-        return None
-    if isinstance(x, (bool, np.bool_, int, float, np.integer, np.floating)):
-        x = [x]
-    x = list(x.tolist()) if isinstance(x, np.ndarray) else list(x)
-    if len(x) == 0:
-        raise ValueError("Argument '%s' is of length 0." % argname)
-    if any(isinstance(v, str) for v in x):
-        raise ValueError("Argument '%s' is not a logical or numeric vector." % argname)
-    is_lgl = all(isinstance(v, (bool, np.bool_)) or v is None for v in x) and any(isinstance(v, (bool, np.bool_)) for v in x)
-    if is_lgl:
-        if len(x) != k:
-            raise ValueError("Length of the '%s' argument (%d) is not of length k = %d." % (argname, len(x), k))
-        out = np.array([bool(v) if v is not None else False for v in x], dtype=bool)
-    else:
-        v = np.array([NA if t is None else t for t in x], dtype=float)
-        v = v[~np.isnan(v)]
-        v = np.round(v).astype(int)
-        v = v[v != 0]
-        if (v > 0).any() and (v < 0).any():
-            raise ValueError("Cannot mix positive and negative values in '%s' argument." % argname)
-        if v.size == 0 or (v > 0).all():
-            if (v > 0).any() and (v > k).any():
-                raise ValueError("Argument '%s' includes values larger than k = %d." % (argname, k))
-            out = np.isin(np.arange(1, k + 1), v)
-        else:
-            if (v < -k).any():
-                raise ValueError("Argument '%s' includes values larger than k = %d." % (argname, k))
-            out = ~np.isin(np.arange(1, k + 1), np.abs(v))
-    if stoponk0 and not out.any():
-        raise ValueError("Stopped because k = 0 after subsetting.")
-    return out
+    """R: .chksubset(); the shared helper in _rhelp (1-based numbers, negative drops, boolean masks)."""
+    from ._rhelp import chksubset
+    return chksubset(x, k, argname, stoponk0=stoponk0)
 
 
 def _getsubset(x, subset, name="x"):
@@ -546,6 +546,41 @@ class Escalc:
     def to_dict(self):
         return dict(self._cols)
 
+    # R: an escalc object is a data frame; these make it usable where Python code expects one
+    def values(self):
+        return list(self._cols.values())
+
+    def items(self):
+        return list(self._cols.items())
+
+    @property
+    def index(self):
+        """The row names (R: rownames(x))."""
+        return list(self.row_names)
+
+    def __iter__(self):
+        """One dict per row (column name -> value), so ``pandas.DataFrame(x)`` gives the data frame."""
+        names = list(self._cols)
+        cols = [np.asarray(self._cols[n]) for n in names]
+        for i in range(len(self)):
+            yield {n: c[i] for n, c in zip(names, cols)}
+
+    def __getattr__(self, name):
+        """R: x$name -- a column by attribute access (properties such as yi, vi, measure, ni come first)."""
+        if not name.startswith("_"):
+            cols = self.__dict__.get("_cols")
+            if cols is not None and name in cols:
+                return cols[name]
+        raise AttributeError("'Escalc' object has no attribute or column '%s'" % name)
+
+    def to_pandas(self):
+        """R: as.data.frame(x) -- a pandas DataFrame (row names become the index unless they are 1, ..., k)."""
+        import pandas as pd
+        df = pd.DataFrame({n: np.asarray(v) for n, v in self._cols.items()})
+        if self.row_names != [str(i + 1) for i in range(len(self))]:
+            df.index = list(self.row_names)
+        return df
+
     def format(self, digits=None):
         """Text that R's print.escalc() would write (ends with a blank line)."""
         from ._print import render_escalc
@@ -570,7 +605,7 @@ class Escalc:
 
     # stubs for the R methods generated for class 'escalc' (methods.escalc.Rd); implemented elsewhere
     def _stub(self, *a, **k):
-        raise NotImplementedError("Not yet ported (outside this module).")
+        raise NotImplementedError("Not implemented (outside this module).")
 
     aggregate = summary = rbind = cbind = _stub
 
@@ -644,19 +679,256 @@ def _isTRUE(x):
     return x is True or x is np.True_
 
 
+def _quiet_fp(fn):
+    """R gives no floating-point warnings: Inf/NaN results are handled (and reported) by escalc itself."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with np.errstate(all="ignore"):
+            return fn(*args, **kwargs)
+    return wrapper
+
+
+@_quiet_fp
 def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None,
            t2i=None, m1i=None, m2i=None, sd1i=None, sd2i=None, xi=None, mi=None, ri=None, ti=None, fi=None, pi=None,
            sdi=None, r2i=None, mini=None, maxi=None, ni=None, yi=None, vi=None, sei=None, data=None, slab=None,
            flip=None, subset=None, include=None, add=None, to="only0", drop00=False, vtype="LS", correct=True,
            cutoff=None, var_names=("yi", "vi"), add_measure=False, append=True, replace=True, digits=None, **kwargs):
-    """Calculate effect sizes and sampling variances (R: escalc()).
+    """Calculate effect sizes and sampling variances.
 
-    Arguments follow R (``var.names`` -> ``var_names``, ``add.measure`` -> ``add_measure``); R's
-    non-standard evaluation is replaced by passing arrays, or a string naming a column of ``data``.
-    ``add`` defaults to 1/2 (0 for AS, PHI, ZPHI, RTET, ZTET, IRSD, PAS, PFT, IRS, IRFT).  The dots arguments
-    ``onlyo1``, ``addyi`` and ``addvi`` are keyword arguments; other extra arguments are disregarded with a warning.
-    ``slab``, ``subset``, ``include`` and ``flip`` accept arrays (logical / numeric / strings) or a column name.
-    ``yi`` may carry a ``slab`` attribute via an ``attrs`` dict (an ndarray subclass with ``.attrs``).
+    Computes one of 90 effect size or outcome measures commonly used in meta-analysis, together with
+    the corresponding sampling variances (R: ``escalc()``). The measure is chosen with ``measure``;
+    the input arguments (``ai`` to ``ni``) that are needed depend on the measure (see Notes). The
+    result is an :class:`~metafor.escalc.Escalc` object that holds the estimates and sampling
+    variances (by default in columns ``yi`` and ``vi``), optionally appended to the data supplied
+    via ``data``. The object can be passed to :func:`~metafor.rma_uni` and other model-fitting
+    functions.
+
+    Measures fall into four groups: (1) contrasts of two independent groups, (2) measures of the
+    association between two variables, (3) characteristics of a single group, and (4) change within
+    a group or differences between matched samples. Within these, the response variable can be
+    quantitative, binary, a count of events per unit time, or a mix.
+
+    Parameters
+    ----------
+    measure : str
+        Code of the effect size or outcome measure, for example ``"SMD"``, ``"ZCOR"``, ``"OR"``
+        (see Notes for the codes and the inputs they need). Use ``"GEN"`` to wrap estimates that
+        were already computed (via ``yi`` and ``vi`` or ``sei``). If None and ``yi`` is given,
+        ``"GEN"`` is assumed.
+    ai, bi, ci, di : array_like or str, optional
+        Frequencies of a 2 x 2 table (upper left, upper right, lower left, lower right cell). For
+        some measures ``ai`` is a CLES/AUC or alpha value and ``di`` a standardized mean difference.
+    n1i, n2i : array_like or str, optional
+        Group sizes or row totals (first and second group or row).
+    x1i, x2i : array_like or str, optional
+        Numbers of events (first and second group).
+    t1i, t2i : array_like or str, optional
+        Total person-times (first and second group).
+    m1i, m2i : array_like or str, optional
+        Means (first and second group or time point).
+    sd1i, sd2i : array_like or str, optional
+        Standard deviations (first and second group or time point).
+    xi : array_like or str, optional
+        Frequencies of the event of interest.
+    mi : array_like or str, optional
+        Frequencies of the complement of the event, group means, numbers of predictors or numbers of
+        items, depending on the measure.
+    ri : array_like or str, optional
+        Raw correlation coefficients (or correlations between the two time points for
+        change measures).
+    ti : array_like or str, optional
+        Total person-times or t-test statistics.
+    fi : array_like or str, optional
+        F-test statistics.
+    pi : array_like or str, optional
+        (Signed) p-values.
+    sdi : array_like or str, optional
+        Standard deviations (single group).
+    r2i : array_like or str, optional
+        R-squared values.
+    mini, maxi : array_like or str, optional
+        Theoretical (not observed) minimum and maximum of the scale, needed for the POMP measures.
+    ni : array_like or str, optional
+        Sample or group sizes.
+    yi, vi, sei : array_like or str, optional
+        Estimates, sampling variances and standard errors. Used with ``measure="GEN"`` (or any other
+        measure code) to turn existing estimates into an ``Escalc`` object.
+    data : dict or Escalc, optional
+        Columns (name to array) that hold the variables. An input argument given as a string is
+        then taken to be the name of a column of ``data`` (R: bare column names).
+    slab : array_like or str, optional
+        Study labels. Missing values are not allowed.
+    flip : bool or array_like or str, optional
+        True flips the sign of the estimates; a logical vector flips them for selected studies; a
+        numeric vector is a multiplier (the sampling variances are adjusted accordingly).
+    subset : array_like or str, optional
+        Logical or numeric vector selecting the studies that are kept in the returned object. As in R,
+        numbers are 1-based (``subset=[1, 2, 3]``) and negative numbers drop studies (``subset=[-1]``).
+    include : array_like or str, optional
+        Logical or numeric vector selecting the studies for which the measure is computed (the others
+        get missing values; the rows are retained).
+    add : float, optional
+        Non-negative amount added to zero cells, counts or frequencies. Default 1/2, but 0 for the
+        measures ``AS``, ``PHI``, ``ZPHI``, ``RTET``, ``ZTET``, ``IRSD``, ``PAS``, ``PFT``,
+        ``IRS`` and ``IRFT``. Give a non-zero value to force the correction for these measures.
+    to : {"only0", "all", "if0all", "none"}, default "only0"
+        When ``add`` is added: only to studies with a zero cell (``"only0"``), to all studies
+        (``"all"``), to all studies of a data set where at least one study has a zero cell
+        (``"if0all"``), or never (``"none"``).
+    drop00 : bool, default False
+        Whether studies with no events (or only events) in both groups are dropped (set to missing)
+        when computing the estimates.
+    vtype : str or array_like of str, default "LS"
+        Type of sampling variance. The codes available depend on the measure: for example ``"LS"``
+        (large-sample approximation, the default), ``"UB"`` (unbiased estimate), ``"HO"`` (assume
+        homoscedastic variances), ``"AV"`` (plug in the average estimate over studies), ``"ST"``
+        and ``"CS"`` (alternative large-sample formulas for correlation-type measures). Can be a
+        vector with one entry per study. See the R help for ``escalc`` for the options per measure.
+    correct : bool, default True
+        Whether to apply the bias correction (for example Hedges' g for ``"SMD"``, or the
+        corrections used for ``"ROM"``, ``"VR"`` and ``"CVR"``).
+    cutoff : float, optional
+        Cutoff for flagging unusually large standardized mean differences (a warning is issued
+        when an absolute estimate exceeds it).
+    var_names : sequence of str, default ("yi", "vi")
+        Names of the columns that hold the estimates and sampling variances. With
+        ``add_measure=True`` a third name can be given for the column that holds the measure code.
+        Names that are not syntactically valid are adjusted (with a warning).
+    add_measure : bool, default False
+        Whether to add a column (default name ``"measure"``) with the measure code.
+    append : bool, default True
+        Whether to return ``data`` together with the new columns (True) or only the new columns (False).
+    replace : bool, default True
+        Only relevant when ``append=True`` and ``data`` already has columns with the names in
+        ``var_names``. True overwrites all existing values; False replaces only missing values.
+    digits : int or dict, optional
+        Number of decimal places used when printing (default 4). Values are stored unrounded.
+    **kwargs
+        Further keyword arguments. ``onlyo1`` (default False): for the 2 x 2 table measures, add
+        ``add`` only to the cells ``ai`` and ``ci``. ``addyi`` and ``addvi`` (default True): whether
+        the ``add`` correction enters the estimates and the sampling variances, respectively, of the
+        2 x 2 table, event-rate and proportion measures. Other arguments are ignored with a warning.
+
+    Returns
+    -------
+    Escalc
+        Object holding the estimates and sampling variances in columns named by ``var_names``
+        (``yi`` and ``vi`` by default); with ``data`` and ``append=True``, the columns of ``data``
+        come first. Index it by column name (``dat["yi"]``); the ``yi`` column also carries the
+        sample sizes (``ni``), study labels (``slab``) and the ``measure`` as attributes. Use
+        :func:`~metafor.summary_escalc` to add confidence intervals and
+        :func:`~metafor.aggregate_escalc` to combine multiple estimates per study.
+
+    Notes
+    -----
+    Choosing an input layout. The table lists the measure codes and the arguments they need. The
+    arguments in square brackets are alternatives from which the measure can be recovered when the
+    primary inputs are not reported.
+
+    ============================================  =====================================================
+    Measure codes                                 Inputs
+    ============================================  =====================================================
+    ``MD``, ``SMD``, ``SMDH``, ``SMD1``,          ``m1i, sd1i, n1i, m2i, sd2i, n2i``; for ``SMD`` also
+    ``SMD1H``, ``ROM``                            ``di`` or ``ri`` or ``ti`` or ``fi`` or ``pi`` with
+                                                  ``n1i, n2i``
+    ``POMPMD``                                    as ``MD`` plus ``mini, maxi``
+    ``VR``, ``CVR``                               ``sd1i, n1i, sd2i, n2i`` (``CVR`` also ``m1i, m2i``)
+    ``CLES``, ``AUC``                             ``ai, n1i, n2i`` (CLES or AUC value and group sizes)
+    ``CLESN``, ``AUCN``                           ``m1i, sd1i, n1i, m2i, sd2i, n2i``
+    ``RPB``, ``ZPB``, ``RBIS``, ``ZBIS``          ``ri, n1i, n2i``, or the means and standard
+                                                  deviations as for ``SMD``
+    ``D2OR``, ``D2ORN``, ``D2ORL``                as ``SMD``
+    ``RR``, ``OR``, ``RD``, ``AS``, ``PETO``      ``ai, bi, ci, di`` (or ``ai, ci, n1i, n2i``)
+    ``PHI``, ``ZPHI``, ``YUQ``, ``YUY``,          ``ai, bi, ci, di``
+    ``RTET``, ``ZTET``, ``PBIT``, ``OR2D``,
+    ``OR2DN``, ``OR2DL``
+    ``IRR``, ``IRD``, ``IRSD``                    ``x1i, x2i, t1i, t2i``
+    ``COR``, ``UCOR``, ``ZCOR``                   ``ri, ni`` (or ``ti, ni`` or ``pi, ni``)
+    ``PCOR``, ``ZPCOR``                           ``ri, mi, ni`` (or ``ti`` or ``pi``); ``mi`` is the
+                                                  number of predictors
+    ``SPCOR``, ``ZSPCOR``                         as ``PCOR`` plus ``r2i``
+    ``R2``, ``ZR2``, ``R2F``, ``ZR2F``            ``r2i, mi, ni`` (or ``fi`` or ``pi`` in place of
+                                                  ``r2i``)
+    ``PR``, ``PLN``, ``PLO``, ``PRZ``, ``PAS``,   ``xi, ni`` (or ``xi, mi``)
+    ``PFT``
+    ``IR``, ``IRLN``, ``IRS``, ``IRFT``           ``xi, ti``
+    ``MN``, ``SMN``, ``MNLN``, ``CVLN``           ``mi, sdi, ni``
+    ``SDLN``                                      ``sdi, ni``
+    ``POMPMN``                                    ``mi, sdi, ni, mini, maxi``
+    ``MC``, ``SMCRH``, ``SMCRP``, ``SMCRPH``,     ``m1i, m2i, sd1i, sd2i, ni, ri`` (``ri`` is the
+    ``ROMC``, ``CLESCN``, ``AUCCN``, ``VRC``,     correlation between the two measurements)
+    ``CVRC``
+    ``SMCC``, ``SMCR``                            ``m1i, m2i, sd1i, sd2i, ni, ri``; ``SMCC`` also from
+                                                  ``di``, ``ti`` or ``pi``
+    ``POMPMC``                                    as ``MC`` plus ``mini, maxi``
+    ``MPRR``, ``MPOR``, ``MPRD``, ``MPORC``,      ``ai, bi, ci, di`` (paired 2 x 2 table)
+    ``MPPETO``, ``MPORM``
+    ``ARAW``, ``AHW``, ``ABT``                    ``ai`` (alpha), ``mi`` (number of items), ``ni``
+    ``REH``                                       ``ai, bi, ci`` (genotype counts)
+    ``GEN``                                       ``yi`` and ``vi`` (or ``sei``)
+    ============================================  =====================================================
+
+    The exact definitions, variance formulas and the ``vtype`` options for each measure are as in the
+    R function; see its help page and the references there for the details. Some points that matter
+    in practice:
+
+    * ``"SMD"`` is Hedges' g unless ``correct=False``. ``"ROM"`` is the log ratio of means and needs
+      means of the same sign. ``"RR"``, ``"OR"`` and ``"ROM"`` are on the log scale.
+    * Zero cells (2 x 2 tables, counts, proportions) are handled by ``add``, ``to`` and ``drop00``.
+    * Estimates that are unusually large (for ``"SMD"`` and its variants) trigger a warning, since
+      this often means that standard errors were entered instead of standard deviations.
+    * Missing values: ``None`` and NaN in the inputs give missing estimates; R's ``NA`` and ``NaN``
+      are distinguished internally.
+    * Variable names in ``var_names`` should be valid names (they are adjusted if not).
+
+    References
+    ----------
+    .. [1] Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package.
+       *Journal of Statistical Software*, 36(3), 1-48.
+    .. [2] Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and
+       related estimators. *Journal of Educational Statistics*, 6(2), 107-128.
+    .. [3] Borenstein, M. (2009). Effect sizes for continuous data. In *The Handbook of Research
+       Synthesis and Meta-Analysis* (2nd ed.), 221-235.
+
+    See Also
+    --------
+    summary_escalc : Add standard errors, test statistics and confidence intervals.
+    aggregate_escalc : Combine multiple estimates within clusters or studies.
+    print_escalc : Print an ``Escalc`` object.
+    rma_uni : Fit a random-effects or fixed-effect model to the estimates.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import metafor as mf
+
+    Log risk ratios from the cell counts of four 2 x 2 tables:
+
+    >>> dat = mf.escalc("RR", ai=[4, 6, 3, 10], bi=[119, 300, 228, 200],
+    ...                 ci=[11, 29, 11, 30], di=[128, 274, 209, 190])
+    >>> np.round(np.asarray(dat["yi"]), 4)
+    array([-0.8893, -1.5854, -1.3481, -1.0521])
+    >>> np.round(np.asarray(dat["vi"]), 4)
+    array([0.3256, 0.1946, 0.4154, 0.124 ])
+
+    Hedges' g, with the data held in a dict and variables referred to by column name:
+
+    >>> d = {"m1": [10.0, 12.0], "s1": [2.0, 3.0], "n1": [20, 30],
+    ...      "m2": [9.0, 10.0], "s2": [2.0, 2.5], "n2": [20, 30]}
+    >>> es = mf.escalc("SMD", m1i="m1", sd1i="s1", n1i="n1", m2i="m2", sd2i="s2", n2i="n2", data=d)
+    >>> es.keys()
+    ['m1', 's1', 'n1', 'm2', 's2', 'n2', 'yi', 'vi']
+    >>> np.round(np.asarray(es["yi"]), 4)
+    array([0.4901, 0.7149])
+    >>> es["yi"].attrs["measure"]
+    ['SMD']
+
+    Wrap estimates that were computed elsewhere:
+
+    >>> g = mf.escalc("GEN", yi=[0.1, 0.2, 0.3], vi=[0.01, 0.02, 0.03])
+    >>> np.round(np.asarray(g["vi"]), 2)
+    array([0.01, 0.02, 0.03])
     """
     if measure is None and yi is None:
         raise ValueError("Must specify an effect size or outcome measure via the 'measure' argument.")
@@ -698,7 +970,7 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
 
     extra = [k for k in kwargs if k not in ("onlyo1", "addyi", "addvi")]
     if extra:
-        warnings.warn("Extra argument%s (%s) disregarded." % ("s " if len(extra) > 1 else "",
+        warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(extra) > 1 else "",
                                                              ", ".join("'%s'" % k for k in extra)))
     onlyo1 = _isTRUE(kwargs["onlyo1"]) if kwargs.get("onlyo1") is not None else False
     addyi = _isTRUE(kwargs["addyi"]) if kwargs.get("addyi") is not None else True
@@ -741,7 +1013,14 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
                      mini=mini, maxi=maxi, ni=ni)
 
             def pick(*names):
-                return {k: g(k, a[k]) for k in names}
+                # Python has one NaN: a NaN in the raw data (also how pandas stores a missing value) is a missing
+                # value, R's NA, so it does not wipe an estimate that can still be computed; R's final
+                # is.nan(yi) | is.nan(vi) step then acts only on a NaN produced by the computations
+                out = {k: g(k, a[k]) for k in names}
+                for arr in out.values():
+                    if arr is not None and arr.dtype.kind == "f":
+                        arr[np.isnan(arr)] = NA
+                return out
 
             if measure in _BIN:
                 res = _binary(measure, pick("ai", "bi", "ci", "di", "n1i", "n2i", "ri", "pi"), o)
@@ -1378,6 +1657,10 @@ def _continuous(measure, a, o):
             yi = np.log(m1i / m2i) + 1 / 2 * (sd1i ** 2 / (n1i * m1i ** 2) - sd2i ** 2 / (n2i * m2i ** 2))
         else:
             yi = np.log(m1i / m2i)
+        # R: log() of a negative ratio gives NaN with the warning "NaNs produced"
+        if np.any(np.isnan(yi) & ~(np.isnan(m1i) | np.isnan(m2i) | np.isnan(sd1i) | np.isnan(sd2i)
+                                    | np.isnan(n1i) | np.isnan(n2i))):
+            warnings.warn("NaNs produced", stacklevel=2)
         mn1wcvi, mn2wcvi = _wmean(sd1i / m1i, n1i), _wmean(sd2i / m2i, n2i)
         ok = ~(np.isnan(n1i) | np.isnan(n2i) | np.isnan(sd1i / m1i) | np.isnan(sd2i / m2i))
         mnwcvi = (np.sum((n1i * (sd1i / m1i))[ok]) + np.sum((n2i * (sd2i / m2i))[ok])) / np.sum((n1i + n2i)[ok])
@@ -1713,6 +1996,8 @@ def _r2(measure, a, o):
             Fval = (ni[i] - mi[i] - 1) / mi[i] * r2i[i] / (1 - r2i[i])
             ncps = (mi[i] + ni[i] - mi[i]) * R2s / (1 - R2s)
             den = stats.ncf.pdf(Fval, mi[i], ni[i] - mi[i] - 1, ncps)
+            if Fval == 0 and mi[i] == 2:    # scipy gives 0 at x = 0 for df1 = 2; R (dnbeta) gives exp(-ncp/2)
+                den = np.exp(-ncps / 2)
             tz = np.sum(np.diff(R2s) * (den[1:] + den[:-1])) / 2
             den = den / tz
             vi[i] = np.sum(dR * R2s ** 2 * den) - np.sum(dR * R2s * den) ** 2

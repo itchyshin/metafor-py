@@ -1,25 +1,36 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of rma.glmm() from the R package 'metafor' 5.3-4 (rma.glmm.r; pinned commit 0031b3e).
+# Python version of rma.glmm() from the R package 'metafor' 5.3-4 (rma.glmm.r; pinned commit 0031b3e).
 # Original R code Copyright (C) Wolfgang Viechtbauer; distributed here under GPL-2.0-or-later.
-# See PROVENANCE-S6.md (slice S6, model OR + UM.FS / UM.RS) and PROVENANCE-W6-python.md (wave W6).
+# See src/metafor/PROVENANCE-S6.md (slice S6, model OR + UM.FS / UM.RS) and PROVENANCE-glmm-utilities.md.
 """rma_glmm(): generalised linear mixed-effects models for two-group (OR, IRR) and one-group (PLO, IRLN) outcomes.
 
 The R code calls lme4::glmer(), glmmTMB::glmmTMB(), glm() and BiasedUrn::dFNCHypergeo(); here these are replaced by
 the likelihood engine in ``_glmm.py`` (own implementation of binomial-logit and Poisson-log mixed models with
 adaptive Gauss-Hermite quadrature / Laplace) and, for model="CM.EL" with measure="OR", the exact conditional
-(non-central hypergeometric) likelihood in ``w6_glmm_cm.py``.
+(non-central hypergeometric) likelihood in ``glmm_cm.py``.
 
-Ported: measure OR (UM.FS, UM.RS, CM.AL, CM.EL), IRR (UM.FS, UM.RS, CM.EL; CM.AL switches to CM.EL as in R), PLO and
+glmer() does not return the maximum of its likelihood: its second optimizer (a simplex search) stops when the
+simplex is small, and the covariance matrix is a finite-difference Hessian at that point.  For the models with few
+parameters (UM.RS with its random study effects, CM.AL, IRR with CM.EL, PLO, IRLN) ``_glmm_lme4.py`` follows glmer()
+step by step.  Where the simplex search takes the same decisions as in R the results agree to 1e-6 or better;
+where it does not (the start of the search agrees with R to about 1e-7, not to rounding) single fields differ
+by 1e-4 to 1e-2 (largest for the Wald-type test of heterogeneity of UM.RS, a search in k + p + 1 dimensions;
+measured gaps: tests/port/data/glmm_known_gaps.json and glmm_unseen_known_gaps.json).  UM.FS with method="ML" (one
+fixed effect per study, so the search runs in p + k + 1 dimensions) is fitted the same way.  For package="glmmTMB",
+for glmerCtrl settings that choose another second optimizer, and for UM.FS data in which a study has no finite
+study effect, the exact maximum is returned.
+
+Implemented: measure OR (UM.FS, UM.RS, CM.AL, CM.EL), IRR (UM.FS, UM.RS, CM.EL; CM.AL switches to CM.EL as in R), PLO and
 IRLN; methods FE/EE/CE/ML; ``package`` "lme4" (default) and "glmmTMB" (Laplace, true log-likelihood); ``mods``,
 ``intercept``, ``btt``, ``test``/``tdist``, ``level``, ``coding``, ``cor``, ``nAGQ``, ``add``/``to``/``drop00``,
 ``onlyo1``/``addyi``/``addvi``/``vtype``/``i2def``/``skiphet``/``outlist`` and the control list.
 
-Not ported (raise NotImplementedInPort with R's message where R itself fails in this setting): the experimental
+Not implemented (raise NotImplementedInPort with R's message where R itself fails in this setting): the experimental
 measures RR, RD, PR, PLN (non-logit/log links of glmer); GLMMadaptive; optimizer 'clogit' / 'clogistic' (R itself
 crashes / needs 'Epi'); optimizers and hesspack backed by packages absent from the oracle library; ncpus > 1.
-R's ``options(na.action)`` is replaced by the keyword ``na_action``; R's subset / slab / mods arguments are given
-as arrays (subset: boolean mask or 0-based integer index), mods as a formula string, dict or matrix.
+R's ``options(na.action)`` is ``set_na_action()`` (an ``na_action`` argument is disregarded with a warning, as in R); R's subset / slab / mods arguments are given
+as arrays (subset: as in R, 1-based study numbers, negative numbers drop studies, or a boolean mask), mods as a formula string, dict or matrix.
 """
 
 import math
@@ -28,10 +39,13 @@ import warnings
 import numpy as np
 from scipy import stats
 
-from . import _glmm
+from . import _glmm, _glmm_lme4
+from ._fma import fma as _fma
+from ._warn import warn as _mfwarn
+from ._rhelp import chksubset as _chksubset
 from .escalc import escalc
 from .rma_uni import FitStats, NotImplementedInPort, _is_dummy, _is_intercept, _level, _set_btt, _to_matrix
-from .w2_util import r_make_unique
+from .rma_util import r_make_unique
 
 _DIGIT_NAMES = ("est", "se", "test", "pval", "ci", "var", "sevar", "fit", "het")
 
@@ -102,6 +116,52 @@ def _digits_vec(digits):
     return res
 
 
+def _r_colmean(v):
+    """R's colMeans() of one column: sequential sum in double precision (arm64 R, where long double is double),
+    then divided by n.  numpy's mean() sums pairwise and can differ in the last bits."""
+    s = 0.0
+    for z in np.asarray(v, float).tolist():
+        s += z
+    return s / len(v)
+
+
+def _r_sd(v):
+    """R's sd() = sqrt(var()); var() is cov.c: the mean refined by a second pass, then sum((x - mean)^2) / (n - 1).
+    The sum of squares follows the machine code of arm64 R's stats.so (clang with floating-point contraction; read
+    with ``otool -tV`` from ``_corcov``, PYFIX20): the first 8 * floor(n / 8) terms go through a vectorised loop that
+    squares with a plain multiply and adds the products one by one in order; the remaining n mod 8 terms (all terms
+    when n < 8) are accumulated with a fused multiply-add, sum = fma(d, d, sum).  This equals arm64 R bit for bit on
+    1,213 test columns; x86-64 R accumulates in 80-bit long double instead and is not matched."""
+    vv = np.asarray(v, float).tolist()
+    n = len(vv)
+    m = _r_colmean(vv)
+    if math.isfinite(m):
+        s = 0.0
+        for z in vv:
+            s += z - m
+        m += s / n
+    ss = 0.0
+    nv = (n // 8) * 8
+    for z in vv[:nv]:
+        d = z - m
+        ss += d * d
+    for z in vv[nv:]:
+        d = z - m
+        ss = _fma(d, d, ss)
+    return math.sqrt(ss / (n - 1))
+
+
+def _r_scale(v):
+    """R's scale.default() of one column: x - colMeans(x), divided by sqrt(sum(x^2) / max(1, n - 1)) of the centred
+    column (sequential sum)."""
+    vv = np.asarray(v, float)
+    xc = vv - _r_colmean(vv)
+    ss = 0.0
+    for z in xc.tolist():
+        ss += z * z
+    return xc / math.sqrt(ss / max(1, len(vv) - 1))
+
+
 def _chkpd(x, tol):
     ev = np.linalg.eigvalsh((x + x.T) / 2)
     return bool(np.all(ev >= tol))
@@ -114,9 +174,12 @@ def _warn(msg):
 def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None,
              xi=None, mi=None, ti=None, ni=None, mods=None, measure=None, data=None, slab=None, subset=None,
              add=1 / 2, to="only0", drop00=True, intercept=True, model=None, method="ML", coding=1 / 2, cor=False,
-             test="z", level=95, btt=None, nAGQ=7, verbose=False, digits=None, control=None, na_action="na.omit",
+             test="z", level=95, btt=None, nAGQ=7, verbose=False, digits=None, control=None, na_action=None,
              **kwargs):
-    """R: rma.glmm().  Returns an :class:`RmaGlmm`."""
+    """R: rma.glmm().  Returns an :class:`RmaGlmm`.
+
+    ``subset`` follows R: 1-based study numbers (``subset=[1, 2, 3]``), negative numbers drop studies
+    (``subset=[-1]``), or a boolean mask of length k."""
     _orig_args = dict(locals())
     # ---- argument checks (order as in R) --------------------------------------------------------------------
     if measure is None:
@@ -144,6 +207,8 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         _warn("The use of this 'measure' is experimental - treat results with caution.")
     if model in ("CM.EL", "CM.AL") and measure in ("RR", "RD"):
         raise ValueError("Cannot use this measure with model='CM.EL' or model='CM.AL'.")
+    from .rma_util import na_action_arg
+    na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
         raise ValueError("Unknown 'na.action' specified under options().")
     control = {} if control is None else dict(control)
@@ -168,7 +233,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     outlist = kwargs.get("outlist")
     digits_v = _digits_vec(digits)
     if kwargs.get("family") is not None or kwargs.get("link") is not None or kwargs.get("retfit") or kwargs.get("retdat"):
-        raise NotImplementedInPort("The 'family', 'link', 'retfit' and 'retdat' arguments are not ported.")
+        raise NotImplementedInPort("The 'family', 'link', 'retfit' and 'retdat' arguments are not implemented.")
 
     # ---- extract the data and compute yi/vi --------------------------------------------------------------------
     formula_mods = None
@@ -199,15 +264,12 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
 
     sub_idx = None
     if subset is not None:
-        sub = np.asarray(subset)
-        if sub.size == 0:
-            raise ValueError("Argument 'subset' is of length 0.")
-        if sub.dtype.kind == "b":
-            if len(sub) != k_all:
-                raise ValueError("Logical subset vector is not of the same length as the data.")
-            sub_idx = np.where(sub)[0]
-        else:
-            sub_idx = sub.astype(int)
+        if isinstance(subset, str):
+            if data is None or subset not in data:
+                raise ValueError("Cannot find variable '%s' in the data." % subset)
+            subset = np.asarray(data[subset])
+        subset = _chksubset(subset, k_all, "subset", stoponk0=True)
+        sub_idx = np.where(subset)[0]
         arrs = {key: (None if v is None else v[sub_idx]) for key, v in arrs.items()}
     dat = escalc(measure, add=add, to=to, drop00=drop00, onlyo1=onlyo1, addyi=addyi, addvi=addvi, vtype=vtype,
                  cutoff=float("nan"), **arrs)
@@ -268,6 +330,12 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         tab = np.column_stack([arrs["xi"], arrs["mi"]])
     else:
         tab = np.column_stack([arrs["xi"], arrs["ti"]])
+    # R: outdat.f (cells after subsetting and drop00, before NA removal) and outdat (after NA removal)
+    tab_keys = {"OR": "ai bi ci di", "RR": "ai bi ci di", "RD": "ai bi ci di", "IRR": "x1i x2i t1i t2i",
+                "PLO": "xi mi", "PR": "xi mi", "PLN": "xi mi"}.get(measure, "xi ti").split()
+    outdat_f = {key: None for key in ("ai", "bi", "ci", "di", "x1i", "x2i", "t1i", "t2i", "xi", "mi", "ni", "ti")}
+    outdat_f.update({key: tab[:, j].astype(float) for j, key in enumerate(tab_keys)})
+    outdat_f["ni"] = ni_.copy()
     k_f = k
     yi_f, vi_f, ni_f = yi.copy(), vi.copy(), ni_.copy()
     mods_f = None if modsM is None else modsM.copy()
@@ -285,6 +353,8 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
             raise ValueError("Missing values in studies.")
     if k < 1:
         raise ValueError("Processing terminated since k = 0.")
+    outdat = {key: (None if v is None else (v[not_na] if has_na.any() and na_action in ("na.omit", "na.exclude", "na.pass") else v))
+              for key, v in outdat_f.items() if key != "ni"}
 
     mods_yi = mods_f
     yivi_na = np.isnan(yi) | np.isnan(vi)
@@ -368,7 +438,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         _warn("Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.")
         nAGQ = 1
     if ncpus > 1:
-        raise NotImplementedInPort("control$ncpus > 1 (optimParallel) is not ported.")
+        raise NotImplementedInPort("control$ncpus > 1 (optimParallel) is not implemented.")
 
     def _sub(name):
         for key, val in control.items():
@@ -378,6 +448,15 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
 
     glmCtrl = _sub("glmCtrl")
     glm_kw = dict(epsilon=float(glmCtrl.get("epsilon", 1e-8)), maxit=int(glmCtrl.get("maxit", 25)))
+    # glmerControl() settings that change what glmer() returns: the two optimizers and calc.derivs
+    glmerCtrl = _sub("glmerCtrl")
+    _go = glmerCtrl.get("optimizer", ("bobyqa", "Nelder_Mead"))
+    _go = (_go, _go) if isinstance(_go, str) else tuple(_go)
+    glmer_kw = dict(optimizer=_go, calc_derivs=glmerCtrl.get("calc.derivs"))
+    # the stopping point of lme4's simplex search (the default second-stage optimizer) is reproduced step by step;
+    # for any other second-stage optimizer the exact maximum is returned instead
+    glmer_steps = (package == "lme4" and len(_go) == 2 and _go[1] == "Nelder_Mead"
+                   and _go[0] in ("bobyqa", "Nelder_Mead") and "optCtrl" not in glmerCtrl)
     intCtrl = _sub("intCtrl")
     for nm, default in (("lower", -math.inf), ("upper", math.inf), ("subdivisions", 100),
                         ("rel.tol", np.finfo(float).eps ** 0.25)):
@@ -392,6 +471,20 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         hessianCtrl.setdefault("r", 16)
     if hesspack == "pracma":
         hessianCtrl.setdefault("h", np.finfo(float).eps ** 0.25)
+    # control sub-lists (or entries of them) that R hands to lme4, glm, integrate, optimizers, etc. but which have no
+    # counterpart in the fitting code here: say so instead of dropping them silently
+    _cmel_nlminb = measure == "OR" and model == "CM.EL" and optimizer == "nlminb"   # R's nlminb + integrate() path
+    _used = {"glmCtrl": ("epsilon", "maxit"),
+             "intCtrl": ("lower", "upper", "subdivisions", "rel.tol") if _cmel_nlminb else ("lower", "upper"),
+             "hessianCtrl": ("r", "d", "eps", "h"),
+             "optCtrl": ("eval.max", "iter.max", "trace", "abs.tol", "rel.tol", "x.tol", "xf.tol", "step.min",
+                         "step.max", "sing.tol", "scale.init", "diff.g") if _cmel_nlminb else (),
+             "glmerCtrl": ("optimizer", "calc.derivs"), "clogitCtrl": (), "clogisticCtrl": ()}
+    for _nm, _ok in _used.items():
+        _given = [key_ for key_ in _sub(_nm) if not any(o_.startswith(str(key_)) for o_ in _ok)]
+        if _given:
+            _mfwarn("Control setting%s %s in '%s' ignored (not used by the fitting code here)." % (
+                "s" if len(_given) > 1 else "", ", ".join("'%s'" % g_ for g_ in _given), _nm))
 
     # ---- required packages ---------------------------------------------------------------------------------------
     if measure in ("OR", "RR", "RD", "IRR"):
@@ -406,7 +499,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         if optimizer == "clogistic":
             raise NotImplementedInPort("Please install the 'Epi' package to fit this model.")
         if optimizer == "clogit":
-            raise NotImplementedInPort("optimizer='clogit' crashes R 4.6.0 (survival 3.8.6) in the oracle: not ported.")
+            raise NotImplementedInPort("optimizer='clogit' crashes R 4.6.0 (survival 3.8.6), so it is not implemented.")
         if hesspack == "calculus":
             raise NotImplementedInPort("Please install the 'calculus' package to fit this model.")
     if not _chkpd(X.T @ X, con["evtol"]):
@@ -421,22 +514,23 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     scale_on = (not int_only) and int_incl and con["scaleX"]
     if scale_on:
         is_d = np.array([_is_dummy(X[:, j]) for j in range(p)])
-        meanX = X[:, 1:].mean(axis=0)
-        sdX = X[:, 1:].std(axis=0, ddof=1)
+        meanX = np.array([_r_colmean(X[:, j]) for j in range(1, p)])     # R: colMeans(), apply(, 2, sd), scale()
+        sdX = np.array([_r_sd(X[:, j]) for j in range(1, p)])
         for j in range(p):
             if not is_d[j]:
-                X[:, j] = (X[:, j] - X[:, j].mean()) / X[:, j].std(ddof=1)
+                X[:, j] = _r_scale(X[:, j])
 
     # ---- model fitting ---------------------------------------------------------------------------------------------
     if measure in ("PR", "PLN") and method == "ML":
         raise ValueError("Cannot fit ML model (set 'verbose=TRUE' to obtain further details).")
     if measure in ("RR", "RD", "PR", "PLN"):
         raise NotImplementedInPort("rma_glmm(measure='%s'): the log / identity link GLMMs of this experimental "
-                                   "measure are not ported." % measure)
+                                   "measure are not implemented." % measure)
     ctx = dict(k=k, p=p, X=X, method=method, nAGQ=nAGQ, package=package, skiphet=skiphet, coding=coding, cor=cor,
                tab=tab, con=con, optimizer=optimizer, optmethod=optmethod, intCtrl=intCtrl, hesspack=hesspack,
                hessianCtrl=hessianCtrl, measure=measure, model=model, level=level_, control=control,
-               control_ctrl=dict(optCtrl=_sub("optCtrl")), glm_kw=glm_kw)
+               control_ctrl=dict(optCtrl=_sub("optCtrl")), glm_kw=glm_kw,
+               glmer_kw=glmer_kw if glmer_steps else None)
     if measure in ("OR", "IRR") and model in ("UM.FS", "UM.RS"):
         fit = _fit_two_group_um(ctx)
     elif measure in ("PLO", "IRLN"):
@@ -521,12 +615,12 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     zval = beta / se
     if test == "t":
         QM = QM / m
-        QMdf = (m, k - p)
+        QMdf = np.array([m, k - p], dtype=float)
         QMp = float(stats.f.sf(QM, QMdf[0], QMdf[1])) if QMdf[1] > 0 else np.nan
         pval = 2 * stats.t.sf(np.abs(zval), ddf) if ddf > 0 else np.full(p, np.nan)
         crit = stats.t.isf(level_ / 2, ddf) if ddf > 0 else np.full(p, np.nan)
     else:
-        QMdf = (m, None)
+        QMdf = np.array([m, np.nan], dtype=float)
         QMp = float(stats.chi2.sf(QM, m))
         pval = 2 * stats.norm.sf(np.abs(zval))
         crit = stats.norm.isf(level_ / 2)
@@ -558,11 +652,13 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     out.ids, out.not_na, out.subset, out.not_na_yivi = ids, not_na, subset, not_na_yivi
     out.slab, out.slab_null = slab_v, slab_null
     out.measure, out.method, out.model, out.weighted = measure, method_out, model, True
-    out.test, out.dfs, out.ddf, out.btt, out.m = test, ddf, ddf, btt_, m
+    out.test, out.btt, out.m = test, btt_, m
+    out.dfs = out.ddf = float(ddf) if ddf is not None else np.nan   # R: NA for the z-test
     out.digits, out.level, out.control, out.verbose = digits_v, level_, control, con["verbose"]
     out.add, out.to, out.drop00, out.nAGQ = add, to, drop00, nAGQ
     out.fit_stats = fit_stats
     out.data = data
+    out.outdat_f, out.outdat = outdat_f, outdat
     out.se_warn = se_warn
     out.formula_yi, out.formula_mods = None, formula_mods
     out.beta_names = names
@@ -570,6 +666,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     out.ll_marginal = fit.get("ll_marginal", ll_ML)
     out.optim = fit.get("optim")
     out.package = package
+    out.na_action = na_action   # default na_action of the methods computed from the fit
     out._call = _orig_args   # as given by the caller (update() refits with changed arguments)
     return out
 
@@ -700,7 +797,10 @@ def _fit_two_group_um(c):
             parms, p_eff, k_eff = p + k, p + k, 2 * k
             ll_ML = ll_FE
         else:
-            f = _fit_um_fs(cl, X, Zg, fe["coef"], k, p, nAGQ)
+            # glmer()'s own sequence of steps (the simplex search runs in p + k + 1 dimensions); the exact maximum
+            # for package="glmmTMB", other second-stage optimizers and studies without a finite study effect
+            f = _fit_um_fs(cl, X, Zg, fe["coef"], k, p, nAGQ, c["glmer_kw"] if pkg != "glmmTMB" else None,
+                           np.hstack([Xfit, study_d]) if k > 1 else np.hstack([Xfit, const]))
             beta, vb, tau2 = f["beta"], f["vb"], f["tau2"]
             sigma2, rho = np.nan, np.nan
             parms, p_eff, k_eff = p + k + 1, p + k, 2 * k
@@ -714,12 +814,13 @@ def _fit_two_group_um(c):
             res["optim"] = f["optim"]
     else:
         nagq_fe = nAGQ
-        fe = _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq_fe, fam, glm)
+        gk = c["glmer_kw"]
+        fe = _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq_fe, fam, glm, gk)
         ll_FE = fe["ll"]
         sh = _cellsat_shift(cl, nagq_fe, pkg)
         if not c["skiphet"]:
             if k > 1:
-                qe = _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq_fe, fe, glm)
+                qe = _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq_fe, fe, glm, gk)
                 ll_QE = qe["ll"]
                 b2, vb2 = qe["b2"], qe["vb2"]
             else:
@@ -737,7 +838,7 @@ def _fit_two_group_um(c):
             parms, p_eff, k_eff = p + 2, p + 1, 2 * k
             ll_ML = ll_FE
         else:
-            f = _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor)
+            f = _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor, gk)
             beta, vb = f["beta"], f["vb"]
             tau2, sigma2, rho = f["tau2"], f["sigma2"], f["rho"]
             parms, p_eff, k_eff = p + 3, p + 1, 2 * k
@@ -751,8 +852,21 @@ def _fit_two_group_um(c):
     return out
 
 
-def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq):
-    """glmer(~ 0 + X.fit + study + (0 + group | study), nAGQ = nAGQ); study intercepts profiled out."""
+def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
+    """glmer(~ 0 + X.fit + study + (0 + group | study), nAGQ = nAGQ); by glmer()'s own sequence of steps when gk
+    is given, otherwise (or when that breaks down) the exact maximum with the study intercepts profiled out."""
+    # a study without events (or, for proportions, without non-events) in both groups has no finite study effect;
+    # glmer() then works with fitted values held at machine precision, which is not reproduced here
+    no_mle = bool(np.any(cl.x.sum(axis=1) == 0) or (cl.fam != "poisson" and np.any((cl.n - cl.x).sum(axis=1) == 0)))
+    if gk is not None and no_mle:
+        warnings.warn("A study has no finite study effect (no events, or no non-events, in both groups); the maximum "
+                      "of the likelihood is returned, which can differ from R's glmer() result in the third to "
+                      "fifth digit.", UserWarning, stacklevel=2)
+    if gk is not None and not no_mle:
+        f = _glmer_try(cl, D, lambda th: Zg[:, None] * th[0], [1.0], [0.0], nagq=nagq, **gk)
+        if f is not None:
+            return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], tau2=float(f["theta"][0] ** 2),
+                        dev_cond=f["dev_cond"], ll_marginal=f["ll"], optim=_glmer_info(f))
     nu0 = np.nan_to_num(coef_fe[p:p + k]) if len(coef_fe) >= p + k else np.zeros(k)
     base_fn = lambda par: np.column_stack([X @ par[:p], np.zeros(k)])
     zl_fn = lambda par: Zg[:, None] * par[p]
@@ -769,16 +883,46 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq):
                 optim=_optinfo(r, par))
 
 
+def _glmer_try(*args, **kwargs):
+    """glmer() by lme4's own sequence of steps; None (with a warning) when that sequence breaks down numerically
+    (cells that drive a coefficient to infinity), in which case the caller returns the exact maximum instead."""
+    f = None
+    try:
+        f = _glmm_lme4.glmer(*args, **kwargs)
+    except (np.linalg.LinAlgError, FloatingPointError, ValueError):
+        pass
+    if f is not None and not (np.all(np.isfinite(f["par"])) and np.isfinite(f["fval"])
+                              and np.all(np.isfinite(f["vcov"]))):
+        f = None
+    if f is None:
+        warnings.warn("The fitting sequence of glmer() broke down numerically for this model; the maximum of the "
+                      "likelihood is returned instead, which can differ from R's result in the third to fifth digit.",
+                      UserWarning, stacklevel=2)
+    return f
+
+
+def _glmer_info(f):
+    return dict(par=f["par"], nit=f["feval"], success=f["status"] == "xcvg", message=f["status"])
+
+
 def _rs_start(Xfit, const, glm):
     g = glm(np.hstack([Xfit, const]))
     co = np.nan_to_num(g["coef"])
     return co[:-1], float(co[-1])
 
 
-def _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq, fam, glm):
+def _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq, fam, glm, gk=None):
     """glmer(~ 0 + X.fit + const + (1 | study)): random study intercept; X.fit includes the group-1 dummy."""
     Zi = np.array([[1.0], [1.0]])
     beta0, b0 = _rs_start(Xfit, const, glm)
+    f = None
+    if gk is not None:
+        f = _glmer_try(cl, np.hstack([Xfit, const]), lambda th: Zi * th[0], [1.0], [0.0], nagq=nagq,
+                       beta0=np.concatenate([beta0 if len(beta0) == p else np.zeros(p), [b0]]), **gk)
+    if f is not None:
+        return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], sigma2=float(f["theta"][0] ** 2), b0=f["beta"][p],
+                    theta=float(f["theta"][0]), ll=f["ll"], par=np.concatenate([f["beta"], f["theta"]]),
+                    optim=_glmer_info(f))
     base_fn = lambda par: np.column_stack([X @ par[:p] + par[p], np.full(k, par[p])])
     zl_fn = lambda par: Zi * par[p + 1]
     par0 = np.concatenate([beta0 if len(beta0) == p else np.zeros(p), [b0, 1.0]])
@@ -788,7 +932,7 @@ def _fit_um_rs_fe(cl, X, Xfit, const, k, p, nagq, fam, glm):
                 ll=float(ll.sum()), par=par, optim=_optinfo(r, par))
 
 
-def _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq, fe, glm):
+def _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq, fe, glm, gk=None):
     """Saturated model of UM.RS: glmer(~ 0 + X.QE + (1 | study)), X.QE = [X.fit, const, study:group1] minus
     aliased columns.  The group-1 cell of each study carries a free shift delta_i (profiled out)."""
     Zi = np.array([[1.0], [1.0]])
@@ -796,6 +940,11 @@ def _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq, fe, glm):
     g = glm(XQE)                      # only used for the aliasing pattern (as in R)
     kept = g["kept"]
     XQEk = XQE[:, kept]
+    f = None
+    if gk is not None:
+        f = _glmer_try(cl, XQEk, lambda th: Zi * th[0], [1.0], [0.0], nagq=nagq, start=[fe["theta"]], **gk)
+    if f is not None:
+        return dict(ll=f["ll"], b2=f["beta"][p + 1:].copy(), vb2=f["vcov"][p + 1:, p + 1:], coef=f["beta"], par=f["par"])
     a, c = cl.x[:, 0], cl.x[:, 1]
     if cl.fam == "poisson":
         d0 = np.log(a + .5) - np.log(c + .5) - (cl.off[:, 0] - cl.off[:, 1])
@@ -819,9 +968,28 @@ def _fit_um_rs_sat(cl, Xfit, const, study_g1, k, p, nagq, fe, glm):
     return dict(ll=float(ll.sum()), b2=b2, vb2=vb2, coef=coef, par=par)
 
 
-def _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor):
+def _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor, gk=None):
     """glmer(~ 0 + X.fit + const + (group || study)) [cor=False] or (group | study) [cor=True]; Laplace."""
     Zm = np.column_stack([np.ones(2), Zg])
+    if gk is not None:
+        if cor:
+            zl = lambda th: Zm @ np.array([[th[0], 0.0], [th[1], th[2]]])
+            th0, low = [1.0, 0.0, 1.0], [0.0, None, 0.0]
+        else:
+            zl = lambda th: Zm * np.array([th[0], th[1]])[None, :]
+            th0, low = [1.0, 1.0], [0.0, 0.0]
+        f = _glmer_try(cl, np.hstack([Xfit, const]), zl, th0, low, nagq=1, beta0=fe["par"][:p + 1], **gk)
+    if gk is not None and f is not None:
+        th = f["theta"]
+        if cor:
+            Lm = np.array([[th[0], 0.0], [th[1], th[2]]])
+            Sm = Lm @ Lm.T
+            sigma2, tau2 = Sm[0, 0], Sm[1, 1]
+            rho = Sm[0, 1] / math.sqrt(tau2 * sigma2)
+        else:
+            sigma2, tau2, rho = th[0] ** 2, th[1] ** 2, np.nan
+        return dict(beta=f["beta"][:p].copy(), vb=f["vcov"][:p, :p], tau2=float(tau2), sigma2=float(sigma2), rho=rho,
+                    ll=f["ll"], optim=_glmer_info(f))
     base_fn = lambda par: (Xfit @ par[:p] + par[p]).reshape(k, 2)
     if cor:
         def zl_fn(par):
@@ -897,6 +1065,19 @@ def _fit_one_cell(c):
         out.update(beta=fe["coef"][:p].copy(), vb=fe["vcov"][:p, :p], tau2=0.0, sigma2=np.nan, rho=np.nan,
                    parms=p, p_eff=p, k_eff=k)
         return out
+    f = None
+    if c["glmer_kw"] is not None and pkg == "lme4":
+        f = _glmer_try(cl, X, lambda th: np.array([[th[0]]]), [1.0], [0.0], nagq=nAGQ, beta0=fe["coef"][:p],
+                       **c["glmer_kw"])
+    if f is not None:
+        if QEconv:
+            ll_ML = ll_QE - 0.5 * f["dev_cond"]
+        else:
+            ll_ML = f["ll"] - (_glmm.cell_saturated_ll(cl) if nAGQ > 1 else 0.0)
+        out.update(beta=f["beta"].copy(), vb=f["vcov"], tau2=float(f["theta"][0] ** 2), sigma2=np.nan, rho=np.nan,
+                   parms=p + 1, p_eff=p, k_eff=k, ll_ML=ll_ML, ll_marginal=f["ll"], optim=_glmer_info(f),
+                   par=np.concatenate([f["beta"], f["theta"]]))
+        return out
     base_fn = lambda par: (X @ par[:p])[:, None]
     zl_fn = lambda par: np.array([[par[p]]])
     par0 = np.concatenate([np.nan_to_num(fe["coef"][:p]), [0.5]])
@@ -927,8 +1108,11 @@ def _fit_one_group(c):
 
 
 def _fit_conditional(c):
+    if c["measure"] == "OR" and c["model"] == "CM.EL":
+        # the approximate-likelihood fit only supplies start values here; its exact maximum is used for them
+        c = dict(c, glmer_kw=None)
     out = _fit_one_cell(c)
     if c["measure"] == "OR" and c["model"] == "CM.EL":
-        from . import w6_glmm_cm
-        return w6_glmm_cm.fit_cm_el(c, out)
+        from . import glmm_cm
+        return glmm_cm.fit_cm_el(c, out)
     return {key: v for key, v in out.items() if key not in _DROP}

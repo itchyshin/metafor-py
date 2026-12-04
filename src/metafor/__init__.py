@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Python port of the R package 'metafor' (Wolfgang Viechtbauer): pilot slices S1-S7 plus workstream W1
-# (escalc, escalc methods, helpers/conv/fmt/transf, reshape).
+# Python version of the R package 'metafor' (Wolfgang Viechtbauer): pilot slices S1-S7 plus escalc,
+# escalc methods, helpers/conv/fmt/transf and reshape.
 from .escalc import (Escalc, escalc, NA, IMPLEMENTED)
 from .escalc_methods import (AttrArray, new_escalc, default_digits, copy_escalc, getitem_escalc,
     dollar_assign_escalc, cbind_escalc, rbind_escalc, summary_escalc, aggregate_escalc, print_escalc,
@@ -56,48 +56,295 @@ __all__ = ["escalc", "Escalc", "NA", "IMPLEMENTED", "AttrArray", "new_escalc", "
     "rstudent", "rma_mh", "rma_peto", "vcalc", "RmaMv", "rma_mv", "robust", "RmaGlmm", "rma_glmm", "forest",
     "funnel", "permutest", "selmodel"]
 
-# ---- Overnight lane merge (W2 to W6). Names that two lanes define (influence family) keep the W2 versions here;
-# the W4 versions are importable as metafor.w4_influence (decision pending, see planning/overnight/MORNING.md).
+# ---- Merged modules. Names that two modules define (influence family) first take the uni_methods versions here;
+# the influence_diagnostics versions are importable as metafor.influence_diagnostics.
 from .uni_methods import (weights, residuals, vcov, df_residual, nobs, coef, fitted, logLik, deviance, AIC, BIC,
                           dfbetas, ListRma, NamedVec)
-# Decision 2026-11-27: the influence family uses the W4 versions (they match R on W4's 446 cases and store digits as 9 values).
-from .w4_influence import (leave1out, hatvalues, weights, rstandard, rstudent, influence, cooks_distance, dfbetas)
+# Decision 2026-11-27: the influence family uses the influence_diagnostics versions (they match R on 446 cases and store digits as 9 values).
+from .influence_diagnostics import (leave1out, hatvalues, weights, rstandard, rstudent, influence, cooks_distance, dfbetas)
 from .rma_mh_peto import RmaMh, RmaPeto
-# W4's weights() does not handle rma.mh / rma.peto fits made by W2's rma_mh/rma_peto; W2's version does (matches R), so route those.
-from . import uni_methods as _w2um
-_w4_weights = weights
+# influence_diagnostics's weights() does not handle rma.mh / rma.peto fits made by rma_mh/rma_peto; the uni_methods version does (matches R), so route those.
+from . import uni_methods as _uni_methods_mod
+_influence_weights = weights
 def weights(x, *a, **kw):
-    return (_w2um.weights if isinstance(x, (RmaMh, RmaPeto)) else _w4_weights)(x, *a, **kw)
-weights.__doc__ = _w4_weights.__doc__
-from .w2_formula import model_matrix
-from .w3_radial import radial
-from .w3_labbe import labbe
-from .w3_baujat import baujat
-from .w3_llplot import llplot
-from .w3_qqnorm import qqnorm
-from .w3_regplot import regplot
-from .w3_addpoly import addpoly
-from .w3_gosh import gosh, plot_gosh
-from .w3_plot_rma import plot_rma
-from .w3_infl import plot_infl
-from .w3_cumul import plot_cumul
-from .w3_profile import plot_profile
-from .w4_influence import cumul
-from .w4_bias import trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif
-from .w4_profile import profile
-from .w4_permutest_ls import permutest_ls
-from .w4_profile_ls import profile_rma_ls
-from .w4_profile_sel import profile_selmodel
-from .w5_matreg import matreg, Matreg
-from . import w6_glmm_methods
-from .w6_util import (getmfopt, setmfopt, get_digits, space_on, emmprep, EmmGrid, reporter, reporter_rmd)
-from .w6_data import load_metadat, list_metadat
+    # rma.mh / rma.peto, rma.mv (weights_mv) and the classes R refuses (rma.glmm, selmodel) go to uni_methods
+    use_uni_methods = isinstance(x, (RmaMh, RmaPeto)) or _uni_methods_mod._klass(x) in ("mv", "glmm", "sel")
+    return (_uni_methods_mod.weights if use_uni_methods else _influence_weights)(x, *a, **kw)
+weights.__doc__ = _influence_weights.__doc__
+from .formula_utils import model_matrix_rhs
+from .rma_util import get_na_action, set_na_action
+from .radial_plot import radial
+from .labbe_plot import labbe
+from .baujat_plot import baujat
+from .likelihood_plot import llplot
+from .qqnorm_plot import qqnorm
+from .regression_plot import regplot
+from .addpoly_plot import addpoly
+from .gosh_plot import gosh, plot_gosh
+from .rma_plot import plot_rma
+from .influence_plot import plot_infl
+from .cumul_plot import plot_cumul
+from .profile_plot import plot_profile
+from .influence_diagnostics import cumul
+from .bias_tests import trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif
+from .profile_likelihood import profile
+from .permutest_location_scale import permutest_ls
+from .profile_ls_methods import profile_rma_ls
+from .profile_sel_methods import profile_selmodel
+from .matreg_fit import matreg, Matreg
+from . import glmm_methods
+from .mf_options import (getmfopt, setmfopt, get_digits, space_on, emmprep, EmmGrid, reporter, reporter_rmd)
+from .datasets import load_metadat, list_metadat, load_dataset, list_datasets, dataset_info, vcv_phylo
+from ._warn import MetaforWarning
 
 __all__ += ["weights", "residuals", "vcov", "df_residual", "nobs", "coef", "fitted", "logLik", "deviance", "AIC",
     "BIC", "dfbetas", "ListRma", "NamedVec", "RmaMh", "RmaPeto", "model_matrix", "radial", "labbe", "baujat",
     "llplot", "qqnorm", "regplot", "addpoly", "gosh", "plot_gosh", "plot_rma", "plot_infl", "plot_cumul",
     "plot_profile", "cumul", "trimfill", "regtest", "ranktest", "fsn", "tes", "hc", "hettest", "vif", "profile",
     "permutest_ls", "profile_rma_ls", "profile_selmodel", "matreg", "Matreg", "getmfopt", "setmfopt", "get_digits",
-    "space_on", "emmprep", "EmmGrid", "reporter", "reporter_rmd", "load_metadat", "list_metadat"]
+    "space_on", "emmprep", "EmmGrid", "reporter", "reporter_rmd", "load_metadat", "list_metadat",
+    "load_dataset", "list_datasets", "dataset_info", "vcv_phylo", "MetaforWarning"]
+
+# ---- Translation groups (tr_*). Each group is imported from its canonical module (the four byte-identical
+# long-named copies were removed on 2026-11-28); the tr_Selection_model_... / tr_rma_model_object_utilities_formula_...
+# modules only re-export, so importing the canonical module exposes the same objects.
+from .tr_contrast_pair_vector_matrix_helpers import contrmat, pairmat, vec2mat, cmicalc
+from .tr_deltamethod_and_se_generics import (deltamethod, DeltaMethod, coef_deltamethod, vcov_deltamethod,
+    render_deltamethod, print_deltamethod, se, se_default, se_rma)
+from .tr_rma_model_object_utilities import (formula_rma, model_matrix_rma, update_rma, simulate_rma, update_formula,
+    deparse_formula, fit_call, RmaCall, rnorm)
+from .tr_list_rma_vcovmat import (subset_list_rma, set_list_rma, head_list_rma, tail_list_rma,
+    as_data_frame_list_rma, as_matrix_list_rma, as_vcovmat, vcov_mat, subset_vcovmat, format_vcovmat,
+    as_data_frame_anova, as_data_frame_list_anova, format_list_anova, print_list_anova, as_data_frame_confint,
+    as_data_frame_list_confint, as_data_frame_vif, as_data_frame, as_matrix)
+from .tr_matreg_methods import (summary_matreg, format_matreg, format_summary_matreg, print_matreg, confint_matreg,
+    format_confint_matreg, print_confint_matreg, predict_matreg, format_predict_matreg, print_predict_matreg,
+    SummaryMatreg, ConfintMatreg, PredictMatreg)
+from .tr_print_rma_mv import render_rma_mv, render_summary_rma_mv, abbreviate
+from .tr_confint_rma_mv import confint_rma_mv, ConfintMvError
+from .tr_other_rma_mv_extractor_diagnostic_methods import (ranef_mv, weights_mv, residuals_mv, anova_mv,
+    cooks_distance_mv, dfbetas_mv)
+from .tr_r_style_printing_of_bias_heterogeneity_influence_results import (render_fsn, render_regtest,
+    render_ranktest, render_tes, render_hc, render_hettest, render_vif, render_infl, render_bias_result)
+from .tr_print_permutest_gosh_profile_selmodel import (render_permutest, render_gosh, render_profile,
+    render_selmodel, format_real)
+from .tr_selmodel_confint_plot import confint_selmodel, plot_selmodel, SelmodelCIError
+from .tr_missing_plot_methods import (plot_permutest, plot_vif, points_regplot, plot_rma_mv, plot_rma_glmm,
+    qqnorm_rma_mv, qqnorm_rma_glmm)
+
+__all__ += ["contrmat", "pairmat", "vec2mat", "cmicalc", "deltamethod", "DeltaMethod", "coef_deltamethod",
+    "vcov_deltamethod", "render_deltamethod", "print_deltamethod", "se", "se_default", "se_rma", "formula_rma",
+    "model_matrix_rma", "update_rma", "simulate_rma", "update_formula", "deparse_formula", "fit_call", "RmaCall",
+    "rnorm", "subset_list_rma", "set_list_rma", "head_list_rma", "tail_list_rma", "as_data_frame_list_rma",
+    "as_matrix_list_rma", "as_vcovmat", "vcov_mat", "subset_vcovmat", "format_vcovmat", "as_data_frame_anova",
+    "as_data_frame_list_anova", "format_list_anova", "print_list_anova", "as_data_frame_confint",
+    "as_data_frame_list_confint", "as_data_frame_vif", "as_data_frame", "as_matrix", "summary_matreg",
+    "format_matreg", "format_summary_matreg", "print_matreg", "confint_matreg", "format_confint_matreg",
+    "print_confint_matreg", "predict_matreg", "format_predict_matreg", "print_predict_matreg", "SummaryMatreg",
+    "ConfintMatreg", "PredictMatreg", "render_rma_mv", "render_summary_rma_mv", "abbreviate", "confint_rma_mv",
+    "ConfintMvError", "ranef_mv", "weights_mv", "residuals_mv", "anova_mv", "cooks_distance_mv", "dfbetas_mv",
+    "render_fsn", "render_regtest", "render_ranktest", "render_tes", "render_hc", "render_hettest", "render_vif",
+    "render_infl", "render_bias_result", "render_permutest", "render_gosh", "render_profile", "render_selmodel",
+    "format_real", "confint_selmodel", "plot_selmodel", "SelmodelCIError", "plot_permutest", "plot_vif",
+    "points_regplot", "plot_rma_mv", "plot_rma_glmm", "qqnorm_rma_mv", "qqnorm_rma_glmm"]
 
 register_escalc_methods()
+
+# ---- R-named generics that dispatch on the class of the fitted object (R: S3 dispatch).  coef, vcov, fitted,
+# residuals, ranef, blup, anova, confint, predict, logLik, AIC, BIC, fitstats, nobs and df_residual dispatch inside
+# uni_methods; the wrappers below cover the generics whose methods live in several modules.
+import functools as _functools
+from . import glmm_methods as _glmm_mod
+from .uni_methods import sigma
+
+
+def _guard(fn, rname, notav=(), nomethod=()):
+    """Wrap ``fn`` with R's class checks: classes in ``notav`` get "Method not available ...", classes in
+    ``nomethod`` get "no applicable method ..." (tags as in uni_methods._klass, plus 'robust')."""
+    @_functools.wraps(fn)
+    def g(x, *a, **kw):
+        tag = _uni_methods_mod._klass(x)
+        tags = {tag, "robust" if _uni_methods_mod._is_robust(x) else None}
+        if tags & set(nomethod):
+            _uni_methods_mod._no_method(rname, x)
+        if tags & set(notav):
+            _uni_methods_mod._not_avail(x)
+        return fn(x, *a, **kw)
+    return g
+
+
+# R refuses these for robust.rma and rma.uni.selmodel fits, and has no method for rma.glmm (influence and
+# leave1out have no method for rma.mv either).
+rstandard = _guard(rstandard, "rstandard", notav=("robust", "sel"), nomethod=("glmm",))
+rstudent = _guard(rstudent, "rstudent", notav=("robust", "sel"), nomethod=("glmm",))
+hatvalues = _guard(hatvalues, "hatvalues", notav=("sel",), nomethod=("glmm",))
+cooks_distance = _guard(cooks_distance, "cooks.distance", notav=("sel",), nomethod=("glmm",))
+dfbetas = _guard(dfbetas, "dfbetas", notav=("robust", "sel"), nomethod=("glmm",))
+influence = _guard(influence, "influence", notav=("robust", "sel"), nomethod=("glmm", "mv"))
+leave1out = _guard(leave1out, "leave1out", notav=("robust", "sel"), nomethod=("glmm", "mv"))
+
+_profile_uni_mv = profile
+
+
+@_functools.wraps(_profile_uni_mv)
+def profile(fitted, *args, **kw):
+    """R: profile() for rma.uni, rma.mv, rma.ls (profile_rma_ls) and rma.uni.selmodel (profile_selmodel) fits."""
+    tag = _uni_methods_mod._klass(fitted)
+    if tag == "glmm":
+        _uni_methods_mod._no_method("profile", fitted)
+    if tag == "sel":
+        return profile_selmodel(fitted, *args, **kw)
+    if isinstance(fitted, RmaLs):
+        return profile_rma_ls(fitted, *args, **kw)
+    return _profile_uni_mv(fitted, *args, **kw)
+
+
+_permutest_uni = permutest
+
+
+@_functools.wraps(_permutest_uni)
+def permutest(x, *args, **kw):
+    """R: permutest() for rma.uni and rma.ls (permutest_ls) fits; R refuses it for robust and selection-model fits
+    and has no method for rma.mv or rma.glmm."""
+    tag = _uni_methods_mod._klass(x)
+    if tag in ("mv", "glmm"):
+        _uni_methods_mod._no_method("permutest", x)
+    if tag == "sel" or _uni_methods_mod._is_robust(x):
+        _uni_methods_mod._not_avail(x)
+    if isinstance(x, RmaLs):
+        return permutest_ls(x, *args, **kw)
+    return _permutest_uni(x, *args, **kw)
+
+
+def model_matrix(x, *args, **kw):
+    """R: model.matrix(object, asdf = FALSE) for a fitted model (all rma classes).
+
+    A formula string as first argument evaluates it as before (``model_matrix_rhs(rhs, data, k)``)."""
+    if isinstance(x, str):
+        return model_matrix_rhs(x, *args, **kw)
+    if _uni_methods_mod._klass(x) == "glmm" and not args and not kw:
+        return _glmm_mod.model_matrix(x)
+    return model_matrix_rma(x, *args, **kw)
+
+
+def formula(x, type="mods", **ddd):
+    """R: formula(x, type = c("mods", "yi", "scale")): the formula of a fitted model, spaced as R prints it
+    (None when there is none)."""
+    f = formula_rma(x, type=type, **ddd)
+    return deparse_formula(f) if isinstance(f, str) else f
+
+
+def update(object, formula_=None, evaluate=True, **extras):
+    """R: update(object, formula., ..., evaluate = TRUE): refit a model with changed arguments.
+
+    Fits made with ``rma``, ``rma_uni``, ``rma_mv``, ``rma_glmm``, ``rma_mh`` and ``rma_peto`` record their call,
+    so ``update(res, mods="~ . + x2")`` works on them directly."""
+    return update_rma(object, formula_, evaluate=evaluate, **extras)
+
+
+def summary(object, *args, **kw):
+    """R: summary(): the summary of a fitted model or matreg fit (prints with the fit statistics)."""
+    from .matreg_fit import Matreg as _Mr
+    if isinstance(object, _Mr):
+        return summary_matreg(object, *args, **kw)
+    s = getattr(object, "summary", None)
+    if callable(s):
+        return s(*args, **kw)
+    raise TypeError("no applicable method for 'summary' applied to an object of class \"%s\"" % type(object).__name__)
+
+
+def plot(x, *args, **kw):
+    """R: plot() for fitted models and for the results of influence, cumul, gosh, profile, permutest, vif and
+    selmodel: dispatches to plot_rma / plot_rma_mv / plot_rma_glmm / plot_infl / plot_cumul / plot_gosh /
+    plot_profile / plot_permutest / plot_vif / plot_selmodel."""
+    from .gosh_plot import Gosh
+    from ._permutest import PermutestRmaUni
+    from .permutest_location_scale import PermutestRmaLs
+    from .bias_tests import BiasResult
+    tag = _uni_methods_mod._klass(x)
+    if tag == "sel":
+        return plot_selmodel(x, *args, **kw)
+    if tag == "mv":
+        return plot_rma_mv(x, *args, **kw)
+    if tag == "glmm":
+        return plot_rma_glmm(x, *args, **kw)
+    if isinstance(x, (RmaUni, RmaMh)):
+        return plot_rma(x, *args, **kw)
+    if isinstance(x, Gosh):
+        return plot_gosh(x, *args, **kw)
+    if isinstance(x, (PermutestRmaUni, PermutestRmaLs)):
+        return plot_permutest(x, *args, **kw)
+    if isinstance(x, BiasResult) and "vif" in getattr(x, "_cls", ""):
+        return plot_vif(x, *args, **kw)
+    if isinstance(x, ListRma) and "inf" in x and "dfbs" in x:
+        return plot_infl(x, *args, **kw)
+    if isinstance(x, ListRma) and "estimate" in x and "order" in x:
+        return plot_cumul(x, *args, **kw)
+    if isinstance(x, dict) and ("comps" in x or "maxll" in x):
+        return plot_profile(x, *args, **kw)
+    raise TypeError("No plot method for an object of class \"%s\"." % type(x).__name__)
+
+
+def head(x, n=6):
+    """R: head(): the first rows of an escalc object or of a list.rma result (n < 0: all but the last |n|)."""
+    if isinstance(x, Escalc):
+        return head_escalc(x, n)
+    if isinstance(x, ListRma):
+        return head_list_rma(x, n)
+    raise TypeError("no applicable method for 'head' applied to an object of class \"%s\"" % type(x).__name__)
+
+
+def tail(x, n=6):
+    """R: tail(): the last rows of a list.rma result (n < 0: all but the first |n|)."""
+    if isinstance(x, ListRma):
+        return tail_list_rma(x, n)
+    raise TypeError("no applicable method for 'tail' applied to an object of class \"%s\"" % type(x).__name__)
+
+
+def aggregate(x, *args, **kw):
+    """R: aggregate() for escalc objects (aggregate.escalc)."""
+    if isinstance(x, Escalc):
+        return aggregate_escalc(x, *args, **kw)
+    raise TypeError("no applicable method for 'aggregate' applied to an object of class \"%s\"" % type(x).__name__)
+
+
+def cbind(*args, **kw):
+    """R: cbind() for escalc objects (cbind.escalc)."""
+    return cbind_escalc(*args, **kw)
+
+
+def rbind(*args, **kw):
+    """R: rbind() for escalc objects (rbind.escalc)."""
+    return rbind_escalc(*args, **kw)
+
+
+def points(x, *args, **kw):
+    """R: points() for the result of regplot() (points.regplot)."""
+    return points_regplot(x, *args, **kw)
+
+
+def simulate(object, *args, **kw):
+    """R: simulate() for fitted rma models (simulate.rma)."""
+    return simulate_rma(object, *args, **kw)
+
+
+def _record_call(fn):
+    """Wrap a model-fitting function so that its result keeps the matched call (R: res$call), which update() and
+    formula-based refits need."""
+    @_functools.wraps(fn)
+    def fit(*args, **kwargs):
+        return fit_call(fn, *args, **kwargs)
+    return fit
+
+
+rma = rma_uni = _record_call(rma_uni)
+rma_mv = _record_call(rma_mv)
+rma_glmm = _record_call(rma_glmm)
+rma_mh = _record_call(rma_mh)
+rma_peto = _record_call(rma_peto)
+
+__all__ += ["get_na_action", "set_na_action", "sigma", "model_matrix_rhs", "formula", "update", "summary", "plot", "head", "tail", "aggregate",
+    "cbind", "rbind", "points", "simulate"]
+
+# R-style default printing (display layer): attaches print/str/summary to the result classes.
+from . import _display  # noqa: E402,F401

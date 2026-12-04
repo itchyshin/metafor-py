@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Python port of robust() for rma.mv objects from the R package 'metafor' 5.3-4
+# Python version of robust() for rma.mv objects from the R package 'metafor' 5.3-4
 # (robust.r, robust.rma.mv.r; pinned commit 0031b3e).  Original R code Copyright (C)
-# Wolfgang Viechtbauer.  This port is distributed under the same licence
+# Wolfgang Viechtbauer.  This version is distributed under the same licence
 # (GPL-2.0-or-later).  See PROVENANCE.md (section S3).
-"""robust(): cluster-robust (sandwich) inference for rma.uni and rma.mv models (see w4_robust.py)."""
+"""robust(): cluster-robust (sandwich) inference for rma.uni and rma.mv models (see robust_methods.py)."""
 
 import copy
 import warnings
@@ -24,10 +24,14 @@ def robust(x, cluster=None, adjust=True, clubSandwich=False, digits=None, **kw):
     ``adjust``: True (CR1, factor n/(n-p)), False (CR0), or 'Stata'/'Stata1'/'Stata2'.
     ``clubSandwich=True``: CR2 (or ``vcov=`` CR0/CR1/CR1p/CR1S/CR3) with Satterthwaite (or ``coef_test=``,
     ``conf_test=``, ``wald_test=``) small-sample tests, computed as the R package clubSandwich does.
-    Implemented in w4_robust.py (W4); the earlier rma.mv-only version is kept as ``_pilot_robust_mv``.
+    Implemented in robust_methods.py; the earlier rma.mv-only version is kept as ``_pilot_robust_mv``.
     """
-    from .w4_robust import robust_w4
-    return robust_w4(x, cluster, adjust=adjust, clubSandwich=clubSandwich, digits=digits, **kw)
+    from .robust_methods import robust_rma
+    from .rma_mh_peto import RmaMh
+    from .uni_methods import _klass, _no_method
+    if isinstance(x, RmaMh) or _klass(x) == "glmm":   # R: robust() has methods for rma.uni and rma.mv only
+        _no_method("robust", x)
+    return robust_rma(x, cluster, adjust=adjust, clubSandwich=clubSandwich, digits=digits, **kw)
 
 
 def _pilot_robust_mv(x, cluster, adjust=True, clubSandwich=False, digits=None, **kw):
@@ -35,13 +39,13 @@ def _pilot_robust_mv(x, cluster, adjust=True, clubSandwich=False, digits=None, *
 
     ``cluster`` is a column name of ``x.data`` or an array of the length of the original data set.
     ``adjust``: True (CR1, factor n/(n-p)), False (CR0), or 'Stata'/'Stata1'/'Stata2'.
-    ``clubSandwich=True`` (CR2 + Satterthwaite via the clubSandwich package) is not ported.
+    ``clubSandwich=True`` (CR2 + Satterthwaite via the clubSandwich package) is not implemented.
     """
     if not isinstance(x, RmaMv):
-        raise NotImplementedInPort("robust() is only ported for rma_mv objects.")
+        raise NotImplementedInPort("robust() is only implemented for rma_mv objects.")
     if clubSandwich:
         raise NotImplementedError("robust(clubSandwich=True) (CR2 cluster-robust inference via the R package "
-                                  "'clubSandwich') is not ported; use clubSandwich=False.")
+                                  "'clubSandwich') is not implemented; use clubSandwich=False.")
     for kk in kw:
         if kk not in ("vcov", "coef_test", "conf_test", "wald_test", "verbose"):
             raise TypeError("Extra argument '%s' disregarded." % kk)
@@ -107,7 +111,8 @@ def _pilot_robust_mv(x, cluster, adjust=True, clubSandwich=False, digits=None, *
     se = np.sqrt(np.diag(vb))
     zval = beta / se
     pval = 2 * stats.t.sf(np.abs(zval), dfs)
-    crit = stats.t.isf(lvl / 2, dfs)
+    from .robust_methods import _qt_upper  # R's qt() to 1e-15 (scipy's quantile alone is off by up to 1e-11)
+    crit = _qt_upper(lvl / 2, dfs) if np.ndim(dfs) else float(_qt_upper(lvl / 2, dfs)[0])
     ci_lb, ci_ub = beta - crit * se, beta + crit * se
     bi = np.array(x.btt) - 1
     try:
