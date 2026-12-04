@@ -25,7 +25,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="bd-announcement" role="note">Preview build of 2026-12-03, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
+<div class="bd-announcement" role="note">Preview build of 2026-12-04, not yet released. <a href="../verification.html">How each function is checked against R</a></div>
 <header class="navbar bd-header">
   <div class="navbar-inner">
     <button class="nav-menu" type="button" aria-label="Open the site menu" aria-expanded="false" aria-controls="site-menu">
@@ -67,7 +67,7 @@
         <input id="nav-search" type="search" name="q" placeholder="Search" autocomplete="off">
         <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
       </form>
-      <span class="version-switch" title="Development build of 2026-12-03">dev</span>
+      <span class="version-switch" title="Development build of 2026-12-04">dev</span>
       <a class="icon-link" href="https://github.com/itchyshin/metafor-py" title="GitHub" aria-label="metafor-py on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -312,6 +312,8 @@
           <li><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></li>
           <li><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></li>
           <li><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></li>
+          <li><a href="get_na_action.html"><code>get_na_action</code></a></li>
+          <li><a href="set_na_action.html"><code>set_na_action</code></a></li>
           <li><a href="model_matrix_rhs.html"><code>model_matrix_rhs</code></a></li>
         </ul></details></li>
         <li><details class="ref-group"><summary>Data types</summary><ul>
@@ -377,7 +379,7 @@
 <p>An object of class <code>&quot;hettest&quot;</code>. The object is a list containing the following components:</p><table class="ref"><thead><tr><th>Field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>statistic</code></td><td><code>statistic</code></td><td>the test statistic (one per requested test).</td></tr><tr><td><code>df</code></td><td><code>df</code></td><td>the degrees of freedom.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>the p-value.</td></tr><tr><td><code>tau2i</code></td><td><code>tau2i</code></td><td>the estimated $\tau^2_i$ values from the saturated random-effects model.</td></tr><tr><td><code>se_tau2i</code></td><td><code>se.tau2i</code></td><td>the corresponding standard errors (only when running a Wald-type test).</td></tr><tr><td><code>statistic_boot</code></td><td><code>statistic.boot</code></td><td>the bootstrap values of the test statistic (only when bootstrapping).</td></tr><tr><td><code>method, test, boot, iter</code></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table><p>The results are formatted and printed with the <code>print</code> function.</p></section>
 <section id="note">
 <h2>Note<a class="headerlink" href="#note" title="Link to this heading">¶</a></h2>
-<p>The saturated random-effects model is fitted with an iterative algorithm, alternating between the computation of the $\tau^2_i$ estimates and the estimate of $\mu$. By default, the initial $\tau^2_i$ values are set equal to the $\τ²$ estimate from the standard random-effects model. This process continues for a maximum of 1000 iterations until the change in all of the estimated $\tau^2_i$ values is smaller than $10^{-8}$ from one iteration to the next. The starting $\tau^2_i$ values, threshold, and maximum number of iterations can be adjusted via the control argument by setting control={&quot;tau2i_init&quot;: values, &quot;threshold&quot;: value, &quot;maxiter&quot;: value}.</p><p>When bootstrapping, the iterative algorithm must be run for each bootstrap sample. In rare cases, the algorithm may not converge. The output shows for how many bootstrap samples the calculations could be completed (this should usually be &#x27;1000 / 1000&#x27;).</p><p>The print method arguments of R&#x27;s print.hettest (x, digits=x$digits, ...) correspond to render_hettest(x, digits=None).</p></section>
+<p>The saturated random-effects model is fitted with an iterative algorithm, alternating between the computation of the $\tau^2_i$ estimates and the estimate of $\mu$. By default, the initial $\tau^2_i$ values are set equal to the $\tau^2$ estimate from the standard random-effects model. This process continues for a maximum of 1000 iterations until the change in all of the estimated $\tau^2_i$ values is smaller than $10^{-8}$ from one iteration to the next. The starting $\tau^2_i$ values, threshold, and maximum number of iterations can be adjusted via the control argument by setting control={&quot;tau2i_init&quot;: values, &quot;threshold&quot;: value, &quot;maxiter&quot;: value}.</p><p>When bootstrapping, the iterative algorithm must be run for each bootstrap sample. In rare cases, the algorithm may not converge. The output shows for how many bootstrap samples the calculations could be completed (this should usually be &#x27;1000 / 1000&#x27;).</p><p>The print method arguments of R&#x27;s print.hettest (x, digits=x$digits, ...) correspond to render_hettest(x, digits=None).</p></section>
 <section id="author">
 <h2>Author<a class="headerlink" href="#author" title="Link to this heading">¶</a></h2>
 <p>Wolfgang Viechtbauer (wvb@metafor-project.org, <a href="https://www.metafor-project.org">https://www.metafor-project.org</a>).</p><p class="small py-credit">metafor for Python is by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</p></section>
@@ -468,7 +470,7 @@ X^2(df = 47) = 73.2355, p = 0.0650
   <div class="footer-inner">
     <div class="footer-start">
 <p class="copyright">Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python version). GPL-2.0-only.</p>
-<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-03.</p>
+<p>Translated from the R package metafor 5.3-4 by Wolfgang Viechtbauer (pinned commit 0031b3e) and modified (translated to Python, 2026); see the per-file provenance notes in the <a href="https://github.com/itchyshin/metafor-py">repository</a>. This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations. Built 2026-12-04.</p>
     </div>
     <div class="footer-end">
 <p>Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.</p>
