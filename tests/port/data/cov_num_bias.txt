@@ -1,0 +1,174 @@
+# numeric oracle cases for bias_tests.py (regtest, ranktest, fsn, tes, hc, hettest, trimfill, vif), dat.bcg (RR), metafor 5.3-4
+@R fR <- rma(yi, vi, data=bcg); fN <- rma(yi, vi, ni=ni, data=bcg); fFE <- rma(yi, vi, data=bcg, method="FE"); fM <- rma(yi, vi, data=bcg, mods=~ablat); fM2 <- rma(yi, vi, data=bcg, mods=~ablat+year); fDL <- rma(yi, vi, data=bcg, method="DL"); fMN <- rma(yi, vi, ni=ni, mods=~ablat, data=bcg)
+@P rma = lambda **k: rma_uni(yi=bcg["yi"], vi=bcg["vi"], data=bcg, **k)
+@P fR = rma(); fN = rma(ni=bcg["ni"]); fFE = rma(method="FE"); fM = rma(mods="~ ablat"); fM2 = rma(mods="~ ablat + year"); fDL = rma(method="DL"); fMN = rma(ni=bcg["ni"], mods="~ ablat")
+# ---- regtest
+rt.basic ;; G(regtest(fR), "zval pval dfs") ;; G(regtest(fR), "zval pval dfs")
+rt.fe ;; G(regtest(fFE), "zval pval dfs") ;; G(regtest(fFE), "zval pval dfs")
+rt.lm ;; G(regtest(fR, model="lm"), "zval pval dfs") ;; G(regtest(fR, model="lm"), "zval pval dfs")
+rt.vi ;; G(regtest(fR, predictor="vi"), "zval pval") ;; G(regtest(fR, predictor="vi"), "zval pval")
+rt.wi ;; G(regtest(fR, predictor="vi", model="lm"), "zval pval dfs") ;; G(regtest(fR, predictor="vi", model="lm"), "zval pval dfs")
+rt.ni ;; G(regtest(fN, predictor="ni"), "zval pval") ;; G(regtest(fN, predictor="ni"), "zval pval")
+rt.ninv ;; G(regtest(fN, predictor="ninv"), "zval pval") ;; G(regtest(fN, predictor="ninv"), "zval pval")
+rt.sqrtni ;; G(regtest(fN, predictor="sqrtni"), "zval pval") ;; G(regtest(fN, predictor="sqrtni"), "zval pval")
+rt.sqrtninv ;; G(regtest(fN, predictor="sqrtninv"), "zval pval") ;; G(regtest(fN, predictor="sqrtninv"), "zval pval")
+rt.lni ;; G(regtest(fN, predictor="lni"), "zval pval") ;; G(regtest(fN, predictor="lni"), "zval pval")
+rt.noni ;; regtest(fR, predictor="ni")$zval ;; regtest(fR, predictor="ni").zval
+rt.badpred ;; regtest(fR, predictor="zzz")$zval ;; regtest(fR, predictor="zzz").zval
+rt.badmodel ;; regtest(fR, model="zzz")$zval ;; regtest(fR, model="zzz").zval
+rt.mods ;; G(regtest(fM), "zval pval dfs") ;; G(regtest(fM), "zval pval dfs")
+rt.mods.lm ;; G(regtest(fM, model="lm"), "zval pval dfs") ;; G(regtest(fM, model="lm"), "zval pval dfs")
+rt.mods.ni ;; G(regtest(fMN, predictor="ni"), "zval pval") ;; G(regtest(fMN, predictor="ni"), "zval pval")
+rt.vec ;; G(regtest(bcg$yi, vi=bcg$vi), "zval pval") ;; G(regtest(bcg["yi"], vi=bcg["vi"]), "zval pval")
+rt.vec.sei ;; G(regtest(bcg$yi, sei=sqrt(bcg$vi)), "zval pval") ;; G(regtest(bcg["yi"], sei=np.sqrt(bcg["vi"])), "zval pval")
+rt.vec.ni ;; G(regtest(bcg$yi, vi=bcg$vi, ni=bcg$ni, predictor="ni"), "zval pval") ;; G(regtest(bcg["yi"], vi=bcg["vi"], ni=bcg["ni"], predictor="ni"), "zval pval")
+rt.vec.nilen ;; regtest(bcg$yi, vi=bcg$vi, ni=1:5, predictor="ni")$zval ;; regtest(bcg["yi"], vi=bcg["vi"], ni=np.arange(1, 6), predictor="ni").zval
+rt.vec.novi ;; regtest(bcg$yi)$zval ;; regtest(bcg["yi"]).zval
+rt.vec.len ;; regtest(bcg$yi, vi=bcg$vi[1:5])$zval ;; regtest(bcg["yi"], vi=bcg["vi"][:5]).zval
+rt.vec.nilen2 ;; regtest(bcg$yi, vi=bcg$vi, ni=bcg$ni[1:5])$zval ;; regtest(bcg["yi"], vi=bcg["vi"], ni=bcg["ni"][:5]).zval
+rt.data ;; G(regtest(yi, vi, data=bcg), "zval pval") ;; G(regtest("yi", vi="vi", data=bcg), "zval pval")
+rt.data.badvar ;; regtest(yi, vi=zzz, data=bcg)$zval ;; regtest("yi", vi="zzz", data=bcg).zval
+rt.subset ;; G(regtest(yi, vi, data=bcg, subset=1:10), "zval pval") ;; G(regtest("yi", vi="vi", data=bcg, subset=list(range(1, 11))), "zval pval")
+rt.subset.bad ;; regtest(yi, vi, data=bcg, subset="a")$zval ;; regtest("yi", vi="vi", data=bcg, subset="a").zval
+rt.x.bad ;; regtest("a")$zval ;; regtest("a").zval
+rt.digits ;; G(regtest(fR, digits=2), "zval pval") ;; G(regtest(fR, digits=2), "zval pval")
+rt.ret.fit ;; G(regtest(fR, ret.fit=TRUE)$fit, "beta se") ;; G(regtest(fR, ret_fit=True).fit, "beta se")
+rt.nona ;; G(regtest(rma(yi, vi, data=bcg, subset=-3), predictor="vi"), "zval pval") ;; G(regtest(rma(subset=[-3]), predictor="vi"), "zval pval")
+# ---- ranktest
+rk.basic ;; G(ranktest(fR), "tau pval") ;; G(ranktest(fR), "tau pval")
+rk.fe ;; G(ranktest(fFE), "tau pval") ;; G(ranktest(fFE), "tau pval")
+rk.mods ;; G(ranktest(fM), "tau pval") ;; G(ranktest(fM), "tau pval")
+rk.vec ;; G(ranktest(bcg$yi, vi=bcg$vi), "tau pval") ;; G(ranktest(bcg["yi"], vi=bcg["vi"]), "tau pval")
+rk.vec.sei ;; G(ranktest(bcg$yi, sei=sqrt(bcg$vi)), "tau pval") ;; G(ranktest(bcg["yi"], sei=np.sqrt(bcg["vi"])), "tau pval")
+rk.vec.novi ;; ranktest(bcg$yi)$tau ;; ranktest(bcg["yi"]).tau
+rk.vec.len ;; ranktest(bcg$yi, vi=bcg$vi[1:5])$tau ;; ranktest(bcg["yi"], vi=bcg["vi"][:5]).tau
+rk.ties ;; G(ranktest(c(bcg$yi[1:6], bcg$yi[1:6]), vi=c(bcg$vi[1:6], bcg$vi[1:6])), "tau pval") ;; G(ranktest(np.concatenate([bcg["yi"][:6], bcg["yi"][:6]]), vi=np.concatenate([bcg["vi"][:6], bcg["vi"][:6]])), "tau pval")
+rk.data ;; G(ranktest(yi, vi, data=bcg), "tau pval") ;; G(ranktest("yi", vi="vi", data=bcg), "tau pval")
+rk.x.bad ;; ranktest("a")$tau ;; ranktest("a").tau
+rk.subset ;; G(ranktest(yi, vi, data=bcg, subset=1:9), "tau pval") ;; G(ranktest("yi", vi="vi", data=bcg, subset=list(range(1, 10))), "tau pval")
+# ---- fsn
+fs.rosenthal ;; G(fsn(yi, vi, data=bcg), "fsnum pval alpha") ;; G(fsn("yi", vi="vi", data=bcg), "fsnum pval alpha")
+fs.rosenthal.fit ;; G(fsn(fR), "fsnum pval alpha") ;; G(fsn(fR), "fsnum pval alpha")
+fs.rosenthal.fit.fe ;; G(fsn(fFE), "fsnum pval alpha") ;; G(fsn(fFE), "fsnum pval alpha")
+fs.rosenthal.sei ;; G(fsn(bcg$yi, sei=sqrt(bcg$vi)), "fsnum pval") ;; G(fsn(bcg["yi"], sei=np.sqrt(bcg["vi"])), "fsnum pval")
+fs.orwin ;; G(fsn(yi, vi, data=bcg, type="Orwin"), "fsnum meanes target") ;; G(fsn("yi", vi="vi", data=bcg, type="Orwin"), "fsnum meanes target")
+fs.orwin.target ;; G(fsn(yi, vi, data=bcg, type="Orwin", target=-0.1), "fsnum meanes target") ;; G(fsn("yi", vi="vi", data=bcg, type="Orwin", target=-0.1), "fsnum meanes target")
+fs.orwin.method ;; G(fsn(yi, vi, data=bcg, type="Orwin", method="DL"), "fsnum meanes target") ;; G(fsn("yi", vi="vi", data=bcg, type="Orwin", method="DL"), "fsnum meanes target")
+fs.rosenberg ;; G(fsn(yi, vi, data=bcg, type="Rosenberg"), "fsnum est pval") ;; G(fsn("yi", vi="vi", data=bcg, type="Rosenberg"), "fsnum est pval")
+fs.general ;; G(fsn(yi, vi, data=bcg, type="General"), "fsnum est pval") ;; G(fsn("yi", vi="vi", data=bcg, type="General"), "fsnum est pval")
+fs.general.rand ;; G(fsn(yi, vi, data=bcg, type="General", method="REML"), "fsnum est pval") ;; G(fsn("yi", vi="vi", data=bcg, type="General", method="REML"), "fsnum est pval")
+fs.general.target ;; G(fsn(yi, vi, data=bcg, type="General", target=-0.3), "fsnum est pval") ;; G(fsn("yi", vi="vi", data=bcg, type="General", target=-0.3), "fsnum est pval")
+fs.general.target2 ;; G(fsn(yi, vi, data=bcg, type="General", target=-1), "fsnum est pval") ;; G(fsn("yi", vi="vi", data=bcg, type="General", target=-1), "fsnum est pval")
+fs.general.target3 ;; G(fsn(yi, vi, data=bcg, type="General", target=0.5, method="REML"), "fsnum est pval") ;; G(fsn("yi", vi="vi", data=bcg, type="General", target=0.5, method="REML"), "fsnum est pval")
+fs.general.mods ;; fsn(fM, type="General")$fsnum ;; fsn(fM, type="General").fsnum
+fs.fisher ;; G(fsn(yi, vi, data=bcg, type="Fisher"), "fsnum pval") ;; G(fsn("yi", vi="vi", data=bcg, type="Fisher"), "fsnum pval")
+fs.alpha ;; G(fsn(yi, vi, data=bcg, alpha=0.01), "fsnum pval") ;; G(fsn("yi", vi="vi", data=bcg, alpha=0.01), "fsnum pval")
+fs.exact ;; G(fsn(yi, vi, data=bcg, type="Rosenberg", exact=TRUE), "fsnum est") ;; G(fsn("yi", vi="vi", data=bcg, type="Rosenberg", exact=True), "fsnum est")
+fs.type.bad ;; fsn(yi, vi, data=bcg, type="zzz")$fsnum ;; fsn("yi", vi="vi", data=bcg, type="zzz").fsnum
+fs.x.bad ;; fsn("a")$fsnum ;; fsn("a").fsnum
+fs.novi ;; fsn(bcg$yi)$fsnum ;; fsn(bcg["yi"]).fsnum
+fs.len ;; fsn(bcg$yi, vi=bcg$vi[1:5])$fsnum ;; fsn(bcg["yi"], vi=bcg["vi"][:5]).fsnum
+fs.alpha.bad ;; fsn(yi, vi, data=bcg, alpha=c(0.1,0.2))$fsnum ;; fsn("yi", vi="vi", data=bcg, alpha=[0.1, 0.2]).fsnum
+fs.pos ;; G(fsn(abs(bcg$yi), vi=bcg$vi), "fsnum") ;; G(fsn(np.abs(bcg["yi"]), vi=bcg["vi"]), "fsnum")
+fs.nonsig ;; G(fsn(rep(0.01, 5), vi=rep(0.1, 5)), "fsnum pval") ;; G(fsn(np.repeat(0.01, 5), vi=np.repeat(0.1, 5)), "fsnum pval")
+# ---- tes
+te.basic ;; G(tes(fR), "k O E OEratio X2 pval power") ;; G(tes(fR), "k O E OEratio X2 pval power")
+te.fe ;; G(tes(fFE), "k O E pval") ;; G(tes(fFE), "k O E pval")
+te.theta ;; G(tes(fR, theta=-0.5), "O E pval") ;; G(tes(fR, theta=-0.5), "O E pval")
+te.tau2 ;; G(tes(fR, tau2=0.1), "O E pval") ;; G(tes(fR, tau2=0.1), "O E pval")
+te.tau2.theta ;; G(tes(fR, theta=-0.5, tau2=0.1), "O E pval") ;; G(tes(fR, theta=-0.5, tau2=0.1), "O E pval")
+te.test.chi2 ;; G(tes(fR, test="chi2"), "X2 pval") ;; G(tes(fR, test="chi2"), "X2 pval")
+te.test.binom ;; G(tes(fR, test="binom"), "pval") ;; G(tes(fR, test="binom"), "pval")
+te.test.exact ;; G(tes(fR, test="exact"), "pval") ;; G(tes(fR, test="exact"), "pval")
+te.test.bad ;; tes(fR, test="zzz")$pval ;; tes(fR, test="zzz").pval
+te.alt.less ;; G(tes(fR, alternative="less"), "O E pval") ;; G(tes(fR, alternative="less"), "O E pval")
+te.alt.greater ;; G(tes(fR, alternative="greater"), "O E pval") ;; G(tes(fR, alternative="greater"), "O E pval")
+te.alt.bad ;; tes(fR, alternative="zzz")$pval ;; tes(fR, alternative="zzz").pval
+te.H0 ;; G(tes(fR, H0=-0.2), "O E pval") ;; G(tes(fR, H0=-0.2), "O E pval")
+te.alpha ;; G(tes(fR, alpha=0.1), "O E pval") ;; G(tes(fR, alpha=0.1), "O E pval")
+te.alpha.bad ;; tes(fR, alpha=c(0.1,0.2))$pval ;; tes(fR, alpha=[0.1, 0.2]).pval
+te.vec ;; G(tes(bcg$yi, vi=bcg$vi), "k O E pval") ;; G(tes(bcg["yi"], vi=bcg["vi"]), "k O E pval")
+te.vec.sei ;; G(tes(bcg$yi, sei=sqrt(bcg$vi)), "k O E pval") ;; G(tes(bcg["yi"], sei=np.sqrt(bcg["vi"])), "k O E pval")
+te.vec.novi ;; tes(bcg$yi)$pval ;; tes(bcg["yi"]).pval
+te.vec.len ;; tes(bcg$yi, vi=bcg$vi[1:5])$pval ;; tes(bcg["yi"], vi=bcg["vi"][:5]).pval
+te.vec.tau2 ;; G(tes(bcg$yi, vi=bcg$vi, tau2=0.2), "O E pval") ;; G(tes(bcg["yi"], vi=bcg["vi"], tau2=0.2), "O E pval")
+te.x.bad ;; tes("a")$pval ;; tes("a").pval
+te.tesalpha.bad ;; tes(fR, tes.alternative="less")$theta.lim ;; tes(fR, tes_alternative="less").theta_lim
+te.tesalpha.val ;; G(tes(fR, tes.alpha=0.05), "theta.lim") ;; G(tes(fR, tes_alpha=0.05), "theta_lim")
+te.tesalpha.neg ;; tes(fR, tes.alpha=2)$theta.lim ;; tes(fR, tes_alpha=2).theta_lim
+te.tesalpha.len ;; tes(fR, tes.alpha=c(0.1,0.2))$theta.lim ;; tes(fR, tes_alpha=[0.1, 0.2]).theta_lim
+te.k0 ;; tes(numeric(0), vi=numeric(0))$pval ;; tes(np.array([]), vi=np.array([])).pval
+te.mods ;; tes(fM)$pval ;; tes(fM).pval
+te.nonpos.vi ;; tes(c(0.1,0.2,0.3), vi=c(0.1,0,0.2))$pval ;; tes(np.array([0.1, 0.2, 0.3]), vi=np.array([0.1, 0, 0.2])).pval
+# ---- hc
+hc.basic ;; G(hc(fR), "beta se ci.lb ci.ub tau2") ;; G(hc(fR), "beta se ci.lb ci.ub tau2")
+hc.transf ;; G(hc(fR, transf=exp), "beta ci.lb ci.ub") ;; G(hc(fR, transf=np.exp), "beta ci.lb ci.ub")
+hc.fe ;; G(hc(fFE), "beta se") ;; G(hc(fFE), "beta se")
+hc.mods ;; hc(fM)$beta ;; hc(fM).beta
+hc.control ;; G(hc(fR, control=list(tol=1e-4)), "beta se") ;; G(hc(fR, control=dict(tol=1e-4)), "beta se")
+hc.dl ;; G(hc(fDL), "beta se ci.lb ci.ub") ;; G(hc(fDL), "beta se ci.lb ci.ub")
+hc.nonpos ;; hc(rma(c(0.1,0.2,0.3), c(0.1,0,0.2)))$beta ;; hc(rma_uni(np.array([0.1, 0.2, 0.3]), np.array([0.1, 0, 0.2]))).beta
+# ---- hettest
+ht.score ;; G(hettest(fR, boot=FALSE), "statistic df pval") ;; G(hettest(fR, boot=False), "statistic df pval")
+ht.lrt ;; G(hettest(fR, test="LRT", boot=FALSE), "statistic df pval") ;; G(hettest(fR, test="LRT", boot=False), "statistic df pval")
+ht.wald ;; G(hettest(fR, test="Wald", boot=FALSE), "statistic df pval") ;; G(hettest(fR, test="Wald", boot=False), "statistic df pval")
+ht.gof ;; G(hettest(fR, test="GOF", boot=FALSE), "statistic df pval") ;; G(hettest(fR, test="GOF", boot=False), "statistic df pval")
+ht.method.ml ;; G(hettest(fR, method="ML", boot=FALSE), "statistic df pval") ;; G(hettest(fR, method="ML", boot=False), "statistic df pval")
+ht.method.dl ;; G(hettest(fR, method="DL", boot=FALSE), "statistic df pval") ;; G(hettest(fR, method="DL", boot=False), "statistic df pval")
+ht.vec ;; G(hettest(bcg$yi, vi=bcg$vi, boot=FALSE), "statistic df pval") ;; G(hettest(bcg["yi"], vi=bcg["vi"], boot=False), "statistic df pval")
+ht.vec.novi ;; hettest(bcg$yi, boot=FALSE)$pval ;; hettest(bcg["yi"], boot=False).pval
+ht.vec.len ;; hettest(bcg$yi, vi=bcg$vi[1:5], boot=FALSE)$pval ;; hettest(bcg["yi"], vi=bcg["vi"][:5], boot=False).pval
+ht.test.bad ;; hettest(fR, test="zzz", boot=FALSE)$pval ;; hettest(fR, test="zzz", boot=False).pval
+ht.init.na ;; hettest(fR, boot=FALSE, control=list(tau2i.init=rep(NA, 13)))$pval ;; hettest(fR, boot=False, control=dict(tau2i_init=[np.nan] * 13)).pval
+ht.init.neg ;; hettest(fR, boot=FALSE, control=list(tau2i.init=rep(-1, 13)))$pval ;; hettest(fR, boot=False, control=dict(tau2i_init=[-1.0] * 13)).pval
+ht.init.len ;; hettest(fR, boot=FALSE, control=list(tau2i.init=c(0.1, 0.2)))$pval ;; hettest(fR, boot=False, control=dict(tau2i_init=[0.1, 0.2])).pval
+ht.x.bad ;; hettest("a", boot=FALSE)$pval ;; hettest("a", boot=False).pval
+ht.mods ;; hettest(fM, boot=FALSE)$pval ;; hettest(fM, boot=False).pval
+# ---- trimfill
+tf.l0 ;; G(trimfill(fR), "k0 beta se") ;; G(trimfill(fR), "k0 beta se")
+tf.r0 ;; G(trimfill(fR, estimator="R0"), "k0 beta se") ;; G(trimfill(fR, estimator="R0"), "k0 beta se")
+tf.q0 ;; G(trimfill(fR, estimator="Q0"), "k0 beta se") ;; G(trimfill(fR, estimator="Q0"), "k0 beta se")
+tf.left ;; G(trimfill(fR, side="left"), "k0 beta se") ;; G(trimfill(fR, side="left"), "k0 beta se")
+tf.right ;; G(trimfill(fR, side="right"), "k0 beta se") ;; G(trimfill(fR, side="right"), "k0 beta se")
+tf.fe ;; G(trimfill(fFE), "k0 beta se") ;; G(trimfill(fFE), "k0 beta se")
+tf.mods ;; trimfill(fM)$k0 ;; trimfill(fM).k0
+tf.est.bad ;; trimfill(fR, estimator="zzz")$k0 ;; trimfill(fR, estimator="zzz").k0
+tf.maxiter ;; G(trimfill(fR, maxiter=2), "k0 beta") ;; G(trimfill(fR, maxiter=2), "k0 beta")
+# ---- vif
+@R VV <- function(v) as.vector(sapply(v$vif, function(z) c(z$vif, z$sif, z$m)))
+@P VV = lambda v: np.array([[z["vif"], z["sif"], z["m"]] for z in v.vif], float).ravel()
+@R fM3 <- rma(yi, vi, data=bcg, mods=~ablat+year+factor(alloc))
+@P fM3 = rma(mods="~ ablat + year + factor(alloc)")
+vf.basic ;; as.numeric(vif(fM2)$vifs) ;; np.asarray(vif(fM2).vifs, float)
+vf.table ;; VV(vif(fM2)) ;; VV(vif(fM2))
+vf.btt ;; VV(vif(fM2, btt=2)) ;; VV(vif(fM2, btt=2))
+vf.btt.23 ;; VV(vif(fM2, btt=2:3)) ;; VV(vif(fM2, btt=[2, 3]))
+vf.btt.list ;; VV(vif(fM3, btt=list(2, 3:5))) ;; VV(vif(fM3, btt=[[2], [3, 4, 5]]))
+vf.btt.names ;; VV(vif(fM2, btt="ablat")) ;; VV(vif(fM2, btt="ablat"))
+vf.btt.bad ;; VV(vif(fM2, btt=9)) ;; VV(vif(fM2, btt=9))
+vf.reestimate ;; as.numeric(vif(fM2, reestimate=TRUE)$vifs) ;; np.asarray(vif(fM2, reestimate=True).vifs, float)
+vf.reestimate.ml ;; as.numeric(vif(rma(yi, vi, data=bcg, mods=~ablat+year, method="ML"), reestimate=TRUE)$vifs) ;; np.asarray(vif(rma(mods="~ ablat + year", method="ML"), reestimate=True).vifs, float)
+vf.fe ;; as.numeric(vif(rma(yi, vi, data=bcg, mods=~ablat+year, method="FE"))$vifs) ;; np.asarray(vif(rma(mods="~ ablat + year", method="FE")).vifs, float)
+vf.m3 ;; as.numeric(vif(fM3)$vifs) ;; np.asarray(vif(fM3).vifs, float)
+vf.noint ;; as.numeric(vif(rma(yi, vi, data=bcg, mods=~ablat+year-1))$vifs) ;; np.asarray(vif(rma(mods="~ ablat + year - 1")).vifs, float)
+vf.intonly ;; vif(fR)$vifs ;; vif(rma()).vifs
+vf.one ;; vif(fM)$vifs ;; vif(fM).vifs
+vf.att ;; vif(fM2, att=1)$vifs ;; vif(fM2, att=1).vifs
+vf.nonrma ;; vif(5)$vifs ;; vif(5).vifs
+# ---- vif for rma.mv fits
+@R mv1 <- rma.mv(yi, vi, mods=~ablat+year, random=~1|trial, data=bcg); mv2 <- rma.mv(yi, vi, mods=~ablat+year+factor(alloc), random=~1|trial, data=bcg); mvR <- rma.mv(yi, vi, mods=~ablat+year, random=~1|trial, R=list(trial=`dimnames<-`(diag(13), list(sort(unique(bcg$trial)), sort(unique(bcg$trial))))), data=bcg)
+@R bcg2 <- bcg; bcg2$trial2 <- bcg2$trial; mv3 <- rma.mv(yi, vi, mods=~ablat+year, random=list(~1|trial, ~1|trial2), data=bcg2); mvH <- rma.mv(yi, vi, mods=~ablat+year, random=~1|trial, data=bcg, method="ML")
+@P mv1 = rma_mv(bcg["yi"], bcg["vi"], mods="~ ablat + year", random="~ 1 | trial", data=bcg); mv2 = rma_mv(bcg["yi"], bcg["vi"], mods="~ ablat + year + factor(alloc)", random="~ 1 | trial", data=bcg)
+@P bcg2 = dict(bcg, trial2=bcg["trial"]); mv3 = rma_mv(bcg2["yi"], bcg2["vi"], mods="~ ablat + year", random=["~ 1 | trial", "~ 1 | trial2"], data=bcg2); mvH = rma_mv(bcg["yi"], bcg["vi"], mods="~ ablat + year", random="~ 1 | trial", data=bcg, method="ML")
+vm.basic ;; as.numeric(vif(mv1)$vifs) ;; np.asarray(vif(mv1).vifs, float)
+vm.table ;; VV(vif(mv1)) ;; VV(vif(mv1))
+vm.btt ;; VV(vif(mv2, btt=list(2, 3:5))) ;; VV(vif(mv2, btt=[[2], [3, 4, 5]]))
+vm.btt.names ;; VV(vif(mv2, btt="ablat")) ;; VV(vif(mv2, btt="ablat"))
+vm.reestimate ;; as.numeric(vif(mv1, reestimate=TRUE)$vifs) ;; np.asarray(vif(mv1, reestimate=True).vifs, float)
+vm.reestimate.btt ;; VV(vif(mv2, btt=list(2, 3:5), reestimate=TRUE)) ;; VV(vif(mv2, btt=[[2], [3, 4, 5]], reestimate=True))
+vm.reestimate.two ;; as.numeric(vif(mv3, reestimate=TRUE)$vifs) ;; np.asarray(vif(mv3, reestimate=True).vifs, float)
+vm.reestimate.ml ;; as.numeric(vif(mvH, reestimate=TRUE)$vifs) ;; np.asarray(vif(mvH, reestimate=True).vifs, float)
+vm.reestimate.R ;; as.numeric(vif(mvR, reestimate=TRUE)$vifs) ;; np.asarray(vif(rma_mv(bcg["yi"], bcg["vi"], mods="~ ablat + year", random="~ 1 | trial", R={"trial": (np.eye(13), [str(int(v)) for v in sorted(set(bcg["trial"]))])}, data=bcg), reestimate=True).vifs, float)
+vm.att ;; vif(mv1, att=1)$vifs ;; vif(mv1, att=1).vifs
+vm.intonly ;; vif(rma.mv(yi, vi, random=~1|trial, data=bcg))$vifs ;; vif(rma_mv(bcg["yi"], bcg["vi"], random="~ 1 | trial", data=bcg)).vifs
+vm.sim.bad ;; vif(mv1, sim=TRUE)$vifs ;; vif(mv1, sim=True).vifs

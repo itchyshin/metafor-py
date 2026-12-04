@@ -35,7 +35,7 @@ def _fit(subset=None, na_rows=()):
 
 
 def test_nobs_all_subset_is_count_not_index_sum():
-    f = _fit(subset=np.arange(13))                    # 0-based indices 0..12 -> index sum would be 78
+    f = _fit(subset=np.arange(1, 14))                 # R's 1-based study numbers 1..13 -> index sum would be 91
     v = U.nobs(f, all=True)
     assert v["subset"] == 13, v
     assert v["studies"] == 13 and v["data"] == 16 and v["not.na"] == 13 and v["effective"] == 13
@@ -60,7 +60,7 @@ def test_s_levels_f_copied_before_na_removal():
 
 def test_s_levels_f_after_subset_before_na():
     # subset drops group "a" (rows 0..3): R subsets mf.s first, then copies levels
-    f = _fit(subset=np.arange(4, 16), na_rows=(15,))   # NA in the last row of "d"; "d" still has 3 rows
+    f = _fit(subset=np.arange(5, 17), na_rows=(15,))   # R 1-based rows 5..16; NA in the last row of "d"
     assert f.s_levels_f == [["b", "c", "d"]] and f.s_levels == [["b", "c", "d"]]
 
 

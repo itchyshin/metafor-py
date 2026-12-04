@@ -1,0 +1,102 @@
+# numeric oracle cases for rma_uni.py (tau2 estimators and their fallbacks, location-scale starting values), dat.bcg (RR), metafor 5.3-4
+@R EF <- "tau2 se.tau2 beta se QE I2 H2"
+@P EF = "tau2 se.tau2 beta se QE I2 H2"
+@P rma = lambda **k: rma_uni(yi=bcg["yi"], vi=bcg["vi"], data=bcg, **k)
+# plain estimators
+e.hs ;; G(rma(yi, vi, data=bcg, method="HS"), EF) ;; G(rma(method="HS"), EF)
+e.hsk ;; G(rma(yi, vi, data=bcg, method="HSk"), EF) ;; G(rma(method="HSk"), EF)
+e.he ;; G(rma(yi, vi, data=bcg, method="HE"), EF) ;; G(rma(method="HE"), EF)
+e.dl ;; G(rma(yi, vi, data=bcg, method="DL"), EF) ;; G(rma(method="DL"), EF)
+e.dlit ;; G(rma(yi, vi, data=bcg, method="DLIT"), EF) ;; G(rma(method="DLIT"), EF)
+e.sj ;; G(rma(yi, vi, data=bcg, method="SJ"), EF) ;; G(rma(method="SJ"), EF)
+e.sjit ;; G(rma(yi, vi, data=bcg, method="SJIT"), EF) ;; G(rma(method="SJIT"), EF)
+e.ml ;; G(rma(yi, vi, data=bcg, method="ML"), EF) ;; G(rma(method="ML"), EF)
+e.reml ;; G(rma(yi, vi, data=bcg, method="REML"), EF) ;; G(rma(method="REML"), EF)
+e.eb ;; G(rma(yi, vi, data=bcg, method="EB"), EF) ;; G(rma(method="EB"), EF)
+e.pm ;; G(rma(yi, vi, data=bcg, method="PM"), EF) ;; G(rma(method="PM"), EF)
+e.pmm ;; G(rma(yi, vi, data=bcg, method="PMM"), EF) ;; G(rma(method="PMM"), EF)
+e.genq ;; G(rma(yi, vi, data=bcg, method="GENQ", weights=1/vi), EF) ;; G(rma(method="GENQ", weights=1 / bcg["vi"]), EF)
+e.genqm ;; G(rma(yi, vi, data=bcg, method="GENQM", weights=1/vi), EF) ;; G(rma(method="GENQM", weights=1 / bcg["vi"]), EF)
+e.genq.noweights ;; rma(yi, vi, data=bcg, method="GENQ")$tau2 ;; rma(method="GENQ").tau2
+e.genqm.noweights ;; rma(yi, vi, data=bcg, method="GENQM")$tau2 ;; rma(method="GENQM").tau2
+e.mods.hs ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="HS"), EF) ;; G(rma(mods="~ ablat", method="HS"), EF)
+e.mods.he ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="HE"), EF) ;; G(rma(mods="~ ablat", method="HE"), EF)
+e.mods.sj ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="SJ"), EF) ;; G(rma(mods="~ ablat", method="SJ"), EF)
+e.mods.sjit ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="SJIT"), EF) ;; G(rma(mods="~ ablat", method="SJIT"), EF)
+e.mods.dlit ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="DLIT"), EF) ;; G(rma(mods="~ ablat", method="DLIT"), EF)
+e.mods.eb ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="EB"), EF) ;; G(rma(mods="~ ablat", method="EB"), EF)
+e.mods.pm ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="PM"), EF) ;; G(rma(mods="~ ablat", method="PM"), EF)
+e.mods.pmm ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="PMM"), EF) ;; G(rma(mods="~ ablat", method="PMM"), EF)
+e.mods.genqm ;; G(rma(yi, vi, data=bcg, mods=~ablat, method="GENQM", weights=1/vi), EF) ;; G(rma(mods="~ ablat", method="GENQM", weights=1 / bcg["vi"]), EF)
+# convergence failures and fallback methods
+e.dlit.maxiter ;; rma(yi, vi, data=bcg, method="DLIT", control=list(maxiter=2))$tau2 ;; rma(method="DLIT", control=dict(maxiter=2)).tau2
+e.dlit.fallback ;; G(rma(yi, vi, data=bcg, method=c("DLIT","HE"), control=list(maxiter=2), verbose=TRUE), "tau2") ;; G(rma(method=["DLIT", "HE"], control=dict(maxiter=2), verbose=True), "tau2")
+e.sjit.maxiter ;; rma(yi, vi, data=bcg, method="SJIT", control=list(maxiter=2))$tau2 ;; rma(method="SJIT", control=dict(maxiter=2)).tau2
+e.sjit.fallback ;; G(rma(yi, vi, data=bcg, method=c("SJIT","DL"), control=list(maxiter=2), verbose=TRUE), "tau2") ;; G(rma(method=["SJIT", "DL"], control=dict(maxiter=2), verbose=True), "tau2")
+e.ml.maxiter ;; rma(yi, vi, data=bcg, method="ML", control=list(maxiter=2))$tau2 ;; rma(method="ML", control=dict(maxiter=2)).tau2
+e.reml.maxiter ;; rma(yi, vi, data=bcg, method="REML", control=list(maxiter=2))$tau2 ;; rma(method="REML", control=dict(maxiter=2)).tau2
+e.eb.maxiter ;; rma(yi, vi, data=bcg, method="EB", control=list(maxiter=2))$tau2 ;; rma(method="EB", control=dict(maxiter=2)).tau2
+e.reml.fallback ;; G(rma(yi, vi, data=bcg, method=c("REML","DL"), control=list(maxiter=2), verbose=TRUE), "tau2") ;; G(rma(method=["REML", "DL"], control=dict(maxiter=2), verbose=True), "tau2")
+e.pm.taumax ;; rma(yi, vi, data=bcg, method="PM", control=list(tau2.max=0.01))$tau2 ;; rma(method="PM", control=dict(tau2_max=0.01)).tau2
+e.pm.taumax.fallback ;; G(rma(yi, vi, data=bcg, method=c("PM","DL"), control=list(tau2.max=0.01), verbose=TRUE), "tau2") ;; G(rma(method=["PM", "DL"], control=dict(tau2_max=0.01), verbose=True), "tau2")
+e.pmm.taumax ;; rma(yi, vi, data=bcg, method="PMM", control=list(tau2.max=0.01))$tau2 ;; rma(method="PMM", control=dict(tau2_max=0.01)).tau2
+e.pmm.taumax.fallback ;; G(rma(yi, vi, data=bcg, method=c("PMM","DL"), control=list(tau2.max=0.01), verbose=TRUE), "tau2") ;; G(rma(method=["PMM", "DL"], control=dict(tau2_max=0.01), verbose=True), "tau2")
+e.genqm.taumax ;; rma(yi, vi, data=bcg, method="GENQM", weights=1/vi, control=list(tau2.max=0.01))$tau2 ;; rma(method="GENQM", weights=1 / bcg["vi"], control=dict(tau2_max=0.01)).tau2
+e.genqm.taumax.fallback ;; G(rma(yi, vi, data=bcg, method=c("GENQM","DL"), weights=1/vi, control=list(tau2.max=0.01), verbose=TRUE), "tau2") ;; G(rma(method=["GENQM", "DL"], weights=1 / bcg["vi"], control=dict(tau2_max=0.01), verbose=True), "tau2")
+e.pm.taumin ;; G(rma(yi, vi, data=bcg, method="PM", control=list(tau2.min=0.5, tau2.max=0.6)), "tau2") ;; G(rma(method="PM", control=dict(tau2_min=0.5, tau2_max=0.6)), "tau2")
+e.pmm.taumin ;; G(rma(yi, vi, data=bcg, method="PMM", control=list(tau2.min=0.5, tau2.max=0.6)), "tau2") ;; G(rma(method="PMM", control=dict(tau2_min=0.5, tau2_max=0.6)), "tau2")
+e.genqm.taumin ;; G(rma(yi, vi, data=bcg, method="GENQM", weights=1/vi, control=list(tau2.min=0.5, tau2.max=0.6)), "tau2") ;; G(rma(method="GENQM", weights=1 / bcg["vi"], control=dict(tau2_min=0.5, tau2_max=0.6)), "tau2")
+e.reml.taumin ;; G(rma(yi, vi, data=bcg, method="REML", control=list(tau2.min=0.5)), "tau2") ;; G(rma(method="REML", control=dict(tau2_min=0.5)), "tau2")
+e.reml.negmin ;; rma(yi, vi, data=bcg, method="REML", control=list(tau2.min=-0.02))$tau2 ;; rma(method="REML", control=dict(tau2_min=-0.02)).tau2
+e.ml.negmin ;; rma(yi, vi, data=bcg, method="ML", control=list(tau2.min=-0.02))$tau2 ;; rma(method="ML", control=dict(tau2_min=-0.02)).tau2
+e.eb.negmin ;; rma(yi, vi, data=bcg, method="EB", control=list(tau2.min=-0.02))$tau2 ;; rma(method="EB", control=dict(tau2_min=-0.02)).tau2
+e.dlit.negmin ;; rma(yi, vi, data=bcg, method="DLIT", control=list(tau2.min=-0.02))$tau2 ;; rma(method="DLIT", control=dict(tau2_min=-0.02)).tau2
+e.sjit.negmin ;; rma(yi, vi, data=bcg, method="SJIT", control=list(tau2.min=-0.02))$tau2 ;; rma(method="SJIT", control=dict(tau2_min=-0.02)).tau2
+e.sjit.init ;; G(rma(yi, vi, data=bcg, method="SJIT", control=list(tau2.init=0.5)), "tau2") ;; G(rma(method="SJIT", control=dict(tau2_init=0.5)), "tau2")
+e.dlit.init ;; G(rma(yi, vi, data=bcg, method="DLIT", control=list(tau2.init=0.5)), "tau2") ;; G(rma(method="DLIT", control=dict(tau2_init=0.5)), "tau2")
+e.reml.init ;; G(rma(yi, vi, data=bcg, method="REML", control=list(tau2.init=0.5)), "tau2") ;; G(rma(method="REML", control=dict(tau2_init=0.5)), "tau2")
+e.reml.stepadj ;; G(rma(yi, vi, data=bcg, method="REML", control=list(stepadj=0.5)), "tau2") ;; G(rma(method="REML", control=dict(stepadj=0.5)), "tau2")
+e.zero.vi ;; rma(c(0.1,0.2,0.4), c(0,0.1,0.2), method="DLIT")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([0, 0.1, 0.2]), method="DLIT").tau2
+e.zero.vi.reml ;; rma(c(0.1,0.2,0.4), c(0,0.1,0.2), method="REML")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([0, 0.1, 0.2]), method="REML").tau2
+e.neg.vi ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="REML")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="REML").tau2
+e.neg.vi.ml ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="ML")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="ML").tau2
+e.neg.vi.eb ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="EB")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="EB").tau2
+e.neg.vi.dl ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="DL")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="DL").tau2
+e.neg.vi.dlit ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="DLIT")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="DLIT").tau2
+e.neg.vi.sj ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="SJ")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="SJ").tau2
+e.neg.vi.pm ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="PM")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="PM").tau2
+e.neg.vi.he ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="HE")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="HE").tau2
+e.neg.vi.hs ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="HS")$tau2 ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="HS").tau2
+e.neg.vi.fe ;; rma(c(0.1,0.2,0.4), c(-0.01,0.1,0.2), method="FE")$beta ;; rma_uni(np.array([0.1, 0.2, 0.4]), np.array([-0.01, 0.1, 0.2]), method="FE").beta
+e.tau2.fixed ;; G(rma(yi, vi, data=bcg, tau2=0.1), EF) ;; G(rma(tau2=0.1), EF)
+e.tau2.fixed.dlit ;; G(rma(yi, vi, data=bcg, method="DLIT", tau2=0.1), "tau2 beta") ;; G(rma(method="DLIT", tau2=0.1), "tau2 beta")
+e.tau2.fixed.sjit ;; G(rma(yi, vi, data=bcg, method="SJIT", tau2=0.1), "tau2 beta") ;; G(rma(method="SJIT", tau2=0.1), "tau2 beta")
+e.tau2.fixed.genq ;; G(rma(yi, vi, data=bcg, method="GENQ", weights=1/vi, tau2=0.1), "tau2 beta") ;; G(rma(method="GENQ", weights=1 / bcg["vi"], tau2=0.1), "tau2 beta")
+e.tau2.fixed.genqm ;; G(rma(yi, vi, data=bcg, method="GENQM", weights=1/vi, tau2=0.1), "tau2 beta") ;; G(rma(method="GENQM", weights=1 / bcg["vi"], tau2=0.1), "tau2 beta")
+e.tau2.fixed.pm ;; G(rma(yi, vi, data=bcg, method="PM", tau2=0.1), "tau2 beta") ;; G(rma(method="PM", tau2=0.1), "tau2 beta")
+e.tau2.fixed.pmm ;; G(rma(yi, vi, data=bcg, method="PMM", tau2=0.1), "tau2 beta") ;; G(rma(method="PMM", tau2=0.1), "tau2 beta")
+e.tau2.fixed.eb ;; G(rma(yi, vi, data=bcg, method="EB", tau2=0.1), "tau2 beta") ;; G(rma(method="EB", tau2=0.1), "tau2 beta")
+e.tau2.fixed.sj ;; G(rma(yi, vi, data=bcg, method="SJ", tau2=0.1), "tau2 beta") ;; G(rma(method="SJ", tau2=0.1), "tau2 beta")
+e.tau2.fixed.he ;; G(rma(yi, vi, data=bcg, method="HE", tau2=0.1), "tau2 beta") ;; G(rma(method="HE", tau2=0.1), "tau2 beta")
+e.tau2.fixed.hs ;; G(rma(yi, vi, data=bcg, method="HS", tau2=0.1), "tau2 beta") ;; G(rma(method="HS", tau2=0.1), "tau2 beta")
+e.tau2.fixed.hsk ;; G(rma(yi, vi, data=bcg, method="HSk", tau2=0.1), "tau2 beta") ;; G(rma(method="HSk", tau2=0.1), "tau2 beta")
+e.tau2.fixed.ml ;; G(rma(yi, vi, data=bcg, method="ML", tau2=0.1), "tau2 beta") ;; G(rma(method="ML", tau2=0.1), "tau2 beta")
+e.tau2.vec ;; G(rma(yi, vi, data=bcg, tau2=c(0.1, 0.2)), "tau2 beta") ;; G(rma(tau2=[0.1, 0.2]), "tau2 beta")
+e.tau2.neg ;; rma(yi, vi, data=bcg, tau2=-0.1)$tau2 ;; rma(tau2=-0.1).tau2
+e.k1 ;; G(rma(0.3, 0.1), "beta se tau2") ;; G(rma_uni(np.array([0.3]), np.array([0.1])), "beta se tau2")
+e.k2.hs ;; G(rma(c(0.3, 0.6), c(0.1, 0.1), method="HS"), "beta se tau2") ;; G(rma_uni(np.array([0.3, 0.6]), np.array([0.1, 0.1]), method="HS"), "beta se tau2")
+e.p.gt.k ;; rma(c(0.3,0.6), c(0.1,0.1), mods=cbind(c(1,2), c(3,5), c(7,9)))$tau2 ;; rma_uni(np.array([0.3, 0.6]), np.array([0.1, 0.1]), mods=np.column_stack([[1, 2], [3, 5], [7, 9]])).tau2
+e.method.bad ;; rma(yi, vi, data=bcg, method=c("DL","zzz"))$tau2 ;; rma(method=["DL", "zzz"]).tau2
+# location-scale starting values and fitting corner cases (Hessian based: rtol 6e-3)
+@R LS <- "beta alpha tau2"
+@P LS = "beta alpha"
+ls.hs ;; G(rma(yi, vi, data=bcg, scale=~ablat, control=list(alpha.init=c(-1, 0))), "beta alpha") ;; G(rma(scale="~ ablat", control=dict(alpha_init=[-1, 0])), "beta alpha")
+ls.alpha.init.len ;; rma(yi, vi, data=bcg, scale=~ablat, control=list(alpha.init=c(1,2,3)))$alpha ;; rma(scale="~ ablat", control=dict(alpha_init=[1, 2, 3])).alpha
+ls.beta.init.na ;; rma(yi, vi, data=bcg, mods=~ablat, scale=~ablat, control=list(beta.init=c(NA, 0.1)))$beta ;; rma(mods="~ ablat", scale="~ ablat", control=dict(beta_init=[np.nan, 0.1])).beta
+ls.beta.init ;; G(rma(yi, vi, data=bcg, mods=~ablat, scale=~ablat, control=list(beta.init=c(0, 0))), "beta alpha") ;; G(rma(mods="~ ablat", scale="~ ablat", control=dict(beta_init=[0, 0])), "beta alpha")
+ls.scale.rankdef ;; rma(yi, vi, data=bcg, scale=cbind(bcg$ablat, 2*bcg$ablat))$alpha ;; rma(scale=np.column_stack([bcg["ablat"], 2 * bcg["ablat"]])).alpha
+ls.scale.two ;; G(rma(yi, vi, data=bcg, scale=~ablat+year), "beta alpha") ;; G(rma(scale="~ ablat + year"), "beta alpha")
+ls.method.ml ;; G(rma(yi, vi, data=bcg, scale=~ablat, method="ML"), "beta alpha") ;; G(rma(scale="~ ablat", method="ML"), "beta alpha")
+ls.method.dl ;; rma(yi, vi, data=bcg, scale=~ablat, method="DL")$alpha ;; rma(scale="~ ablat", method="DL").alpha
+ls.alpha.fixed ;; G(rma(yi, vi, data=bcg, scale=~ablat, alpha=c(-1, NA)), "beta alpha") ;; G(rma(scale="~ ablat", alpha=[-1, np.nan]), "beta alpha")
+ls.link.identity ;; G(rma(yi, vi, data=bcg, scale=~ablat, link="identity", control=list(alpha.init=c(0.3, 0))), "beta alpha") ;; G(rma(scale="~ ablat", link="identity", control=dict(alpha_init=[0.3, 0])), "beta alpha")

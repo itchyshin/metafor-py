@@ -18,7 +18,8 @@ from metafor._plot_utils import r_pretty
 from metafor._forest import forest
 from metafor._funnel import funnel
 
-ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s4s7.json"
+import oracle_paths as _op  # noqa: E402
+ORACLE = _op.here("oracle_stage", "oracle-s4s7.json")
 with open(ORACLE) as fh:
     _O = json.load(fh)
 
@@ -74,7 +75,8 @@ def test_funnel_reference_bound():
 def test_funnel_draws_figure():
     f = funnel(RES, yaxis="sei", label="out", slab=TRIAL)
     assert f.fig is not None and f.ax is f["ax"]
-    assert len(f.ax.collections) == 1 and len(f.ax.collections[0].get_offsets()) == 13
+    # one marker per study (the renderer draws each point as its own marker line)
+    assert sum(1 for ln in f.ax.lines if ln.get_marker() not in (None, "None", "")) == 13
     assert f.ax.get_ylim()[0] > f.ax.get_ylim()[1], "sei axis must be inverted (0 at the top)"
     assert f.ax.get_ylabel() == "Standard Error" and f.ax.get_xlabel() == "Log Risk Ratio"
     plt.close(f.fig)
@@ -117,11 +119,12 @@ def test_forest_plot_data_meta_regression():
 
 def test_forest_order_obs_sorts_studies():
     f = forest(RES, slab=TRIAL, order="obs")
-    labs = [t.get_text() for t in f.ax.texts]
     # R: sort.vec = order(yi) is assigned to rows k:1, so the smallest yi is drawn at the TOP
     order = np.argsort(RES.yi, kind="stable")
-    y_of = {t.get_text(): t.get_position()[1] for t in f.ax.texts if t.get_text() in {str(s) for s in TRIAL}
-            and t.get_position()[0] == f["textpos"][0]}
+    # the study labels are R's text(textpos[1], rows, slab, pos=4) call
+    rec = [r for r in f["trace"] if r["fn"] == "text" and r["args"].get("pos") == 4
+           and np.size(r["args"].get("labels")) == len(TRIAL)][0]
+    y_of = {str(s): float(y) for s, y in zip(rec["args"]["labels"], np.ravel(rec["args"]["y"]))}
     ys = [y_of[str(TRIAL[i])] for i in order]
     assert ys == sorted(ys, reverse=True), "studies must appear in increasing yi order from the top"
     plt.close(f.fig)

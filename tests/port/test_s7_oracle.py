@@ -5,7 +5,7 @@ permutest: exact enumeration reproduces R (rtol 1e-8); the random-draw version c
 set.seed() streams, so it is tested for convergence to the exact p-value within Monte Carlo error.
 selmodel: the log-likelihood is tested AT R's parameter values (tolerance 1e-8); fitted estimates are
 compared at rtol 1e-5.  The port runs a port of R's optim(BFGS), so in practice agreement is far tighter
-(see the measured gaps in PROVENANCE-S4S7.md) but the asserted tolerance is the one stated in the task.
+(see the measured gaps in src/metafor/PROVENANCE-S4S7.md) but the asserted tolerance is the one stated in the task.
 """
 import json
 import math
@@ -17,7 +17,8 @@ from metafor import rma
 from metafor._permutest import permutest
 from metafor._selmodel import selmodel
 
-ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s4s7.json"
+import oracle_paths as _op  # noqa: E402
+ORACLE = _op.here("oracle_stage", "oracle-s4s7.json")
 with open(ORACLE) as fh:
     _O = json.load(fh)
 
@@ -232,9 +233,7 @@ def test_selmodel_other_types_run_and_fixed_arguments():
         assert r.type == ty and math.isfinite(r.ll) and r.LRT >= 0
     r = _fit_sel("halfnorm", alternative="two.sided")
     assert r.alternative == "two.sided" and math.isfinite(r.ll)
-    try:
-        _fit_sel("stepcon", steps=[0.5, 1])
-    except NotImplementedError:
-        pass
-    else:
-        raise AssertionError("stepcon should be reported as not ported")
+    # PYFIX17: type="stepcon" is fitted with the translation of Rsolnp::solnp (checked against R in
+    # test_pyfix17_stepcon.py); here only that it runs and keeps delta non-increasing
+    r = _fit_sel("stepcon", steps=[0.5, 1])
+    assert r.type == "stepcon" and math.isfinite(r.ll) and r.delta[0] == 1 and r.delta[1] <= 1

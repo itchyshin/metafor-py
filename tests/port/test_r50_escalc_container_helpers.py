@@ -16,7 +16,7 @@ from metafor import escalc_methods as em  # noqa: E402
 from metafor.escalc import escalc  # noqa: E402
 
 em.register_escalc_methods()
-with open(os.path.join(HERE, "oracle_r50", "escalc_container_helpers.json")) as fh:
+with open(os.path.join(HERE, "oracle_r50", "escalc_container_helpers" + os.environ.get("METAFOR_ORACLE_SUFFIX", "") + ".json")) as fh:
     O = json.load(fh)
 OUT, D = O["outputs"], O["inputs"]["data"]
 RTOL = 1e-8

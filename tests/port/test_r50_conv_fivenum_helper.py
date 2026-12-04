@@ -5,18 +5,21 @@ Tolerance 1e-8 relative (atol 1e-12); nothing loosened, failures are recorded an
 run `python tests/port/test_r50_conv_fivenum_helper.py` (also collected by pytest, one test per method/dist).
 The oracle script called conv.fivenum(..., test=FALSE) (R's default is test=TRUE, which returns NA for rows
 failing the skewness test), so the Python call passes test=False to match.
-Oracle cases with ok=false (R packages estmeansd / metaBLUE missing) only check that Python does not
-return numbers silently: it must raise (NotImplementedInPort), as those methods are not ported."""
+Oracle cases with ok=false because R packages estmeansd / metaBLUE were missing when the oracle was made are not
+comparable here (PYFIX17 ported those methods; they are checked against fresh R in test_pyfix17_fivenum.py): they
+are reported as SKIPPED (PYFIX18; before, they counted as passes without checking anything).
+Other ok=false cases must raise in Python too."""
 import json
 import os
 import warnings
 
 import numpy as np
+import pytest
 
 from metafor.conv import conv_fivenum
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-O = json.load(open(os.path.join(HERE, "oracle_r50", "conv_fivenum_helper.json")))
+O = json.load(open(os.path.join(HERE, "oracle_r50", "conv_fivenum_helper" + os.environ.get("METAFOR_ORACLE_SUFFIX", "") + ".json")))
 IN, OUT = O["inputs"], O["outputs"]
 RT, AT = 1e-8, 1e-12
 CASES = ["%s|%s" % (m, d) for d in IN["dists"] for m in IN["methods"]]
@@ -42,6 +45,8 @@ def check_one(key):
         grid = [g for g in grid if g["min"] > 0]
     kw = {k: [g[k] for g in grid] for k in ("min", "q1", "median", "q3", "max", "n")}
     if not exp["ok"]:
+        if str(exp.get("error", "")).startswith("Please install the "):
+            return None, "R package missing in the 5.0-1 oracle; see test_pyfix17_fivenum.py"
         try:
             conv_fivenum(method=method, dist=dist, test=False, **kw)
         except Exception as ex:  # noqa: BLE001
@@ -62,18 +67,17 @@ def check_one(key):
     return (not bad), "; ".join(bad) if bad else "ok"
 
 
-def test_conv_fivenum():
-    bad = []
-    for key in CASES:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            try:
-                ok, msg = check_one(key)
-            except Exception as ex:  # noqa: BLE001
-                ok, msg = False, "%s: %s" % (type(ex).__name__, ex)
-        if not ok:
-            bad.append("%s %s" % (key, msg))
-    assert not bad, "\n".join(bad)
+@pytest.mark.parametrize("key", CASES)
+def test_conv_fivenum(key):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            ok, msg = check_one(key)
+        except Exception as ex:  # noqa: BLE001
+            ok, msg = False, "%s: %s" % (type(ex).__name__, ex)
+    if ok is None:
+        pytest.skip(msg)
+    assert ok, "%s %s" % (key, msg)
 
 
 def main():
@@ -85,7 +89,9 @@ def main():
                 ok, msg = check_one(key)
             except Exception as ex:  # noqa: BLE001
                 ok, msg = False, "%s: %s" % (type(ex).__name__, ex)
-        print("%-4s %-14s %s" % ("ok" if ok else "FAIL", key, msg))
+        print("%-4s %-14s %s" % ("skip" if ok is None else ("ok" if ok else "FAIL"), key, msg))
+        if ok is None:
+            continue
         if ok:
             npass += 1
         else:

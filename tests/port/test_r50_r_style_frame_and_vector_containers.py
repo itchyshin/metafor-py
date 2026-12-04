@@ -22,7 +22,7 @@ from metafor.reshape import RArray, RFrame, RList, Factor, _wrap  # noqa: E402
 from metafor._rhelp import RFactor  # noqa: E402
 from metafor.uni_methods import NamedVec  # noqa: E402
 
-with open(os.path.join(HERE, "oracle_r50", "r_style_frame_and_vector_containers.json")) as fh:
+with open(os.path.join(HERE, "oracle_r50", "r_style_frame_and_vector_containers" + os.environ.get("METAFOR_ORACLE_SUFFIX", "") + ".json")) as fh:
     O = json.load(fh)
 INP, OUT = O["inputs"], O["outputs"]
 RTOL = 1e-8

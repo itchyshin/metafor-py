@@ -1,0 +1,11 @@
+# Oracle: p.adjust (all methods, NAs, ties, n = 0..8, 40), make.names(unique=TRUE), as.character(<double>) for rma_util helpers; R 4.6.0.
+# Run from tests/port: Rscript data/make_cov_rma_util_oracle.R  (writes data/cov_rma_util_R.json)
+suppressMessages(library(jsonlite))
+set.seed(3); out <- list()
+ps <- list(c(0.01,0.04,0.03), c(0.5), c(0.2,0.01), c(0.001,0.02,0.02,0.4,0.9,NA), runif(8), c(0.05,0.05,0.05,0.2), runif(40)^3, c(NA,NA,0.3), c(1,1,1), c(0.01,NA,0.02,0.5,0.03,0.04,0.2))
+for (p in ps) for (m in c("holm","hochberg","hommel","bonferroni","BH","BY","fdr","none")) out[[length(out)+1]] <- list(type="pa", p=p, method=m, res=p.adjust(p, m))
+nm <- list(c("a","b","a","a.1"), c("1x","x y","if","TRUE","a-b",""), c("x","x","x"), c("_a","é","a b c"), c(".1", "..2", "Inf", "NA"))
+for (n in nm) out[[length(out)+1]] <- list(type="mn", x=n, res=make.names(n, unique=TRUE))
+for (n in nm[1:3]) out[[length(out)+1]] <- list(type="mn2", x=n, res=make.names(n, unique=FALSE))
+write_json(out, "data/cov_rma_util_R.json", auto_unbox=TRUE, digits=NA, null="null", na="string")
+cat(length(out), "\n")

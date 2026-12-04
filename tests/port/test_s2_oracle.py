@@ -14,7 +14,8 @@ import pytest
 from metafor import (RmaLs, anova, blup, confint, cooks_distance, fitstats, hatvalues, leave1out, predict,
                           ranef, rma, rma_mh, rma_peto, rma_uni, rstandard, rstudent)
 
-ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s2.json"
+import oracle_paths as _op  # noqa: E402
+ORACLE = _op.here("oracle_stage", "oracle-s2.json")
 with open(ORACLE) as fh:
     _O = json.load(fh)
 

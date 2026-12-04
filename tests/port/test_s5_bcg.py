@@ -13,8 +13,7 @@ from metafor import anova, confint, escalc, leave1out, predict, rma
 
 _HERE = os.path.dirname(__file__)
 _CAND = [os.environ.get("ORACLE_S5", ""),
-         os.path.join(_HERE, "data", "oracle-s5.json"),
-         "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s5.json"]
+         os.path.join(_HERE, "data", "oracle-s5.json")]
 _PATH = next(p for p in _CAND if p and os.path.exists(p))
 with open(_PATH) as fh:
     O = json.load(fh)
@@ -101,16 +100,17 @@ def test_methods_and_repr_agree():
 
 
 def test_subset_slab_consistency():
-    """subset (mask or unsorted integer indices) + NA + slab: every method must label rows consistently."""
+    """subset (R's rule: 1-based numbers in any order select a mask) + NA + slab: every method must label rows
+    consistently, in the original study order (R: .chksubset returns a logical vector)."""
     yi = np.array([.1, .5, np.nan, .3, .8, .2, .4, .9])
     vi = np.array([.1, .2, .1, .1, .3, .2, .1, .2])
     slab = np.array(list("abcdefgh"))
-    exp_slab = ["h", "a", "b", "e", "f", "g"]
-    r = rma(yi, vi, mods=np.arange(8.), slab=slab, subset=np.array([7, 0, 1, 2, 4, 5, 6]))
-    assert list(r.ids) == [8, 1, 2, 3, 5, 6, 7] and r.k == 6 and r.k_f == 7
+    exp_slab = ["a", "b", "e", "f", "g", "h"]
+    r = rma(yi, vi, mods=np.arange(8.), slab=slab, subset=np.array([8, 1, 2, 3, 5, 6, 7]))
+    assert list(r.ids) == [1, 2, 3, 5, 6, 7, 8] and r.k == 6 and r.k_f == 7
     for got in (r.predict().slab, r.rstandard().slab, r.blup().slab, r.influence().inf["slab"]):
         assert list(got) == exp_slab
-    r0 = rma(yi, vi, slab=slab, subset=np.array([7, 0, 1, 2, 4, 5, 6]))
+    r0 = rma(yi, vi, slab=slab, subset=np.array([8, 1, 2, 3, 5, 6, 7]))
     assert list(r0.leave1out().slab) == ["-" + s for s in exp_slab]
     r1 = rma(yi, vi, slab=slab, subset=np.array([True, True, True, False, True, True, True, True]))
     assert list(r1.slab) == list("abcefgh")

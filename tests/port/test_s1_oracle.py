@@ -9,7 +9,8 @@ import pytest
 from metafor import (escalc, transf_arcsin, transf_iarcsin, transf_ilogit,
                           transf_logit, transf_rtoz, transf_ztor)
 
-ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s1.json"
+import oracle_paths as _op  # noqa: E402
+ORACLE = _op.here("oracle_stage", "oracle-s1.json")
 with open(ORACLE) as fh:
     _O = json.load(fh)
 

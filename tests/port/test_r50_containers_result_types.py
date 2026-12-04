@@ -14,12 +14,12 @@ import numpy as np
 
 from metafor import rma_uni, rma_mv, rma_mh, rma_peto, rma_glmm, escalc
 from metafor import (Escalc, RmaUni, RmaLs, RmaMh, RmaPeto, RmaMv, RmaGlmm, ListRma)
-from metafor.w4_influence import leave1out, cumul
-from metafor.w5_matreg import matreg, Matreg
+from metafor.influence_diagnostics import leave1out, cumul
+from metafor.matreg_fit import matreg, Matreg
 from metafor._permutest import permutest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-O = json.load(open(os.path.join(HERE, "oracle_r50", "containers_result_types.json")))
+O = json.load(open(os.path.join(HERE, "oracle_r50", "containers_result_types" + os.environ.get("METAFOR_ORACLE_SUFFIX", "") + ".json")))
 IN, OUT = O["inputs"], O["outputs"]
 RT, AT = 1e-8, 1e-12
 

@@ -14,10 +14,10 @@ Layers
   3. Full fits.  glmer's optimiser (bobyqa, ftol 1e-8) stops short of the exact maximum (its own log likelihood
      is 2e-7 below this port's for UM.FS); this port converges to the exact optimum.  Gaps per quantity are
      measured and every exception to the default rtol 1e-4 is listed in TOL_OVERRIDE.
-  4. The part of R that is *not* reproducible: for UM.RS (Laplace) lme4's reported covariance matrix is the
-     inverse of a finite-difference Hessian of the deviance that is itself only accurate to ~1% (the PIRLS
-     tolerance); the port returns the exact inverse observed information.  See PROVENANCE-S6.md.
-CM.EL cases hold R's error ("install BiasedUrn"), which this R lacked; the port implements CM.EL (w6_glmm_cm.py)
+  4. UM.RS (Laplace): lme4's reported covariance matrix is the inverse of a finite-difference Hessian of a
+     deviance evaluated with loosely converged random effects, taken at the stopping point of its simplex
+     search.  metafor._glmm_lme4 follows these steps, so the UM.RS quantities agree to about 1e-5.
+CM.EL cases hold R's error ("install BiasedUrn"), which this R lacked; the port implements CM.EL (glmm_cm.py)
 and is checked against an independent scipy likelihood instead.
 """
 import json
@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover
 from metafor import _glmm
 from metafor import rma_glmm
 
-ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s6.json"
+ORACLE = __file__.rsplit("/", 1)[0] + "/data/oracle-s6.json"   # copy of planning/p5/oracle-s6.json
 with open(ORACLE) as fh:
     _O = json.load(fh)
 CASES = {c["id"]: c for c in _O["cases"]}
@@ -67,17 +67,11 @@ TOL_OVERRIDE = {
     ("UM.FS-ML", "dev"): (3e-4, ATOL),           # measured 1.3e-4 (dev = 3.59, a small difference of large numbers)
     ("UM.FS-ML-mods", "pval"): (1e-3, 0),        # measured 5.7e-5
     ("UM.FS-ML-mods", "QMp"): (1e-3, 0),         # measured 5.7e-5
-    # UM.RS-ML: lme4's vcov = inverse of a noisy FD Hessian (module docstring, layer 4)
-    ("UM.RS-ML", "se"): (1e-2, ATOL),            # measured 3.7e-3
-    ("UM.RS-ML", "zval"): (1e-2, ATOL),          # measured 3.6e-3
-    ("UM.RS-ML", "ci.lb"): (5e-3, ATOL),         # measured 1.3e-3
-    ("UM.RS-ML", "ci.ub"): (5e-3, ATOL),         # measured 3.1e-3
-    ("UM.RS-ML", "pval"): (1.5e-1, 0),           # measured 7.0e-2
-    ("UM.RS-ML", "QMp"): (1.5e-1, 0),            # measured 7.0e-2
-    ("UM.RS-ML", "QM"): (1.5e-2, ATOL),          # measured 7.3e-3
-    ("UM.RS-ML", "vb"): (1.5e-2, ATOL),          # measured 7.5e-3
-    ("UM.RS-ML", "QE.Wld"): (7e-3, ATOL),        # measured 3.6e-3 (Wald test uses the saturated glmer's noisy vcov)
-    ("UM.RS-ML", "QEp.Wld"): (5e-1, 0),          # measured 3.1e-1 (p = 3e-28)
+    # UM.RS-ML: glmer()'s own sequence of steps is followed (metafor._glmm_lme4); only the p-values of the
+    # tests (p = 1e-5 and 3e-28, which magnify a 1e-5 gap in the statistic) stay above the default
+    ("UM.RS-ML", "pval"): (1e-3, 0),             # measured 2.3e-4 (was 7.0e-2 at the exact maximum)
+    ("UM.RS-ML", "QMp"): (1e-3, 0),              # measured 2.3e-4 (was 7.0e-2)
+    ("UM.RS-ML", "QEp.Wld"): (5e-3, 0),          # p = 3e-28 (was 3.1e-1)
     ("UM.RS-ML", "QEp.LRT"): (1e-5, 0),          # measured 1.7e-6
 }
 
@@ -181,7 +175,8 @@ def test_likelihood_at_lme4_parameters_um_rs():
     # lme4's PIRLS is converged only to ~1e-5 in the deviance
     assert abs(ll - LME4_RS_LOGLIK) < 2e-5
     assert abs(ll - CASES["UM.RS-ML"]["ll"]) < 2e-5
-    assert fit("UM.RS-ML").fit_stats["ML"]["ll"] >= ll - 1e-9
+    # the fit follows glmer() to its stopping point (not the exact maximum), so its log likelihood equals R's
+    assert abs(fit("UM.RS-ML").fit_stats["ML"]["ll"] - CASES["UM.RS-ML"]["ll"]) < 1e-6
 
 
 def test_um_rs_fe_nagq7_lme4_loglik_quirk():

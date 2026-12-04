@@ -10,10 +10,10 @@ import warnings
 import numpy as np
 
 from metafor import rma_uni, rma_mv, rma_mh, rma_peto, uni_methods as U
-from metafor.w5_matreg import matreg
+from metafor.matreg_fit import matreg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-O = json.load(open(os.path.join(HERE, "oracle_r50", "fit_statistics.json")))
+O = json.load(open(os.path.join(HERE, "oracle_r50", "fit_statistics" + os.environ.get("METAFOR_ORACLE_SUFFIX", "") + ".json")))
 IN, OUT = O["inputs"], O["outputs"]
 RT, AT = 1e-8, 1e-12
 

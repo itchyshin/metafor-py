@@ -30,7 +30,8 @@ except ImportError:  # pragma: no cover
 from metafor import rma_mv, robust, vcalc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s3.json"
+import oracle_paths as _op  # noqa: E402
+ORACLE = _op.here("oracle_stage", "oracle-s3.json")
 with open(ORACLE) as fh:
     _O = json.load(fh)
 CASES = {c["id"]: c for c in _O["cases"]}
@@ -254,11 +255,13 @@ def test_likelihood_at_R_parameters_assink():
 
 
 def test_port_optimum_not_worse_than_R():
-    """At the exact optimum this port's log-likelihood must be >= R's (R's nlminb stops short)."""
+    """The fit stops where R's nlminb stops (since 2026-11-30 the optimizer is the translation of R's routine): the
+    log-likelihood equals R's to 1e-9 in both directions, and the gradient at the stopping point is small but, as
+    in R, not zero (before that date a stand-in ran to the exact optimum and the test asserted a gradient below 1e-8)."""
     for cid in _FIXABLE:
         f, c = _fit(cid), CASES[cid]
-        assert f.logLik() >= c["ll"] - 1e-10, cid
-        assert f.opt_res["gnorm"] < 1e-8, (cid, f.opt_res["gnorm"])
+        assert abs(f.logLik() - c["ll"]) <= 1e-9, (cid, f.logLik() - c["ll"])
+        assert f.opt_res["nfree"] == 0 or (f.opt_res["convergence"] == 0 and f.opt_res["gnorm"] < 1e-3), (cid, f.opt_res)
 
 
 # ---------------------------------------------------------------------------
@@ -374,11 +377,14 @@ def test_fixed_sigma2_partial():
 
 
 def test_unsupported_options_raise():
-    # W5 ported R, sparse, cvvc, GEN/GDIAG, SP* structures; what stays unported is checked here
-    for kw in (dict(optbeta=True), dict(vccon={"sigma2": [1, 1]}), dict(control={"optimizer": "hjk"})):
+    # rma_mv follows R: sparse, cvvc, GEN/GDIAG, SP* structures, and since 2026-11-30 optbeta, beta, vccon, lambda1
+    # and lambda2 (tests/port/test_mv_options.py); what is still not available is checked here
+    for kw in (dict(control={"optimizer": "hjk"}),):
         try:
             rma_mv("yi", "vi", random="~ 1 | district", data=D1, **kw)
         except NotImplementedError:
             pass
         else:
             raise AssertionError("expected NotImplementedError for %s" % list(kw))
+    assert rma_mv("yi", "vi", random="~ 1 | district", data=D1, optbeta=True).optbeta is True
+    assert rma_mv("yi", "vi", random="~ 1 | district", data=D1, vccon={"sigma2": [1]}).vccon is not None

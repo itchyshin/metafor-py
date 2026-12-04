@@ -1,0 +1,135 @@
+# numeric oracle cases for the transfer modules: rma.mv anova/ranef errors, predict.matreg, matreg, deltamethod
+@R Rm <- matrix(c(1,.3,.4,.3,1,.5,.4,.5,1),3,dimnames=list(c("a","b","c"),c("a","b","c"))); mr <- matreg(y=1, x=c(2,3), R=Rm, n=50)
+@R kon$y2 <- kon$year^2
+@R m1 <- rma.mv(yi, vi, random=~1|school, data=kon); mY <- rma.mv(yi, vi, mods=~year, random=~1|school, data=kon); m3 <- rma.mv(yi, vi, random=list(~1|district, ~1|school), data=kon)
+@R m1ML <- rma.mv(yi, vi, random=~1|school, data=kon, method="ML"); mYML <- rma.mv(yi, vi, mods=~year, random=~1|school, data=kon, method="ML"); mQML <- rma.mv(yi, vi, mods=~y2-1, random=~1|school, data=kon, method="ML")
+@R m1s <- rma.mv(yi, vi, random=~1|school, data=kon, subset=-1); mT <- rma.mv(yi, vi, random=~1|school, data=kon, test="t", dfs="contain"); mTY <- rma.mv(yi, vi, mods=~year, random=~1|school, data=kon, test="t", dfs="contain")
+@R mQ <- rma.mv(yi, vi, mods=~y2-1, random=~1|school, data=kon); m0u <- rma(yi, vi, data=kon)
+@R mD <- rma.mv(yi, vi, mods=~outcome-1, random=~outcome|trial, struct="DIAG", data=ber); mGEN <- rma.mv(yi, vi, random=~year|school, struct="GEN", data=kon, control=list(optimizer="nlminb"))
+@R mV <- rma(yi, vi, mods=~year+y2, data=kon)
+@P _f = lambda v: (float(v) if not isinstance(v, str) or v.replace(".", "", 1).replace("-", "", 1).isdigit() else np.nan)
+@P FL = lambda d: np.concatenate([np.ravel(np.array([_f(v) for v in np.asarray(c, dtype=object)], float)) for c in (d._cols if hasattr(d, "_cols") else list(np.asarray(d, float).T))])
+@P rma = lambda **k: rma_uni(yi=kon["yi"], vi=kon["vi"], data=kon, **k)
+@P Rm = (np.array([[1, .3, .4], [.3, 1, .5], [.4, .5, 1]]), ["a", "b", "c"]); mr = matreg(y=1, x=[2, 3], R=Rm, n=50)
+@P kon["y2"] = np.asarray(kon["year"], float) ** 2; mV = rma(mods="~ year + y2")
+@P m1 = rma_mv(kon["yi"], kon["vi"], random="~ 1 | school", data=kon); mY = rma_mv(kon["yi"], kon["vi"], mods="~ year", random="~ 1 | school", data=kon); m3 = rma_mv(kon["yi"], kon["vi"], random=["~ 1 | district", "~ 1 | school"], data=kon)
+@P m1ML = rma_mv(kon["yi"], kon["vi"], random="~ 1 | school", data=kon, method="ML"); mYML = rma_mv(kon["yi"], kon["vi"], mods="~ year", random="~ 1 | school", data=kon, method="ML"); mQML = rma_mv(kon["yi"], kon["vi"], mods="~ y2 - 1", random="~ 1 | school", data=kon, method="ML")
+@P m1s = rma_mv(kon["yi"][1:], kon["vi"][1:], random="~ 1 | school", data={k: v[1:] for k, v in kon.items()}); mT = rma_mv(kon["yi"], kon["vi"], random="~ 1 | school", data=kon, test="t", dfs="contain"); mTY = rma_mv(kon["yi"], kon["vi"], mods="~ year", random="~ 1 | school", data=kon, test="t", dfs="contain")
+@P mQ = rma_mv(kon["yi"], kon["vi"], mods="~ y2 - 1", random="~ 1 | school", data=kon); m0u = rma()
+@P mD = rma_mv(ber["yi"], ber["vi"], mods="~ outcome - 1", random="~ outcome | trial", struct="DIAG", data=ber); mGEN = rma_mv(kon["yi"], kon["vi"], random="~ year | school", struct="GEN", data=kon, control=dict(optimizer="nlminb"))
+am.btt.ok ;; anova(mY, btt=2)$QM ;; anova(mY, btt=2).QM
+am.btt.adj ;; anova(mY, btt=2, adjust="holm")$QMp ;; anova(mY, btt=2, adjust="holm").QMp
+am.adj.bad ;; anova(mY, btt=2, adjust="zzz")$QMp ;; anova(mY, btt=2, adjust="zzz").QMp
+am.rhs.list ;; anova(mY, btt=list(1,2), rhs=1)$QMp ;; anova(mY, btt=[[1], [2]], rhs=1).QMp
+am.rhs.len ;; anova(mY, btt=1:2, rhs=1:3)$QMp ;; anova(mY, btt=[1, 2], rhs=[1, 2, 3]).QMp
+am.X.chr ;; anova(mY, X="a")$QMp ;; anova(mY, X="a").QMp
+am.X.len ;; anova(mY, X=c(1,2,3))$QMp ;; anova(mY, X=[1, 2, 3]).QMp
+am.X.noint ;; anova(mY, X=1)$QM ;; anova(mY, X=[1]).QM
+am.X.adj ;; anova(mY, X=rbind(c(1,0),c(0,1)), adjust="holm")$pval ;; anova(mY, X=[[1, 0], [0, 1]], adjust="holm").pval
+am.X.t ;; anova(mT, X=rbind(1,1))$pval ;; anova(mT, X=[[1], [1]]).pval
+am.X.t2 ;; anova(mTY, X=rbind(c(1,0),c(0,1)))$pval ;; anova(mTY, X=[[1, 0], [0, 1]]).pval
+am.extra ;; anova(mY, btt=2, zzz=1)$QM ;; anova(mY, btt=2, zzz=1).QM
+am.att ;; anova(mY, btt=2, att=1)$QM ;; anova(mY, btt=2, att=1).QM
+am.Z ;; anova(mY, btt=2, Z=1)$QM ;; anova(mY, btt=2, Z=1).QM
+am.cmp.class ;; anova(m1, m0u)$pval ;; anova(m1, m0u).pval
+am.cmp.same ;; anova(m1, m1)$pval ;; anova(m1, m1).pval
+am.cmp.yi ;; anova(mY, m1s)$pval ;; anova(mY, m1s).pval
+am.cmp.wald.meth ;; anova(mY, m1ML, test="Wald")$QMp ;; anova(mY, m1ML, test="Wald").QMp
+am.cmp.mismatch ;; anova(mY, m1ML)$pval ;; anova(mY, m1ML).pval
+am.cmp.nonnested ;; anova(mYML, mQML)$pval ;; anova(mYML, mQML).pval
+am.cmp.wald.same ;; anova(m1, m3, test="Wald")$QMp ;; anova(m1, m3, test="Wald").QMp
+am.cmp.wald.notin ;; anova(mY, mQ, test="Wald")$QMp ;; anova(mY, mQ, test="Wald").QMp
+am.cmp.reml.X ;; anova(mY, m1)$pval ;; anova(mY, m1).pval
+am.cmp.refit ;; anova(mY, m1, refit=TRUE)$pval ;; anova(mY, m1, refit=True).pval
+am.cmp.swap ;; anova(m1ML, mYML)$pval ;; anova(m1ML, mYML).pval
+re.gen ;; as.vector(ranef(mGEN)) ;; np.ravel(ranef(mGEN).pred, order="F")
+re.D ;; as.numeric(unlist(ranef(mD))) ;; np.concatenate([np.ravel(np.asarray(v[c], float)) for v in ranef(mD).values() for c in ("intrcpt", "se", "pi_lb", "pi_ub")])
+mr.ci.level ;; as.vector(t(confint(mr, level=101)$tab)) ;; np.ravel(confint(mr, level=101).tab)
+mr.ci.parm ;; as.vector(t(confint(mr, parm=1)$tab)) ;; np.ravel(confint(mr, parm=1).tab)
+mr.ci.ok ;; as.vector(t(confint(mr)$tab)) ;; np.ravel(confint(mr).tab)
+mr.pr.null ;; predict(mr)$pred ;; predict(mr).pred
+mr.pr.cols ;; predict(mr, newmods=cbind(b=0.1, zz=0.2))$pred ;; predict(mr, newmods=np.array([[0.1, 0.2]]), colnames=["b", "zz"]).pred
+mr.pr.cols.dup ;; predict(mr, newmods=cbind(b=0.1, b=0.2))$pred ;; predict(mr, newmods=np.array([[0.1, 0.2]]), colnames=["b", "b"]).pred
+mr.pr.cols.miss ;; predict(mr, newmods=cbind(b=0.1))$pred ;; predict(mr, newmods=np.array([[0.1]]), colnames=["b"]).pred
+mr.pr.cols.ok ;; predict(mr, newmods=cbind(c=0.2, b=0.1))$pred ;; predict(mr, newmods=np.array([[0.2, 0.1]]), colnames=["c", "b"]).pred
+mr.pr.names.ok ;; predict(mr, newmods=c(c=0.2, b=0.1))$pred ;; predict(mr, newmods=np.array([0.2, 0.1]), names=["c", "b"]).pred
+mr.pr.arr3 ;; predict(mr, newmods=array(1:8, c(2,2,2)))$pred ;; predict(mr, newmods=np.arange(1, 9).reshape(2, 2, 2)).pred
+dm.ok ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2])$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1]).tab["se"]
+dm.fun ;; deltamethod(c(1,2), diag(2), fun=5)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=5).tab["se"]
+dm.order ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2], order=4)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1], order=4).tab["se"]
+dm.novcov ;; deltamethod(c(1,2), fun=function(x) x[1]*x[2])$tab$se ;; deltamethod(np.array([1.0, 2.0]), fun=lambda x: x[0] * x[1]).tab["se"]
+dm.nonsq ;; deltamethod(c(1,2), matrix(1,2,3), fun=function(x) x[1]*x[2])$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.ones((2, 3)), fun=lambda x: x[0] * x[1]).tab["se"]
+dm.args ;; deltamethod(c(1,2), diag(2), fun=function(a,b,c) a*b)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda a, b, c: a * b).tab["se"]
+dm.args.ok ;; deltamethod(c(1,2), diag(2), fun=function(a,b) a*b)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda a, b: a * b).tab["se"]
+dm.err ;; deltamethod(c(1,2), diag(2), fun=function(x) stop("boom"))$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: 1 / 0).tab["se"]
+dm.list ;; deltamethod(c(1,2), diag(2), fun=function(x) list(1))$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: {"a": 1}).tab["se"]
+dm.o2 ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2], order=2)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1], order=2).tab["se"]
+dm.o3 ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2]^2, order=3)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1] ** 2, order=3).tab["se"]
+dm.digits ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2], digits=2, level=90)$tab$ci.lb ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1], digits=2, level=90).tab["ci_lb"]
+dm.vcovvec ;; deltamethod(c(1,2), c(1,1), fun=function(x) x[1]*x[2])$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.array([1.0, 1.0]), fun=lambda x: x[0] * x[1]).tab["se"]
+dm.model ;; deltamethod(mY, fun=function(x) x[1]+x[2])$tab$se ;; deltamethod(mY, fun=lambda x: x[0] + x[1]).tab["se"]
+dm.model.vcov ;; deltamethod(mY, vcov(mY), fun=function(x) x[1]+x[2])$tab$se ;; deltamethod(mY, vcov(mY), fun=lambda x: x[0] + x[1]).tab["se"]
+@R Rd <- Rm; dimnames(Rd) <- list(c("a","a","c"), c("a","a","c")); Sm <- Rm * 2; mrV <- matreg(y=1, x=c(2,3), R=Rm, V=diag(3)*0.01); Rs <- matrix(1,3,3,dimnames=dimnames(Rm))
+@P Rd = (np.array([[1, .3, .4], [.3, 1, .5], [.4, .5, 1]]), ["a", "a", "c"]); Sm = (np.array([[1, .3, .4], [.3, 1, .5], [.4, .5, 1]]) * 2, ["a", "b", "c"]); mrV = matreg(y=1, x=[2, 3], R=Rm, V=np.eye(3) * 0.01); Rs = (np.ones((3, 3)), ["a", "b", "c"])
+@R MB <- function(m) c(as.numeric(m$tab$beta), as.numeric(m$vb))
+@P MB = lambda m: np.concatenate([np.ravel(np.asarray(m["tab"]["beta"], float)), np.ravel(np.asarray(m["vb"], float))])
+mf.y.dup ;; MB(matreg(y="a", x="c", R=Rd, n=50)) ;; MB(matreg(y="a", x="c", R=Rd, n=50))
+mf.x.dup ;; MB(matreg(y=1, x=c("a","c"), R=Rd, n=50)) ;; MB(matreg(y=1, x=["a", "c"], R=Rd, n=50))
+mf.sing ;; MB(matreg(y=1, x=c(2,3), R=Rs, n=50)) ;; MB(matreg(y=1, x=[2, 3], R=Rs, n=50))
+mf.sing.npd ;; suppressWarnings(MB(matreg(y=1, x=c(2,3), R=Rs, n=50, nearpd=TRUE))) ;; MB(matreg(y=1, x=[2, 3], R=Rs, n=50, nearpd=True))
+mf.cov.means ;; MB(matreg(y=1, x=c(2,3), R=Sm, n=50, cov=TRUE, means=c(1,2,3))) ;; MB(matreg(y=1, x=[2, 3], R=Sm, n=50, cov=True, means=[1, 2, 3]))
+mf.cov.nomeans ;; MB(matreg(y=1, x=c(2,3), R=Sm, n=50, cov=TRUE)) ;; MB(matreg(y=1, x=[2, 3], R=Sm, n=50, cov=True))
+mf.cov.badmeans ;; MB(matreg(y=1, x=c(2,3), R=Sm, n=50, cov=TRUE, means=c(1,2))) ;; MB(matreg(y=1, x=[2, 3], R=Sm, n=50, cov=True, means=[1, 2]))
+mf.n.vec ;; MB(matreg(y=1, x=c(2,3), R=Rm, n=c(50,60))) ;; MB(matreg(y=1, x=[2, 3], R=Rm, n=[50, 60]))
+mf.ll.t ;; c(logLik(mr), AIC(mr), BIC(mr), sigma(mr)) ;; np.array([mr.logLik(), mr.AIC(), mr.BIC(), mr.sigma()])
+mf.ll.reml ;; c(logLik(mr, REML=TRUE), AIC(mr, REML=TRUE), BIC(mr, REML=TRUE), sigma(mr, REML=FALSE)) ;; np.array([mr.logLik(REML=True), mr.AIC(REML=True), mr.BIC(REML=True), mr.sigma(REML=False)])
+mf.ll.z ;; logLik(mrV) ;; mrV.logLik()
+mf.aic.z ;; AIC(mrV) ;; mrV.AIC()
+mf.bic.z ;; BIC(mrV) ;; mrV.BIC()
+mf.sigma.z ;; sigma(mrV) ;; mrV.sigma()
+mf.coef ;; c(coef(mr), vcov(mr)) ;; np.concatenate([np.ravel(mr.coef()), np.ravel(mr.vcov())])
+vm.sub.chr ;; as.numeric(vcov(m0u, type="obs")["1", c("1","2")]) ;; np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), "1", ["1", "2"]), float)
+vm.sub.chr.bad ;; as.numeric(vcov(m0u, type="obs")["zz", 1]) ;; np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), "zz", 1), float)
+vm.sub.chr.bad2 ;; as.numeric(vcov(m0u, type="obs")[1, c("1","zz")]) ;; np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), 1, ["1", "zz"]), float)
+vm.sub.num.bad ;; as.numeric(vcov(m0u, type="obs")[100, 1]) ;; np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), 100, 1), float)
+vm.sub.lgl ;; as.numeric(vcov(m0u, type="obs")[rep(c(TRUE,FALSE), length.out=nrow(vcov(m0u, type="obs"))), 1]) ;; np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), np.arange(vcov_mat(m0u, type="obs").shape[0]) % 2 == 0, 0), float)
+vm.sub.mat ;; as.vector(t(vcov(m0u, type="obs")[1:2, 1:3])) ;; np.ravel(np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), [0, 1], [0, 1, 2]), float))
+vm.sub.nodrop ;; as.vector(t(vcov(m0u, type="obs")[1, 1:3, drop=FALSE])) ;; np.ravel(np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), 0, [0, 1, 2], drop=False), float))
+vm.vec ;; as.numeric(vcov(m0u, type="obs")[2, ]) ;; np.asarray(subset_vcovmat(vcov_mat(m0u, type="obs"), 1, None), float)
+af.vif ;; suppressWarnings(as.numeric(unlist(as.data.frame(vif(mV))))) ;; FL(as_data_frame(vif(mV)))
+af.vif.btt ;; suppressWarnings(as.numeric(unlist(as.data.frame(vif(mV, btt=2:3))))) ;; FL(as_data_frame(vif(mV, btt=[2, 3])))
+af.anova ;; suppressWarnings(as.numeric(unlist(as.data.frame(anova(mV, btt=2:3))))) ;; FL(as_data_frame(anova(mV, btt=[2, 3])))
+af.confint ;; suppressWarnings(as.numeric(unlist(as.data.frame(confint(mV))))) ;; FL(as_data_frame(confint(mV)))
+af.confint.fixed ;; suppressWarnings(as.numeric(unlist(as.data.frame(confint(mV, fixed=TRUE))))) ;; FL(as_data_frame(confint(mV, fixed=True)))
+af.list ;; suppressWarnings(as.numeric(unlist(as.data.frame(anova(mV, btt=list(2,3)))))) ;; FL(as_data_frame(anova(mV, btt=[[2], [3]])))
+af.cmp ;; suppressWarnings(as.numeric(unlist(as.data.frame(anova(mYML, m1ML))))) ;; FL(as_data_frame(anova(mYML, m1ML)))
+@R mk <- function(lim) { n <- 0; function(x) { n <<- n + 1; if (n > lim) stop("boom"); x[1]*x[2]^2 } }; FLR <- function(d) suppressWarnings(as.numeric(unlist(d))); mh <- rma.mh(ai=tpos, bi=tneg, ci=cpos, di=cneg, data=bcg)
+@P mk = lambda lim: (lambda cnt: (lambda x: (cnt.__setitem__(0, cnt[0] + 1), (_ for _ in ()).throw(RuntimeError("boom")) if cnt[0] > lim else None, x[0] * x[1] ** 2)[2]))([0])
+@P mh = rma_mh(ai=bcg["tpos"], bi=bcg["tneg"], ci=bcg["cpos"], di=bcg["cneg"], data=bcg)
+dm.grad.err ;; deltamethod(c(1,2), diag(2), fun=mk(5))$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=mk(5)).tab["se"]
+dm.hess.err ;; deltamethod(c(1,2), diag(2), fun=mk(12), order=2)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=mk(12), order=2).tab["se"]
+dm.third.err ;; deltamethod(c(1,2), diag(2), fun=mk(50), order=3)$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=mk(50), order=3).tab["se"]
+dm.vcov.list ;; deltamethod(c(1,2), list(1), fun=function(x) x[1])$tab$se ;; deltamethod(np.array([1.0, 2.0]), {"a": 1}, fun=lambda x: x[0]).tab["se"]
+dm.vcov.3d ;; deltamethod(c(1,2), array(1,c(2,2,2)), fun=function(x) x[1])$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.ones((2, 2, 2)), fun=lambda x: x[0]).tab["se"]
+dm.digits1 ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2], digits=c(est=2))$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1], digits={"est": 2}).tab["se"]
+dm.digits5 ;; deltamethod(c(1,2), diag(2), fun=function(x) x[1]*x[2], digits=c(est=2,se=3,test=2,pval=3,ci=2))$tab$se ;; deltamethod(np.array([1.0, 2.0]), np.eye(2), fun=lambda x: x[0] * x[1], digits=dict(est=2, se=3, test=2, pval=3, ci=2)).tab["se"]
+dm.nocoef ;; deltamethod(list(a=1), fun=function(x) x)$tab$se ;; deltamethod({"a": 1}, fun=lambda x: x).tab["se"]
+am2.att ;; anova(mY, btt=2, att=1)$QM ;; anova_mv(mY, btt=2, att=1).QM
+am2.Z ;; anova(mY, btt=2, Z=1)$QM ;; anova_mv(mY, btt=2, Z=1).QM
+am2.L ;; anova(mY, L=c(0,1))$QM ;; anova_mv(mY, L=[0, 1]).QM
+am2.obj5 ;; anova(mY, 5)$pval ;; anova_mv(mY, 5).pval
+am2.mh ;; anova(mY, mh)$pval ;; anova_mv(mY, mh).pval
+am2.yi ;; anova(mY, m1s)$pval ;; anova_mv(mY, m1s).pval
+am2.same ;; anova(m1, m1)$pval ;; anova_mv(m1, m1).pval
+am2.nonrma ;; metafor:::ranef.rma.mv(m0u)$a ;; ranef_mv(m0u)
+am2.nonrma.w ;; metafor:::weights.rma.mv(m0u) ;; weights_mv(m0u)
+vm.fixed ;; as.numeric(vcov(m0u)) ;; np.ravel(np.asarray(vcov_mat(m0u), float))
+vm.beta ;; as.numeric(vcov(mY)) ;; np.ravel(np.asarray(vcov_mat(mY, type="beta"), float))
+lr.pred.mat ;; as.numeric(as.matrix(predict(m0u))) ;; np.ravel(np.asarray(as_matrix(predict(m0u)), float))
+lr.pred.df ;; FLR(as.data.frame(predict(m0u))) ;; FL(as_data_frame(predict(m0u)))
+lr.blup.head ;; FLR(as.data.frame(head(blup(m0u), 3))) ;; FL(as_data_frame(head_list_rma(blup(m0u), 3)))
+lr.blup.tail ;; FLR(as.data.frame(tail(blup(m0u), 3))) ;; FL(as_data_frame(tail_list_rma(blup(m0u), 3)))
+lr.blup.idx ;; FLR(as.data.frame(blup(m0u)[c(2,4)])) ;; FL(as_data_frame(subset_list_rma(blup(m0u), [1, 3])))
+lr.blup.lgl ;; FLR(as.data.frame(blup(m0u)[c(TRUE,FALSE)])) ;; FL(as_data_frame(subset_list_rma(blup(m0u), np.arange(56) % 2 == 0)))
+lr.blup.lglbad ;; FLR(as.data.frame(blup(m0u)[c(TRUE,FALSE,TRUE)])) ;; FL(as_data_frame(subset_list_rma(blup(m0u), np.array([True, False, True]))))
+lr.blup.mat ;; as.numeric(as.matrix(head(blup(m0u), 4))) ;; np.ravel(np.asarray(as_matrix(head_list_rma(blup(m0u), 4)), float), order="F")

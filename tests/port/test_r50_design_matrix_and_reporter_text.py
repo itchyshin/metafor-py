@@ -16,7 +16,7 @@ import numpy as np
 from metafor import rma_uni, reporter_rmd, model_matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-O = json.load(open(os.path.join(HERE, "oracle_r50", "design_matrix_and_reporter_text.json")))
+O = json.load(open(os.path.join(HERE, "oracle_r50", "design_matrix_and_reporter_text" + os.environ.get("METAFOR_ORACLE_SUFFIX", "") + ".json")))
 IN, OUT = O["inputs"], O["outputs"]
 RT, AT = 1e-8, 1e-12
 DD = IN["data"]
