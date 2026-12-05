@@ -395,17 +395,14 @@ Examples
 <span class="nb">print</span><span class="p">(</span><span class="n">transf_lnortod_logis</span><span class="p">(</span><span class="n">lnor</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>[0.16539867 0.38593023 0.66159467]
-</pre></div>
-</div>
-</section>
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (1 line)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(transf_lnortod_logis(lnor))</code></p><pre class="out">[0.16539867 0.38593023 0.66159467]</pre></details></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>the 58 transf_* functions</dd>
 <dt>R reference cases</dt><dd>849</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>849 of the 849 R cases matched, 0 did not; 135 of the 849 are R errors, which Python also raised with the same text in 135; largest relative gap among passing value cases 8.5e-13 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>849 of the 849 R cases matched, 0 did not; 135 of the 849 are R errors, which Python also raised with the same text in 135; largest relative gap among passing value cases 8.5e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

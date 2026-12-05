@@ -401,23 +401,23 @@ when drawn).</pre></details><h4 class="py-notes-h">Return value</h4><p>forest re
 </section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;forest.rma and forest.default (plot calls and return values)&quot;, matched: 52 of 53 recorded R cases and the record lists gaps (see the gap line); for the group &quot;na.action paths (exclude, pass, fail, invalid) in the plot functions&quot;, matched: 22 of 22 recorded R cases. Some related entries on the Compared with R page have no comparison on record.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;forest.rma and forest.default (plot calls and return values)&quot;, matched: 52 of 53 recorded R cases and the record lists gaps (see the gap line); for the group &quot;na.action paths (exclude, pass, fail, invalid option) in forest&quot;, matched: 8 of 8 recorded R cases. Some related entries on the Compared with R page have no comparison on record.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>forest.rma and forest.default (plot calls and return values)</dd>
 <dt>R reference cases</dt><dd>53</dd>
 <dt>Matched by <code>metafor</code> for Python</dt><dd>52 of the 53 R cases matched, 1 did not; 11 of the 53 are R errors, which Python also raised with the same text in 11 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. f.mods2: moderator model with an uncentred year (DL): confidence-band polygon coordinates differ from R by about 1e-10 to 2e-10 relative, just above the tolerance (ill-conditioned X&#x27;WX; R&#x27;s own rounding)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. f.mods2: moderator model with an uncentred year (DL): confidence-band polygon coordinates differ from R by about 1e-10 to 2e-10 relative, just above the tolerance (ill-conditioned X&#x27;WX; R&#x27;s own rounding). A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: forest(zzz=1): R ignores an unknown argument, Python raises TypeError; forest(na_action=&#x27;na.fail&#x27;): Python does not take the argument, R takes na.action (tests/implementation/test_cov_forest2.py)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
 <dl class="ev">
-<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid) in the plot functions</dd>
-<dt>R reference cases</dt><dd>22</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 R cases matched, 0 did not; 2 of the 22 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid option) in forest</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 2 of the 8 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
+<p class="note">One of the 7 per-function groups that replace the group &quot;na.action paths in the plot functions&quot; (22 of 22 cases in all): each case is counted for the function its R call ends in. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#plots_forest">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>

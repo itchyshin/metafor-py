@@ -149,6 +149,8 @@
 <p class="badge-line">Checked against R metafor 5.3-4 by eye, not by numbers: the Python and R figures were put side by side and no values were extracted. <a href="../r-check/plots/forest-het.html">Details</a></p>
 <h2 id="what-it-shows">What it shows</h2><p>Forest plot of 13 BCG vaccine trials with the trial counts in four columns, TB cases (TB+) and non-cases (TB-) under the group headings Vaccinated and Control, and a line under the pooled row that reports Q, I-squared and tau-squared. Random-effects model fitted by REML; the axis shows risk ratios on a log scale.</p>
 <p class="small">Function: <code>forest</code>. Data: <code>dat.bcg</code>, 13 trials, log risk ratio, random-effects model fitted by REML.</p>
+<h2 id="figure">Figure</h2>
+<figure class="plotfig lesson"><a href="../_static/plots/forest-het-py.png"><img src="../_static/plots/forest-het-py.png" alt="Forest plot of thirteen trials listed by author and year, each with a square and a horizontal interval around a vertical line at 1. Four columns of counts, two headed Vaccinated and two headed Control, sit between the labels and the plot. A diamond at the bottom lies to the left of the line, and a text line below it gives the heterogeneity statistics. (Python version)" loading="lazy"></a><figcaption>Forest plot with count columns and heterogeneity. Click for the full-size image.</figcaption></figure>
 <h2 id="code">Code</h2>
 <pre><code># forest-het: forest plot with count columns and a heterogeneity line
 # Canvas: 9 x 7 in at 200 dpi = 1800 x 1400 px. Output: img/py/forest-het-py.png
@@ -180,8 +182,6 @@ het = &quot;Q = %.2f, df = %d, p &lt; 0.0001; I2 = %.1f%%; tau2 = %.4f&quot; % (
 r[&quot;trace&quot;].text(-16, -2.2, het, pos=4, cex=0.75)
 save(r, &quot;forest-het&quot;, (9,7))
 </code></pre>
-<h2 id="figure">Figure</h2>
-<figure class="plotfig lesson"><a href="../_static/plots/forest-het-py.png"><img src="../_static/plots/forest-het-py.png" alt="Forest plot of thirteen trials listed by author and year, each with a square and a horizontal interval around a vertical line at 1. Four columns of counts, two headed Vaccinated and two headed Control, sit between the labels and the plot. A diamond at the bottom lies to the left of the line, and a text line below it gives the heterogeneity statistics. (Python version)" loading="lazy"></a><figcaption>Forest plot with count columns and heterogeneity. Click for the full-size image.</figcaption></figure>
 <h2 id="how-to-read-this">How to read this</h2><p>Look at the heterogeneity line under the pooled row: a large Q and an I² near 92% say that the trials disagree far more than chance allows.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../reference/forest.html"><code>forest</code></a></li><li><a href="../reference/escalc.html"><code>escalc</code></a></li><li><a href="../reference/rma.html"><code>rma</code></a></li></ul></section>
 

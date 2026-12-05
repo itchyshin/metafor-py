@@ -413,7 +413,7 @@
 <span class="c1">### note: this behavior is specific to 'rma.list' objects; this doesn't work for regular data frames</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>     resid     se       z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">     resid     se       z 
 1   0.5344 0.4849  1.1021 
 2  -0.3653 0.5163 -0.7076 
 3  -0.0468 0.4815 -0.0972 
@@ -433,20 +433,11 @@
 17  0.2310 0.6001  0.3849 
 18  0.0103 0.4944  0.0207 
 19  0.3425 0.3941  0.8690 
-20 -0.3079 0.4618 -0.6667 
-
-
-    resid     se       z 
+20 -0.3079 0.4618 -0.6667 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(subset_list_rma(sav, sel))</code></p><pre class="out">    resid     se       z 
 6 -0.9963 0.3195 -3.1187 
-9  0.7779 0.3678  2.1149 
-
-
-    resid     se       z 
+9  0.7779 0.3678  2.1149 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(subset_list_rma(sav, sel))</code></p><pre class="out">    resid     se       z 
 6 -0.9963 0.3195 -3.1187 
-9  0.7779 0.3678  2.1149
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html#examples">the examples of the R help page <code>methods.list.rma</code></a>.</p></section>
+9  0.7779 0.3678  2.1149 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html#examples">the examples of the R help page <code>methods.list.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (fresh comparison with R 5.3-4, 3 December 2026): 1 line(s), but no row of those reports compares it with R.</p></div></section>

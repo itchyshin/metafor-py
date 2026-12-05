@@ -421,7 +421,7 @@
 <span class="n">plot_infl</span><span class="p">(</span><span class="n">influence</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>$inf
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (57 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(inf)</code></p><pre class="out">$inf
 
    rstudent  dffits cook.d  cov.r tau2.del  QE.del    hat  weight inf 
 1    0.2978  0.1785 0.0348 1.8003   0.1317 28.3142 0.1725  3.3664     
@@ -453,14 +453,10 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cooks_distance(res))</code></p><pre class="out">[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
  3.23697384e-03 7.20524896e-01 4.17263935e-01 1.89852980e-01
  2.37229291e-02 1.46959602e-01 5.23279506e-03 4.69153992e-02
- 4.99370066e-01]
-
-   intrcpt   ablat    year 
+ 4.99370066e-01]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dfbetas(res))</code></p><pre class="out">   intrcpt   ablat    year 
 1   0.1492 -0.0622 -0.1491 
 2  -0.0949 -0.1001  0.0963 
 3  -0.0280 -0.0403  0.0283 
@@ -473,14 +469,9 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
  0.07657599 0.36274386 0.10304034 0.13102564 0.22140605 0.02353859
- 0.1612458 ]
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html#examples">the examples of the R help page <code>influence.rma.uni</code></a>.</p></section>
+ 0.1612458 ]</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html#examples">the examples of the R help page <code>influence.rma.uni</code></a>.</p></section>
 </section>
 
 

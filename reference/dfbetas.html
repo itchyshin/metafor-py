@@ -458,7 +458,7 @@ array([-0.194,  0.404, -0.69 ,  0.182,  0.498, -0.398,  0.098])</pre></details><
 <span class="n">plot_infl</span><span class="p">(</span><span class="n">influence</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>$inf
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (57 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(inf)</code></p><pre class="out">$inf
 
    rstudent  dffits cook.d  cov.r tau2.del  QE.del    hat  weight inf 
 1    0.2978  0.1785 0.0348 1.8003   0.1317 28.3142 0.1725  3.3664     
@@ -490,14 +490,10 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cooks_distance(res))</code></p><pre class="out">[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
  3.23697384e-03 7.20524896e-01 4.17263935e-01 1.89852980e-01
  2.37229291e-02 1.46959602e-01 5.23279506e-03 4.69153992e-02
- 4.99370066e-01]
-
-   intrcpt   ablat    year 
+ 4.99370066e-01]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dfbetas(res))</code></p><pre class="out">   intrcpt   ablat    year 
 1   0.1492 -0.0622 -0.1491 
 2  -0.0949 -0.1001  0.0963 
 3  -0.0280 -0.0403  0.0283 
@@ -510,34 +506,29 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
  0.07657599 0.36274386 0.10304034 0.13102564 0.22140605 0.02353859
- 0.1612458 ]
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html#examples">the examples of the R help page <code>influence.rma.uni</code></a>.</p></section>
+ 0.1612458 ]</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html#examples">the examples of the R help page <code>influence.rma.uni</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul&quot;, matched: 409 of 446 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;dfbetas (influence and case-diagnostics comparison)&quot;, matched: 18 of 27 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of dfbetas&quot;, matched: 1 of 1 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul</dd>
-<dt>R reference cases</dt><dd>446</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>409 of the 446 R cases matched, 37 did not; 61 of the 446 are R errors, which Python also raised with the same text in 57; largest relative gap among passing value cases 7.3e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_mv with reestimate=TRUE (20 cases): each refit is optimised by <code>metafor</code> for Python&#x27;s own optimiser, gaps up to 1.2e-5 absolute and 3.1e-3 relative. rma_uni with the uncentred year moderator (7 cases): differences up to 6.4e-9 absolute, consistent with a badly conditioned X&#x27;WX. rma_mv kon_mods with reestimate=FALSE (6 cases): up to 5.7e-11 absolute. na.fail error text with hatvalues and weights type=matrix (4 cases): R wraps the message, Python does not.</dd>
+<dt>Group</dt><dd>dfbetas (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>27</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>18 of the 27 R cases matched, 9 did not; 2 of the 27 are R errors, which Python also raised with the same text in 2 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>9 case(s) did not match. REML_mods/na.omit/dfbetas: rma_uni with the uncentred moderators ablat + year (badly conditioned X&#x27;WX): gaps of 1.4e-10 to 6.8e-8 relative, up to 6.4e-9 absolute, just above the tolerance; kon/na.omit/dfbetas, kon/na.omit/dfbetas-cluster, kon_mods/na.omit/dfbetas, kon_mods/na.omit/dfbetas-cluster, berkey/na.omit/dfbetas, berkey/na.omit/dfbetas-cluster: rma_mv with reestimate=TRUE: each leave-one-out refit is optimised again (R by nlminb, <code>metafor</code> for Python by its own optimiser); gaps of 1.8e-10 to 1.1e-4 relative, up to 1.2e-5 absolute; kon_mods/na.omit/dfbetas-noreest, kon_mods/na.omit/dfbetas-cluster-noreest: rma_mv with the uncentred year moderator and reestimate=FALSE: gaps of 1.2e-10 to 2.5e-8 relative, up to 4.7e-11 absolute</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">No per-case tolerance override (the 27 November suites had overrides up to 1e-4). </p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>printed output of dfbetas</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#influence">this group on the Verification page</a>.</p></section>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#infl_dfbetas">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.dfbetas(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html"><code>influence.rma.uni</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/influence.rma.uni.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/dfbetas.html"><code>dfbetas</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/influence.rma.uni.html"><code>influence.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>dfbetas.rma.mv</code>, <code>dfbetas.rma.uni</code>.</p>

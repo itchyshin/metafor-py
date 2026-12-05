@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="fitted">
 <h1><code class="docutils literal notranslate"><span class="pre">fitted</span></code><a class="headerlink" href="#fitted" title="Link to this heading">¶</a></h1>
-<p class="rd-title sig-summary">Fitted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fitted(x, **ddd)</span></pre><p class="src-link">Defined in <code>uni_methods.py</code>, lines 2131 to 2139.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/fitted.rma.html"><code>fitted.rma</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: fitted.rma() (rma.ls: dict(location, scale)).  ``na_action`` plays R&#x27;s ``options(na.action)``; by
+<p class="rd-title sig-summary">Fitted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fitted(x, **ddd)</span></pre><p class="src-link">Defined in <code>uni_methods.py</code>, lines 2132 to 2140.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/fitted.rma.html"><code>fitted.rma</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: fitted.rma() (rma.ls: dict(location, scale)).  ``na_action`` plays R&#x27;s ``options(na.action)``; by
 default the value the model was fitted with (&quot;na.omit&quot; unless given).</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>A numpy array with the fitted values (studies with missing values are left out). For location-scale models, a dict with entries &quot;location&quot; and &quot;scale&quot;.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to compute the fitted values for fitted rma models.</p></section>
@@ -398,23 +398,53 @@ default the value the model was fitted with (&quot;na.omit&quot; unless given).<
 <span class="nb">print</span><span class="p">(</span><span class="n">fitted</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>[-1.06208094 -1.36829741 -0.98316771 -1.230852   -0.14604249 -1.05254316
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python (3 lines)</summary><pre class="out">[-1.06208094 -1.36829741 -0.98316771 -1.230852   -0.14604249 -1.05254316
  -0.31411014 -0.1326896  -0.54773813 -0.98126015 -0.28419131 -0.71389822
- -0.70054533]
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/fitted.rma.html#examples">the examples of the R help page <code>fitted.rma</code></a>.</p></section>
+ -0.70054533]</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/fitted.rma.html#examples">the examples of the R help page <code>fitted.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 169 of 175 recorded R cases; the record lists gaps (see the gap line). Some related entries on the Compared with R page have no comparison on record. For this name the record has a limit, stated in the caution below.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Some related entries on the Compared with R page have no comparison on record. For this name the record has a limit, stated in the caution below.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>fitted() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>33</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>33 of the 33 R cases matched, 0 did not; 0 of the 33 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.6e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_uni_methods">this group on the Verification page</a>.</p>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>fitted() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 5.1e-08 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>fitted() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 1.3e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<dl class="ev">
+<dt>Group</dt><dd>fitted() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (169 of 175 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>fitted() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_fitted">this group on the Verification page</a>.</p>
 <div class="notice"><p><strong>Caution.</strong> logLik, deviance, AIC, BIC, nobs and df_residual are not named in the recorded test reports against R <code>metafor</code> 5.3-4, so they have no group result of their own (fitstats returns logLik, deviance, AIC, BIC and AICc together; its group result is for the result-methods group as a whole, and the reports do not say whether these statistics are inside that count). Against R 5.3-4 they were checked in one worked example only (the REML example on the Examples pages): logLik and AIC as full-precision numbers, and the printed block (logLik, deviance, AIC, BIC, AICc) as R&#x27;s rounded printed text, which matches; nobs and df_residual were not checked there. A separate R 5.3-4 cross-check on simulated data (first run against R 5.0-1 and re-run against 5.3-4 with identical results; it is not one of the recorded test reports, so it does not change any status here) compared logLik, deviance, AIC, BIC, nobs, df_residual and fitted: 72 of 73 checks match, and the one left is fitted for an rma_mv ML fit (2.9e-8 relative).</p></div></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>

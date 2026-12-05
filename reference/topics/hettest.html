@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="hettest">
 <h1><code class="docutils literal notranslate"><span class="pre">hettest</span></code><a class="headerlink" href="#hettest" title="Link to this heading">¶</a></h1>
-<p class="rd-title">Test for Heteroscedastic Heterogeneity</p><p class="small">R help page <a href="hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hettest</code>, <code>print.hettest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hettest.html"><code>hettest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_hettest.html"><code>render_hettest</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="../rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="../residuals.html"><code>residuals</code></a>: raw, Pearson or Cholesky residuals</li><li><a href="../render_hettest.html"><code>render_hettest</code></a>: the printed text of a heteroscedasticity test</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;hettest&quot; (attributes can also be read with result[&quot;name&quot;]). The results are formatted with render_hettest.</p></div><section id="description">
+<p class="rd-title">Test for Heteroscedastic Heterogeneity</p><p class="small">R help page <a href="hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hettest</code>, <code>print.hettest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hettest.html"><code>hettest</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_hettest.html"><code>render_hettest</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="../rma_uni.html"><code>rma_uni</code></a>: fit an equal-, fixed- or random-effects model, or a meta-regression with moderators</li><li><a href="../residuals.html"><code>residuals</code></a>: raw, Pearson or Cholesky residuals</li><li><a href="../render_hettest.html"><code>render_hettest</code></a>: the printed text of a heteroscedasticity test</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;hettest&quot; (attributes can also be read with result[&quot;name&quot;]). The results are formatted with render_hettest.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to test if the heterogeneity in the true effects is heteroscedastic.</p></section>
 <section id="usage">
@@ -402,7 +402,7 @@
 <span class="c1"># ---- end of the part not run by default ----</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (27 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -418,19 +418,13 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Test for Heteroscedastic Heterogeneity
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hettest(res))</code></p><pre class="out">Test for Heteroscedastic Heterogeneity
 
 Estimation method: Restricted maximum likelihood
 Test type:         Score test
 Bootstrapping:     Yes (1000/1000 iterations)
 
-X^2(df = 47) = 73.2355, p = 0.0650
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hettest.html#examples">the examples of the R help page <code>hettest</code></a>.</p></section>
+X^2(df = 47) = 73.2355, p = 0.0650</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hettest.html#examples">the examples of the R help page <code>hettest</code></a>.</p></section>
 </section>
 
 

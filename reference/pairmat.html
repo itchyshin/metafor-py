@@ -459,7 +459,7 @@ coefficients. If ``x`` is an index vector (or missing), it is taken as ``btt`` a
 <span class="nb">print</span><span class="p">(</span><span class="n">anova</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">pairmat</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">btt</span><span class="o">=</span><span class="s2">"grade"</span><span class="p">),</span> <span class="n">adjust</span><span class="o">=</span><span class="s2">"bonf"</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (260 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
 tau (square root of estimated tau^2 value):             0.6013
@@ -481,16 +481,11 @@ allocrandom       -0.9658  0.2672  -3.6138  0.0003  -1.4896  -0.4420  ***
 allocsystematic   -0.4289  0.3449  -1.2434  0.2137  -1.1050   0.2472      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-[[-1.  1.  0.]
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(pairmat(res, btt=[1, 2, 3]))</code></p><pre class="out">[[-1.  1.  0.]
  [-1.  0.  1.]
- [ 0. -1.  1.]]
-[[-1.  1.  0.]
+ [ 0. -1.  1.]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(pairmat(res, btt=&quot;alloc&quot;))</code></p><pre class="out">[[-1.  1.  0.]
  [-1.  0.  1.]
- [ 0. -1.  1.]]
-
-Hypotheses:                                         
+ [ 0. -1.  1.]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=[1, 2, 3])))</code></p><pre class="out">Hypotheses:                                         
 1:     -allocalternate + allocrandom = 0 
 2: -allocalternate + allocsystematic = 0 
 3:    -allocrandom + allocsystematic = 0 
@@ -499,10 +494,7 @@ Results:
    estimate     se    zval   pval   
 1:  -0.4478 0.5158 -0.8682 0.3853   
 2:   0.0890 0.5600  0.1590 0.8737   
-3:   0.5369 0.4364  1.2303 0.2186   
-
-
-Hypotheses:                                         
+3:   0.5369 0.4364  1.2303 0.2186   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;)))</code></p><pre class="out">Hypotheses:                                         
 1:     -allocalternate + allocrandom = 0 
 2: -allocalternate + allocsystematic = 0 
 3:    -allocrandom + allocsystematic = 0 
@@ -511,16 +503,169 @@ Results:
    estimate     se    zval   pval   
 1:  -0.4478 0.5158 -0.8682 0.3853   
 2:   0.0890 0.5600  0.1590 0.8737   
-3:   0.5369 0.4364  1.2303 0.2186   
-
-
-     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+3:   0.5369 0.4364  1.2303 0.2186   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=pairmat(res, btt=&quot;alloc&quot;)))</code></p><pre class="out">     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
 1 -0.4478 0.5158 -1.4588 0.5632 -2.0005 1.1049 
 2  0.0890 0.5600 -1.0086 1.1867 -1.5214 1.6995 
-3  0.5369 0.4364 -0.3184 1.3921 -0.9192 1.9929 
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/pairmat.html#examples">the examples of the R help page <code>pairmat</code></a>.</p></section>
+3  0.5369 0.4364 -0.3184 1.3921 -0.9192 1.9929 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;), adjust=&quot;bonf&quot;))</code></p><pre class="out">Hypotheses:                                         
+1:     -allocalternate + allocrandom = 0 
+2: -allocalternate + allocsystematic = 0 
+3:    -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.4478 0.5158 -0.8682 1.0000   
+2:   0.0890 0.5600  0.1590 1.0000   
+3:   0.5369 0.4364  1.2303 0.6557   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(pairmat(res, btt=[2, 3], btt2=[2, 3]))</code></p><pre class="out">[[ 0.  1.  0.]
+ [ 0.  0.  1.]
+ [ 0. -1.  1.]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(pairmat(res, btt=&quot;alloc&quot;, btt2=&quot;alloc&quot;))</code></p><pre class="out">[[ 0.  1.  0.]
+ [ 0.  0.  1.]
+ [ 0. -1.  1.]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=[2, 3], btt2=[2, 3])))</code></p><pre class="out">Hypotheses:                                      
+1:                    allocrandom = 0 
+2:                allocsystematic = 0 
+3: -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.4478 0.5158 -0.8682 0.3853   
+2:   0.0890 0.5600  0.1590 0.8737   
+3:   0.5369 0.4364  1.2303 0.2186   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;, btt2=&quot;alloc&quot;)))</code></p><pre class="out">Hypotheses:                                      
+1:                    allocrandom = 0 
+2:                allocsystematic = 0 
+3: -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.4478 0.5158 -0.8682 0.3853   
+2:   0.0890 0.5600  0.1590 0.8737   
+3:   0.5369 0.4364  1.2303 0.2186   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=pairmat(res, btt=&quot;alloc&quot;, btt2=&quot;alloc&quot;)))</code></p><pre class="out">     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+1 -0.4478 0.5158 -1.4588 0.5632 -2.0005 1.1049 
+2  0.0890 0.5600 -1.0086 1.1867 -1.5214 1.6995 
+3  0.5369 0.4364 -0.3184 1.3921 -0.9192 1.9929 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1446 (SE = 0.1124)
+tau (square root of estimated tau^2 value):             0.3803
+I^2 (residual heterogeneity / unaccounted variability): 70.11%
+H^2 (unaccounted variability / sampling variability):   3.35
+R^2 (amount of heterogeneity accounted for):            53.84%
+
+Test for Residual Heterogeneity:
+QE(df = 9) = 26.2034, p-val = 0.0019
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt            0.2932  0.4050   0.7239  0.4691  -0.5006   1.0870     
+ablat             -0.0273  0.0092  -2.9650  0.0030  -0.0453  -0.0092  ** 
+allocrandom       -0.2675  0.3504  -0.7633  0.4453  -0.9543   0.4193     
+allocsystematic    0.0585  0.3795   0.1540  0.8776  -0.6854   0.8023     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;, btt2=&quot;alloc&quot;)))</code></p><pre class="out">Hypotheses:                                      
+1:                    allocrandom = 0 
+2:                allocsystematic = 0 
+3: -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.2675 0.3504 -0.7633 0.4453   
+2:   0.0585 0.3795  0.1540 0.8776   
+3:   0.3260 0.3104  1.0501 0.2937   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;, btt2=&quot;alloc&quot;)))</code></p><pre class="out">Hypotheses:                                      
+1:                    allocrandom = 0 
+2:                allocsystematic = 0 
+3: -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.2675 0.3504 -0.7633 0.4453   
+2:   0.0585 0.3795  0.1540 0.8776   
+3:   0.3260 0.3104  1.0501 0.2937   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=pairmat(res, btt=&quot;alloc&quot;, btt2=&quot;alloc&quot;)))</code></p><pre class="out">     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+1 -0.2675 0.3504 -0.9543 0.4193 -1.2810 0.7460 
+2  0.0585 0.3795 -0.6854 0.8023 -0.9945 1.1114 
+3  0.3260 0.3104 -0.2824 0.9343 -0.6361 1.2880 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0539 (SE = 0.0216)
+tau (square root of estimated tau^2 value):             0.2322
+I^2 (residual heterogeneity / unaccounted variability): 59.15%
+H^2 (unaccounted variability / sampling variability):   2.45
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 102.0036, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 28.5360, p-val &lt; .0001
+
+Model Results:
+
+                estimate      se     zval    pval    ci.lb   ci.ub      
+factor(grade)1    0.2639  0.0898   2.9393  0.0033   0.0879  0.4399   ** 
+factor(grade)2   -0.1088  0.1450  -0.7504  0.4530  -0.3929  0.1753      
+factor(grade)3    0.2888  0.1027   2.8111  0.0049   0.0874  0.4901   ** 
+factor(grade)4    0.2484  0.0735   3.3810  0.0007   0.1044  0.3924  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;grade&quot;)))</code></p><pre class="out">Hypotheses:                                        
+1: -factor(grade)1 + factor(grade)2 = 0 
+2: -factor(grade)1 + factor(grade)3 = 0 
+3: -factor(grade)1 + factor(grade)4 = 0 
+4: -factor(grade)2 + factor(grade)3 = 0 
+5: -factor(grade)2 + factor(grade)4 = 0 
+6: -factor(grade)3 + factor(grade)4 = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.3727 0.1705 -2.1856 0.0288 * 
+2:   0.0248 0.1364  0.1821 0.8555   
+3:  -0.0155 0.1160 -0.1338 0.8935   
+4:   0.3975 0.1777  2.2375 0.0253 * 
+5:   0.3572 0.1625  2.1977 0.0280 * 
+6:  -0.0404 0.1263 -0.3197 0.7492   </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=pairmat(res, btt=&quot;grade&quot;)))</code></p><pre class="out">     pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+1 -0.3727 0.1705 -0.7069 -0.0385 -0.9374 0.1920 
+2  0.0248 0.1364 -0.2425  0.2922 -0.5031 0.5528 
+3 -0.0155 0.1160 -0.2429  0.2118 -0.5244 0.4933 
+4  0.3975 0.1777  0.0493  0.7458 -0.1756 0.9707 
+5  0.3572 0.1625  0.0386  0.6757 -0.1984 0.9127 
+6 -0.0404 0.1263 -0.2879  0.2071 -0.5585 0.4778 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;grade&quot;), adjust=&quot;bonf&quot;))</code></p><pre class="out">Hypotheses:                                        
+1: -factor(grade)1 + factor(grade)2 = 0 
+2: -factor(grade)1 + factor(grade)3 = 0 
+3: -factor(grade)1 + factor(grade)4 = 0 
+4: -factor(grade)2 + factor(grade)3 = 0 
+5: -factor(grade)2 + factor(grade)4 = 0 
+6: -factor(grade)3 + factor(grade)4 = 0 
+
+Results:
+   estimate     se    zval   pval   
+1:  -0.3727 0.1705 -2.1856 0.1731   
+2:   0.0248 0.1364  0.1821 1.0000   
+3:  -0.0155 0.1160 -0.1338 1.0000   
+4:   0.3975 0.1777  2.2375 0.1515   
+5:   0.3572 0.1625  2.1977 0.1678   
+6:  -0.0404 0.1263 -0.3197 1.0000   </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/pairmat.html#examples">the examples of the R help page <code>pairmat</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (4 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

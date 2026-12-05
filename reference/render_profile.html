@@ -457,7 +457,7 @@
 <span class="n">profile</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">progbar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   study group out1  out2      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (59 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">   study group out1  out2      yi     vi 
 1      1   exp    4   119 -3.3928 0.2584 
 2      1   con   11   128 -2.4541 0.0987 
 3      2   exp    6   300 -3.9120 0.1700 
@@ -483,10 +483,7 @@
 23    12   exp    5  2493 -6.2118 0.2004 
 24    12   con    3  2338 -6.6584 0.3338 
 25    13   exp   27 16886 -6.4384 0.0371 
-26    13   con   29 17825 -6.4211 0.0345 
-
-
-Multivariate Meta-Analysis Model (k = 26; method: REML)
+26    13   con   29 17825 -6.4211 0.0345 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 26; method: REML)
 
 Variance Components:
 
@@ -514,10 +511,7 @@ intrcpt    -4.0960  0.4529  -9.0432  &lt;.0001  -4.9837  -3.2082  ***
 groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html#examples">the examples of the R help page <code>profile.rma</code></a>.</p></section>
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html#examples">the examples of the R help page <code>profile.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (5 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

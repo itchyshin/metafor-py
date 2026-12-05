@@ -149,6 +149,11 @@
 <p class="badge-line">Checked against R metafor 5.3-4 by eye, not by numbers: the Python and R figures were put side by side and no values were extracted. <a href="../r-check/plots/cumul.html">Details</a></p>
 <h2 id="what-it-shows">What it shows</h2><p>The pooled estimate after each trial is added, oldest first. The forest version shows the estimate and interval at each step. The second figure plots the pooled risk ratio against the between-trial variance tau squared along the same path; later steps are darker.</p>
 <p class="small">Function: <code>cumul</code>. Data: <code>dat.bcg</code>, 13 trials, log risk ratio, random-effects model fitted by REML.</p>
+<h2 id="figure">Figure</h2>
+<h3 id="fig-cumul-forest">Cumul forest</h3>
+<figure class="plotfig lesson"><a href="../_static/plots/cumul-forest-py.png"><img src="../_static/plots/cumul-forest-py.png" alt="Cumulative forest plot of the BCG trials, trials added in order of year, pooled risk ratio after each addition (Python version)" loading="lazy"></a><figcaption>Cumulative meta-analysis plots. Click for the full-size image.</figcaption></figure>
+<h3 id="fig-cumul-plot">Cumul plot</h3>
+<figure class="plotfig lesson"><a href="../_static/plots/cumul-plot-py.png"><img src="../_static/plots/cumul-plot-py.png" alt="Path of the cumulative pooled risk ratio against tau squared as BCG trials are added in order of year (Python version)" loading="lazy"></a><figcaption>Cumulative meta-analysis plots. Click for the full-size image.</figcaption></figure>
 <h2 id="code">Code</h2>
 <h3 id="code-cumul-forest">Cumul forest</h3>
 <pre><code># cumul-forest: Cumulative forest plot, trials added in order of year
@@ -194,11 +199,6 @@ def save(r, pid, size):
 cu = m.cumul(res, order=np.asarray(d[&quot;year&quot;]))
 r = m.plot_cumul(cu, transf=np.exp, xlim=(0.25,0.55), lwd=3, cex=1.3, draw=False); save(r, &quot;cumul-plot&quot;, (9,7.5))
 </code></pre>
-<h2 id="figure">Figure</h2>
-<h3 id="fig-cumul-forest">Cumul forest</h3>
-<figure class="plotfig lesson"><a href="../_static/plots/cumul-forest-py.png"><img src="../_static/plots/cumul-forest-py.png" alt="Cumulative forest plot of the BCG trials, trials added in order of year, pooled risk ratio after each addition (Python version)" loading="lazy"></a><figcaption>Cumulative meta-analysis plots. Click for the full-size image.</figcaption></figure>
-<h3 id="fig-cumul-plot">Cumul plot</h3>
-<figure class="plotfig lesson"><a href="../_static/plots/cumul-plot-py.png"><img src="../_static/plots/cumul-plot-py.png" alt="Path of the cumulative pooled risk ratio against tau squared as BCG trials are added in order of year (Python version)" loading="lazy"></a><figcaption>Cumulative meta-analysis plots. Click for the full-size image.</figcaption></figure>
 <h2 id="how-to-read-this">How to read this</h2><p>Look at where the estimate settles, whether later trials move it or only narrow the interval, and whether the path in the second figure stabilises.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../reference/cumul.html"><code>cumul</code></a></li><li><a href="../reference/plot_cumul.html"><code>plot_cumul</code></a></li><li><a href="../reference/forest.html"><code>forest</code></a></li><li>Wolfgang Viechtbauer's own page on this plot, with his code and discussion: <a href="https://www.metafor-project.org/doku.php/plots:cumulative_forest_plot">metafor project, cumulative meta-analysis plots</a>.</li></ul></section>
 

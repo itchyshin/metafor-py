@@ -433,7 +433,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">BIC</span><span class="p">())</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>         estimate      se     tval  df    pval    ci.lb    ci.ub      
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (31 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(summary_matreg(res))</code></p><pre class="out">         estimate      se     tval  df    pval    ci.lb    ci.ub      
 intrcpt   34.0029  2.6427  12.8669  28  &lt;.0001  28.5896  39.4161  *** 
 hp        -0.0375  0.0096  -3.9018  28  0.0005  -0.0572  -0.0178  *** 
 wt        -2.8786  0.9050  -3.1808  28  0.0036  -4.7323  -1.0248   ** 
@@ -444,28 +444,14 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 Residual standard error: 2.5375 on 28 degrees of freedom
 Multiple R-squared: 0.8399,  Adjusted R-squared: 0.8227
-F-statistic: 48.9600 on 3 and 28 DF,  p-value: &lt;.0001
-
-[34.00287512 -0.03747873 -2.87857541  2.08371013]
-[[ 6.98364837e+00  8.16982913e-03 -2.11045374e+00 -2.93165581e+00]
+F-statistic: 48.9600 on 3 and 28 DF,  p-value: &lt;.0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.coef())</code></p><pre class="out">[34.00287512 -0.03747873 -2.87857541  2.08371013]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.vcov())</code></p><pre class="out">[[ 6.98364837e+00  8.16982913e-03 -2.11045374e+00 -2.93165581e+00]
  [ 8.16982913e-03  9.22641348e-05 -6.09100873e-03 -5.18775773e-03]
  [-2.11045374e+00 -6.09100873e-03  8.18971675e-01  9.08534063e-01]
- [-2.93165581e+00 -5.18775773e-03  9.08534063e-01  1.89453244e+00]]
-[2.64265934 0.00960542 0.90497054 1.37642015]
-2.537511939942703
-
-        estimate   ci.lb   ci.ub 
+ [-2.93165581e+00 -5.18775773e-03  9.08534063e-01  1.89453244e+00]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.sqrt(np.diag(res.vcov())))</code></p><pre class="out">[2.64265934 0.00960542 0.90497054 1.37642015]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.sigma())</code></p><pre class="out">2.537511939942703</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(confint_matreg(res))</code></p><pre class="out">        estimate   ci.lb   ci.ub 
 intrcpt  34.0029 28.5896 39.4161 
 hp       -0.0375 -0.0572 -0.0178 
 wt       -2.8786 -4.7323 -1.0248 
-am        2.0837 -0.7358  4.9032 
-
--73.06742037265235
-156.1348407453047
-163.46352025930332
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html#examples">the examples of the R help page <code>methods.matreg</code></a>.</p></section>
+am        2.0837 -0.7358  4.9032 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.logLik())</code></p><pre class="out">-73.06742037265235</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.AIC())</code></p><pre class="out">156.1348407453047</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.BIC())</code></p><pre class="out">163.46352025930332</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html#examples">the examples of the R help page <code>methods.matreg</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 27 of 27).</strong> This name&#x27;s group (13 exported names) passed a translation test: 27 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 27 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

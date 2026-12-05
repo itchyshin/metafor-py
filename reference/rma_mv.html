@@ -441,7 +441,7 @@ default ``na_action`` of residuals(), hatvalues(), weights(), rstandard() and th
 <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (165 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
 2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
@@ -468,10 +468,7 @@ default ``na_action`` of residuals(), hatvalues(), weights(), rstandard() and th
 10 -1.4012 0.0754 
 11 -0.3408 0.0125 
 12  0.4466 0.5342 
-13 -0.0173 0.0716 
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+13 -0.0173 0.0716 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3378 (SE = 0.1784)
 tau (square root of estimated tau^2 value):      0.5812
@@ -487,10 +484,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7452  0.1860  -4.0057  &lt;.0001  -1.1098  -0.3806  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Multivariate Meta-Analysis Model (k = 13; method: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mv(&quot;yi&quot;, &quot;vi&quot;, random=&quot;~ 1 | trial&quot;, data=dat))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 13; method: REML)
 
 Variance Components:
 
@@ -499,12 +493,107 @@ sigma^2    0.3378  0.5812     13     no   trial
 
 Test for Heterogeneity:
 Q(df = 12) = 163.1649, p-val &lt; .0001
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html#examples">the examples of the R help page <code>rma.mv</code></a>.</p></section>
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7452  0.1860  -4.0057  &lt;.0001  -1.1098  -0.3806  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dl.format())</code></p><pre class="out">   study group out1  out2
+1      1     1    4   119
+2      1     2   11   128
+3      2     1    6   300
+4      2     2   29   274
+5      3     1    3   228
+6      3     2   11   209
+7      4     1   62 13536
+8      4     2  248 12619
+9      5     1   33  5036
+10     5     2   47  5761
+11     6     1  180  1361
+12     6     2  372  1079
+13     7     1    8  2537
+14     7     2   10   619
+15     8     1  505 87886
+16     8     2  499 87892
+17     9     1   29  7470
+18     9     2   45  7232
+19    10     1   17  1699
+20    10     2   65  1600
+21    11     1  186 50448
+22    11     2  141 27197
+23    12     1    5  2493
+24    12     2    3  2338
+25    13     1   27 16886
+26    13     2   29 17825</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">{&#x27;study&#x27;: array([&#x27;1&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;4&#x27;, &#x27;5&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;6&#x27;, &#x27;7&#x27;,
+       &#x27;7&#x27;, &#x27;8&#x27;, &#x27;8&#x27;, &#x27;9&#x27;, &#x27;9&#x27;, &#x27;10&#x27;, &#x27;10&#x27;, &#x27;11&#x27;, &#x27;11&#x27;, &#x27;12&#x27;, &#x27;12&#x27;, &#x27;13&#x27;,
+       &#x27;13&#x27;], dtype=&#x27;&lt;U2&#x27;), &#x27;group&#x27;: array([&#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;,
+       &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;,
+       &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;],
+      dtype=object), &#x27;out1&#x27;: array([  4.,  11.,   6.,  29.,   3.,  11.,  62., 248.,  33.,  47., 180.,
+       372.,   8.,  10., 505., 499.,  29.,  45.,  17.,  65., 186., 141.,
+         5.,   3.,  27.,  29.]), &#x27;out2&#x27;: array([  119.,   128.,   300.,   274.,   228.,   209., 13536., 12619.,
+        5036.,  5761.,  1361.,  1079.,  2537.,   619., 87886., 87892.,
+        7470.,  7232.,  1699.,  1600., 50448., 27197.,  2493.,  2338.,
+       16886., 17825.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">   study group out1  out2      yi     vi 
+1      1   exp    4   119 -3.3928 0.2584 
+2      1   con   11   128 -2.4541 0.0987 
+3      2   exp    6   300 -3.9120 0.1700 
+4      2   con   29   274 -2.2458 0.0381 
+5      3   exp    3   228 -4.3307 0.3377 
+6      3   con   11   209 -2.9444 0.0957 
+7      4   exp   62 13536 -5.3860 0.0162 
+8      4   con  248 12619 -3.9295 0.0041 
+9      5   exp   33  5036 -5.0279 0.0305 
+10     5   con   47  5761 -4.8087 0.0215 
+11     6   exp  180  1361 -2.0230 0.0063 
+12     6   con  372  1079 -1.0649 0.0036 
+13     7   exp    8  2537 -5.7593 0.1254 
+14     7   con   10   619 -4.1255 0.1016 
+15     8   exp  505 87886 -5.1592 0.0020 
+16     8   con  499 87892 -5.1713 0.0020 
+17     9   exp   29  7470 -5.5514 0.0346 
+18     9   con   45  7232 -5.0796 0.0224 
+19    10   exp   17  1699 -4.6046 0.0594 
+20    10   con   65  1600 -3.2034 0.0160 
+21    11   exp  186 50448 -5.6030 0.0054 
+22    11   con  141 27197 -5.2621 0.0071 
+23    12   exp    5  2493 -6.2118 0.2004 
+24    12   con    3  2338 -6.6584 0.3338 
+25    13   exp   27 16886 -6.4384 0.0371 
+26    13   con   29 17825 -6.4211 0.0345 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 26; method: REML)
+
+Variance Components:
+
+outer factor: study (nlvls = 13)
+inner factor: group (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    2.6173  1.6178     13     no    con 
+tau^2.2    1.5486  1.2444     13     no    exp 
+
+     rho.con  rho.exp    con  exp 
+con        1               -   13 
+exp   0.9450        1     no    - 
+
+Test for Residual Heterogeneity:
+QE(df = 24) = 5270.3863, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 15.5470, p-val &lt; .0001
+
+Model Results:
+
+          estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    -4.0960  0.4529  -9.0432  &lt;.0001  -4.9837  -3.2082  *** 
+groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html#examples">the examples of the R help page <code>rma.mv</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rma_mv fits (nested, crossed, CS/HCS/UN/UNR/DIAG/ID/AR/HAR/CAR, random slopes, V, W and R matrices, 14 optimisers, errors)&quot;, matched: 150 of 164 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_mv fits&quot;, matched: 13 of 13 recorded R cases; for the group &quot;result methods of rma_mv fits (predict, anova, confint, ranef, blup, residuals, vcov, profile)&quot;, matched: 42 of 44 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_mv fits and methods&quot;, matched: 226 of 229 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print and summary text of rma_mv fits&quot;, matched: 16 of 16 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rma_mv fits (nested, crossed, CS/HCS/UN/UNR/DIAG/ID/AR/HAR/CAR, random slopes, V, W and R matrices, 14 optimisers, errors)&quot;, matched: 150 of 164 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_mv fits&quot;, matched: 13 of 13 recorded R cases; for the group &quot;print and summary text of rma_mv fits&quot;, matched: 16 of 16 recorded R cases; for the group &quot;the fitted rma_mv objects (a fixed list of result fields; methods comparison)&quot;, matched: 11 of 11 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma_mv fits (nested, crossed, CS/HCS/UN/UNR/DIAG/ID/AR/HAR/CAR, random slopes, V, W and R matrices, 14 optimisers, errors)</dd>
 <dt>R reference cases</dt><dd>164</dd>
@@ -521,27 +610,20 @@ Q(df = 12) = 163.1649, p-val &lt; .0001
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_mv fits (predict, anova, confint, ranef, blup, residuals, vcov, profile)</dd>
-<dt>R reference cases</dt><dd>44</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>42 of the 44 R cases matched, 2 did not; 3 of the 44 are R errors, which Python also raised with the same text in 3 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match: 2 with type, length or names of a returned item differ; first ids mvranef/kon, mvranef/berkey</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<dl class="ev">
-<dt>Group</dt><dd>rma_mv fits and methods</dd>
-<dt>R reference cases</dt><dd>229</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>226 of the 229 R cases matched, 3 did not; 14 of the 229 are R errors, which Python also raised with the same text in 14; largest relative gap among passing value cases 4.2e-05 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>predict with newmods and ranef just outside the tolerance (absolute gap 5.0e-8 where 1.9e-8 is allowed, 2 cases); vcov(type obs) under na.exclude is 12 by 12 where R gives 13 by 13 (1 case).</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Names are compared only where the Python result carries names; 43 of the 229 cases are not checked for names. </p>
-<dl class="ev">
 <dt>Group</dt><dd>print and summary text of rma_mv fits</dd>
 <dt>R reference cases</dt><dd>16</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 16 R cases matched, 0 did not; 0 of the 16 are R errors, which Python also raised with the same text in 0 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 16 R cases matched, 0 did not; 0 of the 16 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>the fitted rma_mv objects (a fixed list of result fields; methods comparison)</dd>
+<dt>R reference cases</dt><dd>11</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>11 of the 11 R cases matched, 0 did not; 2 of the 11 are R errors, which Python also raised with the same text in 2; largest relative gap among passing value cases 8.1e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 9 of the 11 cases are not checked for names. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_mv">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>

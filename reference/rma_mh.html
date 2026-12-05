@@ -411,7 +411,7 @@ diagnostics.</pre></details><h4 class="py-notes-h">Value: the Python result</h4>
 <span class="nb">print</span><span class="p">(</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_bcg</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Equal-Effects Model (k = 13)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (40 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mh(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.68%
 H^2 (total variability / sampling variability): 13.66
@@ -430,10 +430,7 @@ estimate   ci.lb   ci.ub
   0.6229  0.5748  0.6750 
 
 Cochran-Mantel-Haenszel Test:    CMH = 135.6889, df = 1,  p-val &lt; 0.0001
-Tarone's Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val &lt; 0.0001
-
-
-Equal-Effects Model (k = 13)
+Tarone&#x27;s Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val &lt; 0.0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mh(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.13%
 H^2 (total variability / sampling variability): 12.71
@@ -449,21 +446,18 @@ estimate      se      zval    pval    ci.lb    ci.ub
 Model Results (RR scale):
 
 estimate   ci.lb   ci.ub 
-  0.6353  0.5881  0.6862
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html#examples">the examples of the R help page <code>rma.mh</code></a>.</p></section>
+  0.6353  0.5881  0.6862 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html#examples">the examples of the R help page <code>rma.mh</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 723 of 744 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma_mh, rma_peto and their methods</dd>
 <dt>R reference cases</dt><dd>744</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>723 of the 744 R cases matched, 21 did not; 31 of the 744 are R errors, which Python also raised with the same text in 16; largest relative gap among passing value cases 4.8e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>ranef and blup on rma_mh and rma_peto: different error text from R (14 cases). The na.action argument is accepted although R disregards it (4 cases, a implementation extension). rma_mh print and summary with every study double-zero: R prints a CMH of NA, Python a message (2 cases). Data vectors of different length: different error text (1 case).</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>744 of the 744 R cases matched, 0 did not; 31 of the 744 are R errors, which Python also raised with the same text in 31; largest relative gap among passing value cases 4.8e-15 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 241 of the 744 cases are not checked for names. </p>
+<p class="note">Names are compared only where the Python result carries names; 151 of the 744 cases are not checked for names. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#mhpeto">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>

@@ -447,10 +447,9 @@ array([14.64, 11.14, 17.38, 12.65,  8.19, 21.37, 14.64])
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"matrix"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(weights(res))</code></p><pre class="out">[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
   4.40081421 12.80196696  8.78482418  7.99192034 11.92384093  2.28358084
-  8.06298812]
-[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
+  8.06298812]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(weights(res, type=&quot;matrix&quot;), dtype=float), 4))</code></p><pre class="out">[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
  [0.     3.2747 0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
@@ -475,29 +474,59 @@ array([14.64, 11.14, 17.38, 12.65,  8.19, 21.37, 14.64])
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     1.5545 0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
-  0.     0.     5.4887]]
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html#examples">the examples of the R help page <code>weights.rma</code></a>.</p></section>
+  0.     0.     5.4887]]</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html#examples">the examples of the R help page <code>weights.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)&quot;, matched: 1103 of 1144 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;weights (influence and case-diagnostics comparison)&quot;, matched: 28 of 30 recorded R cases and the record lists gaps (see the gap line); for the group &quot;weights() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 64 of 64 recorded R cases; for the group &quot;weights() on rma_mv fits (methods comparison)&quot;, matched: 24 of 24 recorded R cases; for the group &quot;weights() on rma_glmm fits (methods comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;weights() on rma_uni fits (fits comparison)&quot;, matched: 3 of 3 recorded R cases; for the group &quot;weights() on rma_mv fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)</dd>
-<dt>R reference cases</dt><dd>1144</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1103 of the 1144 R cases matched, 41 did not; 32 of the 1144 are R errors, which Python also raised with the same text in 32; largest relative gap among passing value cases 3.3e-08 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>sigma() is missing for rma_uni and rma_ls (32 cases). Location-scale fits: se.alpha differs by 8e-7 relative (ML) and 2.5e-5 (REML) (4 cases). vcov(type obs or resid) under na.exclude returns fewer rows than R (2 cases). The na.action argument is accepted although R disregards it (3 cases, a implementation extension).</dd>
+<dt>Group</dt><dd>weights (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>30</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>28 of the 30 R cases matched, 2 did not; 4 of the 30 are R errors, which Python also raised with the same text in 2; largest relative gap among passing value cases 2.6e-12 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. NA_REML/na.fail/weights-matrix, NA_mods/na.fail/weights-matrix: under na.fail both sides stop with &#x27;Missing values in results.&#x27;; the R side of the harness wraps the call in as.matrix(), so R&#x27;s text carries the prefix &quot;error in evaluating the argument &#x27;x&#x27; in selecting a method for function &#x27;as.matrix&#x27;&quot; and the texts are not equal (a harness artefact; not a difference of the function)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 363 of the 1144 cases are not checked for names. </p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>weights() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>64</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>64 of the 64 R cases matched, 0 did not; 0 of the 64 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 8.7e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#methods">this group on the Verification page</a>.</p></section>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 64 of the 64 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>weights() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>24</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>24 of the 24 R cases matched, 0 did not; 4 of the 24 are R errors, which Python also raised with the same text in 4; largest relative gap among passing value cases 8.6e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>weights() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 6 of the 6 are R errors, which Python also raised with the same text in 6 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<dl class="ev">
+<dt>Group</dt><dd>weights() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (169 of 175 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>weights() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#infl_weights">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.weights(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html"><code>weights.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/weights.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/weights.html"><code>weights</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/weights.rma.html"><code>weights.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>weights.rma.glmm</code>, <code>weights.rma.mh</code>, <code>weights.rma.mv</code>, <code>weights.rma.peto</code>, <code>weights.rma.uni</code>.</p>

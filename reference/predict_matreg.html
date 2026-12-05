@@ -423,11 +423,8 @@ Returns a :class:`PredictMatreg`, or ``{&#x27;pred&#x27;: PredictMatreg, &#x27;v
 <span class="nb">print</span><span class="p">(</span><span class="n">predict_matreg</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">newmods</span><span class="o">=</span><span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"hp"</span><span class="p">,</span> <span class="s2">"wt"</span><span class="p">,</span> <span class="s2">"am"</span><span class="p">]))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>    pred     se   ci.lb   ci.ub 
- 19.4991 1.8083 15.7950 23.2033
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html#examples">the examples of the R help page <code>predict.matreg</code></a>.</p></section>
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (3 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(predict_matreg(res, newmods=[120, 4.2, 1], names=[&quot;hp&quot;, &quot;wt&quot;, &quot;am&quot;]))</code></p><pre class="out">    pred     se   ci.lb   ci.ub 
+ 19.4991 1.8083 15.7950 23.2033 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html#examples">the examples of the R help page <code>predict.matreg</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 27 of 27).</strong> This name&#x27;s group (13 exported names) passed a translation test: 27 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 27 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

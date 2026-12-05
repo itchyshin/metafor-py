@@ -402,7 +402,7 @@
 <span class="c1"># ---- end of the part not run by default ----</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (27 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -418,19 +418,13 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Test for Heteroscedastic Heterogeneity
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hettest(res))</code></p><pre class="out">Test for Heteroscedastic Heterogeneity
 
 Estimation method: Restricted maximum likelihood
 Test type:         Score test
 Bootstrapping:     Yes (1000/1000 iterations)
 
-X^2(df = 47) = 73.2355, p = 0.0650
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hettest.html#examples">the examples of the R help page <code>hettest</code></a>.</p></section>
+X^2(df = 47) = 73.2355, p = 0.0650</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hettest.html#examples">the examples of the R help page <code>hettest</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 60 of 61).</strong> This name&#x27;s group (9 exported names) passed a translation test: 61 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 60 passed, 1 skipped. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

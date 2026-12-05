@@ -507,7 +507,7 @@ fsn, regtest, trimfill</pre></details><h4 class="py-notes-h">Value: the Python r
 <span class="c1">### examine significance of test as a function of alpha (to examine 'significance chasing')</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Test of Excess Significance
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(tes(dat[&quot;yi&quot;], vi=dat[&quot;vi&quot;], test=&quot;chi2&quot;, progbar=False))</code></p><pre class="out">Test of Excess Significance
 
 Observed Number of Significant Findings: 10 (out of 19)
 Expected Number of Significant Findings: 4.9233
@@ -519,10 +519,7 @@ Estimated Power of Tests (based on theta = 0.3123)
 0.0894  0.1270  0.2118  0.3537  0.5397 
 
 Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
-Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
-
-
-Test of Excess Significance
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(tes(res, test=&quot;chi2&quot;, progbar=False))</code></p><pre class="out">Test of Excess Significance
 
 Observed Number of Significant Findings: 10 (out of 19)
 Expected Number of Significant Findings: 4.9233
@@ -534,30 +531,27 @@ Estimated Power of Tests (based on theta = 0.3123)
 0.0894  0.1270  0.2118  0.3537  0.5397 
 
 Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
-Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/tes.html#examples">the examples of the R help page <code>tes</code></a>.</p></section>
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/tes.html#examples">the examples of the R help page <code>tes</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
-<dt>R reference cases</dt><dd>603</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
-<dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>tes (publication-bias and diagnostic-test comparison)</dd>
+<dt>R reference cases</dt><dd>97</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>97 of the 97 R cases matched, 0 did not; 3 of the 97 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p></section>
+<p class="note">One of the 8 per-function groups that replace the group &quot;publication-bias and diagnostic tests&quot; (592 of 603 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of tes</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias_tes">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.tes(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/tes.html"><code>tes</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/tes.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/tes.html"><code>tes</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/tes.html"><code>tes</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/tes.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>tes</code>.</p>

@@ -399,27 +399,18 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">as_data_frame_vif</span><span class="p">(</span><span class="n">sav</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">())</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span> ablat    year  allocrandom  allocsystematic 
-1.7697  1.9148       2.0858           2.0193 
-
-                coefs m      vif      sif
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out"> ablat    year  allocrandom  allocsystematic 
+1.7697  1.9148       2.0858           2.0193 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame_vif(sav).format())</code></p><pre class="out">                coefs m      vif      sif
 ablat               2 1 1.769732 1.330313
 year                3 1 1.914820 1.383770
 allocrandom         4 1 2.085765 1.444218
-allocsystematic     5 1 2.019317 1.421027
-
-   spec coefs m    vif    sif 
+allocsystematic     5 1 2.019317 1.421027</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">   spec coefs m    vif    sif 
 1 ablat     2 1 1.7697 1.3303 
 2 alloc   4:5 2 1.2339 1.0540 
-3  year     3 1 1.9148 1.3838 
-
-   spec coefs m      vif      sif
+3  year     3 1 1.9148 1.3838 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame_vif(sav).format())</code></p><pre class="out">   spec coefs m      vif      sif
 1 ablat     2 1 1.769732 1.330313
 2 alloc   4:5 2 1.233922 1.053955
-3  year     3 1 1.914820 1.383770
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html#examples">the examples of the R help page <code>methods.vif.rma</code></a>.</p></section>
+3  year     3 1 1.914820 1.383770</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html#examples">the examples of the R help page <code>methods.vif.rma</code></a>.</p></section>
 </section>
 
 

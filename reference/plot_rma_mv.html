@@ -405,10 +405,10 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Method not available for objects of class "rma.mv".
-</pre></div>
-</div>
-<p class="small">The example of the help page <code>plot.rma</code>, which this function shares with other functions:</p><p class="small">R's examples translated to Python (from <code>examples/rd/plot.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (1 line)</summary><p class="small ex-call">Printed by <code class="ex-call-src">try:
+    plot_rma_mv(res)
+except ValueError as err:
+    print(err)</code></p><pre class="out">Method not available for objects of class &quot;rma.mv&quot;.</pre></details><p class="small">The example of the help page <code>plot.rma</code>, which this function shares with other functions:</p><p class="small">R's examples translated to Python (from <code>examples/rd/plot.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="c1"># draw=False: the server python has no matplotlib, so the package's trace is built but not rendered</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">plot_rma</span>

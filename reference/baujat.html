@@ -453,7 +453,7 @@ dictionary of plot data with x, y, ids, slab (R&#x27;s invisible data frame), tr
 <p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/baujat.html#examples">the examples of the R help page <code>baujat</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;baujat&quot;, matched: 15 of 15 recorded R cases; for the group &quot;na.action paths (exclude, pass, fail, invalid) in the plot functions&quot;, matched: 22 of 22 recorded R cases; the group &quot;forest.rma and forest.default (plot calls and return values)&quot;, which shares an exported name with it, records &quot;Partly matches R&quot;; the group &quot;funnel.rma and funnel.default (all yaxis values)&quot;, which shares an exported name with it, records &quot;Partly matches R&quot;; the group &quot;radial&quot;, which shares an exported name with it, records &quot;Partly matches R&quot;; the group &quot;qqnorm&quot;, which shares an exported name with it, records &quot;Partly matches R&quot;; the group &quot;regplot&quot;, which shares an exported name with it, records &quot;Partly matches R&quot;; the group &quot;forest.cumul, plot.cumul and the cumul list&quot;, which shares an exported name with it, records &quot;Partly matches R&quot;.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>baujat</dd>
 <dt>R reference cases</dt><dd>15</dd>
@@ -463,13 +463,13 @@ dictionary of plot data with x, y, ids, slab (R&#x27;s invisible data frame), tr
 </dl>
 <p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
 <dl class="ev">
-<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid) in the plot functions</dd>
-<dt>R reference cases</dt><dd>22</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 R cases matched, 0 did not; 2 of the 22 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid option) in baujat</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
+<p class="note">One of the 7 per-function groups that replace the group &quot;na.action paths in the plot functions&quot; (22 of 22 cases in all): each case is counted for the function its R call ends in. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#plots_baujat">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>

@@ -232,169 +232,77 @@ different districts, so the model has two random effects: one for districts (var
 </div>
 <p>In <code class="docutils literal notranslate"><span class="pre">sigma2</span> <span class="pre">=</span> <span class="pre">c(0,</span> <span class="pre">NA)</span></code> (R), <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">None]</span></code> (Python), 0 fixes that component and a missing value means “estimate it”.</p>
 </section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 56; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0884 (SE = 0.0202)
+tau (square root of estimated tau^2 value):      0.2974
+I^2 (total heterogeneity / total variability):   94.70%
+H^2 (total variability / sampling variability):  18.89
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.1279  0.0439  2.9161  0.0035  0.0419  0.2139  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-7.958724033710965
+
+          estimate  ci.lb  ci.ub 
+sigma^2.1   0.0651 0.0222 0.2072 
+sigma.1     0.2551 0.1491 0.4552 
+
+
+          estimate  ci.lb  ci.ub 
+sigma^2.2   0.0327 0.0163 0.0628 
+sigma.2     0.1809 0.1276 0.2507 
+
+
+        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 37.6910 41.7057 37.9218 -16.8455 17.7736 &lt;.0001 578.8640 
+
+
+        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 68.4330 72.4476 68.6637 -32.2165 48.5155 &lt;.0001 578.8640 
+</pre></div>
+</div>
+</section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <p>Ignoring the districts, the average effect is 0.1279 (standard error 0.0439, interval 0.0419 to 0.2139) with τ² = 0.0884.
 The three-level model gives an average of 0.1847 (standard error 0.0846, interval 0.0190 to 0.3504), with variance 0.0651 between districts and 0.0327 within districts.
 The standard error is about 1.9 times larger once districts are modelled, because effect sizes from one district carry overlapping information.</p>
-<section id="two-level-model-that-ignores-districts-reml">
-<h3>Two-level model that ignores districts (REML)<a class="headerlink" href="#two-level-model-that-ignores-districts-reml" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Two-level model that ignores districts (REML)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Estimate (average standardised mean difference)</p></td>
-<td><p>0.127932</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>0.0438703</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>0.0419479</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>0.213916</p></td>
-</tr>
-<tr class="row-even"><td><p>τ²</p></td>
-<td><p>0.0884385</p></td>
-</tr>
-<tr class="row-odd"><td><p>I² (percent)</p></td>
-<td><p>94.7049</p></td>
-</tr>
-<tr class="row-even"><td><p>Q statistic (55 df)</p></td>
-<td><p>578.864</p></td>
-</tr>
-<tr class="row-odd"><td><p>REML log-likelihood</p></td>
-<td><p>-16.8455</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="three-level-model-districts-and-effect-sizes-within-districts-reml">
-<h3>Three-level model, districts and effect sizes within districts (REML)<a class="headerlink" href="#three-level-model-districts-and-effect-sizes-within-districts-reml" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Three-level model, districts and effect sizes within districts (REML)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Estimate</p></td>
-<td><p>0.184713</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>0.0845559</p></td>
-</tr>
-<tr class="row-even"><td><p>z value</p></td>
-<td><p>2.18451</p></td>
-</tr>
-<tr class="row-odd"><td><p>p value</p></td>
-<td><p>0.0289249</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>0.0189866</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>0.35044</p></td>
-</tr>
-<tr class="row-even"><td><p>Variance between districts (σ².1)</p></td>
-<td><p>0.0650619</p></td>
-</tr>
-<tr class="row-odd"><td><p>Variance within districts (σ².2)</p></td>
-<td><p>0.0327365</p></td>
-</tr>
-<tr class="row-even"><td><p>Q statistic (55 df)</p></td>
-<td><p>578.864</p></td>
-</tr>
-<tr class="row-odd"><td><p>REML log-likelihood</p></td>
-<td><p>-7.95872</p></td>
-</tr>
-<tr class="row-even"><td><p>Deviance</p></td>
-<td><p>15.9174</p></td>
-</tr>
-<tr class="row-odd"><td><p>AIC</p></td>
-<td><p>21.9174</p></td>
-</tr>
-<tr class="row-even"><td><p>BIC</p></td>
-<td><p>27.9394</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="profile-likelihood-confidence-intervals-for-the-variance-components">
-<h3>Profile-likelihood confidence intervals for the variance components<a class="headerlink" href="#profile-likelihood-confidence-intervals-for-the-variance-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Profile-likelihood confidence intervals for the variance components</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>σ².1: estimate</p></td>
-<td><p>0.0650619</p></td>
-</tr>
-<tr class="row-odd"><td><p>σ².1: lower limit</p></td>
-<td><p>0.0222328</p></td>
-</tr>
-<tr class="row-even"><td><p>σ².1: upper limit</p></td>
-<td><p>0.207242</p></td>
-</tr>
-<tr class="row-odd"><td><p>sigma.1 (square root): lower limit</p></td>
-<td><p>0.149107</p></td>
-</tr>
-<tr class="row-even"><td><p>sigma.1 (square root): upper limit</p></td>
-<td><p>0.455238</p></td>
-</tr>
-<tr class="row-odd"><td><p>σ².2: estimate</p></td>
-<td><p>0.0327365</p></td>
-</tr>
-<tr class="row-even"><td><p>σ².2: lower limit</p></td>
-<td><p>0.0162735</p></td>
-</tr>
-<tr class="row-odd"><td><p>σ².2: upper limit</p></td>
-<td><p>0.0628255</p></td>
-</tr>
-<tr class="row-even"><td><p>sigma.2 (square root): lower limit</p></td>
-<td><p>0.127568</p></td>
-</tr>
-<tr class="row-odd"><td><p>sigma.2 (square root): upper limit</p></td>
-<td><p>0.25065</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="likelihood-ratio-tests-of-the-variance-components">
 <h3>Likelihood-ratio tests of the variance components<a class="headerlink" href="#likelihood-ratio-tests-of-the-variance-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Likelihood-ratio tests of the variance components</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Between districts = 0: LRT statistic</p></td>
-<td><p>17.7736</p></td>
-</tr>
-<tr class="row-odd"><td><p>Between districts = 0: p value</p></td>
-<td><p>2.48818e-05</p></td>
-</tr>
-<tr class="row-even"><td><p>Between districts = 0: log-likelihood of the reduced model</p></td>
-<td><p>-16.8455</p></td>
-</tr>
-<tr class="row-odd"><td><p>Within districts = 0: LRT statistic</p></td>
-<td><p>48.5155</p></td>
-</tr>
-<tr class="row-even"><td><p>Within districts = 0: p value</p></td>
-<td><p>3.27688e-12</p></td>
-</tr>
-<tr class="row-odd"><td><p>Within districts = 0: log-likelihood of the reduced model</p></td>
-<td><p>-32.2165</p></td>
-</tr>
-</tbody>
-</table>
 <p>The tests compare the full model with a model where one component is fixed at zero; the p value uses a chi-square distribution with 1 degree of freedom, which is conservative for a variance on the boundary of zero.</p>
 </section>
 <section id="profile-likelihood-of-the-two-variance-components-20-grid-points-each">
@@ -452,45 +360,6 @@ The standard error is about 1.9 times larger once districts are modelled, becaus
 <p>Each plot is drawn by the plot function. The dotted lines mark the estimate and its maximum log-likelihood.</p>
 <p>The R version of this analysis, with its own figure, is at <a class="reference external" href="https://www.metafor-project.org/doku.php/analyses:konstantopoulos2011">the <code>metafor</code> project page</a>.</p>
 </section>
-<section id="two-specifications-of-the-same-model-and-the-common-mistake">
-<h3>Two specifications of the same model, and the common mistake<a class="headerlink" href="#two-specifications-of-the-same-model-and-the-common-mistake" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Two specifications of the same model, and the common mistake</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Nested shorthand: σ² (districts)</p></td>
-<td><p>0.0650619</p></td>
-</tr>
-<tr class="row-odd"><td><p>Nested shorthand: σ² (effect sizes)</p></td>
-<td><p>0.0327365</p></td>
-</tr>
-<tr class="row-even"><td><p>Unique id (study) instead: σ² (districts)</p></td>
-<td><p>0.0650619</p></td>
-</tr>
-<tr class="row-odd"><td><p>Unique id (study) instead: σ² (effect sizes)</p></td>
-<td><p>0.0327365</p></td>
-</tr>
-<tr class="row-even"><td><p>Unique id (study) instead: log-likelihood</p></td>
-<td><p>-7.95872</p></td>
-</tr>
-<tr class="row-odd"><td><p>Crossed by mistake: σ² (districts)</p></td>
-<td><p>0.0813913</p></td>
-</tr>
-<tr class="row-even"><td><p>Crossed by mistake: σ² (school numbers)</p></td>
-<td><p>0.000951015</p></td>
-</tr>
-<tr class="row-odd"><td><p>Crossed by mistake: estimate</p></td>
-<td><p>0.19132</p></td>
-</tr>
-<tr class="row-even"><td><p>Crossed by mistake: log-likelihood</p></td>
-<td><p>-30.5102</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 </section>
 <section id="how-to-read-this">
 <h2>How to read this<a class="headerlink" href="#how-to-read-this" title="Link to this heading">¶</a></h2>
@@ -520,14 +389,11 @@ The standard error is about 1.9 times larger once districts are modelled, becaus
 <li><a class="reference internal" href="#">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
 <li><a class="reference internal" href="#results">Results</a><ul>
-<li><a class="reference internal" href="#two-level-model-that-ignores-districts-reml">Two-level model that ignores districts (REML)</a></li>
-<li><a class="reference internal" href="#three-level-model-districts-and-effect-sizes-within-districts-reml">Three-level model, districts and effect sizes within districts (REML)</a></li>
-<li><a class="reference internal" href="#profile-likelihood-confidence-intervals-for-the-variance-components">Profile-likelihood confidence intervals for the variance components</a></li>
 <li><a class="reference internal" href="#likelihood-ratio-tests-of-the-variance-components">Likelihood-ratio tests of the variance components</a></li>
 <li><a class="reference internal" href="#profile-likelihood-of-the-two-variance-components-20-grid-points-each">Profile likelihood of the two variance components (20 grid points each)</a></li>
 <li><a class="reference internal" href="#figure-profile-likelihood-of-the-between-district-variance">Figure: Profile likelihood of the between-district variance</a></li>
-<li><a class="reference internal" href="#two-specifications-of-the-same-model-and-the-common-mistake">Two specifications of the same model, and the common mistake</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>

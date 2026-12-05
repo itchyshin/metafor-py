@@ -462,23 +462,11 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">transf_exp_int</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   pred  ci.lb  ci.ub  pi.lb  pi.ub 
- 0.4894 0.3441 0.6962 0.1546 1.5490 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/transf.html#examples">the examples of the R help page <code>transf</code></a>.</p></section>
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (15 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4894 0.3441 0.6962 0.1546 1.5490 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int, targs={&quot;tau2&quot;: res.tau2, &quot;lower&quot;: -4, &quot;upper&quot;: 4}))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int, targs={&quot;tau2&quot;: res.tau2}))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/transf.html#examples">the examples of the R help page <code>transf</code></a>.</p></section>
 </section>
 
 

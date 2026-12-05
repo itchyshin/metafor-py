@@ -411,7 +411,7 @@ adds the uncertainty in the fixed effects.  With ``seed`` the generator state is
 <span class="nb">print</span><span class="p">(</span><span class="n">newdat</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">())</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (63 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
 2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
@@ -438,10 +438,7 @@ adds the uncertainty in the fixed effects.  With ``seed`` the generator state is
 10 -1.3713 0.0730 
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
-13 -0.0173 0.0714 
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -457,9 +454,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-       sim_1     sim_2     sim_3     sim_4     sim_5
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(newdat.to_pandas())</code></p><pre class="out">       sim_1     sim_2     sim_3     sim_4     sim_5
 1  -1.679300 -0.663013 -0.255149 -1.086909 -1.600831
 2  -0.516831 -0.030780 -1.444008  0.318405 -1.437813
 3   0.211133 -0.808671 -0.727454 -1.626712 -0.853078
@@ -470,9 +465,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 8  -1.022401 -0.639013 -0.996846 -1.338184 -1.366621
 9  -1.057725 -1.012875 -1.705039 -1.475754 -0.315319
 10 -1.267695 -0.988335 -1.440213 -1.040094  0.869678
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html#examples">the examples of the R help page <code>simulate.rma</code></a>.</p></section>
+11 -0.986848 -0.452262 -1.958599 -0.998066 -0.734369
+12 -1.632695 -1.352510 -1.947772 -2.375442 -1.330358
+13 -1.195965 -1.612709 -0.897053 -1.075536 -0.719249</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html#examples">the examples of the R help page <code>simulate.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 94 of 94).</strong> This name&#x27;s group (9 exported names) passed a translation test: 94 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 94 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

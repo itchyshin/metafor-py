@@ -409,20 +409,12 @@
 <p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.cumul.rma.html#examples">the examples of the R help page <code>plot.cumul.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;forest.cumul, plot.cumul and the cumul list&quot;, matched: 29 of 29 recorded R cases and the record lists gaps (see the gap line); for the group &quot;na.action paths (exclude, pass, fail, invalid) in the plot functions&quot;, matched: 22 of 22 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 35 of 35 recorded R cases; the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>forest.cumul, plot.cumul and the cumul list</dd>
-<dt>R reference cases</dt><dd>29</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>29 of the 29 R cases matched, 0 did not; 6 of the 29 are R errors, which Python also raised with the same text in 6 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>none among the cases run. A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: plot_cumul(yaxis=&#x27;tau&#x27;, cols=...): one colour of the ramp differs from R by 1 in one hex digit; forest.cumul.rma ignores tabfig, which R&#x27;s forest.cumul.rma() applies</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
-<dl class="ev">
-<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid) in the plot functions</dd>
-<dt>R reference cases</dt><dd>22</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 R cases matched, 0 did not; 2 of the 22 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>R reference cases</dt><dd>35</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>35 of the 35 R cases matched, 0 did not; 7 of the 35 are R errors, which Python also raised with the same text in 7 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run. A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: forest(zzz=1): R ignores an unknown argument, Python raises TypeError (tests/implementation/test_cov_forest2.py)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>

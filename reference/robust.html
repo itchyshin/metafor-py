@@ -461,7 +461,7 @@ Implemented in robust_methods.py; the earlier rma.mv-only version is kept as ``_
 <span class="c1"># Python: skipped, clubSandwich=TRUE fails in R itself (package not installed)</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (215 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -477,10 +477,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 48; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;id&quot;]))</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -503,10 +500,7 @@ estimate      se¹    tval¹  df¹    pval¹   ci.lb¹   ci.ub¹
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) results based on cluster-robust inference (var-cov estimator: CR1,
-   approx t-test and confidence interval, df: residual method)
-
-
-Mixed-Effects Model (k = 46; tau^2 estimator: REML)
+   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)
 tau (square root of estimated tau^2 value):             0.2100
@@ -519,17 +513,155 @@ QE(df = 44) = 96.2810, p-val &lt; .0001
 
 Test of Moderators (coefficient 2):
 QM(df = 1) = 4.2266, p-val = 0.0398
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/robust.html#examples">the examples of the R help page <code>robust</code></a>.</p></section>
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.0692  0.0825  0.8384  0.4018  -0.0925  0.2309    
+length     0.0149  0.0073  2.0559  0.0398   0.0007  0.0292  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;id&quot;]))</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)
+tau (square root of estimated tau^2 value):             0.2100
+I^2 (residual heterogeneity / unaccounted variability): 55.26%
+H^2 (unaccounted variability / sampling variability):   2.24
+R^2 (amount of heterogeneity accounted for):            5.08%
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 96.2810, p-val &lt; .0001
+
+Number of estimates:   46
+Number of clusters:    46
+Estimates per cluster: 1
+
+Test of Moderators (coefficient 2):¹
+F(df1 = 1, df2 = 44) = 6.4843, p-val = 0.0145
+
+Model Results:
+
+         estimate      se¹    tval¹  df¹    pval¹    ci.lb¹   ci.ub¹    
+intrcpt    0.0692  0.0651   1.0628   44   0.2937   -0.0620   0.2004     
+length     0.0149  0.0059   2.5464   44   0.0145    0.0031   0.0268   * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t/F-tests and confidence intervals, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;district&quot;]))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Number of estimates:   56
+Number of clusters:    11
+Estimates per cluster: 3-11 (mean: 5.09, median: 4)
+
+Model Results:
+
+estimate      se¹    tval¹  df¹    pval¹    ci.lb¹   ci.ub¹    
+  0.1847  0.0845   2.1859   10   0.0537   -0.0036   0.3730   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0327  0.1807      5     no     AL 
+tau^2.2    0.0117  0.1083      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6088       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 108.8616, p-val &lt; .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3392  0.0879  -3.8589  0.0001  -0.5115  -0.1669  *** 
+outcomePD    0.3534  0.0588   6.0057  &lt;.0001   0.2381   0.4688  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;trial&quot;]))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0327  0.1807      5     no     AL 
+tau^2.2    0.0117  0.1083      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6088       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val &lt; .0001
+
+Number of estimates:   10
+Number of clusters:    5
+Estimates per cluster: 2
+
+Test of Moderators (coefficients 1:2):¹
+F(df1 = 2, df2 = 3) = 41.6138, p-val = 0.0065
+
+Model Results:
+
+           estimate      se¹     tval¹  df¹    pval¹    ci.lb¹    ci.ub¹    
+outcomeAL   -0.3392  0.1010   -3.3597    3   0.0437   -0.6605   -0.0179   * 
+outcomePD    0.3534  0.0675    5.2338    3   0.0136    0.1385    0.5683   * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t/F-tests and confidence intervals, df: residual method)</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/robust.html#examples">the examples of the R help page <code>robust</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;robust (rma_uni and rma_mv)&quot;, matched: 179 of 180 recorded R cases and the record lists gaps (see the gap line); for the group &quot;robust with clubSandwich=TRUE on rma_uni and rma_mv (CR0 to CR3, coef_test, conf_test, wald_test, errors, print)&quot;, matched: 113 of 115 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;robust (rma_uni and rma_mv)&quot;, matched: 180 of 180 recorded R cases; for the group &quot;robust with clubSandwich=TRUE on rma_uni and rma_mv (CR0 to CR3, coef_test, conf_test, wald_test, errors, print)&quot;, matched: 113 of 115 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>robust (rma_uni and rma_mv)</dd>
 <dt>R reference cases</dt><dd>180</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>179 of the 180 R cases matched, 1 did not; 31 of the 180 are R errors, which Python also raised with the same text in 30; largest relative gap among passing value cases 8.9e-14 (closed-form cases) and 1.2e-11 (optimiser cases) (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>A cluster variable that does not exist: the error text differs (1 case).</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>180 of the 180 R cases matched, 0 did not; 31 of the 180 are R errors, which Python also raised with the same text in 31; largest relative gap among passing value cases 8.9e-14 (closed-form cases) and 1.2e-11 (optimiser cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">clubSandwich=TRUE (CR2, Satterthwaite) is not covered: the R package is not installed, so it has no fresh R result. </p>

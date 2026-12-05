@@ -416,13 +416,9 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">as_data_frame</span><span class="p">(</span><span class="n">sav</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">())</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Test of Moderators (coefficients 2:3):
-QM(df = 2) = 1.2850, p-val = 0.5260
-
-  coefs       QM df      pval
-1   2:3 1.285017  2 0.5259714
-
-Hypothesis:                                     
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (33 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.2850, p-val = 0.5260</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav).format())</code></p><pre class="out">  coefs       QM df      pval
+1   2:3 1.285017  2 0.5259714</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">Hypothesis:                                     
 1: allocrandom - allocsystematic = 0 
 
 Results:
@@ -430,27 +426,18 @@ Results:
 1:  -0.3260 0.3104 -1.0501 0.2937   
 
 Test of Hypothesis:
-QM(df = 1) = 1.1027, p-val = 0.2937
-
-                                 hyp   estimate        se      zval      pval
-1: allocrandom - allocsystematic = 0 -0.3259536 0.3104031 -1.050098 0.2936731
-
-        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 
+QM(df = 1) = 1.1027, p-val = 0.2937</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav).format())</code></p><pre class="out">                                 hyp   estimate        se      zval      pval
+1: allocrandom - allocsystematic = 0 -0.3259536 0.3104031 -1.050098 0.2936731</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 
 Full     5 24.0269 26.8517 32.5984  -7.0135                 26.2034 0.0294 
 Reduced  2 29.3302 30.4601 30.5302 -12.6651 11.3032 0.0102 152.2330 0.2800 
              R^2 
 Full             
-Reduced 89.4967% 
-
-        df      AIC      BIC     AICc     logLik      LRT       pval        QE
+Reduced 89.4967% </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav).format())</code></p><pre class="out">        df      AIC      BIC     AICc     logLik      LRT       pval        QE
 Full     5 24.02692 26.85167 32.59835  -7.013462       NA         NA  26.20344
 Reduced  2 29.33015 30.46005 30.53015 -12.665076 11.30323 0.01019428 152.23301
              tau^2      R^2
 Full    0.02941209       NA
-Reduced 0.28002817 89.49674
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html#examples">the examples of the R help page <code>methods.anova.rma</code></a>.</p></section>
+Reduced 0.28002817 89.49674</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html#examples">the examples of the R help page <code>methods.anova.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (19 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

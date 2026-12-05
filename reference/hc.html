@@ -459,7 +459,7 @@ rma, trimfill</pre></details><h4 class="py-notes-h">Note: the Python version</h4
 <span class="nb">print</span><span class="p">(</span><span class="n">hc</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">transf</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>   id        study year ai n1i ci n2i      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (47 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   id        study year ai n1i ci n2i      yi     vi 
 1   1      Agarwal 2000 18 100 20 100 -0.1301 0.1303 
 2   2      Agarwal 2002  5  50 18  50 -1.6219 0.3090 
 3   3     Alkaissi 1999  9  20  7  20  0.4184 0.4218 
@@ -475,10 +475,7 @@ rma, trimfill</pre></details><h4 class="py-notes-h">Note: the Python version</h4
 13 13           Ho 1996  1  30 13  30 -3.0990 1.1702 
 14 14         Rusy 2002 24  40 71  80 -1.6600 0.2294 
 15 15         Wang 2002 16  50 53  88 -1.1687 0.1394 
-16 16       Zarate 2001 28 110 25 111  0.1610 0.0995 
-
-
-Random-Effects Model (k = 16; tau^2 estimator: REML)
+16 16       Zarate 2001 28 110 25 111  0.1610 0.0995 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 16; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3526 (SE = 0.2254)
 tau (square root of estimated tau^2 value):      0.5938
@@ -494,40 +491,31 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.6820  0.2013  -3.3877  0.0007  -1.0766  -0.2874  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-    method   tau2 estimate     se   ci.lb   ci.ub 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hc(res))</code></p><pre class="out">    method   tau2 estimate     se   ci.lb   ci.ub 
 rma   REML 0.3526  -0.6820 0.2013 -1.0766 -0.2874 
-hc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 
-
-
-    method   tau2 estimate  ci.lb  ci.ub 
+hc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hc(res, transf=np.exp))</code></p><pre class="out">    method   tau2 estimate  ci.lb  ci.ub 
 rma   REML 0.3526   0.5056 0.3408 0.7502 
-hc      DL 0.3325   0.5978 0.3681 0.9709
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hc.html#examples">the examples of the R help page <code>hc</code></a>.</p></section>
+hc      DL 0.3325   0.5978 0.3681 0.9709 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hc.html#examples">the examples of the R help page <code>hc</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
-<dt>R reference cases</dt><dd>603</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
-<dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>hc (publication-bias and diagnostic-test comparison)</dd>
+<dt>R reference cases</dt><dd>41</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>41 of the 41 R cases matched, 0 did not; 5 of the 41 are R errors, which Python also raised with the same text in 5 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p></section>
+<p class="note">One of the 8 per-function groups that replace the group &quot;publication-bias and diagnostic tests&quot; (592 of 603 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of hc</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias_hc">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.hc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/hc.html"><code>hc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/hc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/hc.html"><code>hc</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/hc.html"><code>hc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hc.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>hc</code>, <code>hc.rma.uni</code>.</p>

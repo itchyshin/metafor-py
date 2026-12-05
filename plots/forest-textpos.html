@@ -149,6 +149,8 @@
 <p class="badge-line">Checked against R metafor 5.3-4 by eye, not by numbers: the Python and R figures were put side by side and no values were extracted. <a href="../r-check/plots/forest-textpos.html">Details</a></p>
 <h2 id="what-it-shows">What it shows</h2><p>Forest plot of the 13 BCG trials with the annotation column (risk ratio and interval) moved from the right edge to a position next to the count columns, so the plot panel takes the right edge of the figure. The <code>textpos</code> argument sets where the study labels and the annotation column are placed; the right plot limit is lowered to match, and the panel keeps about the same width as in a forest plot with the column on the right. The count columns are TB cases (TB+) and non-cases (TB-) under the group headings Vaccinated and Control.</p>
 <p class="small">Function: <code>forest</code>. Data: <code>dat.bcg</code>, 13 trials, log risk ratio, random-effects model fitted by REML.</p>
+<h2 id="figure">Figure</h2>
+<figure class="plotfig lesson"><a href="../_static/plots/forest-textpos-py.png"><img src="../_static/plots/forest-textpos-py.png" alt="Forest plot with study labels on the left, four columns of counts headed Vaccinated and Control, then a column of risk ratios with intervals, and the plot panel with squares and intervals on the right. A diamond at the bottom lies left of the vertical line at 1. (Python version)" loading="lazy"></a><figcaption>Forest plot with the annotation column moved. Click for the full-size image.</figcaption></figure>
 <h2 id="code">Code</h2>
 <pre><code># forest-textpos: forest plot with the annotation column moved
 # Canvas: 9 x 7 in at 200 dpi = 1800 x 1400 px. Output: img/py/forest-textpos-py.png
@@ -177,8 +179,6 @@ r = m.forest(res, atransf=np.exp, at=np.log([0.05,0.25,1,4]), xlim=(-20,2), top=
 r[&quot;trace&quot;].text([-13.25,-9.75], res.k + 3, [&quot;Vaccinated&quot;,&quot;Control&quot;], font=2, cex=0.75)
 save(r, &quot;forest-textpos&quot;, (9,7))
 </code></pre>
-<h2 id="figure">Figure</h2>
-<figure class="plotfig lesson"><a href="../_static/plots/forest-textpos-py.png"><img src="../_static/plots/forest-textpos-py.png" alt="Forest plot with study labels on the left, four columns of counts headed Vaccinated and Control, then a column of risk ratios with intervals, and the plot panel with squares and intervals on the right. A diamond at the bottom lies left of the vertical line at 1. (Python version)" loading="lazy"></a><figcaption>Forest plot with the annotation column moved. Click for the full-size image.</figcaption></figure>
 <h2 id="how-to-read-this">How to read this</h2><p>Look at the layout: all text sits on the left and the plot panel takes the right edge.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../reference/forest.html"><code>forest</code></a></li><li><a href="../reference/rma.html"><code>rma</code></a></li><li>Wolfgang Viechtbauer's own page on this plot, with his code and discussion: <a href="https://www.metafor-project.org/doku.php/plots:forest_plot_with_textpos">metafor project, forest plot with the annotation column moved</a>.</li></ul></section>
 

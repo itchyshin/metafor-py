@@ -427,7 +427,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">dat_long</span><span class="o">.</span><span class="n">format</span><span class="p">())</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>    trial                author  year  ...   cneg  ablat       alloc
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (275 lines, click to show)</summary><pre class="out">    trial                author  year  ...   cneg  ablat       alloc
 0       1               Aronson  1948  ...    128     44      random
 1       2      Ferguson &amp; Simes  1949  ...    274     55      random
 2       3       Rosenthal et al  1960  ...    209     42      random
@@ -487,9 +487,221 @@
 14     2   10   619
 15     1  505 87886
 16     2  499 87892
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.long.html#examples">the examples of the R help page <code>to.long</code></a>.</p></section>
+17     1   29  7470
+18     2   45  7232
+19     1   17  1699
+20     2   65  1600
+21     1  186 50448
+22     2  141 27197
+23     1    5  2493
+24     2    3  2338
+25     1   27 16886
+26     2   29 17825
+   trial               author year tpos  tneg cpos  cneg ablat      alloc study
+1      1              Aronson 1948    4   119   11   128    44     random     1
+2      1              Aronson 1948    4   119   11   128    44     random     1
+3      1              Aronson 1948    4   119   11   128    44     random     1
+4      1              Aronson 1948    4   119   11   128    44     random     1
+5      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random     2
+6      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random     2
+7      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random     2
+8      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random     2
+9      3      Rosenthal et al 1960    3   228   11   209    42     random     3
+10     3      Rosenthal et al 1960    3   228   11   209    42     random     3
+11     3      Rosenthal et al 1960    3   228   11   209    42     random     3
+12     3      Rosenthal et al 1960    3   228   11   209    42     random     3
+13     4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random     4
+14     4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random     4
+15     4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random     4
+16     4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random     4
+17     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5
+18     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5
+19     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5
+20     5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate     5
+21     6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate     6
+22     6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate     6
+23     6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate     6
+24     6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate     6
+25     7     Vandiviere et al 1973    8  2537   10   619    19     random     7
+26     7     Vandiviere et al 1973    8  2537   10   619    19     random     7
+27     7     Vandiviere et al 1973    8  2537   10   619    19     random     7
+28     7     Vandiviere et al 1973    8  2537   10   619    19     random     7
+29     8           TPT Madras 1980  505 87886  499 87892    13     random     8
+30     8           TPT Madras 1980  505 87886  499 87892    13     random     8
+31     8           TPT Madras 1980  505 87886  499 87892    13     random     8
+32     8           TPT Madras 1980  505 87886  499 87892    13     random     8
+33     9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random     9
+34     9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random     9
+35     9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random     9
+36     9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random     9
+37    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10
+38    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10
+39    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10
+40    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic    10
+41    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11
+42    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11
+43    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11
+44    11       Comstock et al 1974  186 50448  141 27197    18 systematic    11
+45    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic    12
+46    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic    12
+47    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic    12
+48    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic    12
+49    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13
+50    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13
+51    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13
+52    13       Comstock et al 1976   27 16886   29 17825    33 systematic    13
+   group outcome  freq
+1      1       1     4
+2      1       2   119
+3      2       1    11
+4      2       2   128
+5      1       1     6
+6      1       2   300
+7      2       1    29
+8      2       2   274
+9      1       1     3
+10     1       2   228
+11     2       1    11
+12     2       2   209
+13     1       1    62
+14     1       2 13536
+15     2       1   248
+16     2       2 12619
+17     1       1    33
+18     1       2  5036
+19     2       1    47
+20     2       2  5761
+21     1       1   180
+22     1       2  1361
+23     2       1   372
+24     2       2  1079
+25     1       1     8
+26     1       2  2537
+27     2       1    10
+28     2       2   619
+29     1       1   505
+30     1       2 87886
+31     2       1   499
+32     2       2 87892
+33     1       1    29
+34     1       2  7470
+35     2       1    45
+36     2       2  7232
+37     1       1    17
+38     1       2  1699
+39     2       1    65
+40     2       2  1600
+41     1       1   186
+42     1       2 50448
+43     2       1   141
+44     2       2 27197
+45     1       1     5
+46     1       2  2493
+47     2       1     3
+48     2       2  2338
+49     1       1    27
+50     1       2 16886
+51     2       1    29
+52     2       2 17825
+                 author year study group out1  out2
+1               Aronson 1948     1     1    4   119
+2               Aronson 1948     1     2   11   128
+3      Ferguson &amp; Simes 1949     2     1    6   300
+4      Ferguson &amp; Simes 1949     2     2   29   274
+5       Rosenthal et al 1960     3     1    3   228
+6       Rosenthal et al 1960     3     2   11   209
+7     Hart &amp; Sutherland 1977     4     1   62 13536
+8     Hart &amp; Sutherland 1977     4     2  248 12619
+9  Frimodt-Moller et al 1973     5     1   33  5036
+10 Frimodt-Moller et al 1973     5     2   47  5761
+11      Stein &amp; Aronson 1953     6     1  180  1361
+12      Stein &amp; Aronson 1953     6     2  372  1079
+13     Vandiviere et al 1973     7     1    8  2537
+14     Vandiviere et al 1973     7     2   10   619
+15           TPT Madras 1980     8     1  505 87886
+16           TPT Madras 1980     8     2  499 87892
+17     Coetzee &amp; Berjak 1968     9     1   29  7470
+18     Coetzee &amp; Berjak 1968     9     2   45  7232
+19      Rosenthal et al 1961    10     1   17  1699
+20      Rosenthal et al 1961    10     2   65  1600
+21       Comstock et al 1974    11     1  186 50448
+22       Comstock et al 1974    11     2  141 27197
+23   Comstock &amp; Webster 1969    12     1    5  2493
+24   Comstock &amp; Webster 1969    12     2    3  2338
+25       Comstock et al 1976    13     1   27 16886
+26       Comstock et al 1976    13     2   29 17825
+                 author year study group out1  out2
+1               Aronson 1948     1     1    4   119
+2               Aronson 1948     1     2   11   128
+3      Ferguson &amp; Simes 1949     2     1    6   300
+4      Ferguson &amp; Simes 1949     2     2   29   274
+5       Rosenthal et al 1960     3     1    3   228
+6       Rosenthal et al 1960     3     2   11   209
+7     Hart &amp; Sutherland 1977     4     1   62 13536
+8     Hart &amp; Sutherland 1977     4     2  248 12619
+9  Frimodt-Moller et al 1973     5     1   33  5036
+10 Frimodt-Moller et al 1973     5     2   47  5761
+11      Stein &amp; Aronson 1953     6     1  180  1361
+12      Stein &amp; Aronson 1953     6     2  372  1079
+13     Vandiviere et al 1973     7     1    8  2537
+14     Vandiviere et al 1973     7     2   10   619
+15           TPT Madras 1980     8     1  505 87886
+16           TPT Madras 1980     8     2  499 87892
+17     Coetzee &amp; Berjak 1968     9     1   29  7470
+18     Coetzee &amp; Berjak 1968     9     2   45  7232
+19      Rosenthal et al 1961    10     1   17  1699
+20      Rosenthal et al 1961    10     2   65  1600
+21       Comstock et al 1974    11     1  186 50448
+22       Comstock et al 1974    11     2  141 27197
+23   Comstock &amp; Webster 1969    12     1    5  2493
+24   Comstock &amp; Webster 1969    12     2    3  2338
+25       Comstock et al 1976    13     1   27 16886
+26       Comstock et al 1976    13     2   29 17825
+   trial  study year x1i n1i t1i x2i n2i t2i compgrp  prevtype   trinr id group
+1      1 AFASAK 1989   9 335 413  19 336 398 placebo   primary 2.8-4.2  1     1
+2      1 AFASAK 1989   9 335 413  19 336 398 placebo   primary 2.8-4.2  1     2
+3      2   SPAF 1991   8 210 263  19 211 245 placebo   primary 2.0-4.5  2     1
+4      2   SPAF 1991   8 210 263  19 211 245 placebo   primary 2.0-4.5  2     2
+5      3 BAATAF 1990   3 212 487  13 208 435 control   primary 1.5-2.7  3     1
+6      3 BAATAF 1990   3 212 487  13 208 435 control   primary 1.5-2.7  3     2
+7      4   CAFA 1991   6 187 237   9 191 241 placebo   primary 2.0-3.0  4     1
+8      4   CAFA 1991   6 187 237   9 191 241 placebo   primary 2.0-3.0  4     2
+9      5 SPINAF 1992   7 281 489  23 290 483 placebo   primary 1.4-2.8  5     1
+10     5 SPINAF 1992   7 281 489  23 290 483 placebo   primary 1.4-2.8  5     2
+11     6   EAFT 1993  20 225 507  50 214 405 placebo secondary 2.5-4.0  6     1
+12     6   EAFT 1993  20 225 507  50 214 405 placebo secondary 2.5-4.0  6     2
+   events ptime
+1       9   413
+2      19   398
+3       8   263
+4      19   245
+5       3   487
+6      13   435
+7       6   237
+8       9   241
+9       7   489
+10     23   483
+11     20   507
+12     50   405
+   study             source n1i m1i sd1i n2i m2i sd2i id group mean sd   n
+1      1          Edinburgh 155  55   47 156  75   64  1     1   55 47 155
+2      1          Edinburgh 155  55   47 156  75   64  1     2   75 64 156
+3      2     Orpington-Mild  31  27    7  32  29    4  2     1   27  7  31
+4      2     Orpington-Mild  31  27    7  32  29    4  2     2   29  4  32
+5      3 Orpington-Moderate  75  64   17  71 119   29  3     1   64 17  75
+6      3 Orpington-Moderate  75  64   17  71 119   29  3     2  119 29  71
+7      4   Orpington-Severe  18  66   20  18 137   48  4     1   66 20  18
+8      4   Orpington-Severe  18  66   20  18 137   48  4     2  137 48  18
+9      5      Montreal-Home   8  14    8  13  18   11  5     1   14  8   8
+10     5      Montreal-Home   8  14    8  13  18   11  5     2   18 11  13
+11     6  Montreal-Transfer  57  19    7  52  18    4  6     1   19  7  57
+12     6  Montreal-Transfer  57  19    7  52  18    4  6     2   18  4  52
+13     7          Newcastle  34  52   45  33  41   34  7     1   52 45  34
+14     7          Newcastle  34  52   45  33  41   34  7     2   41 34  33
+15     8               Umea 110  21   16 183  31   27  8     1   21 16 110
+16     8               Umea 110  21   16 183  31   27  8     2   31 27 183
+17     9            Uppsala  60  30   27  52  23   20  9     1   30 27  60
+18     9            Uppsala  60  30   27  52  23   20  9     2   23 20  52</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.long.html#examples">the examples of the R help page <code>to.long</code></a>.</p></section>
 </section>
 
 

@@ -523,7 +523,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (484 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;REML&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -539,10 +539,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, sei=&quot;sei&quot;, data=dat))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -558,10 +555,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -577,13 +571,372 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=np.column_stack([dat[&quot;ablat&quot;], dat[&quot;year&quot;]]), data=dat))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
 
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.uni.html#examples">the examples of the R help page <code>rma.uni</code></a>.</p></section>
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+.1        -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+.2         0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ ablat + year&quot;, data=dat))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi ~ ablat + year&quot;, &quot;vi&quot;, data=dat))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ alloc_random + alloc_systematic + year + ablat&quot;, data=dat, btt=[2, 3]))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+Model Results:
+
+                  estimate       se     zval    pval     ci.lb    ci.ub    
+intrcpt           -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531    
+alloc_random       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772    
+alloc_systematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856    
+year                0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456    
+ablat              -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ factor(alloc) + year + ablat&quot;, data=dat, btt=[2, 3]))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+Model Results:
+
+                         estimate       se     zval    pval     ci.lb    ci.ub 
+intrcpt                  -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531 
+factor(alloc)random       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772 
+factor(alloc)systematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856 
+year                       0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456 
+ablat                     -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024 
+                           
+intrcpt                    
+factor(alloc)random        
+factor(alloc)systematic    
+year                       
+ablat                    . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+Model Results:
+
+                 estimate       se     zval    pval     ci.lb    ci.ub    
+intrcpt          -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531    
+allocrandom       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772    
+allocsystematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856    
+year               0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456    
+ablat             -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;)))</code></p><pre class="out">Hypothesis:                                      
+1: -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se   zval   pval   
+1:   0.3522 0.3357 1.0489 0.2942   
+
+Test of Hypothesis:
+QM(df = 1) = 1.1002, p-val = 0.2942</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_a)</code></p><pre class="out">Random-Effects Model (k = 2; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1326 (SE = 0.2286)
+tau (square root of estimated tau^2 value):      0.3641
+I^2 (total heterogeneity / total variability):   82.02%
+H^2 (total variability / sampling variability):  5.56
+
+Test for Heterogeneity:
+Q(df = 1) = 5.5625, p-val = 0.0183
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.5408  0.2816  -1.9204  0.0548  -1.0927  0.0111  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_r)</code></p><pre class="out">Random-Effects Model (k = 7; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3925 (SE = 0.3029)
+tau (square root of estimated tau^2 value):      0.6265
+I^2 (total heterogeneity / total variability):   89.93%
+H^2 (total variability / sampling variability):  9.93
+
+Test for Heterogeneity:
+Q(df = 6) = 110.2133, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.9710  0.2760  -3.5186  0.0004  -1.5118  -0.4301  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_s)</code></p><pre class="out">Random-Effects Model (k = 4; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.4003 (SE = 0.4199)
+tau (square root of estimated tau^2 value):      0.6327
+I^2 (total heterogeneity / total variability):   86.42%
+H^2 (total variability / sampling variability):  7.36
+
+Test for Heterogeneity:
+Q(df = 3) = 16.5919, p-val = 0.0009
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.4242  0.3597  -1.1792  0.2383  -1.1293  0.2809    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:3):
+QM(df = 3) = 15.9842, p-val = 0.0011
+
+Model Results:
+
+                         estimate      se     zval    pval    ci.lb    ci.ub 
+factor(alloc)alternate    -0.5180  0.4412  -1.1740  0.2404  -1.3827   0.3468 
+factor(alloc)random       -0.9658  0.2672  -3.6138  0.0003  -1.4896  -0.4420 
+factor(alloc)systematic   -0.4289  0.3449  -1.2434  0.2137  -1.1050   0.2472 
+                             
+factor(alloc)alternate       
+factor(alloc)random      *** 
+factor(alloc)systematic      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Fixed-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  &lt;.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Fixed-Effects with Moderators Model (k = 13)
+
+I^2 (residual heterogeneity / unaccounted variability): 64.70%
+H^2 (unaccounted variability / sampling variability):   2.83
+R^2 (amount of heterogeneity accounted for):            77.67%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 123.9079, p-val &lt; .0001
+
+Model Results:
+
+         estimate       se     zval    pval    ci.lb    ci.ub      
+intrcpt   17.1518  10.8321   1.5834  0.1133  -4.0786  38.3822      
+ablat     -0.0339   0.0040  -8.4766  &lt;.0001  -0.0417  -0.0260  *** 
+year      -0.0085   0.0055  -1.5518  0.1207  -0.0192   0.0022      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.QE + res.QM)</code></p><pre class="out">152.23300808165618</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt                   -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+factor(alloc)random       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+factor(alloc)systematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_a.QE)</code></p><pre class="out">5.562513507983851</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_r.QE)</code></p><pre class="out">110.21326117518791</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_s.QE)</code></p><pre class="out">16.59186357953582</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.QE)</code></p><pre class="out">132.3676382627076</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_a.QE + res_r.QE + res_s.QE)</code></p><pre class="out">132.36763826270757</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Location-Scale Model (k = 48; tau^2 estimator: REML)
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results (Location):
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8210  &lt;.0001  0.1317  0.3122  *** 
+
+Model Results (Scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -2.9970  0.4603  -6.5107  &lt;.0001  -3.8992  -2.0948  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newscale=1, transf=np.exp))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.0499 0.0203 0.1231 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Location-Scale Model (k = 48; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 46) = 95.1352, p-val &lt; .0001
+
+Test of Location Coefficients (coefficient 2):
+QM(df = 1) = 7.8268, p-val = 0.0051
+
+Model Results (Location):
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.3017  0.0661   4.5629  &lt;.0001   0.1721   0.4313  *** 
+ni100     -0.0553  0.0198  -2.7976  0.0051  -0.0940  -0.0165   ** 
+
+Test of Scale Coefficients (coefficient 2):
+QM(df = 1) = 3.1850, p-val = 0.0743
+
+Model Results (Scale):
+
+         estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt   -1.9209  0.6690  -2.8713  0.0041  -3.2321  -0.6097  ** 
+ni100     -0.9174  0.5141  -1.7847  0.0743  -1.9250   0.0901   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Location-Scale Model (k = 46; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 43) = 82.2711, p-val = 0.0003
+
+Test of Location Coefficients (coefficients 2:3):
+QM(df = 2) = 12.4826, p-val = 0.0019
+
+Model Results (Location):
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2303  0.0655   3.5166  0.0004   0.1019   0.3586  *** 
+ni100     -0.0565  0.0188  -3.0113  0.0026  -0.0933  -0.0197   ** 
+meta       0.1469  0.0690   2.1305  0.0331   0.0118   0.2820    * 
+
+Test of Scale Coefficients (coefficients 2:3):
+QM(df = 2) = 5.0289, p-val = 0.0809
+
+Model Results (Scale):
+
+         estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt   -2.3456  0.8354  -2.8079  0.0050  -3.9829  -0.7084  ** 
+ni100     -0.9995  0.6087  -1.6421  0.1006  -2.1925   0.1935     
+imag       2.1258  1.1857   1.7929  0.0730  -0.1981   4.4497   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.uni.html#examples">the examples of the R help page <code>rma.uni</code></a>.</p></section>
 </section>
 
 

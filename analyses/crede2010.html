@@ -261,297 +261,148 @@ nested in studies allows for that.</p>
 </pre></div>
 </div>
 </section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints, once the data set has been exported from R as the comment at the top of the code says (it is not bundled with the Python package):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>criterion
+grade    67
+gpa      30
+Name: count, dtype: int64
+1    48
+2     5
+9     1
+Name: count, dtype: int64
+
+Random-Effects Model (k = 67; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0511 (SE = 0.0104)
+tau (square root of estimated tau^2 value):      0.2261
+I^2 (total heterogeneity / total variability):   93.83%
+H^2 (total variability / sampling variability):  16.21
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4547  0.0300  15.1343  &lt;.0001  0.3958  0.5136  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4257 0.3764 0.4727 0.0077 0.7171 
+
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0376  0.1939     54     no           studyid 
+sigma^2.2  0.0159  0.1259     67     no  studyid/sampleid 
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4798  0.0331  14.5167  &lt;.0001  0.4151  0.5446  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4461 0.3928 0.4965 0.0221 0.7341 
+
+
+        df    AIC     BIC   AICc  logLik    LRT   pval        QE 
+Full     3 3.3911  9.9601 3.7782  1.3044               1068.7213 
+Reduced  2 6.5060 10.8853 6.6964 -1.2530 5.1149 0.0237 1068.7213 
+
+
+Random-Effects Model (k = 67; tau^2 estimator: HS)
+
+tau^2 (estimated amount of total heterogeneity): 0.0208 (SE = 0.0066)
+tau (square root of estimated tau^2 value):      0.1441
+I^2 (total heterogeneity / total variability):   90.57%
+H^2 (total variability / sampling variability):  10.61
+
+Test for Heterogeneity:
+Q(df = 66) = 741.1519, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4419  0.0355  12.4472  &lt;.0001  0.3723  0.5115  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0382  0.1954     54     no           studyid 
+sigma^2.2  0.0161  0.1268     67     no  studyid/sampleid 
+
+Test for Residual Heterogeneity:
+QE(df = 65) = 1009.6949, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1700, p-val = 0.6801
+
+Model Results:
+
+              estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt         0.4732  0.0370  12.7761  &lt;.0001   0.4006  0.5458  *** 
+classscience    0.0348  0.0843   0.4123  0.6801  -0.1305  0.2000      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0369  0.1922     54     no           studyid 
+sigma^2.2  0.0156  0.1247     67     no  studyid/sampleid 
+
+Test for Residual Heterogeneity:
+QE(df = 65) = 1050.5282, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.7802, p-val = 0.1821
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt    0.4919  0.0340  14.4582  &lt;.0001   0.4252  0.5586  *** 
+decade     0.0440  0.0329   1.3342  0.1821  -0.0206  0.1085      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub   pi.lb  pi.ub 
+ 0.3461 0.2502 0.4354 -0.1432 0.6995 
+</pre></div>
+</div>
+</section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <p>Attendance and class grades are clearly related. With samples nested in studies the mean correlation is 0.446 (95% interval 0.393 to 0.496);
 treating the samples as independent gives 0.426 (0.376 to 0.473), and the Hunter-Schmidt analysis of raw correlations gives 0.442 (0.372 to 0.511).
 The studies disagree a great deal: the 95% prediction interval for the correlation in a new sample runs from 0.02 to 0.73.
 For GPA the three-level mean correlation is 0.346 (0.250 to 0.435).</p>
-<section id="data-check">
-<h3>Data check<a class="headerlink" href="#data-check" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Data check</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Samples with a class grade</p></td>
-<td><p>67</p></td>
-</tr>
-<tr class="row-odd"><td><p>Studies they come from</p></td>
-<td><p>54</p></td>
-</tr>
-<tr class="row-even"><td><p>Samples from science classes</p></td>
-<td><p>11</p></td>
-</tr>
-<tr class="row-odd"><td><p>Samples with a grade point average</p></td>
-<td><p>30</p></td>
-</tr>
-<tr class="row-even"><td><p>Studies they come from (GPA)</p></td>
-<td><p>24</p></td>
-</tr>
-<tr class="row-odd"><td><p>Sum of the 67 z values</p></td>
-<td><p>30.203</p></td>
-</tr>
-<tr class="row-even"><td><p>Sum of their sampling variances</p></td>
-<td><p>0.731315</p></td>
-</tr>
-<tr class="row-odd"><td><p>Sum of the raw-correlation variances</p></td>
-<td><p>0.453978</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="model-1-samples-treated-as-independent-reml">
-<h3>Model 1: samples treated as independent (REML)<a class="headerlink" href="#model-1-samples-treated-as-independent-reml" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Model 1: samples treated as independent (REML)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Mean z</p></td>
-<td><p>0.454688</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>0.0300436</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>0.395804</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>0.513572</p></td>
-</tr>
-<tr class="row-even"><td><p>τ²</p></td>
-<td><p>0.0511159</p></td>
-</tr>
-<tr class="row-odd"><td><p>I² (percent)</p></td>
-<td><p>93.8306</p></td>
-</tr>
-<tr class="row-even"><td><p>Q statistic (66 df)</p></td>
-<td><p>1068.72</p></td>
-</tr>
-<tr class="row-odd"><td><p>Mean correlation</p></td>
-<td><p>0.425745</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower (r)</p></td>
-<td><p>0.376353</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper (r)</p></td>
-<td><p>0.472724</p></td>
-</tr>
-<tr class="row-even"><td><p>Prediction interval lower (r)</p></td>
-<td><p>0.00766775</p></td>
-</tr>
-<tr class="row-odd"><td><p>Prediction interval upper (r)</p></td>
-<td><p>0.717129</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="model-2-samples-nested-in-studies-reml">
-<h3>Model 2: samples nested in studies (REML)<a class="headerlink" href="#model-2-samples-nested-in-studies-reml" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Model 2: samples nested in studies (REML)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Mean z</p></td>
-<td><p>0.479838</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>0.0330541</p></td>
-</tr>
-<tr class="row-even"><td><p>z value</p></td>
-<td><p>14.5167</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI lower</p></td>
-<td><p>0.415053</p></td>
-</tr>
-<tr class="row-even"><td><p>CI upper</p></td>
-<td><p>0.544623</p></td>
-</tr>
-<tr class="row-odd"><td><p>Variance between studies</p></td>
-<td><p>0.0375993</p></td>
-</tr>
-<tr class="row-even"><td><p>Variance between samples within studies</p></td>
-<td><p>0.0158608</p></td>
-</tr>
-<tr class="row-odd"><td><p>Share of heterogeneity between studies</p></td>
-<td><p>0.703315</p></td>
-</tr>
-<tr class="row-even"><td><p>Restricted log-likelihood</p></td>
-<td><p>1.30445</p></td>
-</tr>
-<tr class="row-odd"><td><p>Mean correlation</p></td>
-<td><p>0.446114</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower (r)</p></td>
-<td><p>0.392755</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper (r)</p></td>
-<td><p>0.49648</p></td>
-</tr>
-<tr class="row-even"><td><p>Prediction interval lower (r)</p></td>
-<td><p>0.0220555</p></td>
-</tr>
-<tr class="row-odd"><td><p>Prediction interval upper (r)</p></td>
-<td><p>0.734126</p></td>
-</tr>
-<tr class="row-even"><td><p>Test of the study level: likelihood ratio</p></td>
-<td><p>5.11485</p></td>
-</tr>
-<tr class="row-odd"><td><p>Test of the study level: p value</p></td>
-<td><p>0.0237219</p></td>
-</tr>
-<tr class="row-even"><td><p>Model without the study level: log-likelihood</p></td>
-<td><p>-1.25298</p></td>
-</tr>
-<tr class="row-odd"><td><p>Model without the study level: sample variance</p></td>
-<td><p>0.051116</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="model-3-hunter-schmidt-raw-correlations-weights-n">
-<h3>Model 3: Hunter-Schmidt (raw correlations, weights n)<a class="headerlink" href="#model-3-hunter-schmidt-raw-correlations-weights-n" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Model 3: Hunter-Schmidt (raw correlations, weights n)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Mean correlation</p></td>
-<td><p>0.441903</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>0.0355021</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>0.37232</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>0.511486</p></td>
-</tr>
-<tr class="row-even"><td><p>τ²</p></td>
-<td><p>0.0207621</p></td>
-</tr>
-<tr class="row-odd"><td><p>I² (percent)</p></td>
-<td><p>90.5719</p></td>
-</tr>
-<tr class="row-even"><td><p>Q statistic (66 df)</p></td>
-<td><p>741.152</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="moderators-in-the-three-level-model">
-<h3>Moderators in the three-level model<a class="headerlink" href="#moderators-in-the-three-level-model" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Moderators in the three-level model</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Intercept (non-science)</p></td>
-<td><p>0.473182</p></td>
-</tr>
-<tr class="row-odd"><td><p>Slope: science against non-science</p></td>
-<td><p>0.0347613</p></td>
-</tr>
-<tr class="row-even"><td><p>Slope: standard error</p></td>
-<td><p>0.0843124</p></td>
-</tr>
-<tr class="row-odd"><td><p>Slope: CI lower</p></td>
-<td><p>-0.130488</p></td>
-</tr>
-<tr class="row-even"><td><p>Slope: CI upper</p></td>
-<td><p>0.200011</p></td>
-</tr>
-<tr class="row-odd"><td><p>Test of the moderator (QM, 1 df)</p></td>
-<td><p>0.169984</p></td>
-</tr>
-<tr class="row-even"><td><p>Test of the moderator: p value</p></td>
-<td><p>0.680126</p></td>
-</tr>
-<tr class="row-odd"><td><p>Intercept (year 2000)</p></td>
-<td><p>0.491935</p></td>
-</tr>
-<tr class="row-even"><td><p>Slope: per decade</p></td>
-<td><p>0.0439501</p></td>
-</tr>
-<tr class="row-odd"><td><p>Slope: standard error</p></td>
-<td><p>0.0329401</p></td>
-</tr>
-<tr class="row-even"><td><p>Slope: CI lower</p></td>
-<td><p>-0.0206112</p></td>
-</tr>
-<tr class="row-odd"><td><p>Slope: CI upper</p></td>
-<td><p>0.108511</p></td>
-</tr>
-<tr class="row-even"><td><p>Test of the moderator (QM, 1 df)</p></td>
-<td><p>1.78021</p></td>
-</tr>
-<tr class="row-odd"><td><p>Test of the moderator: p value</p></td>
-<td><p>0.182123</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="grade-point-average-as-the-criterion-30-samples">
-<h3>Grade point average as the criterion (30 samples)<a class="headerlink" href="#grade-point-average-as-the-criterion-30-samples" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Grade point average as the criterion (30 samples)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Two-level model: mean z</p></td>
-<td><p>0.372403</p></td>
-</tr>
-<tr class="row-odd"><td><p>Two-level model: τ²</p></td>
-<td><p>0.0555264</p></td>
-</tr>
-<tr class="row-even"><td><p>Two-level model: mean correlation</p></td>
-<td><p>0.356092</p></td>
-</tr>
-<tr class="row-odd"><td><p>Three-level model: mean z</p></td>
-<td><p>0.361053</p></td>
-</tr>
-<tr class="row-even"><td><p>Three-level model: standard error</p></td>
-<td><p>0.053806</p></td>
-</tr>
-<tr class="row-odd"><td><p>Three-level model: variance between studies</p></td>
-<td><p>0.0572197</p></td>
-</tr>
-<tr class="row-even"><td><p>Three-level model: variance within studies</p></td>
-<td><p>0.00632888</p></td>
-</tr>
-<tr class="row-odd"><td><p>Three-level model: mean correlation</p></td>
-<td><p>0.346141</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower (r)</p></td>
-<td><p>0.25017</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper (r)</p></td>
-<td><p>0.435375</p></td>
-</tr>
-<tr class="row-even"><td><p>Prediction interval lower (r)</p></td>
-<td><p>-0.14317</p></td>
-</tr>
-<tr class="row-odd"><td><p>Prediction interval upper (r)</p></td>
-<td><p>0.699472</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="figure-the-67-correlations-with-class-grade-in-order">
 <h3>Figure: The 67 correlations with class grade, in order<a class="headerlink" href="#figure-the-67-correlations-with-class-grade-in-order" title="Link to this heading">¶</a></h3>
 <p><img alt="The 67 correlations with class grade, in order, Python" src="../_images/correlations_Python.png" /></p>
@@ -587,13 +438,8 @@ For GPA the three-level mean correlation is 0.346 (0.250 to 0.435).</p>
 <li><a class="reference internal" href="#">Crede et al. (2010): class attendance and grades</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
 <li><a class="reference internal" href="#results">Results</a><ul>
-<li><a class="reference internal" href="#data-check">Data check</a></li>
-<li><a class="reference internal" href="#model-1-samples-treated-as-independent-reml">Model 1: samples treated as independent (REML)</a></li>
-<li><a class="reference internal" href="#model-2-samples-nested-in-studies-reml">Model 2: samples nested in studies (REML)</a></li>
-<li><a class="reference internal" href="#model-3-hunter-schmidt-raw-correlations-weights-n">Model 3: Hunter-Schmidt (raw correlations, weights n)</a></li>
-<li><a class="reference internal" href="#moderators-in-the-three-level-model">Moderators in the three-level model</a></li>
-<li><a class="reference internal" href="#grade-point-average-as-the-criterion-30-samples">Grade point average as the criterion (30 samples)</a></li>
 <li><a class="reference internal" href="#figure-the-67-correlations-with-class-grade-in-order">Figure: The 67 correlations with class grade, in order</a></li>
 </ul>
 </li>

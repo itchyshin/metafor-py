@@ -149,6 +149,8 @@
 <p class="badge-line">Checked against R metafor 5.3-4 by eye, not by numbers: the Python and R figures were put side by side and no values were extracted. <a href="../r-check/plots/plotrma.html">Details</a></p>
 <h2 id="what-it-shows">What it shows</h2><p>Forest plot, funnel plot, radial plot and a standardised-residual plot of the same random-effects fit, in a 2 by 2 layout.</p>
 <p class="small">Function: <code>plot_rma</code>. Data: <code>dat.bcg</code>, 13 trials, log risk ratio, random-effects model fitted by REML.</p>
+<h2 id="figure">Figure</h2>
+<figure class="plotfig lesson"><a href="../_static/plots/plotrma-py.png"><img src="../_static/plots/plotrma-py.png" alt="Four-panel default plot of the random-effects fit: forest, funnel, radial and standardised residuals (Python version)" loading="lazy"></a><figcaption>Four-panel default plot of the random-effects fit. Click for the full-size image.</figcaption></figure>
 <h2 id="code">Code</h2>
 <pre><code># plotrma: Default four-panel plot of a fitted model
 # Canvas: 9 x 9 in at 200 dpi = 1800 x 1800 px. Output: img/py/plotrma-py.png
@@ -169,8 +171,6 @@ def save(r, pid, size):
     fig.savefig(os.path.join(ROOT, &quot;img&quot;, &quot;py&quot;, f&quot;{pid}-py.png&quot;), dpi=200); plt.close(fig)
 r = m.plot_rma(res, draw=False); save(r, &quot;plotrma&quot;, (9,9))
 </code></pre>
-<h2 id="figure">Figure</h2>
-<figure class="plotfig lesson"><a href="../_static/plots/plotrma-py.png"><img src="../_static/plots/plotrma-py.png" alt="Four-panel default plot of the random-effects fit: forest, funnel, radial and standardised residuals (Python version)" loading="lazy"></a><figcaption>Four-panel default plot of the random-effects fit. Click for the full-size image.</figcaption></figure>
 <h2 id="how-to-read-this">How to read this</h2><p>Look at whether the four views tell the same story: a pooled effect below zero on the log scale, some spread, and no strong asymmetry or outliers.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../reference/plot_rma.html"><code>plot_rma</code></a></li></ul></section>
 

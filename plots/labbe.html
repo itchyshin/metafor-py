@@ -149,6 +149,8 @@
 <p class="badge-line">Checked against R metafor 5.3-4 by eye, not by numbers: the Python and R figures were put side by side and no values were extracted. <a href="../r-check/plots/labbe.html">Details</a></p>
 <h2 id="what-it-shows">What it shows</h2><p>The event rate in the vaccinated group against the rate in the control group, one bubble per trial, sized by precision.</p>
 <p class="small">Function: <code>labbe</code>. Data: <code>dat.bcg</code>, 13 trials, log risk ratio, random-effects model fitted by REML.</p>
+<h2 id="figure">Figure</h2>
+<figure class="plotfig lesson"><a href="../_static/plots/labbe-py.png"><img src="../_static/plots/labbe-py.png" alt="L&#x27;Abbe plot of BCG trials: vaccinated-group risk against control-group risk, bubbles sized by precision (Python version)" loading="lazy"></a><figcaption>L&#x27;Abbe plot of BCG trials. Click for the full-size image.</figcaption></figure>
 <h2 id="code">Code</h2>
 <pre><code># labbe: L&#x27;Abbe plot of treated against control risks
 # Canvas: 9 x 9 in at 200 dpi = 1800 x 1800 px. Output: img/py/labbe-py.png
@@ -170,8 +172,6 @@ def save(r, pid, size):
 res_raw = m.rma(measure=&quot;RR&quot;, ai=d[&quot;tpos&quot;], bi=d[&quot;tneg&quot;], ci=d[&quot;cpos&quot;], di=d[&quot;cneg&quot;], method=&quot;REML&quot;)
 r = m.labbe(res_raw, grid=True, legend=True, draw=False); save(r, &quot;labbe&quot;, (9,9))
 </code></pre>
-<h2 id="figure">Figure</h2>
-<figure class="plotfig lesson"><a href="../_static/plots/labbe-py.png"><img src="../_static/plots/labbe-py.png" alt="L&#x27;Abbe plot of BCG trials: vaccinated-group risk against control-group risk, bubbles sized by precision (Python version)" loading="lazy"></a><figcaption>L&#x27;Abbe plot of BCG trials. Click for the full-size image.</figcaption></figure>
 <h2 id="how-to-read-this">How to read this</h2><p>Look for bubbles below the diagonal (the vaccinated group does better) and how far they sit from it.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../reference/labbe.html"><code>labbe</code></a></li><li>Related page on the same subject: <a href="labbe-plot.html">labbe plot</a>, the step-by-step page on the same plot.</li><li>Wolfgang Viechtbauer's own page on this plot, with his code and discussion: <a href="https://www.metafor-project.org/doku.php/plots:labbe_plot">metafor project, l&#x27;abbe plot</a>.</li></ul></section>
 

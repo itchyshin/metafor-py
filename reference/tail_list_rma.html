@@ -399,13 +399,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">tail_list_rma</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>    resid     se      z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (5 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(tail_list_rma(out, 3))</code></p><pre class="out">    resid     se      z 
 11 0.4185 0.6255 0.6691 
 12 1.2057 0.9348 1.2898 
-13 0.7602 0.6400 1.1879
-</pre></div>
-</div>
-<p class="small">The example of the help page <code>methods.list.rma</code>, which this function shares with other functions:</p><p class="small">R's examples translated to Python (from <code>examples/rd/methods.list.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+13 0.7602 0.6400 1.1879 </pre></details><p class="small">The example of the help page <code>methods.list.rma</code>, which this function shares with other functions:</p><p class="small">R's examples translated to Python (from <code>examples/rd/methods.list.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p><div class="rd-verbatim highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">escalc</span><span class="p">,</span> <span class="n">rma</span><span class="p">,</span> <span class="n">rstudent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">metafor</span><span class="w"> </span><span class="kn">import</span> <span class="n">subset_list_rma</span>
@@ -430,7 +427,7 @@
 <span class="c1">### note: this behavior is specific to 'rma.list' objects; this doesn't work for regular data frames</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>     resid     se       z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">     resid     se       z 
 1   0.5344 0.4849  1.1021 
 2  -0.3653 0.5163 -0.7076 
 3  -0.0468 0.4815 -0.0972 
@@ -450,20 +447,11 @@
 17  0.2310 0.6001  0.3849 
 18  0.0103 0.4944  0.0207 
 19  0.3425 0.3941  0.8690 
-20 -0.3079 0.4618 -0.6667 
-
-
-    resid     se       z 
+20 -0.3079 0.4618 -0.6667 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(subset_list_rma(sav, sel))</code></p><pre class="out">    resid     se       z 
 6 -0.9963 0.3195 -3.1187 
-9  0.7779 0.3678  2.1149 
-
-
-    resid     se       z 
+9  0.7779 0.3678  2.1149 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(subset_list_rma(sav, sel))</code></p><pre class="out">    resid     se       z 
 6 -0.9963 0.3195 -3.1187 
-9  0.7779 0.3678  2.1149
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html#examples">the examples of the R help page <code>methods.list.rma</code></a>.</p></section>
+9  0.7779 0.3678  2.1149 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html#examples">the examples of the R help page <code>methods.list.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (19 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div></section>

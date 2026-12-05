@@ -289,15 +289,24 @@ div.highlight pre { background: transparent; }
 .copy-wrap { position: relative; }
 .copy-wrap > pre { margin-bottom: 1.25rem; }
 .copybtn {
-  position: absolute; top: .4rem; right: .4rem; width: 1.75rem; height: 1.75rem; padding: 0;
+  position: absolute; top: .4rem; right: .4rem; min-width: 1.75rem; min-height: 1.75rem; padding: 0 .45rem; gap: .3rem;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  font-family: inherit; font-size: .75rem; line-height: 1;
   background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: .25rem;
   opacity: 0; transition: opacity .15s ease;
 }
-.has-copy:hover > .copybtn, .copybtn:focus-visible, .copybtn.copied { opacity: 1; }
+.copybtn svg { flex: none; }
+.has-copy:hover > .copybtn, .copybtn:focus-visible, .copybtn.copied, .copybtn.failed { opacity: 1; }
 .copybtn:hover { color: var(--accent); border-color: var(--accent); }
 .copybtn.copied { color: var(--ok-bd); border-color: var(--ok-bd); }
+.copybtn.failed { color: var(--fg); border-color: var(--fg); }
 @media (hover: none) { .copybtn { opacity: .85; } }
+/* phones: the icon alone until the button has something to say */
+@media (max-width: 40rem) {
+  .copybtn { min-height: 2rem; min-width: 2rem; }
+  .copybtn .copybtn-text { display: none; }
+  .copybtn.copied .copybtn-text, .copybtn.failed .copybtn-text { display: inline; }
+}
 
 /* syntax colours: one palette for light and dark (overrides Sphinx's pygments.css) */
 .highlight { color: var(--code-fg); }
@@ -620,3 +629,15 @@ table.xtab th:nth-child(4) { width: 26%; } table.xtab th:nth-child(5) { width: 1
 .content section:has(div.table-scroll) > :not(section):not(div.table-scroll),
 .content section:has(div.table-scroll) > section:not(:has(div.table-scroll)) { max-width: var(--read-w); }
 pre.py-sig span.sig-l { display: block; padding-left: 8ch; text-indent: -8ch; }
+
+/* ---- folded detail (Verification), example output labelled by call (reference pages), label key and counts ---- */
+details.fold, details.ex-output { margin: .75rem 0; border: 1px solid var(--border-soft); border-radius: .2rem; padding: .35rem .75rem; }
+details.fold > summary, details.ex-output > summary { cursor: pointer; font-weight: 600; font-size: .9375rem; }
+details.ex-output > summary { font-weight: 400; font-size: .875rem; color: var(--muted); }
+details.ex-output pre.out { margin: 0 0 .75rem; white-space: pre; overflow-wrap: normal; overflow-x: auto; }   /* printed tables keep their columns; a wide one scrolls */
+details.ex-output p.ex-call { margin: .5rem 0 .2rem; color: var(--muted); }
+details.ex-output code.ex-call-src { white-space: pre-wrap; }
+table.label-counts { width: auto; margin: 0 0 1.25rem; }
+table.label-counts td:nth-child(2), table.label-counts th:nth-child(2) { text-align: right; }
+.label-key ul { margin: .25rem 0 .5rem; padding-left: 1.1rem; }
+.label-key li { margin: .3rem 0; }

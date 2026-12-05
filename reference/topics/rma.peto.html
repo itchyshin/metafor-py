@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="rma-peto">
 <h1><code class="docutils literal notranslate"><span class="pre">rma.peto</span></code><a class="headerlink" href="#rma-peto" title="Link to this heading">¶</a></h1>
-<p class="rd-title">Meta-Analysis via Peto&#x27;s Method</p><p class="small">R help page <a href="rma.peto.html"><code>rma.peto</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_peto.html"><code>rma_peto</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaPeto (R class c(&quot;rma.peto&quot;,&quot;rma&quot;)). Components are attributes with R&#x27;s dots replaced by underscores (e.g., res.ci_lb); res[&#x27;ci.lb&#x27;] also works.</p></div><section id="description">
+<p class="rd-title">Meta-Analysis via Peto&#x27;s Method</p><p class="small">R help page <a href="rma.peto.html"><code>rma.peto</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_peto.html"><code>rma_peto</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaPeto (R class c(&quot;rma.peto&quot;,&quot;rma&quot;)). Components are attributes with R&#x27;s dots replaced by underscores (e.g., res.ci_lb); res[&#x27;ci.lb&#x27;] also works.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to fit equal-effects models to $2 \times 2$ table data via Peto&#x27;s method. See below and the introduction to the metafor-package for more details on these models.</p></section>
 <section id="usage">
@@ -401,7 +401,7 @@ group 2     ci          di          n2i</p><p>where ai, bi, ci, and di denote th
 <span class="nb">print</span><span class="p">(</span><span class="n">rma_peto</span><span class="p">(</span><span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_bcg</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Equal-Effects Model (k = 13)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (18 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_peto(ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.85%
 H^2 (total variability / sampling variability): 13.98
@@ -417,10 +417,7 @@ estimate      se      zval    pval    ci.lb    ci.ub
 Model Results (OR scale):
 
 estimate   ci.lb   ci.ub 
-  0.6222  0.5746  0.6738
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html#examples">the examples of the R help page <code>rma.peto</code></a>.</p></section>
+  0.6222  0.5746  0.6738 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html#examples">the examples of the R help page <code>rma.peto</code></a>.</p></section>
 </section>
 
 

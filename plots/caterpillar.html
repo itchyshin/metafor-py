@@ -149,6 +149,8 @@
 <p class="badge-line">Checked against R metafor 5.3-4 by eye, not by numbers: the Python and R figures were put side by side and no values were extracted. <a href="../r-check/plots/caterpillar.html">Details</a></p>
 <h2 id="what-it-shows">What it shows</h2><p>One hundred standardised mean differences (17 studies, multilevel data) sorted from smallest to largest, each drawn as a dot with its 95% confidence interval and no row labels. The diamond at the bottom is the random-effects pooled estimate (REML). The 100 estimates are treated as independent here, only so that the picture can be drawn from one simple model; a multilevel model is needed for inference on these data.</p>
 <p class="small">Function: <code>forest</code>. Data: <code>dat.assink2016</code>, 100 standardised mean differences from 17 studies, sorted by size, random-effects model fitted by REML.</p>
+<h2 id="figure">Figure</h2>
+<figure class="plotfig lesson"><a href="../_static/plots/caterpillar-py.png"><img src="../_static/plots/caterpillar-py.png" alt="A long diagonal band of black dots with thin grey horizontal lines, running from the upper left (negative values near minus 0.8) to the lower right (values above 2). A dotted vertical line marks zero. At the bottom a black diamond near 0.55 shows the pooled estimate. A few intervals at both ends are cut off by arrowheads at the edges of the axis. (Python version)" loading="lazy"></a><figcaption>Caterpillar plot of 100 effect sizes. Click for the full-size image.</figcaption></figure>
 <h2 id="code">Code</h2>
 <pre><code># caterpillar: Caterpillar plot of 100 effect sizes sorted by size, with the pooled estimate
 # Data: dat.assink2016 (100 estimates from 17 studies). Estimates are treated as independent here, only for display.
@@ -175,8 +177,6 @@ r = m.forest(yi, vi, order=&quot;obs&quot;, header=False, xlim=(-2.5, 3.5), ylim
 m.addpoly(res, row=-1.5, mlab=&quot;Pooled estimate&quot;, annotate=False, efac=1.5, cex=0.85, trace=r[&quot;trace&quot;], draw=False)
 save(r, &quot;caterpillar&quot;, (9, 7.5))
 </code></pre>
-<h2 id="figure">Figure</h2>
-<figure class="plotfig lesson"><a href="../_static/plots/caterpillar-py.png"><img src="../_static/plots/caterpillar-py.png" alt="A long diagonal band of black dots with thin grey horizontal lines, running from the upper left (negative values near minus 0.8) to the lower right (values above 2). A dotted vertical line marks zero. At the bottom a black diamond near 0.55 shows the pooled estimate. A few intervals at both ends are cut off by arrowheads at the edges of the axis. (Python version)" loading="lazy"></a><figcaption>Caterpillar plot of 100 effect sizes. Click for the full-size image.</figcaption></figure>
 <h2 id="how-to-read-this">How to read this</h2><p>What to look for: the overall shape of the sorted estimates, how many intervals miss zero, the few very wide intervals, and how the pooled diamond sits within the cloud.</p>
 <h2 id="related-reference-pages">Related reference pages</h2><ul><li><a href="../reference/forest.html"><code>forest</code></a></li><li><a href="../reference/addpoly.html"><code>addpoly</code></a></li><li><a href="../reference/rma.html"><code>rma</code></a></li><li>Wolfgang Viechtbauer's own page on this plot, with his code and discussion: <a href="https://www.metafor-project.org/doku.php/plots:caterpillar_plot">metafor project, caterpillar plot of 100 effect sizes</a>.</li></ul></section>
 

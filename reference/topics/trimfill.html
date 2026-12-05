@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="trimfill">
 <h1><code class="docutils literal notranslate"><span class="pre">trimfill</span></code><a class="headerlink" href="#trimfill" title="Link to this heading">¶</a></h1>
-<p class="rd-title">Trim and Fill Analysis for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="trimfill.html"><code>trimfill</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>trimfill</code>, <code>trimfill.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../trimfill.html"><code>trimfill</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An RmaUniTrimfill object (an rma_uni fit, R class c(&quot;rma.uni.trimfill&quot;,&quot;rma.uni&quot;,&quot;rma&quot;)). It contains the same components as objects created by rma_uni, except that the data are augmented by the trim and fill method. The following components are also added. The results of the fitted model after the data augmentation are printed like any rma_uni fit. Calling funnel on the object provides a funnel plot of the observed and imputed data.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div><section id="description">
+<p class="rd-title">Trim and Fill Analysis for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="trimfill.html"><code>trimfill</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>trimfill</code>, <code>trimfill.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../trimfill.html"><code>trimfill</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An RmaUniTrimfill object (an rma_uni fit, R class c(&quot;rma.uni.trimfill&quot;,&quot;rma.uni&quot;,&quot;rma&quot;)). It contains the same components as objects created by rma_uni, except that the data are augmented by the trim and fill method. The following components are also added. The results of the fitted model after the data augmentation are printed like any rma_uni fit. Calling funnel on the object provides a funnel plot of the observed and imputed data.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to carry out a trim and fill analysis for rma_uni fits (objects of R class &quot;rma.uni&quot;).</p></section>
 <section id="usage">
@@ -426,7 +426,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">filled</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Estimated number of missing studies on the right side: 4 (SE = 2.3853)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (86 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 4 (SE = 2.3853)
 
 Equal-Effects Model (k = 17)
 
@@ -442,10 +442,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Estimated number of missing studies on the right side: 4 (SE = 3.1623)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 4 (SE = 3.1623)
 Test of H0: no missing studies on the right side:      p-val = 0.0312
 
 Equal-Effects Model (k = 17)
@@ -462,10 +459,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Estimated number of missing studies on the right side: 1 (SE = 2.4528)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 1 (SE = 2.4528)
 
 Random-Effects Model (k = 14; tau^2 estimator: REML)
 
@@ -483,10 +477,30 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.6571  0.1785  -3.6805  0.0002  -1.0070  -0.3072  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html#examples">the examples of the R help page <code>trimfill</code></a>.</p></section>
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(filled)</code></p><pre class="out">{&#x27;yi&#x27;: array([-0.88931133, -1.58538866, -1.34807315, -1.44155119, -0.21754732,
+       -0.78611559, -1.62089822,  0.01195233, -0.46941765, -1.3713448 ,
+       -0.33935883,  0.4459134 , -0.01731395,  0.78929282,  0.85949921,
+        1.00333667,  1.03884624]), &#x27;vi&#x27;: array([0.32558477, 0.19458112, 0.41536797, 0.02001003, 0.05121017,
+       0.00690562, 0.22301725, 0.00396158, 0.05643421, 0.07302479,
+       0.01241221, 0.53250585, 0.07140466, 0.07302479, 0.02001003,
+       0.19458112, 0.22301725]), &#x27;fill&#x27;: array([False, False, False, False, False, False, False, False, False,
+       False, False, False, False,  True,  True,  True,  True])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=filled))</code></p><pre class="out">Random-Effects Model (k = 17; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.7164 (SE = 0.2944)
+tau (square root of estimated tau^2 value):      0.8464
+I^2 (total heterogeneity / total variability):   96.03%
+H^2 (total variability / sampling variability):  25.19
+
+Test for Heterogeneity:
+Q(df = 16) = 262.7316, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.3422  0.2223  -1.5392  0.1237  -0.7780  0.0936    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/trimfill.html#examples">the examples of the R help page <code>trimfill</code></a>.</p></section>
 </section>
 
 

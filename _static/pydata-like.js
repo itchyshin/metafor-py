@@ -36,18 +36,49 @@
     });
   }
 
-  // copy buttons on code blocks
-  var blocks = document.querySelectorAll(".content div.highlight, .content pre.py-sig, .content .tabpanel > pre, .content pre.code");
+  // copy buttons on code blocks: highlighted blocks, signatures, tab panels, pre.code, and a plain <pre> (plot scripts).
+  // Output blocks (pre.out) and docstrings carry a class and are left alone.  The button says "Copy" / "Copied";
+  // when the clipboard call is refused the text is copied the old way, and the result is announced to screen readers.
+  var live = null;
+  function announce(msg) {
+    if (!live) {
+      live = document.createElement("span"); live.className = "visually-hidden"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite");
+      document.body.appendChild(live);
+    }
+    live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 30);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  var blocks = document.querySelectorAll(".content div.highlight, .content pre.py-sig, .content .tabpanel > pre, .content pre.code, .content pre:not([class])");
   Array.prototype.forEach.call(blocks, function (el) {
     var pre = el.tagName === "PRE" ? el : el.querySelector("pre");
     if (!pre || el.querySelector(":scope > .copybtn")) { return; }
+    if (el.tagName === "PRE" && (el.parentNode.classList.contains("copy-wrap") || (el.closest && el.closest("div.highlight")))) { return; }   // already has a button through its box
     var b = document.createElement("button");
-    b.type = "button"; b.className = "copybtn"; b.setAttribute("aria-label", "Copy code"); b.title = "Copy";
-    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v6.5A1.5 1.5 0 0 0 4 11h1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    b.type = "button"; b.className = "copybtn"; b.setAttribute("aria-label", "Copy code"); b.title = "Copy code";
+    b.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v6.5A1.5 1.5 0 0 0 4 11h1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copybtn-text" aria-hidden="true">Copy</span>';
+    var label = b.querySelector(".copybtn-text"), timer = null;
+    function say(msg, cls) {
+      b.classList.remove("copied", "failed"); b.classList.add(cls);
+      label.textContent = msg; b.setAttribute("aria-label", msg); b.title = msg;
+      announce(msg);
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        b.classList.remove("copied", "failed"); label.textContent = "Copy"; b.setAttribute("aria-label", "Copy code"); b.title = "Copy code";
+      }, 1800);
+    }
     b.addEventListener("click", function () {
       var txt = pre.innerText.replace(/\n$/, "");
-      var done = function () { b.classList.add("copied"); b.title = "Copied"; setTimeout(function () { b.classList.remove("copied"); b.title = "Copy"; }, 1500); };
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () {}); }
+      var ok = function () { say("Copied", "copied"); };
+      var no = function () { if (fallbackCopy(txt)) { ok(); } else { say("Not copied: select the text", "failed"); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, no); } else { no(); }
     });
     // a <pre> cannot hold the button without it scrolling away, so wrap it
     var host = el;

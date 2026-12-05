@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="ranktest">
 <h1><code class="docutils literal notranslate"><span class="pre">ranktest</span></code><a class="headerlink" href="#ranktest" title="Link to this heading">¶</a></h1>
-<p class="rd-title">Rank Correlation Test for Funnel Plot Asymmetry</p><p class="small">R help page <a href="ranktest.html"><code>ranktest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranktest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranktest.html"><code>ranktest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;ranktest&quot; (a result object with attributes). The results are formatted and printed with render_ranktest.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated to Python.</p></div><section id="description">
+<p class="rd-title">Rank Correlation Test for Funnel Plot Asymmetry</p><p class="small">R help page <a href="ranktest.html"><code>ranktest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranktest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranktest.html"><code>ranktest</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class &quot;ranktest&quot; (a result object with attributes). The results are formatted and printed with render_ranktest.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated to Python.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to carry out the rank correlation test for funnel plot asymmetry.</p></section>
 <section id="usage">
@@ -401,17 +401,11 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">ranktest</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="s2">"yi"</span><span class="p">],</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"vi"</span><span class="p">]))</span>   <span class="c1"># the package has no data= lookup of names here</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Rank Correlation Test for Funnel Plot Asymmetry
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (9 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(ranktest(res))</code></p><pre class="out">Rank Correlation Test for Funnel Plot Asymmetry
 
-Kendall's tau = 0.0256, p = 0.9524
+Kendall&#x27;s tau = 0.0256, p = 0.9524</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(ranktest(dat[&quot;yi&quot;], dat[&quot;vi&quot;]))</code></p><pre class="out">Rank Correlation Test for Funnel Plot Asymmetry
 
-
-Rank Correlation Test for Funnel Plot Asymmetry
-
-Kendall's tau = 0.0256, p = 0.9524
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html#examples">the examples of the R help page <code>ranktest</code></a>.</p></section>
+Kendall&#x27;s tau = 0.0256, p = 0.9524</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html#examples">the examples of the R help page <code>ranktest</code></a>.</p></section>
 </section>
 
 

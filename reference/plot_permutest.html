@@ -461,7 +461,7 @@ dictionary of plot data
 <span class="c1"># ---- end of the part not run by default ----</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (71 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -477,10 +477,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Model Results:
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permres))</code></p><pre class="out">Model Results:
 
 estimate      se     zval    pval¹    ci.lb    ci.ub     
  -0.7145  0.1798  -3.9744  0.0015   -1.0669  -0.3622  ** 
@@ -488,11 +485,7 @@ estimate      se     zval    pval¹    ci.lb    ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-1) p-value based on permutation testing
-
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+1) p-value based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
 tau (square root of estimated tau^2 value):             0.3328
@@ -514,14 +507,20 @@ ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  **
 year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
 
 ---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permres))</code></p><pre class="out">Test of Moderators (coefficients 2:3):¹
+QM(df = 2) = 12.2043, p-val = 0.0247
+
+Model Results:
+
+         estimate       se     zval    pval¹     ci.lb    ci.ub    
+intrcpt   -3.5455  29.0959  -0.1219  0.9178   -60.5724  53.4814    
+ablat     -0.0280   0.0102  -2.7371  0.0191    -0.0481  -0.0080  * 
+year       0.0019   0.0147   0.1299  0.9130    -0.0269   0.0307    
+
+---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-
-Test of Moderators (coefficients 2:3):¹
-QM(df = 2) = 12.2043, p-val = 0.0247
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html#examples">the examples of the R help page <code>plot.permutest.rma.uni</code></a>.</p></section>
+1) p-values based on permutation testing</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html#examples">the examples of the R help page <code>plot.permutest.rma.uni</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div></section>

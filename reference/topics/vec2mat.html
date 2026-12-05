@@ -386,25 +386,19 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">vec2mat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">corr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dimnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">]))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>[[nan  1.  2.  3.]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (16 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(1, 7), corr=False))</code></p><pre class="out">[[nan  1.  2.  3.]
  [ 1. nan  4.  5.]
  [ 2.  4. nan  6.]
- [ 3.  5.  6. nan]]
-[[1.  0.2 0.3 0.4]
+ [ 3.  5.  6. nan]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(0.2, 0.7001, 0.1), corr=True))</code></p><pre class="out">[[1.  0.2 0.3 0.4]
  [0.2 1.  0.5 0.6]
  [0.3 0.5 1.  0.7]
- [0.4 0.6 0.7 1. ]]
-[[ 1.  2.  3.  4.]
+ [0.4 0.6 0.7 1. ]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(1, 11), diag=True))</code></p><pre class="out">[[ 1.  2.  3.  4.]
  [ 2.  5.  6.  7.]
  [ 3.  6.  8.  9.]
- [ 4.  7.  9. 10.]]
-[[nan  1.  2.  3.]
+ [ 4.  7.  9. 10.]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(1, 7), corr=False, dimnames=[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]))</code></p><pre class="out">[[nan  1.  2.  3.]
  [ 1. nan  4.  5.]
  [ 2.  4. nan  6.]
- [ 3.  5.  6. nan]]
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/vec2mat.html#examples">the examples of the R help page <code>vec2mat</code></a>.</p></section>
+ [ 3.  5.  6. nan]]</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/vec2mat.html#examples">the examples of the R help page <code>vec2mat</code></a>.</p></section>
 </section>
 
 

@@ -456,7 +456,7 @@
 <span class="c1"># ---- end of the part not run by default ----</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 13; tau^2 estimator: ML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (109 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, method=&quot;ML&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3025 (SE = 0.1549)
 tau (square root of estimated tau^2 value):      0.5500
@@ -472,10 +472,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7420  0.1780  -4.1694  &lt;.0001  -1.0907  -0.3932  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;UM.FS&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 Model Type: Unconditional Model with Fixed Study Effects
 
 tau^2 (estimated amount of total heterogeneity): 0.2949
@@ -493,10 +490,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7450  0.1756  -4.2436  &lt;.0001  -1.0891  -0.4009  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;UM.RS&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 Model Type: Unconditional Model with Random Study Effects
 
 tau^2 (estimated amount of total heterogeneity): 0.3198
@@ -515,12 +509,49 @@ Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
  -0.7616  0.1815  -4.1969  &lt;.0001  -1.1172  -0.4059  *** 
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.glmm.html#examples">the examples of the R help page <code>rma.glmm</code></a>.</p></section>
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;CM.AL&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Approximate Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.2887
+tau (square root of estimated tau^2 value):      0.5373
+I^2 (total heterogeneity / total variability):   90.85%
+H^2 (total variability / sampling variability):  10.93
+
+Tests for Heterogeneity:
+Wld(df = 12) = 147.9061, p-val &lt; .0001
+LRT(df = 12) = 161.8210, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7221  0.1744  -4.1405  &lt;.0001  -1.0639  -0.3803  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;CM.EL&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Exact Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)
+tau (square root of estimated tau^2 value):      0.5582
+I^2 (total heterogeneity / total variability):   91.46%
+H^2 (total variability / sampling variability):  11.72
+
+Tests for Heterogeneity:
+Wld(df = 12) = 163.0895, p-val &lt; .0001
+LRT(df = 12) = 176.8738, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7538  0.1801  -4.1862  &lt;.0001  -1.1067  -0.4009  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_ilogit))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4721 0.3822 0.5638 0.2021 0.7594 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.glmm.html#examples">the examples of the R help page <code>rma.glmm</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Only 38 of the 57 scored cases (67%) are within relative 1e-6, absolute 1e-8 of R; the other 19 are recorded gaps, some very large (see the gap line below). Do not read this as a general match with R. Why the label is not Measured: for the group &quot;rma_glmm fits (UM.FS, UM.RS, CM.AL, CM.EL by OR, IRR, PLO and IRLN; options; errors)&quot;, matched: 38 of 57 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_glmm fits&quot;, matched: 5 of 8 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_glmm fits&quot;, matched: 16 of 16 recorded R cases; for the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot;, matched: 135 of 136 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print and summary text of rma_glmm fits&quot;, matched: 9 of 12 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Only 38 of the 57 scored cases (67%) are within relative 1e-6, absolute 1e-8 of R; the other 19 are recorded gaps, some very large (see the gap line below). Do not read this as a general match with R. Why the label is not Measured: for the group &quot;rma_glmm fits (UM.FS, UM.RS, CM.AL, CM.EL by OR, IRR, PLO and IRLN; options; errors)&quot;, matched: 38 of 57 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_glmm fits&quot;, matched: 5 of 8 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print and summary text of rma_glmm fits&quot;, matched: 9 of 12 recorded R cases and the record lists gaps (see the gap line); for the group &quot;the fitted rma_glmm objects (a fixed list of result fields; methods comparison)&quot;, matched: 8 of 9 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma_glmm fits (UM.FS, UM.RS, CM.AL, CM.EL by OR, IRR, PLO and IRLN; options; errors)</dd>
 <dt>R reference cases</dt><dd>57</dd>
@@ -536,28 +567,20 @@ estimate      se     zval    pval    ci.lb    ci.ub
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_glmm fits</dd>
-<dt>R reference cases</dt><dd>16</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 16 R cases matched, 0 did not; 13 of the 16 are R errors, which Python also raised with the same text in 13 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">13 of the 16 cases are R errors, so 3 compare computed values. Most of these cases are R errors (R itself stops), so few cases compare computed values: do not read the count as method coverage of CM.EL. </p>
-<dl class="ev">
-<dt>Group</dt><dd>rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)</dd>
-<dt>R reference cases</dt><dd>136</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>135 of the 136 R cases matched, 1 did not; 39 of the 136 are R errors, which Python also raised with the same text in 39; largest relative gap among passing value cases 5.5e-05 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>CM.EL: se.tau2 0.16118929765921935 where R gives 0.161211675714032 (1 case).</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Not covered: UM.RS, CM with moderators, control options. Names are compared only where the Python result carries names; 30 of the 136 cases are not checked for names. </p>
-<dl class="ev">
 <dt>Group</dt><dd>print and summary text of rma_glmm fits</dd>
 <dt>R reference cases</dt><dd>12</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>9 of the 12 R cases matched, 3 did not; 0 of the 12 are R errors, which Python also raised with the same text in 0 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>9 of the 12 R cases matched, 3 did not; 0 of the 12 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>CM.EL: the Wald-type heterogeneity statistic prints as 163.0895 where R prints 268.4537 by default. The R value is a fault of R&#x27;s numerical Hessian (numDeriv with the setting r=16 that rma.glmm uses takes a step of about 5e-8 for coefficients near zero, and the value changes with the order of the studies, from 177.6 to 275.0); the exact value is 163.0895, and R with hessianCtrl=list(r=4) gives 163.0902. The case is still counted as a difference here because this record compares with R&#x27;s default output; UM.FS summary differs in the last digit (3 cases in all).</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>the fitted rma_glmm objects (a fixed list of result fields; methods comparison)</dd>
+<dt>R reference cases</dt><dd>9</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 9 R cases matched, 1 did not; 3 of the 9 are R errors, which Python also raised with the same text in 3; largest relative gap among passing value cases 5.5e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. g-bcg-CMEL-ML|fit: CM.EL: se.tau2 is 0.16118929765921935 where R gives 0.161211675714032 (R&#x27;s value comes from a numerically differentiated Hessian)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. Names are compared only where the Python result carries names; 6 of the 9 cases are not checked for names. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_glmm">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>

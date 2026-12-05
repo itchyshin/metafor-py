@@ -215,6 +215,92 @@ pairs of stations can be correlated. <code class="docutils literal notranslate">
 </div>
 <p>Idioms differ. In Python the distance matrix goes in as a tuple of the matrix and its names, inside a list (<code class="docutils literal notranslate"><span class="pre">dist=[(matrix,</span> <span class="pre">names)]</span></code>), and the random-effects term is a string. In R it is <code class="docutils literal notranslate"><span class="pre">dist</span> <span class="pre">=</span> <span class="pre">list(dmat)</span></code> with a matrix that carries its row names.</p>
 </section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>The code above fits the models and prints nothing. Add these lines at the end to print the results:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">res0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_exp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_gau</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">fit</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"exponential"</span><span class="p">,</span> <span class="n">res_exp</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Gaussian"</span><span class="p">,</span> <span class="n">res_gau</span><span class="p">),</span> <span class="p">(</span><span class="s2">"rational quadratic"</span><span class="p">,</span> <span class="n">res_rat</span><span class="p">),</span> <span class="p">(</span><span class="s2">"spherical"</span><span class="p">,</span> <span class="n">res_sph</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"logLik"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">logLik</span><span class="p">(</span><span class="n">fit</span><span class="p">)),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"AIC"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mf</span><span class="o">.</span><span class="n">AIC</span><span class="p">(</span><span class="n">fit</span><span class="p">)),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pr</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>What the code prints with those lines added:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 35; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 10522.1763 (SE = 3358.8625)
+tau (square root of estimated tau^2 value):      102.5777
+I^2 (total heterogeneity / total variability):   83.41%
+H^2 (total variability / sampling variability):  6.03
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val &lt; .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+187.5809  20.0424  9.3592  &lt;.0001  148.2984  226.8633  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const         (nlvls = 1)
+inner term:   ~site_station (nlvls = 35)
+
+               estim     sqrt  fixed 
+tau^2      9899.5476  99.4965     no 
+rho          38.3725              no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val &lt; .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+179.8375  31.5443  5.7011  &lt;.0001  118.0118  241.6632  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const         (nlvls = 1)
+inner term:   ~site_station (nlvls = 35)
+
+                estim      sqrt  fixed 
+tau^2      10585.5805  102.8863     no 
+rho          128.9950               no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val &lt; .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+183.2994  39.6480  4.6232  &lt;.0001  105.5907  261.0081  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+exponential logLik -199.7604 AIC 405.5208
+Gaussian logLik -202.628 AIC 411.256
+rational quadratic logLik -202.7328 AIC 411.4657
+spherical logLik -200.4475 AIC 406.895
+
+     pred      se    ci.lb    ci.ub    pi.lb    pi.ub 
+ 179.8375 31.5443 118.0118 241.6632 -24.7379 384.4130 
+</pre></div>
+</div>
+</section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <section id="the-data-and-the-distance-matrix">
@@ -240,135 +326,6 @@ pairs of stations can be correlated. <code class="docutils literal notranslate">
 </tr>
 <tr class="row-even"><td><p>Mean trend statistic s1</p></td>
 <td><p>202.429</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="ordinary-random-effects-model-stations-independent">
-<h3>Ordinary random-effects model (stations independent)<a class="headerlink" href="#ordinary-random-effects-model-stations-independent" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Ordinary random-effects model (stations independent)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Estimate (mean trend statistic)</p></td>
-<td><p>187.581</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>20.0424</p></td>
-</tr>
-<tr class="row-even"><td><p>tau2</p></td>
-<td><p>10522.2</p></td>
-</tr>
-<tr class="row-odd"><td><p>I2 (percent)</p></td>
-<td><p>83.4089</p></td>
-</tr>
-<tr class="row-even"><td><p>H2</p></td>
-<td><p>6.02734</p></td>
-</tr>
-<tr class="row-odd"><td><p>QE (34 df)</p></td>
-<td><p>191.484</p></td>
-</tr>
-<tr class="row-even"><td><p>Log-likelihood (REML)</p></td>
-<td><p>-209.903</p></td>
-</tr>
-<tr class="row-odd"><td><p>AIC</p></td>
-<td><p>423.805</p></td>
-</tr>
-<tr class="row-even"><td><p>BIC</p></td>
-<td><p>426.858</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="exponential-decay-spexp">
-<h3>Exponential decay (SPEXP)<a class="headerlink" href="#exponential-decay-spexp" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Exponential decay (SPEXP)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Estimate</p></td>
-<td><p>179.838</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>31.5443</p></td>
-</tr>
-<tr class="row-even"><td><p>z value</p></td>
-<td><p>5.70111</p></td>
-</tr>
-<tr class="row-odd"><td><p>p value</p></td>
-<td><p>1.19031e-08</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>118.012</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>241.663</p></td>
-</tr>
-<tr class="row-even"><td><p>tau2</p></td>
-<td><p>9899.55</p></td>
-</tr>
-<tr class="row-odd"><td><p>rho (range parameter, km)</p></td>
-<td><p>38.3725</p></td>
-</tr>
-<tr class="row-even"><td><p>Log-likelihood (REML)</p></td>
-<td><p>-199.76</p></td>
-</tr>
-<tr class="row-odd"><td><p>AIC</p></td>
-<td><p>405.521</p></td>
-</tr>
-<tr class="row-even"><td><p>BIC</p></td>
-<td><p>410.1</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="gaussian-decay-spgau">
-<h3>Gaussian decay (SPGAU)<a class="headerlink" href="#gaussian-decay-spgau" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Gaussian decay (SPGAU)</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Estimate</p></td>
-<td><p>183.299</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>39.648</p></td>
-</tr>
-<tr class="row-even"><td><p>z value</p></td>
-<td><p>4.62316</p></td>
-</tr>
-<tr class="row-odd"><td><p>p value</p></td>
-<td><p>3.77931e-06</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>105.591</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>261.008</p></td>
-</tr>
-<tr class="row-even"><td><p>tau2</p></td>
-<td><p>10585.6</p></td>
-</tr>
-<tr class="row-odd"><td><p>rho (range parameter, km)</p></td>
-<td><p>128.995</p></td>
-</tr>
-<tr class="row-even"><td><p>Log-likelihood (REML)</p></td>
-<td><p>-202.628</p></td>
-</tr>
-<tr class="row-odd"><td><p>AIC</p></td>
-<td><p>411.256</p></td>
-</tr>
-<tr class="row-even"><td><p>BIC</p></td>
-<td><p>415.835</p></td>
 </tr>
 </tbody>
 </table>
@@ -463,36 +420,6 @@ pairs of stations can be correlated. <code class="docutils literal notranslate">
 </tbody>
 </table>
 </section>
-<section id="predict-under-the-exponential-model">
-<h3>predict() under the exponential model<a class="headerlink" href="#predict-under-the-exponential-model" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>predict() under the exponential model</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Prediction</p></td>
-<td><p>179.838</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>31.5443</p></td>
-</tr>
-<tr class="row-even"><td><p>CI lower</p></td>
-<td><p>118.012</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI upper</p></td>
-<td><p>241.663</p></td>
-</tr>
-<tr class="row-even"><td><p>Prediction interval lower</p></td>
-<td><p>-24.7379</p></td>
-</tr>
-<tr class="row-odd"><td><p>Prediction interval upper</p></td>
-<td><p>384.413</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="profile-likelihood-20-grid-points-per-component-values-shown-are-the-last-grid-point-the-difference-is-the-largest-over-the-grid">
 <h3>Profile likelihood (20 grid points per component; values shown are the last grid point, the difference is the largest over the grid)<a class="headerlink" href="#profile-likelihood-20-grid-points-per-component-values-shown-are-the-last-grid-point-the-difference-is-the-largest-over-the-grid" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
@@ -564,14 +491,11 @@ restricted log-likelihood for <code class="docutils literal notranslate"><span c
 <li><a class="reference internal" href="#">Spatially correlated effects: distance-based structures</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#the-data-and-the-distance-matrix">The data and the distance matrix</a></li>
-<li><a class="reference internal" href="#ordinary-random-effects-model-stations-independent">Ordinary random-effects model (stations independent)</a></li>
-<li><a class="reference internal" href="#exponential-decay-spexp">Exponential decay (SPEXP)</a></li>
-<li><a class="reference internal" href="#gaussian-decay-spgau">Gaussian decay (SPGAU)</a></li>
 <li><a class="reference internal" href="#rational-quadratic-decay-sprat">Rational quadratic decay (SPRAT)</a></li>
 <li><a class="reference internal" href="#spherical-decay-spsph">Spherical decay (SPSPH)</a></li>
-<li><a class="reference internal" href="#predict-under-the-exponential-model">predict() under the exponential model</a></li>
 <li><a class="reference internal" href="#profile-likelihood-20-grid-points-per-component-values-shown-are-the-last-grid-point-the-difference-is-the-largest-over-the-grid">Profile likelihood (20 grid points per component; values shown are the last grid point, the difference is the largest over the grid)</a></li>
 <li><a class="reference internal" href="#figures">Figures</a></li>
 </ul>

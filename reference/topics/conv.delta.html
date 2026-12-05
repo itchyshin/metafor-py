@@ -575,7 +575,8 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">rma</span><span class="p">(</span><span class="s2">"yi"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"EE"</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>       yi     vi 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (270 lines, click to show)</summary><pre class="out">
+       yi     vi 
 1 -1.9459 0.2286 
 2 -1.7346 0.0980 
 
@@ -634,9 +635,216 @@
 1      2      Orpington-Mild   31   27  ...   29     4 -0.176188  0.015145
 2      3  Orpington-Moderate   75   64  ...  119    29 -0.760853  0.000870
 3      4    Orpington-Severe   18   66  ...  137    48 -0.704784  0.005497
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html#examples">the examples of the R help page <code>conv.delta</code></a>.</p></section>
+4      5       Montreal-Home    8   14  ...   18    11 -0.200087  0.047438
+5      6   Montreal-Transfer   57   19  ...   18     4  0.087066  0.009169
+6      7           Newcastle   34   52  ...   41    34  0.138363  0.014655
+7      8                Umea  110   21  ...   31    27 -0.202555  0.003095
+8      9             Uppsala   60   30  ...   23    20  0.145164  0.008618
+
+[9 rows x 10 columns]
+{&#x27;study&#x27;: array([1., 2., 3., 4., 5., 6.]), &#x27;m1i&#x27;: array([2.03,  nan,  nan,  nan,  nan,  nan]), &#x27;sd1i&#x27;: array([0.95,  nan,  nan,  nan,  nan,  nan]), &#x27;n1i&#x27;: array([ 32.,  95., 145.,  nan,  nan,  nan]), &#x27;m2i&#x27;: array([1.25,  nan,  nan,  nan,  nan,  nan]), &#x27;sd2i&#x27;: array([1.04,  nan,  nan,  nan,  nan,  nan]), &#x27;n2i&#x27;: array([ 30.,  99., 155.,  nan,  nan,  nan]), &#x27;tval&#x27;: array([ nan, 2.12,  nan,  nan,  nan,  nan]), &#x27;dval&#x27;: array([ nan,  nan, 0.37,  nan,  nan,  nan]), &#x27;ai&#x27;: array([nan, nan, nan, 26., nan, nan]), &#x27;bi&#x27;: array([nan, nan, nan, 58., nan, nan]), &#x27;ci&#x27;: array([nan, nan, nan, 11., nan, nan]), &#x27;di&#x27;: array([nan, nan, nan, 74., nan, nan]), &#x27;or&#x27;: array([ nan,  nan,  nan,  nan, 2.56,  nan]), &#x27;lower&#x27;: array([ nan,  nan,  nan,  nan, 1.23,  nan]), &#x27;upper&#x27;: array([nan, nan, nan, nan, 5.3, nan]), &#x27;corr&#x27;: array([ nan,  nan,  nan,  nan,  nan, 0.32]), &#x27;ntot&#x27;: array([nan, nan, nan, nan, nan, 86.])}
+
+  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
+1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA 
+2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA 
+3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA 
+4     4   NA   NA  NA   NA   NA  NA   NA   NA 26 58 11 74   NA    NA    NA   NA 
+5     5   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA 2.56  1.23   5.3   NA 
+6     6   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA   NA    NA    NA 0.32 
+  ntot     yi     vi 
+1   NA 0.7744 0.0694 
+2   NA 0.3033 0.0209 
+3   NA 0.3691 0.0136 
+4   NA     NA     NA 
+5   NA     NA     NA 
+6   86     NA     NA 
+
+
+  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
+1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA 
+2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA 
+3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA 
+4     4   NA   NA  NA   NA   NA  NA   NA   NA 26 58 11 74   NA    NA    NA   NA 
+5     5   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA 2.56  1.23   5.3   NA 
+6     6   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA   NA    NA    NA 0.32 
+  ntot     yi     vi 
+1   NA 0.7744 0.0694 
+2   NA 0.3033 0.0209 
+3   NA 0.3691 0.0136 
+4   NA 0.6690 0.0588 
+5   NA     NA     NA 
+6   86     NA     NA 
+
+   study   m1i  sd1i    n1i  ...        yi        vi      lnor     vlnor
+0    1.0  2.03  0.95   32.0  ...  0.774448  0.069420       NaN       NaN
+1    2.0   NaN   NaN   95.0  ...  0.303288  0.020864       NaN       NaN
+2    3.0   NaN   NaN  145.0  ...  0.369068  0.013575       NaN       NaN
+3    4.0   NaN   NaN    NaN  ...  0.668984  0.058816       NaN       NaN
+4    5.0   NaN   NaN    NaN  ...       NaN       NaN  0.940007  0.138855
+5    6.0   NaN   NaN    NaN  ...       NaN       NaN       NaN       NaN
+
+[6 rows x 22 columns]
+   study   m1i  sd1i    n1i  ...        yi        vi      lnor     vlnor
+0    1.0  2.03  0.95   32.0  ...  0.774448  0.069420       NaN       NaN
+1    2.0   NaN   NaN   95.0  ...  0.303288  0.020864       NaN       NaN
+2    3.0   NaN   NaN  145.0  ...  0.369068  0.013575       NaN       NaN
+3    4.0   NaN   NaN    NaN  ...  0.668984  0.058816       NaN       NaN
+4    5.0   NaN   NaN    NaN  ...  0.569701  0.051003  0.940007  0.138855
+5    6.0   NaN   NaN    NaN  ...       NaN       NaN       NaN       NaN
+
+[6 rows x 22 columns]
+
+  study  m1i sd1i n1i  m2i sd2i n2i tval dval ai bi ci di   or lower upper corr 
+1     1 2.03 0.95  32 1.25 1.04  30   NA   NA NA NA NA NA   NA    NA    NA   NA 
+2     2   NA   NA  95   NA   NA  99 2.12   NA NA NA NA NA   NA    NA    NA   NA 
+3     3   NA   NA 145   NA   NA 155   NA 0.37 NA NA NA NA   NA    NA    NA   NA 
+4     4   NA   NA  NA   NA   NA  NA   NA   NA 26 58 11 74   NA    NA    NA   NA 
+5     5   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA 2.56  1.23   5.3   NA 
+6     6   NA   NA  NA   NA   NA  NA   NA   NA NA NA NA NA   NA    NA    NA 0.32 
+  ntot        yi         vi     ri    vri 
+1   NA 0.7744483 0.06942019     NA     NA 
+2   NA 0.3032878 0.02086440     NA     NA 
+3   NA 0.3690679 0.01357518     NA     NA 
+4   NA 0.6689838 0.05881562     NA     NA 
+5   NA 0.5697014 0.05100275     NA     NA 
+6   86        NA         NA 0.3200 0.0095 
+
+   study   m1i  sd1i    n1i  ...        yi        vi    ri       vri
+0    1.0  2.03  0.95   32.0  ...  0.774448  0.069420   NaN       NaN
+1    2.0   NaN   NaN   95.0  ...  0.303288  0.020864   NaN       NaN
+2    3.0   NaN   NaN  145.0  ...  0.369068  0.013575   NaN       NaN
+3    4.0   NaN   NaN    NaN  ...  0.668984  0.058816   NaN       NaN
+4    5.0   NaN   NaN    NaN  ...  0.569701  0.051003   NaN       NaN
+5    6.0   NaN   NaN    NaN  ...  0.528151  0.029547  0.32  0.009479
+
+[6 rows x 22 columns]
+   study   m1i  sd1i    n1i   m2i  ...  upper  corr  ntot        yi        vi
+0    1.0  2.03  0.95   32.0  1.25  ...    NaN   NaN   NaN  0.774448  0.069420
+1    2.0   NaN   NaN   95.0   NaN  ...    NaN   NaN   NaN  0.303288  0.020864
+2    3.0   NaN   NaN  145.0   NaN  ...    NaN   NaN   NaN  0.369068  0.013575
+3    4.0   NaN   NaN    NaN   NaN  ...    NaN   NaN   NaN  0.668984  0.058816
+4    5.0   NaN   NaN    NaN   NaN  ...    5.3   NaN   NaN  0.569701  0.051003
+5    6.0   NaN   NaN    NaN   NaN  ...    NaN  0.32  86.0  0.528151  0.029547
+
+[6 rows x 20 columns]
+
+Equal-Effects Model (k = 6)
+
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  0.87
+
+Test for Heterogeneity:
+Q(df = 5) = 4.3327, p-val = 0.5026
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4519  0.0696  6.4933  &lt;.0001  0.3155  0.5883  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+{&#x27;study&#x27;: array([1., 2., 3., 4., 5., 6.]), &#x27;ri&#x27;: array([0.42,  nan,  nan,  nan,  nan,  nan]), &#x27;tval&#x27;: array([ nan, 2.85,  nan,  nan,  nan,  nan]), &#x27;phi&#x27;: array([ nan,  nan,  nan, 0.27,  nan,  nan]), &#x27;ni&#x27;: array([ 93., 182.,  nan, 112.,  nan,  nan]), &#x27;ai&#x27;: array([nan, nan, nan, nan, 61., nan]), &#x27;bi&#x27;: array([nan, nan, nan, nan, 36., nan]), &#x27;ci&#x27;: array([nan, nan, nan, nan, 39., nan]), &#x27;di&#x27;: array([nan, nan, nan, nan, 57., nan]), &#x27;or&#x27;: array([ nan,  nan,  nan,  nan,  nan, 1.86]), &#x27;lower&#x27;: array([ nan,  nan,  nan,  nan,  nan, 1.12]), &#x27;upper&#x27;: array([nan, nan, nan, nan, nan, 3.1]), &#x27;m1i&#x27;: array([ nan,  nan, 54.1,  nan,  nan,  nan]), &#x27;sd1i&#x27;: array([ nan,  nan, 5.79,  nan,  nan,  nan]), &#x27;n1i&#x27;: array([nan, nan, 66., 75., nan, nan]), &#x27;m2i&#x27;: array([ nan,  nan, 51.7,  nan,  nan,  nan]), &#x27;sd2i&#x27;: array([ nan,  nan, 6.23,  nan,  nan,  nan]), &#x27;n2i&#x27;: array([nan, nan, 65., 88., nan, nan])}
+
+  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
+1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
+2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
+3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 
+4     4   NA   NA 0.27 112 NA NA NA NA   NA    NA    NA   NA   NA  75   NA   NA 
+5     5   NA   NA   NA  NA 61 36 39 57   NA    NA    NA   NA   NA  NA   NA   NA 
+6     6   NA   NA   NA  NA NA NA NA NA 1.86  1.12   3.1   NA   NA  NA   NA   NA 
+  n2i     yi     vi 
+1  NA 0.4200 0.0074 
+2  NA 0.2078 0.0051 
+3  65     NA     NA 
+4  88     NA     NA 
+5  NA     NA     NA 
+6  NA     NA     NA 
+
+
+  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
+1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
+2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
+3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 
+4     4   NA   NA 0.27 112 NA NA NA NA   NA    NA    NA   NA   NA  75   NA   NA 
+5     5   NA   NA   NA  NA 61 36 39 57   NA    NA    NA   NA   NA  NA   NA   NA 
+6     6   NA   NA   NA  NA NA NA NA NA 1.86  1.12   3.1   NA   NA  NA   NA   NA 
+  n2i     yi     vi 
+1  NA 0.4200 0.0074 
+2  NA 0.2078 0.0051 
+3  65 0.2471 0.0109 
+4  88     NA     NA 
+5  NA     NA     NA 
+6  NA     NA     NA 
+
+   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi
+0    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373
+1    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058
+2    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938
+3    4.0   NaN   NaN  0.27  112.0  ...   NaN   NaN  88.0       NaN       NaN
+4    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN
+5    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN       NaN       NaN
+
+[6 rows x 20 columns]
+
+  study   ri tval  phi  ni ai bi ci di   or lower upper  m1i sd1i n1i  m2i sd2i 
+1     1 0.42   NA   NA  93 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
+2     2   NA 2.85   NA 182 NA NA NA NA   NA    NA    NA   NA   NA  NA   NA   NA 
+3     3   NA   NA   NA  NA NA NA NA NA   NA    NA    NA 54.1 5.79  66 51.7 6.23 
+4     4   NA   NA 0.27 112 65 10 23 14   NA    NA    NA   NA   NA  75   NA   NA 
+5     5   NA   NA   NA  NA 61 36 39 57   NA    NA    NA   NA   NA  NA   NA   NA 
+6     6   NA   NA   NA  NA NA NA NA NA 1.86  1.12   3.1   NA   NA  NA   NA   NA 
+  n2i     yi     vi 
+1  NA 0.4200 0.0074 
+2  NA 0.2078 0.0051 
+3  65 0.2471 0.0109 
+4  88 0.4654 0.0203 
+5  NA 0.3429 0.0107 
+6  NA     NA     NA 
+
+   study    ri  tval   phi  ...        yi        vi      lnor     vlnor
+0    1.0  0.42   NaN   NaN  ...  0.420000  0.007373       NaN       NaN
+1    2.0   NaN  2.85   NaN  ...  0.207790  0.005058       NaN       NaN
+2    3.0   NaN   NaN   NaN  ...  0.247129  0.010938       NaN       NaN
+3    4.0   NaN   NaN  0.27  ...  0.465375  0.020262       NaN       NaN
+4    5.0   NaN   NaN   NaN  ...  0.342922  0.010729       NaN       NaN
+5    6.0   NaN   NaN   NaN  ...       NaN       NaN  0.620576  0.067453
+
+[6 rows x 22 columns]
+   study    ri  tval   phi  ...        yi        vi      lnor     vlnor
+0    1.0  0.42   NaN   NaN  ...  0.420000  0.007373       NaN       NaN
+1    2.0   NaN  2.85   NaN  ...  0.207790  0.005058       NaN       NaN
+2    3.0   NaN   NaN   NaN  ...  0.247129  0.010938       NaN       NaN
+3    4.0   NaN   NaN  0.27  ...  0.465375  0.020262       NaN       NaN
+4    5.0   NaN   NaN   NaN  ...  0.342922  0.010729       NaN       NaN
+5    6.0   NaN   NaN   NaN  ...  0.239415  0.009347  0.620576  0.067453
+
+[6 rows x 22 columns]
+   study    ri  tval   phi     ni  ...   m2i  sd2i   n2i        yi        vi
+0    1.0  0.42   NaN   NaN   93.0  ...   NaN   NaN   NaN  0.420000  0.007373
+1    2.0   NaN  2.85   NaN  182.0  ...   NaN   NaN   NaN  0.207790  0.005058
+2    3.0   NaN   NaN   NaN    NaN  ...  51.7  6.23  65.0  0.247129  0.010938
+3    4.0   NaN   NaN  0.27  112.0  ...   NaN   NaN  88.0  0.465375  0.020262
+4    5.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN  0.342922  0.010729
+5    6.0   NaN   NaN   NaN    NaN  ...   NaN   NaN   NaN  0.239415  0.009347
+
+[6 rows x 20 columns]
+
+Equal-Effects Model (k = 6)
+
+I^2 (total heterogeneity / total variability):   13.82%
+H^2 (total variability / sampling variability):  1.16
+
+Test for Heterogeneity:
+Q(df = 5) = 5.8020, p-val = 0.3260
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2984  0.0385  7.7476  &lt;.0001  0.2229  0.3738  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html#examples">the examples of the R help page <code>conv.delta</code></a>.</p></section>
 </section>
 
 

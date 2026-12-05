@@ -229,6 +229,28 @@
 <p>In Python the calls are made with <code class="docutils literal notranslate"><span class="pre">draw=False</span></code> and the recorded drawing is rendered to an image with <code class="docutils literal notranslate"><span class="pre">metafor.plot_render.render</span></code>. The scripts hold the exact code, including the image sizes.</p>
 </section>
 </section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>random-effects fit [0.21888977] [0.04939579] 0.02239517493128792
+regtest sei 2.1055070024313447 0.035247198423027495 0.021609667878164235 -0.17744167387677065 0.22066100963309912
+regtest vi 1.839607373815951 0.0658259010168085 0.14054684231394285 0.0194981323718494 0.2615955522560363
+regtest lm 2.3824144166025643 0.02276419970340669 35 0.005037323075463597 -0.16935367122428294 0.17942831737521012
+ranktest 0.14414414414414414 0.2156881246696123
+trimfill L0 7 4.039937260046916 [0.17447117] [0.07954674] [0.2693956]
+trimfill R0 7 4.0 [0.17447117] [0.07954674] [0.2693956]
+fsn Rosenthal 393.0
+fsn Orwin 37.0
+fsn Rosenberg 202.0
+fsn General 112.0
+tes 7 7.0244184718049105 0.9965237731916282 0.00010477572921915179 0.5040835025207542 0.10283370342677209
+selmodel stepfun [0.19440154] 0.016622629712481487 0.7643952430312769 0.5989381987525157 0.11705272748246287 0.7322532918273605
+selmodel negexp [0.00488639] 0.026217277234634243 [2.77677842] [1.54162094] 4.127702396899533 0.0421865910856211
+selmodel halfnorm [0.10111117] 0.032101963477261984 [2.02868338] [1.41262153] 2.5336618708308087 0.11144132599183898
+selmodel logistic [0.03238775] 0.029190412710735837 [3.19686912] [1.54012655] 3.6886984682368933 0.05478234869617624
+</pre></div>
+</div>
+</section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <section id="funnel-plots">
@@ -243,279 +265,6 @@
 <p>Selection function of the negative exponential model (relative likelihood that a study is reported, against its one-sided p-value):</p>
 <p><img alt="Selection function, Python" src="../_images/selmodel-negexp-py.png" /></p>
 <p>The observed p-values are marked as a rug along the bottom axis.</p>
-</section>
-<section id="the-random-effects-model">
-<h3>The random-effects model<a class="headerlink" href="#the-random-effects-model" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Quantity</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Pooled log odds ratio</p></td>
-<td><p>0.21889</p></td>
-</tr>
-<tr class="row-odd"><td><p>standard error</p></td>
-<td><p>0.0493958</p></td>
-</tr>
-<tr class="row-even"><td><p>τ²</p></td>
-<td><p>0.0223952</p></td>
-</tr>
-<tr class="row-odd"><td><p>I² (%)</p></td>
-<td><p>29.57</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="tests-for-funnel-plot-asymmetry">
-<h3>Tests for funnel plot asymmetry<a class="headerlink" href="#tests-for-funnel-plot-asymmetry" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Test</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>regression on standard error: test statistic</p></td>
-<td><p>2.10551</p></td>
-</tr>
-<tr class="row-odd"><td><p>regression on standard error: p-value</p></td>
-<td><p>0.0352472</p></td>
-</tr>
-<tr class="row-even"><td><p>regression on standard error: limit estimate (effect at standard error zero)</p></td>
-<td><p>0.0216097</p></td>
-</tr>
-<tr class="row-odd"><td><p>regression on standard error: limit estimate, CI lower</p></td>
-<td><p>-0.177442</p></td>
-</tr>
-<tr class="row-even"><td><p>regression on standard error: limit estimate, CI upper</p></td>
-<td><p>0.220661</p></td>
-</tr>
-<tr class="row-odd"><td><p>regression on sampling variance: test statistic</p></td>
-<td><p>1.83961</p></td>
-</tr>
-<tr class="row-even"><td><p>regression on sampling variance: p-value</p></td>
-<td><p>0.0658259</p></td>
-</tr>
-<tr class="row-odd"><td><p>regression on sampling variance: limit estimate (effect at standard error zero)</p></td>
-<td><p>0.140547</p></td>
-</tr>
-<tr class="row-even"><td><p>regression on sampling variance: limit estimate, CI lower</p></td>
-<td><p>0.0194981</p></td>
-</tr>
-<tr class="row-odd"><td><p>regression on sampling variance: limit estimate, CI upper</p></td>
-<td><p>0.261596</p></td>
-</tr>
-<tr class="row-even"><td><p>weighted regression (t test): test statistic</p></td>
-<td><p>2.38241</p></td>
-</tr>
-<tr class="row-odd"><td><p>weighted regression (t test): p-value</p></td>
-<td><p>0.0227642</p></td>
-</tr>
-<tr class="row-even"><td><p>weighted regression (t test): limit estimate (effect at standard error zero)</p></td>
-<td><p>0.00503732</p></td>
-</tr>
-<tr class="row-odd"><td><p>weighted regression (t test): limit estimate, CI lower</p></td>
-<td><p>-0.169354</p></td>
-</tr>
-<tr class="row-even"><td><p>weighted regression (t test): limit estimate, CI upper</p></td>
-<td><p>0.179428</p></td>
-</tr>
-<tr class="row-odd"><td><p>rank correlation: Kendall’s tau</p></td>
-<td><p>0.144144</p></td>
-</tr>
-<tr class="row-even"><td><p>rank correlation: p-value</p></td>
-<td><p>0.215688</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="trim-and-fill">
-<h3>Trim and fill<a class="headerlink" href="#trim-and-fill" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Estimator and quantity</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>L0: missing studies (k0)</p></td>
-<td><p>7</p></td>
-</tr>
-<tr class="row-odd"><td><p>L0: standard error of k0</p></td>
-<td><p>4.03994</p></td>
-</tr>
-<tr class="row-even"><td><p>L0: adjusted log odds ratio</p></td>
-<td><p>0.174471</p></td>
-</tr>
-<tr class="row-odd"><td><p>L0: CI lower</p></td>
-<td><p>0.0795467</p></td>
-</tr>
-<tr class="row-even"><td><p>L0: CI upper</p></td>
-<td><p>0.269396</p></td>
-</tr>
-<tr class="row-odd"><td><p>L0: τ² after filling</p></td>
-<td><p>0.0244557</p></td>
-</tr>
-<tr class="row-even"><td><p>R0: missing studies (k0)</p></td>
-<td><p>7</p></td>
-</tr>
-<tr class="row-odd"><td><p>R0: standard error of k0</p></td>
-<td><p>4</p></td>
-</tr>
-<tr class="row-even"><td><p>R0: adjusted log odds ratio</p></td>
-<td><p>0.174471</p></td>
-</tr>
-<tr class="row-odd"><td><p>R0: CI lower</p></td>
-<td><p>0.0795467</p></td>
-</tr>
-<tr class="row-even"><td><p>R0: CI upper</p></td>
-<td><p>0.269396</p></td>
-</tr>
-<tr class="row-odd"><td><p>R0: τ² after filling</p></td>
-<td><p>0.0244557</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fail-safe-n-and-test-of-excess-significance">
-<h3>Fail-safe N and test of excess significance<a class="headerlink" href="#fail-safe-n-and-test-of-excess-significance" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Quantity</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>fail-safe N, Rosenthal</p></td>
-<td><p>393</p></td>
-</tr>
-<tr class="row-odd"><td><p>fail-safe N, Orwin</p></td>
-<td><p>37</p></td>
-</tr>
-<tr class="row-even"><td><p>fail-safe N, Rosenberg</p></td>
-<td><p>202</p></td>
-</tr>
-<tr class="row-odd"><td><p>fail-safe N, General</p></td>
-<td><p>112</p></td>
-</tr>
-<tr class="row-even"><td><p>excess significance: observed significant</p></td>
-<td><p>7</p></td>
-</tr>
-<tr class="row-odd"><td><p>excess significance: expected significant</p></td>
-<td><p>7.02442</p></td>
-</tr>
-<tr class="row-even"><td><p>excess significance: observed / expected</p></td>
-<td><p>0.996524</p></td>
-</tr>
-<tr class="row-odd"><td><p>excess significance: chi-square</p></td>
-<td><p>0.000104776</p></td>
-</tr>
-<tr class="row-even"><td><p>excess significance: p-value</p></td>
-<td><p>0.504084</p></td>
-</tr>
-<tr class="row-odd"><td><p>excess significance: limit estimate (effect size at which this test’s p-value is 0.10)</p></td>
-<td><p>0.102834</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="selection-models">
-<h3>Selection models<a class="headerlink" href="#selection-models" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Model and quantity</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>stepfun: adjusted log odds ratio</p></td>
-<td><p>0.194402</p></td>
-</tr>
-<tr class="row-odd"><td><p>stepfun: standard error</p></td>
-<td><p>0.0797835</p></td>
-</tr>
-<tr class="row-even"><td><p>stepfun: τ²</p></td>
-<td><p>0.0166226</p></td>
-</tr>
-<tr class="row-odd"><td><p>stepfun: selection parameter (delta)</p></td>
-<td><p>0.764395</p></td>
-</tr>
-<tr class="row-even"><td><p>stepfun: standard error of delta</p></td>
-<td><p>0.598938</p></td>
-</tr>
-<tr class="row-odd"><td><p>stepfun: likelihood ratio test</p></td>
-<td><p>0.117053</p></td>
-</tr>
-<tr class="row-even"><td><p>stepfun: p-value</p></td>
-<td><p>0.732253</p></td>
-</tr>
-<tr class="row-odd"><td><p>negexp: adjusted log odds ratio</p></td>
-<td><p>0.00488639</p></td>
-</tr>
-<tr class="row-even"><td><p>negexp: standard error</p></td>
-<td><p>0.155763</p></td>
-</tr>
-<tr class="row-odd"><td><p>negexp: τ²</p></td>
-<td><p>0.0262173</p></td>
-</tr>
-<tr class="row-even"><td><p>negexp: selection parameter (delta)</p></td>
-<td><p>2.77678</p></td>
-</tr>
-<tr class="row-odd"><td><p>negexp: standard error of delta</p></td>
-<td><p>1.54162</p></td>
-</tr>
-<tr class="row-even"><td><p>negexp: likelihood ratio test</p></td>
-<td><p>4.1277</p></td>
-</tr>
-<tr class="row-odd"><td><p>negexp: p-value</p></td>
-<td><p>0.0421866</p></td>
-</tr>
-<tr class="row-even"><td><p>halfnorm: adjusted log odds ratio</p></td>
-<td><p>0.101111</p></td>
-</tr>
-<tr class="row-odd"><td><p>halfnorm: standard error</p></td>
-<td><p>0.117468</p></td>
-</tr>
-<tr class="row-even"><td><p>halfnorm: τ²</p></td>
-<td><p>0.032102</p></td>
-</tr>
-<tr class="row-odd"><td><p>halfnorm: selection parameter (delta)</p></td>
-<td><p>2.02868</p></td>
-</tr>
-<tr class="row-even"><td><p>halfnorm: standard error of delta</p></td>
-<td><p>1.41262</p></td>
-</tr>
-<tr class="row-odd"><td><p>halfnorm: likelihood ratio test</p></td>
-<td><p>2.53366</p></td>
-</tr>
-<tr class="row-even"><td><p>halfnorm: p-value</p></td>
-<td><p>0.111441</p></td>
-</tr>
-<tr class="row-odd"><td><p>logistic: adjusted log odds ratio</p></td>
-<td><p>0.0323878</p></td>
-</tr>
-<tr class="row-even"><td><p>logistic: standard error</p></td>
-<td><p>0.15022</p></td>
-</tr>
-<tr class="row-odd"><td><p>logistic: τ²</p></td>
-<td><p>0.0291904</p></td>
-</tr>
-<tr class="row-even"><td><p>logistic: selection parameter (delta)</p></td>
-<td><p>3.19687</p></td>
-</tr>
-<tr class="row-odd"><td><p>logistic: standard error of delta</p></td>
-<td><p>1.54013</p></td>
-</tr>
-<tr class="row-even"><td><p>logistic: likelihood ratio test</p></td>
-<td><p>3.6887</p></td>
-</tr>
-<tr class="row-odd"><td><p>logistic: p-value</p></td>
-<td><p>0.0547823</p></td>
-</tr>
-</tbody>
-</table>
 </section>
 </section>
 <section id="how-to-read-this">
@@ -541,13 +290,9 @@
 <li><a class="reference internal" href="#code-for-the-figures-steps-2-and-6">Code for the figures (Steps 2 and 6)</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#output">Output</a></li>
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#funnel-plots">Funnel plots</a></li>
-<li><a class="reference internal" href="#the-random-effects-model">The random-effects model</a></li>
-<li><a class="reference internal" href="#tests-for-funnel-plot-asymmetry">Tests for funnel plot asymmetry</a></li>
-<li><a class="reference internal" href="#trim-and-fill">Trim and fill</a></li>
-<li><a class="reference internal" href="#fail-safe-n-and-test-of-excess-significance">Fail-safe N and test of excess significance</a></li>
-<li><a class="reference internal" href="#selection-models">Selection models</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-read-this">How to read this</a></li>

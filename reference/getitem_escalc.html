@@ -445,34 +445,28 @@ Examples
 <span class="c1">### note: this behavior is specific to 'escalc' objects; this doesn't work for regular data frames</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, np.asarray(dat[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
 2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
 4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, lambda c: np.asarray(c[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
 2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
 4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html#examples">the examples of the R help page <code>methods.escalc</code></a>.</p></section>
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html#examples">the examples of the R help page <code>methods.escalc</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
 <dt>R reference cases</dt><dd>46</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

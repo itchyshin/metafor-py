@@ -404,10 +404,9 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"matrix"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(weights(res))</code></p><pre class="out">[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
   4.40081421 12.80196696  8.78482418  7.99192034 11.92384093  2.28358084
-  8.06298812]
-[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
+  8.06298812]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(weights(res, type=&quot;matrix&quot;), dtype=float), 4))</code></p><pre class="out">[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
  [0.     3.2747 0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
@@ -432,10 +431,7 @@
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     1.5545 0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
-  0.     0.     5.4887]]
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html#examples">the examples of the R help page <code>weights.rma</code></a>.</p></section>
+  0.     0.     5.4887]]</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html#examples">the examples of the R help page <code>weights.rma</code></a>.</p></section>
 </section>
 
 

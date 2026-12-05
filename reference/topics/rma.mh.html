@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="../index.html">Reference</a> / <a href="../index.html#r-help-topics">R help topics</a></p><section id="rma-mh">
 <h1><code class="docutils literal notranslate"><span class="pre">rma.mh</span></code><a class="headerlink" href="#rma-mh" title="Link to this heading">¶</a></h1>
-<p class="rd-title">Meta-Analysis via the Mantel-Haenszel Method</p><p class="small">R help page <a href="rma.mh.html"><code>rma.mh</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.mh</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_mh.html"><code>rma_mh</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaMh (R class c(&quot;rma.mh&quot;,&quot;rma&quot;)). Attribute names follow R with &#x27;.&#x27; replaced by &#x27;_&#x27; (res[&quot;ci.lb&quot;] also works).</p><h4 class="py-notes-h">Examples</h4><p>Both R examples are translated.</p></div><section id="description">
+<p class="rd-title">Meta-Analysis via the Mantel-Haenszel Method</p><p class="small">R help page <a href="rma.mh.html"><code>rma.mh</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.mh</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_mh.html"><code>rma_mh</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><h4 class="py-notes-h">Value: the Python result</h4><p>An object of class RmaMh (R class c(&quot;rma.mh&quot;,&quot;rma&quot;)). Attribute names follow R with &#x27;.&#x27; replaced by &#x27;_&#x27; (res[&quot;ci.lb&quot;] also works).</p><h4 class="py-notes-h">Examples</h4><p>Both R examples are translated.</p></div><section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>Function to fit equal-effects models to 2x2 table and person-time data via the Mantel-Haenszel method. See below and the introduction to the package for more details on these models.</p></section>
 <section id="usage">
@@ -402,7 +402,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">rma_mh</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="s2">"RR"</span><span class="p">,</span> <span class="n">ai</span><span class="o">=</span><span class="s2">"tpos"</span><span class="p">,</span> <span class="n">bi</span><span class="o">=</span><span class="s2">"tneg"</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="s2">"cpos"</span><span class="p">,</span> <span class="n">di</span><span class="o">=</span><span class="s2">"cneg"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">dat_bcg</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Equal-Effects Model (k = 13)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (40 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mh(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.68%
 H^2 (total variability / sampling variability): 13.66
@@ -421,10 +421,7 @@ estimate   ci.lb   ci.ub
   0.6229  0.5748  0.6750 
 
 Cochran-Mantel-Haenszel Test:    CMH = 135.6889, df = 1,  p-val &lt; 0.0001
-Tarone's Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val &lt; 0.0001
-
-
-Equal-Effects Model (k = 13)
+Tarone&#x27;s Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val &lt; 0.0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mh(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.13%
 H^2 (total variability / sampling variability): 12.71
@@ -440,10 +437,7 @@ estimate      se      zval    pval    ci.lb    ci.ub
 Model Results (RR scale):
 
 estimate   ci.lb   ci.ub 
-  0.6353  0.5881  0.6862
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html#examples">the examples of the R help page <code>rma.mh</code></a>.</p></section>
+  0.6353  0.5881  0.6862 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html#examples">the examples of the R help page <code>rma.mh</code></a>.</p></section>
 </section>
 
 

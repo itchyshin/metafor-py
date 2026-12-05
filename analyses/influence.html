@@ -221,43 +221,33 @@
 </div>
 <p>Each snippet loads the data, fits the model, runs the diagnostics, saves the influence plot and prints the headline numbers, so it can be pasted into a fresh session and run as it is. Both print <code>metafor</code>’s warning that one or more standardised mean differences are unusually large (absolute value above 2) and that standard errors may have been entered in place of standard deviations. The value that triggers it is study 3’s (-2.32), the same study the diagnostics below flag. The warning is a prompt to check that study’s inputs against the original report; nothing in the data set shows that standard errors were used, so the analysis below keeps the value as reported.</p>
 </section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h2>
+<p>What the code above prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>full estimate [-0.5371082586]
+full tau2 0.7908429210483969
+resid raw {'1': np.float64(0.18193861762667923), '2': np.float64(0.1891682358276876), '3': np.float64(-1.7804609015969444), '4': np.float64(-1.3508739943700605), '5': np.float64(0.15314411739708483), '6': np.float64(0.7092569276363772), '7': np.float64(0.8091603324197181), '8': np.float64(0.11251198667252527), '9': np.float64(0.8266644886475412)}
+rstandard z [ 0.2161291686  0.2169851552 -2.0678122117 -1.4599234519  0.1613380827  0.8287150655  0.9307224409  0.1334863663  0.9663187306]
+rstudent z [ 0.2031431735  0.2053917175 -3.2100341708 -1.5640377516  0.1552711302  0.8087747734  0.9200822703  0.1261676653  0.9596687145]
+hat [0.1185110289 0.1113885214 0.1138724    0.100132271  0.0956280161 0.1150969672 0.1119384229 0.1182465083 0.1151858643]
+weights [11.8511028879 11.1388521371 11.3872400007 10.0132271047  9.5628016055 11.5096967184 11.1938422939 11.8246508265 11.5185864252]
+loo estimate [-0.5636384894 -0.5629941003 -0.2817641164 -0.3867549829 -0.5555125728 -0.6300533183 -0.6395089515 -0.5544035592 -0.6449139124]
+loo tau2 [0.9162370862 0.9096931014 0.3096683219 0.6699753542 0.8966233494 0.8338380629 0.8114289298 0.9194719362 0.8027343352]
+cooks [0.0073878345 0.0070333087 0.684363592  0.2372798654 0.0035552847 0.0906750327 0.1100628842 0.003139723  0.1219882986]
+dfbetas [ 0.0802618629  0.0785752168 -1.2564576371 -0.525788636   0.056244334   0.2938152958  0.3278279284  0.0522372908  0.346860558 ]
+infl dffits [ 0.0799435195  0.0785826164 -1.2691378964 -0.5213527926  0.0566924352  0.293594537   0.3278164651  0.0520334534  0.3467842732]
+infl flagged [0. 0. 1. 0. 0. 0. 0. 0. 0.]
+without3 estimate [-0.2817641164]
+without3 se [0.2161706505]
+without3 tau2 0.30966832194360217
+without3 I2 89.37451765293999
+</pre></div>
+</div>
+</section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
 <section id="pooled-result-with-and-without-study-3">
 <h3>Pooled result with and without study 3<a class="headerlink" href="#pooled-result-with-and-without-study-3" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>All nine studies</p></th>
-<th class="head"><p>Python</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Pooled estimate (standardised mean difference)</p></td>
-<td><p>-0.537108</p></td>
-</tr>
-<tr class="row-odd"><td><p>Standard error</p></td>
-<td><p>0.308661</p></td>
-</tr>
-<tr class="row-even"><td><p>p value</p></td>
-<td><p>0.0818378</p></td>
-</tr>
-<tr class="row-odd"><td><p>CI lower</p></td>
-<td><p>-1.14207</p></td>
-</tr>
-<tr class="row-even"><td><p>CI upper</p></td>
-<td><p>0.0678571</p></td>
-</tr>
-<tr class="row-odd"><td><p>τ²</p></td>
-<td><p>0.790843</p></td>
-</tr>
-<tr class="row-even"><td><p>I² (%)</p></td>
-<td><p>95.4949</p></td>
-</tr>
-<tr class="row-odd"><td><p>Q (df = 8)</p></td>
-<td><p>123.729</p></td>
-</tr>
-</tbody>
-</table>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Study 3 left out</p></th>
@@ -317,6 +307,7 @@
 <li><a class="reference internal" href="#">Outliers and influential studies: residuals, leave-one-out, Cook’s distance and DFBETAS</a><ul>
 <li><a class="reference internal" href="#description">Description</a></li>
 <li><a class="reference internal" href="#code">Code</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
 <li><a class="reference internal" href="#results">Results</a><ul>
 <li><a class="reference internal" href="#pooled-result-with-and-without-study-3">Pooled result with and without study 3</a></li>
 <li><a class="reference internal" href="#influence-plot">Influence plot</a></li>

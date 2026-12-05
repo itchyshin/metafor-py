@@ -450,7 +450,7 @@ Gosh
 <span class="c1"># ---- end of the part not run by default ----</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Model fits attempted: 65535
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (12 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">Model fits attempted: 65535
 Model fits succeeded: 65535
 
             mean     min      q1  median      q3     max 
@@ -460,10 +460,7 @@ I2       45.1552  0.0000 24.8066 52.5244 68.6902 87.5350
 H2        2.2396  0.0000  1.3299  2.1063  3.1939  8.0225 
                                                          
 tau       0.0000  0.0000  0.0000  0.0000  0.0000  0.0000 
-estimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/gosh.html#examples">the examples of the R help page <code>gosh</code></a>.</p></section>
+estimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/gosh.html#examples">the examples of the R help page <code>gosh</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
 <div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: the record lists gaps (see the gap line); no tolerance is recorded. Counts not reconciled: 7 of 7 cases are recorded as matching, yet the same record lists a difference from R in 36 of 511 DL subsets. These numbers are not a match count.</p></div>

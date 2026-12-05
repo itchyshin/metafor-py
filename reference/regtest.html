@@ -532,7 +532,7 @@ ranktest, trimfill, funnel</pre></details><h4 class="py-notes-h">Value: the Pyth
 <span class="nb">print</span><span class="p">(</span><span class="n">regtest</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Random-Effects Model (k = 15; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (140 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 15; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.1911 (SE = 0.2106)
 tau (square root of estimated tau^2 value):      0.4371
@@ -548,79 +548,114 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.8745  0.2080  -4.2049  &lt;.0001  -1.2822  -0.4669  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Regression Test for Funnel Plot Asymmetry
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     weighted regression with multiplicative dispersion
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: t = -3.1783, df = 13, p = 0.0073
-Limit Estimate (as sei -&gt; 0):   b = -0.1512 (CI: -0.5130, 0.2106)
-
-
-Regression Test for Funnel Plot Asymmetry
+Limit Estimate (as sei -&gt; 0):   b = -0.1512 (CI: -0.5130, 0.2106)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     mixed-effects meta-regression model
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: z = -2.8062, p = 0.0050
-Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)
-
-
-Regression Test for Funnel Plot Asymmetry
+Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi, model=&quot;lm&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     weighted regression with multiplicative dispersion
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: t = -3.1783, df = 13, p = 0.0073
-Limit Estimate (as sei -&gt; 0):   b = -0.1512 (CI: -0.5130, 0.2106)
-
-
-Regression Test for Funnel Plot Asymmetry
+Limit Estimate (as sei -&gt; 0):   b = -0.1512 (CI: -0.5130, 0.2106)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     mixed-effects meta-regression model
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: z = -2.8062, p = 0.0050
-Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)
-
-[-0.8303483  -1.05605267 -1.27833981 -0.04348511  0.22314355 -2.40751999
+Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.asarray(dat[&quot;yi&quot;], dtype=float))</code></p><pre class="out">[-0.8303483  -1.05605267 -1.27833981 -0.04348511  0.22314355 -2.40751999
  -1.28093385 -1.19170271 -0.69574796 -2.20827441 -2.03815988 -0.85015093
- -0.79323064 -0.29933987 -1.57078846]
+ -0.79323064 -0.29933987 -1.57078846]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi, ni=nitotal, predictor=&quot;ni&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
-Regression Test for Funnel Plot Asymmetry
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/regtest.html#examples">the examples of the R help page <code>regtest</code></a>.</p></section>
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;, predictor=&quot;ni&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: t = 2.8955, df = 13, p = 0.0125</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;, predictor=&quot;ninv&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: inverse of the sample size
+
+Test for Funnel Plot Asymmetry: t = -2.3230, df = 13, p = 0.0370
+Limit Estimate (as ni -&gt; inf):  b = -0.3731 (CI: -0.6872, -0.0591)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, predictor=&quot;ni&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, predictor=&quot;ninv&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: inverse of the sample size
+
+Test for Funnel Plot Asymmetry: z = -1.4313, p = 0.1524
+Limit Estimate (as ni -&gt; inf):  b = -0.5636 (CI: -1.0712, -0.0559)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi, ni=nitotal, predictor=&quot;ni&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, predictor=&quot;ni&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(reg)</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: z = -2.8062, p = 0.0050
+Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: t = -3.1057, df = 12, p = 0.0091</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: z = -2.3198, p = 0.0204</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/regtest.html#examples">the examples of the R help page <code>regtest</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases; for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
-<dt>R reference cases</dt><dd>603</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
-<dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>regtest (publication-bias and diagnostic-test comparison)</dd>
+<dt>R reference cases</dt><dd>101</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>101 of the 101 R cases matched, 0 did not; 6 of the 101 are R errors, which Python also raised with the same text in 6; largest relative gap among passing value cases 6.1e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
+<p class="note">One of the 8 per-function groups that replace the group &quot;publication-bias and diagnostic tests&quot; (592 of 603 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>printed output of regtest</dd>
+<dt>R reference cases</dt><dd>5</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 5 R cases matched, 0 did not; 0 of the 5 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p></section>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>regtest() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>31</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>31 of the 31 R cases matched, 0 did not; 5 of the 31 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 6.1e-11 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (169 of 175 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias_regtest">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.regtest(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/regtest.html"><code>regtest</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/regtest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/regtest.html"><code>regtest</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> regtest() on rma.mh and rma.peto fits: &quot;Argument &#x27;tau2&#x27; must be a scalar.&quot;</p></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/regtest.html"><code>regtest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/regtest.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>regtest</code>.</p>

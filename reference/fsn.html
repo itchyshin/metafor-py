@@ -500,7 +500,7 @@ trimfill, regtest, tes</pre></details><h4 class="py-notes-h">Value: the Python r
 <span class="nb">print</span><span class="p">(</span><span class="n">fsn</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)))</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Equal-Effects Model (k = 13)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (107 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;EE&quot;))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):   92.12%
 H^2 (total variability / sampling variability):  12.69
@@ -514,72 +514,88 @@ estimate      se      zval    pval    ci.lb    ci.ub
  -0.4303  0.0405  -10.6247  &lt;.0001  -0.5097  -0.3509  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Fail-safe N Calculation Using the Rosenthal Approach
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi))</code></p><pre class="out">Fail-safe N Calculation Using the Rosenthal Approach
 
 Observed Significance Level: &lt;.0001
 Target Significance Level:   0.05
 
-Fail-safe N: 598
-
-
-Fail-safe N Calculation Using the Orwin Approach
+Fail-safe N: 598</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, type=&quot;Orwin&quot;, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the Orwin Approach
 
 Average Effect Size: -0.7407
 Target Effect Size:  -0.0513
 
-Fail-safe N: 175
-
-
-Fail-safe N Calculation Using the Orwin Approach
+Fail-safe N: 175</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;Orwin&quot;, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the Orwin Approach
 
 Average Effect Size: -0.4303
 Target Effect Size:  -0.0513
 
-Fail-safe N: 97
-
-
-Fail-safe N Calculation Using the General Approach
+Fail-safe N: 97</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;, target=np.log(0.95), method=&quot;EE&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
 
 Average Effect Size:         -0.4303 (with file drawer: -0.0509)
 Observed Significance Level:  &lt;.0001 (with file drawer:  0.0003)
 Target Effect Size:          -0.0513
 
-Fail-safe N: 97
-
-
-Fail-safe N Calculation Using the Rosenberg Approach
+Fail-safe N: 97</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;Rosenberg&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the Rosenberg Approach
 
 Average Effect Size:         -0.4303
 Observed Significance Level:  &lt;.0001
 Target Significance Level:    0.05
 
-Fail-safe N: 370
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/fsn.html#examples">the examples of the R help page <code>fsn</code></a>.</p></section>
+Fail-safe N: 370</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;, method=&quot;EE&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.4303 (with file drawer: -0.0146)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0503)
+Target Significance Level:    0.05
+
+Fail-safe N: 370</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.2112)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.4214)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0543)
+Target Significance Level:    0.05
+
+Fail-safe N: 26</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.0508)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.3516)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.3109)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 138</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(res))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.2112)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.4214)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0543)
+Target Significance Level:    0.05
+
+Fail-safe N: 26</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(res, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.0508)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.3516)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.3109)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 138</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/fsn.html#examples">the examples of the R help page <code>fsn</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
-<dt>R reference cases</dt><dd>603</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
-<dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>fsn (publication-bias and diagnostic-test comparison)</dd>
+<dt>R reference cases</dt><dd>116</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>116 of the 116 R cases matched, 0 did not; 12 of the 116 are R errors, which Python also raised with the same text in 12 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p></section>
+<p class="note">One of the 8 per-function groups that replace the group &quot;publication-bias and diagnostic tests&quot; (592 of 603 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of fsn</dd>
+<dt>R reference cases</dt><dd>5</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 5 R cases matched, 0 did not; 0 of the 5 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias_fsn">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.fsn(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/fsn.html"><code>fsn</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/fsn.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/fsn.html"><code>fsn</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> fsn(type=&quot;General&quot;) draws random numbers, so it moves the random stream and its result changes in the last digits from call to call</p><p class="note-on-r"><strong>Note on R:</strong> fsn() on rma.mh and rma.peto fits stops in `&amp;&amp;`</p></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/fsn.html"><code>fsn</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/fsn.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>fsn</code>.</p>

@@ -471,7 +471,7 @@
 <span class="n">sav</span><span class="o">.</span><span class="n">emmeans</span><span class="p">(</span><span class="s2">"1"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p><div class="rd-verbatim highlight-text notranslate"><div class="highlight"><pre><span></span>Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (170 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
 tau (square root of estimated tau^2 value):             0.2763
@@ -492,19 +492,10 @@ intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397
 ablat     -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Extracted formula:  ~ ablat 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">sav = emmprep(res, verbose=True)</code></p><pre class="out">Extracted formula:  ~ ablat 
 Value of tau^2:     0.0764 
-Transformation:     log
-
-
-   pred  ci.lb  ci.ub  pi.lb  pi.ub 
- 0.4856 0.3932 0.5997 0.2716 0.8684 
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Transformation:     log</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.mean(np.asarray(bcg[&quot;ablat&quot;], dtype=float)), transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4856 0.3932 0.5997 0.2716 0.8684 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
 tau (square root of estimated tau^2 value):             0.6013
@@ -526,13 +517,87 @@ allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632
 allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=cm, transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4811 0.3307 0.6999 0.1397 1.6569 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[1 / 3, 1 / 3], transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.5286 0.3524 0.7928 0.1520 1.8380 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
+tau^2 (estimated amount of residual heterogeneity):     0.1446 (SE = 0.1124)
+tau (square root of estimated tau^2 value):             0.3803
+I^2 (residual heterogeneity / unaccounted variability): 70.11%
+H^2 (unaccounted variability / sampling variability):   3.35
+R^2 (amount of heterogeneity accounted for):            53.84%
 
-   pred  ci.lb  ci.ub  pi.lb  pi.ub 
-</pre></div>
-</div>
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/emmprep.html#examples">the examples of the R help page <code>emmprep</code></a>.</p></section>
+Test for Residual Heterogeneity:
+QE(df = 9) = 26.2034, p-val = 0.0019
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt            0.2932  0.4050   0.7239  0.4691  -0.5006   1.0870     
+ablat             -0.0273  0.0092  -2.9650  0.0030  -0.0453  -0.0092  ** 
+allocrandom       -0.2675  0.3504  -0.7633  0.4453  -0.9543   0.4193     
+allocsystematic    0.0585  0.3795   0.1540  0.8776  -0.6854   0.8023     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[np.mean(np.asarray(bcg[&quot;ablat&quot;], dtype=float)), 1 / 3, 1 / 3], transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.5020 0.3793 0.6644 0.2264 1.1130 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.column_stack([[10, 30, 50], np.full(3, 1 / 3), np.full(3, 1 / 3)]), transf=np.exp, digits=3))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.9520 0.5926 1.5293 0.3936 2.3026 
+2 0.5517 0.4175 0.7289 0.2490 1.2225 
+3 0.3197 0.2066 0.4948 0.1348 0.7584 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 157; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0282 (SE = 0.0049)
+tau (square root of estimated tau^2 value):             0.1681
+I^2 (residual heterogeneity / unaccounted variability): 79.62%
+H^2 (unaccounted variability / sampling variability):   4.91
+R^2 (amount of heterogeneity accounted for):            1.92%
+
+Test for Residual Heterogeneity:
+QE(df = 154) = 738.4411, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+F(df1 = 2, df2 = 154) = 2.6775, p-val = 0.0719
+
+Model Results:
+
+               estimate      se     tval   df    pval    ci.lb    ci.ub      
+intrcpt          0.2474  0.0196  12.6425  154  &lt;.0001   0.2088   0.2861  *** 
+factor(type)p   -0.1228  0.0608  -2.0210  154  0.0450  -0.2429  -0.0028    * 
+factor(type)s    0.0573  0.0625   0.9176  154  0.3603  -0.0661   0.1807      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">sav = emmprep(res, verbose=True)</code></p><pre class="out">Extracted formula:  ~ factor(type) 
+Degrees of freedom: 154 
+Value of tau^2:     0.0282 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[1 / 3, 1 / 3], transf=transf_ztor, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub   pi.lb  pi.ub 
+ 0.2218 0.1681 0.2743 -0.1106 0.5097 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.array([[0, 0], [1, 0], [0, 1]]), transf=transf_ztor, digits=3))</code></p><pre class="out">    pred  ci.lb  ci.ub   pi.lb  pi.ub 
+1 0.2425 0.2058 0.2785 -0.0866 0.5239 
+2 0.1240 0.0109 0.2339 -0.2225 0.4426 
+3 0.2957 0.1854 0.3986 -0.0473 0.5762 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 157; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.0282  0.1681    157     no   study 
+
+Test for Residual Heterogeneity:
+QE(df = 154) = 738.4411, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+F(df1 = 2, df2 = 154) = 2.9228, p-val = 0.0568
+
+Model Results:
+
+               estimate      se     tval   df    pval    ci.lb    ci.ub      
+intrcpt          0.2474  0.0187  13.2089  154  &lt;.0001   0.2104   0.2844  *** 
+factor(type)p   -0.1228  0.0582  -2.1115  154  0.0363  -0.2377  -0.0079    * 
+factor(type)s    0.0573  0.0598   0.9587  154  0.3392  -0.0608   0.1754      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">sav = emmprep(res, verbose=True, df=154, sigma=0.1681)</code></p><pre class="out">Extracted formula:  ~ factor(type) 
+Degrees of freedom: 154 
+Value of tau^2:     0.0283 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/emmprep.html#examples">the examples of the R help page <code>emmprep</code></a>.</p></section>
 </section>
 
 
