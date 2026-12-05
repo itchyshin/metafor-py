@@ -367,7 +367,16 @@ back as a dict (read from ``data/&lt;name&gt;.json``).</pre></section>
 <p>No R <code>metafor</code> function of this name. This is a Python-side name (container type, constant or helper).</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (rma.glmm and utilities comparison record): 1 line(s), but no row of those reports compares it with R.</p></div></section>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>metadat dat.* objects and their Rd title (codebook: nrow, ncol, names, R classes, levels, NA counts, title)</dd>
+<dt>R reference cases</dt><dd>110</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>110 of the 110 R cases matched, 0 did not; 0 of the 110 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026 at 11:01, after the fixes made at about 10:51 (not blind to them), with R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0 and ape 5.8.1)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Checked against the nearest R behaviour because these names have no R function of their own; the R function, option, dataset or file read that each stands for is named in the group label. No change was made to the comparison after its first run (adapters, R results, tolerances and inputs were fixed before it). Cases held only to &#x27;both sides stop&#x27; (kind T) show only that both sides stop, not that the messages agree. Not covered: 4 R datasets that Python does not bundle, and 37 Python names with no R function at all. Three passes compare empty or NULL results. The counts rest on the comparison&#x27;s own rule; a second check counts 654 matches and 10 not matched when a missing name is counted as a failure. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#ln_metadat_info_fresh">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.dataset_info(...)</code>.</p><div class="same-elsewhere"><ul><li>R <code>metafor</code> has no function of this name: it is a Python-side helper. R <code>metafor</code>: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/index.html">the reference index of the Julia version</a></li></ul></div></section>
