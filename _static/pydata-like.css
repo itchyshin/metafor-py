@@ -468,6 +468,7 @@ ul.search li { border-bottom: 1px solid var(--border-soft); padding: .6rem 0; }
 .badge.tr { background: var(--st-tr-bg); color: var(--st-tr-fg); border-color: var(--st-tr-bd); }
 .badge.nv { background: var(--st-nv-bg); color: var(--st-nv-fg); border-color: var(--st-nv-bd); }
 .badge.na, .badge.partial { background: var(--surface); color: var(--fg); border-color: var(--border); }
+.badge.norc { background: var(--surface); color: var(--fg); border-color: var(--border); border-style: dashed; }
 
 /* ---------------------------------------------------------------- API (function and topic) pages */
 p.rd-title { font-size: 1.125rem; font-weight: 400; color: var(--muted); margin: -.25rem 0 .75rem; }
