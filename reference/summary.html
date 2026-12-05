@@ -486,7 +486,32 @@
 13 0.5821 1.6593 </pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html#examples">the examples of the R help page <code>print.escalc</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 3 line(s); project notes (univariate-model comparison record): 1 line(s); project notes (multivariate-model comparison record): 2 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 4 line(s), but no row of those reports compares it with R.</p></div></section>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;summary.rma called as summary() (fit statistics and stored digits)&quot;, matched: 1 of 13 recorded R cases and the record lists gaps (see the gap line); for the group &quot;summary.matreg called as summary()&quot;, matched: 3 of 3 recorded R cases; for the group &quot;summary.escalc called as summary()&quot;, matched: 4 of 4 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>summary.rma called as summary() (fit statistics and stored digits)</dd>
+<dt>R reference cases</dt><dd>13</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 13 R cases matched, 12 did not; 1 of the 13 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>12 case(s) did not match. gen/summary.rma/hDL, gen/summary.rma/hDLm, gen/summary.rma/fDL, gen/summary.rma/fFE, gen/summary.rma/fNA, gen/summary.rma/k1, gen/summary.rma/k2, gen/summary.rma/zero-var, gen/summary.rma/d2, gen/summary.rma/hRE, gen/summary.rma/mh: the summary of an rma_uni or rma_mh fit does not carry R&#x27;s stored vector of digits (R: nine entries); the fit statistics agree; gen/summary.rma/err-class: the R side calls the method summary.rma on a number (R stops with its class message); Python has only the generic summary(), which stops with another message. A case of the design, counted as not matched</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>summary.matreg called as summary()</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>summary.escalc called as summary()</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 0 of the 4 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_summary_rma">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.summary(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.rma.html"><code>print.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/SummaryRma-class.html"><code>SummaryRma-class</code></a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/print.escalc.html"><code>print.escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>summary.escalc</code>, <code>summary.matreg</code>, <code>summary.rma</code>.</p>
