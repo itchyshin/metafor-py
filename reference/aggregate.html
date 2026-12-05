@@ -521,7 +521,24 @@
        125.        ])}</pre></details><p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html#examples">the examples of the R help page <code>aggregate.escalc</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 9 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 1 line(s), but no row of those reports compares it with R.</p></div></section>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;aggregate() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;aggregate() on escalc objects (struct CS, CAR, CS+CAR, ID, V; weighted; rho variants; edges)&quot;, matched: 28 of 28 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>aggregate() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 2 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/aggregate/df, base/aggregate/list: the generic given a plain data frame or list: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>aggregate() on escalc objects (struct CS, CAR, CS+CAR, ID, V; weighted; rho variants; edges)</dd>
+<dt>R reference cases</dt><dd>28</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>28 of the 28 R cases matched, 0 did not; 8 of the 28 are R errors, which Python also raised with the same text in 8 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_aggregate_generic_base_fresh">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.aggregate(...)</code>.</p><div class="same-elsewhere"><ul><li>R <code>metafor</code> help page: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html"><code>aggregate.escalc</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/index.html">the reference index of the Julia version</a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/aggregate.escalc.html"><code>aggregate.escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>aggregate.escalc</code>.</p>

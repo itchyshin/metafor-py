@@ -416,7 +416,80 @@ plot_profile / plot_permutest / plot_vif / plot_selmodel.</pre></details><h4 cla
 <p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html#examples">the examples of the R help page <code>plot.rma</code></a>.</p></section>
 <section id="compared-with-r">
 <h2>Compared with R<a class="headerlink" href="#compared-with-r" title="Link to this heading">¶</a></h2>
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 2 line(s); project notes (univariate-model comparison record): 2 line(s); project notes (plot comparison record): 13 line(s); project notes (diagnostics comparison record): 1 line(s); project notes (rma.glmm and utilities comparison record): 1 line(s); test record of the newly translated groups (R-reference tests run for this site build): 1 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 5 line(s), but no row of those reports compares it with R.</p></div></section>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;plot() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;plot() on rma.uni fits (dispatch to plot.rma.uni; outcome)&quot;, matched: 3 of 3 recorded R cases; for the group &quot;plot() on an rma.mh fit (dispatch to plot.rma.mh; outcome)&quot;, matched: 1 of 1 recorded R cases; for the group &quot;plot() on an rma.peto fit (dispatch to plot.rma.peto; outcome)&quot;, matched: 1 of 1 recorded R cases; for the group &quot;plot() on selmodel fits (dispatch to plot.rma.uni.selmodel; returned curve)&quot;, matched: 5 of 5 recorded R cases; for the group &quot;plot() on permutest results (dispatch; outcome)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;plot() on vif results (dispatch; outcome and error)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;plot() on an rma.mv fit (dispatch to the stub; error text)&quot;, matched: 1 of 1 recorded R cases; for the group &quot;plot() on an rma.glmm fit (dispatch to the stub; error text)&quot;, matched: 1 of 1 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 1 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/plot/df, base/plot/list: the generic given a plain data frame or list: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on rma.uni fits (dispatch to plot.rma.uni; outcome)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on an rma.mh fit (dispatch to plot.rma.mh; outcome)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on an rma.peto fit (dispatch to plot.rma.peto; outcome)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on selmodel fits (dispatch to plot.rma.uni.selmodel; returned curve)</dd>
+<dt>R reference cases</dt><dd>5</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 5 R cases matched, 0 did not; 1 of the 5 are R errors, which Python also raised with the same text in 1; largest relative gap among passing value cases 5.8e-08 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on permutest results (dispatch; outcome)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on vif results (dispatch; outcome and error)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 1 of the 2 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on an rma.mv fit (dispatch to the stub; error text)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 1 of the 1 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>plot() on an rma.glmm fit (dispatch to the stub; error text)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 1 of the 1 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_plot_generic_base_fresh">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
 <p class="small">On this site: <code>import metafor</code>, then call <code>metafor.plot(...)</code>.</p><div class="same-elsewhere"><ul><li>R <code>metafor</code> help page: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html"><code>plot.rma</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="https://itchyshin.github.io/Metafor.jl/reference/index.html">the reference index of the Julia version</a></li></ul></div><details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/plot.rma.html"><code>plot.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>plot.cumul.rma</code>, <code>plot.gosh.rma</code>, <code>plot.infl.rma.uni</code>, <code>plot.permutest.rma.uni</code>, <code>plot.profile.rma</code>, <code>plot.rma.glmm</code>, <code>plot.rma.mh</code>, <code>plot.rma.mv</code>, <code>plot.rma.peto</code>, <code>plot.rma.uni</code>, <code>plot.rma.uni.selmodel</code>, <code>plot.vif.rma</code>.</p>
