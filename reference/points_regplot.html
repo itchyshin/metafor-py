@@ -354,7 +354,7 @@
   <main id="main" class="content">
   <p class="crumb"><a href="index.html">Reference</a> / Function</p><section id="points-regplot">
 <h1><code class="docutils literal notranslate"><span class="pre">points_regplot</span></code><a class="headerlink" href="#points-regplot" title="Link to this heading">¶</a></h1>
-<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.points_regplot(x, trace=None, **ddd)</span></pre><p class="src-link">Defined in <code>tr_missing_plot_methods.py</code>, lines 752 to 801.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/regplot.html"><code>regplot</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Add the points of a :func:`regplot` result to a plot (R: ``points.regplot()``).
+<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.points_regplot(x, trace=None, **ddd)</span></pre><p class="src-link">Defined in <code>tr_missing_plot_methods.py</code>, lines 755 to 804.</p></div><p class="small r-line">R version of this function: <a href="https://wviechtb.github.io/metafor/reference/regplot.html"><code>regplot</code></a> on the R <code>metafor</code> site.</p><div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">Add the points of a :func:`regplot` result to a plot (R: ``points.regplot()``).
 
 The points are redrawn in R&#x27;s order (largest first), with their symbols, sizes and colours, and the labels of
 the studies marked by ``label`` are placed above or below the points as in the original plot.
@@ -726,7 +726,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. </p>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_points_regplot_fresh">this group on the Verification page</a>.</p></section>
 <section id="same-function-elsewhere">
 <h2>Same function elsewhere<a class="headerlink" href="#same-function-elsewhere" title="Link to this heading">¶</a></h2>
