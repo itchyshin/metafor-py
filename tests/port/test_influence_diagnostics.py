@@ -197,6 +197,8 @@ _RN = {"ci_lb": "ci.lb", "ci_ub": "ci.ub", "cook_d": "cook.d", "cov_r": "cov.r",
 
 
 def norm(v):
+    if isinstance(v, pilot.NamedVec):   # dict subclass; compared by position, as R's oracle stores unname()d values
+        v = v.to_numpy()
     if isinstance(v, mod.ListRma) or isinstance(v, pilot.ListRma):
         v = v.to_dict()
     if isinstance(v, dict):

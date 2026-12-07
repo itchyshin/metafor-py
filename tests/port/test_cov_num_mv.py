@@ -10,6 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numcommon as N  # noqa: E402
 
 CASES, ENV, CODE = N.load("mv")
+# cooks_distance() returns a NamedVec (a dict subclass), where .values is the dict method
+for _k in ("mv.cooks", "mv.cooks.cluster"):
+    CODE[_k] = CODE[_k].replace(".values, float)", ".to_numpy(), float)")
 KNOWN = {      # case name -> reason (the port differs from R; reported, not fixed)
     "pm.D.gamma.err": "predict(<model without gamma2>, gamma2.levels = 1): R warns that 'tau2.levels' and 'gamma2.levels' are ignored, the port stays silent",
 }

@@ -141,8 +141,6 @@ RUN = {
 
 # differences from R found by this oracle (reported, not fixed: src is not touched here); strict xfail
 KNOWN_BUG = {
-    "unknown": "forest.default(zzz=1): R ignores an unknown argument (it falls into ...), the port raises TypeError",
-    "c.unknown": "forest.cumul.rma(zzz=1): R ignores an unknown argument, the port raises TypeError",
     "na.fail": "forest.default(na_action='na.fail') is not accepted by the port (TypeError); R takes na.action",
 }
 

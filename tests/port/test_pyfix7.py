@@ -3,10 +3,10 @@
 oracle_pyfix7/make_pyfix7.R.
 
 1. The "Extra argument" message of rma() writes the name in quotes, as R does: "Extra argument ('kn') disregarded."
-2. rma_mh(), rma_peto() and rma_glmm() take ``na_action`` at fit time (R: ``options(na.action)``), keep it, and
-   the diagnostics computed from the fit use it by default.  A value given in the call of a diagnostic still
-   wins, a fit made without ``na_action`` behaves as before ("na.omit"), and "na.fail" stops a fit with missing
-   studies with R's message.
+2. rma_mh(), rma_peto() and rma_glmm() fitted under ``options(na.action)``.  R's diagnostics read the option when
+   they are called, so the oracle values (option set for both) are checked with it in force at the call.  A value
+   given in the call of a diagnostic still wins, with the option never set the result is that of "na.omit", and
+   "na.fail" stops a fit with missing studies with R's message.
 3. Found while writing 2: leave1out(), cumul() and rstudent() of a rma_mh() fit with measure IRR or IRD gave NaN
    for every study (the refit asked for 2x2 cells).  The IRR case of 2 pins R's values.
    leave1out() and cumul() of a rma_mh() / rma_peto() fit made with ``subset`` stopped with an IndexError (the
@@ -15,6 +15,7 @@ oracle_pyfix7/make_pyfix7.R.
 Tolerances: closed-form results (rma_mh, rma_peto) rtol 1e-9; rma_glmm (iterative) rtol 1e-5.
 Runs under pytest.
 """
+import contextlib
 import json
 import os
 import sys
@@ -53,6 +54,16 @@ class _FitOptions:
 
 
 mf = _FitOptions()
+
+
+@contextlib.contextmanager
+def _option(na):
+    """options(na.action=na) around a method call: R reads the option when the method is called, not at the fit."""
+    old = _mf.set_na_action(na)
+    try:
+        yield
+    finally:
+        _mf.set_na_action(old)
 
 with open(os.path.join(HERE, "oracle_pyfix7", "pyfix7.json")) as fh:
     O = json.load(fh)
@@ -107,7 +118,7 @@ def test_extra_argument_texts_of_r():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# 2. na_action of the fit is the default of the diagnostics (rma_mh, rma_peto, rma_glmm)
+# 2. options(na.action) in force when the diagnostics are called (rma_mh, rma_peto, rma_glmm)
 # ---------------------------------------------------------------------------------------------------------------
 FITS = {
     "mh_or": lambda **kw: mf.rma_mh(ai="a", bi="b", ci="c", di="d", data=TAB, **kw),
@@ -173,7 +184,9 @@ def test_oracle_shape():
 @pytest.mark.parametrize("na", NAS)
 @pytest.mark.parametrize("fit,quant", CASES)
 def test_fit_time_na_action_is_the_default(fit, quant, na):
-    _check(fit, quant, O["same"][fit][na], {}, _fit(fit, na))
+    r = _fit(fit, na)
+    with _option(na):
+        _check(fit, quant, O["same"][fit][na], {}, r)
 
 
 @pytest.mark.parametrize("fit,quant", CASES)
@@ -271,5 +284,7 @@ def test_update_keeps_na_action(fit):
     finally:
         _mf.set_na_action(old)
     assert r.na_action == "na.exclude" and r.level != _fit(fit, "na.exclude").level
-    np.testing.assert_allclose(_vals(_quiet(mf.residuals, r)), _arr(O["same"][fit]["na.exclude"]["resid"]),
+    with _option("na.exclude"):                        # residuals() reads the option again, at its own call
+        res = _quiet(mf.residuals, r)
+    np.testing.assert_allclose(_vals(res), _arr(O["same"][fit]["na.exclude"]["resid"]),
                                rtol=1e-5 if fit == "glmm" else 1e-9, equal_nan=True)

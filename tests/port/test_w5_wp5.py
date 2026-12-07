@@ -111,7 +111,7 @@ def test_numeric_cluster_labels_are_r_labels():
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         m = mf.rma_mv("yi", "vi", random="~1 | cl/id", data=d)
-        cd = mf.cooks_distance_mv(m, cluster=d["cl"], reestimate=False).to_dict()
+        cd = mf.cooks_distance_mv(m, cluster=d["cl"], reestimate=False)
         db = mf.dfbetas_mv(m, cluster=d["cl"], reestimate=False).to_dict()
-    assert [str(s) for s in cd["names"]] == ["1", "2", "3"]
+    assert [str(s) for s in cd.names] == ["1", "2", "3"]
     assert [str(s) for s in db["rownames"]] == ["1", "2", "3"]

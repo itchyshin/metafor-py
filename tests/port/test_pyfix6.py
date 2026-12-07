@@ -7,9 +7,9 @@ oracle_pyfix6/make_pyfix6.R.
    ``ll0check=False`` or a fixed tau^2 R fits ML / REML / DLIT as well.
 2. ``verbose=2`` with a subset: R prints "Subsetting ..." before and after the study label message (twice), so
    the two messages of rma() are R's and their order is pinned here.
-3. ``na_action`` given to the fitting function is the default of the diagnostics computed from the fit, as R's
-   ``options(na.action)`` holds for both.  A value given in the call of a diagnostic still wins, and a fit made
-   without ``na_action`` behaves as before ("na.omit").
+3. R's diagnostics read ``options(na.action)`` when they are called, so the oracle values (option set for the fit
+   and the diagnostics) are checked with the option in force at the call.  A value given in the call of a diagnostic
+   still wins, and with the option never set the result is that of "na.omit".
 4. ``control`` names: an exact name wins over an abbreviation of the same name whatever the order (R's pmatch()).
 5. update() matches abbreviated argument names as R does when it evaluates the new call (``lev=90`` sets ``level``
    unless the stored call has ``level``; an ambiguous name stops).  When several names of one call are ambiguous,
@@ -59,6 +59,16 @@ class _FitOptions:
 
 
 mf = _FitOptions()
+
+
+@contextlib.contextmanager
+def _option(na):
+    """options(na.action=na) around a method call: R reads the option when the method is called, not at the fit."""
+    old = _mf.set_na_action(na)
+    try:
+        yield
+    finally:
+        _mf.set_na_action(old)
 from metafor._control import match_control  # noqa: E402
 
 with open(os.path.join(HERE, "oracle_pyfix6", "pyfix6.json")) as fh:
@@ -137,7 +147,7 @@ def test_verbose_stage_messages(name):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# 3. na_action of the fit is the default of the diagnostics
+# 3. options(na.action) in force when the diagnostics are called
 # ---------------------------------------------------------------------------------------------------------------
 def _fits(na):
     kw = {} if na is None else dict(na_action=na)
@@ -196,7 +206,7 @@ def test_na_oracle_shape():
 @pytest.mark.parametrize("name", QUANT)
 def test_fit_time_na_action_is_the_default(name, na):
     r, rm = _fits(na)
-    with warnings.catch_warnings():
+    with warnings.catch_warnings(), _option(na):
         warnings.simplefilter("ignore")
         _check(name, _quantities(r, rm, {})[name](), na)
 
@@ -239,11 +249,15 @@ def test_other_extractors_follow_the_fit():
     # not in the oracle: same rule, lengths only
     om, _ = _fits(None)
     ex, _ = _fits("na.exclude")
-    assert len(mf.ranef(om)["pred"]) == 12 and len(mf.ranef(ex)["pred"]) == 13
-    assert np.asarray(mf.model_matrix(om)).shape[0] == 12 and np.asarray(mf.model_matrix(ex)).shape[0] == 13
-    assert len(mf.residuals(ex, type="rstandard")) == 13 and len(mf.residuals(om, type="rstandard")) == 12
-    assert len(mf.residuals(ex, type="rstudent")) == 13 and len(mf.residuals(ex, type="cholesky")) == 13
-    assert len(mf.residuals(ex, type="rstandard", na_action="na.omit")) == 12
+    assert len(mf.ranef(om)["pred"]) == 12
+    assert np.asarray(mf.model_matrix(om)).shape[0] == 12
+    assert len(mf.residuals(om, type="rstandard")) == 12
+    with _option("na.exclude"):
+        assert len(mf.ranef(ex)["pred"]) == 13
+        assert np.asarray(mf.model_matrix(ex)).shape[0] == 13
+        assert len(mf.residuals(ex, type="rstandard")) == 13
+        assert len(mf.residuals(ex, type="rstudent")) == 13 and len(mf.residuals(ex, type="cholesky")) == 13
+        assert len(mf.residuals(ex, type="rstandard", na_action="na.omit")) == 12
 
 
 def _mv(na):
@@ -271,7 +285,7 @@ def test_rma_mv_diagnostics(name, mode):
     kw = dict(na_action="na.exclude") if mode == "call" else {}
     na = "na.omit" if mode == "default" else "na.exclude"
     ref = _arr(O["mv"][na][name])
-    with warnings.catch_warnings():
+    with warnings.catch_warnings(), _option("na.exclude" if mode == "fit" else "na.omit"):
         warnings.simplefilter("ignore")
         got = MV[name](r, kw)
     assert got.shape == ref.shape == ((12,) if mode == "default" else (13,))

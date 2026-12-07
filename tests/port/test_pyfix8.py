@@ -10,7 +10,7 @@ oracle_pyfix8/make_pyfix8.R.
 3. cumul(order=) of a rma_mh() fit with measure RD or IRD whose first study has no events: R gives estimate 0 and
    standard error 0 for the first step.  rma_mh(measure="RD") on that single study stopped with "float division
    by zero"; R fits it (0, 0).
-4. predict() uses ``na_action`` (of the fit, or of the call) for rma(), rma_mh(), rma_peto() and rma_glmm():
+4. predict() uses ``options(na.action)`` as it is at the call, or ``na_action`` of the call, for rma(), rma_mh(), rma_peto() and rma_glmm():
    k.f rows under "na.exclude" / "na.pass" for a model with a moderator, an error under "na.fail" when studies are
    missing.
 5. Texts of cumul() and residuals(type="rstudent") for a rma_glmm() fit are those of R.
@@ -19,6 +19,7 @@ oracle_pyfix8/make_pyfix8.R.
 
 Tolerances: closed-form results rtol 1e-9; rma_glmm (iterative) rtol 1e-5.  Runs under pytest.
 """
+import contextlib
 import json
 import os
 import sys
@@ -57,6 +58,16 @@ class _FitOptions:
 
 
 mf = _FitOptions()
+
+
+@contextlib.contextmanager
+def _option(na):
+    """options(na.action=na) around a method call: R reads the option when the method is called, not at the fit."""
+    old = _mf.set_na_action(na)
+    try:
+        yield
+    finally:
+        _mf.set_na_action(old)
 
 with open(os.path.join(HERE, "oracle_pyfix8", "pyfix8.json")) as fh:
     O = json.load(fh)
@@ -161,7 +172,10 @@ def test_oracle_shape():
 @pytest.mark.parametrize("na", NAS)
 @pytest.mark.parametrize("fit,quant", CASES)
 def test_fit_time_na_action(fit, quant, na):
-    _same(_quiet(MHQ[quant], _fit(fit, na), {}), O["same"][fit][na][quant], 1e-9, (fit, quant, na))
+    r = _fit(fit, na)
+    with _option(na):
+        got = _quiet(MHQ[quant], r, {})
+    _same(got, O["same"][fit][na][quant], 1e-9, (fit, quant, na))
 
 
 @pytest.mark.parametrize("fit,quant", CASES)
@@ -327,7 +341,9 @@ def test_predict_oracle_shape():
 @pytest.mark.parametrize("na", NAS)
 @pytest.mark.parametrize("case", PCASES)
 def test_predict_fit_time_na_action(case, na):
-    _pcheck(case, O["psame"][na][case], _fit(case.split(":")[0], na, PFITS), {})
+    r = _fit(case.split(":")[0], na, PFITS)
+    with _option(na):
+        _pcheck(case, O["psame"][na][case], r, {})
 
 
 @pytest.mark.parametrize("case", PCASES)
@@ -607,7 +623,8 @@ def test_funnel_takes_cex():
         res = _quiet(mf.funnel, ru, label=True, **kw)
         recs = [r for r in res["trace"].records if r["fn"] in ("points", "text")]
         assert len(recs) == 14 and all(r["args"].get("cex") == kw.get("cex") for r in recs), kw
-    with pytest.raises(TypeError):
+    # R runs and warns for an unknown argument ('...'): "no_such_argument" is not a graphical parameter
+    with pytest.warns(UserWarning, match="no_such_argument"):
         mf.funnel(ru, no_such_argument=1)
 
 

@@ -2,7 +2,7 @@
 """Findings of the check of the eighth fix round, each pinned by fresh R output (metafor 5.3-4); oracle file
 oracle_pyfix9/pyfix9.json, made by oracle_pyfix9/make_pyfix9.R.
 
-1. predict() uses ``na_action`` (of the fit, or of the call) for location-scale fits (rma() with ``scale``) and
+1. predict() uses ``options(na.action)`` as it is at the call, or ``na_action`` of the call, for location-scale fits (rma() with ``scale``) and
    for rma_mv() fits: k.f rows with NA under "na.exclude" / "na.pass", an error under "na.fail" when studies are
    missing.  With ``newscale`` under "na.exclude" R recycles the values to k.f (and stops with ``vcov=True``);
    the same here.
@@ -14,6 +14,7 @@ oracle_pyfix9/pyfix9.json, made by oracle_pyfix9/make_pyfix9.R.
 
 Tolerances: rma_mv 1e-6, location-scale fits 1e-5 (both iterative), poly() fits 1e-7.  Runs under pytest.
 """
+import contextlib
 import json
 import os
 import sys
@@ -52,6 +53,16 @@ class _FitOptions:
 
 
 mf = _FitOptions()
+
+
+@contextlib.contextmanager
+def _option(na):
+    """options(na.action=na) around a method call: R reads the option when the method is called, not at the fit."""
+    old = _mf.set_na_action(na)
+    try:
+        yield
+    finally:
+        _mf.set_na_action(old)
 
 with open(os.path.join(HERE, "oracle_pyfix9", "pyfix9.json")) as fh:
     O = json.load(fh)
@@ -182,7 +193,9 @@ def test_predict_oracle_shape():
 @pytest.mark.parametrize("na", NAS)
 @pytest.mark.parametrize("case", PCASES)
 def test_predict_fit_time_na_action(case, na):
-    _pcheck(case, O["psame"][na][case], _fit(case.split(":")[0], na), {})
+    r = _fit(case.split(":")[0], na)
+    with _option(na):
+        _pcheck(case, O["psame"][na][case], r, {})
 
 
 @pytest.mark.parametrize("case", PCASES)

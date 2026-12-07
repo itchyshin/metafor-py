@@ -299,7 +299,7 @@ def test_cooks_dfbetas():
 
     def named(v, exp, what):
         assert [str(n) for n in v.names] == list(exp["names"]), (what, v.names, exp["names"])
-        chk(v.values, exp["values"], what, " G" in what)
+        chk(v.to_numpy(), exp["values"], what, " G" in what)
 
     named(T.cooks_distance_mv(f1), C["fit1"], "cooks")
     named(T.cooks_distance_mv(f1, cluster=D1["study"]), C["fit1_cluster"], "cooks cl")
