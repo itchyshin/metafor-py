@@ -18,6 +18,7 @@ Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -54,7 +55,7 @@ def _nanwarn(out, *inputs):
         if a.shape == out.shape:
             ok &= ~np.isnan(a)
     if np.any(np.isnan(out) & ok):
-        warnings.warn("NaNs produced", stacklevel=3)
+        warnings.warn("NaNs produced", MetaforWarning, stacklevel=3)
 
 
 def _rec(a, n):
@@ -826,7 +827,7 @@ def transf_iarcsin(xi):
     """
     xi = np.asarray(xi, dtype=float)
     if np.any(np.isinf(xi)):
-        warnings.warn("NaNs produced", stacklevel=2)
+        warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
     with np.errstate(all="ignore"):
         zi = np.sin(xi) ** 2
     zi = np.where(xi < 0, 0.0, zi)
@@ -1992,7 +1993,7 @@ def transf_clestod(xi):
     """
     xi = np.asarray(xi, dtype=float)
     if np.any(~np.isnan(xi) & ((xi < 0) | (xi > 1))):
-        warnings.warn("NaNs produced", stacklevel=2)
+        warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
     with np.errstate(all="ignore"):
         out = qnorm(xi) * math.sqrt(2)
     return _ret(out, xi)
@@ -2468,7 +2469,7 @@ def transf_rpbtod(xi, n1i=None, n2i=None):
     with np.errstate(all="ignore"):
         out = np.sqrt(hi) * xi / np.sqrt(1 - xi ** 2)
         if np.any(1 - xi ** 2 < 0):
-            warnings.warn("NaNs produced", stacklevel=2)
+            warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
     return _ret(out, xi)
 
 

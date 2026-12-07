@@ -94,11 +94,8 @@ RUN = {
 
 # Differences from R found by this oracle (reported, not fixed: src is not touched here); strict xfail, so a fix turns it red.
 KNOWN_BUG = {
-    "cum.tau": "plot_cumul(yaxis='tau', cols=...): a colour in the ramp differs from R by 1 in one hex digit (rounding)",
-    "inf.err.style": "plot_infl(slab_style=7): R accepts it, the port raises 'Unknown slab.style'",
     "lab.pi.legend": "labbe(pi=True, ci=True, legend=True): R's legend has 5 entries, the port's 4",
     "qq.label.out": "qqnorm(mods fit, label='out', pos=2): the plotted residuals differ from R's by up to 0.04 (cause not found)",
-    "rad.err.pch": "radial(pch of length 3): R recycles/accepts it, the port raises IndexError",
     "rad.level": "radial(level=99, digits=2, arc_res=50): the arc has 12 points in the port, 13 in R",
     "rad.pch.vec": "radial(lcol=...): the port has no lcol argument",
 }

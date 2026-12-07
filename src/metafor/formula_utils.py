@@ -71,7 +71,7 @@ def _numeric(v, k, label):
 def _eval_expr(expr, data, k):
     """Evaluate an arithmetic R expression (inside I(), poly(), log() ...) over the data columns."""
     py = expr.replace("^", "**")
-    names = set(re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", py)) - set(_FUN) - {"pi", "e", "I"}
+    names = set(re.findall(r"(?<![A-Za-z0-9_.])[A-Za-z_.][A-Za-z0-9_.]*", py)) - set(_FUN) - {"pi", "e", "I"}
     env = dict(_FUN)
     env["I"] = lambda v: v
     env["pi"] = math.pi

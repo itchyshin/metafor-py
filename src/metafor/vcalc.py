@@ -9,6 +9,7 @@ Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -298,7 +299,7 @@ def vcalc(vi, cluster, subgroup=None, obs=None, type=None, time1=None, time2=Non
     extra = [kk for kk in ddd if kk not in ("nearPD", "retdat")]
     if extra:
         warnings.warn("Extra argument%s (%s) disregarded." % (
-            "s" if len(extra) > 1 else "", ", ".join("'%s'" % kk for kk in extra)))
+            "s" if len(extra) > 1 else "", ", ".join("'%s'" % kk for kk in extra)), MetaforWarning)
     if ddd.get("nearPD") is True:
         nearpd = True
     if vi is None:
@@ -514,7 +515,7 @@ def vcalc(vi, cluster, subgroup=None, obs=None, type=None, time1=None, time2=Non
         if any(not_miss):
             args = ["type", "obs", "grp1", "grp2", "time1", "time2", "w1", "w2", "rho", "phi"]
             warnings.warn("Argument%s '%s' ignored for when 'rvars' is specified." % (
-                "s" if sum(not_miss) > 1 else "", ",".join(a for a, m in zip(args, not_miss) if m)))
+                "s" if sum(not_miss) > 1 else "", ",".join(a for a, m in zip(args, not_miss) if m)), MetaforWarning)
         names = list(data.keys())
         if isinstance(rvars, str) and ":" in rvars:
             a, b = [t.strip() for t in rvars.split(":")]
@@ -539,7 +540,7 @@ def vcalc(vi, cluster, subgroup=None, obs=None, type=None, time1=None, time2=Non
             x = rmat[cl_str == c][:, :int(np.sum(cl_str == c))]
             kc = x.shape[0]
             if np.isnan(x[np.tril_indices(kc)]).any():
-                warnings.warn("There are missing values in 'rvals' for cluster %s." % c)
+                warnings.warn("There are missing values in 'rvals' for cluster %s." % c, MetaforWarning)
             x = x.copy()
             iu = np.triu_indices(kc, 1)
             x[iu] = x.T[iu]
@@ -548,7 +549,7 @@ def vcalc(vi, cluster, subgroup=None, obs=None, type=None, time1=None, time2=Non
         order = np.concatenate([np.where(cl_str == c)[0] for c in ucluster])
         if not np.array_equal(order, np.arange(k)):
             warnings.warn("Rows of the clusters are not contiguous: as in R's vcalc(), the block-diagonal "
-                          "matrix is built in order of unique(cluster), which does not match the row order.")
+                          "matrix is built in order of unique(cluster), which does not match the row order.", MetaforWarning)
         R = _bldiag(blocks)
         blocks = {}
         for c in ucluster:
@@ -563,13 +564,13 @@ def vcalc(vi, cluster, subgroup=None, obs=None, type=None, time1=None, time2=Non
                     try:
                         Ri = _nearpd_corr(Ri)
                     except Exception:  # noqa: BLE001
-                        warnings.warn("Using nearPD() failed in cluster %s." % c)
+                        warnings.warn("Using nearPD() failed in cluster %s." % c, MetaforWarning)
                     else:
                         if not np.isnan(Ri).any() and np.any(np.linalg.eigvalsh((Ri + Ri.T) / 2) <= np.finfo(float).eps):
-                            warnings.warn("The var-cov matrix still appears to be not positive definite in cluster %s even after nearPD()." % c)
+                            warnings.warn("The var-cov matrix still appears to be not positive definite in cluster %s even after nearPD()." % c, MetaforWarning)
                         blocks[c] = (sel, Ri)
                 else:
-                    warnings.warn("The var-cov matrix appears to be not positive definite in cluster %s." % c)
+                    warnings.warn("The var-cov matrix appears to be not positive definite in cluster %s." % c, MetaforWarning)
 
     S = np.sqrt(vi)
     if R is None and sparse:

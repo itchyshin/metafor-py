@@ -340,32 +340,89 @@ Gosh.print = _print_method
 
 
 # ---------------------------------------------------------------------------
-# fitstats (R: a one-column data frame of logLik, deviance, AIC, BIC, AICc)
+# fitstats (R: a 5 x 1 numeric matrix of logLik, deviance, AIC, BIC, AICc for one model, a data frame for several)
 # ---------------------------------------------------------------------------
 
-class FitstatsTable(dict):
-    """R: the data frame fitstats() returns, ``{column: {statistic: value}}``; prints as R does."""
+def _fitstats_lines(rows, cols, columns):
+    from .tr_print_permutest_gosh_profile_selmodel import format_real   # R: formatReal (fixed or scientific)
+    cells = [format_real([float(v) for v in cv]) for cv in columns]
+    rw = max(len(r) for r in rows)
+    widths = [max([len(c)] + [len(v) for v in cv]) for c, cv in zip(cols, cells)]
+    lines = [" " * rw + "".join(" " + c.rjust(w) for c, w in zip(cols, widths))]
+    for i, r in enumerate(rows):
+        lines.append(r.ljust(rw) + "".join(" " + cv[i].rjust(w) for cv, w in zip(cells, widths)))
+    return "\n".join(lines) + "\n"
+
+
+class FitstatsMatrix(np.ndarray):
+    """R: the numeric matrix fitstats() returns for one model: 5 rows (logLik, deviance, AIC, BIC, AICc) and 1 column
+    ("REML" or "ML"), with R's dimnames in ``dimnames``; prints as R does.
+
+    Besides the usual array indexing (``fs[2, 0]``), names select as in R (``fs["AIC", "REML"]``), and a column name
+    alone gives that column as a named vector (``fs["REML"]["AIC"]``; also ``keys()``, ``values()``, ``items()``)."""
+    dimnames = None
+
+    def __new__(cls, columns, rownames, colnames):
+        out = np.array([list(c) for c in columns], dtype=float).T.view(cls)
+        out.dimnames = [list(rownames), list(colnames)]
+        return out
+
+    def __array_finalize__(self, obj):
+        self.dimnames = getattr(obj, "dimnames", None)
+
+    @property
+    def rownames(self):
+        return self.dimnames[0]
+
+    @property
+    def colnames(self):
+        return self.dimnames[1]
+
+    def _column(self, name):
+        from .uni_methods import NamedVec
+        return NamedVec(zip(self.dimnames[0], np.asarray(self)[:, self.dimnames[1].index(name)]))
+
+    def __getitem__(self, key):
+        a = np.asarray(self)
+        if isinstance(key, str):
+            if key in self.dimnames[1]:
+                return self._column(key)
+            raise KeyError(key)
+        if isinstance(key, tuple) and len(key) == 2 and any(isinstance(z, str) for z in key):
+            i, j = (nm.index(z) if isinstance(z, str) else z for z, nm in zip(key, self.dimnames))
+            return a[i, j]
+        return a[key]
+
+    def keys(self):
+        return list(self.dimnames[1])
+
+    def values(self):
+        return [self._column(c) for c in self.dimnames[1]]
+
+    def items(self):
+        return [(c, self._column(c)) for c in self.dimnames[1]]
 
     def format(self):
-        from ._rformat import atomic_strings
-        cols = list(self)
-        rows = list(self[cols[0]]) if cols else []
-        cells = []
-        for c in cols:
-            vals, _ = atomic_strings([float(self[c][r]) for r in rows])
-            cells.append(vals)
-        rw = max(len(r) for r in rows)
-        widths = [max([len(c)] + [len(v) for v in cv]) for c, cv in zip(cols, cells)]
-        lines = [" " * rw + "".join(" " + c.rjust(w) for c, w in zip(cols, widths))]
-        for i, r in enumerate(rows):
-            lines.append(r.ljust(rw) + "".join(" " + cv[i].rjust(w) for cv, w in zip(cells, widths)))
-        return "\n".join(lines) + "\n"
+        return _fitstats_lines(self.dimnames[0], self.dimnames[1], np.asarray(self).T)
 
     __str__ = _str
     __repr__ = _str
     print = _print_method
 
 
-__all__ = ["render_robust_uni", "FitstatsTable"]
+class FitstatsTable(dict):
+    """R: the data frame fitstats() returns for several models, ``{column: {statistic: value}}``; prints as R does."""
+
+    def format(self):
+        cols = list(self)
+        rows = list(self[cols[0]]) if cols else []
+        return _fitstats_lines(rows, cols, [[self[c][r] for r in rows] for c in cols])
+
+    __str__ = _str
+    __repr__ = _str
+    print = _print_method
+
+
+__all__ = ["render_robust_uni", "FitstatsTable", "FitstatsMatrix"]
 
 del _cls

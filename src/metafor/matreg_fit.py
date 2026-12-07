@@ -13,6 +13,7 @@ nearpd, level, coef/vcov/sigma/logLik/AIC/BIC.  Not implemented: print/summary t
 """
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -201,7 +202,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
         invRxx = _chol2inv(Rxx)
     except np.linalg.LinAlgError:
         if nearpd:
-            warnings.warn("Cannot invert R[x,x] matrix. Using nearPD(). Treat results with caution.")
+            warnings.warn("Cannot invert R[x,x] matrix. Using nearPD(). Treat results with caution.", MetaforWarning)
             Rxx = _nearpd_corr(Rxx)
             try:
                 invRxx = _chol2inv(Rxx)
@@ -250,7 +251,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
                 vb = mse * invXtX
             except np.linalg.LinAlgError:
                 vb = np.full((m + 1, m + 1), np.nan)
-                warnings.warn("Cannot obtain var-cov matrix of the regression coefficients.")
+                warnings.warn("Cannot obtain var-cov matrix of the regression coefficients.", MetaforWarning)
             if not has_means:
                 b[0, :] = np.nan
                 vb[0, :] = np.nan
@@ -280,7 +281,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
         res = Matreg(tab={"beta": bb, "se": se, "tval": tval, "df": np.full(len(bb), df), "pval": pval, "ci.lb": ci_lb, "ci.ub": ci_ub},
                      rownames=xnames, vb=vb, R2=R2, R2adj=R2adj, F=F, Fdf=[m, df], Fp=Fp, p=pe, df_residual=df,
                      sigma2_ml=sigma2_ml, sigma2_reml=sigma2_reml, nobs=n, parms=parms, deviance=deviance, fit_stats=fs,
-                     test="t", level=level, intercept=cov, digits=digits)
+                     test="t", level=level, intercept=cov, digits=4 if digits is None else digits)   # R: digits <- 4 when missing
         res["sigma2.ml"], res["sigma2.reml"], res["fit.stats"], res["df.residual"] = sigma2_ml, sigma2_reml, fs, df
         return res
     # V specified
@@ -336,4 +337,4 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
         QM = float("nan")
     QMp = float(stats.chi2.sf(QM, m))
     return Matreg(tab={"beta": bb, "se": se, "zval": zval, "pval": pval, "ci.lb": ci_lb, "ci.ub": ci_ub}, rownames=xnames, vb=vb,
-                  R2=R2, QM=QM, QMdf=[m, None], QMp=QMp, p=m, parms=m, test="z", level=level, intercept=cov, digits=digits)
+                  R2=R2, QM=QM, QMdf=[m, None], QMp=QMp, p=m, parms=m, test="z", level=level, intercept=cov, digits=4 if digits is None else digits)   # R: digits <- 4 when missing

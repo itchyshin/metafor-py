@@ -8,11 +8,12 @@
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
-from .plot_common import (apply_transf, chkclass, cls, finish, ids_of, na_action_in_force, not_na_of, predict_any,
-                        weights_any)
+from .plot_common import (DEFAULT_DIGITS, apply_transf, chkclass, cls, digits_as_r, finish, ids_of,
+                          na_action_in_force, not_na_of, predict_any, weights_any)
 from .plot_trace import NA, Trace, ax_ticks, coladj, fchar, fmtx, r_order, rng, rseq, setlab
 
 
@@ -59,8 +60,8 @@ def _pget(obj, name):
 
 
 def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, ylim=None, predlim=None, olim=None,
-            xlab=None, ylab=None, at=None, digits=2, transf=None, atransf=None, targs=None, level=None, pch=None,
-            psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False, refline=None, label=None,
+            xlab=None, ylab=None, at=None, digits=DEFAULT_DIGITS, transf=None, atransf=None, targs=None, level=None,
+            pch=None, psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False, refline=None, label=None,
             offset=(1, 1), labsize=1, lcol=None, lwd=None, lty=None, legend=False, xvals=None, grep=False,
             fixed=False, at_lab=None, draw=True, ax=None, **ddd):
     """R: regplot() / regplot.rma().  Returns a PlotData (slab, ids, xi, yi, pch, psize, col, bg, label, order, pred,
@@ -144,7 +145,11 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
 
     from .rma_uni import _level
     level = _level(x.level if level is None else level)
-    dig = int(np.atleast_1d(digits)[0])
+    # R: digits = 2L; fmtx(at, digits[[1]], drop0ifint=TRUE) drops trailing zeros only for an integer 'digits', so
+    # the default gives "-1" and a user's digits=1 (an R double) gives "-1.0" (the rule of forest())
+    digits = digits_as_r(digits)
+    dig_lab = digits[0] if isinstance(digits, (list, tuple, np.ndarray)) else digits
+    dig = int(dig_lab)
 
     # ---- moderator position ------------------------------------------------
     names = getattr(x, "X_names", None) or getattr(x, "xnames", None) or getattr(x, "beta_names", None)
@@ -261,7 +266,7 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
             pi_lb, pi_ub = ci_lb.copy(), ci_ub.copy()
             if pi:
                 warnings.warn("Object passed to 'pred' argument does not contain prediction interval information.",
-                              stacklevel=2)
+                              MetaforWarning, stacklevel=2)
             pi = False
         else:
             pi_lb = np.atleast_1d(np.asarray(plb, float)).copy()
@@ -269,7 +274,7 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
         pred_v = np.atleast_1d(np.asarray(_pget(pred_obj, "pred"), float)).copy()
         if isinstance(label, str) and label in ("ciout", "piout"):
             warnings.warn("Cannot label points based on the confidence/prediction interval when passing an object "
-                          "to 'pred'.", stacklevel=2)
+                          "to 'pred'.", MetaforWarning, stacklevel=2)
             label = None
         yi_pred = yi_ci_lb = yi_ci_ub = yi_pi_lb = yi_pi_ub = np.array([], float)
     else:
@@ -297,7 +302,7 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
         if not has_pi(predres):
             pi_lb, pi_ub = ci_lb, ci_ub
             if pi:
-                warnings.warn("Cannot draw prediction interval for the given model.", stacklevel=2)
+                warnings.warn("Cannot draw prediction interval for the given model.", MetaforWarning, stacklevel=2)
             pi = False
         else:
             pi_lb, pi_ub = np.asarray(predres.pi_lb, float), np.asarray(predres.pi_ub, float)
@@ -309,7 +314,7 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
             yi_pi_lb, yi_pi_ub = yi_ci_lb, yi_ci_ub
             if isinstance(label, str) and label == "piout":
                 warnings.warn("Cannot label points based on the prediction interval for the given model.",
-                              stacklevel=2)
+                              MetaforWarning, stacklevel=2)
                 label = None
         else:
             yi_pi_lb, yi_pi_ub = np.asarray(predres.pi_lb, float), np.asarray(predres.pi_ub, float)
@@ -394,9 +399,9 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
         at = at[at < usr[3]]
     if at_lab is None:
         if callable(atransf):
-            at_lab = fmtx(apply_transf(atransf, at, targs), dig, drop0ifint=True)
+            at_lab = fmtx(apply_transf(atransf, at, targs), dig_lab, drop0ifint=True)
         else:
-            at_lab = fmtx(at, dig, drop0ifint=True)
+            at_lab = fmtx(at, dig_lab, drop0ifint=True)
     tr.axis(side=2, at=at, labels=at_lab, **ddd)
 
     xx = np.concatenate([xs, xs[::-1]])

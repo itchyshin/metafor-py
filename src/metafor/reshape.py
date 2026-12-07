@@ -24,10 +24,12 @@ Data representation
 * R's ``getOption("na.action")`` is :data:`OPTIONS` ``["na.action"]``.
 """
 
+import copy
 import math
 import re
 import unicodedata
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import sparse as _sp
@@ -64,13 +66,20 @@ def _num2str(v):
         return "NA"
     if math.isinf(v):
         return "Inf" if v > 0 else "-Inf"
-    if v == int(v) and abs(v) < 1e15:
-        return str(int(v))
-    s = "%.15g" % v
-    if "e" in s:
-        m, e = s.split("e")
-        s = "%se%s%02d" % (m, e[0], int(e[1:]))
-    return s
+    # R: 15 significant digits, then fixed notation unless scientific is shorter (1e+05, but 123456 and 0.001)
+    mant, ex = ("%.14e" % abs(v)).split("e")
+    ex = int(ex)
+    digs = mant.replace(".", "").rstrip("0") or "0"
+    nsig = len(digs)
+    if v == 0:
+        return "0"
+    neg = 1 if v < 0 else 0
+    w_sci = neg + (nsig + 1 if nsig > 1 else 1) + (4 if abs(ex) < 100 else 5)
+    rgt = max(0, nsig - ex - 1)
+    w_fix = neg + (ex + 1 if ex >= 0 else 1) + (rgt + 1 if rgt > 0 else 0)
+    if w_fix <= w_sci:
+        return "%.*f" % (rgt, v)
+    return "%s%se%s%02d" % ("-" if neg else "", digs[0] + ("." + digs[1:] if nsig > 1 else ""), "-" if ex < 0 else "+", abs(ex))
 
 
 def _as_str(v):
@@ -295,8 +304,9 @@ class RFrame:
 
     def take(self, idx):
         idx = np.asarray(idx, dtype=int)
+        # R: `[.data.frame` makes repeated row names unique (2, 2.1)
         return RFrame(self._names, [_take(c, idx) for c in self._cols],
-                      [self.row_names[i] for i in idx])
+                      _make_unique([self.row_names[i] for i in idx], "."))
 
     def select(self, positions):
         return RFrame([self._names[i] for i in positions], [self._cols[i] for i in positions], self.row_names)
@@ -309,7 +319,9 @@ class RFrame:
             self._cols.append(col)
 
     def copy(self):
-        return RFrame(self._names, list(self._cols), self.row_names, self.attrs, self.col_attrs)
+        # R has value semantics: a change to the copy must not reach the original
+        return RFrame(self._names, [copy.deepcopy(c) for c in self._cols], self.row_names, copy.deepcopy(self.attrs),
+                      copy.deepcopy(self.col_attrs))
 
     def head(self, n=6):
         """R head.data.frame: the first n rows (n < 0: all but the last |n|)."""
@@ -835,7 +847,7 @@ def _slab_and_na(fam, vs, k, mask, slab, data, has_data, na_act, data_subset):
             if has_data and data_subset:
                 data = data.take(np.nonzero(not_na)[0])
             n = int(has_na.sum())
-            warnings.warn("%d %s with NAs omitted." % (n, "tables" if n > 1 else "table"))
+            warnings.warn("%d %s with NAs omitted." % (n, "tables" if n > 1 else "table"), MetaforWarning)
         if na_act == "na.fail":
             raise ValueError("Missing values in tables.")
     k = len(vs[fields[0]])
@@ -1421,7 +1433,7 @@ def to_wide(data=None, study=None, grp=None, ref=None, grpvars=None, postfix=(".
     if any(a != b for a, b in zip(vn, mn)):
         vn = mn
         warnings.warn("Argument 'var.names' does not contain syntactically valid variable names.\n"
-                      "Variable names adjusted to: var.names = c('%s','%s','%s')." % (vn[0], vn[1], vn[2]))
+                      "Variable names adjusted to: var.names = c('%s','%s','%s')." % (vn[0], vn[1], vn[2]), MetaforWarning)
 
     def getpos(arg, label):
         if arg is None:
@@ -1668,7 +1680,7 @@ def _diag_scalar_or_vector(x):
                 vals.append(np.nan)
                 bad = True
         if bad:
-            warnings.warn("NAs introduced by coercion")
+            warnings.warn("NAs introduced by coercion", MetaforWarning)
         arr = np.array(vals)
     arr = arr.astype(float)
     if arr.ndim > 1:
@@ -2122,7 +2134,7 @@ def rcalc(x, ni=None, data=None, rtoz=False, nfun="min", sparse=False, **kwargs)
     extra = [k for k in ddd if k not in _RCALC_DDD]
     if extra:
         warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(extra) > 1 else "",
-                                                              ", ".join("'%s'" % k for k in extra)))
+                                                              ", ".join("'%s'" % k for k in extra)), MetaforWarning)
     upper = bool(_scalar_arg(ddd.get("upper", False)))
     simplify = bool(_scalar_arg(ddd.get("simplify", True)))
     rtoz = bool(_scalar_arg(rtoz))
@@ -2141,7 +2153,7 @@ def rcalc(x, ni=None, data=None, rtoz=False, nfun="min", sparse=False, **kwargs)
         res = []
         for i in range(k):
             if "upper" in ddd:
-                warnings.warn("Extra argument ('upper') disregarded.")
+                warnings.warn("Extra argument ('upper') disregarded.", MetaforWarning)
             sub = {kk: vv for kk, vv in ddd.items() if kk != "upper"}
             res.append(rcalc(items[i], nia[i], rtoz=rtoz, sparse=sparse, upper=upper, **sub))
         if simplify:
@@ -2324,7 +2336,7 @@ def _rcalc_formula(x, ni, data, rtoz, nfun, sparse, simplify):
             ok = nis[~np.isnan(nis)]
             if nfun == "min":
                 if ok.size == 0:
-                    warnings.warn("no non-missing arguments to min; returning Inf")
+                    warnings.warn("no non-missing arguments to min; returning Inf", MetaforWarning)
                     nmi[gi] = np.inf
                 else:
                     nmi[gi] = ok.min()

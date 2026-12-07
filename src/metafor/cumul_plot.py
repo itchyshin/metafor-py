@@ -42,8 +42,9 @@ def _get(obj, name, default=None):
     return default if v is None else v
 
 
-def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, decreasing=False):
-    """R: cumul() for rma.uni (intercept-only), rma.mh and rma.peto objects.
+def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, decreasing=False, progbar=False):
+    """R: cumul() for rma.uni (intercept-only), rma.mh and rma.peto objects.  ``progbar`` is accepted as in R; no
+    progress bar is drawn and the result does not depend on it.
 
     ``order`` is the vector R's ``order=`` argument receives (a variable of length k.all; the studies are sorted by
     its values).  rma.mh / rma.peto fits need ``x.outdat_f`` (the arm-level counts of the k.f studies), which the
@@ -59,9 +60,12 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
         raise NotImplementedInPort("cumul() is implemented for rma.uni, rma.mh and rma.peto objects.")
     if kind == "uni" and not x.int_only:
         raise ValueError("Method only applicable to models without moderators.")
-    digits_v = np.full(_N_DIGITS, 4) if digits is None and getattr(x, "digits", None) is None else \
+    xdig = getattr(x, "digits", None)
+    if isinstance(xdig, dict):     # the fit stores the resolved, named digits (R: .set.digits())
+        xdig = list(xdig.values())
+    digits_v = np.full(_N_DIGITS, 4) if digits is None and xdig is None else \
         (np.full(_N_DIGITS, digits) if digits is not None and np.ndim(digits) == 0 else
-         np.asarray(digits if digits is not None else x.digits))
+         np.asarray(digits if digits is not None else xdig))
     k_all = int(x.k_all)
     sub = getattr(x, "subset", None)
     if order is None:

@@ -9,6 +9,7 @@ Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -159,7 +160,7 @@ def replmiss(x, y, data=None):
             else:
                 bad = True
         if bad:
-            warnings.warn("invalid factor level, NA generated", stacklevel=2)
+            warnings.warn("invalid factor level, NA generated", MetaforWarning, stacklevel=2)
         return out
     xa = np.atleast_1d(np.asarray(x))
     ya = np.atleast_1d(np.asarray(y))

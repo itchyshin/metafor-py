@@ -41,6 +41,7 @@ import copy
 import math
 import sys
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -863,7 +864,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
         raise ValueError("Cannot use alternative='two-sided' with this type of selection model.")
     decreasing = bool(decreasing)
     if type_ != "stepfun" and decreasing:
-        warnings.warn("Argument 'decreasing' ignored (not applicable to this type of selection model).")
+        warnings.warn("Argument 'decreasing' ignored (not applicable to this type of selection model).", MetaforWarning)
         decreasing = False
     control = dict(control or {})
 
@@ -901,7 +902,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
               "mapinvfun", "pval", "ptable", "retopt"}
     bad = [a for a in ddd if a not in okargs]
     if bad:      # R .chkdots() wording
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)), MetaforWarning)
     x = copy.copy(x)
 
     fe = meth in ("FE", "EE", "CE")
@@ -1026,10 +1027,10 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
         elif con["optimizer"] not in ("solnp", "nloptr", "constrOptim.nl", "auglag"):
             con["optimizer"] = "solnp"
             warnings.warn("Can only use optimizers 'solnp', 'nloptr', 'constrOptim.nl', or 'auglag' when "
-                          "type='stepcon' (resetting to 'solnp').")
+                          "type='stepcon' (resetting to 'solnp').", MetaforWarning)
     if type_ != "stepcon" and con["optimizer"] == "constrOptim.nl":
         con["optimizer"] = "optim"
-        warnings.warn("Cannot use 'constrOptim.nl' optimizer to fit this model (resetting to 'optim').")
+        warnings.warn("Cannot use 'constrOptim.nl' optimizer to fit this model (resetting to 'optim').", MetaforWarning)
     if con["optimizer"] == "nloptr":
         raise NotImplementedInPort("selmodel(optimizer='nloptr') is not available (the NLopt C library behind "
                                    "nloptr is not translated; optim BFGS / Nelder-Mead, nlminb, solnp, "
@@ -1064,7 +1065,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
             raise NotImplementedInPort("Only optim(method='BFGS' or 'Nelder-Mead') and nlminb are available as optimizer.")
         optname = con["optmethod"]
     if type_ == "stepcon" and precspec:      # R: [b]
-        warnings.warn("Argument 'prec' ignored (not applicable to this type of selection model).")
+        warnings.warn("Argument 'prec' ignored (not applicable to this type of selection model).", MetaforWarning)
         preci = np.ones(k)
     if not ddd.get("skiphes"):
         con["hesspack"] = _numderiv.match_hesspack(con["hesspack"], allow_calculus=True)
@@ -1116,15 +1117,15 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     deltas = td["deltas"]
     if type_ == "stepfun" and precspec:
         if decreasing:
-            warnings.warn("Argument 'prec' ignored (not applicable to this type of selection model).")
+            warnings.warn("Argument 'prec' ignored (not applicable to this type of selection model).", MetaforWarning)
             preci = np.ones(k)
         else:
-            warnings.warn("Adding a precision measure to this selection model is undocumented and experimental.")
+            warnings.warn("Adding a precision measure to this selection model is undocumented and experimental.", MetaforWarning)
     elif precspec and type_ in ("beta", "trunc", "truncest"):
-        warnings.warn("Argument 'prec' ignored (not applicable to this type of selection model).")
+        warnings.warn("Argument 'prec' ignored (not applicable to this type of selection model).", MetaforWarning)
     if type_ == "truncest":
         if stepsspec:
-            warnings.warn("Argument 'steps' ignored (not applicable to this type of selection model).")
+            warnings.warn("Argument 'steps' ignored (not applicable to this type of selection model).", MetaforWarning)
         stepsspec = False
         steps = np.array([np.nan])
     delta_lb, delta_ub = np.array(td["delta_lb"], float), np.array(td["delta_ub"], float)
@@ -1214,9 +1215,9 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
             return ptable
         if any(v == 0 for v in ptable.values()) and not ddd.get("skipintcheck"):
             if type_ == "stepfun" and np.any(np.isnan(delta_arg[1:])):
-                warnings.warn("One or more intervals do not contain any observed p-values.")
+                warnings.warn("One or more intervals do not contain any observed p-values.", MetaforWarning)
             if type_ != "stepfun":
-                warnings.warn("One of the intervals does not contain any observed p-values.")
+                warnings.warn("One of the intervals does not contain any observed p-values.", MetaforWarning)
     elif type_ == "stepfun":
         pgrp = None
 
@@ -1267,7 +1268,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     if (delta_min_check and np.any(np.isnan(delta_arg) & (delta_hat <= delta_min + _EPS ** 0.25))) or \
             (delta_max_check and np.any(np.isnan(delta_arg) & (delta_hat >= delta_max - 100 * _EPS ** 0.25))):
         warnings.warn("One or more 'delta' estimates are (almost) equal to their lower or upper bound.\n"
-                      "Treat results with caution (or consider adjusting 'delta.min' and/or 'delta.max').")
+                      "Treat results with caution (or consider adjusting 'delta.min' and/or 'delta.max').", MetaforWarning)
 
     # ---- Hessian ----
     H = np.nan
@@ -1304,7 +1305,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
             except np.linalg.LinAlgError:
                 iH = None
             if iH is None:
-                warnings.warn("Error when trying to invert the Hessian.")
+                warnings.warn("Error when trying to invert the Hessian.", MetaforWarning)
             else:
                 full = np.zeros((len(hest), len(hest)))
                 full[np.ix_(hest, hest)] = iH
@@ -1317,7 +1318,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
                 if nd_.any():
                     vd[np.ix_(nd_, nd_)] = full[p + 1:, p + 1:][np.ix_(nd_, nd_)]
         except Exception:
-            warnings.warn("Error when trying to compute the Hessian.")
+            warnings.warn("Error when trying to compute the Hessian.", MetaforWarning)
 
     # ---- Wald-type tests ----
     if mX is not None:

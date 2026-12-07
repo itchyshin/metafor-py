@@ -23,6 +23,7 @@ import math
 import platform
 import sys
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -45,11 +46,11 @@ def _is_vector(x):
     """R: .is.vector(): an atomic vector that is not a matrix (numbers, 1-D sequences/arrays)."""
     if x is None or isinstance(x, dict):
         return False
-    if isinstance(x, (int, float, np.integer, np.floating)):
+    if isinstance(x, (int, float, np.integer, np.floating, str)):
         return True
     if isinstance(x, (list, tuple, np.ndarray)):
         a = np.asarray(x)
-        return a.ndim <= 1 and a.dtype.kind in "biuf"
+        return a.ndim <= 1 and a.dtype.kind in "biufUS"
     return False
 
 
@@ -333,6 +334,8 @@ def _as_atomic(val):
         return np.array([float(val)]), None
     if isinstance(val, (int, float, np.integer, np.floating)):
         return np.array([float(val)]), None
+    if isinstance(val, np.ndarray) and val.ndim <= 1 and val.dtype.kind in "US":
+        return np.atleast_1d(val), None   # a character vector is atomic in R; the gradient step then fails
     if isinstance(val, (list, tuple, np.ndarray)):
         try:
             a = np.asarray(val, dtype=float)
@@ -344,11 +347,17 @@ def _as_atomic(val):
     return None
 
 
-def deltamethod(x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None):
+_FUN_MISSING = object()   # 'fun' not given at all (R: missing(fun)); fun=None is R's fun=NULL
+
+
+def deltamethod(x, vcov=None, fun=_FUN_MISSING, order=1, level=None, H0=0, digits=None):
     """R: deltamethod(x, vcov, fun, order = 1, level, H0 = 0, digits).
 
     ``x`` is a coefficient vector (then ``vcov`` is required) or a fitted model; ``fun`` a function of the
     coefficients; ``order`` 1, 2 or 3 (number of Taylor terms in the variance approximation)."""
+    if fun is _FUN_MISSING:
+        # R has no default for 'fun'; is.function(fun) is the first use and stops with R's own text
+        raise ValueError('argument "fun" is missing, with no default')
     if not callable(fun):
         raise ValueError("Argument 'fun' must be a function.")
     if order not in (1, 2, 3):
@@ -356,12 +365,14 @@ def deltamethod(x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None):
 
     is_model = not _is_vector(x)
     if not is_model:
-        coef = np.atleast_1d(np.asarray(x, dtype=float)).copy()
+        xa = np.atleast_1d(np.asarray(x))
+        # character vectors are kept as is: R fails later, when 'fun' is applied
+        coef = xa.copy() if xa.dtype.kind in "US" else xa.astype(float)
         if vcov is None:
             raise ValueError("Must specify the 'vcov' argument when 'x' is a vector.")
     else:
         if vcov is not None:
-            warnings.warn("Argument 'vcov' ignored when 'x' is a model object.")
+            warnings.warn("Argument 'vcov' ignored when 'x' is a model object.", MetaforWarning)
         cf, vcov = _model_coef_vcov(x)
         coef = np.atleast_1d(np.asarray(cf, dtype=float)).copy()
 
@@ -406,7 +417,7 @@ def deltamethod(x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None):
     args = _fun_params(fun)
     if len(args) == 1:
         def call(v):
-            return fun(np.array(v, dtype=float))
+            return fun(np.array(v) if np.asarray(v).dtype.kind in "US" else np.array(v, dtype=float))
     else:
         if len(args) != p:
             raise ValueError("Number of function arguments (%d) does not match the number of coefficients (%d)."
@@ -526,9 +537,9 @@ def deltamethod(x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None):
     return res
 
 
-def _chk_dm(x):
+def _chk_dm(x, arg="object"):
     if not isinstance(x, DeltaMethod):
-        raise TypeError("Argument 'object' must be an object of class \"deltamethod\".")
+        raise TypeError("Argument '%s' must be an object of class \"deltamethod\"." % arg)
 
 
 def coef_deltamethod(object, **ddd):
@@ -550,7 +561,7 @@ def vcov_deltamethod(object, **ddd):
 
 def render_deltamethod(x, digits=None, signif_stars=True, signif_legend=None):
     """Text that R's print.deltamethod() writes (with the blank lines of .space())."""
-    _chk_dm(x)
+    _chk_dm(x, "x")
     if signif_legend is None:
         signif_legend = signif_stars
     xd = x.digits
@@ -597,7 +608,11 @@ def se_default(object, **ddd):
     """R: se.default(): square roots of the diagonal of vcov(object)."""
     msg = "Default method for extracting the standard errors does not work for such model objects."
     try:
-        vb = object.vcov(**ddd)
+        if hasattr(object, "vcov"):
+            vb = object.vcov(**ddd)
+        else:     # R: vcov() of a model without a vcov method of its own (for example rma.mh, rma.peto)
+            from .uni_methods import vcov as _vcov
+            vb = _vcov(object, **ddd)
     except Exception:
         raise ValueError(msg)
     if isinstance(vb, _Dimnamed):

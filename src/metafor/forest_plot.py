@@ -7,6 +7,7 @@
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -237,7 +238,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
         if border is None:
             border = coladj(-0.3)
         if predstyle in ("line2", "polygon", "diamond", "bar", "shade", "dist"):
-            warnings.warn("Argument 'predstyle' not relevant for meta-regression models.", stacklevel=3)
+            warnings.warn("Argument 'predstyle' not relevant for meta-regression models.", MetaforWarning, stacklevel=3)
     if colout is None:
         colout = black
     if colci is None:
@@ -907,7 +908,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     for _a in ("mlab", "addfit", "addpred", "predstyle", "predlim", "colout", "border"):
         if ddd.pop(_a, None) is not None:
             warnings.warn("The forest.default() function does not have %s '%s' argument." %
-                          ("an" if _a[0] in "aeiou" else "a", _a), stacklevel=2)
+                          ("an" if _a[0] in "aeiou" else "a", _a), MetaforWarning, stacklevel=2)
     if ddd:
         raise TypeError("Unknown argument(s): " + ", ".join(ddd))
     yi = np.asarray(x, float).copy()
@@ -1406,7 +1407,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
     at_lab_arg = ddd.pop("at_lab", None)
     if "clim" in ddd:
         olim = ddd.pop("clim")
-    ddd.pop("tabfig", None)
+    tabfig = ddd.pop("tabfig", None)
     if ddd:
         raise TypeError("Unknown argument(s): " + ", ".join(ddd))
     se = np.asarray(x["se"], float)
@@ -1453,6 +1454,10 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
             annosym += ["-", " "]
         if len(annosym) == 4:
             annosym += [" "]
+        if len(annosym) != 5:
+            raise ValueError("Argument 'annosym' must be a vector of length 3 (or 4 or 5).")
+    if tabfig in (1, 2, 3):       # R: tabular-figure symbols (thin space, minus sign / en dash, en / figure space)
+        annosym = list(_TABFIG[tabfig])
     if xlabadj is None:
         xlabadj = [np.nan, np.nan]
     measure = _item(x, "measure")

@@ -10,6 +10,7 @@
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -17,7 +18,7 @@ from scipy import stats
 from ._optim import uniroot
 from . import transf as _T
 from ._rhelp import r_round
-from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
+from .rma_mh_peto import RmaMh, RmaPeto, _rmax0, rma_mh, rma_peto
 from .rma_uni import (NotImplementedInPort, RmaLs, RmaUni, _GENQ_func, _QE_func, _chol_quad, _invcalc, _level,
                       _set_btt, _tr, rma_uni)
 from .rma_util import match_arg, p_adjust, r_make_names, r_num_str
@@ -112,13 +113,19 @@ class ListRma:
             return subset_list_rma(self, key)
         if key in self.__dict__:
             return self.__dict__[key]
+        if key in self._KEYWORD_NAMES:   # R's element 'class' is stored as 'class_' (a Python keyword)
+            return self.__dict__[key + "_"]
         return self.__dict__[key.replace(".", "_")]
 
     def __contains__(self, key):
+        if key in self._KEYWORD_NAMES:
+            key = key + "_"
         return key in self.__dict__ or key.replace(".", "_") in self.__dict__
 
+    _KEYWORD_NAMES = ("class",)
+
     def keys(self):
-        return list(self.__dict__)
+        return [k[:-1] if k[:-1] in self._KEYWORD_NAMES and k.endswith("_") else k for k in self.__dict__]
 
     def to_dict(self):
         return dict(self.__dict__)
@@ -134,8 +141,14 @@ class ListRma:
             return print_rma.render_anova(self, digits)
         if "parts" in d or "random_cols" in d or "fixed_cols" in d:
             return print_rma.render_confint(self, digits)
+        if isinstance(d.get("obs"), ListRma) and isinstance(d.get("cluster"), ListRma):
+            # R: print of list(obs = <list.rma>, cluster = <list.rma>) (rstandard / rstudent of rma.mv with 'cluster')
+            return "$obs\n%s$cluster\n%s" % (print_rma.render_list(d["obs"], digits),
+                                             print_rma.render_list(d["cluster"], digits))
         if "slab" in d or ("pred" in d and "vcov" in d):
             return print_rma.render_list(self, digits)
+        if "rownames" in d and all(np.ndim(v) == 1 for v in d.values()):
+            return _frame_text(d)
         raise TypeError("No print method for this result.")
 
     def print(self, digits=None, file=None):
@@ -147,6 +160,17 @@ class ListRma:
             return self.format()[:-1]
         except (TypeError, KeyError, NotImplementedInPort):
             return repr(self)
+
+
+def _frame_text(d):
+    """R: print.data.frame() of a result that R returns as a data frame (dfbetas.rma.mv and the tables of
+    ranef.rma.mv; the port keeps the columns and the row names in a ListRma)."""
+    from ._print import df_lines
+    from .tr_print_permutest_gosh_profile_selmodel import format_real    # R: formatReal (fixed or scientific)
+    keys = [k for k in d if k != "rownames"]
+    names = r_make_names([{"pi_lb": "pi.lb", "pi_ub": "pi.ub"}.get(k, k) for k in keys])   # data.frame(check.names=TRUE)
+    cols = [format_real(d[k]) for k in keys]
+    return "\n".join(df_lines([str(r) for r in d["rownames"]], names, cols, gap=1)) + "\n"
 
 
 def _need_uni(x, notav=("rma.ls",)):
@@ -220,6 +244,8 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
             raise ValueError("Model does not contain a random-effects component.")
         if x.tau2_fix:
             raise ValueError("Model does not contain an estimated random-effects component.")
+        if type == "genq" and x.method not in ("GENQ", "GENQM"):
+            raise ValueError('Model must be fitted with method="GENQ" or method="GENQM" to use this option.')
         xc_min = ctl.get("tau2.min", ctl.get("tau2_min"))
         xc_max = ctl.get("tau2.max", ctl.get("tau2_max"))
         if xc_min is not None and xc_min == -np.min(x.vi):
@@ -411,9 +437,9 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
                 tau2_lb = (max(0, math.sqrt(x.tau2) - crit * x.se_tau2 / (2 * math.sqrt(x.tau2)))) ** 2
                 tau2_ub = (math.sqrt(x.tau2) + crit * x.se_tau2 / (2 * math.sqrt(x.tau2))) ** 2
         if not lb_conv:
-            warnings.warn("Error in iterative search for the lower bound.")
+            warnings.warn("Error in iterative search for the lower bound.", MetaforWarning)
         if not ub_conv:
-            warnings.warn("Error in iterative search for the upper bound.")
+            warnings.warn("Error in iterative search for the upper bound.", MetaforWarning)
         I2_lb = 100 * tau2_lb / (x.vt + tau2_lb)
         I2_ub = 100 * tau2_ub / (x.vt + tau2_ub)
         H2_lb = tau2_lb / x.vt + 1
@@ -442,7 +468,7 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
         res.random = res_random
         res.random_rows = ["tau^2", "tau", "I^2(%)", "H^2"]
     res.random_cols = res.fixed_cols = ["estimate", "ci.lb", "ci.ub"]
-    res.digits = x.digits
+    res.digits = _digits_of(x, None)   # R: .get.digits() at creation, so the digits option is read here
     return res
 
 
@@ -465,9 +491,9 @@ def _lis(x):
     return np.where(np.isinf(tau2f), 1.0, tau2f / (tau2f + x.vi_f))
 
 
-def _blup_common(x, kind, level=None, transf=None, targs=None, na_action=None):
+def _blup_common(x, kind, level=None, digits=None, transf=None, targs=None, na_action=None):
     _need_uni(x, notav=())
-    from .influence_diagnostics import _na
+    from .influence_diagnostics import _na, _digits
     na = _na(na_action, x)
     lvl = _level(x.level if level is None else level)
     crit = stats.t.isf(lvl / 2, x.ddf) if x.test in ("knha", "adhoc", "t") else stats.norm.isf(lvl / 2)
@@ -501,31 +527,32 @@ def _blup_common(x, kind, level=None, transf=None, targs=None, na_action=None):
     if na != "na.omit":   # R: na.exclude and na.pass keep the studies with missing values (as NA)
         nn = np.ones(x.k_f, dtype=bool)
     return ListRma(pred=pred[nn], se=se[nn], pi_lb=pi_lb[nn], pi_ub=pi_ub[nn], slab=np.asarray(x.slab)[nn],
-                   transf=callable(transf))
+                   digits=_digits(x, digits), transf=callable(transf))
 
 
-def blup(x, level=None, transf=None, targs=None, na_action=None):
+def blup(x, level=None, digits=None, transf=None, targs=None, na_action=None):
     """R: blup.rma.uni().  ``na_action`` plays R's ``options(na.action)``; by default the value the model was
-    fitted with ("na.omit" unless given)."""
+    fitted with ("na.omit" unless given).  ``digits`` sets the decimal places of the printed result (stored in the
+    result as in R; by default those of the model)."""
     klass = _klass(x)
     if klass in ("mv", "glmm") or isinstance(x, (RmaMh, RmaPeto)):   # R: no blup() method for these classes
         _no_method("blup", x)
     if klass == "sel":
         _not_avail(x)
-    return _blup_common(x, "blup", level, transf, targs, na_action)
+    return _blup_common(x, "blup", level, digits, transf, targs, na_action)
 
 
-def ranef(x, level=None, transf=None, targs=None, **ddd):
-    """R: ranef.rma.uni() and ranef.rma.mv() (extra keywords of the latter: digits, verbose, expand, vcov)."""
+def ranef(x, level=None, digits=None, transf=None, targs=None, **ddd):
+    """R: ranef.rma.uni() and ranef.rma.mv() (extra keywords of the latter: verbose, expand, vcov)."""
     klass = _klass(x)
     if klass == "mv":
         from .tr_other_rma_mv_extractor_diagnostic_methods import ranef_mv
-        return ranef_mv(x, level=level, transf=transf, targs=targs, **ddd)
+        return ranef_mv(x, level=level, digits=digits, transf=transf, targs=targs, **ddd)
     if klass == "glmm" or isinstance(x, (RmaMh, RmaPeto)):   # R: no ranef() method for these classes
         _no_method("ranef", x)
     if klass == "sel":
         _not_avail(x)
-    return _blup_common(x, "ranef", level, transf, targs, ddd.get("na_action"))
+    return _blup_common(x, "ranef", level, digits, transf, targs, ddd.get("na_action"))
 
 
 def hatvalues(x, type="diagonal"):
@@ -803,7 +830,7 @@ def _new_matrix(new, p, int_incl, X_names, what, intercept, int_spec, special_in
 def _add_intercept(X_new, singlemod, p, int_incl, intercept, int_spec, what, extra_cond=True):
     if not singlemod and X_new.shape[1] == p:
         if int_spec:
-            warnings.warn("Arguments 'intercept' ignored when '%s' includes 'p' columns." % what)
+            warnings.warn("Arguments 'intercept' ignored when '%s' includes 'p' columns." % what, MetaforWarning)
     else:
         if int_incl and extra_cond:
             X_new = np.column_stack([np.ones(X_new.shape[0]) if intercept else np.zeros(X_new.shape[0]), X_new])
@@ -835,7 +862,7 @@ def _parse_predtype(ddd):
     ok = {"pi_type", "predtype", "newvi", "verbose", "na_action"}   # na_action: the port's options("na.action")
     bad = [k for k in ddd if k not in ok]
     if bad:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning)
     pi_type = "default" if ddd.get("pi_type") is None else str(ddd["pi_type"]).lower()
     predtype = pi_type if ddd.get("predtype") is None else str(ddd["predtype"]).lower()
     spec_pi_ddf = None
@@ -868,7 +895,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     predict.matreg().
 
     For rma, rma_mh, rma_peto and rma_glmm fits ``na_action`` plays R's ``options(na.action)``; by default the
-    value the model was fitted with ("na.omit" unless given).  Without ``newmods`` and with moderators in the
+    value of ``get_na_action()`` when predict() is called.  Without ``newmods`` and with moderators in the
     model: "na.omit" gives one row per study of the fit, "na.exclude" one row per study of the data with NaN for
     the studies left out, "na.pass" one row per study of the data (a prediction wherever the moderators are
     known).  "na.fail" stops when the fit left out studies."""
@@ -985,6 +1012,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
         slab = _slab(x)
     else:
         slab = np.arange(1, k_new + 1)
+    vslab = slab                           # R: the names of vcovpred are set before a single label is blanked
     if k_new == 1 and rnames is None:
         slab = np.array([""], dtype=object)
     x_not_na = np.asarray(x.not_na, dtype=bool)
@@ -1005,7 +1033,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.X_names)
     out.slab = slab[not_na]
-    out.digits = x.digits
+    out.digits = _digits_of(x, digits)   # R: .get.digits() at creation, so the digits option is read here
     out.method = x.method
     out.transf = do_transf
     out.pred_type = "location"
@@ -1024,7 +1052,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
             vc = np.array(vc, dtype=float)
             vc[~x_not_na, :] = np.nan
             vc[:, ~x_not_na] = np.nan
-        return ListRma(pred=out, vcov=_with_dimnames(vc, out.slab))
+        return ListRma(pred=out, vcov=_with_dimnames(vc, np.asarray(vslab)[not_na]))
     return out
 
 
@@ -1037,7 +1065,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
         if tau2_levels is not None or gamma2_levels is not None:
             tau2_levels = gamma2_levels = None
             warnings.warn("Arguments 'tau2.levels' and 'gamma2.levels' ignored when specifying the 'hetvar' "
-                          "argument.")
+                          "argument.", MetaforWarning)
         if not np.issubdtype(np.asarray(hetvar).dtype, np.number):
             raise ValueError("Argument 'hetvar' must be a numeric vector.")
     _check_adjust_logical(adjust)
@@ -1102,7 +1130,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
         out.X = X_new[not_na].reshape(-1, x.p)
         out.X_names = list(x.xnames)
     out.slab = slab[not_na]
-    out.digits = x.digits if digits is None else _digits_of(x, digits)
+    out.digits = _digits_of(x, digits)   # R: .get.digits() at creation, so the digits option is read here
     out.method = x.method
     out.transf = do_transf
     out.pred_type = "location"
@@ -1160,8 +1188,17 @@ def _class_vec(x):
 
 
 class _Dimnamed(np.ndarray):
-    """ndarray carrying R-style row/column names (the slab) for print.vcovmat."""
+    """ndarray carrying R-style row/column names (the slab) for print.vcovmat.  The matrix is square and its rows
+    and columns carry the same labels, so ``rownames`` and ``colnames`` both give ``names``."""
     names = None
+
+    @property
+    def rownames(self):
+        return self.names
+
+    @property
+    def colnames(self):
+        return self.names
 
 
 def _with_dimnames(m, names):
@@ -1192,7 +1229,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
         icpt = x.intercept if intercept is None else intercept
         if not singlemod and X_new.shape[1] == x.p:
             if int_spec:
-                warnings.warn("Arguments 'intercept' ignored when 'newmods' includes 'p' columns.")
+                warnings.warn("Arguments 'intercept' ignored when 'newmods' includes 'p' columns.", MetaforWarning)
         else:
             if x.int_incl and not (x.int_only and X_new.shape[1] == 1 and X_new.shape[0] == 1 and X_new[0, 0] == 1):
                 X_new = np.column_stack([np.ones(X_new.shape[0]) if icpt else np.zeros(X_new.shape[0]), X_new])
@@ -1204,7 +1241,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
         icpt_z = x.Z_intercept if intercept is None else intercept
         if not singlescale and Z_new.shape[1] == x.q:
             if int_spec:
-                warnings.warn("Arguments 'intercept' ignored when 'newscale' includes 'q' columns.")
+                warnings.warn("Arguments 'intercept' ignored when 'newscale' includes 'q' columns.", MetaforWarning)
         else:
             if x.Z_int_incl and not (x.Z_int_only and Z_new.shape[1] == 1 and Z_new.shape[0] == 1 and Z_new[0, 0] == 1):
                 if newmods is None:
@@ -1234,7 +1271,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
                 tau2_f = np.exp(tau2_f)
             else:
                 if np.any(tau2_f < 0):
-                    warnings.warn("Negative predicted 'tau2' values constrained to 0.")
+                    warnings.warn("Negative predicted 'tau2' values constrained to 0.", MetaforWarning)
                     tau2_f = np.where(tau2_f < 0, 0.0, tau2_f)
             if k_new == 1 and Z_k_new > 1:
                 X_new = np.repeat(X_new[:1], Z_k_new, axis=0)
@@ -1315,7 +1352,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
     pi_lb, pi_ub = _psort(pi_lb, pi_ub)
     if not pred_mui and x.link == "identity" and not do_transf:
         if np.any(pred < 0):
-            warnings.warn("Negative predicted 'tau2' values constrained to 0.")
+            warnings.warn("Negative predicted 'tau2' values constrained to 0.", MetaforWarning)
         pred = np.where(pred < 0, 0.0, pred)
         ci_lb = np.where(ci_lb < 0, 0.0, ci_lb)
         ci_ub = np.where(ci_ub < 0, 0.0, ci_ub)
@@ -1323,6 +1360,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
         slab = _slab(x) if newmods is None else np.arange(1, k_new + 1)
     else:
         slab = _slab(x) if newscale is None else np.arange(1, k_new + 1)
+    vslab = slab                           # R: the names of vcovpred are set before a single label is blanked
     if k_new == 1 and rnames is None:
         slab = np.array([""], dtype=object)
     x_not_na = np.asarray(x.not_na, dtype=bool)
@@ -1353,7 +1391,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
     if _fe(x) or not pred_mui:
         for nme in ("cr_lb", "cr_ub", "pi_lb", "pi_ub"):
             delattr(out, nme)
-    out.digits = x.digits
+    out.digits = _digits_of(x, digits)   # R: .get.digits() at creation, so the digits option is read here
     out.method = x.method
     out.transf = do_transf
     out.pred_type = "location" if pred_mui else "scale"
@@ -1372,7 +1410,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
                 raise ValueError("(subscript) logical subscript too long")
             vc[~x_not_na, :] = np.nan
             vc[:, ~x_not_na] = np.nan
-        return ListRma(pred=out, vcov=_with_dimnames(vc, out.slab))
+        return ListRma(pred=out, vcov=_with_dimnames(vc, np.asarray(vslab)[not_na]))
     return out
 
 
@@ -1426,20 +1464,18 @@ def confint(x, level=None, fixed=False, random=True, type=None, transf=None, tar
         return confint_ls(x, level=level, fixed=fixed, alpha=alpha, transf=transf, targs=targs, control=control,
                           verbose=verbose, **ddd)
     if parm is not None:
-        warnings.warn("Argument 'parm' (currently) ignored.")
+        warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
     if alpha is not None:
         raise TypeError("confint() got an unexpected keyword argument 'alpha'.")
     transf = transf if callable(transf) else None
     targs = _default_targs(x, transf, targs)
-    if type is not None and str(type).lower() == "genq" and x.method not in ("GENQ", "GENQM"):
-        raise ValueError('Model must be fitted with method="GENQ" or method="GENQM" to use this method.')
     return _confint_uni(x, level=level, fixed=fixed, random=random, type=type, transf=transf, targs=targs,
                         control=control, **ddd)
 
 
 def _confint_mh(x, level, transf, targs, parm):
     if parm is not None:
-        warnings.warn("Argument 'parm' (currently) ignored.")
+        warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
     lvl = _level(x.level if level is None else level)
     crit = stats.norm.isf(lvl / 2)
     beta = x.beta
@@ -1451,7 +1487,7 @@ def _confint_mh(x, level, transf, targs, parm):
         beta, ci_lb, ci_ub = _apply_tf(transf, targs, [beta, ci_lb, ci_ub])
     ci_lb, ci_ub = _psort(ci_lb, ci_ub)
     res = ListRma(fixed=np.column_stack([beta, ci_lb, ci_ub]), fixed_rows=[""],
-                  fixed_cols=["estimate", "ci.lb", "ci.ub"], digits=x.digits)
+                  fixed_cols=["estimate", "ci.lb", "ci.ub"], digits=_digits_of(x, None))
     return res
 
 
@@ -1469,7 +1505,7 @@ def _matreg_stat(x, REML, row, what):
     """R: logLik.matreg() / AIC.matreg() / BIC.matreg(): only for models fitted with test = "t" (the 'n' route);
     otherwise R warns and returns NULL (None here)."""
     if x["test"] != "t":
-        warnings.warn("Cannot compute %s for this type of model object." % what)
+        warnings.warn("Cannot compute %s for this type of model object." % what, MetaforWarning)
         return None
     return float(x["fit.stats"]["REML" if REML else "ML"][row])
 
@@ -1486,7 +1522,7 @@ def sigma(x, REML=None, **ddd):
     stats::sigma.default(): sqrt(deviance(x) / (nobs(x) - sum(!is.na(coef(x)))))."""
     if _klass(x) == "matreg":
         if x["test"] != "t":
-            warnings.warn("Model does not contain a 'sigma' estimate.")
+            warnings.warn("Model does not contain a 'sigma' estimate.", MetaforWarning)
             return None
         REML = True if REML is None else REML
         return float(np.sqrt(x["sigma2.reml"] if REML else x["sigma2.ml"]))
@@ -1500,8 +1536,9 @@ def sigma(x, REML=None, **ddd):
                 for v in cf.values())
     else:
         p = int(np.sum(~np.isnan(np.asarray(cf, dtype=float))))
+    # R divides doubles: nobs == p gives Inf (deviance > 0) or NaN (deviance == 0), not an error
     with np.errstate(all="ignore"):
-        return float(np.sqrt(deviance(x, REML) / (nobs(x) - p)))
+        return float(np.sqrt(np.float64(deviance(x, REML)) / np.float64(nobs(x) - p)))
 
 
 def deviance(x, REML=None):
@@ -1514,7 +1551,7 @@ def _chk_same_data(objs):
     for o in objs[1:]:
         a = np.asarray(o.yi, dtype=float)
         if a.shape != ref.shape or not np.array_equal(a, ref):
-            warnings.warn("Models not all fitted to the same data.")
+            warnings.warn("Models not all fitted to the same data.", MetaforWarning)
             return
 
 
@@ -1535,7 +1572,7 @@ def _ic(x, others, correct, k, label, names):
 
 def _ic_matreg(x, others, row, label, REML, names):
     if x["test"] != "t":
-        warnings.warn("Cannot compute %s for this type of model object." % label)
+        warnings.warn("Cannot compute %s for this type of model object." % label, MetaforWarning)
         return None
     col = "REML" if REML else "ML"
     if not others:
@@ -1576,20 +1613,20 @@ _FS_NAMES = ("logLik", "deviance", "AIC", "BIC", "AICc")
 
 
 def fitstats(x, *others, REML=None, names=None):
-    """R: fitstats.rma(): a (5 x n) matrix with rows logLik, deviance, AIC, BIC, AICc; returned as
-    {column name: {row name: value}} (columns are 'ML'/'REML' for one model)."""
+    """R: fitstats.rma(): rows logLik, deviance, AIC, BIC, AICc. One model: R's (5 x 1) numeric matrix with the
+    column 'ML' or 'REML' (a ``FitstatsMatrix``, a numpy array with ``dimnames``). Several models: R's data frame,
+    returned as {column name: {row name: value}}."""
     _chk_rma_any(x)
     if REML is None:
         REML = x.method == "REML"
     col = "REML" if REML else "ML"
     objs = (x,) + tuple(others)
+    from ._display import FitstatsMatrix, FitstatsTable    # print as R's matrix / data frame
     if not others:
-        names = [col]
-    else:
-        if names is None:
-            names = ["obj%d" % (i + 1) for i in range(len(objs))]
-        _chk_same_data(objs)
-    from ._display import FitstatsTable    # prints as R's data frame
+        return FitstatsMatrix([[x.fit_stats[col][r1] for r1 in _FS_ROWS]], _FS_NAMES, [col])
+    if names is None:
+        names = ["obj%d" % (i + 1) for i in range(len(objs))]
+    _chk_same_data(objs)
     return FitstatsTable({n: NamedVec((r2, o.fit_stats[col][r1]) for r1, r2 in zip(_FS_ROWS, _FS_NAMES))
                           for n, o in zip(names, objs)})
 
@@ -1655,7 +1692,7 @@ def anova(x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=
     ok = {"test", "L", "verbose", "fixed", "df", "abbrev"}
     bad = [k for k in ddd if k not in ok]
     if bad:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning)
     dg = _get_dg(x, digits)
     if ddd.get("L") is not None:
         X = ddd["L"]
@@ -1679,8 +1716,8 @@ def anova(x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=
         if kind == "ls" and Z is not None:
             if X is not None:
                 raise ValueError("Can only specify either 'X' or 'Z', but not both.")
-            return _anova_lincomb(x, Z, rhs, adjust, dg, ddd, scale=True)
-        return _anova_lincomb(x, X, rhs, adjust, dg, ddd, scale=False)
+            return _anova_lincomb(x, Z, rhs, adjust, dg, ddd, scale=True, digits=digits)
+        return _anova_lincomb(x, X, rhs, adjust, dg, ddd, scale=False, digits=digits)
     return _anova_models(x, object2, ddd, refit, dg)
 
 
@@ -1726,7 +1763,7 @@ def _anova_btt(x, btt, rhs, adjust, dg, fixed, digits):
         QMp = stats.chi2.sf(QM, QMdf[0])
     if adjust is not None:
         QMp = float(p_adjust([QMp], adjust)[0])
-    return ListRma(QM=QM, QMdf=QMdf, QMp=QMp, btt=btt_, k=x.k, p=x.p, m=m, test=x.test, digits=x.digits if digits is None else digits,
+    return ListRma(QM=QM, QMdf=QMdf, QMp=QMp, btt=btt_, k=x.k, p=x.p, m=m, test=x.test, digits=_digits_of(x, digits),
                    type="Wald.btt", class_=_class_vec(x))
 
 
@@ -1767,10 +1804,10 @@ def _anova_att(x, btt, att, rhs, adjust, dg, fixed, digits):
     if adjust is not None:
         QSp = float(p_adjust([QSp], adjust)[0])
     return ListRma(QS=QS, QSdf=QSdf, QSp=QSp, att=att_, k=x.k, q=x.q, m=m, test=x.test,
-                   digits=x.digits if digits is None else digits, type="Wald.att")
+                   digits=_digits_of(x, digits), type="Wald.att")
 
 
-def _anova_lincomb(x, M, rhs, adjust, dg, ddd, scale):
+def _anova_lincomb(x, M, rhs, adjust, dg, ddd, scale, digits=None):
     if scale:
         npar, names, int_incl, label = x.q, x.alpha_names, x.Z_int_incl, "Z"
         coefv, vc, ddf0 = x.alpha, x.va, x.ddf_alpha
@@ -1835,7 +1872,7 @@ def _anova_lincomb(x, M, rhs, adjust, dg, ddd, scale):
     if adjust is not None:
         pval = p_adjust(pval, adjust)
     hypf = _hyp_frame(hyp)
-    digits_ = x.digits
+    digits_ = _digits_of(x, digits)
     if scale:
         return ListRma(QS=QM, QSdf=QMdf, QSp=QMp, hyp=hypf, Za=Mb, se=se, zval=zval, pval=pval, k=x.k, q=x.q, m=m,
                        test=x.test, ddf=x.ddf_alpha, digits=digits_, type="Wald.Za")
@@ -1855,7 +1892,8 @@ def _lm_sigma2(mod):
     Xd = np.column_stack([np.ones(mod.k), mod.X])
     b, *_ = np.linalg.lstsq(Xd * sw[:, None], mod.yi * sw, rcond=None)
     rss = np.sum(w * (mod.yi - Xd @ b) ** 2)
-    return rss / (mod.k - np.linalg.matrix_rank(Xd * sw[:, None]))
+    with np.errstate(divide="ignore", invalid="ignore"):   # R: NaN when there are no residual df
+        return np.float64(rss) / (mod.k - np.linalg.matrix_rank(Xd * sw[:, None]))
 
 
 def _is_nested(Xf, Xr):
@@ -1867,10 +1905,12 @@ def _is_nested(Xf, Xr):
 
 
 def _anova_models(x, object2, ddd, refit, dg):
-    if not _is_rma(object2):
+    if not _is_rma_any(object2):
         raise TypeError("Argument 'object2' must be an object of class \"rma\".")
     if isinstance(object2, RmaMh):
         raise ValueError("Function not applicable to objects of class \"rma.mh\" or \"rma.peto\".")
+    if _klass(object2) == "glmm":
+        raise ValueError("Method not available for objects of class \"rma.glmm\".")
     if type(x) is not type(object2):
         raise ValueError("Class of 'object' must be the same as class of 'object2'.")
     test = "LRT" if ddd.get("test") is None else match_arg(ddd["test"], ("LRT", "Wald"))
@@ -1893,7 +1933,7 @@ def _anova_models(x, object2, ddd, refit, dg):
         raise ValueError("Mismatch between the use of %s and %s estimation in the full versus reduced model."
                          % (model_f.method, model_r.method))
     if test == "LRT" and (model_f.method not in FE + ("ML", "REML") or model_r.method not in FE + ("ML", "REML")):
-        warnings.warn("LRTs should be based on ML/REML estimation.")
+        warnings.warn("LRTs should be based on ML/REML estimation.", MetaforWarning)
     same_X = _same_arr(model_f.X, model_r.X)
     if test == "LRT" and model_f.method == "REML" and not same_X:
         if refit:
@@ -1918,18 +1958,18 @@ def _anova_models(x, object2, ddd, refit, dg):
             parms_f, parms_r = model_f.parms, model_r.parms
         else:
             warnings.warn("REML comparisons not meaningful for models with different fixed effects\n"
-                          "(use 'refit=TRUE' to refit both models based on ML estimation).")
+                          "(use 'refit=TRUE' to refit both models based on ML estimation).", MetaforWarning)
     if test == "LRT" and not _same_arr(model_f.X, model_r.X) and not _is_nested(model_f.X, model_r.X):
-        warnings.warn("The models being compared appear not to be nested.")
+        warnings.warn("The models being compared appear not to be nested.", MetaforWarning)
     plain = not isinstance(x, RmaLs)
     if plain:
         if model_f.method in FE:
             s2f, s2r = _lm_sigma2(model_f), _lm_sigma2(model_r)
-            R2 = 100 * max(0.0, (s2r - s2f) / s2r)
+            R2 = 100 * _rmax0((s2r - s2f) / s2r)
         elif model_r.tau2 == 0:
             R2 = 0.0
         else:
-            R2 = 100 * max(0.0, (model_r.tau2 - model_f.tau2) / model_r.tau2)
+            R2 = 100 * _rmax0((model_r.tau2 - model_f.tau2) / model_r.tau2)
         tau2_f, tau2_r = model_f.tau2, model_r.tau2
     else:
         R2 = np.nan
@@ -1948,7 +1988,7 @@ def _anova_models(x, object2, ddd, refit, dg):
         return ListRma(fit_stats_f=NamedVec((n, model_f.fit_stats[col][n]) for n in names),
                        fit_stats_r=NamedVec((n, model_r.fit_stats[col][n]) for n in names), parms_f=parms_f,
                        parms_r=parms_r, LRT=LRT, pval=pval, QE_f=model_f.QE, QE_r=model_r.QE, tau2_f=tau2_f,
-                       tau2_r=tau2_r, R2=R2, method=model_f.method, class_f=_class_vec(model_f), digits=x.digits,
+                       tau2_r=tau2_r, R2=R2, method=model_f.method, class_f=_class_vec(model_f), digits=_digits_of(x, None),
                        type="LRT")
     btt_names = [n for n in model_f.X_names if n not in model_r.X_names]
     if not btt_names:
@@ -2052,6 +2092,9 @@ def _vcov_na(x, mat, kind, na):
         full = np.array(mat, dtype=float)
     if kind == "obs" and na == "na.fail" and not nn.all():
         raise ValueError("Missing values in data.")
+    if na == "na.omit" and kind in ("obs", "fitted") and int(nn.sum()) == 1:
+        # R: out[not.na, not.na] drops a 1 x 1 matrix to a bare number (no dim, no dimnames)
+        return np.float64(full[np.ix_(nn, nn)][0, 0])
     if na == "na.omit" or (kind == "resid" and na == "na.fail"):
         return _with_dimnames(full[np.ix_(nn, nn)], slab[nn])
     if kind == "fitted" and na == "na.fail":
@@ -2130,7 +2173,7 @@ def vcov(x, type="fixed", **ddd):
 
 def fitted(x, **ddd):
     """R: fitted.rma() (rma.ls: dict(location, scale)).  ``na_action`` plays R's ``options(na.action)``; by
-    default the value the model was fitted with ("na.omit" unless given)."""
+    default the value of ``get_na_action()`` when fitted() is called."""
     _chk_rma_any(x)
     na = _na_of(x, ddd)
     out = _na_vec(x.X_f @ x.beta, _nn(x), na)
@@ -2165,9 +2208,12 @@ def _clean0(v):
 
 
 def _na_of(x, ddd):
-    """The na.action in force: ``na_action`` of the call, else the one the model was fitted with, else "na.omit"."""
+    """The na.action in force: ``na_action`` of the call, else R's ``getOption("na.action")`` at the time of the
+    call (set_na_action()); R reads the option in the extractor, not when the model is fitted."""
     from .influence_diagnostics import _na
-    return _na(ddd.get("na_action"), x)
+    from .rma_util import get_na_action
+    na = ddd.get("na_action")
+    return _na(get_na_action() if na is None else na, x)
 
 
 def _named(x, out):
@@ -2178,7 +2224,13 @@ def _named(x, out):
     if len(sl) != out.size:
         nn = _nn(x)
         sl = sl[nn] if int(np.sum(nn)) == out.size else None
-    if sl is None or len(set(sl)) != out.size:
+    return out if sl is None else _named_by(sl, out)
+
+
+def _named_by(sl, out):
+    """A NamedVec of ``out`` keyed by the labels ``sl``; the plain array when the labels are not unique."""
+    out = np.asarray(out, dtype=float)
+    if len(set(sl)) != out.size:
         return out
     return NamedVec(zip([str(z) for z in sl], out))
 
@@ -2216,16 +2268,17 @@ def residuals(x, type="response", **ddd):
         # R returns the z values of rstandard() / rstudent() as they are.  Those drop the studies without yi
         # (not.na.yivi) under na.omit and keep all k.f studies otherwise, which is not the 'nn' of this function.
         from . import influence_diagnostics as _idg
-        return np.asarray((_idg.rstandard if type == "rstandard" else _idg.rstudent)(x, na_action=na).z, dtype=float)
+        tmp = (_idg.rstandard if type == "rstandard" else _idg.rstudent)(x, na_action=na)
+        return _named_by(tmp.slab, tmp.z)     # R: names(out) <- tmp$slab
     if type in ("rstandard", "rstudent"):   # R returns the z values of rstandard() / rstudent(), which apply na.action
         if klass == "sel" or _is_robust(x):   # R: rstandard() / rstudent() refuse these classes
             _not_avail(x)
         z = np.asarray((rstandard if type == "rstandard" else rstudent)(x).z, dtype=float)
         if na == "na.omit":
-            return z
+            return _named(x, z)               # R: names(out) <- tmp$slab
         out = np.full(x.k_f, np.nan)
         out[nn] = z
-        return _na_vec(out, nn, na)
+        return _named(x, _na_vec(out, nn, na))
     if type == "response":
         out = _clean0(x.yi_f - x.X_f @ x.beta)
     elif type == "pearson":
@@ -2288,8 +2341,8 @@ def weights(x, type="diagonal", **ddd):
         wi = np.asarray(_wi_mhpeto(x), dtype=float)
         nn = np.asarray(x.not_na, dtype=bool)
         if type == "diagonal":
-            return _pad_vec(wi / np.sum(wi) * 100, nn, na, "Missing values in weights.")
-        return _pad_mat(np.diag(wi), nn, na)
+            return _named(x, _pad_vec(wi / np.sum(wi) * 100, nn, na, "Missing values in weights."))
+        return _with_dimnames(_pad_mat(np.diag(wi), nn, na), _slab(x)[nn] if na == "na.omit" else _slab(x))
     if x.weighted:
         wi = np.asarray(1 / (x.vi + x.tau2) if x.weights is None else x.weights, dtype=float)
         wi = np.broadcast_to(wi, (x.k,)).copy()
@@ -2400,7 +2453,7 @@ def influence(x, digits=None, progbar=False, **ddd):
         raise ValueError("Stopped because k = 1.")
     bad = [k_ for k_ in ddd if k_ not in ("btt", "measure", "time", "code1", "code2")]
     if bad:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning)
     k, p = x.k, x.p
     btt = _set_btt(ddd.get("btt"), p, False, x.X_names)
     m = len(btt)

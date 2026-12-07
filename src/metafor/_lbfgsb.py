@@ -40,6 +40,7 @@ What differs from the C text
 """
 import math
 import warnings
+from ._warn import MetaforWarning
 from collections import namedtuple
 
 import numpy as np
@@ -1437,7 +1438,7 @@ def optim_lbfgsb(fn, par, lower=-np.inf, upper=np.inf, gr=None, control=None):
     if control:
         unknown = [k for k in control if k not in con and k not in _IGNORED]
         if unknown:
-            warnings.warn("unknown names in control: " + ", ".join(unknown))
+            warnings.warn("unknown names in control: " + ", ".join(unknown), MetaforWarning)
         for k, v in control.items():
             if k in con:
                 con[k] = v

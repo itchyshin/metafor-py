@@ -2,6 +2,7 @@
 """confint.rma.ls (R/confint.rma.ls.r and .profile.rma.ls in misc.func.hidden.profile.r): profile-likelihood CIs
 for the scale coefficients (alpha) of a location-scale model, plus Wald CIs for the location coefficients."""
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -130,9 +131,9 @@ def confint_ls(x, level=None, fixed=False, alpha=None, transf=None, targs=None, 
                 break
             con["vc.max"] -= epdiff
         if np.isnan(vc_lb):
-            warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.")
+            warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         if np.isnan(vc_ub):
-            warnings.warn("Cannot obtain upper bound of profile likelihood CI due to convergence problems.")
+            warnings.warn("Cannot obtain upper bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         res_random = np.array([[vc, vc_lb, vc_ub]])
         random_rows = ["alpha" if x.alphas == 1 else "alpha.%d" % alpha]
 

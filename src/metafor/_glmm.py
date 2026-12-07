@@ -18,7 +18,9 @@ observation" models of CM.AL, CM.EL (IRR), PLO and IRLN), the family is binomial
 every cell may carry an offset (``Clusters(..., off=)``; the offset is added to ``eta0`` inside the engine).
 """
 
+import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from numpy.polynomial.hermite_e import hermegauss
@@ -114,7 +116,7 @@ def glm_fit(X, x, n=None, fam="binomial", off=None, maxit=25, epsilon=1e-8):
             break
         devold = dev
     if not conv:
-        warnings.warn("glm.fit: algorithm did not converge", UserWarning, stacklevel=2)
+        warnings.warn("glm.fit: algorithm did not converge", MetaforWarning, stacklevel=2)
     if fam == "binomial":
         ll = binom_loglik(x, n, eta)
     else:
@@ -366,3 +368,303 @@ def observed_vcov(cl, base_fn, zl_fn, par, nu, s, nagq, h=1e-3):
             v = (f(par + e[a], nu_ + h) - f(par + e[a], nu_ - h) - f(par - e[a], nu_ + h) + f(par - e[a], nu_ - h)) / (4 * h ** 2)
             H[a, G + np.arange(k)] = H[G + np.arange(k), a] = -v
     return np.linalg.inv(H)
+
+
+# ---------------------------------------------------------------------------
+# binomial GLM with a log or identity link (measures RR, PLN and RD, PR of rma_glmm): R's glm.fit()
+# ---------------------------------------------------------------------------
+# Translated from the Julia port (src/port/glmm_engine.jl: _gl_family, _ref_dnrm2, _ref_ddot, _gl_dqrls, _ref_dgemv,
+# _gl_glm), which follows R's glm.fit(), LINPACK dqrdc2 / dqrsl and the reference BLAS of R 4.6.0.
+
+class GlmError(ArithmeticError):
+    """An error of R's glm.fit() (no valid starting values, step size cannot be corrected, ...)."""
+
+
+_EPS = np.finfo(float).eps
+_GL_THRESH = 30.0
+_GL_INVEPS = 1.0 / _EPS
+
+
+def _gl_family(link):
+    """linkfun, linkinv, mu.eta of binomial(link) as R's make.link() / C code computes them (arrays)."""
+    if link == "logit":
+        def linkfun(mu):
+            return np.log(mu / (1 - mu))
+
+        def linkinv(eta):
+            with np.errstate(over="ignore"):
+                t = np.where(eta < -_GL_THRESH, _EPS, np.where(eta > _GL_THRESH, _GL_INVEPS, np.exp(eta)))
+            return t / (1 + t)
+
+        def mueta(eta):
+            with np.errstate(over="ignore"):
+                o = 1 + np.exp(eta)
+                return np.where((eta > _GL_THRESH) | (eta < -_GL_THRESH), _EPS, np.exp(eta) / (o * o))
+    elif link == "log":
+        def linkfun(mu):
+            return np.log(mu)
+
+        def linkinv(eta):
+            with np.errstate(over="ignore"):
+                return np.maximum(np.exp(eta), _EPS)
+        mueta = linkinv
+    elif link == "identity":
+        def linkfun(mu):
+            return np.asarray(mu, float).copy()
+
+        def linkinv(eta):
+            return np.asarray(eta, float).copy()
+
+        def mueta(eta):
+            return np.ones(len(eta))
+    else:
+        raise ValueError("unknown link '%s'" % link)
+    return linkfun, linkinv, mueta
+
+
+def _gl_validmu(mu):
+    return bool(np.all(np.isfinite(mu) & (mu > 0) & (mu < 1)))
+
+
+def _gl_devres_sum(y, mu, wt):
+    """Sum of R's binomial_dev_resids (NaN for a mean outside [0, 1]), accumulated in the order of the cells."""
+    def ylogy(a, b):
+        with np.errstate(all="ignore"):
+            r = a / b
+            return np.where(a != 0, np.where(r < 0, np.nan, a * np.log(r)), 0.0)
+    d = 2 * wt * (ylogy(y, mu) + ylogy(1 - y, 1 - mu))
+    s = 0.0
+    for v in d.tolist():
+        s += v
+    return s
+
+
+def _ref_dnrm2(x):
+    """dnrm2 of the reference BLAS (LAPACK 3.10 dnrm2.f90, Blue's scaling), products accumulated with fma."""
+    fma = math.fma
+    tsml, tbig, ssml, sbig = 2.0 ** -511, 2.0 ** 486, 2.0 ** 537, 2.0 ** -538
+    notbig = True
+    asml = amed = abig = 0.0
+    for v in x:
+        ax = abs(v)
+        if ax > tbig:
+            abig = fma(ax * sbig, ax * sbig, abig)
+            notbig = False
+        elif ax < tsml:
+            if notbig:
+                asml = fma(ax * ssml, ax * ssml, asml)
+        else:
+            amed = fma(ax, ax, amed)
+    if abig > 0:
+        if amed > 0 or amed != amed:
+            abig = fma(amed * sbig, sbig, abig)
+        return (1 / sbig) * math.sqrt(abig)
+    if asml > 0:
+        if amed > 0 or amed != amed:
+            amed = math.sqrt(amed)
+            asml = math.sqrt(asml) / ssml
+            ymin, ymax = (amed, asml) if asml > amed else (asml, amed)
+            return math.sqrt(ymax ** 2 * (1 + (ymin / ymax) ** 2))
+        return (1 / ssml) * math.sqrt(asml)
+    return math.sqrt(amed)
+
+
+def _gl_dqrls(A, yv, tol=1e-11):
+    """R's Cdqrls(x, y, tol): coefficients (0 for the columns dqrdc2 pivots out) and the rank.  LINPACK dqrdc2
+    (Householder QR with R's limited column pivoting) and dqrsl with the arithmetic of R's reference BLAS."""
+    fma = math.fma
+    A = np.asarray(A, float)
+    n, p = A.shape
+    cols = [A[:, j].tolist() for j in range(p)]            # column-major, as LINPACK
+    qraux = [_ref_dnrm2(c) for c in cols]
+    work1 = list(qraux)
+    work2 = [1.0 if v == 0 else v for v in qraux]
+    jpvt = list(range(p))
+    k = p + 1                                               # 1-based count, as in dqrdc2
+    for l in range(min(n, p)):
+        while not (l + 1 >= k or qraux[l] >= work2[l] * tol):
+            for seq in (cols, jpvt, qraux, work1, work2):   # move column l to the end
+                seq.append(seq.pop(l))
+            k -= 1
+        if l == n - 1:
+            break
+        cl_ = cols[l]
+        nrmxl = _ref_dnrm2(cl_[l:])
+        if nrmxl == 0:
+            continue
+        if cl_[l] != 0:
+            nrmxl = math.copysign(nrmxl, cl_[l])
+        sc = 1.0 / nrmxl
+        for i in range(l, n):
+            cl_[i] *= sc
+        cl_[l] = 1.0 + cl_[l]
+        for j in range(l + 1, p):
+            cj = cols[j]
+            s = 0.0
+            for i in range(l, n):
+                s = fma(cl_[i], cj[i], s)
+            t = -s / cl_[l]
+            for i in range(l, n):
+                cj[i] = fma(t, cl_[i], cj[i])
+            if qraux[j] != 0:
+                tt = max(1.0 - (abs(cj[l]) / qraux[j]) ** 2, 0.0)
+                if abs(tt) < 1e-6:
+                    qraux[j] = _ref_dnrm2(cj[l + 1:])
+                    work1[j] = qraux[j]
+                else:
+                    qraux[j] *= math.sqrt(tt)
+        qraux[l] = cl_[l]
+        cl_[l] = -nrmxl
+    k = min(k - 1, n)
+    qty = np.asarray(yv, float).tolist()
+    for j in range(min(k, n - 1)):
+        if qraux[j] == 0:
+            continue
+        cj = cols[j]
+        temp = cj[j]
+        cj[j] = qraux[j]
+        s = 0.0
+        for i in range(j, n):
+            s = fma(cj[i], qty[i], s)
+        t = -s / cj[j]
+        for i in range(j, n):
+            qty[i] = fma(t, cj[i], qty[i])
+        cj[j] = temp
+    b = qty[:k]
+    for j in range(k - 1, -1, -1):
+        b[j] /= cols[j][j]
+        t = -b[j]
+        for i in range(j):
+            b[i] = fma(t, cols[j][i], b[i])
+    coef = np.zeros(p)
+    for a in range(k):
+        coef[jpvt[a]] = b[a]
+    return coef, k
+
+
+def _ref_dgemv(X, b):
+    """x %*% b with the reference dgemv (column by column, fused multiply-add)."""
+    fma = math.fma
+    n, p = X.shape
+    y = [0.0] * n
+    for j in range(p):
+        t = float(b[j])
+        col = X[:, j].tolist()
+        for i in range(n):
+            y[i] = fma(t, col[i], y[i])
+    return np.array(y)
+
+
+def glm_fit_link(X, x, n, link, off=None, maxit=25, epsilon=1e-8):
+    """R's glm(cbind(x, n - x) ~ 0 + X, family = binomial(link)) for link "logit", "log" or "identity", reproduced
+    iteration by iteration (glm.fit: mustart, IRLS, stopping rule, step halving when the deviance is not finite or
+    a fitted mean leaves (0, 1), link clamping).  Aliased columns are dropped and reported as NaN.
+
+    Returns dict(coef, vcov, ll, dev, kept, conv, mu, eta, warnings); ``warnings`` holds the messages glm.fit() would
+    give.  The errors of glm.fit() are raised as GlmError."""
+    X = np.asarray(X, float)
+    x = np.asarray(x, float)
+    wts = np.asarray(n, float)
+    N, q = X.shape
+    off = np.zeros(N) if off is None else np.asarray(off, float)
+    linkfun, linkinv, mueta = _gl_family(link)
+    gwarn = []
+    y = np.where(wts > 0, x / np.where(wts > 0, wts, 1.0), 0.0)
+    mustart = (wts * y + 0.5) / (wts + 1)
+    pos = wts > 0
+    al = alias_columns(X if pos.all() else X[pos])     # R: the QR uses only the rows with positive weight
+    kept = np.where(~al)[0]
+    Xk = X[:, kept]
+    eta = linkfun(mustart)
+    mu = linkinv(eta)
+    if not _gl_validmu(mu):
+        raise GlmError("cannot find valid starting values: please specify some")
+    rls = link in ("identity", "log")
+
+    def lin(start):
+        return (_ref_dgemv(Xk, start) if rls else Xk @ start) + off
+
+    boundary = False
+    devold = _gl_devres_sum(y, mu, wts)
+    start = np.zeros(len(kept))
+    coefold = None
+    wlast = np.zeros(N)
+    conv = False
+    for _ in range(maxit):
+        me = mueta(eta)
+        varmu = mu * (1 - mu)
+        if np.any(np.isnan(varmu[pos])):
+            raise GlmError("NAs in V(mu)")
+        if np.any(varmu[pos] == 0):
+            raise GlmError("0s in V(mu)")
+        good = pos & (me != 0)
+        z = (eta - off)[good] + (y - mu)[good] / me[good]
+        w = np.sqrt(wts[good] * me[good] ** 2 / varmu[good])
+        if rls:
+            start = _gl_dqrls(Xk[good] * w[:, None], z * w, tol=min(1e-7, epsilon / 1000))[0]
+        else:
+            start = np.linalg.lstsq(Xk[good] * w[:, None], z * w, rcond=None)[0]
+        wlast = np.zeros(N)
+        wlast[good] = w ** 2
+        eta = lin(start)
+        mu = linkinv(eta)
+        dev = _gl_devres_sum(y, mu, wts)
+        boundary = False
+        if not np.isfinite(dev):
+            if coefold is None:
+                raise GlmError("no valid set of coefficients has been found: please supply starting values")
+            gwarn.append("step size truncated due to divergence")
+            boundary = True
+            ii = 1
+            while not np.isfinite(dev):
+                if ii > maxit:
+                    raise GlmError("inner loop 1; cannot correct step size")
+                ii += 1
+                start = (start + coefold) / 2
+                eta = lin(start)
+                mu = linkinv(eta)
+                dev = _gl_devres_sum(y, mu, wts)
+        if not _gl_validmu(mu):
+            if coefold is None:
+                raise GlmError("no valid set of coefficients has been found: please supply starting values")
+            gwarn.append("step size truncated: out of bounds")
+            boundary = True
+            ii = 1
+            while not _gl_validmu(mu):
+                if ii > maxit:
+                    raise GlmError("inner loop 2; cannot correct step size")
+                ii += 1
+                start = (start + coefold) / 2
+                eta = lin(start)
+                mu = linkinv(eta)
+                dev = _gl_devres_sum(y, mu, wts)
+        if abs(dev - devold) / (abs(dev) + 0.1) < epsilon:
+            conv = True
+            devold = dev
+            break
+        devold = dev
+        coefold = start.copy()
+    dev = devold
+    if not conv:
+        gwarn.append("glm.fit: algorithm did not converge")
+    if boundary:
+        gwarn.append("glm.fit: algorithm stopped at boundary value")
+    e10 = 10 * _EPS
+    if np.any((mu > 1 - e10) | (mu < e10)):
+        gwarn.append("glm.fit: fitted probabilities numerically 0 or 1 occurred")
+    A = Xk.T @ (wlast[:, None] * Xk)
+    try:
+        Vk = np.linalg.inv(A)
+    except np.linalg.LinAlgError as err:
+        raise GlmError(str(err))
+    coef = np.full(q, np.nan)
+    coef[kept] = start
+    V = np.full((q, q), np.nan)
+    V[np.ix_(kept, kept)] = Vk
+    ll = 0.0
+    with np.errstate(all="ignore"):
+        terms = (gammaln(wts + 1) - gammaln(x + 1) - gammaln(wts - x + 1)) + x * np.log(mu) + (wts - x) * np.log1p(-mu)
+    for i in range(N):
+        if wts[i] > 0:
+            ll += float(terms[i])
+    return dict(coef=coef, vcov=V, ll=ll, dev=dev, kept=kept, conv=conv, mu=mu, eta=eta, warnings=gwarn)

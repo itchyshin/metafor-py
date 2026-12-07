@@ -15,6 +15,7 @@ import inspect
 import math
 import re
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -162,7 +163,7 @@ def _gen_finalize(x, yi_name, vi_name, measure):
     vi = np.array(x[vi_name], dtype=float, copy=True)
     is_inf = np.isinf(yi) | np.isinf(vi)
     if np.any(is_inf):
-        warnings.warn("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.", stacklevel=3)
+        warnings.warn("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.", MetaforWarning, stacklevel=3)
         yi[is_inf] = R_NA
         vi[is_inf] = R_NA
     is_nan = _nan_not_na(yi) | _nan_not_na(vi)
@@ -613,7 +614,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
                     with np.errstate(all="ignore"):   # R: 1/0 is Inf, log(0) is -Inf (numpy float semantics)
                         res.append(float(np.ravel(np.asarray(transf(np.float64(v)), dtype=float))[0]))
                 if res[-1] != res[-1] and v == v:     # R's sapply(x, transf) passes on e.g. log()'s warning
-                    warnings.warn("NaNs produced", stacklevel=3)
+                    warnings.warn("NaNs produced", MetaforWarning, stacklevel=3)
             return np.array(res)
         out_, lb, ub = sap(out_), sap(lb), sap(ub)
 
@@ -648,7 +649,7 @@ def conv_wald(out=None, ci_lb=None, ci_ub=None, zval=None, pval=None, n=None, da
             idx = [int(i) + 1 for i in np.where(large)[0]]
             txt = (", ".join(str(i) for i in idx[:5]) + ", ...") if len(idx) > 5 else ", ".join(str(i) for i in idx)
             warnings.warn("The observed outcome does not appear to be halfway between '(ci.lb, ci.ub)' in row(s): "
-                          + txt, stacklevel=2)
+                          + txt, MetaforWarning, stacklevel=2)
 
     with np.errstate(all="ignore"):
         zv = replmiss_vec(zv, -qnorm(pv / 2))
@@ -978,7 +979,7 @@ def conv_2x2(ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None
     if np.any(hasneg):
         w = np.where(hasneg)[0] + 1
         warnings.warn("There are negative cell frequencies in table%s%s." % (
-            "s " if len(w) > 1 else " ", ",".join(str(int(v)) for v in w)), stacklevel=2)
+            "s " if len(w) > 1 else " ", ",".join(str(int(v)) for v in w)), MetaforWarning, stacklevel=2)
         for a in (ai, bi, ci, di):
             a[hasneg] = R_NA
 
@@ -1263,7 +1264,7 @@ def conv_fivenum(min=None, q1=None, median=None, q3=None, max=None, n=None, data
         if not (method[0] == "luo/wan/shi" and method[1] == "luo/wan/shi"):
             method = ["luo/wan/shi", "luo/wan/shi"]
             warnings.warn("Switching to method='luo/wan/shi' (since dist='lnorm' for one or more studies).",
-                          stacklevel=2)
+                          MetaforWarning, stacklevel=2)
     test = testarg
     if method[0] in ("qe", "bc", "mln"):
         if method[0] != method[1]:
@@ -1495,7 +1496,7 @@ def _fivenum_pkg(pkg, scen, mn, a1, md, a3, mx, ns, verbose):
             res = fun(mn, a1, md, a3, mx, ns)
     except Exception as e:  # R: try(...) -> NA
         if verbose:
-            warnings.warn("Error in estmeansd::%s.mean.sd(): %s" % (pkg, e), stacklevel=3)
+            warnings.warn("Error in estmeansd::%s.mean.sd(): %s" % (pkg, e), MetaforWarning, stacklevel=3)
         return np.nan, np.nan, (None if pkg == "qe" else "norm")
     return res["est_mean"], res["est_sd"], (res["selected_dist"] if pkg == "qe" else "norm")
 

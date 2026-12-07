@@ -10,6 +10,7 @@
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from ._rhelp import quantile7 as _q7
@@ -82,7 +83,7 @@ def _match_arg(val, choices, name):
     if val in choices:
         return val
     if len(hits) != 1:
-        raise ValueError("'arg' should be one of %s" % ", ".join('"%s"' % c for c in choices))
+        raise ValueError("'arg' should be one of %s" % ", ".join("“%s”" % c for c in choices))
     return hits[0]
 
 
@@ -342,6 +343,8 @@ def _coef_names(x, which, n):
     nm = _g(x, "perm.names" if which == "beta" else "perm.names.alpha")
     if nm is None:
         nm = _g(x, "names" if which == "beta" else "alpha.names")
+        if nm is None and which == "beta":
+            nm = _g(x, "beta.names")
     if isinstance(nm, str):
         nm = [nm]
     if nm is None:
@@ -442,7 +445,7 @@ def plot_permutest(x, beta=None, alpha=None, QM=False, QS=False, breaks="Scott",
     p2defn = _match_arg(ddd.get("p2defn"), ["abs", "px2"], "p2defn") or _g(x, "p2defn")
     stat = _match_arg(ddd.get("stat"), ["test", "coef"], "stat") or _g(x, "stat")
     if ddd.get("layout") is not None:
-        warnings.warn("Argument 'layout' has been deprecated.")
+        warnings.warn("Argument 'layout' has been deprecated.", MetaforWarning)
     if trim >= 0.5:
         raise ValueError("The value of 'trim' must be < 0.5.")
     lwd = _expand_lwd_perm(lwd)
@@ -467,7 +470,8 @@ def plot_permutest(x, beta=None, alpha=None, QM=False, QS=False, breaks="Scott",
     obs1 = [obs_all[j - 1] for j in bsel]
     names1 = _coef_names(x, "beta", p)
     names1 = [names1[j - 1] for j in bsel]
-    QM_perm = None if (int_only or bool(_g(x, "skip.beta", False)) or not QM) else _num(_g(x, "QM.perm"))
+    QM_perm = None if (int_only or bool(_g(x, "skip.beta", False)) or not QM or _g(x, "QM.perm") is None) \
+        else _num(_g(x, "QM.perm"))
 
     if is_ls and not bool(_g(x, "skip.alpha", False)):
         q = int(_g(x, "q"))
@@ -483,7 +487,7 @@ def plot_permutest(x, beta=None, alpha=None, QM=False, QS=False, breaks="Scott",
         obs2 = [oa[j - 1] for j in asel]
         names2 = _coef_names(x, "alpha", q)
         names2 = [names2[j - 1] for j in asel]
-        QS_perm = _num(_g(x, "QS.perm")) if QS else None
+        QS_perm = _num(_g(x, "QS.perm")) if QS and _g(x, "QS.perm") is not None else None
     else:
         asel, QS_perm, perm2 = [], None, None
 
@@ -677,7 +681,7 @@ def plot_vif(x, breaks="Scott", freq=False, col=None, border=None, col_out=None,
     setmfrow = ddd.get("setmfrow", True)
     mainadd = ddd.get("mainadd", "")
     if ddd.get("layout") is not None:
-        warnings.warn("Argument 'layout' has been deprecated.")
+        warnings.warn("Argument 'layout' has been deprecated.", MetaforWarning)
     gdd = {k: v for k, v in ddd.items() if k not in ("tail", "setmfrow", "mainadd", "layout")}
     sim = _g(x, "sim")
     if sim is None:

@@ -6,6 +6,8 @@
 """addpoly(): add polygons (summary estimates) to a forest plot drawn by forest_plot.forest_rma()."""
 
 import math
+import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -16,7 +18,14 @@ from .rma_uni import _level
 from .plot_common import finish, predict_any
 from .forest_plot import (_MLAB, POLYLEN, apply_f, arrow_poly, current_plot, diamond, expand1, getfromenv,
                         pct_label)
-from .plot_trace import NA, Trace, coladj, fmtx, rseq
+from .plot_trace import NA, Trace, _norm_key, coladj, fmtx, rseq
+
+# names that R's text(), segments(), polygon(), rect() and lines() take through ... without a warning: the
+# graphical parameters of par() and the title arguments (checked in R 4.6.0)
+_R_GRAPHICAL_PARS = frozenset("""adj ann ask bg bty cex cex.axis cex.lab cex.main cex.sub col col.axis col.lab col.main
+col.sub crt err family fg fig fin font font.axis font.lab font.main font.sub las lend lheight ljoin lmitre lty lwd mai
+mar mex mfcol mfg mfrow mgp mkh new oma omd omi pch pin plt ps pty smo srt tck tcl usr xaxp xaxs xaxt xlog xpd yaxp
+yaxs yaxt ylbias ylog main sub xlab ylab vfont""".split())
 
 
 def _g(obj, name, default=None):
@@ -151,8 +160,15 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
         raise ValueError("Argument 'annosym' must be a vector of length 3 (or 4 or 5).")
     textpos_arg = ddd.pop("textpos", None)
     lcol = ddd.pop("lcol", "black")
-    if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
+    # R: every other argument in ... goes on to text(), segments(), polygon(), rect() and lines() (the l*() wrappers
+    # only strip the names handled above), which draw as usual and warn when it is not a graphical parameter
+    for nm in ("addpred", "addcred", "pi_type", "pi.type", "predtype", "preddist", "predtail"):
+        ddd.pop(nm, None)
+    gp = {_norm_key(nm): v for nm, v in ddd.items()}
+    for nm in gp:
+        if nm not in _R_GRAPHICAL_PARS:
+            warnings.warn('"%s" is not a graphical parameter' % nm, MetaforWarning, stacklevel=2)
+    n_before = len(tr.records)
 
     if k == 1:
         col2 = coladj(-0.60) if predstyle == "dist" else "black"
@@ -402,6 +418,10 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
             tr.text(textpos[0], rows_[i] + rowadj[0], mlab[i], pos=4, cex=cex)
             if two_rows:
                 tr.text(textpos[0], rows_[1] + rowadj[0], mlab[1], pos=4, cex=cex)
+    if gp:
+        for rec in tr.records[n_before:]:
+            for nm, v in gp.items():
+                rec["args"].setdefault(nm, v)
     return finish(tr, {}, draw, ax)
 
 

@@ -181,6 +181,8 @@ def _markers(ax, x, y, pch, cex, col, bg):
     cex = _vec(cex if cex is not None else 1, n)
     col = _vec(col if col is not None else "black", n)
     bg = _vec(bg if bg is not None else "none", n)
+    # R's points() recycles pch, cex, col and bg of any length over the points (radial(pch=1:3) with 13 studies)
+    pch, cex, col, bg = ([v[i % len(v)] for i in range(n)] for v in (pch, cex, col, bg))
     for i in range(n):
         if np.isnan(x[i]) or np.isnan(y[i]) or _is_na(pch[i]):
             continue
@@ -589,5 +591,8 @@ def _legend(ax, a):
         handles.append(Line2D([0], [0], linestyle=ls, marker=mk, color=_color(col[i]),
                               markerfacecolor=_color(ptbg[i]), markersize=8,
                               linewidth=0.75 * (1.0 if _is_na(lwd[i]) else float(lwd[i]))))
-    loc = _LEGLOC.get(g("x"), "best") if isinstance(g("x"), str) else "best"
+    loc = "best"
+    if isinstance(g("x"), str):                    # R's legend() takes an abbreviated keyword ("topr")
+        hits = [g("x")] if g("x") in _LEGLOC else [k for k in _LEGLOC if g("x") and k.startswith(g("x"))]
+        loc = _LEGLOC[hits[0]] if len(hits) == 1 else "best"
     ax.legend(handles=handles, labels=labs, loc=loc, fontsize=8 * float(g("cex", 1)), borderaxespad=0.5)

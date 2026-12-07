@@ -15,7 +15,9 @@
 # analytic gradient below is used only by the other optimisers and for reporting).
 """-2 log-likelihood style objective, analytic gradient and optimiser for rma_mv()."""
 
+import contextlib
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -99,7 +101,7 @@ def near_pd(x, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit=100):
         it += 1
         converged = conv <= conv_tol
     if not converged:
-        warnings.warn("'nearPD()' did not converge in %d iterations" % it)
+        warnings.warn("'nearPD()' did not converge in %d iterations" % it, MetaforWarning)
     d, Q = np.linalg.eigh(X)
     d, Q = d[::-1], Q[:, ::-1]
     Eps = posd_tol * abs(d[0])
@@ -130,6 +132,49 @@ def _chol_or_stop(S):
                 break
         raise ValueError("error in evaluating the argument 'x' in selecting a method for function 'chol2inv': "
                          "the leading minor of order %d is not positive" % order)
+
+
+# R's rma.mv() stops whenever nlminb() returns a convergence code other than 0.  A direct rma_mv() call departs from
+# that for singular (7) and false (8) convergence (see MVLik.optimise and COMPATIBILITY.md).  The refits that profile()
+# and confint() make must not: R takes a failed refit as NA (profile) or moves the search bound inwards (confint), so
+# a refit rescued by the fallback optimizer gives a value where R has none.
+_STRICT_NLMINB = False
+
+
+@contextlib.contextmanager
+def strict_nlminb(on=True):
+    """Within the block, any nlminb convergence code other than 0 is R's error (no fallback optimizer)."""
+    global _STRICT_NLMINB
+    old = _STRICT_NLMINB
+    _STRICT_NLMINB = bool(on)
+    try:
+        yield
+    finally:
+        _STRICT_NLMINB = old
+
+
+def refit_guard(x):
+    """The context for the refits profile() and confint() make of the rma_mv fit ``x``: R's strict rule, unless a
+    variance component of ``x`` that was estimated is zero for practical purposes (below 1e-6 of the smallest sampling
+    variance).  With a component on that boundary the likelihood of every refit is flat in it and the last bits decide
+    whether nlminb returns a convergence code or singular convergence, so R's own outcome cannot be reproduced there
+    (R converges in all refits of the fit 'boundary' of tests/port/oracle_tr/confint_rma_mv.json, the translation
+    returns code 7 in one); those fits keep the fallback of a direct call."""
+    try:
+        tiny = 1e-6 * float(np.min(np.diag(np.asarray(x.V, dtype=float)))) if np.ndim(x.V) == 2 \
+            else 1e-6 * float(np.min(np.asarray(x.V, dtype=float)))
+        fixed = getattr(x, "vc_fix", None) or {}
+        for nm in ("sigma2", "tau2", "gamma2"):
+            v = np.atleast_1d(np.asarray(getattr(x, nm, np.nan), dtype=float))
+            fx = fixed.get(nm)
+            fx = np.zeros(len(v), dtype=bool) if fx is None else np.atleast_1d(np.asarray(fx, dtype=bool))
+            used = {"sigma2": getattr(x, "withS", False), "tau2": getattr(x, "withG", False),
+                    "gamma2": getattr(x, "withH", False)}[nm]
+            if used and len(fx) == len(v) and np.any((v <= tiny) & ~fx):
+                return strict_nlminb(False)
+    except Exception:  # noqa: BLE001
+        pass
+    return strict_nlminb(True)
 
 
 class Term:
@@ -597,14 +642,14 @@ class MVLik:
                 # convergence code, so R stops with an error in some such fits and not in others.  Any other code
                 # (iteration or evaluation limit) is an error, as in R.
                 code = res["iv1"]
-                if code not in (7, 8):
+                if code not in (7, 8) or _STRICT_NLMINB:
                     raise ValueError("Optimizer (nlminb) did not achieve convergence (convergence = %d)." % res["convergence"])
                 # Deliberate difference from R (COMPATIBILITY.md): say so, so that nobody reads the result as R's.
                 warnings.warn("nlminb returned convergence code %d (%s). R may stop with an error in this situation "
                               "('Optimizer (nlminb) did not achieve convergence'); this fit instead retried with the "
                               "BFGS + Newton optimizer from the starting values. This often happens when a variance "
                               "component is at or near zero. Check the estimates, or try another optimizer or starting "
-                              "values." % (code, "singular convergence" if code == 7 else "false convergence"))
+                              "values." % (code, "singular convergence" if code == 7 else "false convergence"), MetaforWarning)
                 x, f = minimize_newton(fun, x0, jac)
                 gn = float(np.max(np.abs(jac(x))))
                 if not (np.isfinite(f) and gn < 1e-5):

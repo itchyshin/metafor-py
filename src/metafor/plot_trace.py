@@ -361,6 +361,21 @@ class Trace:
         rec["usr"] = list(self.usr)
         return rec
 
+    def legend(self, *pos, **kw):
+        """R: legend(x, y, legend, ...).  A character ``x`` is a position keyword and goes through
+        match.arg() (partial matching, as in R), so legend="oops" stops with R's message."""
+        x = pos[0] if pos else kw.get("x")
+        if isinstance(x, str) or (isinstance(x, (list, tuple, np.ndarray)) and len(x) > 0
+                                  and all(isinstance(v, str) for v in x)):
+            if not isinstance(x, str):
+                if len(x) > 1:
+                    raise ValueError("'arg' must be of length 1")
+                x = x[0]
+            from ._rhelp import match_arg
+            match_arg(x, ["bottomright", "bottom", "bottomleft", "left", "topleft", "top", "topright", "right",
+                          "center"])
+        return self._add("legend", pos, kw)
+
     def qqnorm(self, y, **kw):
         """R: qqnorm(y, ...) (draws via plot.default): x = qnorm(ppoints(n))[order(order(y))]."""
         from scipy.stats import norm

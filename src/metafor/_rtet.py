@@ -14,6 +14,7 @@
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from ._fma import fma as _fma
@@ -398,7 +399,7 @@ def rtet(ai, bi, ci, di, maxcor=0.9999):
                      [rho0, qnorm((ai + bi) / ni), qnorm((ai + ci) / ni)])
         H = _optimhess(lambda p: fn(p, False), par)
     except (RuntimeError, ValueError, ArithmeticError):
-        warnings.warn("Could not estimate tetrachoric correlation coefficient.")
+        warnings.warn("Could not estimate tetrachoric correlation coefficient.", MetaforWarning)
         return math.nan, math.nan
 
     try:
@@ -406,7 +407,7 @@ def rtet(ai, bi, ci, di, maxcor=0.9999):
         Li = np.linalg.inv(Lc)
         vi = float((Li.T @ Li)[0, 0])  # chol2inv(chol(H))[1,1]
     except np.linalg.LinAlgError:
-        warnings.warn("Could not estimate sampling variance of tetrachoric correlation coefficient.")
+        warnings.warn("Could not estimate sampling variance of tetrachoric correlation coefficient.", MetaforWarning)
         vi = None  # R: NA (not NaN), so escalc() keeps yi
 
     yi = par[0]

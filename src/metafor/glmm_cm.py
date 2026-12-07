@@ -26,6 +26,7 @@ given.  Otherwise (other optimizers; FE with default settings) the exact maximum
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import integrate, optimize, stats
@@ -277,7 +278,7 @@ def _ml_objective(grid, T, X, p):
 # ----------------------------------------------------------------------------------------------------------------
 
 def _warn(msg):
-    warnings.warn(msg, UserWarning, stacklevel=3)
+    warnings.warn(msg, MetaforWarning, stacklevel=3)
 
 
 def fit_cm_el(c, base):

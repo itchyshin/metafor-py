@@ -72,11 +72,35 @@ def _chkclass(cls, obj, must=None, notav=()):
         raise ValueError("Method not available for objects of class \"%s\"." % cls[0])
 
 
-def _na_default(x, na_action):
-    """``na_action`` of the call, else the one the model was fitted with, else "na.omit"."""
-    if na_action is None:
-        na_action = getattr(x, "na_action", None)
-    return "na.omit" if na_action is None else na_action
+def _implicit_class(x):
+    """R's class(x) (with the implicit classes S3 dispatch uses) of a Python value that is not a fitted model."""
+    if x is None:
+        return ["NULL"]
+    if isinstance(x, (dict, RDataFrame)):
+        return ["data.frame"] if isinstance(x, RDataFrame) else ["list"]
+    a = np.asarray(x) if isinstance(x, (bool, int, float, str, list, tuple, np.ndarray, np.generic)) else None
+    if a is None or a.dtype.kind not in "biufUS":
+        return ["list"] if isinstance(x, (list, tuple)) else [type(x).__name__]
+    mode = {"b": ["logical"], "i": ["integer", "numeric"], "u": ["integer", "numeric"], "f": ["double", "numeric"],
+            "U": ["character"], "S": ["character"]}[a.dtype.kind]
+    return (["matrix", "array"] if a.ndim == 2 else ["array"] if a.ndim > 2 else []) + mode
+
+
+def no_method(generic, x):
+    """R's error of a generic that has no method for class(x) (UseMethod)."""
+    cls = _implicit_class(x)
+    txt = cls[0] if len(cls) == 1 else "c(%s)" % ", ".join("'%s'" % c for c in cls)
+    raise TypeError("no applicable method for '%s' applied to an object of class \"%s\"" % (generic, txt))
+
+
+def _is_atomic(x):
+    return _implicit_class(x)[-1] in ("logical", "numeric", "character")
+
+
+def _na_default(na_action):
+    """``na_action`` of the call, else R's ``getOption("na.action")`` at the time of the call (set_na_action())."""
+    from .rma_util import get_na_action
+    return get_na_action() if na_action is None else na_action
 
 
 def _chk_na(na_action):
@@ -89,7 +113,7 @@ def _chk_na(na_action):
 # ----------------------------------------------------------------------------------------------------------------
 
 def formula_rma(x, type="mods", **ddd):
-    """R: formula(x, type = c("mods", "yi", "scale")).  Returns the formula string, or None (R: NULL)."""
+    """R: formula(x, type = c("mods", "yi", "scale")).  Returns the formula as R deparses it, or None (R: NULL)."""
     cls = _rclass(x)
     _chkclass(cls, "x", must="rma")
     types = ("mods", "yi", "scale")
@@ -99,7 +123,8 @@ def formula_rma(x, type="mods", **ddd):
     type = m[0]
     if type == "scale" and "rma.ls" not in cls:
         raise ValueError("Can only use type='scale' for location-scale models.")
-    return getattr(x, {"mods": "formula_mods", "yi": "formula_yi", "scale": "formula_scale"}[type], None)
+    f = getattr(x, {"mods": "formula_mods", "yi": "formula_yi", "scale": "formula_scale"}[type], None)
+    return deparse_formula(f) if isinstance(f, str) else f       # R returns a formula, which has no spacing of its own: the text is R's deparse
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -130,14 +155,14 @@ def model_matrix_rma(x, asdf=False, na_action=None, **ddd):
 
     Returns the model matrix (2-d array; a :class:`RDataFrame` when ``asdf=True``); for location-scale models a dict
     ``{"location": ..., "scale": ...}``.  ``na_action`` plays the role of R's ``options(na.action)`` (by default the
-    value the model was fitted with, "na.omit" unless given):
+    value of ``get_na_action()`` when this is called, as R reads the option at that time):
     "na.omit" gives ``X``, "na.exclude"/"na.pass" give ``X.f`` (rows with missing values kept).
 
     R quirk kept: with "na.fail" and no missing values R never assigns its result variable and fails with
     "object 'out' not found" (unless a global variable ``out`` happens to exist)."""
     cls = _rclass(x)
     _chkclass(cls, "object", must="rma")
-    na_action = _na_default(x, na_action)
+    na_action = _na_default(na_action)
     _chk_na(na_action)
     not_na = np.asarray(getattr(x, "not_na", np.ones(0, bool)), dtype=bool)
     if na_action == "na.fail":
@@ -146,8 +171,8 @@ def model_matrix_rma(x, asdf=False, na_action=None, **ddd):
         raise NameError("object 'out' not found")
     out = x.X if na_action == "na.omit" else x.X_f
     out = np.asarray(out, dtype=float)
-    if asdf:
-        out = _asdf(out, _colnames(x))
+    if asdf:   # R: X of rma.mh / rma.peto fits has no column names (the data frame column is then V1)
+        out = _asdf(out, None if ("rma.mh" in cls or "rma.peto" in cls) else _colnames(x))
     if "rma.ls" in cls:
         Z = x.Z if na_action == "na.omit" else x.Z_f
         Z = np.asarray(Z, dtype=float)
@@ -609,7 +634,7 @@ def simulate_rma(x, nsim=1, seed=None, olim=None, na_action=None, **ddd):
     _chkclass(cls, "object", must="rma", notav=("rma.gen", "rma.glmm", "rma.mh", "rma.peto", "rma.uni.selmodel"))
     if getattr(x, "X", None) is None:
         raise ValueError("Information needed to simulate values is not available in the model object.")
-    na_action = _na_default(x, na_action)
+    na_action = _na_default(na_action)
     _chk_na(na_action)
     if r_rng._S.mt is None:                                       # R: runif(1) if .Random.seed does not exist yet
         r_rng.runif(1)

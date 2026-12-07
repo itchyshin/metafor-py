@@ -12,6 +12,7 @@ ylim, method, vc, maxll, exp); with neither tau2 nor delta given, all components
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -147,9 +148,16 @@ def profile_selmodel(fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=
     if np.all(np.isnan(lls)):
         warns.append("All model fits failed. Cannot draw profile likelihood plot.")
     for w in warns:
-        warnings.warn(w)
+        warnings.warn(w, MetaforWarning)
     if exp:
         lls, maxll = np.exp(lls), np.exp(maxll)
     yl = _ylim(lls, maxll, xl, vc, ylim, exp)
+    # R: the axis label and title the plot uses (expressions, kept as R deparses them)
+    if comp == "tau2":
+        xlab, title = 'expression(paste(tau^2, " Value"))', 'expression(paste("Profile Plot for ", tau^2))'
+    elif int(x.deltas) == 1:
+        xlab, title = 'expression(paste(delta, " Value"))', 'expression(paste("Profile Plot for ", delta))'
+    else:
+        xlab, title = 'delta[%d] ~ "Value"' % (pos + 1), '"Profile Plot for" ~ delta[%d]' % (pos + 1)
     return {comp: vcs, "ll": lls, "beta": beta, "ci.lb": cil, "ci.ub": ciu, "comps": 1, "ylim": yl,
-            "method": x.method, "vc": vc, "maxll": maxll, "exp": exp, "warnings": warns}
+            "method": x.method, "vc": vc, "maxll": maxll, "xlab": xlab, "title": title, "exp": exp, "warnings": warns}

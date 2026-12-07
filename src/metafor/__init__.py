@@ -69,6 +69,8 @@ _influence_weights = weights
 def weights(x, *a, **kw):
     # rma.mh / rma.peto, rma.mv (weights_mv) and the classes R refuses (rma.glmm, selmodel) go to uni_methods
     use_uni_methods = isinstance(x, (RmaMh, RmaPeto)) or _uni_methods_mod._klass(x) in ("mv", "glmm", "sel")
+    if kw.get("na_action") is None and len(a) < 2:   # R reads options(na.action) when weights() is called
+        kw["na_action"] = get_na_action()
     return (_uni_methods_mod.weights if use_uni_methods else _influence_weights)(x, *a, **kw)
 weights.__doc__ = _influence_weights.__doc__
 from .formula_utils import model_matrix_rhs
@@ -111,6 +113,7 @@ __all__ += ["weights", "residuals", "vcov", "df_residual", "nobs", "coef", "fitt
 from .tr_contrast_pair_vector_matrix_helpers import contrmat, pairmat, vec2mat, cmicalc
 from .tr_deltamethod_and_se_generics import (deltamethod, DeltaMethod, coef_deltamethod, vcov_deltamethod,
     render_deltamethod, print_deltamethod, se, se_default, se_rma)
+from . import tr_rma_model_object_utilities as _rma_utils_mod
 from .tr_rma_model_object_utilities import (formula_rma, model_matrix_rma, update_rma, simulate_rma, update_formula,
     deparse_formula, fit_call, RmaCall, rnorm)
 from .tr_list_rma_vcovmat import (subset_list_rma, set_list_rma, head_list_rma, tail_list_rma,
@@ -154,17 +157,22 @@ register_escalc_methods()
 # residuals, ranef, blup, anova, confint, predict, logLik, AIC, BIC, fitstats, nobs and df_residual dispatch inside
 # uni_methods; the wrappers below cover the generics whose methods live in several modules.
 import functools as _functools
+import inspect as _inspect
 from . import glmm_methods as _glmm_mod
+from . import _warn as _warn_mod
+from .tr_other_rma_mv_extractor_diagnostic_methods import chk_par_mv as _chk_par_mv
 from .uni_methods import sigma
 
 
 def _guard(fn, rname, notav=(), nomethod=()):
     """Wrap ``fn`` with R's class checks: classes in ``notav`` get "Method not available ...", classes in
-    ``nomethod`` get "no applicable method ..." (tags as in uni_methods._klass, plus 'robust')."""
+    ``nomethod`` get "no applicable method ..." (tags as in uni_methods._klass, plus 'robust', 'mhpeto' for
+    rma.mh / rma.peto fits and 'ls' for rma.ls fits)."""
     @_functools.wraps(fn)
     def g(x, *a, **kw):
         tag = _uni_methods_mod._klass(x)
-        tags = {tag, "robust" if _uni_methods_mod._is_robust(x) else None}
+        tags = {tag, "robust" if _uni_methods_mod._is_robust(x) else None,
+                "mhpeto" if isinstance(x, (RmaMh, RmaPeto)) else None, "ls" if isinstance(x, RmaLs) else None}
         if tags & set(nomethod):
             _uni_methods_mod._no_method(rname, x)
         if tags & set(notav):
@@ -173,15 +181,57 @@ def _guard(fn, rname, notav=(), nomethod=()):
     return g
 
 
+def _progpar(fn, mv=False, dots=True):
+    """Give ``fn`` R's ``progbar``, ``parallel``, ``ncpus`` and ``cl`` arguments.
+
+    R: every method of cumul, leave1out, rstudent, cooks.distance and dfbetas has ``progbar``; the rma.mv methods of
+    rstudent, cooks.distance and dfbetas (``mv=True``) also have ``parallel``, ``ncpus`` and ``cl``.  The port
+    fits the leave-one-out models one after another, so the result is the one of the default call; for an
+    rma.mv fit the three arguments are checked as R checks them.  Where R's method does not have them (rma.uni,
+    rma.mh, rma.peto fits) they fall into R's ``...``: ``dots=True`` gives R's warning (``.chkdots()``),
+    ``dots=False`` is for rstandard, whose methods ignore ``...`` without a warning (and have no ``progbar``).
+    ``progbar=True`` draws a bar only where the function behind already draws one (influence, cooks_distance)."""
+    takes_progbar = "progbar" in _inspect.signature(fn).parameters
+
+    @_functools.wraps(fn)
+    def g(x, *a, **kw):
+        given = [n for n in kw if n in ("progbar", "parallel", "ncpus", "cl")]
+        if not given:
+            return fn(x, *a, **kw)
+        progbar = kw.pop("progbar", False)
+        par = {n: kw.pop(n) for n in ("parallel", "ncpus", "cl") if n in kw}
+        if mv and isinstance(x, RmaMv):
+            _chk_par_mv(par.get("parallel", "no"), par.get("ncpus", 1), par.get("cl"))
+        elif dots and par:
+            extra = [n for n in given if n != "progbar"]       # in the order of the call, as R lists them
+            _warn_mod.warn("Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ",
+                                                                  ", ".join("'%s'" % n for n in extra)))
+        if takes_progbar and "progbar" in given:
+            kw["progbar"] = progbar
+        return fn(x, *a, **kw)
+    # the signature that help() and inspect show: the one of fn plus R's arguments
+    sig = _inspect.signature(fn)
+    new = [("progbar", False)] * (dots and not takes_progbar) + [("parallel", "no"), ("ncpus", 1), ("cl", None)] * mv
+    pars = [p for p in sig.parameters.values() if p.kind != p.VAR_KEYWORD]
+    pars += [_inspect.Parameter(n, _inspect.Parameter.KEYWORD_ONLY, default=d) for n, d in new if n not in sig.parameters]
+    pars += [p for p in sig.parameters.values() if p.kind == p.VAR_KEYWORD]
+    g.__signature__ = sig.replace(parameters=pars)
+    return g
+
+
 # R refuses these for robust.rma and rma.uni.selmodel fits, and has no method for rma.glmm (influence and
-# leave1out have no method for rma.mv either).
-rstandard = _guard(rstandard, "rstandard", notav=("robust", "sel"), nomethod=("glmm",))
-rstudent = _guard(rstudent, "rstudent", notav=("robust", "sel"), nomethod=("glmm",))
-hatvalues = _guard(hatvalues, "hatvalues", notav=("sel",), nomethod=("glmm",))
-cooks_distance = _guard(cooks_distance, "cooks.distance", notav=("sel",), nomethod=("glmm",))
-dfbetas = _guard(dfbetas, "dfbetas", notav=("robust", "sel"), nomethod=("glmm",))
-influence = _guard(influence, "influence", notav=("robust", "sel"), nomethod=("glmm", "mv"))
-leave1out = _guard(leave1out, "leave1out", notav=("robust", "sel"), nomethod=("glmm", "mv"))
+# leave1out have no method for rma.mv either).  hatvalues, cooks.distance, dfbetas and influence have no method
+# for rma.mh / rma.peto; rstudent, cooks.distance, dfbetas and influence are refused for rma.ls.
+# The class checks come first, as in R (R's dispatch fails, or the method stops, before any other argument is read).
+rstandard = _guard(_progpar(rstandard, dots=False), "rstandard", notav=("robust", "sel"), nomethod=("glmm",))
+rstudent = _guard(_progpar(rstudent, mv=True), "rstudent", notav=("robust", "sel", "ls"), nomethod=("glmm",))
+hatvalues = _guard(hatvalues, "hatvalues", notav=("sel",), nomethod=("glmm", "mhpeto"))
+cooks_distance = _guard(_progpar(cooks_distance, mv=True), "cooks.distance", notav=("sel", "ls"),
+                        nomethod=("glmm", "mhpeto"))
+dfbetas = _guard(_progpar(dfbetas, mv=True), "dfbetas", notav=("robust", "sel", "ls"), nomethod=("glmm", "mhpeto"))
+influence = _guard(influence, "influence", notav=("robust", "sel", "ls"), nomethod=("glmm", "mv", "mhpeto"))
+leave1out = _guard(_progpar(leave1out), "leave1out", notav=("robust", "sel"), nomethod=("glmm", "mv"))
+cumul = _progpar(cumul)
 
 _profile_uni_mv = profile
 
@@ -224,12 +274,18 @@ def model_matrix(x, *args, **kw):
         return model_matrix_rhs(x, *args, **kw)
     if _uni_methods_mod._klass(x) == "glmm" and not args and not kw:
         return _glmm_mod.model_matrix(x)
+    if not _rma_utils_mod._rclass(x):   # R: model.matrix.default() on something that is not a fitted model
+        raise TypeError("$ operator is invalid for atomic vectors" if _rma_utils_mod._is_atomic(x)
+                        else "no terms component nor attribute")
     return model_matrix_rma(x, *args, **kw)
 
 
 def formula(x, type="mods", **ddd):
     """R: formula(x, type = c("mods", "yi", "scale")): the formula of a fitted model, spaced as R prints it
     (None when there is none)."""
+    if not _rma_utils_mod._rclass(x):   # R: formula.default() / formula.character() on something that is not a fitted model
+        raise TypeError("invalid formula \"%s\": not a call" % x if isinstance(x, str) and "~" not in x
+                        else "invalid formula")
     f = formula_rma(x, type=type, **ddd)
     return deparse_formula(f) if isinstance(f, str) else f
 
@@ -325,6 +381,8 @@ def points(x, *args, **kw):
 
 def simulate(object, *args, **kw):
     """R: simulate() for fitted rma models (simulate.rma)."""
+    if not _rma_utils_mod._rclass(object):
+        _rma_utils_mod.no_method("simulate", object)
     return simulate_rma(object, *args, **kw)
 
 

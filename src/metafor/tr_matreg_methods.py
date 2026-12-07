@@ -13,6 +13,7 @@ probability (alpha); a user-supplied ``level`` follows R's ``.level()`` (95, 0.9
 import math
 import sys
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -34,9 +35,9 @@ def _level(level):
     return 1 - level if level > 0.5 else level
 
 
-def _need(x, cls, name):
-    if not isinstance(x, cls):
-        raise TypeError("Argument must be an object of class \"%s\"." % name)
+def _need(x, cls, name, arg="x"):
+    if not isinstance(x, cls):          # R: .chkclass() names the argument of the method ('object' or 'x')
+        raise TypeError("Argument '%s' must be an object of class \"%s\"." % (arg, name))
 
 
 class SummaryMatreg(Matreg):
@@ -69,7 +70,7 @@ class PredictMatreg(_Res):
 
 def summary_matreg(object, digits=None):
     """R: summary.matreg() -- the fit with the full digits vector stored, classed for print.summary.matreg."""
-    _need(object, Matreg, "matreg")
+    _need(object, Matreg, "matreg", "object")
     res = SummaryMatreg(object)
     res["digits"] = get_digits(object.get("digits"), digits)
     return res
@@ -110,7 +111,8 @@ def format_summary_matreg(x, digits=None, signif_stars=True, signif_legend=None)
     out = [format_matreg(Matreg(x), digits=dg, signif_stars=signif_stars, signif_legend=signif_legend)]
     if x["test"] == "t":
         fdf = list(x["Fdf"])
-        out.append("Residual standard error: " + fmtx1(math.sqrt(x["sigma2.reml"]), dg["se"]))
+        sigma = math.sqrt(x["sigma2.reml"]) if x["sigma2.reml"] >= 0 else float("nan")     # R: sqrt(<0) is NaN
+        out.append("Residual standard error: " + fmtx1(sigma, dg["se"]))
         out.append(" on %s degrees of freedom\n" % rnum(fdf[1]))
         out.append("Multiple R-squared: " + fmtx1(x["R2"], dg["het"]))
         out.append(",  Adjusted R-squared: " + fmtx1(x["R2adj"], dg["het"]) + "\n")
@@ -136,9 +138,9 @@ def print_matreg(x, digits=None, signif_stars=True, signif_legend=None, file=Non
 
 def confint_matreg(object, parm=None, level=None, digits=None):
     """R: confint.matreg()."""
-    _need(object, Matreg, "matreg")
+    _need(object, Matreg, "matreg", "object")
     if parm is not None:
-        warnings.warn("Argument 'parm' (currently) ignored.")
+        warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
     x = object
     if level is None:
         level = x["level"]
@@ -190,7 +192,7 @@ def predict_matreg(object, newmods=None, intercept=None, addx=False, level=None,
     (R: a matrix; dimnames via ``colnames`` / ``rownames``).  ``na_action`` plays R's ``getOption('na.action')``.
     Returns a :class:`PredictMatreg`, or ``{'pred': PredictMatreg, 'vcov': ndarray, 'vcov_names': [...]}`` when
     ``vcov=True`` and no ``transf`` is given."""
-    _need(object, Matreg, "matreg")
+    _need(object, Matreg, "matreg", "object")
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):
         raise ValueError("Unknown 'na.action' specified under options().")
     x = object
@@ -275,7 +277,7 @@ def predict_matreg(object, newmods=None, intercept=None, addx=False, level=None,
             X_new = X_new[:, np.argsort(pos, kind="stable")]
     if not singlemod and X_new.shape[1] == p:
         if int_spec:
-            warnings.warn("Arguments 'intercept' ignored when 'newmods' includes 'p' columns.")
+            warnings.warn("Arguments 'intercept' ignored when 'newmods' includes 'p' columns.", MetaforWarning)
     elif x["intercept"]:
         X_new = np.column_stack([np.full(X_new.shape[0], 1.0 if intercept else 0.0), X_new])
     if X_new.shape[1] != p:

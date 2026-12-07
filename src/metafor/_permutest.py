@@ -14,6 +14,7 @@ and so converges to the same p-value only up to Monte Carlo error.  This is a do
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -31,6 +32,14 @@ class PermutestRmaUni:
 
     def __contains__(self, key):
         return hasattr(self, key.replace(".", "_"))
+
+    def format(self, digits=None):
+        """Text that R's print() would write (ends with a blank line)."""
+        from .tr_print_permutest_gosh_profile_selmodel import render_permutest
+        return render_permutest(self, digits=digits, beta_names=getattr(self, "beta_names", None))
+
+    def __str__(self):
+        return self.format()[:-1]
 
     def __repr__(self):
         return "<permutest.rma.uni exact_iter=%s pval=%s QMp=%.6g>" % (
@@ -104,7 +113,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
         raise ValueError("Information needed to carry out permutation test is not available in the model object.")
     bad = [a for a in ddd if a not in ("tol", "time", "seed", "verbose", "fixed", "code1", "code2")]
     if bad:      # R .chkdots() wording
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)), MetaforWarning)
     fixed = bool(ddd.get("fixed", False))
     iter = int(round(iter))
     if iter <= 1:
@@ -228,7 +237,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
         if 1 / X_iter > level / (1 if con["cialt"] == "one.sided" else 2):
             permci = False
             warnings.warn("Cannot obtain %g%% permutation-based CI; number of permutations (%d) too low."
-                          % (100 * (1 - x.level), X_iter))
+                          % (100 * (1 - x.level), X_iter), MetaforWarning)
         else:
             if isinstance(permci, bool):
                 coefs = list(range(p))

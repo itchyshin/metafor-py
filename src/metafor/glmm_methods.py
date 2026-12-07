@@ -11,6 +11,7 @@ the same fields (beta, vb, tau2, X, yi, ...), so they are applied to a view of t
 refuses for ``rma.glmm`` raise errors with R's text."""
 
 import math
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -179,7 +180,7 @@ def print_rma_glmm(x, digits=None, showfit=False, signif_stars=True, signif_lege
     if extra:
         import warnings
         warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(extra) > 1 else "",
-                                                               ", ".join("'%s'" % k for k in extra)))
+                                                               ", ".join("'%s'" % k for k in extra)), MetaforWarning)
     (file or sys.stdout).write(render_rma_glmm(x, digits, showfit, signif_stars, signif_legend, ddd.get("num", False)))
 
 

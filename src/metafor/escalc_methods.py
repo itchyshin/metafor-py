@@ -42,6 +42,7 @@ import copy as _copy
 import math
 import re
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import linalg, stats
@@ -77,6 +78,12 @@ class AttrArray(np.ndarray):
     def __array_finalize__(self, obj):
         self.attrs = _copy.deepcopy(getattr(obj, "attrs", None)) or {}
         self.kind = getattr(obj, "kind", None)
+
+    def __getitem__(self, key):
+        out = super().__getitem__(key)
+        if isinstance(out, AttrArray):   # R: x[i] drops the attributes (arithmetic keeps them)
+            out.attrs = {}
+        return out
 
 
 # ---------------------------------------------------------------------------------------------
@@ -200,7 +207,10 @@ def default_digits(v=4):
     >>> sorted(mf.default_digits())
     ['ci', 'est', 'fit', 'het', 'pval', 'se', 'sevar', 'test', 'var']
     """
-    return {n: v for n in _DIGIT_NAMES}
+    res = {n: v for n in _DIGIT_NAMES}
+    if res["pval"] <= 1:      # R: the digits for the p-value are at least 2
+        res["pval"] = 2
+    return res
 
 
 def _get_digits(xdigits, digits=_MISSING):
@@ -307,7 +317,7 @@ def _take(a, kind, idx):
         out = out.astype(float)
         out[na] = np.nan
     elif kind == "integer":
-        if na.any():
+        if na.any() or (out.dtype.kind == "f" and np.isnan(out).any()):   # an integer column with NA is float64
             out = out.astype(float)
             out[na] = np.nan
         else:
@@ -398,8 +408,78 @@ def _make_escalc(t):
     return x
 
 
+PANDAS_ESCALC_KEY = "metafor.escalc"   # DataFrame.attrs key: R's class and object attributes of a bundled data set
+
+
+def _is_pandas(x):
+    return hasattr(x, "iloc") and hasattr(x, "columns") and hasattr(x, "index") and hasattr(x, "attrs")
+
+
+def _table_pandas(df):
+    """The Table of a pandas DataFrame, with the R attributes that ``load_dataset()`` keeps in ``df.attrs``.
+
+    R's bundled escalc data sets (dat.bangertdrowns2004, ...) are escalc objects: class c("escalc", "data.frame"),
+    object attributes ``yi.names``, ``vi.names``, ``digits``, and ``measure`` / ``ni`` on the yi columns.  A column's
+    ``measure`` and ``ni`` are used only while ``_rhelp.pandas_measure`` / ``pandas_ni`` still recognise the column.
+    A DataFrame without the stored class is a plain data.frame (class "data.frame")."""
+    from ._rhelp import pandas_measure, pandas_ni
+    meta = df.attrs.get(PANDAS_ESCALC_KEY) if isinstance(df.attrs, dict) else None
+    meta = meta if isinstance(meta, dict) else {}
+    rkinds = meta.get("kinds") if isinstance(meta.get("kinds"), dict) else {}
+    names, cols, kinds, cattrs, levels = [], [], [], [], []
+    for nm in df.columns:
+        s = df[nm]
+        if getattr(s, "ndim", 1) != 1:
+            raise ValueError("Column name '%s' is not unique." % nm)
+        cats = getattr(s.dtype, "categories", None)
+        if cats is not None:
+            kind, lv = "factor", [str(v) for v in cats]
+            vals = np.array([None if (v is None or v != v) else str(v) for v in s.tolist()], dtype=object)
+        else:
+            vals, lv = s.to_numpy(), None
+            kind = _infer_kind(vals)
+            if kind == "double" and rkinds.get(str(nm)) == "integer":   # R integer with NA: float64 in pandas
+                v = np.asarray(vals, dtype=float)
+                ok = ~np.isnan(v)
+                if np.all(v[ok] == np.round(v[ok])):
+                    kind = "integer"
+        names.append(str(nm))
+        cols.append(_norm(vals, kind))
+        kinds.append(kind)
+        levels.append(lv)
+        a = {}
+        ni = pandas_ni(df, nm)
+        if ni is not None:
+            a["ni"] = np.asarray(ni, dtype=float)
+        m = pandas_measure(df, nm)
+        if m:
+            a["measure"] = [str(m)]
+        cattrs.append(a or None)
+    labels = df.index.tolist()
+    n = len(labels)
+    if all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in labels) \
+            and not meta.get("row_names_given"):
+        # integer labels are 0-based positions (pandas' default index); R's automatic row names are 1, 2, ...
+        rn, rn_int = [str(int(v) + 1) for v in labels], True
+        auto = rn == [str(i + 1) for i in range(n)]
+    else:
+        rn = [str(v) for v in labels]
+        rn_int, auto = all(re.fullmatch(r"-?[0-9]+", r) is not None for r in rn), False
+    attrs = {}
+    if meta.get("digits") is not None:
+        dg = meta["digits"]
+        attrs["digits"] = dict(dg) if isinstance(dg, dict) else dg
+    for key in _VAR_ATTRS:
+        if meta.get(key) is not None:
+            attrs[key] = [str(v) for v in meta[key]]
+    cls = tuple(meta.get("class") or ("data.frame",))
+    return Table(names, cols, kinds, cattrs, levels, rn, rn_int, auto, attrs, cls)
+
+
 def _table(x):
     """The Table of an Escalc object (built / re-synchronised when necessary)."""
+    if _is_pandas(x):      # a bundled data set from load_dataset(): R's escalc object, attributes from df.attrs
+        return _table_pandas(x)
     t = getattr(x, "_meta", None)
     cols = getattr(x, "_cols", None)
     if t is not None:
@@ -939,6 +1019,12 @@ def _as_table(a):
     raise TypeError("unsupported argument for cbind/rbind: %r" % type(a))
 
 
+def _rframe_as_dict(a):
+    """An R data.frame (the port's RFrame) as a dict of its columns (R: cbind(escalc, data.frame))."""
+    from .reshape import RFrame
+    return dict(zip(a.names, a._cols)) if isinstance(a, RFrame) else a
+
+
 def cbind_escalc(*args, **named):
     """Combine ``Escalc`` objects and variables column-wise.
 
@@ -973,7 +1059,7 @@ def cbind_escalc(*args, **named):
     >>> mf.cbind_escalc(dat, extra=[1, 2]).keys()
     ['yi', 'vi', 'extra']
     """
-    items = [(None, a) for a in args] + list(named.items())
+    items = [(None, _rframe_as_dict(a)) for a in args] + [(k, _rframe_as_dict(v)) for k, v in named.items()]
     first_is_escalc = isinstance(items[0][1], Escalc)
     parts = []  # (names, cols, kinds, cattrs, levels, table-or-None, is_escalc)
     nrows = []
@@ -1287,7 +1373,7 @@ def summary_escalc(object, out_names=("sei", "zi", "pval", "ci.lb", "ci.ub"), va
         out_names = _make_names(out_names, unique=True)
         warnings.warn("Argument 'out.names' does not contain syntactically valid variable names.\n"
                       "Variable names adjusted to: out.names = c('%s','%s','%s','%s','%s')." % tuple(out_names),
-                      UserWarning)
+                      MetaforWarning)
     transf_on = callable(transf)
     if var_names is None:
         if t.attrs.get("yi.names"):
@@ -1309,7 +1395,7 @@ def summary_escalc(object, out_names=("sei", "zi", "pval", "ci.lb", "ci.ub"), va
         if any(a != b for a, b in zip(var_names, _make_names(var_names, unique=True))):
             var_names = _make_names(var_names, unique=True)
             warnings.warn("Argument 'var.names' does not contain syntactically valid variable names.\n"
-                          "Variable names adjusted to: var.names = c('%s','%s')." % tuple(var_names), UserWarning)
+                          "Variable names adjusted to: var.names = c('%s','%s')." % tuple(var_names), MetaforWarning)
         yi_name, vi_name = var_names
     if yi_name not in t.names:
         raise ValueError("Cannot find variable '%s' in the data frame." % yi_name)
@@ -1430,7 +1516,7 @@ def _layout(rownames, colnames, cols, width, right=True, show_rn=True):
     widths = [max([len(colnames[j])] + [len(c) for c in cols[j]]) for j in range(len(cols))]
     chunks, cur, tot = [], [], rw
     for j, w in enumerate(widths):
-        if cur and tot + 1 + w > width:
+        if cur and tot + 1 + w >= width:    # R (printMatrix): a column is added only while the line stays < width
             chunks.append(cur)
             cur, tot = [], rw
         cur.append(j)
@@ -1490,7 +1576,9 @@ def format_escalc(x, digits=None, row_names=True, right=True, max=None, width=80
     """
     t = _table(x)
     _chkclass(t, "x")
-    dg = get_digits(t.attrs.get("digits"), digits)
+    # R: print.escalc() calls .get.digits(digits = digits, xdigits = attr(x, "digits"), dmiss = FALSE) with digits
+    # defaulting to the stored attribute, so the stored digits override the 'digits' package option.
+    dg = get_digits(None, digits if digits is not None else t.attrs.get("digits"))
     names = t.names
 
     def pos(attr):
@@ -1905,7 +1993,7 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
             blk = np.abs(Vm[np.ix_(m, ~m)])
             if np.any(blk[~np.isnan(blk)] >= _EPS):
                 warnings.warn("Estimates in cluster '%s' appear to have non-zero covariances with estimates belonging "
-                              "to different clusters." % _rchar(u), UserWarning)
+                              "to different clusters." % _rchar(u), MetaforWarning)
     keep = np.arange(k)
     if sub is not None:
         s = _chksubset(sub, k)
@@ -1938,7 +2026,7 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
             if not np.isnan(Vi).any():
                 if (np.linalg.eigvalsh(Vi) <= _EPS).any():
                     all_pd = False
-                    warnings.warn("'V' appears to be not positive definite in cluster %s." % _rchar(u), UserWarning)
+                    warnings.warn("'V' appears to be not positive definite in cluster %s." % _rchar(u), MetaforWarning)
         if not all_pd:
             raise ValueError("Cannot aggregate estimates with a non-positive-definite 'V' matrix.")
     yi_agg = np.full(n, np.nan)

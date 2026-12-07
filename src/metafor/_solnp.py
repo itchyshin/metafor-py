@@ -17,6 +17,7 @@ tests/port/test_pyfix17_stepcon.py and test_pyfix18.py).  R's own solnp results 
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -93,7 +94,7 @@ def solnp(pars, fun, eqfun=None, eqB=None, ineqfun=None, ineqLB=None, ineqUB=Non
         v = float(np.ravel(fun(np.array(x, float)))[0])
         if not math.isfinite(v):
             rv = "NaN" if v != v else ("Inf" if v > 0 else "-Inf")
-            warnings.warn("\nsolnp-->warning: %s detected in function call...check your function\n" % rv)
+            warnings.warn("\nsolnp-->warning: %s detected in function call...check your function\n" % rv, MetaforWarning)
             v = 1e24
         return v
 

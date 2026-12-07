@@ -249,6 +249,35 @@ def test_se():
     assert not f, "\n".join(f)
 
 
+def _msg(fn, *a, **k):
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        try:
+            fn(*a, **k)
+        except Exception as e:
+            return str(e), [str(x.message) for x in w]
+    return None, [str(x.message) for x in w]
+
+
+def test_character_x_and_print_class_message():
+    """Lane py-deltamethod: a character 'x' is a vector (R .is.vector), not a model; print/render name 'x'."""
+    V2 = np.array([[1.0, 0.2], [0.2, 1.0]])
+    m, w = _msg(deltamethod, ["a", "b"], V2, fun=lambda x: np.exp(x))
+    assert m == "Error when applying the function to the coefficient(s).", m
+    assert not w, w
+    m, w = _msg(deltamethod, ["a", "b"], V2, fun=lambda x: x)
+    assert m == "Error when computing the gradient.", m
+    assert not w, w
+    from metafor.tr_deltamethod_and_se_generics import render_deltamethod, print_deltamethod
+    fit = rma_uni([0.1, 0.3, 0.5, 0.2], [0.04, 0.05, 0.03, 0.06])
+    for fn in (render_deltamethod, print_deltamethod):
+        m, _ = _msg(fn, fit)
+        assert m == 'Argument \'x\' must be an object of class "deltamethod".', m
+    for fn in (coef_deltamethod, vcov_deltamethod):
+        m, _ = _msg(fn, fit)
+        assert m == 'Argument \'object\' must be an object of class "deltamethod".', m
+
+
 if __name__ == "__main__":
     allf = []
     for cs in IN["cases"]:

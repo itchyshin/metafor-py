@@ -21,6 +21,9 @@ import math
 import re
 import sys
 import warnings
+from ._print import set_digits as _set_digits
+from ._chksum import ChksumMixin
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -135,7 +138,7 @@ def _set_btt(btt, p, int_incl, xnames, fixed=False):
             isinstance(btt, (list, tuple, np.ndarray)) and len(btt) > 0 and all(isinstance(t, str) for t in btt)):
         bl = [str(t) for t in np.atleast_1d(btt)]
         if len(bl) > 1:   # R: grep() uses the first element of a longer pattern, with this warning
-            warnings.warn("argument 'pattern' has length > 1 and only the first element will be used")
+            warnings.warn("argument 'pattern' has length > 1 and only the first element will be used", MetaforWarning)
         btt = bl[0]
     if isinstance(btt, str):
         if fixed:
@@ -313,6 +316,12 @@ class SummaryRma:
     def __getattr__(self, name):
         return getattr(self.__dict__["_obj"], name)
 
+    @property
+    def digits(self):
+        """R: summary.rma() stores the full named digits vector (.get.digits(digits, object$digits))."""
+        from ._print import get_digits
+        return get_digits(self.__dict__["_obj"].digits, self.__dict__["_digits"])
+
     def __getitem__(self, key):
         return self._obj[key]
 
@@ -331,7 +340,7 @@ class SummaryRma:
     __repr__ = __str__
 
 
-class RmaUni:
+class RmaUni(ChksumMixin):
     """Fitted model of class c("rma.uni", "rma"); attribute names follow R ('.' -> '_')."""
 
     def __getitem__(self, key):
@@ -408,6 +417,12 @@ class RmaLs(RmaUni):
 
 def _ls_tau2(alpha, Z, link):
     return np.exp(Z @ alpha) if link == "log" else Z @ alpha
+
+
+def _ll_saturated(vi):
+    """R: sum(dnorm(yi, mean=yi, sd=sqrt(vi), log=TRUE)), with dnorm's own arithmetic and sum()'s order, so that a
+    deviance that is zero up to roundoff takes the same value as in R."""
+    return _seqsum(-(0.918938533204672741780329736406 + np.log(np.sqrt(vi))))
 
 
 def _seqsum(a):
@@ -551,7 +566,7 @@ def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra
             raise ValueError('argument "vi" is missing, with no default')
         from .escalc import escalc
         d = escalc(measure, data=data, add=add, to=to, drop00=drop00, **esc_args, **(esc_extra or {}))
-        return d.yi, d.vi, measure, None, d.ni
+        return np.asarray(d.yi), d.vi, measure, None, d.ni
     if isinstance(yi, str) and "~" in yi:
         formula_yi = yi
         lhs, rhs = [s.strip() for s in yi.split("~", 1)]
@@ -561,12 +576,30 @@ def _extract_yi(yi, vi, sei, data, measure, esc_args, add, to, drop00, esc_extra
         # R: the yi column of an escalc data frame carries the 'measure' attribute
         if measure == "GEN" and hasattr(data, "yi_name") and yi == data.yi_name and getattr(data, "measure", None):
             measure = data.measure
+        elif measure == "GEN" and hasattr(data, "yi_name") and yi != data.yi_name:
+            # R: every yi column of an escalc object has its own 'measure' (dat.ishak2007: y1i ... y4i)
+            _m = (getattr(data[yi], "attrs", None) or {}).get("measure") if yi in data.keys() else None
+            if _m:
+                measure = np.atleast_1d(_m)[0]
         ni_src = data.ni if hasattr(data, "yi_name") and yi == data.yi_name else pandas_ni(data, yi)
         if measure == "GEN" and not hasattr(data, "yi_name"):
             measure = pandas_measure(data, yi) or measure
         yi = _col(data, yi, 'yi')
     else:
-        ni_src = None
+        # R: a vector taken from an escalc data frame (dat$yi) carries the 'measure' and 'ni' attributes
+        yattrs = getattr(yi, "attrs", None) if isinstance(yi, np.ndarray) else None
+        ni_src = yattrs.get("ni") if yattrs else None
+        if measure == "GEN" and yattrs and yattrs.get("measure"):
+            measure = np.atleast_1d(yattrs["measure"])[0]
+        if yattrs is None and hasattr(yi, "to_frame") and getattr(yi, "attrs", None):
+            # R: dat$yi of a bundled escalc data set (a pandas column from load_dataset()) carries 'measure' and 'ni'
+            _fr = yi.to_frame()
+            _fr.attrs = yi.attrs
+            if measure == "GEN":
+                measure = pandas_measure(_fr, yi.name) or measure
+            ni_src = pandas_ni(_fr, yi.name)
+        if yattrs is not None:
+            yi = np.asarray(yi)
     if hasattr(yi, "yi") and hasattr(yi, "vi") and not hasattr(yi, "iloc"):  # Escalc object
         if measure == "GEN" and getattr(yi, "measure", None):
             measure = yi.measure
@@ -646,7 +679,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
                "pleasedonotreportI2thankyouverymuch"}
     bad = [k_ for k_ in ddd if k_ not in allowed]
     if bad:
-        warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(bad) > 1 else "", ", ".join("'%s'" % b_ for b_ in bad)))
+        warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(bad) > 1 else "", ", ".join("'%s'" % b_ for b_ in bad)), MetaforWarning)
 
     from .escalc import _R_MEASURES as _MEASURES
     if measure not in _MEASURES:
@@ -703,7 +736,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         raise ValueError("'arg' should be one of “log”, “identity”")
     optbeta = ddd.get("optbeta") is True  # R: isTRUE(ddd$optbeta)
     if model == "rma.uni" and optbeta:
-        warnings.warn("Argument 'optbeta' only relevant for location-scale models and hence ignored.")
+        warnings.warn("Argument 'optbeta' only relevant for location-scale models and hence ignored.", MetaforWarning)
         optbeta = False
     if optbeta and not weighted:
         raise ValueError("Must use 'weighted=TRUE' when 'optbeta=TRUE'.")
@@ -715,10 +748,10 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             methods = ["ML"]  # R: method <- "ML"; optbeta <- TRUE
             optbeta = True
         else:
-            warnings.warn("Argument 'randhet' only relevant for location-scale models and hence ignored.")
+            warnings.warn("Argument 'randhet' only relevant for location-scale models and hence ignored.", MetaforWarning)
             randhet = False
     if model == "rma.uni" and att is not None:
-        warnings.warn("Argument 'att' only relevant for location-scale models and hence ignored.")
+        warnings.warn("Argument 'att' only relevant for location-scale models and hence ignored.", MetaforWarning)
 
     # ---- extract yi / vi ----
     if verbose:
@@ -771,7 +804,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             vi = vi.ravel()
         elif vi.shape[0] == vi.shape[1] and np.allclose(vi, vi.T):
             if np.any(vi[~np.eye(vi.shape[0], dtype=bool)] != 0):
-                warnings.warn("Using only the diagonal elements from the 'vi' argument as the sampling variances.")
+                warnings.warn("Using only the diagonal elements from the 'vi' argument as the sampling variances.", MetaforWarning)
             vi = np.diag(vi)
         else:
             raise ValueError("The object/variable specified for the 'vi' argument is a matrix with multiple rows/columns.")
@@ -893,7 +926,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         modsM = None if modsM is None else modsM[not_na]
         Zm = None if Zm is None else Zm[not_na]
         k = len(yi)
-        warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"))
+        warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"), MetaforWarning)
     if k < 1:
         raise ValueError("Processing terminated since k = 0.")
 
@@ -901,22 +934,22 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     if np.any(vi <= 0):
         allvipos = False
         if not vi0:
-            warnings.warn("There are outcomes with non-positive sampling variances.")
+            warnings.warn("There are outcomes with non-positive sampling variances.", MetaforWarning)
         if np.any(vi < 0):
             vi = np.where(vi < 0, 0.0, vi)
-            warnings.warn("Negative sampling variances constrained to 0.")
+            warnings.warn("Negative sampling variances constrained to 0.", MetaforWarning)
     else:
         allvipos = True
 
     if k == 1 and test != "z":
-        warnings.warn('Setting argument test="z" since k=1.')
+        warnings.warn('Setting argument test="z" since k=1.', MetaforWarning)
         test = "z"
 
     if modsM is None and not intercept:
-        warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.")
+        warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.", MetaforWarning)
         intercept = True
     if modsM is not None and modsM.shape[1] == 0:
-        warnings.warn("Cannot fit model with an empty model matrix. Coerced an intercept into the model.")
+        warnings.warn("Cannot fit model with an empty model matrix. Coerced an intercept into the model.", MetaforWarning)
         intercept = True
 
     if intercept:
@@ -928,7 +961,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
 
     coef_na = _lm_coef_na(X)
     if coef_na.any():
-        warnings.warn("Redundant predictors dropped from the model.")
+        warnings.warn("Redundant predictors dropped from the model.", MetaforWarning)
         X, X_f = X[:, ~coef_na], X_f[:, ~coef_na]
         xn = [n for n, c in zip(xn, coef_na) if not c]
 
@@ -945,7 +978,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     p = X.shape[1]
     inf_lm_stop = False
     if np.any(np.isinf(yi)) and not np.any(np.isnan(vi)) and methods[0] in ("FE", "EE", "CE"):
-        warnings.warn("NaNs produced")
+        warnings.warn("NaNs produced", MetaforWarning)
         inf_lm_stop = p > 1   # R: the lm() call of the pseudo-R^2 (after the model fit) stops for models with moderators
     xn = _make_unique(xn)
     int_only = bool(p == 1 and _is_intercept(X[:, 0]))
@@ -1028,7 +1061,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     if model == "rma.uni":
         if con["tau2_min"] < 0 and con["tau2_min"] < -np.min(vi):
             con["tau2_min"] = -np.min(vi)
-            warnings.warn("Value of 'tau2.min' constrained to -min(vi) = %.4f." % (-np.min(vi)))
+            warnings.warn("Value of 'tau2.min' constrained to -min(vi) = %.4f." % (-np.min(vi)), MetaforWarning)
     else:
         if "tau2_min" in ctl_in and con["tau2_min"] < 0:
             con["tau2_min"] = 0.0
@@ -1036,13 +1069,13 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             # the other optimizers are stand-ins: they reach the same optimum, and nlminb() (joint with beta when
             # optbeta=TRUE) or the BFGS + Newton routine is used in their place
             warnings.warn("Optimizer '%s' not available; %s is used instead." % (
-                con["optimizer"], "nlminb" if optbeta else "BFGS+Newton"))
+                con["optimizer"], "nlminb" if optbeta else "BFGS+Newton"), MetaforWarning)
 
     if not _chkpd(X.T @ X, tol=con["evtol"]):
         raise ValueError("Model matrix not of full rank. Cannot fit model.")
     vimaxmin = np.max(vi) / np.min(vi) if np.min(vi) != 0 else np.inf
     if np.isfinite(vimaxmin) and vimaxmin >= 1 / con["evtol"]:
-        warnings.warn("Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results.")
+        warnings.warn("Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results.", MetaforWarning)
 
     se_tau2 = I2 = H2 = QE = QEp = np.nan
     s2w = 1.0
@@ -1088,7 +1121,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         if methods[0] not in ("ML", "REML"):
             raise ValueError("Location-scale models can only be fitted with ML or REML estimation.")
         if tau2 is not None:
-            warnings.warn("Argument 'tau2' ignored for location-scale models.")
+            warnings.warn("Argument 'tau2' ignored for location-scale models.", MetaforWarning)
         ls = _fit_ls(yi, vi, X, Zm, znames, methods[0] == "REML", con, link, test, level, att, ddd, optbeta, randhet)
         tau2_v = ls["tau2"]
     meth = methods[0]
@@ -1200,7 +1233,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     else:
         if not vi0:
             warnings.warn("Cannot compute %s-test, I^2, or H^2 when there are non-positive sampling variances in the data."
-                          % ("Q" if int_only else "QE"))
+                          % ("Q" if int_only else "QE"), MetaforWarning)
         vt = np.nan
 
     # ---- fit statistics ----
@@ -1216,7 +1249,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
                    - 0.5 * np.sum(np.log(vi + tau2_v)) - 0.5 * np.linalg.slogdet(X.T @ W @ X)[1] - 0.5 * RSS_f)
     if k > p:
         if allvipos:
-            dev_ML = -2 * (ll_ML - np.sum(-0.5 * np.log(2 * math.pi * vi)))
+            dev_ML = -2 * (ll_ML - _ll_saturated(vi))
         else:
             dev_ML = -2 * ll_ML
     else:
@@ -1233,7 +1266,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         ll_ML = -ls["optvalue"]
         ll_REML = np.nan
         if k > p:
-            dev_ML = -2 * (ll_ML - np.sum(-0.5 * np.log(2 * math.pi * vi))) if allvipos else -2 * ll_ML
+            dev_ML = -2 * (ll_ML - _ll_saturated(vi)) if allvipos else -2 * ll_ML
         AIC_ML = -2 * ll_ML + 2 * parms
         BIC_ML = -2 * ll_ML + parms * math.log(k)
         AICc_ML = -2 * ll_ML + 2 * parms * max(k, parms + 2) / (max(k, parms + 2) - parms - 1)
@@ -1271,7 +1304,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     res.ids, res.not_na, res.subset, res.slab, res.slab_null = ids, not_na, subset, slab, slab_null
     res.measure, res.method, res.model, res.weighted = measure, meth, model, weighted
     res.test, res.dfs, res.ddf, res.s2w, res.btt, res.m = test, ddf, ddf, s2w, btt_, m
-    res.digits, res.level, res.control, res.verbose = digits, level, control, bool(con["verbose"])
+    res.digits, res.level, res.control, res.verbose = _set_digits(digits), level, control, bool(con["verbose"])   # R: .set.digits(): the full named vector
     res.add, res.to, res.drop00 = add, to, drop00
     res.fit_stats = fit_stats
     res.formula_yi, res.formula_mods = formula_yi, formula_mods
@@ -1662,7 +1695,7 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                     raise ValueError("missing value where TRUE/FALSE needed")
                 if lldiff > con["tol"] and tau2 > con["threshold"]:
                     warnings.warn("Fisher scoring algorithm may have gotten stuck at a local maximum.\n"
-                                  "Setting tau^2 = 0. Check the profile likelihood plot with profile().")
+                                  "Setting tau^2 = 0. Check the profile likelihood plot with profile().", MetaforWarning)
                     tau2 = 0.0
             if conv:
                 wi = 1 / (vi + tau2)
@@ -1853,7 +1886,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
     coef_na_Z = _lm_coef_na(Z)
     znames = list(znames)
     if coef_na_Z.any():
-        warnings.warn("Redundant predictors dropped from the scale model.")
+        warnings.warn("Redundant predictors dropped from the scale model.", MetaforWarning)
         Z = Z[:, ~coef_na_Z]
         znames = [n for n, c in zip(znames, coef_na_Z) if not c]
     is_int = np.array([_is_intercept(Z[:, j]) for j in range(Z.shape[1])])
@@ -2094,7 +2127,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
             else:   # R: log(omega2.arg) gives -Inf for 0 and NaN with "NaNs produced" for a negative value
                 lnomega2 = -math.inf if omega2_arg == 0 else math.nan
                 if omega2_arg < 0:
-                    warnings.warn("NaNs produced")
+                    warnings.warn("NaNs produced", MetaforWarning)
             omega2 = math.exp(lnomega2) if omega2_free else omega2_arg
             par = par[:-1]
         a_free = _map_all(par[npb:])[free]
@@ -2162,7 +2195,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
                 raise np.linalg.LinAlgError
             vcovmat[np.ix_(hest, hest)] = iH
         except np.linalg.LinAlgError:
-            warnings.warn("Error when trying to invert the Hessian.")
+            warnings.warn("Error when trying to invert the Hessian.", MetaforWarning)
     vcov_full = vcovmat
     vb_opt = vcovmat[:npb, :npb]
     se_omega2 = ci_lb_omega2 = ci_ub_omega2 = np.nan

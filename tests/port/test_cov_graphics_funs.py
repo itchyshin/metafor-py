@@ -85,7 +85,6 @@ def test_col2rgb_equals_r(i):
     assert list(col2rgb(c["x"])) == c["res"]
 
 
-@pytest.mark.xfail(strict=True, reason="gray50: 128 in the port, 127 in R")
 def test_col2rgb_gray50_known_divergence():
     assert list(col2rgb("gray50")) == [127, 127, 127]
 

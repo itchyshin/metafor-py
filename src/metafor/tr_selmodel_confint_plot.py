@@ -18,6 +18,7 @@ recorded graphics trace.  Bootstrap CIs draw from a translation of R's generator
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from ._rhelp import quantile7 as _q7
@@ -37,6 +38,14 @@ _EPS = np.finfo(float).eps
 
 class SelmodelCIError(ValueError):
     """R stop() inside confint.rma.uni.selmodel / plot.rma.uni.selmodel."""
+
+
+def _cmpnum(v):
+    """float(v); a non-numeric string compares greater than any count in R, so it becomes +Inf (-> 'No such component')."""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return float("inf")
 
 
 def _level_ci(level, stopon100=False):
@@ -89,9 +98,9 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
     from .uni_methods import ListRma, _apply_tf, _digits_of, _psort
     from . import transf as _tf
     if not isinstance(x, RmaUniSelmodel):
-        raise TypeError("confint_selmodel() requires an rma.uni.selmodel object.")
+        raise TypeError("Argument 'object' must be an object of class \"rma.uni.selmodel\".")
     if parm is not None:
-        warnings.warn("Argument 'parm' (currently) ignored.")
+        warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
     if x.betaspec:
         raise SelmodelCIError("Cannot obtain confidence intervals when one or more beta values were fixed.")
     if x.decreasing or x.type == "stepcon":
@@ -108,7 +117,7 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
     control = dict(control or {})
     unknown = set(ddd) - {"time", "xlim", "extint", "code1", "code2"}
     for nm in sorted(unknown):
-        warnings.warn("Extra argument ('%s') disregarded." % nm)
+        warnings.warn("Extra argument ('%s') disregarded." % nm, MetaforWarning)
     extint = bool(ddd.get("extint", False))
     level = _level_ci(level_in, stopon100=extint)
     if ddd.get("xlim") is not None:
@@ -157,9 +166,9 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
             tau2 = 1
         if delta is not None and isinstance(delta, (bool, np.bool_)):
             raise SelmodelCIError("Must specify a number for the 'delta' component.")
-        if tau2 is not None and (float(tau2) > 1 or float(tau2) <= 0):
+        if tau2 is not None and (_cmpnum(tau2) > 1 or _cmpnum(tau2) <= 0):
             raise SelmodelCIError("No such 'tau2' component in the model.")
-        if delta is not None and (float(delta) > x.deltas or float(delta) <= 0):
+        if delta is not None and (_cmpnum(delta) > x.deltas or _cmpnum(delta) <= 0):
             raise SelmodelCIError("No such 'delta' component in the model.")
         if tau2 is not None and x.tau2_fix:
             raise SelmodelCIError("Specified 'tau2' component was fixed.")
@@ -238,9 +247,9 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
                 break
             con["vc.max"] -= epdiff
         if not lb_conv:
-            warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.")
+            warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         if not ub_conv:
-            warnings.warn("Cannot obtain upper bound of profile likelihood CI due to convergence problems.")
+            warnings.warn("Cannot obtain upper bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         vcs = np.array([vc, vc_lb, vc_ub], float)
         if comp == "tau2":
             with np.errstate(invalid="ignore"):
@@ -377,7 +386,7 @@ def plot_selmodel(x, xlim=None, ylim=None, n=1000, prec="max", scale=False, ci=F
     the generator continues, as in R.  ``_dsim`` (testing) supplies the bootstrap draws directly.  Extra keyword
     arguments are passed to the plotting primitives as in R."""
     if not isinstance(x, RmaUniSelmodel):
-        raise TypeError("plot_selmodel() requires an rma.uni.selmodel object.")
+        raise TypeError("Argument 'x' must be an object of class \"rma.uni.selmodel\".")
     if x.type in ("trunc", "truncest"):
         raise SelmodelCIError("Cannot draw the selection function for this type of selection model.")
     if isinstance(shade, (bool, np.bool_)):

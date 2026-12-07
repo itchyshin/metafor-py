@@ -7,6 +7,7 @@
 vectors (funnel.default)."""
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -308,7 +309,7 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
         if refline is None:
             refline = float(np.ravel(x.beta)[0])
         if cls(x) == "RmaMv" and addtau2:
-            warnings.warn("Argument 'addtau2' ignored for 'rma.mv' models.", stacklevel=3)
+            warnings.warn("Argument 'addtau2' ignored for 'rma.mv' models.", MetaforWarning, stacklevel=3)
             addtau2 = False
         if cls(x) == "RmaMv":      # R: x$yi / x$vi / x$ni are already subsetted and without NAs
             keep = np.asarray(x.not_na, bool)
@@ -332,7 +333,7 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
         if refline is None:
             refline = 0.0
         if addtau2:
-            warnings.warn("Argument 'addtau2' ignored for models that contain moderators.", stacklevel=3)
+            warnings.warn("Argument 'addtau2' ignored for models that contain moderators.", MetaforWarning, stacklevel=3)
             addtau2 = False
         if cls(x) == "RmaMv":      # R: rstandard() / rstudent() of an rma.mv model, na.pass
             from . import influence_diagnostics as _idg
@@ -358,7 +359,7 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
         if xlab is None:
             xlab = "Residual Value"
     if cls(x) == "RmaLs" and addtau2:
-        warnings.warn("Argument 'addtau2' ignored for 'rma.ls' models.", stacklevel=3)
+        warnings.warn("Argument 'addtau2' ignored for 'rma.ls' models.", MetaforWarning, stacklevel=3)
         addtau2 = False
     tau2 = float(np.ravel(x.tau2)[0]) if addtau2 and getattr(x, "tau2", None) is not None else 0.0
     weights = None

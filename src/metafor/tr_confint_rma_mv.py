@@ -7,6 +7,7 @@ uniroot() on -2 * (ll(component fixed at val) - ll(model)) - qchisq(1 - level, 1
 effects.  Exported name (to be added by the integrator): ``confint_rma_mv``.
 """
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -49,7 +50,8 @@ def _refit(x, args):
         rk = _mv_refit_kwargs(x)
         kw.update(R=rk["R"], Rscale=rk["Rscale"])
     kw.update(args)
-    with warnings.catch_warnings():
+    from ._mv_optim import refit_guard   # R: a refit that nlminb does not bring to convergence is an error
+    with warnings.catch_warnings(), refit_guard(x):
         warnings.simplefilter("ignore")
         return rma_mv(**kw)
 
@@ -88,7 +90,12 @@ def _level_mv(level, stopon100):
     from .rma_uni import _level
     if stopon100 and np.ndim(level) == 0 and level == 100:
         raise ConfintMvError("Cannot set 'level' to 100.")  # R: .level(level, stopon100=TRUE)
-    return _level(level)
+    try:
+        return _level(level)
+    except ValueError as e:
+        if isinstance(e, ConfintMvError):
+            raise
+        raise ConfintMvError(str(e)) from None
 
 
 def _psort(a, b):
@@ -110,7 +117,7 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
     if not isinstance(object, RmaMv):
         raise TypeError("Argument 'object' must be an object of class \"rma.mv\".")
     if parm is not None:
-        warnings.warn("Argument 'parm' (currently) ignored.")
+        warnings.warn("Argument 'parm' (currently) ignored.", MetaforWarning)
     x = object
     if level is None:
         level = x.level
@@ -121,7 +128,7 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
     control = dict(control or {})
     bad = [k for k in ddd if k not in ("time", "xlim", "extint", "code1", "code2")]
     if bad:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning)
     extint = bool(ddd.get("extint", False))
     level = _level_mv(level, stopon100=extint)
     if ddd.get("xlim") is not None:
@@ -170,7 +177,10 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
             raise ConfintMvError("Can only specify one '%s' component." % comp)
         if isinstance(val, (bool, np.bool_)) or (np.ndim(val) > 0 and np.asarray(val).dtype == bool):
             raise ConfintMvError("Must specify a number for the '%s' component." % comp)
-        pos = float(np.atleast_1d(val)[0])
+        try:
+            pos = float(np.atleast_1d(val)[0])
+        except (TypeError, ValueError):   # R: a character index compares greater than the number of components
+            raise ConfintMvError("No such '%s' component in the model." % comp) from None
         if pos > len(f_) or pos <= 0:
             raise ConfintMvError("No such '%s' component in the model." % comp)
         pos = int(pos)  # R indexes with as.integer truncation
@@ -273,9 +283,9 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
                 break
             con["vc.max"] = con["vc.max"] - epdiff
         if not lb_conv:
-            warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.")
+            warnings.warn("Cannot obtain lower bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         if not ub_conv:
-            warnings.warn("Cannot obtain upper bound of profile likelihood CI due to convergence problems.")
+            warnings.warn("Cannot obtain upper bound of profile likelihood CI due to convergence problems.", MetaforWarning)
         v3 = np.array([vc, vc_lb, vc_ub], dtype=float)
         n_comp = len(_vals(x, comp))
         if comp in ("sigma2", "tau2", "gamma2"):

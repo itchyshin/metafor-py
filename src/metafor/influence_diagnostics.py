@@ -21,16 +21,17 @@ import math
 import sys
 import time as _time
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
 
 from .rma_uni import RmaLs, RmaUni, _invcalc, _set_btt, rma_uni
 from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
-from ._print import get_digits as _get_digits
+from ._print import _DIGIT_NAMES, get_digits as _get_digits
 from ._rhelp import r_round as _r_round
 from .rma_mv import RmaMv, rma_mv
-from .uni_methods import ListRma
+from .uni_methods import ListRma, NamedVec, _named, _with_dimnames
 
 _EPS = np.finfo(float).eps
 
@@ -61,9 +62,9 @@ def _digits(x, digits):
         if isinstance(d, dict):      # rma_mv stores R's full named vector (est, se, test, pval, ci, var, sevar, fit, het)
             return list(_get_digits(d).values())
         return list(np.broadcast_to(np.asarray(d), (9,))) if np.ndim(d) == 0 else list(d)
-    if isinstance(digits, dict):     # a named (partial) vector, as R accepts
-        return list(_get_digits(digits=digits).values())
-    return [digits] * 9 if np.ndim(digits) == 0 else list(digits)
+    if isinstance(digits, dict):     # a named (partial) vector, as R accepts: the other fields keep the model's digits
+        return list(_get_digits(dict(zip(_DIGIT_NAMES, _digits(x, None))), digits).values())
+    return [digits if np.ndim(digits) == 0 else digits[0]] * 9     # R: an unnamed vector means its first element
 
 
 def _psort(lb, ub):
@@ -251,6 +252,8 @@ def _cluster_arg(x, cluster):
             except (KeyError, IndexError, TypeError):
                 raise ValueError("Cannot find the variable '%s' specified via 'cluster' in the data." % cluster) from None
         cl = np.asarray(cluster)
+        if cl.dtype.kind == "f" and cl.size and np.all(np.isfinite(cl)) and np.all(cl == np.round(cl)) and np.all(np.abs(cl) < 1e15):
+            cl = cl.astype(np.int64)     # R labels a whole number 1, 2, 3 (as.character), not 1.0, 2.0, 3.0
     if len(cl) != x.k_all:
         raise ValueError("Length of the variable specified via 'cluster' (%d) does not match the length of the data (%d)."
                          % (len(cl), x.k_all))
@@ -428,6 +431,24 @@ def leave1out(x, cluster=None, digits=None, transf=None, targs=None, na_action=N
 # cumul
 # ---------------------------------------------------------------------------
 
+def _cumul_data(x, sub, o, show):
+    """R: the rows of the data frame given to the fit, subsetted, put in the order of the cumulative analysis and
+    reduced to the rows shown; None when the fit was made without a data frame."""
+    d = getattr(x, "data", None)
+    if d is None:
+        return None
+    try:
+        import pandas as pd
+        if not isinstance(d, pd.DataFrame):
+            d = pd.DataFrame(d)
+    except Exception:
+        return None
+    if sub is not None:
+        sub = np.asarray(sub)
+        d = d.iloc[np.flatnonzero(sub)] if sub.dtype == bool else d.iloc[sub]
+    return d.iloc[np.asarray(o)].iloc[np.flatnonzero(show)]
+
+
 def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, decreasing=False, na_action=None,
           time=False, code1=None, code2=None):
     """Cumulative meta-analysis for a model without moderators.
@@ -502,7 +523,7 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
     >>> year = [2001, 1999, 2000, 2003, 2002, 2005, 2004]
     >>> cm = mf.cumul(res, order=year)
     >>> cm.slab.tolist()
-    ['2', '3', '1', '5', '4', '7', '6']
+    [2, 3, 1, 5, 4, 7, 6]
     >>> np.round(cm.estimate, 3)
     array([0.45 , 0.102, 0.093, 0.196, 0.215, 0.219, 0.176])
     """
@@ -532,7 +553,7 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
     orvar = _subset_vec(orvar, sub)
     o = _r_order(orvar, decreasing)
     not_na = not_na_f[o]
-    slab = np.asarray(x.slab).astype(str)[o]
+    slab = np.asarray(x.slab)[o]   # R: the study labels as stored (integers 1..k when no slab was given)
     ids = np.asarray(x.ids)[o]
     orvar = orvar[o]
     if mhp:
@@ -605,6 +626,9 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
     else:
         out["slab"] = slab[s]
         out["ids"] = ids[s]
+        _d = _cumul_data(x, sub, o, s)   # R: out$data <- data[show, , drop = FALSE]
+        if _d is not None:
+            out["data"] = _d
         out["slab_null"] = getattr(x, "slab_null", True)
     out["order"] = np.array(uorvar, dtype=object)[s]
     if not mhp and x.test in ("knha", "adhoc", "t"):
@@ -666,6 +690,12 @@ def _pad_mat(M, not_na, na):
     return full[np.ix_(not_na, not_na)] if na == "na.omit" else full
 
 
+def _named_mat(x, M, not_na, na):
+    """R gives a per-study matrix the study labels as row and column names (kept in the ``names`` attribute)."""
+    slab = np.asarray(x.slab)
+    return _with_dimnames(M, slab[not_na] if na == "na.omit" else slab)
+
+
 def hatvalues(x, type="diagonal", na_action=None):
     """Diagonal or full hat matrix of a fitted model.
 
@@ -683,8 +713,9 @@ def hatvalues(x, type="diagonal", na_action=None):
 
     Returns
     -------
-    numpy.ndarray
-        The diagonal hat values (a vector) or the hat matrix.
+    NamedVec or numpy.ndarray
+        The diagonal hat values (a vector named by the study labels, as in R) or the hat matrix (its ``names``
+        attribute holds the study labels).
 
     Notes
     -----
@@ -718,8 +749,8 @@ def hatvalues(x, type="diagonal", na_action=None):
         hii[hii > 1 - 10 * _EPS] = 1.0
         if na == "na.fail" and not nn.all():
             raise ValueError("Missing values in results.")
-        return hii[nn] if na == "na.omit" else hii
-    return _pad_mat(H, nn, na)
+        return _named(x, hii[nn] if na == "na.omit" else hii)
+    return _named_mat(x, _pad_mat(H, nn, na), nn, na)
 
 
 def weights(x, type="diagonal", na_action=None):
@@ -740,9 +771,10 @@ def weights(x, type="diagonal", na_action=None):
 
     Returns
     -------
-    numpy.ndarray
-        With ``type="diagonal"``, the weights in percent (they add up to 100). With ``type="matrix"``, the
-        weight matrix, which is always diagonal for these model types.
+    NamedVec or numpy.ndarray
+        With ``type="diagonal"``, the weights in percent (they add up to 100), named by the study labels as in R.
+        With ``type="matrix"``, the weight matrix, which is always diagonal for these model types (its ``names``
+        attribute holds the study labels).
 
     Notes
     -----
@@ -778,13 +810,13 @@ def weights(x, type="diagonal", na_action=None):
     nn = np.asarray(x.not_na)
     if type == "diagonal":
         wi = np.diag(W)
-        return _pad_vec(wi / wi.sum() * 100, nn, na, "Missing values in weights.")
-    return _pad_mat(W, nn, na)
+        return _named(x, _pad_vec(wi / wi.sum() * 100, nn, na, "Missing values in weights."))
+    return _named_mat(x, _pad_mat(W, nn, na), nn, na)
 
 
 def _out3(resid, se, z, x, na, mask_name="not_na"):
     nn = np.asarray(getattr(x, mask_name))
-    slab = np.asarray(x.slab).astype(str)
+    slab = np.asarray(x.slab)    # R keeps the type of x$slab (integers when no labels were given)
     if na == "na.fail" and not nn.all():
         raise ValueError("Missing values in results.")
     if na == "na.omit":
@@ -853,7 +885,7 @@ def rstandard(x, type="marginal", cluster=None, digits=None, na_action=None):
     >>> np.round(r.z, 3)
     array([-0.242,  1.004, -1.789,  0.606,  1.343, -0.683,  0.445])
     >>> r.slab.tolist()
-    ['1', '2', '3', '4', '5', '6', '7']
+    [1, 2, 3, 4, 5, 6, 7]
     """
     na = _na(na_action, x)
     dig = _digits(x, digits)
@@ -1044,7 +1076,7 @@ def influence(x, btt=None, digits=None, measure="all", na_action=None, progbar=F
         raise ValueError("Stopped because k = 1.")
     if ddd:      # R: .chkdots(): other arguments are disregarded with a warning
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(ddd) > 1 else " ",
-                                                             ", ".join("'%s'" % a for a in ddd)))
+                                                             ", ".join("'%s'" % a for a in ddd)), MetaforWarning)
     k, p = x.k, x.p
     bt = [b - 1 for b in _set_btt(btt, p, False, x.X_names)]
     m = len(bt)
@@ -1126,8 +1158,9 @@ def influence(x, btt=None, digits=None, measure="all", na_action=None, progbar=F
         inf[nm] = f
     dfbs_f = np.full((kf, p), np.nan)
     dfbs_f[nn] = dfbs
+    dffits_cut = 3 * math.sqrt(p / (k - p)) if k > p else np.inf    # R: sqrt(p/0) is Inf when k equals p
     with np.errstate(invalid="ignore"):
-        is_infl = ((np.abs(inf["dffits"]) > 3 * math.sqrt(p / (k - p))) | (stats.chi2.cdf(inf["cook_d"], m) > 0.50)
+        is_infl = ((np.abs(inf["dffits"]) > dffits_cut) | (stats.chi2.cdf(inf["cook_d"], m) > 0.50)
                    | (inf["hat"] > 3 * p / k) | np.any(np.abs(dfbs_f) > 1, axis=1))
     # R: NA | TRUE is TRUE, NA | FALSE is NA; here NaN comparisons are False, so rebuild R's NA pattern
     anyna = np.isnan(np.column_stack([inf["dffits"], inf["cook_d"], inf["hat"], dfbs_f])).any(axis=1)
@@ -1146,7 +1179,7 @@ def influence(x, btt=None, digits=None, measure="all", na_action=None, progbar=F
     if time:
         _print_time(_time.perf_counter() - t_start)
     if measure == "cooks.distance":
-        return out.inf.cook_d
+        return _named(x, out.inf.cook_d)    # R: a vector named by the study labels
     if measure == "dfbetas":
         return out.dfbs
     if measure == "rstudent":
@@ -1264,8 +1297,9 @@ def cooks_distance(x, cluster=None, reestimate=True, btt=None, na_action=None, p
 
     Returns
     -------
-    numpy.ndarray
-        One Cook's distance per study (or per cluster level).
+    NamedVec
+        One Cook's distance per study (or per cluster level), named by the study labels (or cluster levels) as
+        in R. With duplicated labels the plain array is returned.
 
     See Also
     --------
@@ -1391,6 +1425,14 @@ def _mv_cluster(x, cluster):
     return misscluster, cl_f, cl, ids
 
 
+def _cluster_is_double(x, cluster):
+    """Whether 'cluster' holds floats (R: a double vector, which print.list.rma() formats like the other numbers;
+    an integer or character variable is printed as it is)."""
+    if isinstance(cluster, str):
+        cluster = x.data[cluster]
+    return cluster is not None and np.asarray(cluster).dtype.kind == "f"
+
+
 def _rstandard_mv(x, cluster, na, dig):
     misscluster, cl_f, cl, ids = _mv_cluster(x, cluster)
     H = _hat_mv(x)
@@ -1414,28 +1456,28 @@ def _rstandard_mv(x, cluster, na, dig):
                 continue
             X2[i] = float(ei[incl] @ sve @ ei[incl])
     return _mv_finish(x, ei, sei, misscluster, cl_f, cl, ids, X2 if not misscluster else None,
-                      kid if not misscluster else None, na, dig)
+                      kid if not misscluster else None, na, dig, _cluster_is_double(x, cluster))
 
 
-def _mv_finish(x, ei, sei, misscluster, cl_f, cl, ids, X2, kid, na, dig):
+def _mv_finish(x, ei, sei, misscluster, cl_f, cl, ids, X2, kid, na, dig, cl_double=False):
     nn = np.asarray(x.not_na)
     full = [np.full(x.k_f, np.nan) for _ in range(3)]
     full[0][nn], full[1][nn] = ei, sei
     full[2] = full[0] / full[1]
-    slab = np.asarray(x.slab).astype(str)
+    slab = np.asarray(x.slab)    # R keeps the type of x$slab (integers when no labels were given)
     if na == "na.fail" and not nn.all():
         raise ValueError("Missing values in results.")
     sel = nn if na == "na.omit" else np.ones(x.k_f, dtype=bool)
     out = dict(resid=full[0][sel], se=full[1][sel], z=full[2][sel])
     if not misscluster:
-        out["cluster"] = cl_f[sel]
+        out["cluster"] = cl_f[sel].astype(float) if cl_double else cl_f[sel]
     out["slab"] = slab[sel]
     out["digits"] = dig
     if misscluster:
         return ListRma(**out)
     if na == "na.omit":
         o = _r_order(ids)
-        cl2 = dict(X2=X2[o], k=kid[o], slab=np.array(ids, dtype=object)[o], digits=dig)
+        cl2 = dict(X2=X2[o], k=kid[o], slab=np.asarray(ids)[o], digits=dig)    # R: the levels keep their type
     else:
         ids_f = _unique(list(cl_f))
         X2f = np.full(len(ids_f), np.nan)
@@ -1443,7 +1485,7 @@ def _mv_finish(x, ei, sei, misscluster, cl_f, cl, ids, X2, kid, na, dig):
             X2f[ids_f.index(idv)] = X2[j]
         kf = np.array([int(np.sum((cl_f == idv) & nn)) for idv in ids_f])
         o = _r_order(ids_f)
-        cl2 = dict(X2=X2f[o], k=kf[o], slab=np.array(ids_f, dtype=object)[o], digits=dig)
+        cl2 = dict(X2=X2f[o], k=kf[o], slab=np.asarray(ids_f)[o], digits=dig)
     return ListRma(obs=ListRma(**out), cluster=ListRma(**cl2))
 
 
@@ -1474,7 +1516,8 @@ def _rstudent_mv(x, cluster, reestimate, na, dig):
             continue
         X2[i] = float(dr @ sve @ dr)
     delresid = np.where(np.abs(delresid) < 100 * _EPS, 0.0, delresid)
-    return _mv_finish(x, delresid, sedelresid, misscluster, cl_f, cl, ids, X2, kid, na, dig)
+    return _mv_finish(x, delresid, sedelresid, misscluster, cl_f, cl, ids, X2, kid, na, dig,
+                      _cluster_is_double(x, cluster))
 
 
 def _mv_named_out(x, vals, misscluster, cl_f, ids, na):
@@ -1515,7 +1558,10 @@ def _cooks_mv(x, cluster, reestimate, btt, na):
         dfb = beta[bt] - np.ravel(res.beta)[bt]
         vals[i, 0] = float(dfb @ svb @ dfb)
     v, names = _mv_named_out(x, vals, misscluster, cl_f, ids, na)
-    return ListRma(values=v[:, 0], names=names)
+    names = [str(n) for n in names]
+    if len(set(names)) != len(names):    # duplicated labels cannot be keys: the plain values
+        return v[:, 0]
+    return NamedVec(zip(names, v[:, 0]))    # R: a vector named by the study labels or cluster levels
 
 
 def _dfbetas_mv(x, cluster, reestimate, na):

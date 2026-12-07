@@ -183,6 +183,8 @@ def as_matrix_list_rma(x):
         keep = [j for j, nm in enumerate(names) if nm != "se"]
         out = out[:, keep]
         names = [names[j] for j in keep]
+        if out.shape[0] == 1:   # R: out[, -which(colnames(out) == "se")] drops a one-row matrix to a named vector
+            return NamedVec(zip(names, out[0]))
     return _wrap(out, [[str(s) for s in np.atleast_1d(d["slab"])], names])
 
 
@@ -206,9 +208,14 @@ def vcov_mat(x, type="fixed", **ddd):
     """R: vcov.rma() with R's classes: types 'obs'/'marginal', 'fitted' and 'resid' give a 'vcovmat' matrix whose
     dimnames are the study labels (na.action = 'na.omit'); the other types are returned as by ``vcov()``."""
     from .uni_methods import vcov, match_arg
-    out = vcov(x, type=type, **ddd)
     t = match_arg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
+    if t == "resid" and x.__class__.__name__ in ("RmaMh", "RmaPeto"):    # R: vcov.rma() calls hatvalues(), which has no method
+        raise ValueError("no applicable method for 'hatvalues' applied to an object of class \"c('%s', 'rma')\""
+                         % ("rma.mh" if x.__class__.__name__ == "RmaMh" else "rma.peto"))
+    out = vcov(x, type=type, **ddd)
     if t in ("obs", "marginal", "fitted", "resid"):
+        if np.ndim(out) == 0:   # R: a 1 x 1 result is dropped to a bare number of class vcovmat
+            return _wrap(np.asarray(out, dtype=float), None, _VCOVMAT)
         nn = np.asarray(x.not_na, dtype=bool)
         slab = np.asarray(x.slab)
         slab = slab[nn] if len(slab) == len(nn) else slab
@@ -365,6 +372,19 @@ def as_data_frame_anova(x):
     return RFrame(names, cols, ["Full", "Reduced"])
 
 
+def _chkclass(ok, cls):
+    """R: .chkclass(class(x), must = cls)."""
+    if not ok:
+        raise ValueError("Argument 'x' must be an object of class \"%s\"." % cls)
+
+
+def _looks_like_list_anova(x):
+    if not isinstance(x, (ListRma, dict)):
+        return False
+    _, items = _list_items(x)
+    return len(items) > 0 and all(hasattr(a, "type") for a in items)
+
+
 def _list_items(x):
     """(spec names, anova results) of a list.anova.rma object (a ListRma or dict keyed by the specification)."""
     d = x.to_dict() if hasattr(x, "to_dict") else dict(x)
@@ -373,6 +393,7 @@ def _list_items(x):
 
 def as_data_frame_list_anova(x):
     """R: as.data.frame.list.anova.rma(): one row per test of anova(x, btt=<list>) / anova(x, att=<list>)."""
+    _chkclass(_looks_like_list_anova(x), "list.anova.rma")
     spec, items = _list_items(x)
     first = items[0]
     if first.type == "Wald.btt":
@@ -402,6 +423,7 @@ def format_list_anova(x, digits=None):
     """R: print.list.anova.rma(): the text that print() writes."""
     from .print_rma import dg, df_lines, table_text, _stars
     from ._print import fmtx, fmtp, rformat_num
+    _chkclass(_looks_like_list_anova(x), "list.anova.rma")
     _, items = _list_items(x)
     d = dg(getattr(items[0], "digits", None), digits)
     tab = as_data_frame_list_anova(x)
@@ -435,6 +457,7 @@ def print_list_anova(x, digits=None, file=None):
 
 def as_data_frame_confint(x, fixed=None, random=None):
     """R: as.data.frame.confint.rma(): the fixed and/or random tables stacked (rbind) into one matrix."""
+    _chkclass(isinstance(x, ListRma) and ("fixed_cols" in x or "random_cols" in x), "confint.rma")
     has_f, has_r = "fixed" in x, "random" in x
     fixed = has_f if fixed is None else bool(fixed)
     random = has_r if random is None else bool(random)
@@ -471,6 +494,7 @@ def as_data_frame_list_confint(x):
 def as_data_frame_vif(x):
     """R: as.data.frame.vif.rma(): one row per (set of) coefficient(s); a dict(beta=, alpha=) of two frames for a
     location-scale model with VIFs for both parts."""
+    _chkclass(getattr(x, "_cls", None) == "vif.rma", "vif.rma")
     if getattr(x, "alpha", None) is not None:
         return dict(beta=as_data_frame_vif(x.beta), alpha=as_data_frame_vif(x.alpha))
     v = x.vif
@@ -523,5 +547,10 @@ def as_data_frame(x, **ddd):
 
 
 def as_matrix(x):
-    """R: as.matrix.list.rma()."""
+    """R: as.matrix.list.rma(); any other matrix (for example a 'vcovmat') is returned unchanged, as base R's
+    as.matrix.default does."""
+    if isinstance(x, ListRma):
+        return as_matrix_list_rma(x)
+    if isinstance(x, RArray) or (isinstance(x, np.ndarray) and x.ndim == 2):
+        return x
     return as_matrix_list_rma(x)

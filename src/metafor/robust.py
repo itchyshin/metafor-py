@@ -8,6 +8,7 @@
 
 import copy
 import warnings
+from ._warn import MetaforWarning
 from collections import Counter
 
 import numpy as np
@@ -123,7 +124,7 @@ def _pilot_robust_mv(x, cluster, adjust=True, clubSandwich=False, digits=None, *
     except np.linalg.LinAlgError:
         QM = np.nan
     if np.isnan(QM):
-        warnings.warn("Could not obtain the cluster-robust omnibus Wald test.")
+        warnings.warn("Could not obtain the cluster-robust omnibus Wald test.", MetaforWarning)
     QM = QM / x.m
     QMdf = (x.m, float(dfs))
     QMp = float(stats.f.sf(QM, x.m, dfs))

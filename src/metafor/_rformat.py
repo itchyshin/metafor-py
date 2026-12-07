@@ -70,10 +70,25 @@ def named_lines(names, cells, right=True):
 def factor_lines(values, levels):
     """R print.factor (unordered): the values unquoted with <NA>, then the 'Levels:' line."""
     if len(values) == 0:
-        out = ["factor(0)"]
+        out = ["factor()"]
     else:
         out = vector_lines(["<NA>" if v is None else str(v) for v in values], right=False)
-    return out + ["Levels: " + " ".join(str(l) for l in levels)]
+    return out + [_levels_line([str(l) for l in levels])]
+
+
+def _levels_line(lev, width=_WIDTH):
+    """The 'Levels:' line of R's print.factor(): all levels if they fit, else the first ones, '...' and the last."""
+    n = len(lev)
+    room = width - (len("Levels: ") + 3 + 1 + 3)
+    lenl = np.cumsum([len(l) + 1 for l in lev]) if n else []
+    if n <= 1 or lenl[-1] <= room:
+        maxl = n
+    else:
+        maxl = max(1, int(np.argmax(np.asarray(lenl) > room)))     # which.max(lenl > width) - 1, 1-based
+    if n > maxl:
+        shown = lev[:max(1, maxl - 1)] + ["..."] + (lev[-1:] if maxl > 1 else [])
+        return "%d Levels: %s" % (n, " ".join(shown))
+    return "Levels: " + " ".join(lev)
 
 
 def matrix_lines(m, rownames=None, colnames=None):
@@ -130,7 +145,11 @@ def obj_lines(v, prefix=""):
     vals = list(np.ravel(v).tolist()) if isinstance(v, np.ndarray) else (list(v) if isinstance(v, (list, tuple))
                                                                          else [v])
     if not vals:
-        return ["NULL"] if isinstance(v, (list, tuple)) else ["numeric(0)"]
+        if isinstance(v, (list, tuple)):
+            return ["NULL"]
+        kind = np.asarray(v).dtype.kind if isinstance(v, np.ndarray) else "f"
+        return [{"U": "character(0)", "S": "character(0)", "O": "character(0)", "b": "logical(0)",
+                 "i": "integer(0)", "u": "integer(0)"}.get(kind, "numeric(0)")]
     cells, right = atomic_strings(vals)
     return vector_lines(cells, right)
 

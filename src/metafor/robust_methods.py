@@ -17,6 +17,7 @@ for RmaUni / RmaMv objects; robust.robust() dispatches to it.
 import copy
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -593,7 +594,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
     if extra:
         msg = "Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ", ", ".join("'%s'" % e for e in extra))
         wlist.append(msg)
-        warnings.warn(msg)
+        warnings.warn(msg, MetaforWarning)
     cluster = list(np.asarray(cluster, dtype=object).tolist())
     if len(cluster) != F["k.all"]:
         raise RobustError("Length of the variable specified via 'cluster' (%d) does not correspond to the size of the "
@@ -632,7 +633,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
                 cft = "Satterthwaite"
                 msg = "Cannot use 'saddlepoint' for conf_test() - using 'Satterthwaite' instead."
                 wlist.append(msg)
-                warnings.warn(msg)
+                warnings.warn(msg, MetaforWarning)
         else:
             cft = _match_arg(ddd["conf_test"], ["z", "naive-t", "naive-tp", "Satterthwaite"])
         wt = _match_arg(ddd.get("wald_test", "HTZ"), ["chi-sq", "Naive-F", "Naive-Fp", "HTA", "HTB", "HTZ", "EDF", "EDT"])
@@ -693,7 +694,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
             except (RobustError, np.linalg.LinAlgError, ValueError, ZeroDivisionError, FloatingPointError):
                 msg = "Could not obtain the cluster-robust omnibus Wald test (use verbose=TRUE for more details)."
                 wlist.append(msg)
-                warnings.warn(msg)
+                warnings.warn(msg, MetaforWarning)
                 wald = {"Fstat": np.nan, "df_num": np.nan, "df_denom": np.nan}
         se = SE
         zval = np.where(np.isinf(tstat), np.nan, tstat)
@@ -778,7 +779,7 @@ def robust_fit(F, cluster=None, adjust=True, clubSandwich=False, digits=None, **
         if np.isnan(QM):
             msg = "Could not obtain the cluster-robust omnibus Wald test."
             wlist.append(msg)
-            warnings.warn(msg)
+            warnings.warn(msg, MetaforWarning)
         QM = QM / m
         QMdf = [float(m), float(dfs)]
         QMp = _pf_upper(QM, m, dfs)
@@ -834,7 +835,8 @@ def robust_rma(x, cluster=None, adjust=True, clubSandwich=False, digits=None, **
     if isinstance(cluster, str):
         data = getattr(x, "data", None)
         if data is None or cluster not in data:
-            raise RobustError("Cannot find variable '%s' (no 'data' specified)." % cluster)
+            # R: .getx("cluster", mf=mf, data=x$data), the same text with or without data in the fit
+            raise RobustError("Cannot find the object/variable ('%s') specified for the 'cluster' argument." % cluster)
         cluster = data[cluster]
     F = fit_from_rma(x)
     r, _ = robust_fit(F, cluster, adjust=adjust, clubSandwich=clubSandwich, digits=digits, **ddd)

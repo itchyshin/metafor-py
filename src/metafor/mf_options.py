@@ -12,6 +12,7 @@ error, as in R). A named numeric vector of digits is a dict; an unnamed vector a
 """
 
 import math
+from ._warn import MetaforWarning
 import numbers
 import re
 import shutil
@@ -105,6 +106,20 @@ def _is_na(v):
     return isinstance(v, (float, np.floating)) and bool(np.isnan(v))
 
 
+def _is_logical_vector(v):
+    """R is.logical(): a bool, the logical NA, or a vector (list, tuple, array) of those."""
+    if isinstance(v, (list, tuple, np.ndarray)):
+        return all(isinstance(e, (bool, np.bool_)) or _is_na(e) for e in np.ravel(np.asarray(v, dtype=object)))
+    return isinstance(v, (bool, np.bool_)) or _is_na(v)
+
+
+def _is_character_vector(v):
+    """R is.character(): a string or a vector (list, tuple, array) of strings."""
+    if isinstance(v, (list, tuple, np.ndarray)):
+        return all(isinstance(e, str) for e in np.ravel(np.asarray(v, dtype=object)))
+    return isinstance(v, str)
+
+
 def setmfopt(*unnamed, **newopts):
     """Set one or more package options.
 
@@ -168,11 +183,11 @@ def setmfopt(*unnamed, **newopts):
         _STATE["value"] = {"space": True}
     mfopts = dict(_STATE["value"])
     for opt, val in newopts.items():
-        if opt == "space" and val is not None and not isinstance(val, bool) and not _is_na(val):
+        if opt == "space" and val is not None and not _is_logical_vector(val):
             raise ValueError("'space' must be a logical.")
         if opt == "digits" and val is not None and not _is_numeric_vector(val):
             raise ValueError("'digits' must be a numeric vector.")
-        if opt == "style" and val is not None and not isinstance(val, (bool, list, dict, tuple)):
+        if opt == "style" and val is not None and not (_is_logical_vector(val) or isinstance(val, (list, dict, tuple))):
             raise ValueError("'style' must be a list.")
         if opt == "theme" and val is not None:
             if isinstance(val, (list, tuple)) and len(val) != 1:
@@ -181,7 +196,7 @@ def setmfopt(*unnamed, **newopts):
             if not (isinstance(v, str) and v in _THEMES):
                 raise ValueError("'theme' must be either 'default(2)', 'light(2)', 'dark(2)', 'auto(2)', or "
                                  "'custom(2)'.")
-        if opt in ("fg", "bg") and val is not None and not isinstance(val, str):
+        if opt in ("fg", "bg") and val is not None and not _is_character_vector(val):
             raise ValueError("'%s' must be a character string." % opt)
         if val is None:
             mfopts.pop(opt, None)
@@ -214,7 +229,9 @@ def _pmatch(names, target):
     return out
 
 
-def _apply_digits(res, d):
+def _apply_digits(res, d, expand1=False):
+    if expand1 and isinstance(d, dict) and len(d) == 1:
+        d = list(d.values())     # R: a length-one digits option is one number for all parts, whatever its name
     if isinstance(d, dict):
         for key, tgt in zip(list(d), _pmatch(list(d), _DIGIT_NAMES)):
             if tgt is not None:
@@ -267,7 +284,7 @@ def get_digits(xdigits=None, digits=None):
         _apply_digits(res, xdigits)
     o = getmfopt("digits") if isinstance(_STATE["value"], dict) else None
     if o is not None:
-        _apply_digits(res, o)
+        _apply_digits(res, o, expand1=True)
     if digits is not None:
         _apply_digits(res, digits)
     if res["pval"] <= 1:
@@ -713,7 +730,7 @@ def reporter_rmd(x, dir_="<DIR>", filename="rep", format="html_document", digits
     x : RmaUni
         A fitted intercept-only model from :func:`rma_uni` (weighted, ``test`` "z" or "knha").
     dir_ : str, default "<DIR>"
-        Directory name written into the document.
+        Directory name written into the document. A directory that is given must exist, as in R.
     filename : str, default "rep"
         File name (without extension) written into the document.
     format : str, default "html_document"
@@ -760,7 +777,9 @@ def reporter_rmd(x, dir_="<DIR>", filename="rep", format="html_document", digits
     from . import uni_methods as U
     from . import bias_tests as B
     from ._print import fmtx1
-    _rmd_check(x, None, filename, forest, funnel, format)  # R: reporter.rma.uni refuses before writing any text
+    # R: refuses before writing text; match.arg() expands an abbreviation.  A directory that was given must exist
+    # ("Specified directory does not exist."); the default "<DIR>" is a placeholder and is not checked.
+    format = _rmd_check(x, None if dir_ == "<DIR>" else dir_, filename, forest, funnel, format)
     dg = get_digits(getattr(x, "digits", None), digits)
     plot_forest = forest is not False
     args_forest = (", " + forest) if isinstance(forest, str) else ""
@@ -1062,7 +1081,7 @@ def reporter(x, dir=None, filename=None, format="html_document", open=False, dig
             _sys.stderr.write(text + "\n")
 
     if render and fmt == "pdf_document" and shutil.which("pdflatex") is None:
-        warnings.warn("Cannot detect pdflatex executable. Rendering the pdf is likely to fail.", stacklevel=2)
+        warnings.warn("Cannot detect pdflatex executable. Rendering the pdf is likely to fail.", MetaforWarning, stacklevel=2)
     if dir is None:
         dir = os.path.realpath(tempfile.gettempdir())
     _msg("\nDirectory for generating the report is: %s\n" % dir)
@@ -1094,7 +1113,7 @@ def reporter(x, dir=None, filename=None, format="html_document", open=False, dig
     if not render:
         if open:
             warnings.warn("open=True has no effect when render=False (there is no rendered report to open).",
-                          stacklevel=2)
+                          MetaforWarning, stacklevel=2)
         return path
     _msg("Rendering %s.rmd file ..." % stem)
     out = _reporter_render(path, fmt, verbose)
@@ -1165,7 +1184,7 @@ def _reporter_save_model(x, rdata, call):
         if abs(b - float(np.ravel(x.beta)[0])) > 1e-6 or abs(t - float(np.ravel(x.tau2)[0])) > 1e-6:
             warnings.warn("The model refitted in R (used for the figures) differs from the Python fit: "
                           "beta %.8g against %.8g, tau2 %.8g against %.8g." % (
-                              b, float(np.ravel(x.beta)[0]), t, float(np.ravel(x.tau2)[0])), stacklevel=3)
+                              b, float(np.ravel(x.beta)[0]), t, float(np.ravel(x.tau2)[0])), MetaforWarning, stacklevel=3)
 
 
 def _reporter_render(path, fmt, verbose):

@@ -15,6 +15,7 @@
 import math
 import sys
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -94,9 +95,9 @@ def uniroot(f, interval=None, lower=None, upper=None, tol=_DBL_EPSILON ** 0.25,
         v = float(f(x))
         if not math.isfinite(v):
             if v == -math.inf:
-                warnings.warn("-Inf replaced by maximally negative value")
+                warnings.warn("-Inf replaced by maximally negative value", MetaforWarning)
                 return -_DBL_MAX
-            warnings.warn("NA/Inf replaced by maximum positive value")
+            warnings.warn("NA/Inf replaced by maximum positive value", MetaforWarning)
             return _DBL_MAX
         return v
 
@@ -112,7 +113,7 @@ def uniroot(f, interval=None, lower=None, upper=None, tol=_DBL_EPSILON ** 0.25,
     if it < 0:
         if check_conv:
             raise ValueError(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")))
-        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")))
+        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")), MetaforWarning)
         it = maxiter
     return {"root": root, "f_root": float(f(root)), "iter": it, "estim_prec": prec}
 

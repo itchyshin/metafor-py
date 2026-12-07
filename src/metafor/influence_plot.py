@@ -11,7 +11,7 @@ import numpy as np
 from scipy import stats
 
 from .plot_common import NotImplementedInPort, finish, item, na_action_in_force
-from .r_graphics_funs import abbreviate
+from .tr_print_rma_mv import abbreviate    # the copy that agrees with R for names with spaces, digits and capitals
 from .plot_trace import Trace, coladj
 
 _PANELS = {1: "rstudent", 2: "dffits", 3: "cook.d", 4: "cov.r", 5: "tau2.del", 6: "QE.del", 7: "hat", 8: "weight"}
@@ -90,14 +90,24 @@ def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_
     if not plotinf and dfbsnew:
         dfbsnew = False
     ids_all = np.asarray(x["ids"])
-    if slab_style == 1:
-        ids = ids_all
-    elif slab_style == 2:
-        ids = np.asarray(inf["slab"])
-    elif slab_style == 3:
-        ids = abbreviate(list(inf["slab"]), minlength)
+    # R: ids <- switch(slab.style, "1"=x$ids, "2"=x$inf$slab, "3"=abbreviate(x$inf$slab, ...)): a number is
+    # truncated, a string is matched against the names "1", "2", "3", and any other single value gives NULL,
+    # which axis(labels=NULL) draws as the tick positions
+    if slab_style is None or np.ndim(slab_style) != 0:
+        raise ValueError("EXPR must be a length 1 vector")
+    if isinstance(slab_style, str):
+        style = int(slab_style) if slab_style in ("1", "2", "3") else None
     else:
-        raise ValueError("Unknown slab.style")
+        is_num = isinstance(slab_style, (int, float, np.number, np.bool_)) and slab_style == slab_style
+        style = int(slab_style) if is_num else None
+    if style == 1:
+        ids = ids_all
+    elif style == 2:
+        ids = np.asarray(inf["slab"])
+    elif style == 3:
+        ids = np.asarray(abbreviate(list(inf["slab"]), minlength), dtype=object)
+    else:
+        ids = None
     is_infl = np.asarray(x["is_infl"], bool)
 
     tr = Trace()
@@ -108,7 +118,7 @@ def plot_infl(x, plotinf=True, plotdfbs=False, dfbsnew=False, logcov=True, slab_
         zi = zi[not_na]
         len_ids = len(ids_all) - int(np.sum(~not_na))
         ids_infl = is_infl[not_na]
-        lab_ids = ids[not_na]
+        lab_ids = None if ids is None else ids[not_na]
         if np.any(~np.isnan(zi)):
             lim = ylim_f(zi)
             kw = dict(xlim=[1, len_ids], ylim=list(lim), xaxt="n", main=name, xlab="", ylab="", las=las)

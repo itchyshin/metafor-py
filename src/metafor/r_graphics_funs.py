@@ -11,6 +11,7 @@ import math
 import re
 
 import numpy as np
+from ._fma import rfma
 from ._rhelp import quantile7 as _q7
 
 from ._plot_utils import r_pretty
@@ -35,7 +36,7 @@ def col2rgb(c):
         return (int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16))
     m = re.fullmatch(r"gr[ae]y(\d+)", c)
     if m:
-        g = int(int(m.group(1)) * 255 / 100 + 0.5)
+        g = int(int(m.group(1)) * 2.55 + 0.5)     # R's colour table: gray50 is 127 and gray90 is 229
         return (g, g, g)
     if c in _NAMED:
         return _NAMED[c]
@@ -79,7 +80,10 @@ def color_ramp(colors, x):
                 elif v == xg[i]:
                     val = y[i]
                 else:
-                    val = y[i] + (y[j] - y[i]) * ((v - xg[i]) / (xg[j] - xg[i]))
+                    # R's approx1(): y[i] + (y[j] - y[i]) * ((v - x[i])/(x[j] - x[i])), which the arm64 macOS
+                    # build contracts into one fused multiply-add (a channel can land on the other side of
+                    # an integer before rgb() truncates it)
+                    val = rfma(float(y[j] - y[i]), float((v - xg[i]) / (xg[j] - xg[i])), float(y[i]))
             out[ii, ch] = min(max(val, 0.0), 1.0) * 255
     return out
 

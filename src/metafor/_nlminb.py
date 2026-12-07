@@ -33,6 +33,7 @@ explicit label variables, so the code can be compared with portsrc.f line by lin
 import math
 import sys
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -1724,7 +1725,7 @@ def setup(start, scale=1.0, control=None):
             pos = _pmatch(nms, [nm for nm, _ in _CPOS])
             for nm, p in zip(nms, pos):
                 if p is None:
-                    warnings.warn("unrecognized control element named %s ignored" % ("\u2018%s\u2019" % nm))
+                    warnings.warn("unrecognized control element named %s ignored" % ("\u2018%s\u2019" % nm), MetaforWarning)
                     continue
                 idx = _CPOS[p][1]
                 val = control[nm]
@@ -1760,7 +1761,7 @@ def nlminb(start, objective, scale=1.0, control=None, lower=-np.inf, upper=np.in
             n_obj_calls += 1
             fx[0] = float(np.asarray(r, dtype=np.float64).ravel()[0])
             if fx[0] != fx[0]:
-                warnings.warn("NA/NaN function evaluation")
+                warnings.warn("NA/NaN function evaluation", MetaforWarning)
                 nan_warnings += 1
                 fx[0] = np.inf
             if hook is not None:

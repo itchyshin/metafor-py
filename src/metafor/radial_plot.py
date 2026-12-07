@@ -138,7 +138,7 @@ def radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None
     usr = tr.usr
     asp_rat = (usr[3] - usr[2]) / (usr[1] - usr[0])
     arc = [arc_res, arc_res / 4] if np.ndim(arc_res) == 0 else list(arc_res)
-    n_arc0, n_arc1 = int(arc[0]), int(arc[1])
+    n_arc0, n_arc1 = int(np.ceil(arc[0])), int(np.ceil(arc[1]))   # R: seq(length.out=) rounds a fraction up
 
     def arc_xz(at, length):
         xs = np.sqrt(length ** 2 / (1 + (at / asp_rat) ** 2))

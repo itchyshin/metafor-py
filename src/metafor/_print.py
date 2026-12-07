@@ -50,6 +50,38 @@ def get_digits(xdigits=None, digits=None):
     return res
 
 
+def set_digits(digits=None):
+    """R: .set.digits(digits, dmiss), the digits a fit stores in ``x$digits``.  Unlike get_digits() it does NOT read the
+    ``digits`` package option (R reads an old global ``.digits`` object there, not the option), so an object fitted
+    under ``setmfopt(digits = 2)`` and printed after the option is removed prints with 4 digits."""
+    res = {n: 4 for n in _DIGIT_NAMES}
+    if digits is not None:
+        if isinstance(digits, dict):
+            for key, tgt in zip(list(digits), pmatch_names(list(digits))):
+                if tgt is not None:
+                    res[tgt] = digits[key]
+        else:
+            first = np.ravel(digits).tolist()[0]
+            res = {n: first for n in _DIGIT_NAMES}
+    if res["pval"] <= 1:
+        res["pval"] = 2
+    return res
+
+
+def pmatch_names(names):
+    """R pmatch(names, c("est", "se", ...)): exact match first, then a unique partial match."""
+    out, used = [], set()
+    for n in names:
+        hit = [t for t in _DIGIT_NAMES if t == n and t not in used]
+        if not hit and n != "":
+            cand = [t for t in _DIGIT_NAMES if t.startswith(n) and t not in used]
+            hit = cand if len(cand) == 1 else []
+        if hit:
+            used.add(hit[0])
+        out.append(hit[0] if hit else None)
+    return out
+
+
 def mfopt_digits():
     """The ``digits`` package option (``setmfopt(digits=...)``) or None.  R's .get.digits() applies it after the
     digits stored in the object and before an explicit ``digits`` argument; an unnamed vector longer than one
@@ -58,10 +90,28 @@ def mfopt_digits():
     if not isinstance(mf_options._STATE["value"], dict):
         return None
     o = mf_options.getmfopt("digits")
+    if isinstance(o, dict) and len(o) == 1:
+        return next(iter(o.values()))     # R: a length-one digits option applies to every part, whatever its name
     if isinstance(o, (list, tuple, np.ndarray)):
         o = list(np.ravel(o))
         return o[0] if len(o) == 1 else None
     return o
+
+
+def spaced(f):
+    """Decorator for a print renderer: R's ``.space()`` adds one empty line before and one after the output; with
+    ``setmfopt(space = FALSE)`` both are dropped (empty lines inside the output stay)."""
+    import functools
+
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        out = f(*args, **kwargs)
+        from .mf_options import space_on
+        if isinstance(out, str) and not space_on():
+            out = out[1:] if out.startswith("\n") else out
+            out = out[:-1] if out.endswith("\n") else out
+        return out
+    return wrapper
 
 
 # ---------------------------------------------------------------------------
@@ -234,6 +284,7 @@ def table_text(lines):
 # print.rma.uni / print.summary.rma
 # ---------------------------------------------------------------------------
 
+@spaced
 def render_rma_uni(x, digits=None, showfit=False, signif_stars=True, signif_legend=None, num=False):
     from .rma_uni import NotImplementedInPort
     if getattr(x, "model", "rma.uni") != "rma.uni":
@@ -360,6 +411,7 @@ def _col_strings(arr):
     return ["NA" if _isna(v) else str(v) for v in arr]
 
 
+@spaced
 def render_escalc(x, digits=None):
     dg = get_digits(getattr(x, "digits", None), digits)
     k = len(x)
@@ -382,6 +434,7 @@ _LIST_FMT = {"pred": "est", "resid": "est", "se": "se", "ci.lb": "ci", "ci.ub": 
              "pval": "pval", "Qp": "pval", "I2": "het", "H2": "het", "tau2": "var"}
 
 
+@spaced
 def render_list_rma(x, digits=None):
     """R: print.list.rma(); x is a ListRma whose columns precede the 'slab' element."""
     dg = get_digits(getattr(x, "digits", None), digits)
@@ -419,6 +472,7 @@ def render_list_rma(x, digits=None):
     return "\n" + table_text(df_lines(slab, names, cols, gap=1)) + "\n"
 
 
+@spaced
 def render_confint(x, digits=None):
     dg = get_digits(getattr(x, "digits", None), digits)
     out = ["\n"]
@@ -440,6 +494,7 @@ def render_confint(x, digits=None):
     return "".join(out)
 
 
+@spaced
 def render_anova(x, digits=None):
     from .rma_uni import NotImplementedInPort
     dg = get_digits(getattr(x, "digits", None), digits)

@@ -94,13 +94,41 @@ def _coef_names(x, attr, n, default):
 
 # ---------------------------------------------------------------------------------------------- formatReal
 
+_KP_MAX = 22
+
+
 def _scientific(x, digits):
-    """R: scientific() in format.c -- (kpower, nsig) of |x| rounded to `digits` significant digits."""
+    """R: scientific() in format.c (arm64 build: long double is double) -- (kpower, nsig, roundingwidens) of |x|
+    rounded to `digits` significant digits."""
     if x == 0:
-        return 0, 1
-    mant, ex = ("%.*e" % (digits - 1, abs(x))).split("e")
-    sig = mant.replace(".", "").rstrip("0")
-    return int(ex), max(1, len(sig))
+        return 0, 1, False
+    r = abs(x)
+    kp = int(math.floor(math.log10(r))) - digits + 1
+    if abs(kp) < 10:
+        r_prec = r / 10.0 ** kp if kp > 0 else (r * 10.0 ** (-kp) if kp < 0 else r)
+    elif kp <= -307:
+        r_prec = (r * 1e303) / 10.0 ** (kp + 303)
+    else:
+        r_prec = r / 10.0 ** kp
+    if r_prec < 10.0 ** (digits - 1):
+        r_prec *= 10.0
+        kp -= 1
+    alpha = float(np.rint(r_prec))
+    nsig = digits
+    for _ in range(digits):
+        alpha /= 10.0
+        if alpha == math.floor(alpha):
+            nsig -= 1
+        else:
+            break
+    if nsig == 0 and digits > 0:
+        nsig = 1
+        kp += 1
+    kpower = kp + digits - 1
+    rgt = min(max(digits - kpower, 0), _KP_MAX)
+    fuzz = 0.5 / 10.0 ** rgt
+    widens = 0 < kpower <= _KP_MAX and r < 10.0 ** kpower - fuzz
+    return kpower, nsig, widens
 
 
 def format_real(vals, digits=7):
@@ -108,21 +136,23 @@ def format_real(vals, digits=7):
     with a common number of decimals unless scientific notation is narrower; NA as "NA"; common width."""
     v = _vec(vals)
     fin = [z for z in v if math.isfinite(z)]
+    wfin = 0
     naflag = any(math.isnan(z) for z in v)
     if fin:
         neg = any(z < 0 for z in fin)
         mxsl, rgt, mxe, mne, mxns = -10 ** 9, 0, -10 ** 9, 10 ** 9, 1
         for z in fin:
-            kp, nsig = _scientific(z, digits)
-            left = kp + 1
+            kp, nsig, widens = _scientific(z, digits)
+            left = kp + 1 - (1 if widens else 0)
             sleft = (z < 0) + (left if left > 0 else 1)
             mxsl, rgt = max(mxsl, sleft), max(rgt, max(0, nsig - kp - 1))
             mxe, mne, mxns = max(mxe, kp), min(mne, kp), max(mxns, nsig)
         wF = mxsl + rgt + (rgt != 0)
-        e = 2 if (mxe >= 100 or mne <= -100) else 1
+        e = 2 if (mxe >= 100 or mne <= -99) else 1
         dsci = mxns - 1
         wE = neg + (dsci > 0) + dsci + 4 + e
         fixed = wF <= wE
+        wfin = wF if fixed else wE
     out = []
     for z in v:
         if math.isnan(z):
@@ -130,11 +160,17 @@ def format_real(vals, digits=7):
         elif math.isinf(z):
             out.append("Inf" if z > 0 else "-Inf")
         elif fixed:
-            out.append("%.*f" % (rgt, z))
+            out.append("%.*f" % (rgt, z + 0.0))      # R drops the sign of negative zero
         else:
-            out.append("%.*e" % (dsci, z))
-    w = max([len(s) for s in out] + [2 if naflag else 0])
+            out.append("%.*e" % (dsci, z + 0.0))
+    w = max([len(s) for s in out] + [wfin, 2 if naflag else 0])
     return [s.rjust(w) for s in out]
+
+
+def _chk(ok, arg, cls):
+    """R: .chkclass(class(x), must = cls)."""
+    if not ok:
+        raise TypeError("Argument '%s' must be an object of class \"%s\"." % (arg, cls))
 
 
 # ---------------------------------------------------------------------------------------------- permutest
@@ -145,6 +181,7 @@ def render_permutest(x, digits=None, signif_stars=True, signif_legend=None, num=
 
     ``legend`` is R's ``...`` argument (None = default TRUE, NaN = FALSE); ``beta_names`` / ``alpha_names`` give
     the coefficient names when the object does not carry them (R: rownames(x$beta))."""
+    _chk(all(hasattr(x, a) for a in ("QMp", "btt", "skip_beta")), "x", "permutest.rma.uni")
     if signif_legend is None:
         signif_legend = signif_stars
     d = dg(_get(x, "digits"), digits)
@@ -229,8 +266,24 @@ def render_permutest(x, digits=None, signif_stars=True, signif_legend=None, num=
 # tests/test_base_functions_r.py against R 4.6.0.
 
 
+def _r_mean(v):
+    """R: mean() of doubles (summary.c): the sequential sum divided by n, then one correction pass that adds the
+    mean of the deviations (arm64 R, where long double is double).  At an exact tie the result can differ from
+    sum/n in the last place: 120 values with sum 441 give 3.6750000000000016, which prints as 3.68."""
+    n = len(v)
+    s = 0.0
+    for t in v:
+        s += float(t)
+    s /= n
+    t = 0.0
+    for u in v:
+        t += float(u) - s
+    return s + t / n
+
+
 def render_gosh(x, digits=None):
     """R: print.gosh.rma()."""
+    _chk(_get(x, "res") is not None and _get(x, "fit") is not None, "x", "gosh.rma")
     d = dg(_get(x, "digits"), digits)
     res = _get(x, "res")
     cn = list(res.keys())
@@ -240,7 +293,7 @@ def render_gosh(x, digits=None):
     for nm in cn:
         v = _vec(res[nm])
         nn = v[~np.isnan(v)]
-        rows.append(fmtx([nn.mean() if len(nn) else np.nan, nn.min() if len(nn) else np.nan,
+        rows.append(fmtx([_r_mean(nn) if len(nn) else np.nan, nn.min() if len(nn) else np.nan,
                           _q7(v, 0.25, na_rm=True), _q7(v, 0.5, na_rm=True), _q7(v, 0.75, na_rm=True),
                           nn.max() if len(nn) else np.nan], d["est"]))
     rn = list(cn)
@@ -276,6 +329,7 @@ def _parts(x):
 def render_profile(x):
     """R: print.profile.rma().  ``x`` is a profile result (dict); with several components either R's layout
     (list of parts plus 'comps') or this version's {"parts": [...], "comps": n}."""
+    _chk(isinstance(x, dict) and "comps" in x, "x", "profile.rma")
     if x["comps"] == 1:
         keys = [k for k in x if k != "comps"] if "parts" not in x else None
         p = x if keys is not None else x["parts"][0]
@@ -306,6 +360,7 @@ def _ptable(pt):
 
 def render_selmodel(x, digits=None, showfit=False, signif_stars=True, signif_legend=None, num=False, legend=None):
     """R: print.rma.uni() for an object of model "rma.uni.selmodel" (class c("rma.uni.selmodel", "rma.uni", "rma"))."""
+    _chk(all(hasattr(x, a) for a in ("method", "int_only", "k")), "x", "rma.uni")
     if signif_legend is None:
         signif_legend = signif_stars
     d = dg(_get(x, "digits"), digits)

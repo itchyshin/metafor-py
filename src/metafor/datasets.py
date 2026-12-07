@@ -213,8 +213,8 @@ def _read_element(el):
     k = el["kind"]
     if k == "data.frame":
         df = _read_table(el["file"], el["columns"], el.get("row_names"))
-        _keep_ni(df, el["columns"])     # e.g. dat.metap$cholest$p carries R's attr(p, "ni")
-        return df
+        _keep_ni(df, el["columns"], el)     # e.g. dat.metap$cholest$p carries R's attr(p, "ni")
+        return df.copy()                    # see load_dataset()
     if k == "vector":
         head, body = _rows(el["file"])
         j = head.index(el["name"])
@@ -231,14 +231,20 @@ def _read_element(el):
     raise ValueError("Unknown element kind '%s'." % k)
 
 
-def _keep_ni(df, columns):
+def _keep_ni(df, columns, cb=None):
     """R's per-study ``attr(yi, "ni")`` of an escalc data set (codebook ``escalc_ni``), kept in ``df.attrs`` with the
-    row labels so that rma(), rma_mv(), regtest(), selmodel() and conv_delta() find it (see ``_rhelp.pandas_ni``)."""
+    row labels so that rma(), rma_mv(), regtest(), selmodel() and conv_delta() find it (see ``_rhelp.pandas_ni``).
+
+    Also kept: R's ``attr(yi, "measure")`` of every column that has one (codebook ``escalc_measure``, "GEN" included)
+    and, from the codebook ``cb`` of the data frame, R's class and its object attributes ``yi.names``, ``vi.names``
+    and ``digits`` (``df.attrs[PANDAS_ESCALC_KEY]``; read by ``escalc_info()``, ``copy_escalc()``,
+    ``summary_escalc()``, ``aggregate_escalc()`` and the escalc printers)."""
     import pandas as pd
     from ._rhelp import PANDAS_NI_KEY
     from ._rhelp import ni_row_keys
     store = {}
     names = tuple(str(c) for c in df.columns)
+    top = cb
     for cb in columns:
         if cb.get("escalc_ni") is not None:
             nm = cb["name"]
@@ -255,11 +261,33 @@ def _keep_ni(df, columns):
     meas = {}
     for cb in columns:
         m = cb.get("escalc_measure")
-        if m and cb["name"] in df.columns and m != "GEN":
+        if m and cb["name"] in df.columns:      # R: also "GEN" (dat.mccurdy2020, dat.riley2003)
             meas[cb["name"]] = {"measure": str(m), "labels": tuple(df.index.tolist()),
                                 "vals": tuple(_ni_cell_key(v) for v in df[cb["name"]].tolist())}
     if meas:
         df.attrs[PANDAS_MEASURE_KEY] = meas
+    _keep_escalc(df, columns, top)
+
+
+def _keep_escalc(df, columns, cb):
+    """R's class and object attributes of a bundled data frame (plain tuples and dicts: pandas compares ``attrs``
+    with ``==``): ``class``, R's storage type per column (``kinds``), whether the row names were given, and, for an
+    escalc data set, ``yi.names``, ``vi.names`` and ``digits`` (absent when R has no such attribute)."""
+    from .escalc_methods import PANDAS_ESCALC_KEY
+    cb = cb or {}
+    rc = cb.get("r_class") or ["data.frame"]
+    meta = {"class": tuple([rc] if isinstance(rc, str) else rc),
+            "kinds": {c["name"]: c.get("r_class") for c in columns},
+            "row_names_given": cb.get("row_names") is not None}
+    esc = cb.get("escalc")
+    if isinstance(esc, dict):
+        for key in ("yi.names", "vi.names"):
+            if esc.get(key) is not None:
+                meta[key] = tuple(esc[key])
+        dg = esc.get("digits")
+        if dg is not None:      # R: a single number (dat.begg1989: 4) or the named vector est, se, ..., het
+            meta["digits"] = dict(dg) if isinstance(dg, dict) else (dg[0] if len(dg) == 1 else tuple(dg))
+    df.attrs[PANDAS_ESCALC_KEY] = meta
 
 
 def load_dataset(name, element=None):
@@ -278,8 +306,10 @@ def load_dataset(name, element=None):
         if element is not None:
             raise ValueError("Dataset '%s' is a data frame; 'element' applies only to list datasets." % cb["name"])
         df = _read_table(cb["file"], cb["columns"], cb.get("row_names"))
-        _keep_ni(df, cb["columns"])
-        return df
+        _keep_ni(df, cb["columns"], cb)
+        # a copy: _keep_ni() read the columns before ``attrs`` was set, and pandas keeps those attribute-less columns
+        # in its item cache; in the copy ``df["yi"].attrs`` holds the frame's attrs, as for any pandas frame
+        return df.copy()
     els = {e["name"]: e for e in cb["elements"]}
     if element is not None:
         if element not in els:
@@ -366,7 +396,8 @@ def _parse_newick(s):
                 tip[cur] = True
                 expect_node = False
     if cur != 0:
-        raise ValueError("Unbalanced parentheses in the Newick string.")
+        # R: the text of ape::read.tree()
+        raise ValueError("numbers of left and right parentheses in Newick string not equal")
     if s.lstrip()[0] != "(":   # a single-tip tree
         tip[0] = True
     return parent, length, label, tip
@@ -384,8 +415,11 @@ def vcv_phylo(tree, corr=False):
         raise ValueError("Argument 'tree' must be a Newick string.")
     parent, length, label, tip = _parse_newick(tree)
     m = len(parent)
-    if any(length[k] is None for k in range(1, m)):
-        raise ValueError("The tree has no branch lengths (or some are missing); vcv_phylo() needs them "
+    missing = [length[k] is None for k in range(1, m)]
+    if missing and all(missing):
+        raise ValueError("the tree has no branch lengths")         # R: the text of ape::vcv.phylo()
+    if any(missing):
+        raise ValueError("Some branch lengths of the tree are missing; vcv_phylo() needs all of them "
                          "(in R: ape::compute.brlen()).")
     tips = [k for k in range(m) if tip[k]]
     pos = {k: t for t, k in enumerate(tips)}
@@ -402,5 +436,7 @@ def vcv_phylo(tree, corr=False):
             C[np.ix_(idx, idx)] += length[k]
     if corr:
         d = np.sqrt(np.diag(C))
-        C = C / np.outer(d, d)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            C = C / np.outer(d, d)
+        np.fill_diagonal(C, 1.0)          # R's cov2cor() sets the diagonal to exactly 1 (also for a zero variance)
     return C, [label[k] for k in tips]

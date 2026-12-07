@@ -24,6 +24,7 @@ Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 import math
 import re
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from ._rhelp import quantile7 as _q7
@@ -144,8 +145,20 @@ def _make_names(names):
 # print.fsn
 # ---------------------------------------------------------------------------------------------------------
 
+def _chkclass(x, cls):
+    """R: .chkclass(class(x), must=cls) of the print methods.  A mapping (the fields of a result) and a result object without a recorded class are
+    let through; a result of another class, or something that is no result at all (a number, a string), stops with R's message."""
+    if isinstance(x, (dict, list, tuple)):
+        return
+    c = getattr(x, "_cls", None)
+    if c == cls or (c is None and (hasattr(x, "digits") or hasattr(x, "to_dict"))):
+        return
+    raise TypeError("Argument 'x' must be an object of class \"%s\"." % cls)
+
+
 def render_fsn(x, digits=None):
     """R: print.fsn()."""
+    _chkclass(x, "fsn")
     d = get_digits(_g(x, "digits"), digits)
     typ = _g(x, "type")
     est, pval, alpha, target = _g(x, "est"), _g(x, "pval"), _g(x, "alpha"), _g(x, "target")
@@ -200,6 +213,7 @@ _LIMIT_TEXT = {"sei": "Limit Estimate (as sei -> 0):   ", "vi": "Limit Estimate 
 
 def render_regtest(x, digits=None, ret_fit=None):
     """R: print.regtest()."""
+    _chkclass(x, "regtest")
     d = get_digits(_g(x, "digits"), digits)
     if ret_fit is None:
         ret_fit = bool(_g(x, "ret.fit", False))
@@ -249,6 +263,7 @@ def _digit_vector(d):
 
 def render_ranktest(x, digits=None):
     """R: print.ranktest()."""
+    _chkclass(x, "ranktest")
     d = get_digits(_g(x, "digits"), digits)
     return "".join(["\n", "Rank Correlation Test for Funnel Plot Asymmetry", "\n\n",
                     "Kendall's tau = %s, p %s" % (_fx(_g(x, "tau"), d["est"]),
@@ -262,6 +277,7 @@ def render_ranktest(x, digits=None):
 
 def render_tes(x, digits=None):
     """R: print.tes()."""
+    _chkclass(x, "tes")
     d = get_digits(_g(x, "digits"), digits)
     k = int(_g(x, "k"))
     theta = np.atleast_1d(np.asarray(_g(x, "theta"), dtype=float))
@@ -314,6 +330,7 @@ def render_tes(x, digits=None):
 
 def render_hc(x, digits=None):
     """R: print.hc.rma.uni()."""
+    _chkclass(x, "hc.rma.uni")
     d = get_digits(_g(x, "digits"), digits)
 
     def two(a, b, dg):
@@ -340,6 +357,7 @@ _HET_TYPES = {"lrt": "Likelihood ratio test", "wald": "Wald-type test", "score":
 
 def render_hettest(x, digits=None):
     """R: print.hettest()."""
+    _chkclass(x, "hettest")
     d = get_digits(_g(x, "digits"), digits)
     tests = [_g(x, "test")] if isinstance(_g(x, "test"), str) else list(_g(x, "test"))
     boot = np.atleast_1d(_g(x, "boot"))
@@ -378,6 +396,7 @@ def _vif_items(x):
 
 def render_vif(x, digits=None, num=False):
     """R: print.vif.rma()."""
+    _chkclass(x, "vif.rma")
     d = get_digits(_g(x, "digits"), digits)
     if _g(x, "alpha") is not None and not isinstance(_g(x, "alpha"), (int, float)):
         return ("\n" + "Location Coefficients:\n" + render_vif(_g(x, "beta"), digits=d, num=num)
@@ -492,7 +511,7 @@ def _list_rma_text(names, cols, slab, d, select=None, rmspace=False):
         out = [[c[i] for i in idx] for c in out]
         rn = [rn[i] for i in idx]
         if not rn:
-            warnings.warn("No values to print.")
+            warnings.warn("No values to print.", MetaforWarning)
             return None
     txt = "\n" + table_text(df_lines(rn, names, out, gap=1))
     return txt if rmspace else txt + "\n"
@@ -500,6 +519,7 @@ def _list_rma_text(names, cols, slab, d, select=None, rmspace=False):
 
 def render_infl(x, digits=None, infonly=False):
     """R: print.infl.rma.uni()."""
+    _chkclass(x, "infl.rma.uni")
     d = get_digits(_g(x, "digits"), digits)
     inf, dfbs = _g(x, "inf"), _g(x, "dfbs")
     inf_d = inf.to_dict() if hasattr(inf, "to_dict") else dict(inf)

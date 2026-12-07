@@ -26,8 +26,11 @@ IRLN; methods FE/EE/CE/ML; ``package`` "lme4" (default) and "glmmTMB" (Laplace, 
 ``intercept``, ``btt``, ``test``/``tdist``, ``level``, ``coding``, ``cor``, ``nAGQ``, ``add``/``to``/``drop00``,
 ``onlyo1``/``addyi``/``addvi``/``vtype``/``i2def``/``skiphet``/``outlist`` and the control list.
 
-Not implemented (raise NotImplementedInPort with R's message where R itself fails in this setting): the experimental
-measures RR, RD, PR, PLN (non-logit/log links of glmer); GLMMadaptive; optimizer 'clogit' / 'clogistic' (R itself
+The experimental measures RR, PLN (log link) and RD, PR (identity link) are fitted by ``_fit_link`` (package "lme4"
+only): R's glm.fit() and the fitting sequence of glmer() for a binomial model with a non-canonical link.
+
+Not implemented (raise NotImplementedInPort with R's message where R itself fails in this setting): the ``family``,
+``link``, ``retfit``, ``retdat`` arguments; GLMMadaptive; optimizer 'clogit' / 'clogistic' (R itself
 crashes / needs 'Epi'); optimizers and hesspack backed by packages absent from the oracle library; ncpus > 1.
 R's ``options(na.action)`` is ``set_na_action()`` (an ``na_action`` argument is disregarded with a warning, as in R); R's subset / slab / mods arguments are given
 as arrays (subset: as in R, 1-based study numbers, negative numbers drop studies, or a boolean mask), mods as a formula string, dict or matrix.
@@ -35,6 +38,8 @@ as arrays (subset: as in R, 1-based study numbers, negative numbers drop studies
 
 import math
 import warnings
+from ._warn import MetaforWarning
+from ._chksum import ChksumMixin
 
 import numpy as np
 from scipy import stats
@@ -50,7 +55,7 @@ from .rma_util import r_make_unique
 _DIGIT_NAMES = ("est", "se", "test", "pval", "ci", "var", "sevar", "fit", "het")
 
 
-class RmaGlmm:
+class RmaGlmm(ChksumMixin):
     """Result of rma_glmm() (class c("rma.glmm", "rma")); attribute names follow R ('.' -> '_')."""
 
     def __getitem__(self, key):
@@ -168,7 +173,7 @@ def _chkpd(x, tol):
 
 
 def _warn(msg):
-    warnings.warn(msg, UserWarning, stacklevel=3)
+    warnings.warn(msg, MetaforWarning, stacklevel=3)
 
 
 def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None, t1i=None, t2i=None,
@@ -521,17 +526,14 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
                 X[:, j] = _r_scale(X[:, j])
 
     # ---- model fitting ---------------------------------------------------------------------------------------------
-    if measure in ("PR", "PLN") and method == "ML":
-        raise ValueError("Cannot fit ML model (set 'verbose=TRUE' to obtain further details).")
-    if measure in ("RR", "RD", "PR", "PLN"):
-        raise NotImplementedInPort("rma_glmm(measure='%s'): the log / identity link GLMMs of this experimental "
-                                   "measure are not implemented." % measure)
     ctx = dict(k=k, p=p, X=X, method=method, nAGQ=nAGQ, package=package, skiphet=skiphet, coding=coding, cor=cor,
                tab=tab, con=con, optimizer=optimizer, optmethod=optmethod, intCtrl=intCtrl, hesspack=hesspack,
                hessianCtrl=hessianCtrl, measure=measure, model=model, level=level_, control=control,
                control_ctrl=dict(optCtrl=_sub("optCtrl")), glm_kw=glm_kw,
-               glmer_kw=glmer_kw if glmer_steps else None)
-    if measure in ("OR", "IRR") and model in ("UM.FS", "UM.RS"):
+               glmer_kw=glmer_kw if glmer_steps else None, glmer_opt=glmer_kw)
+    if measure in ("RR", "RD", "PR", "PLN"):
+        fit = _fit_link(ctx)
+    elif measure in ("OR", "IRR") and model in ("UM.FS", "UM.RS"):
         fit = _fit_two_group_um(ctx)
     elif measure in ("PLO", "IRLN"):
         fit = _fit_one_group(ctx)
@@ -861,7 +863,7 @@ def _fit_um_fs(cl, X, Zg, coef_fe, k, p, nagq, gk=None, D=None):
     if gk is not None and no_mle:
         warnings.warn("A study has no finite study effect (no events, or no non-events, in both groups); the maximum "
                       "of the likelihood is returned, which can differ from R's glmer() result in the third to "
-                      "fifth digit.", UserWarning, stacklevel=2)
+                      "fifth digit.", MetaforWarning, stacklevel=2)
     if gk is not None and not no_mle:
         f = _glmer_try(cl, D, lambda th: Zg[:, None] * th[0], [1.0], [0.0], nagq=nagq, **gk)
         if f is not None:
@@ -897,7 +899,7 @@ def _glmer_try(*args, **kwargs):
     if f is None:
         warnings.warn("The fitting sequence of glmer() broke down numerically for this model; the maximum of the "
                       "likelihood is returned instead, which can differ from R's result in the third to fifth digit.",
-                      UserWarning, stacklevel=2)
+                      MetaforWarning, stacklevel=2)
     return f
 
 
@@ -1013,6 +1015,204 @@ def _fit_um_rs_ml(cl, Xfit, const, Zg, fe, k, p, cor, gk=None):
         sigma2, tau2, rho = par[p + 1] ** 2, par[p + 2] ** 2, np.nan
     return dict(beta=par[:p], vb=V[:p, :p], tau2=float(tau2), sigma2=float(sigma2), rho=rho, ll=float(ll.sum()),
                 optim=_optinfo(r, par))
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# measures RR, PLN (log link) and RD, PR (identity link): binomial models with a non-canonical link
+# ----------------------------------------------------------------------------------------------------------------
+# Translated from the Julia port (src/port/rma_glmm.jl, src/port/glmm_lme4.jl: the _l4_um_* / _l4_cond_ml calls) and
+# checked against rma.glmm.r: the same sequence of glm() and glmer() calls as for measure "OR" / "PLO", with
+# family = binomial(link = "log") or binomial(link = "identity").
+
+_LINK = {"RR": "log", "PLN": "log", "RD": "identity", "PR": "identity"}
+
+
+def _cannot(what):
+    raise ValueError("Cannot fit %s model (set 'verbose=TRUE' to obtain further details)." % what)
+
+
+def _fit_link(c):
+    k, p, X, method, nAGQ, tab, measure = c["k"], c["p"], c["X"], c["method"], c["nAGQ"], c["tab"], c["measure"]
+    pkg, coding, cor, model = c["package"], c["coding"], c["cor"], c["model"]
+    link = _LINK[measure]
+    if pkg != "lme4":
+        raise NotImplementedInPort("rma_glmm(measure='%s') with control package='%s': only package='lme4' is "
+                                   "implemented for the log / identity link measures." % (measure, pkg))
+    go = c["glmer_opt"]
+    for o_ in go["optimizer"]:
+        if o_ not in ("bobyqa", "Nelder_Mead"):
+            raise NotImplementedInPort("glmerCtrl optimizer '%s' (available: \"bobyqa\", \"Nelder_Mead\")" % o_)
+    fe_method = method in ("FE", "EE", "CE")
+
+    def glmfit(D, x, n, warn=True):
+        """glm(); None stands for R's try-error."""
+        try:
+            r = _glmm.glm_fit_link(D, x, n, link, None, **c["glm_kw"])
+        except (ArithmeticError, np.linalg.LinAlgError):
+            return None
+        if warn:
+            for w in r["warnings"]:
+                _warn(w)
+        return r
+
+    def l4try(x, n, D, Z, lamfn, theta0, lower, grp, nagq, start=None):
+        """glmer(); its warnings are passed on; None stands for R's try-error."""
+        try:
+            r = _glmm_lme4.glmer_link(link, x, n, D, Z, lamfn, theta0, lower, grp, None, nagq=nagq, start=start,
+                                      calc_derivs=go["calc_derivs"], optimizer=go["optimizer"])
+        except (ArithmeticError, np.linalg.LinAlgError, ValueError):
+            return None
+        for w in r["warnings"]:
+            _warn(w)
+        return r
+
+    def lam_scalar(q):
+        eye = np.eye(q)
+        return lambda th: th[0] * eye
+
+    ll_QE = np.nan
+    QEconv = False
+    b2, vb2 = np.zeros(0), np.zeros((0, 0))
+    sigma2 = rho = np.nan
+    res = {}
+
+    if measure in ("RR", "RD"):
+        # ---- unconditional models: two cells per study
+        ai, bi, ci, di = tab.T
+        x_flat = np.column_stack([ai, ci]).reshape(-1)
+        n_flat = np.column_stack([ai + bi, ci + di]).reshape(-1)
+        group1 = np.tile([1.0, 0.0], k)
+        Zg = {0.5: np.array([0.5, -0.5]), 1: np.array([1.0, 0.0]), 0: np.array([0.0, 1.0])}[coding]
+        Xfit = np.repeat(X, 2, axis=0) * group1[:, None]
+        const = np.ones((2 * k, 1))
+        study_d = np.kron(np.eye(k), np.ones((2, 1)))
+        study_g1 = study_d * group1[:, None]
+        grp2 = np.repeat(np.arange(k), 2)
+        k_eff = 2 * k
+        if model == "UM.FS":
+            D_fe = np.hstack([Xfit, study_d]) if k > 1 else np.hstack([Xfit, const])
+            fe = glmfit(D_fe, x_flat, n_flat)
+            if fe is None:
+                _cannot("FE")
+            ll_FE = fe["ll"]
+            if not c["skiphet"]:
+                qe = glmfit(np.hstack([Xfit, study_d, study_g1]), x_flat, n_flat) if k > 1 else fe
+                if qe is None:
+                    _warn("Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).")
+                else:
+                    QEconv, ll_QE = True, qe["ll"]
+                    if k > 1:
+                        b2, vb2 = _qe_wald(qe, k + p)
+            if fe_method:
+                beta, vb = fe["coef"][:p].copy(), fe["vcov"][:p, :p]
+                tau2, parms, p_eff = 0.0, p + k, p + k
+                ll_ML = ll_FE
+            else:
+                # glmer(dat.grp ~ 0 + X.fit + study + (0 + group | study), nAGQ = nAGQ)
+                f = l4try(x_flat, n_flat, np.hstack([Xfit, study_d]), study_d * np.tile(Zg, k)[:, None],
+                          lam_scalar(k), [1.0], [0.0], grp2, nAGQ)
+                if f is None:
+                    _cannot("ML")
+                beta, vb, tau2 = f["beta"][:p].copy(), f["vcov"][:p, :p], float(f["theta"][0] ** 2)
+                parms, p_eff = p + k + 1, p + k
+                # R: ll.ML <- ll.QE - 1/2 * deviance(res.ML), or logLik(res.ML) when the saturated model failed
+                ll_ML = f["ll"] if not QEconv else ll_QE - 0.5 * f["dev_cond"]
+                res["ll_marginal"] = f["ll"]
+        else:
+            # ---- UM.RS as R fits it: three glmer() calls
+            # glmer(dat.grp ~ 0 + X.fit + const + (1 | study), nAGQ = nAGQ)
+            fe = l4try(x_flat, n_flat, np.hstack([Xfit, const]), study_d, lam_scalar(k), [1.0], [0.0], grp2,
+                       nAGQ) if k > 1 else None
+            if fe is None:
+                _cannot("FE")
+            ll_FE = fe["ll"]
+            if not c["skiphet"]:
+                XQE = np.hstack([Xfit, const, study_g1])
+                gq = glmfit(XQE, x_flat, n_flat, warn=False)     # aliasing pattern only: try(glm(...), silent=TRUE)
+                if gq is None:
+                    # R: X.QE[, !is.na(coef(res.QE))] with res.QE a try-error stops with this message (R 4.6.0)
+                    raise ValueError("$ operator is invalid for atomic vectors")
+                # glmer(dat.grp ~ 0 + X.QE + (1 | study), start = theta of the fixed-effects fit)
+                qe = l4try(x_flat, n_flat, XQE[:, gq["kept"]], study_d, lam_scalar(k), [1.0], [0.0], grp2, nAGQ,
+                           start=[float(fe["theta"][0])])
+                if qe is None:
+                    _warn("Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).")
+                else:
+                    QEconv, ll_QE = True, qe["ll"]
+                    b2, vb2 = qe["beta"][p + 1:].copy(), qe["vcov"][p + 1:, p + 1:]
+            if fe_method:
+                beta, vb = fe["beta"][:p].copy(), fe["vcov"][:p, :p]
+                tau2, sigma2 = 0.0, float(fe["theta"][0] ** 2)
+                parms, p_eff = p + 2, p + 1
+                ll_ML = ll_FE
+            else:
+                # glmer(dat.grp ~ 0 + X.fit + const + (group || study))  or  (group | study) when cor = TRUE; Laplace
+                if cor:
+                    Z = np.zeros((2 * k, 2 * k))
+                    for i in range(k):
+                        for j in range(2):
+                            Z[2 * i + j, 2 * i] = 1.0
+                            Z[2 * i + j, 2 * i + 1] = Zg[j]
+
+                    def lam(th):
+                        L = np.zeros((2 * k, 2 * k))
+                        for i in range(k):
+                            L[2 * i, 2 * i], L[2 * i + 1, 2 * i], L[2 * i + 1, 2 * i + 1] = th[0], th[1], th[2]
+                        return L
+                    f = l4try(x_flat, n_flat, np.hstack([Xfit, const]), Z, lam, [1.0, 0.0, 1.0],
+                              [0.0, -np.inf, 0.0], grp2, 1)
+                else:
+                    Z = np.hstack([study_d, study_d * np.tile(Zg, k)[:, None]])
+                    lam = lambda th: np.diag(np.concatenate([np.full(k, th[0]), np.full(k, th[1])]))
+                    f = l4try(x_flat, n_flat, np.hstack([Xfit, const]), Z, lam, [1.0, 1.0], [0.0, 0.0], grp2, 1)
+                if f is None:
+                    _cannot("ML")
+                th = f["theta"]
+                if cor:
+                    sigma2, tau2 = float(th[0] ** 2), float(th[1] ** 2 + th[2] ** 2)
+                    with np.errstate(all="ignore"):
+                        rho = float(th[0] * th[1] / np.sqrt(tau2 * sigma2))
+                else:
+                    sigma2, tau2 = float(th[0] ** 2), float(th[1] ** 2)
+                beta, vb = f["beta"][:p].copy(), f["vcov"][:p, :p]
+                parms, p_eff = p + 3, p + 1
+                ll_ML = f["ll"]
+    else:
+        # ---- one-group outcomes (PR, PLN): one cell per study
+        xi, mi = tab.T
+        ni = xi + mi
+        k_eff = k
+        fe = glmfit(X, xi, ni)
+        if fe is None:
+            _cannot("FE")
+        ll_FE = fe["ll"]
+        if not c["skiphet"]:
+            qe = glmfit(np.hstack([X, np.eye(k)]), xi, ni, warn=False) if k > 1 else fe   # suppressWarnings(glm())
+            if qe is None:
+                _warn("Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).")
+            else:
+                QEconv, ll_QE = True, qe["ll"]
+                if k > 1:
+                    b2, vb2 = _qe_wald(qe, p)
+        if fe_method:
+            beta, vb = fe["coef"][:p].copy(), fe["vcov"][:p, :p]
+            tau2, parms, p_eff = 0.0, p, p
+            ll_ML = ll_FE
+        else:
+            # glmer(dat.grp ~ 0 + X.fit + (1 | study), nAGQ = nAGQ)
+            f = l4try(xi, ni, X, np.eye(k), lam_scalar(k), [1.0], [0.0], np.arange(k), nAGQ)
+            if f is None:
+                _cannot("ML")
+            beta, vb, tau2 = f["beta"].copy(), f["vcov"], float(f["theta"][0] ** 2)
+            parms, p_eff = p + 1, p
+            ll_ML = ll_QE - 0.5 * f["dev_cond"]           # R: NA when the saturated model could not be fitted
+            res["ll_marginal"] = f["ll"]
+    out = dict(beta=beta, vb=vb, tau2=tau2, sigma2=sigma2, rho=rho, parms=parms, p_eff=p_eff, k_eff=k_eff,
+               ll_FE=ll_FE, ll_QE=ll_QE, ll_ML=ll_ML, QEconv=QEconv)
+    if QEconv:
+        out["b2"], out["vb2"] = b2, vb2
+    out.update(res)
+    return out
 
 
 # ----------------------------------------------------------------------------------------------------------------

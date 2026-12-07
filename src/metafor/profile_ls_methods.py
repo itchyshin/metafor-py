@@ -11,6 +11,7 @@ of class profile.rma).  progbar / parallel / ncpus / cl are accepted and ignored
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -109,9 +110,15 @@ def profile_rma_ls(fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=1e-
     if np.all(np.isnan(lls)):
         warns.append("All model fits failed. Cannot draw profile likelihood plot.")
     for w in warns:
-        warnings.warn(w)
+        warnings.warn(w, MetaforWarning)
     if exp:
         lls, maxll = np.exp(lls), np.exp(maxll)
     yl = _ylim(lls, maxll, xl, vc, ylim, exp)
+    # R: the axis label and title the plot uses (expressions, kept as R deparses them)
+    if q == 1:
+        xlab, title = 'expression(paste(alpha, " Value"))', 'expression(paste("Profile Plot for ", alpha))'
+    else:
+        ap = a - 1 if ddd.get("sub1") else a
+        xlab, title = 'alpha[%d] ~ "Value"' % ap, '"Profile Plot for" ~ alpha[%d]' % ap
     return {"alpha": vcs, "ll": lls, "beta": beta, "ci.lb": cil, "ci.ub": ciu, "comps": 1, "ylim": yl,
-            "method": x.method, "vc": vc, "maxll": maxll, "exp": exp, "warnings": warns}
+            "method": x.method, "vc": vc, "maxll": maxll, "xlab": xlab, "title": title, "exp": exp, "warnings": warns}

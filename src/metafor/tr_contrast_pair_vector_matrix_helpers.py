@@ -17,6 +17,7 @@ environment is the module-level dict ``_ENV`` (key ``"pairmat"``), which such ca
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -213,7 +214,7 @@ def pairmat(x=None, btt=None, btt2=None, **kwargs):
     extra = [k for k in kwargs if k != "fixed"]
     if extra:
         warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(extra) > 1 else " ",
-                                                             ", ".join("'%s'" % k for k in extra)))
+                                                             ", ".join("'%s'" % k for k in extra)), MetaforWarning)
     fixed = kwargs.get("fixed", False) is True  # R: .chkddd(ddd$fixed, FALSE, isTRUE(ddd$fixed))
 
     p_x = int(x.p)

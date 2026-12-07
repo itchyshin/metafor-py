@@ -11,6 +11,7 @@ stat="test", R compares with ``x$zval.alpha.[j]`` (a typo; NULL), so pval.alpha 
 """
 
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -25,6 +26,15 @@ class PermutestRmaLs:
 
     def __getitem__(self, key):
         return getattr(self, key.replace(".", "_"))
+
+    def format(self, digits=None):
+        """Text that R's print() would write (ends with a blank line)."""
+        from .tr_print_permutest_gosh_profile_selmodel import render_permutest
+        return render_permutest(self, digits=digits, beta_names=getattr(self, "beta_names", None),
+                                alpha_names=getattr(self, "alpha_names", None))
+
+    def __str__(self):
+        return self.format()[:-1]
 
     def __repr__(self):
         return "<permutest.rma.ls pval=%s pval_alpha=%s>" % (self.pval, self.pval_alpha)
@@ -85,10 +95,10 @@ def permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, d
     ok = ("tol", "time", "seed", "verbose", "permci", "skip.beta", "skip.alpha", "fixed", "code1", "code2", "code3", "code4")
     bad = [a for a in ddd if a not in ok]
     if bad:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % a for a in bad)), MetaforWarning)
     fixed = bool(ddd.get("fixed", False))
     if ddd.get("permci") is True:
-        warnings.warn("Permutation-based CIs for location-scale models not currently available.")
+        warnings.warn("Permutation-based CIs for location-scale models not currently available.", MetaforWarning)
     skip_beta = ddd.get("skip.beta") is True
     skip_alpha = ddd.get("skip.alpha") is True
     iter = int(round(iter))
@@ -96,7 +106,7 @@ def permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, d
         raise ValueError("Argument 'iter' must be >= 2.")
     if x.Z_int_only:
         skip_alpha = True
-        warnings.warn("Cannot carry out a permutation test for an intercept-only scale model.")
+        warnings.warn("Cannot carry out a permutation test for an intercept-only scale model.", MetaforWarning)
     if skip_beta and skip_alpha:
         raise ValueError("Must run permutation test for at least one part of the model.")
     con = dict(comptol=np.finfo(float).eps ** 0.5, alternative="two.sided", p2defn="abs", stat="test")

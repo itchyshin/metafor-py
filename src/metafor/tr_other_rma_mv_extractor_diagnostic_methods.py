@@ -9,14 +9,16 @@ here so the group has one entry point (:func:`cooks_distance_mv`, :func:`dfbetas
 
 R takes ``na.action`` from ``options()``; here it is the ``na_action`` argument, as elsewhere in this version.
 """
+import re
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
 
 from .rma_mv import RmaMv, rma_mv
 from .rma_uni import NotImplementedInPort, _chol_quad, _level, _set_btt
-from .uni_methods import ListRma, NamedVec, _hyp_frame, _hyp_strings, _get_dg
+from .uni_methods import ListRma, NamedVec, _hyp_frame, _hyp_strings, _get_dg, _with_dimnames
 from .rma_util import match_arg, p_adjust
 from . import influence_diagnostics as _infl
 
@@ -27,9 +29,9 @@ _SPGEN = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "PHYBM", "PHYPL", "PHYPD"
 _T_TESTS = ("knha", "adhoc", "t")
 
 
-def _chk_mv(x):
+def _chk_mv(x, arg="object"):
     if not isinstance(x, RmaMv):
-        raise TypeError("Argument 'object' must be an object of class \"rma.mv\".")
+        raise TypeError("Argument '%s' must be an object of class \"rma.mv\"." % arg)
 
 
 def _chol2inv(A):
@@ -76,6 +78,25 @@ def _labels(codes, levels):
 def _r_order2(primary, secondary):
     """base::order(primary, secondary) for integer factor codes (stable)."""
     return np.lexsort((np.asarray(secondary), np.asarray(primary)))
+
+
+_R_RESERVED = ("if", "else", "repeat", "while", "function", "for", "next", "break", "TRUE", "FALSE", "NULL", "Inf",
+               "NaN", "NA", "NA_integer_", "NA_real_", "NA_character_", "in")
+
+
+class RanefList(dict):
+    """The result of ``ranef()`` for an :func:`rma_mv` fit: a dict of tables keyed like R's list of data frames.
+    ``str()`` / ``format()`` give what R's print() writes."""
+
+    def format(self):
+        out = []
+        for name, table in self.items():
+            syntactic = re.fullmatch(r"([A-Za-z]|\.(?![0-9]))[A-Za-z0-9._]*", name) and name not in _R_RESERVED
+            out += ["$" + (name if syntactic else "`%s`" % name), table.format()]    # the table ends with a newline
+        return "\n".join(out) + "\n"
+
+    def __str__(self):
+        return self.format()[:-1]
 
 
 def _re_frame(pred, se, lb, ub, rownames):
@@ -155,7 +176,7 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
     Hmat = x.X @ stXWX @ x.X.T @ W
     ei = np.asarray(x.yi, dtype=float) - x.X @ np.asarray(x.beta, dtype=float).ravel()
     I = np.eye(x.k)
-    out, vc = {}, {}
+    out, vc = RanefList(), {}
     if x.withS:
         for j in range(x.sigma2s):
             nl = int(x.s_nlevels[j])
@@ -232,7 +253,8 @@ def weights_mv(x, type="diagonal", na_action=None):
     ``type="diagonal"``: the diagonal of the weight matrix in percent; ``"matrix"``: the full weight matrix;
     ``"rowsum"``: row-sum weights in percent (intercept-only models). The weight matrix is the inverse of the
     marginal var-cov matrix, or the user-supplied ``W``. Vectors are ``NamedVec`` keyed by the study labels; the
-    matrix is returned as ``(matrix, slab)``.
+    matrix is returned as R returns it, a matrix whose ``names`` attribute holds the study labels (R: its row and
+    column names).
     """
     _chk_mv(x)
     if x.not_na is None:
@@ -265,7 +287,7 @@ def weights_mv(x, type="diagonal", na_action=None):
             names = [s for s, kk in zip(slab, nn) if kk]
         if na == "na.fail" and not nn.all():
             raise ValueError("Missing values in results.")
-        return Wf, names
+        return _with_dimnames(Wf, names)
     if not x.int_only:
         raise ValueError("Row-sum weights are only meaningful for intercept-only models.")
     return _vec(np.sum(W, axis=1), "Missing values in weights.")
@@ -495,7 +517,7 @@ def _anova_models_mv(object, object2, test, df, refit, digits):
         raise ValueError("Mismatch between the use of %s and %s estimation in the full versus reduced model."
                          % (model_f.method, model_r.method))
     if test == "LRT" and (model_f.method not in FE + ("ML", "REML") or model_r.method not in FE + ("ML", "REML")):
-        warnings.warn("LRTs should be based on ML/REML estimation.")
+        warnings.warn("LRTs should be based on ML/REML estimation.", MetaforWarning)
     if test == "LRT" and model_f.method == "REML" and not _same(model_f.X, model_r.X):
         if refit:
             try:
@@ -509,9 +531,9 @@ def _anova_models_mv(object, object2, test, df, refit, digits):
             parms_f, parms_r = model_f.parms, model_r.parms
         else:
             warnings.warn("REML comparisons not meaningful for models with different fixed effects\n"
-                          "(use 'refit=TRUE' to refit both models based on ML estimation).")
+                          "(use 'refit=TRUE' to refit both models based on ML estimation).", MetaforWarning)
     if test == "LRT" and not _same(model_f.X, model_r.X) and not _is_nested(model_f.X, model_r.X):
-        warnings.warn("The models being compared appear not to be nested.")
+        warnings.warn("The models being compared appear not to be nested.", MetaforWarning)
     R2 = np.nan              # rma.mv: R2, tau2.f and tau2.r are NA
     if test == "LRT":
         if df is None:
@@ -550,7 +572,7 @@ def anova_mv(x, object2=None, btt=None, X=None, rhs=None, adjust=None, digits=No
     ok = {"test", "L", "verbose", "fixed", "df", "abbrev", "att", "Z"}
     bad = [k for k in ddd if k not in ok]
     if bad:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning)
     if ddd.get("att") is not None:
         raise ValueError("Can only specify 'att' for location-scale models.")
     if ddd.get("Z") is not None:
@@ -576,13 +598,45 @@ def anova_mv(x, object2=None, btt=None, X=None, rhs=None, adjust=None, digits=No
     return _anova_models_mv(x, object2, ddd.get("test"), ddd.get("df"), refit, dig_out)
 
 
-def cooks_distance_mv(x, cluster=None, reestimate=True, btt=None, na_action=None):
-    """R: ``cooks.distance.rma.mv`` (delegates to :func:`metafor.influence_diagnostics.cooks_distance`)."""
-    _chk_mv(x)
+def chk_par_mv(parallel="no", ncpus=1, cl=None):
+    """R: the argument checks at the top of ``rstudent.rma.mv`` / ``cooks.distance.rma.mv`` / ``dfbetas.rma.mv``.
+
+    Returns the resolved value of ``parallel``.  The port fits the leave-one-out models one after another whatever
+    the value (the result is the same as R's, which does not depend on parallel processing), and there is no
+    SOCKcluster in Python, so ``cl`` is never a cluster."""
+    choices = ("no", "snow", "multicore")
+    if isinstance(parallel, (list, tuple, np.ndarray)):
+        if len(parallel) != 1:
+            raise ValueError("'arg' must be of length 1")
+        parallel = parallel[0]
+    if not isinstance(parallel, str):
+        raise ValueError("'arg' must be NULL or a character vector")
+    # R: match.arg() (an exact match, else a unique partial match)
+    hit = [parallel] if parallel in choices else ([c for c in choices if c.startswith(parallel)] if parallel else [])
+    if len(hit) != 1:
+        raise ValueError("'arg' should be one of “no”, “snow”, “multicore”")
+    par = hit[0]
+    if par == "no" and ncpus > 1:
+        par = "snow"
+    if par == "snow" and ncpus < 2:
+        par = "no"
+    if par != "no" and int(ncpus) < 1:
+        raise ValueError("Argument 'ncpus' must be >= 1.")
+    return par
+
+
+def cooks_distance_mv(x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False, parallel="no", ncpus=1,
+                      cl=None):
+    """R: ``cooks.distance.rma.mv`` (delegates to :func:`metafor.influence_diagnostics.cooks_distance`).
+    ``progbar``, ``parallel``, ``ncpus`` and ``cl`` are checked as in R; the models are fitted one after another."""
+    _chk_mv(x, "model")     # R names the first argument of this method 'model'
+    chk_par_mv(parallel, ncpus, cl)
     return _infl.cooks_distance(x, cluster=cluster, reestimate=reestimate, btt=btt, na_action=na_action)
 
 
-def dfbetas_mv(x, cluster=None, reestimate=True, na_action=None):
-    """R: ``dfbetas.rma.mv`` (delegates to :func:`metafor.influence_diagnostics.dfbetas`)."""
-    _chk_mv(x)
+def dfbetas_mv(x, cluster=None, reestimate=True, na_action=None, progbar=False, parallel="no", ncpus=1, cl=None):
+    """R: ``dfbetas.rma.mv`` (delegates to :func:`metafor.influence_diagnostics.dfbetas`).
+    ``progbar``, ``parallel``, ``ncpus`` and ``cl`` are checked as in R; the models are fitted one after another."""
+    _chk_mv(x, "model")     # R names the first argument of this method 'model'
+    chk_par_mv(parallel, ncpus, cl)
     return _infl.dfbetas(x, cluster=cluster, reestimate=reestimate, na_action=na_action)

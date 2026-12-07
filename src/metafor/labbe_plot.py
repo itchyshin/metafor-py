@@ -294,7 +294,11 @@ def labbe(x, xlim=None, ylim=None, lim=None, xlab=None, ylab=None, flip=False, c
         lpch = [NA, NA, 22, 22]
         llty = [lty[0], lty[1], "blank", "blank"]
         lpt_bg = [NA, NA, cicol, picol]
-        sel = [lt != "blank" and lt != 0 for lt in lty] + [bool(ci), bool(pi)]
+        # R: sel <- c(lty != "blank" & lty != 0, ci, pi), which is right for the two line types the plot uses.  With
+        # a longer 'lty' R's selection has more than four elements, so it shifts (the third line type decides
+        # whether the confidence interval entry is shown) and adds entries that print as "NA"; that is a fault in
+        # R and is not copied: only the two line types that are drawn are looked at
+        sel = [lt != "blank" and lt != 0 for lt in lty[:2]] + [bool(ci), bool(pi)]
         if any(sel):
             tr.legend(x=lopts["x"], y=lopts["y"], inset=lopts["inset"], bg=coladj(0),
                       pch=[v for v, s in zip(lpch, sel) if s], pt_cex=lopts["pt_cex"], pt_lwd=0,

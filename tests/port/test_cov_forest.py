@@ -218,7 +218,7 @@ def _check(name):
 
 # Real divergence found by this oracle (not fixed here, src is not touched): R's forest.cumul.rma() honours tabfig
 # (tabular-figure annotation symbols, as forest.rma does); the port's forest_cumul() discards it (forest_plot.py line ~1409).
-KNOWN_BUG = {"cum2.tabfig"}
+KNOWN_BUG = set()
 
 
 @pytest.mark.parametrize("name", sorted(set(CASES) - KNOWN_BUG))
@@ -226,7 +226,6 @@ def test_forest_trace_equals_r(name):
     _check(name)
 
 
-@pytest.mark.xfail(strict=True, reason="forest_cumul() ignores tabfig, R's forest.cumul.rma() applies it")
 def test_forest_cumul_tabfig_equals_r():
     _check("cum2.tabfig")
 

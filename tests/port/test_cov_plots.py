@@ -101,8 +101,6 @@ RUN = {
 ILL_CONDITIONED = {"reg.mod2": (1e-8, 1e-9), "reg.mod2.num": (1e-8, 1e-9)}
 # Differences from R found by this oracle (reported, not fixed: src is not touched here); strict xfail, so a fix turns it red.
 KNOWN_BUG = {
-    "reg.at": "regplot(at=, digits=1): R labels the axis '-1.0', '0.0' (digits applied), the port prints '-1', '0'",
-    "fun.err.legend": "funnel(legend='oops'): R stops (invalid legend position), the port accepts it",
 }
 
 

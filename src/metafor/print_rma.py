@@ -9,7 +9,7 @@ import math
 
 import numpy as np
 
-from ._print import (_LEGEND, _isna, fmtp1, fmtt, fmtx, fmtx1, format_btt, get_digits, named_vector_lines,
+from ._print import (_DIGIT_NAMES, _LEGEND, _isna, fmtp1, fmtt, fmtx, fmtx1, format_btt, get_digits, named_vector_lines, spaced,
                      rformat_num, rnum, symnum, table_text, vector_lines, _col_strings, _LIST_FMT)
 
 _WIDTH = 80
@@ -20,7 +20,8 @@ def dg(x_digits, digits):
     if isinstance(digits, (list, tuple, np.ndarray)):
         digits = digits[0]
     if isinstance(x_digits, (list, tuple, np.ndarray)):
-        x_digits = x_digits[0]
+        # the nine stored values are R's named digits vector (est, se, test, pval, ci, var, sevar, fit, het)
+        x_digits = dict(zip(_DIGIT_NAMES, x_digits)) if len(x_digits) == len(_DIGIT_NAMES) else x_digits[0]
     return get_digits(x_digits, digits)
 
 
@@ -302,6 +303,7 @@ def render_mh(x, digits=None, showfit=False, **ddd):
     return "".join(out)
 
 
+@spaced
 def render_rma(x, digits=None, showfit=False, signif_stars=True, signif_legend=None, num=False):
     """print() for any rma object handled here."""
     if isinstance(x, tuple):
@@ -361,6 +363,7 @@ def render_vcovmat(m, digits=4, tol=None):
     return "\n" + table_text(df_lines(rn, cn, cols, gap=1)) + "\n"
 
 
+@spaced
 def render_list(x, digits=None):
     """R: print.list.rma() (and print.default() of list(pred=<predict.rma>, vcov=<vcovmat>))."""
     raw = x.to_dict()
@@ -384,7 +387,10 @@ def render_list(x, digits=None):
             pre = "Z" if k == "Z" else "X"
             xn = getattr(x, pre + "_names", None)
             for j in range(v.shape[1]):
-                names.append("%s.%s" % (pre, xn[j] if xn else (j + 1)))
+                if v.shape[1] == 1:   # data.frame(): a one-column matrix keeps its own column name
+                    names.append(xn[j] if xn else pre)
+                else:
+                    names.append("%s.%s" % (pre, xn[j] if xn else (j + 1)))
                 cols.append(rformat_num(v[:, j]))
             continue
         names.append(nm)
@@ -396,6 +402,8 @@ def render_list(x, digits=None):
             cols.append(fmtx(v, 0))
         else:
             cols.append(fmtx(v, d["est"]))
+    from ._rhelp import make_names
+    names = make_names(names)   # data.frame(check.names=TRUE)
     slab = [str(s) for s in np.asarray(raw["slab"])]
     sel = raw.get("select")
     if sel is not None:
@@ -426,6 +434,7 @@ def render_confint_one(x, digits=None):
     return "".join(out)
 
 
+@spaced
 def render_confint(x, digits=None):
     """print.confint.rma() / print.list.confint.rma() (a list of confint.rma objects)."""
     parts = getattr(x, "parts", None)
@@ -434,6 +443,7 @@ def render_confint(x, digits=None):
     return render_confint_one(x, digits)
 
 
+@spaced
 def render_anova(x, digits=None):
     d = dg(getattr(x, "digits", None), digits)
     out = ["\n"]

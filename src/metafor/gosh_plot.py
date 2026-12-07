@@ -9,6 +9,7 @@
 
 import sys
 import warnings
+from ._warn import MetaforWarning
 from math import comb
 
 import numpy as np
@@ -245,7 +246,7 @@ def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=No
         raise ValueError("All model fits failed." + why)
     if failed:
         warnings.warn("%d of %d model fits failed and are missing in the results. First error: %s: %s"
-                      % (len(failed), len(fits), type(failed[0].exc).__name__, failed[0].exc), stacklevel=2)
+                      % (len(failed), len(fits), type(failed[0].exc).__name__, failed[0].exc), MetaforWarning, stacklevel=2)
     ncoef = len(next(f for f in fits if f is not None)["beta"])
     nrow = len(fits)
     het = np.full((nrow, 5), np.nan)

@@ -19,6 +19,7 @@ import functools
 import math
 import re
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import special, stats
@@ -518,7 +519,8 @@ class Escalc:
 
     @property
     def yi(self):
-        return self._cols[self.yi_name]
+        """R: x$yi, the effect sizes with their attributes ('measure', 'ni', 'slab'), which rma() reads."""
+        return self[self.yi_name]
 
     @property
     def vi(self):
@@ -662,7 +664,7 @@ def _chkyisize(yi, measure, cutoff):
             txt = "One or more %s values are unusually large (i.e., abs(yi) > %s)." % (measure, _rnum(cutoff))
             if addtxt is not None:
                 txt = txt + "\n" + addtxt
-            warnings.warn(txt)
+            warnings.warn(txt, MetaforWarning)
             _YICHECKS.insert(0, sig)
             del _YICHECKS[100:]
 
@@ -954,7 +956,7 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
         if any(a != b for a, b in zip(var_names, _make_names(var_names))):
             var_names = _make_names(var_names)
             warnings.warn("Argument 'var.names' does not contain syntactically valid variable names.\n"
-                          "Variable names adjusted to: var.names = c('%s','%s','%s')." % tuple(var_names))
+                          "Variable names adjusted to: var.names = c('%s','%s','%s')." % tuple(var_names), MetaforWarning)
     else:
         if len(var_names) == 3:
             var_names = var_names[:2]
@@ -963,7 +965,7 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
         if any(a != b for a, b in zip(var_names, _make_names(var_names))):
             var_names = _make_names(var_names)
             warnings.warn("Argument 'var.names' does not contain syntactically valid variable names.\n"
-                          "Variable names adjusted to: var.names = c('%s','%s')." % tuple(var_names))
+                          "Variable names adjusted to: var.names = c('%s','%s')." % tuple(var_names), MetaforWarning)
 
     if "formula" in kwargs or "weights" in kwargs:
         raise ValueError("The 'formula interface' to escalc() has been deprecated.")
@@ -971,7 +973,7 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
     extra = [k for k in kwargs if k not in ("onlyo1", "addyi", "addvi")]
     if extra:
         warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(extra) > 1 else "",
-                                                             ", ".join("'%s'" % k for k in extra)))
+                                                             ", ".join("'%s'" % k for k in extra)), MetaforWarning)
     onlyo1 = _isTRUE(kwargs["onlyo1"]) if kwargs.get("onlyo1") is not None else False
     addyi = _isTRUE(kwargs["addyi"]) if kwargs.get("addyi") is not None else True
     addvi = _isTRUE(kwargs["addvi"]) if kwargs.get("addvi") is not None else True
@@ -1084,7 +1086,7 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
         # infinite values -> NA
         is_inf = np.isinf(yi_) | np.isinf(vi_)
         if is_inf.any():
-            warnings.warn("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.")
+            warnings.warn("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.", MetaforWarning)
             yi_[is_inf] = NA
             vi_[is_inf] = NA
         # NaN (not NA) values wipe the pair
@@ -1243,7 +1245,7 @@ def _rep(x, n):
     if n == 0:
         return x[:0]
     if n % len(x) != 0:
-        warnings.warn("longer object length is not a multiple of shorter object length")
+        warnings.warn("longer object length is not a multiple of shorter object length", MetaforWarning)
     return np.resize(x, n)
 
 
@@ -1660,7 +1662,7 @@ def _continuous(measure, a, o):
         # R: log() of a negative ratio gives NaN with the warning "NaNs produced"
         if np.any(np.isnan(yi) & ~(np.isnan(m1i) | np.isnan(m2i) | np.isnan(sd1i) | np.isnan(sd2i)
                                     | np.isnan(n1i) | np.isnan(n2i))):
-            warnings.warn("NaNs produced", stacklevel=2)
+            warnings.warn("NaNs produced", MetaforWarning, stacklevel=2)
         mn1wcvi, mn2wcvi = _wmean(sd1i / m1i, n1i), _wmean(sd2i / m2i, n2i)
         ok = ~(np.isnan(n1i) | np.isnan(n2i) | np.isnan(sd1i / m1i) | np.isnan(sd2i / m2i))
         mnwcvi = (np.sum((n1i * (sd1i / m1i))[ok]) + np.sum((n2i * (sd2i / m2i))[ok])) / np.sum((n1i + n2i)[ok])
@@ -1849,9 +1851,9 @@ def _correlation(measure, a, o):
         if any(x == "UB" for x in vl):
             raise ValueError("Use of vtype='UB' only permitted when measure='UCOR'.")
     if measure == "UCOR" and _anyt(ni <= 4):
-        warnings.warn("Cannot compute the bias-corrected correlation coefficient when ni <= 4.")
+        warnings.warn("Cannot compute the bias-corrected correlation coefficient when ni <= 4.", MetaforWarning)
     if measure == "ZCOR" and _anyt(ni <= 3):
-        warnings.warn("Cannot estimate the sampling variance when ni <= 3.")
+        warnings.warn("Cannot estimate the sampling variance when ni <= 3.", MetaforWarning)
     ni_u = ni
     k = len(ri)
 

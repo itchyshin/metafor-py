@@ -15,6 +15,7 @@ import re
 import struct
 import sys
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import integrate as _sp_integrate
@@ -77,7 +78,14 @@ class RFactor:
         vals = [None if (v is None or (isinstance(v, float) and v != v)) else v for v in values]
         if levels is None:
             levels = sorted({v for v in vals if v is not None})
-        self.levels = list(levels)
+        levels = list(levels)
+        if all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_))
+               for v in levels + [v for v in vals if v is not None]):
+            # R: the levels of a numeric factor are character strings, as.character() of the sorted values
+            from .reshape import _num2str
+            vals = [None if v is None else _num2str(v) for v in vals]
+            levels = [_num2str(v) for v in levels]
+        self.levels = levels
         idx = {lv: i for i, lv in enumerate(self.levels)}
         self.codes = np.array([-1 if v is None else idx.get(v, -1) for v in vals], dtype=int)
 
@@ -131,10 +139,25 @@ class RStrVec:
         return self.values == list(other)
 
     def __str__(self):
-        if self.noquote:
-            return "\n".join(["[1] " + " ".join(str(v) for v in self.values)]) if self.dim is None \
-                else "\n".join(" ".join(str(v) for v in row) for row in self._rows())
-        return "[1] " + " ".join('"%s"' % v for v in self.values)
+        """What R's print() writes: cells padded to a common width, NA as <NA> (noquote) or NA, long vectors wrapped
+        with '[i]' labels, named vectors with their names above, a matrix with its dimnames, zero length as
+        character(0)."""
+        from ._rformat import vector_lines, named_lines
+        from ._print import df_lines
+        na = "<NA>" if self.noquote else "NA"
+        cells = [na if v is None else (str(v) if self.noquote else '"%s"' % v) for v in self.values]
+        if self.dim is not None:
+            nr, nc = self.dim
+            dn = self.dimnames or [None, None]
+            rn = list(dn[0]) if dn[0] is not None else ["[%d,]" % (i + 1) for i in range(nr)]
+            cn = list(dn[1]) if dn[1] is not None else ["[,%d]" % (j + 1) for j in range(nc)]
+            cols = [cells[j * nr:(j + 1) * nr] for j in range(nc)]
+            return "\n".join(df_lines(rn, cn, cols, gap=1, left_cols=() if self.right else set(range(nc))))
+        if not cells:
+            return "character(0)"
+        if self.names is not None:
+            return "\n".join(named_lines(["<NA>" if n is None else str(n) for n in self.names], cells, right=True))
+        return "\n".join(vector_lines(cells, right=False))
 
     def _rows(self):
         nr, nc = self.dim
@@ -529,7 +552,7 @@ def chkdots(extra_names, ok):
     bad = [n for n in extra_names if n not in ok]
     if bad:
         warnings.warn("Extra argument%s(%s) disregarded." % (
-            "s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), stacklevel=3)
+            "s " if len(bad) > 1 else " ", ", ".join("'%s'" % b for b in bad)), MetaforWarning, stacklevel=3)
 
 
 _RESERVED = {"if", "else", "repeat", "while", "function", "for", "next", "break", "TRUE", "FALSE", "NULL",
@@ -579,7 +602,7 @@ def check_var_names(var_names, n):
         var_names = make_names(var_names, unique=True)
         warnings.warn("Argument 'var.names' does not contain syntactically valid variable names.\n"
                       "Variable names adjusted to: var.names = c(%s)." % ",".join("'%s'" % v for v in var_names),
-                      stacklevel=3)
+                      MetaforWarning, stacklevel=3)
     return var_names
 
 
@@ -845,7 +868,7 @@ def optimize_max(f, lower, upper, tol=DBL_EPSILON ** 0.25):
     def fneg(arg):
         v = -float(f(arg))
         if not math.isfinite(v):
-            warnings.warn("NA/Inf replaced by maximum positive value", stacklevel=4)
+            warnings.warn("NA/Inf replaced by maximum positive value", MetaforWarning, stacklevel=4)
             return DBL_MAX
         return v
 
@@ -926,9 +949,9 @@ def uniroot_root(f, lower, upper, tol=DBL_EPSILON ** 0.25, maxiter=1000):
         v = float(f(x))
         if not math.isfinite(v):
             if v == -math.inf:
-                warnings.warn("-Inf replaced by maximally negative value", stacklevel=4)
+                warnings.warn("-Inf replaced by maximally negative value", MetaforWarning, stacklevel=4)
                 return -DBL_MAX
-            warnings.warn("NA/Inf replaced by maximum positive value", stacklevel=4)
+            warnings.warn("NA/Inf replaced by maximum positive value", MetaforWarning, stacklevel=4)
             return DBL_MAX
         return v
 
@@ -938,7 +961,7 @@ def uniroot_root(f, lower, upper, tol=DBL_EPSILON ** 0.25, maxiter=1000):
     fu = DBL_MAX if f_upper == math.inf else (-DBL_MAX if f_upper == -math.inf else f_upper)
     root, it = zeroin2(f2, lower, upper, fl, fu, tol, maxiter)
     if it < 0:
-        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")), stacklevel=3)
+        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")), MetaforWarning, stacklevel=3)
     return root
 
 
@@ -1272,7 +1295,7 @@ def formatC_f(x, digits=None, width=None, flag="", drop0trailing=False):
     else:
         max_digits = math.ceil(-(-53 + -1022) / math.log2(10))  # ceiling(-(.Machine$double.neg.ulp.digits + .Machine$double.min.exp)/log2(10))
         if digits_v > max_digits:
-            warnings.warn("'digits' reduced to %d" % max_digits, stacklevel=3)
+            warnings.warn("'digits' reduced to %d" % max_digits, MetaforWarning, stacklevel=3)
             digits_v = max_digits
     dig = int(digits_v)
     if width is None:

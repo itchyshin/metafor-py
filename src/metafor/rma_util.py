@@ -2,6 +2,7 @@
 # Small shared helpers for the rma.uni, rma.mh and rma.peto translations (R metafor 5.3-4, misc.func.hidden.r: .make.unique, slab handling).
 """Helpers shared by rma_mh/rma_peto/rma_uni."""
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 
@@ -27,7 +28,7 @@ def na_action_arg(na_action):
     """The na.action in force for a fit: R's rma.uni, rma.mh, rma.peto, rma.mv and rma.glmm disregard an ``na.action``
     argument (it falls into '...', with the warning below) and use options("na.action")."""
     if na_action is not None:
-        warnings.warn("Extra argument ('na.action') disregarded.")
+        warnings.warn("Extra argument ('na.action') disregarded.", MetaforWarning)
     return get_na_action()
 
 

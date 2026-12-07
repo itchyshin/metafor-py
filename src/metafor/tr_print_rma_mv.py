@@ -11,7 +11,7 @@ import statistics
 
 import numpy as np
 
-from ._print import _LEGEND, _isna, fmtp, fmtt, fmtx, fmtx1, format_btt, named_vector_lines, rnum, symnum, table_text
+from ._print import _LEGEND, _isna, fmtp, fmtt, fmtx, fmtx1, format_btt, named_vector_lines, rnum, spaced, symnum, table_text
 from .print_rma import _dfcol, df_lines, dg, vector_lines
 
 _FOOTSYM = ("¹", "1)", "²", "2)", "³", "3)")    # R: .get.footsym() default
@@ -284,12 +284,15 @@ def _vc_term(x, which, d):
 # print.rma.mv
 # ---------------------------------------------------------------------------
 
+@spaced
 def render_rma_mv(x, digits=None, showfit=False, signif_stars=True, signif_legend=None, num=False, legend=None):
     """R: print.rma.mv(x, digits, showfit, signif.stars, signif.legend, ...) as a string.
 
     ``legend``: R's ``legend`` argument passed through ``...``: None (default: TRUE for robust fits), True/False, or
     float('nan') / "NA" (no legend and no footnote symbols).  ``num``: number the rows of the coefficient table.
     """
+    if not hasattr(x, "sigma2") or not hasattr(x, "k"):        # R: .chkclass(class(x), must="rma.mv")
+        raise TypeError("Argument 'x' must be an object of class \"rma.mv\".")
     if signif_legend is None:
         signif_legend = signif_stars
     d = dg(getattr(x, "digits", None), digits)

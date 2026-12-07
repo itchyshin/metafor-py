@@ -12,9 +12,12 @@ do not depend on them); plotting is not done here (plot.profile.rma belongs to t
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
+
+from ._mv_optim import refit_guard
 
 
 class ProfileError(ValueError):
@@ -165,11 +168,11 @@ def profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar
     if x.method in ("ML", "REML") and np.any(lls[~np.isnan(lls)] >= maxll + lltol):
         msg = "At least one profiled log-likelihood value is larger than the log-likelihood of the fitted model."
         wl.append(msg)
-        warnings.warn(msg)
+        warnings.warn(msg, MetaforWarning)
     if np.all(np.isnan(lls)):
         msg = "All model fits failed. Cannot draw profile likelihood plot."
         wl.append(msg)
-        warnings.warn(msg)
+        warnings.warn(msg, MetaforWarning)
     if exp:
         lls = np.exp(lls)
         maxll = math.exp(maxll)
@@ -316,7 +319,8 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
                 a[pos - 1] = val
             args[nm] = a
         try:
-            with warnings.catch_warnings():
+            # R: a refit that nlminb does not bring to convergence stops, and the grid point is NA
+            with warnings.catch_warnings(), refit_guard(x):
                 warnings.simplefilter("ignore")
                 r = refit(**args)
             res.append({"ll": float(r.logLik()), "beta": r.beta, "ci.lb": r.ci_lb, "ci.ub": r.ci_ub})
@@ -328,11 +332,11 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
     if np.any(lls[~np.isnan(lls)] >= maxll + lltol):
         msg = "At least one profiled log-likelihood value is larger than the log-likelihood of the fitted model."
         wl.append(msg)
-        warnings.warn(msg)
+        warnings.warn(msg, MetaforWarning)
     if np.all(np.isnan(lls)):
         msg = "All model fits failed. Cannot draw profile likelihood plot."
         wl.append(msg)
-        warnings.warn(msg)
+        warnings.warn(msg, MetaforWarning)
     if exp:
         lls = np.exp(lls)
         maxll = math.exp(maxll)
@@ -354,6 +358,10 @@ def profile_rma_mv(fitted, sigma2=None, tau2=None, rho=None, gamma2=None, phi=No
 def profile(fitted, *args, **kw):
     """R: profile() generic for rma.uni and rma.mv fits (dispatch on the class)."""
     from .rma_mv import RmaMv
+    cls = fitted.__class__.__name__
+    if cls in ("RmaMh", "RmaPeto"):    # R: no profile() method for these classes
+        raise ProfileError("no applicable method for 'profile' applied to an object of class \"c('%s', 'rma')\""
+                           % ("rma.mh" if cls == "RmaMh" else "rma.peto"))
     if isinstance(fitted, RmaMv):
         return profile_rma_mv(fitted, *args, **kw)
     return profile_rma_uni(fitted, *args, **kw)

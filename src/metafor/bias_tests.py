@@ -17,6 +17,7 @@ Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 import copy
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import integrate as _sp_integrate
@@ -112,6 +113,24 @@ def _nomethod(x, fn):
     cls = _rclass(x)
     if cls in ("rma.mh", "rma.peto", "rma.mv", "rma.glmm"):
         raise ValueError("no applicable method for '%s' applied to an object of class \"c('%s', 'rma')\"" % (fn, cls))
+    _nomethod_vec(x, fn)
+
+
+def _nomethod_vec(x, fn):
+    """R: UseMethod() failure for a plain numeric vector (class "c('double', 'numeric')" or "c('integer', 'numeric')")."""
+    rcls = None
+    if isinstance(x, (list, tuple, np.ndarray)) and not isinstance(x, np.ma.MaskedArray) and np.ndim(x) == 1 and len(x):
+        a = np.asarray(x)
+        if a.dtype.kind in "iu" or (a.dtype.kind == "O" and all(isinstance(v, (int, np.integer)) and not isinstance(v, bool) for v in a)):
+            rcls = "c('integer', 'numeric')"
+        elif a.dtype.kind == "f" or (a.dtype.kind == "O" and all(isinstance(v, (int, float, np.number)) and not isinstance(v, bool) for v in a)):
+            rcls = "c('double', 'numeric')"
+    elif isinstance(x, (int, np.integer)) and not isinstance(x, bool):
+        rcls = "c('integer', 'numeric')"
+    elif isinstance(x, (float, np.floating)):
+        rcls = "c('double', 'numeric')"
+    if rcls is not None:
+        raise ValueError("no applicable method for '%s' applied to an object of class \"%s\"" % (fn, rcls))
 
 
 def _rmax(a, b):
@@ -138,7 +157,7 @@ def _na_omit(yi, vi, ni=None, extra=None, suffix=" from the test."):
         yi, vi = yi[keep], vi[keep]
         ni = None if ni is None else ni[keep]
         extra = None if extra is None else extra[keep]
-        warnings.warn("%d %s with NAs omitted%s" % (n, "studies" if n > 1 else "study", suffix))
+        warnings.warn("%d %s with NAs omitted%s" % (n, "studies" if n > 1 else "study", suffix), MetaforWarning)
     return yi, vi, ni, extra
 
 
@@ -269,7 +288,7 @@ def uniroot_ext(f, lower, upper, extend_int="no", tol=_EPS ** 0.25, maxiter=1000
 
     root, iters, prec = zeroin2(fcn, lower, upper, trunc(f_lower), trunc(f_upper), tol, int(maxiter))
     if iters < 0:
-        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")))
+        warnings.warn(("_NOT_ converged in %d iteration%s" % (maxiter, "" if maxiter == 1 else "s")), MetaforWarning)
     return root
 
 
@@ -449,7 +468,10 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
 
     if side is None:
         res = refit(yi, vi, wi, mods=np.sqrt(vi), skipr2=True)
-        side = "right" if res.beta[1] < 0 else "left"
+        beta1 = float(np.ravel(res.beta)[1]) if np.size(res.beta) > 1 else float("nan")   # R: NA if sqrt(vi) is collinear
+        if math.isnan(beta1):
+            raise ValueError("missing value where TRUE/FALSE needed")
+        side = "right" if beta1 < 0 else "left"
     else:
         sides = ["left", "right"]
         ms = [s for s in sides if s == side] or [s for s in sides if s.startswith(side)]
@@ -473,6 +495,8 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
         it += 1
         if it > maxiter:
             raise ValueError("Trim and fill algorithm did not converge.")
+        if not math.isfinite(k0) or k0 > k:   # R: seq_len(k - k0) with k0 = Inf
+            raise ValueError("argument must be coercible to non-negative integer")
         n_t = int(k - k0)
         res = refit(yi[:n_t], vi[:n_t], None if wi is None else wi[:n_t])
         beta = float(np.ravel(res.beta)[0])
@@ -563,6 +587,9 @@ def _lm_wls(X, y, w):
     b = inv @ X.T @ W @ y
     r = y - X @ b
     df = len(y) - X.shape[1]
+    if df == 0:     # R: summary(lm) has 0 residual df, so the standard errors, statistics and p-values are NaN
+        nan = np.full(len(b), np.nan)
+        return b, nan, nan, nan, df
     s2 = float(np.sum(w * r ** 2) / df)
     se = np.sqrt(s2 * np.diag(inv))
     t = b / se
@@ -696,7 +723,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         if x.yi is None or x.vi is None:
             raise ValueError("Information needed to carry out the test is not available in the model object.")
         if vi is not None or sei is not None or subset is not None:
-            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.")
+            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.", MetaforWarning)
         yi = np.array(x.yi, dtype=float)
         vi_ = np.array(x.vi, dtype=float)
         if ni is None:
@@ -773,7 +800,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         bad = np.isnan(X).any(axis=1)
         keep = ~bad
         if model == "rma":
-            warnings.warn("%d %s with NAs omitted from model fitting." % (int(bad.sum()), "studies" if bad.sum() > 1 else "study"))
+            warnings.warn("%d %s with NAs omitted from model fitting." % (int(bad.sum()), "studies" if bad.sum() > 1 else "study"), MetaforWarning)
         X, yi, vi = X[keep], yi[keep], vi[keep]
         if fit_ni is not None:      # R: rma.uni() drops the same studies from its ni
             fit_ni = fit_ni[keep]
@@ -787,9 +814,13 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
             raise ValueError("Argument 'tau2' must be a scalar.")
         # R: the columns keep their names (those of x$X, then the name of the predictor), so coef(fit) is named
         rnames = [n or "intrcpt" for n in xnames]   # (a model with a moderator called like the predictor: no names)
-        fit = _fit(yi, vi, weights=weights,
-                   mods=dict(zip(rnames, X.T)) if len(set(rnames)) == len(rnames) else X, intercept=False, method=method, weighted=weighted, test=test, level=level, tau2=tau2,
-                   control=control, **({} if fit_ni is None else {"ni": fit_ni}))
+        fit_args = dict(weights=weights, mods=dict(zip(rnames, X.T)) if len(set(rnames)) == len(rnames) else X,
+                        intercept=False, method=method, weighted=weighted, test=test, level=level, tau2=tau2,
+                        control=control, **({} if fit_ni is None else {"ni": fit_ni}))
+        try:
+            fit = _fit(yi, vi, **fit_args)
+        except ZeroDivisionError:     # pseudo R^2 with a zero total sum of squares (all yi equal): R gives NaN, not an error
+            fit = _fit(yi, vi, skipr2=True, **fit_args)
         zval = float(fit.zval[p])
         pval = float(fit.pval[p])
         ddf = fit.ddf
@@ -887,8 +918,9 @@ def _kendall_test(x, y, exact=True):
         vu = float(np.sum(yt * (yt - 1) * (2 * yt + 5)))
         v1 = float(np.sum(xt * (xt - 1))) * float(np.sum(yt * (yt - 1)))
         v2 = float(np.sum(xt * (xt - 1) * (xt - 2))) * float(np.sum(yt * (yt - 1) * (yt - 2)))
-        var_S = (v0 - vt - vu) / 18 + v1 / (2 * n * (n - 1)) + v2 / (9 * n * (n - 1) * (n - 2))
-        z = S / math.sqrt(var_S)
+        with np.errstate(all="ignore"):     # R: 0/0 is NaN at n = 2 (no error)
+            var_S = float((v0 - vt - vu) / 18 + v1 / (2 * n * (n - 1)) + np.float64(v2) / (9 * n * (n - 1) * (n - 2)))
+            z = float(np.float64(S) / np.sqrt(np.float64(var_S)))
         pval = 2 * min(_sp_stats.norm.cdf(z), _sp_stats.norm.sf(z))
     return r, pval
 
@@ -955,7 +987,7 @@ def ranktest(x, vi=None, sei=None, digits=None, data=None, subset=None, **ddd):
         if x.yi is None or x.vi is None:
             raise ValueError("Information needed to carry out the test is not available in the model object.")
         if vi is not None or sei is not None or subset is not None:
-            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.")
+            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.", MetaforWarning)
         if not x.int_only:
             raise ValueError("Test only applicable to models without moderators.")
         yi = np.array(x.yi, dtype=float)
@@ -1166,12 +1198,12 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
         if not x.int_only:
             raise ValueError("Method only applicable to models without moderators.")
         if type is not None and type != "General":
-            warnings.warn("Setting type='General' when using fsn() on a model object.")
+            warnings.warn("Setting type='General' when using fsn() on a model object.", MetaforWarning)
         type = "General"
         if getattr(x, "weights", None) is not None:
             raise ValueError("Cannot use function on models with custom weights.")
         if vi is not None or sei is not None or subset is not None:
-            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.")
+            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.", MetaforWarning)
         yi = np.array(x.yi, dtype=float)
         vi_ = np.array(x.vi, dtype=float)
     else:
@@ -1580,7 +1612,7 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
     if has.any():
         n = int(has.sum())
         yi, vi_, theta_v = yi[~has], vi_[~has], theta_v[~has]
-        warnings.warn("%d %s with NAs omitted from the test." % (n, "studies" if n > 1 else "study"))
+        warnings.warn("%d %s with NAs omitted from the test." % (n, "studies" if n > 1 else "study"), MetaforWarning)
     k = len(yi)
     if k == 0:
         raise ValueError("Stopped because k = 0.")
@@ -1843,11 +1875,15 @@ def _re_fit_quick(yi, vi, method, threshold=1e-5, maxiter=100):
     if method == "HE":
         tau2 = max(0.0, float(np.var(yi, ddof=1)) - float(np.mean(vi)))
     if method in ("DL", "ML", "REML", "EB"):
-        tau2 = max(0.0, (Q - (k - 1)) / (sumwi - float(np.sum(wi ** 2)) / sumwi))
+        tau2 = _rmax(0.0, (Q - (k - 1)) / (sumwi - float(np.sum(wi ** 2)) / sumwi))
     if method in ("ML", "REML", "EB"):
-        tau2 = max(0.01, tau2)
+        tau2 = _rmax(0.01, tau2)
         diff, conv, it = 1.0, 1, 1
-        while diff > threshold:
+        while True:
+            if math.isnan(diff):     # R: while (NaN > threshold) stops (a vi of 0 gives an infinite weight)
+                raise ValueError("missing value where TRUE/FALSE needed")
+            if not diff > threshold:
+                break
             if it > maxiter:
                 conv = 0
                 break
@@ -1861,7 +1897,7 @@ def _re_fit_quick(yi, vi, method, threshold=1e-5, maxiter=100):
                 tau2 = float(np.sum(wi ** 2 * ((yi - mu) ** 2 - vi)) / np.sum(wi ** 2)) + 1 / sumwi
             if method == "EB":
                 tau2 = float(np.sum(wi * (k / (k - 1) * ((yi - mu) ** 2) - vi)) / sumwi)
-            tau2 = max(0.0, tau2)
+            tau2 = _rmax(0.0, tau2)
             diff = abs(tau2 - tau2_old)
             it += 1
         if conv == 0:
@@ -1928,6 +1964,20 @@ def _het_info_REML(vari):
     return I
 
 
+def _solve_r(A):
+    """R: solve(A) -- also stops (like R) when A is computationally singular (LAPACK's reciprocal condition number
+    below .Machine.double.eps), not only when it is exactly singular."""
+    from scipy.linalg import lapack
+    A = np.asarray(A, dtype=float)
+    lu, _, info = lapack.dgetrf(A)
+    if info > 0:
+        raise np.linalg.LinAlgError("exactly singular")
+    rcond, _ = lapack.dgecon(lu, np.linalg.norm(A, 1), norm="1")
+    if not rcond >= np.finfo(float).eps:
+        raise np.linalg.LinAlgError("system is computationally singular")
+    return np.linalg.inv(A)
+
+
 def _het_wald(yi, vi, method, tau2i):
     k = len(yi)
     vari = tau2i + vi
@@ -1936,7 +1986,7 @@ def _het_wald(yi, vi, method, tau2i):
     else:
         I = _het_info_REML(vari)
         try:
-            V = np.linalg.inv(I)
+            V = _solve_r(I)
         except np.linalg.LinAlgError:
             return dict(statistic=float("nan"), df=k - 1, pval=float("nan"), se_tau2i=np.full(k, np.nan))
     se_tau2i = np.sqrt(np.diag(V))
@@ -1945,7 +1995,7 @@ def _het_wald(yi, vi, method, tau2i):
     d = X @ tau2i
     Vd = X @ V @ X.T
     try:
-        W = np.linalg.inv(Vd)
+        W = _solve_r(Vd)
     except np.linalg.LinAlgError:
         return dict(statistic=float("nan"), df=k - 1, pval=float("nan"), se_tau2i=se_tau2i)
     x2 = float(d @ W @ d)
@@ -1964,7 +2014,7 @@ def _het_score(yi, vi, method, res0):
         Ui = 1 / 2 * wi ** 2 * (yi - mu) ** 2 - 1 / 2 * wi + 1 / 2 * wi ** 2 / S
         I = _het_info_REML(vari)
         try:
-            invI = np.linalg.inv(I)
+            invI = _solve_r(I)
         except np.linalg.LinAlgError:
             return dict(statistic=float("nan"), df=k - 1, pval=float("nan"))
         # R: c(t(Ui) %*% invI %*% Ui) with the reference BLAS: a plain left-to-right multiply-add, no fused
@@ -2093,16 +2143,16 @@ def hettest(x, vi=None, sei=None, method="REML", test="score", boot=True, progba
         if not x.int_only:
             raise ValueError("Test only applicable to models without moderators.")
         if vi is not None or sei is not None or subset is not None:
-            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.")
+            warnings.warn("Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object.", MetaforWarning)
         if ddd.get("_method_given"):
-            warnings.warn("Argument 'method' ignored when 'x' is a model object.")
+            warnings.warn("Argument 'method' ignored when 'x' is a model object.", MetaforWarning)
         yi = np.array(x.yi, dtype=float)
         vi_ = np.array(x.vi, dtype=float)
         if x.method in ("ML", "REML"):
             kw = dict(ddd)
             kw["model"] = x
             return hettest(yi, vi=vi_, method=x.method, test=test, boot=boot, progbar=progbar, digits=digits, control=control, **kw)
-        warnings.warn("Model was not fitted with ML or REML estimation, but the test will be based on %s estimation." % method)
+        warnings.warn("Model was not fitted with ML or REML estimation, but the test will be based on %s estimation." % method, MetaforWarning)
         return hettest(yi, vi=vi_, method=method, test=test, boot=boot, progbar=progbar, digits=digits, control=control,
                        **{kk: vv for kk, vv in ddd.items() if kk != "model"})
     yi, vi_ = _raw_inputs(x, vi, sei)
@@ -2821,6 +2871,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
     rma, vcov
     
     """
+    _nomethod_vec(x, "vif")
     if not _is_rma(x):
         raise ValueError("Argument 'x' must be an object of class \"rma\".")
     is_ls = isinstance(x, RmaLs)
@@ -2916,7 +2967,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         if np.all(res_loc.vifs[~np.isnan(res_loc.vifs)] == 1):
             sim_loc = 0
         if sim_n >= 2 and np.any(np.asarray(x.coef_na, dtype=bool)):
-            warnings.warn("Cannot use 'sim' when some redundant predictors were dropped from the model.")
+            warnings.warn("Cannot use 'sim' when some redundant predictors were dropped from the model.", MetaforWarning)
             sim_loc = 0
         if sim_loc >= 2:
             simmat, simtype = _vif_sim_beta(x, block.last_btt, intercept, reestimate, sim_loc, seed)
@@ -2937,7 +2988,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         if np.all(res_s.vifs[~np.isnan(res_s.vifs)] == 1):
             sim_scale = 0
         if sim_n >= 2 and np.any(np.asarray(getattr(x, "coef_na_Z", False), dtype=bool)):
-            warnings.warn("Cannot use 'sim' when some redundant predictors were dropped from the model.")
+            warnings.warn("Cannot use 'sim' when some redundant predictors were dropped from the model.", MetaforWarning)
             sim_scale = 0
         if sim_scale >= 2:
             simmat, simtype = _vif_sim_alpha(x, block.last_btt, intercept, reestimate, sim_scale, seed)
@@ -2950,6 +3001,8 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
 
 def as_data_frame_vif(x):
     """R: as.data.frame.vif.rma(): dict of columns (spec dropped when all specifications are numeric)."""
+    if getattr(x, "_cls", None) != "vif.rma":
+        raise ValueError("Argument 'x' must be an object of class \"vif.rma\".")
     if hasattr(x, "alpha") and x.alpha is not None:
         return dict(beta=as_data_frame_vif(x.beta), alpha=as_data_frame_vif(x.alpha))
     tab = dict(spec=[v["spec"] for v in x.vif], coefs=[v["coefs"] for v in x.vif], m=[v["m"] for v in x.vif],

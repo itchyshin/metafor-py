@@ -721,3 +721,531 @@ def glmer(cl, Xfull, zl_fn, theta0, lower, nagq=1, beta0=None, calc_derivs=None,
     return dict(theta=theta, beta=beta, vcov=V, fval=float(fval), ll=-0.5 * float(fval), dev_cond=dev_cond,
                 feval=opt["feval"], status=opt["status"], hessian=used_hess, singular=singular,
                 stage1=dict(theta=theta1, beta=beta1, betaSD=betaSD), par=par)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# glmer() for binomial models with any of the links logit, log, identity (measures RR, RD, PR, PLN of rma_glmm)
+# ----------------------------------------------------------------------------------------------------------------
+# Translated from the Julia port (src/port/glmm_lme4.jl: _L4Model and the _l4_* functions), which follows lme4's
+# src/external.cpp (pwrssUpdate, internal_glmerWrkIter, glmerLaplace, glmerAGQ), src/glmFamily.cpp (link functions
+# with their clamping), R/modular.R, R/deriv.R, R/checkConv.R and R/lmer.R.  Dense algebra over all observations
+# (the models above have at most a few dozen rows).  Differences from the Julia file: the first stage uses this
+# module's _stage1(), the simplex search this module's _NelderMead class, the family's aic() is computed as
+# R's dbinom() computes it (bd0 and Stirling-series terms, see _neg2ll) instead of with log-gamma differences,
+# and calc.derivs follows glmerControl()'s default rule (fewer than 20 parameters and 10000 rows), as glmer() above.
+
+class L4Error(ArithmeticError):
+    """An error lme4 raises inside glmer() (PIRLS failures); rma.glmm() turns it into 'Cannot fit ... model'."""
+
+
+_L4_EPS = np.finfo(float).eps
+_L4_HELP = "\n  See ?lme4::convergence and ?lme4::troubleshooting."
+
+
+def _l4_linkfun(link, mu):
+    with np.errstate(all="ignore"):
+        if link == "logit":
+            return np.log(mu / (1 - mu))
+        if link == "log":
+            return np.log(mu)
+    return np.asarray(mu, float).copy()
+
+
+def _l4_linkinv(link, eta):
+    with np.errstate(all="ignore"):
+        if link == "logit":
+            return np.maximum(_L4_EPS, np.minimum(1 - _L4_EPS, _glmm.expit(eta)))
+        if link == "log":
+            return np.maximum(np.exp(eta), _L4_EPS)
+    return np.asarray(eta, float).copy()
+
+
+def _l4_mueta(link, eta):
+    with np.errstate(all="ignore"):
+        if link == "logit":
+            e = np.exp(-np.abs(eta))
+            return np.maximum(e / (1 + e) ** 2, _L4_EPS)
+        if link == "log":
+            return np.maximum(np.exp(eta), _L4_EPS)
+    return np.ones(len(eta))
+
+
+def _l4_ylogy(y, mu):
+    with np.errstate(all="ignore"):
+        r = y / mu
+        return y * np.where(r == 0, 0.0, np.where(r < 0, np.nan, np.log(r)))
+
+
+class _L4Model:
+    """State of one glmer() fit of a binomial model: data, random-effects template and the PIRLS working quantities
+    (lme4: merPredD + glmResp).  x, n: events and trials of the N observations; X: N x p; Z: N x q; lamfn(theta):
+    q x q matrix Lambda; grp: level (0-based) of each observation for a scalar random-effects term (nAGQ > 1)."""
+
+    def __init__(self, link, x, n, X, Z, lamfn, theta0, lower, grp, off, tol=1e-7, maxit=100):
+        self.link = link
+        self.wt = np.asarray(n, float)
+        x = np.asarray(x, float)
+        self.y = np.where(self.wt == 0, 0.0, x / np.where(self.wt == 0, 1.0, self.wt))
+        self.X = np.asarray(X, float)
+        self.Z = np.asarray(Z, float)
+        self.N, self.p = self.X.shape
+        self.q = self.Z.shape[1]
+        self.lamfn = lamfn
+        self.theta0 = np.asarray(theta0, float)
+        self.nth = len(self.theta0)
+        self.lower = np.asarray(lower, float)
+        self.grp = np.asarray(grp, int)
+        self.baseoff = np.zeros(self.N) if off is None else np.asarray(off, float)
+        self.tol, self.maxit = tol, maxit
+        self.theta = self.theta0.copy()
+        self.ZL = self.Z @ lamfn(self.theta0)
+        self.offset = self.baseoff.copy()
+        self.eta = np.zeros(self.N)
+        self.mu = np.zeros(self.N)
+        self.u0 = np.zeros(self.q)
+        self.delu = np.zeros(self.q)
+        self.delb = np.zeros(self.p)
+        self.L = None
+        self.ldL2 = np.nan
+        self.RZX = np.zeros((self.q, self.p))
+        self.RX = np.zeros((self.p, self.p))
+        self.lp0 = np.zeros(self.N)
+        self.nAGQ = 0
+        self.gq = None
+        self.nfev = 0
+        # dbinom(round(n y), round(n), mu, log = TRUE): the parts that do not depend on mu
+        from types import SimpleNamespace
+        nr = np.round(self.wt)
+        self._dens = _ll_consts(SimpleNamespace(x=np.round(self.wt * self.y), n=nr, fam="binomial"))
+
+    # ---- family -------------------------------------------------------------------------------------------------
+    def aic(self):
+        """-2 * sum of dbinom(x, n, mu, log = TRUE) (lme4: binomialDist::aic); NaN for a mean outside [0, 1]."""
+        x, n, c, h, mid = self._dens
+        p = self.mu
+        if np.any(np.isnan(p)) or np.any((p < 0) | (p > 1)):
+            return np.nan
+        with np.errstate(all="ignore"):
+            q = 1.0 - p
+            d = np.where(p > q, n * np.log(q), n * np.log1p(-p))    # x = 0
+            full = (x == n) & (x > 0)
+            if full.any():
+                d = np.where(full, np.where(p > q, n * np.log1p(-q), n * np.log(p)), d)
+            if mid.any():
+                d[mid] = c[mid] - _bd0(x[mid], n[mid] * p[mid]) - _bd0(n[mid] - x[mid], n[mid] * q[mid]) - h[mid]
+            d = np.where(p == 0, np.where(x == 0, 0.0, -np.inf), d)
+            d = np.where(q == 0, np.where(x == n, 0.0, -np.inf), d)
+            terms = np.where(n > 0, d, 0.0)
+        ans = 0.0
+        for t in terms.tolist():
+            ans += t
+        return -2.0 * ans
+
+    def devresid(self):
+        return 2 * self.wt * (_l4_ylogy(self.y, self.mu) + _l4_ylogy(1 - self.y, 1 - self.mu))
+
+    def resdev(self):
+        s = 0.0
+        for v in self.devresid().tolist():
+            s += v
+        return s
+
+    def update_mu(self, gamma):
+        self.eta = self.offset + gamma
+        self.mu = _l4_linkinv(self.link, self.eta)
+
+    def linpred(self):
+        return self.X @ self.delb + self.ZL @ (self.u0 + self.delu)
+
+    def sqrl(self):
+        return float(np.sum((self.u0 + self.delu) ** 2))
+
+    def set_theta(self, theta):
+        self.theta = np.asarray(theta, float).copy()
+        self.ZL = self.Z @ self.lamfn(self.theta)
+
+    def unsc(self):
+        Ri = np.linalg.inv(self.RX)
+        return Ri @ Ri.T
+
+    # ---- PIRLS (lme4 src/external.cpp) -----------------------------------------------------------------------------
+    def wrkiter(self, uonly):
+        """One working iteration; returns the penalised deviance at the updated mean."""
+        from scipy.linalg import solve_triangular
+        p = self.p
+        with np.errstate(all="ignore"):
+            me = _l4_mueta(self.link, self.eta)
+            var = np.maximum(self.mu * (1 - self.mu), _L4_EPS)
+            sw = me * np.sqrt(self.wt / var)
+            V = sw[:, None] * self.X
+            M = sw[:, None] * self.ZL
+            A = M.T @ M
+            A[np.diag_indices_from(A)] += 1.0
+        if not np.all(np.isfinite(A)):
+            raise L4Error("Cholesky factorisation of the random-effects system failed (non-finite weights)")
+        try:
+            L = np.linalg.cholesky(A)
+        except np.linalg.LinAlgError:
+            raise L4Error("Cholesky factorisation of the random-effects system failed")
+        self.L = L
+        self.ldL2 = 2.0 * float(np.sum(np.log(np.diag(L))))
+        with np.errstate(all="ignore"):
+            if p > 0:
+                self.RZX = solve_triangular(L, M.T @ V, lower=True, check_finite=False)
+                D = V.T @ V - self.RZX.T @ self.RZX
+                if not np.all(np.isfinite(D)):
+                    raise L4Error("Downdated VtV is not positive definite")
+                try:
+                    self.RX = np.linalg.cholesky(D).T
+                except np.linalg.LinAlgError:
+                    raise L4Error("Downdated VtV is not positive definite")
+            wtres = sw * ((self.eta - self.offset) + (self.y - self.mu) / me)
+            Utr = M.T @ wtres
+            cu = solve_triangular(L, Utr - self.u0, lower=True, check_finite=False)
+            if uonly or p == 0:
+                self.delb = np.zeros(p)
+                self.delu = solve_triangular(L.T, cu, lower=False, check_finite=False)
+            else:
+                Vtr = V.T @ wtres
+                tmp = solve_triangular(self.RX.T, Vtr - self.RZX.T @ cu, lower=True, check_finite=False)
+                self.delb = solve_triangular(self.RX, tmp, lower=False, check_finite=False)
+                self.delu = solve_triangular(L.T, cu - self.RZX @ self.delb, lower=False, check_finite=False)
+        self.update_mu(self.linpred())
+        return self.resdev() + self.sqrl()
+
+    def pwrss(self, uonly):
+        oldpdev = np.finfo(float).max
+        cvgd = False
+        maxstephalfit = 20
+        for _ in range(self.maxit):
+            olddelu, olddelb = self.delu.copy(), self.delb.copy()
+            pdev = self.wrkiter(uonly)
+            with np.errstate(all="ignore"):
+                small = abs((oldpdev - pdev) / pdev) < self.tol
+            if small:
+                cvgd = True
+                break
+            if np.isnan(pdev) or pdev > oldpdev:
+                kk = 0
+                while kk < maxstephalfit and (np.isnan(pdev) or pdev > oldpdev):
+                    self.delu = (olddelu + self.delu) / 2
+                    if not uonly:
+                        self.delb = (olddelb + self.delb) / 2
+                    self.update_mu(self.linpred())
+                    pdev = self.resdev() + self.sqrl()
+                    kk += 1
+                if np.isnan(pdev):
+                    raise L4Error("PIRLS loop resulted in NaN value")
+                if (pdev - oldpdev) > self.tol:
+                    raise L4Error("(maxstephalfit) PIRLS step-halvings failed to reduce deviance in pwrssUpdate")
+            oldpdev = pdev
+        if not cvgd:
+            raise L4Error("pwrssUpdate did not converge in (maxit) iterations")
+
+    def laplace(self):
+        return self.ldL2 + self.sqrl() + self.aic()
+
+    def devccol(self):
+        """Squared conditional modes plus the deviance residuals of each level (scalar random-effects term)."""
+        ans = (self.u0 + self.delu) ** 2
+        np.add.at(ans, self.grp, self.devresid())
+        return ans
+
+    def agq(self):
+        """Adaptive Gauss-Hermite deviance (lme4: glmerAGQ); the saturated-model constants are not part of it."""
+        self.pwrss(True)
+        devc0 = self.devccol()
+        q = self.q
+        sd = 1.0 / np.diag(self.L)
+        mult = np.zeros(q)
+        for z, w, ld in self.gq:
+            if z == 0:
+                mult += w
+            else:
+                self.u0 = z * sd
+                self.update_mu(self.linpred())
+                with np.errstate(all="ignore"):
+                    mult += np.exp(-0.5 * (self.devccol() - devc0) - ld) * (w / np.sqrt(2 * np.pi))
+        self.u0 = np.zeros(q)
+        self.update_mu(self.linpred())
+        with np.errstate(all="ignore"):
+            return float(np.sum(devc0)) + self.ldL2 - 2 * float(np.log(np.prod(mult)))
+
+    # ---- deviance functions (lme4: mkdevfun) --------------------------------------------------------------------
+    def init(self):
+        """First PIRLS run from the family's starting values (mkGlmerDevfun); sets lp0."""
+        mustart = (self.wt * self.y + 0.5) / (self.wt + 1)
+        self.offset = self.baseoff.copy()
+        self.set_theta(self.theta0)
+        self.update_mu(_l4_linkfun(self.link, mustart))
+        self.pwrss(False)
+        self.lp0 = self.linpred()
+
+    def dev0(self, theta):
+        self.nfev += 1
+        self.update_mu(self.lp0)
+        self.set_theta(theta)
+        self.pwrss(False)
+        return self.laplace()
+
+    def devn(self, pars):
+        pars = np.asarray(pars, float)
+        self.nfev += 1
+        self.offset = self.baseoff.copy()
+        self.update_mu(self.lp0)
+        self.set_theta(pars[:self.nth])
+        spars = pars[self.nth:]
+        self.offset = self.baseoff.copy() if len(spars) == 0 else self.baseoff + self.X @ spars
+        if self.nAGQ < 2:
+            self.pwrss(True)
+            return self.laplace()
+        return self.agq()
+
+
+def _l4_ghrule(ord_):
+    """lme4::GHrule(): nodes, weights (summing to 1) and log normal density at the nodes."""
+    z, w = _glmm.hermegauss(int(ord_))
+    z = np.where(np.abs(z) < 1e-14, 0.0, z)
+    return [(float(z[i]), float(w[i] / np.sqrt(2 * np.pi)), float(-0.5 * np.log(2 * np.pi) - 0.5 * z[i] ** 2))
+            for i in range(len(z))]
+
+
+class _NelderMeadL(_NelderMead):
+    """_NelderMead with the lowest and highest vertex found by plain comparisons in the order of the vertices, so
+    that a NaN function value (mean outside [0, 1] under the identity link) is never selected by a comparison
+    with it (as the loop of the Julia translation; numpy's argmin / argmax return the position of a NaN)."""
+
+    def _restart(self):
+        il = ih = 0
+        fl = fh = self.vals[0]
+        for i in range(1, self.n + 1):
+            if self.vals[i] < fl:
+                fl, il = self.vals[i], i
+            if self.vals[i] > fh:
+                fh, ih = self.vals[i], i
+        self.il, self.ih, self.fl, self.fh = il, ih, fl, fh
+        self.c = (self.pts.sum(axis=1) - self.pts[:, self.ih]) / self.n
+        dev = np.max(np.abs(self.pts - self.c[:, None]), axis=1)
+        with np.errstate(invalid="ignore"):
+            ok_ = ~np.isinf(dev) & ((dev < self.xt) | (dev < self.xtol_rel * dev * 0.5) | (dev == 0.0))
+        if bool(np.all(ok_)):
+            return "xcvg"
+        ok, self.xcur = self._reflectpt(self.c, self.ALPHA, self.pts[:, self.ih])
+        if not ok:
+            return "xcvg"
+        self.xeval = self.xcur.copy()
+        self.stage = "postreflect"
+        return "active"
+
+
+def _l4_nelder_mead(fn, par, lower, upper, xst, xt, maxfun=10000):
+    par = np.asarray(par, float)
+    nm = _NelderMeadL(np.asarray(lower, float), np.asarray(upper, float), np.asarray(xst, float), par,
+                      np.asarray(xt, float), maxeval=int(maxfun))
+    it = 0
+    while True:
+        it += 1
+        res = nm.newf(fn(nm.xeval.copy()))
+        if res != "active":
+            break
+    return nm.x.copy(), float(nm.minf), it, res
+
+
+def _l4_flat_diag(H, fun, x, delta=1e-4):
+    """A diagonal entry of the finite-difference Hessian whose second difference is below the rounding error of
+    the deviance is rounding noise of either sign; when it is negative although a second difference with a step
+    wide enough to be resolved is positive, its sign is taken as positive (rule of the Julia port; not in lme4)."""
+    fx = fun(x)
+    noise = 64 * _L4_EPS * abs(fx)
+    for j in range(len(x)):
+        if not (H[j, j] < 0 and abs(H[j, j]) * delta ** 2 < noise):
+            continue
+        h = delta
+        while h < 1.0:
+            h = min(10 * h, 1.0)
+            xa, xs = x.copy(), x.copy()
+            xa[j] += h
+            xs[j] -= h
+            d2 = fun(xa) - 2 * fx + fun(xs)
+            if abs(d2) > noise:
+                if d2 > 0:
+                    H[j, j] = abs(H[j, j])
+                break
+    return H
+
+
+def _l4_checkhess(H, tol, hesstype):
+    msgs = []
+    try:
+        evd = np.linalg.eigvalsh(H)
+    except (np.linalg.LinAlgError, ValueError):
+        return ["Problem with Hessian check (infinite or missing values?)"]
+    if np.any(np.isnan(evd)):
+        return ["Problem with Hessian check (infinite or missing values?)"]
+    negative = int(np.sum(evd < -tol))
+    if negative > 0:
+        msgs.append("Model failed to converge: degenerate %s Hessian with %d negative eigenvalues%s"
+                    % (hesstype, negative, _L4_HELP))
+    else:
+        zero = int(np.sum(np.abs(evd) < tol))
+        posdef = True
+        try:
+            np.linalg.cholesky(H)
+        except np.linalg.LinAlgError:
+            posdef = False
+        if zero > 0 or not posdef:
+            msgs.append("%s Hessian is numerically singular: parameters are not uniquely determined" % hesstype)
+        else:
+            if np.max(evd) * tol > 1:
+                msgs.append("Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?")
+            if np.min(evd) / np.max(evd) < tol:
+                msgs.append("Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?")
+    return msgs
+
+
+def _l4_checkconv(g, H, coefs, lower, nth):
+    """Warnings of lme4's checkConv() (gradient tolerance 0.002, Hessian tolerance 1e-6)."""
+    from scipy.linalg import solve_triangular
+    warns = []
+    if np.min(coefs - lower) < 1e-4 or np.any(np.isnan(g)):
+        return warns
+    scgrad = None
+    try:
+        if np.all(np.isfinite(H)):
+            U = np.linalg.cholesky(H).T
+            scgrad = solve_triangular(U, g, lower=False, check_finite=False)
+    except np.linalg.LinAlgError:
+        scgrad = None
+    if scgrad is None or np.any(np.isnan(scgrad)):
+        warns.append("unable to evaluate scaled gradient")
+    else:
+        mm = float(np.max(np.minimum(np.abs(scgrad), np.abs(g))))
+        if mm > 0.002:
+            warns.append("Model failed to converge with max|grad| = %g (tol = 0.002, component 1)%s" % (mm, _L4_HELP))
+    if len(coefs) > nth:
+        r = _l4_checkhess(H[nth:, nth:], 1e-6, "fixed-effect")
+        if r:
+            warns.append(";".join(r))
+    r = _l4_checkhess(H, 1e-6, "")
+    if r:
+        warns.append(";".join(r))
+    return warns
+
+
+def _l4_tightmin(fn, x0, lower):
+    """Tight minimum of fn from x0 under lower bounds (stands for minqa::bobyqa in the second stage)."""
+    lo = [None if not np.isfinite(v) else float(v) for v in lower]
+
+    def fg(xv):
+        return fn(xv), _glmm.numgrad(fn, np.asarray(xv, float), lo, None, eps=1e-5)
+
+    opts = dict(maxiter=500, maxfun=5000, ftol=1e-15, gtol=1e-7, maxcor=20)
+    r = optimize.minimize(fg, np.asarray(x0, float), jac=True, method="L-BFGS-B", bounds=[(v, None) for v in lo],
+                          options=opts)
+    xv, f = r.x, r.fun
+    for _ in range(3):
+        r2 = optimize.minimize(fg, xv, jac=True, method="L-BFGS-B", bounds=[(v, None) for v in lo], options=opts)
+        if not r2.fun < f - 1e-12:
+            break
+        xv, f = r2.x, r2.fun
+    return xv, float(f)
+
+
+def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, start=None, calc_derivs=None,
+               optimizer=("bobyqa", "Nelder_Mead"), maxfun=10000, boundary_tol=_BOUNDARY_TOL):
+    """lme4::glmer(cbind(x, n - x) ~ 0 + X + (random terms), family = binomial(link), nAGQ = nagq).
+
+    Returns dict(beta, theta, vcov (as vcov.merMod), fval (deviance at the optimum, -2 logLik), ll, dev_cond
+    (deviance(): sum of the deviance residuals at the conditional modes), warnings (messages lme4 would give),
+    feval, status, hessian).  Errors of lme4 are raised as L4Error."""
+    m = _L4Model(link, x, n, X, Z, lamfn, theta0, lower, grp, off)
+    warns = []
+    p = m.p
+    if calc_derivs is None:      # glmerControl(calc.derivs = NULL): check.conv.nobsmax, check.conv.nparmax
+        calc_derivs = m.N < _NOBSMAX and (m.nth + p) < _NPARMAX
+    calc_derivs = bool(calc_derivs)
+    opt1, opt2 = optimizer[0], optimizer[-1]
+    m.init()
+    th0 = m.theta0.copy() if start is None else np.asarray(start, float)
+    msg4 = ["failure to converge in %d evaluations" % maxfun,
+            "convergence code 4 from Nelder_Mead: failure to converge in %d evaluations" % maxfun]
+    if opt1 == "Nelder_Mead":                               # optwrap(adj = FALSE): xst = 0.02, xt = xst * 5e-4
+        xs1 = np.full(m.nth, 0.02)
+        th1, _, _, c1 = _l4_nelder_mead(m.dev0, th0, m.lower, np.full(m.nth, np.inf), xs1, xs1 * 5e-4, maxfun)
+        if c1 == "evals":
+            warns.extend(msg4)
+    else:
+        th1, _ = _stage1(m.dev0, th0, [None if not np.isfinite(v) else float(v) for v in m.lower])
+    th1 = np.asarray(th1, float).copy()
+    f1 = m.dev0(th1)                                        # state at the optimum (optwrap's final call)
+    if nagq == 0:
+        for i in range(m.nth):                              # check.boundary
+            dl = th1[i] - m.lower[i]
+            if 0 < dl < boundary_tol:
+                par = th1.copy()
+                par[i] = m.lower[i]
+                if m.dev0(par) < f1:
+                    th1[i] = m.lower[i]
+        f1 = m.dev0(th1)
+        return dict(beta=m.delb.copy(), theta=m.theta.copy(), vcov=m.unsc() if p > 0 else np.zeros((0, 0)), fval=f1,
+                    ll=-0.5 * f1, dev_cond=m.resdev(), warnings=warns, feval=m.nfev, status="xcvg", hessian=None)
+    # ---- stage 2
+    par0 = np.concatenate([th1, m.delb])
+    betaSD = np.sqrt(np.diag(m.unsc())) if p > 0 else np.zeros(0)
+    m.nAGQ = int(nagq)
+    m.gq = _l4_ghrule(nagq) if nagq > 1 else None
+    m.lp0 = m.linpred()
+    lower_all = np.concatenate([m.lower, np.full(p, -np.inf)])
+    upper_all = np.full(m.nth + p, np.inf)
+    xst = 0.2 * np.concatenate([np.full(m.nth, 0.1), np.minimum(betaSD, 10.0)])
+    xt = xst * 5e-4
+    fn = m.devn
+    nev0 = m.nfev
+    if opt2 == "Nelder_Mead":
+        par, fval, _, code = _l4_nelder_mead(fn, par0, lower_all, upper_all, xst, xt, maxfun)
+        if code == "evals":
+            warns.extend(msg4)
+    else:
+        par, fval = _l4_tightmin(fn, par0, lower_all)
+        code = "xcvg"
+    singular = bool(np.min(par - lower_all) < _SING_TOL)
+    g = H = None
+    if calc_derivs and not singular:
+        g, H = deriv12(fn, par)
+        _l4_flat_diag(H, fn, par)
+    fn(par)
+    # check.boundary
+    par_b = par.copy()
+    changed = False
+    for i in range(m.nth):
+        dl = par[i] - lower_all[i]
+        if 0 < dl < boundary_tol:
+            changed = True
+            pp = par.copy()
+            pp[i] = lower_all[i]
+            if fn(pp) < fval:
+                par_b[i] = lower_all[i]
+    if changed:
+        par = par_b
+        fval = fn(par)
+    if calc_derivs and H is not None:
+        warns.extend(_l4_checkconv(g, H, par, lower_all, m.nth))
+    beta = par[m.nth:].copy()
+    theta = m.theta.copy()
+    dev_cond = m.resdev()
+    V = m.unsc() if p > 0 else np.zeros((0, 0))
+    if H is not None and p > 0:
+        try:
+            Hi = np.linalg.inv(H)[m.nth:, m.nth:]
+            S = Hi + Hi.T
+            Vh = np.triu(S) + np.triu(S, 1).T
+        except np.linalg.LinAlgError:
+            Vh = np.full((p, p), np.nan)
+        bad = bool(np.any(np.isnan(Vh))) or not np.all(np.isfinite(Vh)) or float(np.min(np.linalg.eigvalsh(Vh))) <= 0
+        if bad:
+            warns.append("variance-covariance matrix computed from finite-difference Hessian is\nnot positive "
+                         "definite or contains NA values: falling back to var-cov estimated from RX")
+        else:
+            V = Vh
+    return dict(beta=beta, theta=theta, vcov=V, fval=float(fval), ll=-0.5 * float(fval), dev_cond=dev_cond,
+                warnings=warns, feval=m.nfev - nev0, status=code, hessian=H)

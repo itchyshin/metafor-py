@@ -11,6 +11,9 @@ faithful line-by-line translation of rma.mh.r / rma.peto.r (slab, subset, drop00
 import math
 import sys
 import warnings
+from ._print import set_digits as _set_digits
+from ._chksum import ChksumMixin
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -21,8 +24,9 @@ from .rma_uni import FitStats, NotImplementedInPort, _level
 from .rma_util import r_make_unique, slab_has_na, slab_as_list, na_action_arg
 
 
-class RmaMh:
+class RmaMh(ChksumMixin):
     """Result of rma_mh() (class c("rma.mh", "rma")); attribute names follow R ('.' -> '_')."""
+    _chk = ("yi", "vi")
 
     def __getitem__(self, key):
         return getattr(self, key.replace(".", "_"))
@@ -81,7 +85,7 @@ def _fit_stats(yi, vi, QE_or_RSS, guard=True):
             ll_ML = -0.5 * k_yi * math.log(2 * math.pi) - 0.5 * np.sum(np.log(vi)) - 0.5 * QE_or_RSS
             ll_REML = (-0.5 * (k_yi - 1) * math.log(2 * math.pi) + 0.5 * np.log(k_yi) - 0.5 * np.sum(np.log(vi))
                        - 0.5 * np.log(np.sum(wi)) - 0.5 * QE_or_RSS)
-            dev_ML = -2 * ll_ML if np.any(vi <= 0) else -2 * (ll_ML - np.sum(-0.5 * np.log(2 * math.pi * vi)))
+            dev_ML = -2 * ll_ML if np.any(vi <= 0) else -2 * (ll_ML - _rsum(-(0.918938533204672741780329736406 + np.log(np.sqrt(vi)))))
             AIC_ML = -2 * ll_ML + 2
             BIC_ML = -2 * ll_ML + np.log(k_yi)
             AICc_ML = -2 * ll_ML + 2 * max(k_yi, 3) / (max(k_yi, 3) - 2)
@@ -163,7 +167,7 @@ def _recycle_sub(a, b):
         return np.zeros(0)
     n = max(len(a), len(b))
     if n % len(a) or n % len(b):
-        warnings.warn("longer object length is not a multiple of shorter object length")
+        warnings.warn("longer object length is not a multiple of shorter object length", MetaforWarning)
     return a[np.arange(n) % len(a)] - b[np.arange(n) % len(b)]
 
 
@@ -218,7 +222,7 @@ def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop
             raise ValueError("Missing values in tables.")
         ai, bi, ci, di = ai[not_na], bi[not_na], ci[not_na], di[not_na]
         k = len(ai)
-        warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"))
+        warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"), MetaforWarning)
     if k < 1:
         raise ValueError("Processing terminated since k = 0.")
     yivi_na = np.isnan(yi) | np.isnan(vi)
@@ -228,7 +232,7 @@ def _tables(ai, bi, ci, di, n1i, n2i, data, slab, subset, measure, add, to, drop
         if na_action == "na.fail":
             raise ValueError("Missing yi/vi values.")
         yi, vi, ni = yi[not_na_yivi], vi[not_na_yivi], ni[not_na_yivi]
-        warnings.warn("Some yi/vi values are NA.")
+        warnings.warn("Some yi/vi values are NA.", MetaforWarning)
     k_yi = len(yi)
     ai, bi, ci, di = _add_to([ai, bi, ci, di], to[1], add[1])
     outdat = dict(ai=ai, bi=bi, ci=ci, di=di)
@@ -287,7 +291,7 @@ def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, ext
             raise ValueError("Missing values in tables.")
         x1i, x2i, t1i, t2i = x1i[not_na], x2i[not_na], t1i[not_na], t2i[not_na]
         k = len(x1i)
-        warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"))
+        warnings.warn("%d %s with NAs omitted from model fitting." % (has_na.sum(), "studies" if has_na.sum() > 1 else "study"), MetaforWarning)
     if k < 1:
         raise ValueError("Processing terminated since k = 0.")
     yivi_na = np.isnan(yi) | np.isnan(vi)
@@ -297,7 +301,7 @@ def _rates(x1i, x2i, t1i, t2i, data, slab, subset, measure, add, to, drop00, ext
         if na_action == "na.fail":
             raise ValueError("Missing yi/vi values.")
         yi, vi, ni = yi[not_na_yivi], vi[not_na_yivi], ni[not_na_yivi]
-        warnings.warn("Some yi/vi values are NA.")
+        warnings.warn("Some yi/vi values are NA.", MetaforWarning)
     k_yi = len(yi)
     x1i, x2i = _add_to([x1i, x2i], to[1], add[1])
     outdat = dict(x1i=x1i, x2i=x2i, t1i=t1i, t2i=t2i)
@@ -374,7 +378,7 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
         raise ValueError("Unknown 'na.action' specified under options().")
     unused = [k_ for k_ in ddd if k_ not in ("outlist", "onlyo1", "addyi", "addvi", "time")]
     if unused:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)), MetaforWarning)
     extra = {k_: ddd[k_] for k_ in ("onlyo1", "addyi", "addvi") if k_ in ddd}
     if verbose:
         sys.stdout.write("\n")
@@ -481,7 +485,7 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
     res.k_pos = k_pos
     res.add, res.to, res.drop00, res.correct = add, to, drop00, correct
     res.na_action = na_action
-    res.digits = digits   # R: kept with the fit; print(), cumul(), leave1out() and the other methods use it
+    res.digits = _set_digits(digits)   # R: .set.digits(): the full named vector, kept with the fit
     res.data = data
     if verbose:
         sys.stdout.write("\n")
@@ -504,7 +508,7 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
         raise ValueError("Unknown 'na.action' specified under options().")
     unused = [k_ for k_ in ddd if k_ not in ("outlist", "time")]
     if unused:
-        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)))
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(unused) > 1 else " ", ", ".join("'%s'" % u for u in unused)), MetaforWarning)
     if verbose:
         sys.stdout.write("\n")
     _vm(verbose, "Extracting the data and computing yi/vi values ...")
@@ -543,7 +547,7 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
     res.k_pos = k_pos
     res.add, res.to, res.drop00 = add, to, drop00
     res.na_action = na_action
-    res.digits = digits   # R: kept with the fit; print(), cumul(), leave1out() and the other methods use it
+    res.digits = _set_digits(digits)   # R: .set.digits(): the full named vector, kept with the fit
     res.data = data
     if verbose:
         sys.stdout.write("\n")

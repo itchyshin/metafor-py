@@ -124,7 +124,7 @@ for _ps in ("line", "bar", "diamond", "polygon"):
     RUN["ad.ps.arrow." + _ps] = _d(dict(alim=(-0.8, 0.4)), -0.5, rows=1, pi_lb=-1.4, pi_ub=0.9, predstyle=_ps, **CI)
 
 # differences from R found by this oracle (reported, not fixed: src is not touched here); strict xfail
-KNOWN_BUG = {"ad.unknown": "addpoly(zzz=1): R ignores an unknown argument (it falls into ...), the port raises TypeError"}
+KNOWN_BUG = {}
 
 
 def _check(name):

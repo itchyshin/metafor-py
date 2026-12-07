@@ -166,7 +166,7 @@ def _chk_named(got, exp, tol, what):
 
 
 def _chk_mat(got, exp, tol, what):
-    m, names = got
+    m, names = got, got.names    # R: a matrix with the study labels as row and column names
     dim = exp["dim"]
     _close(m, np.array([np.nan if z is None else z for z in exp["data"]]).reshape(dim, order="F").ravel(), tol, what)
     assert list(names) == list(exp["rownames"]), what

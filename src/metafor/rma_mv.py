@@ -32,6 +32,8 @@ import copy
 import math
 import re
 import warnings
+from ._warn import MetaforWarning
+from ._chksum import ChksumMixin
 
 import numpy as np
 from ._rhelp import quantile7 as _q7
@@ -296,7 +298,7 @@ def _prep_R(R, s_names, s_labels):
         if any(l_ not in dn for l_ in labs):
             raise ValueError("There are levels in '%s' for which there are no matching rows/columns in the corresponding 'R' matrix." % nm)
         if any(n not in labs for n in dn):
-            warnings.warn("There are rows/columns in the 'R' matrix for '%s' for which there are no data." % nm)
+            warnings.warn("There are rows/columns in the 'R' matrix for '%s' for which there are no data." % nm, MetaforWarning)
         out.append((M, dn))
         Rfix.append(True)
     return out, Rfix
@@ -310,8 +312,9 @@ def _bldiag(mats):
 # result class
 # ---------------------------------------------------------------------------
 
-class RmaMv:
+class RmaMv(ChksumMixin):
     """Fitted model of class c("rma.mv", "rma"); attribute names follow R ('.' -> '_')."""
+    _chk = ("yi", "V", "X")
 
     def __getitem__(self, key):
         return getattr(self, key.replace(".", "_"))
@@ -489,7 +492,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                                         "optbeta", "beta", "vccon", "retopt", "lambda1", "lambda2")]
     if _bad:
         warnings.warn("Extra argument%s (%s) disregarded." % ("s" if len(_bad) > 1 else "",
-                                                              ", ".join("'%s'" % b for b in _bad)))
+                                                              ", ".join("'%s'" % b for b in _bad)), MetaforWarning)
     if not isinstance(method, str):
         if np.ndim(method) != 0 and len(method) > 1:
             raise ValueError("the condition has length > 1")
@@ -658,6 +661,13 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         if not hasattr(data, "yi_name"):
             measure = pandas_measure(data, yi) or measure
         yi = _getdata(yi, data, "yi")
+    if hasattr(yi, "to_frame") and getattr(yi, "attrs", None):
+        # R: dat$yi of a bundled escalc data set (a pandas column from load_dataset()) carries 'measure' and 'ni'
+        _fr = yi.to_frame()
+        _fr.attrs = yi.attrs
+        measure = pandas_measure(_fr, yi.name) or measure
+        if ni is None:
+            ni = pandas_ni(_fr, yi.name)
     if hasattr(yi, "yi") and not isinstance(yi, np.ndarray) and not hasattr(yi, "iloc"):  # Escalc-like
         measure = getattr(yi, "measure", None) or "GEN"
         ni = getattr(yi, "ni", None)
@@ -756,9 +766,9 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if method not in ("FE", "EE", "CE") and random is not None:
         s_terms, g_terms = _parse_random(random, data, k, structs)
     if not g_terms and struct_given:
-        warnings.warn("Model does not contain an '~ inner | outer' term, so 'struct' argument is disregaded.")
+        warnings.warn("Model does not contain an '~ inner | outer' term, so 'struct' argument is disregaded.", MetaforWarning)
     if method in ("FE", "EE", "CE") and random is not None:
-        warnings.warn("The 'random' argument is disregaded when method=\"%s\"." % method)
+        warnings.warn("The 'random' argument is disregaded when method=\"%s\"." % method, MetaforWarning)
     ids = np.arange(1, k + 1)   # R: ids <- seq_len(k) (1-based, before subsetting)
     subset_idx = None
     subset_m = None
@@ -839,7 +849,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         R_in, Rfix = _prep_R(R, s_names, s_labels)
         withR = True
         if not any(Rfix):
-            warnings.warn("Argument 'R' specified, but list name(s) not in 'random'.")
+            warnings.warn("Argument 'R' specified, but list name(s) not in 'random'.", MetaforWarning)
             withR = False
             R_in = [None] * sigma2s
 
@@ -941,7 +951,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         if X0 is not None:
             X0 = X0[not_na]
         s_codes = [c[not_na] for c in s_codes]
-        warnings.warn("%d row%s with NAs omitted from model fitting." % (int(has_na.sum()), "s" if has_na.sum() > 1 else ""))
+        warnings.warn("%d row%s with NAs omitted from model fitting." % (int(has_na.sum()), "s" if has_na.sum() > 1 else ""), MetaforWarning)
         k = len(yi)
     if k <= 1:
         raise ValueError("Processing terminated since k <= 1.")
@@ -950,26 +960,26 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     if np.any(vi <= 0):
         allvipos = False
         if not V0:
-            warnings.warn("There are outcomes with non-positive sampling variances.")
+            warnings.warn("There are outcomes with non-positive sampling variances.", MetaforWarning)
         neg = vi < 0
         if neg.any():
             V[neg, :] = 0
             V[:, neg] = 0
             vi[neg] = 0
-            warnings.warn("Negative sampling variances constrained to 0.")
+            warnings.warn("Negative sampling variances constrained to 0.", MetaforWarning)
     if not V0 and not _chkpd(V):
-        warnings.warn("'V' appears to be not positive definite.")
+        warnings.warn("'V' appears to be not positive definite.", MetaforWarning)
     with np.errstate(divide="ignore", invalid="ignore"):
         vimaxmin = vi.max() / vi.min()
     if np.isfinite(vimaxmin) and vimaxmin >= 1e7:
-        warnings.warn("Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results.")
+        warnings.warn("Ratio of largest to smallest sampling variance extremely large. May not be able to obtain stable results.", MetaforWarning)
 
     # ---- X --------------------------------------------------------------
     if X0 is None and not intercept:
-        warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.")
+        warnings.warn("Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.", MetaforWarning)
         intercept = True
     if X0 is not None and X0.shape[1] == 0:
-        warnings.warn("Cannot fit model with an empty model matrix. Coerced an intercept into the model.")
+        warnings.warn("Cannot fit model with an empty model matrix. Coerced an intercept into the model.", MetaforWarning)
         intercept = True
     if intercept:
         X = np.column_stack([np.ones(k)] + ([X0] if X0 is not None else []))
@@ -981,7 +991,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         raise ValueError("Error in check for redundant predictors.")
     coef_na = _lm_coef_na(X)
     if coef_na.any():
-        warnings.warn("Redundant predictors dropped from the model.")
+        warnings.warn("Redundant predictors dropped from the model.", MetaforWarning)
         X = X[:, ~coef_na]
         X_f = X_f[:, ~coef_na]
         xnames = [n for n, c in zip(xnames, coef_na) if not c]
@@ -1016,7 +1026,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         s_nlevels = [int(c.max()) + 1 for c in s_codes]
         if np.any(np.isnan(sigma2_arg) & (np.array(s_nlevels) == 1)) and con["check.k.gtr.1"]:
             sigma2_arg = np.where(np.isnan(sigma2_arg) & (np.array(s_nlevels) == 1), 0.0, sigma2_arg)
-            warnings.warn("Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.")
+            warnings.warn("Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.", MetaforWarning)
         for c, nl in zip(s_codes, s_nlevels):
             Z = _indicator(c, nl)
             Z_S.append(Z)
@@ -1035,7 +1045,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                     sd = np.sqrt(np.diag(M))
                     M = M / np.outer(sd, sd)
                     if np.any(np.abs(M) > 1):
-                        warnings.warn("Some values are larger than +-1 in an 'R' matrix after cov2cor() (see 'Rscale' argument).")
+                        warnings.warn("Some values are larger than +-1 in an 'R' matrix after cov2cor() (see 'Rscale' argument).", MetaforWarning)
                 if Rscale == "cor0":
                     M = (M - M.min()) / (1 - M.min())
                 if Rscale == "cov0":
@@ -1074,14 +1084,14 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         nm_v = "tau2" if isG else "gamma2"
         if np.any(g_levels_r) and st not in ("AR", "CAR") and kind == "factor":
             warnings.warn("One or more levels of inner factor (i.e., %s) removed due to NAs." %
-                          ", ".join(np.array(info["inner_levels_f"])[g_levels_r]))
+                          ", ".join(np.array(info["inner_levels_f"])[g_levels_r]), MetaforWarning)
         if st in ("ID", "DIAG", "GDIAG"):
             r_arg = np.array([0.0])
         if nl_inner == 1 and kind != "factor":
             raise ValueError("Cannot fit model since inner term only has a single level.")
         if nl_inner == 1 and st in ("CS", "HCS", "AR", "HAR", "CAR") and np.isnan(r_arg[0]):
             r_arg = np.array([0.0])
-            warnings.warn("Inner factor has only a single level, so fixed value of %s to 0." % nm_r)
+            warnings.warn("Inner factor has only a single level, so fixed value of %s to 0." % nm_r, MetaforWarning)
         # k per level of the inner factor (number of outer groups in which the level occurs)
         tab = np.zeros((nlev_f[0], nlev_f[1]))
         np.add.at(tab, (icodes, ocodes), 1)
@@ -1093,11 +1103,11 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             sel = np.isnan(v_arg) & (g_levels_k == 1)
             if sel.any():
                 v_arg[sel] = 0.0
-                warnings.warn("Inner factor has k=1 for one or more levels. Corresponding 'tau2' value(s) fixed to 0.")
+                warnings.warn("Inner factor has k=1 for one or more levels. Corresponding 'tau2' value(s) fixed to 0.", MetaforWarning)
         if nl_outer == len(icodes):
             if st in ("CS", "HCS", "AR", "HAR", "CAR") and np.isnan(r_arg[0]):
                 r_arg = np.array([0.0])
-                warnings.warn("Each level of the outer factor contains only a single level of the inner factor, so fixed value of %s to 0." % nm_r)
+                warnings.warn("Each level of the outer factor contains only a single level of the inner factor, so fixed value of %s to 0." % nm_r, MetaforWarning)
             if kind == "sp":
                 raise ValueError("Cannot fit model since each level of the outer factor contains only a single level of the inner term.")
         comb = Z2.T @ Z1 if kind == "factor" else None
@@ -1115,10 +1125,10 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                 z = (g_levels_comb_k == 0) & np.isnan(r_arg)
                 if z.any():
                     r_arg[z] = 0.0
-                    warnings.warn("Some combinations of the levels of the inner factor never occurred. Corresponding %s value(s) fixed to 0." % nm_r)
+                    warnings.warn("Some combinations of the levels of the inner factor never occurred. Corresponding %s value(s) fixed to 0." % nm_r, MetaforWarning)
             if nlev_f[0] == 1 and np.isnan(r_arg[0]):
                 r_arg = np.array([0.0])
-                warnings.warn("Inner factor has only a single level, so fixed value of %s to 0." % nm_r)
+                warnings.warn("Inner factor has only a single level, so fixed value of %s to 0." % nm_r, MetaforWarning)
         elif st in ("CS", "HCS", "AR", "HAR", "CAR", "ID", "DIAG"):
             tot = np.zeros((nlev_f[0], nlev_f[0]))
             for row in comb:
@@ -1129,7 +1139,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         # removed levels: fixed variance 0 (HCS, HAR, DIAG, UN) and correlations 0 (UN)
         if np.any(g_levels_r) and st in ("HCS", "HAR", "DIAG", "UN"):
             v_arg[g_levels_r] = 0.0
-            warnings.warn("Fixed %s to 0 for removed level(s)." % nm_v)
+            warnings.warn("Fixed %s to 0 for removed level(s)." % nm_v, MetaforWarning)
         if np.any(g_levels_r) and st == "UN":
             ri, ci = _mo.lower_tri_idx(nlev_f[0])
             r_arg = np.where(g_levels_r[ri] | g_levels_r[ci], 0.0, r_arg)
@@ -1354,7 +1364,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             if not np.all(np.isfinite(Hb)):
                 raise ArithmeticError
         except Exception:  # noqa: BLE001
-            warnings.warn("Error when trying to compute the Hessian.")
+            warnings.warn("Error when trying to compute the Hessian.", MetaforWarning)
             Hb = None
         if Hb is not None:
             hest_b = ~np.all(np.abs(Hb) <= con["hesstol"], axis=1)
@@ -1369,7 +1379,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                     nb = int(hest_b[:p].sum())
                     vb[np.ix_(hest_b[:p], hest_b[:p])] = vvc_b[:nb, :nb]
                 except np.linalg.LinAlgError:
-                    warnings.warn("Error when trying to invert the Hessian.")
+                    warnings.warn("Error when trying to invert the Hessian.", MetaforWarning)
     else:
         vb = np.array(vb, dtype=float)
         vb[~beta_est, :] = np.nan
@@ -1398,7 +1408,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         global _KNHA_MV_WARN
         if _KNHA_MV_WARN:   # R: .metafor$knha.rma.mv.warn, issued once per session
             warnings.warn("Use of the Knapp and Hartung method for 'rma.mv()' models is experimental.\nNote: This warning "
-                          "is only issued once per session (ignore at your peril).")
+                          "is only issued once per session (ignore at your peril).", MetaforWarning)
             _KNHA_MV_WARN = False
         rr = Y - X @ beta
         RSS = float(rr @ np.linalg.inv(M) @ rr)
@@ -1448,10 +1458,10 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         any_fix = bool(sigma2_fx.any()) or any(bool((~np.isnan(T["v_fix"])).any() or (~np.isnan(T["r_fix"])).any())
                                                 for T in (G_info, H_info) if T is not None)
         if cvvc == "varcov" and any_fix:
-            warnings.warn("Cannot use cvvc='varcov' when one or more components are fixed. Setting cvvc='varcor'.")
+            warnings.warn("Cannot use cvvc='varcov' when one or more components are fixed. Setting cvvc='varcor'.", MetaforWarning)
             cvvc = "varcor"
         if cvvc == "varcov" and any(st_ not in ("UN", "GEN") for st_ in structs):
-            warnings.warn("Cannot use cvvc='varcov' for the specified structure(s). Setting cvvc='varcor'.")
+            warnings.warn("Cannot use cvvc='varcov' for the specified structure(s). Setting cvvc='varcor'.", MetaforWarning)
             cvvc = "varcor"
         if lik.npar == 0:
             pass
@@ -1478,7 +1488,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
             except Exception:
                 Hs = None
             if Hs is None or not np.all(np.isfinite(Hs)):
-                warnings.warn("Error when trying to compute the Hessian.")
+                warnings.warn("Error when trying to compute the Hessian.", MetaforWarning)
                 hessian_ = np.nan
             else:
                 if cvvc == "varcov" and withG:
@@ -1505,7 +1515,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                     if not np.all(np.isfinite(vvc)):
                         raise np.linalg.LinAlgError
                 except np.linalg.LinAlgError:
-                    warnings.warn("Error when trying to invert the Hessian.")
+                    warnings.warn("Error when trying to invert the Hessian.", MetaforWarning)
                     vvc = np.nan
 
     # ---- fit statistics ---------------------------------------------------
@@ -1733,7 +1743,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
             if x.int_incl:
                 X_new = np.column_stack([np.full(X_new.shape[0], 1.0 if intercept else 0.0), X_new])
         elif int_spec:
-            warnings.warn("Arguments 'intercept' ignored when 'newmods' includes 'p' columns.")
+            warnings.warn("Arguments 'intercept' ignored when 'newmods' includes 'p' columns.", MetaforWarning)
         if X_new.shape[1] != x.p:
             raise ValueError("Dimensions of 'newmods' (%d) do not the match dimensions of the model (%d)." % (X_new.shape[1], x.p))
 
@@ -1850,10 +1860,10 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     if gen:
         for key_ in ("pi_lb", "pi_ub", "cr_lb", "cr_ub"):
             del out[key_]
-    if x.withG and x.tau2s > 1 and not gen:
-        out["tau2_level"] = tau2_levels
+    if x.withG and x.tau2s > 1 and not gen:   # R: rep(NA, k.new) when the levels are not specified
+        out["tau2_level"] = [np.nan] * k_new if tau2_levels is None else tau2_levels
     if x.withH and x.gamma2s > 1 and not gen:
-        out["gamma2_level"] = gamma2_levels
+        out["gamma2_level"] = [np.nan] * k_new if gamma2_levels is None else gamma2_levels
     if addx:
         out["X"] = X_new
     out["slab"] = slab

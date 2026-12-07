@@ -12,6 +12,7 @@ distribution); see :func:`dfnchypergeo` and PROVENANCE-plots-radial-labbe.md for
 
 import math
 import warnings
+from ._warn import MetaforWarning
 
 import numpy as np
 from scipy import stats
@@ -162,7 +163,7 @@ def llplot(measure=None, yi=None, vi=None, sei=None, ai=None, bi=None, ci=None, 
         ids = ids[not_na]
         lty, lwd, col = (None if v is None else v[not_na] for v in (lty, lwd, col))
         warnings.warn("%d %s with NAs omitted from plotting." % (has_na.sum(), "studies" if has_na.sum() > 1
-                                                                 else "study"))
+                                                                 else "study"), MetaforWarning)
     if k < 1:
         raise ValueError("Processing terminated since k = 0.")
 
