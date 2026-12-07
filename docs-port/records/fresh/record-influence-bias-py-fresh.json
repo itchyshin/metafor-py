@@ -203,14 +203,12 @@
    },
    "hettest": {
     "r_cases": 52,
-    "passed": 51,
-    "failed": 1,
+    "passed": 52,
+    "failed": 0,
     "r_errors": 5,
     "r_errors_same_text": 5,
     "max_rel_gap_in_passing_cases": 3.352132482983488e-11,
-    "failing_ids": [
-     "ht-k2"
-    ]
+    "failing_ids": []
    },
    "vif": {
     "r_cases": 56,
@@ -373,8 +371,8 @@
   },
   "bias": {
    "r_cases": 603,
-   "passed": 591,
-   "failed": 12,
+   "passed": 592,
+   "failed": 11,
    "r_errors": 51,
    "r_errors_same_text": 51
   },
@@ -387,8 +385,8 @@
   },
   "all": {
    "r_cases": 1096,
-   "passed": 1047,
-   "failed": 49,
+   "passed": 1048,
+   "failed": 48,
    "r_errors": 113,
    "r_errors_same_text": 109
   }
@@ -408,7 +406,7 @@
   },
   "bias": {
    "cases": 603,
-   "passes": 591,
+   "passes": 592,
    "tol": "1e-10",
    "gaps": true,
    "unrec": false

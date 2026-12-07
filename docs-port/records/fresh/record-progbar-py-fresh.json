@@ -1,0 +1,293 @@
+{
+ "lane": "py-progbar (R's progbar / parallel / ncpus / cl arguments of cumul, leave1out, rstudent, rstandard (rma.mv), dfbetas, cooks.distance)",
+ "port": "python",
+ "date": "2026-12-06",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), run 2026-12-06 03:12",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src)",
+ "tolerance": {
+  "A": {
+   "atol": 1e-12,
+   "rtol": 1e-10
+  }
+ },
+ "tolerance_kind_rule": "A for every case (all 7 fits closed form: rma.uni DL / FE, rma.mh, rma.peto, rma.mv with a fixed or no variance component), typed in spec.json before the first run",
+ "same_as_default_rule": "every compared element of the port's call with the extra arguments is bit-for-bit equal to the port's call without them",
+ "compared": "numeric elements of the result (estimate, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 / resid, se, z / dfbetas columns / cooks.distance vector); names, digits, printed text and warnings are not compared",
+ "not_measured": [
+  "progbar=True (display only; the port draws a bar only in influence and cooks_distance of rma.uni)",
+  "real parallel processing (the port runs serially)",
+  "argument errors and R's 'Extra argument' warning (tests/port/test_w5r9n_progbar.py, 20 tests)"
+ ],
+ "groups": {
+  "rma.uni": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 7,
+   "r_identical_to_default": 7,
+   "max_rel_gap_of_passing": 1.4422677384171928e-13
+  },
+  "rma.mh": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 3,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 3,
+   "r_identical_to_default": 3,
+   "max_rel_gap_of_passing": 2.792481916191226e-14
+  },
+  "rma.peto": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 3,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 3,
+   "r_identical_to_default": 3,
+   "max_rel_gap_of_passing": 2.890569029143544e-14
+  },
+  "rma.mv": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 7,
+   "r_identical_to_default": 7,
+   "max_rel_gap_of_passing": 1.764438800587694e-13
+  }
+ },
+ "total": {
+  "cases": 20,
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "r_errors": 0,
+  "r_errors_same_text": 0,
+  "kindA": 20,
+  "kindB": 0,
+  "kindS": 0,
+  "same_as_port_default": 20,
+  "r_identical_to_default": 20,
+  "max_rel_gap_of_passing": 1.764438800587694e-13
+ },
+ "fits_agree_with_R": "7 of 7",
+ "failure_classes": {},
+ "failures": [],
+ "by_function": {
+  "cumul": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 4,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 4,
+   "r_identical_to_default": 4,
+   "max_rel_gap_of_passing": 2.890569029143544e-14,
+   "port_name": "cumul",
+   "case_ids": [
+    "cumul/U_dl-progbar",
+    "cumul/U_dl-order-progbar",
+    "cumul/MH-progbar",
+    "cumul/PE-progbar"
+   ],
+   "r_calls": [
+    "cumul(U_dl, progbar = FALSE)",
+    "cumul(U_dl, order, progbar = FALSE)",
+    "cumul(MH, progbar = FALSE)",
+    "cumul(PE, progbar = FALSE)"
+   ]
+  },
+  "leave1out": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 4,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 4,
+   "r_identical_to_default": 4,
+   "max_rel_gap_of_passing": 2.6228114691231436e-14,
+   "port_name": "leave1out",
+   "case_ids": [
+    "leave1out/U_dl-progbar",
+    "leave1out/U_fe-progbar",
+    "leave1out/MH-progbar",
+    "leave1out/PE-progbar"
+   ],
+   "r_calls": [
+    "leave1out(U_dl, progbar = FALSE)",
+    "leave1out(U_fe, progbar = FALSE)",
+    "leave1out(MH, progbar = FALSE)",
+    "leave1out(PE, progbar = FALSE)"
+   ]
+  },
+  "rstudent": {
+   "cases": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 5,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 5,
+   "r_identical_to_default": 5,
+   "max_rel_gap_of_passing": 3.877541300395867e-15,
+   "port_name": "rstudent",
+   "case_ids": [
+    "rstudent/U_dl-progbar",
+    "rstudent/MH-progbar",
+    "rstudent/PE-progbar",
+    "rstudent/MV_fix-progbar",
+    "rstudent/MV_fix-parallel-no-ncpus1-cl"
+   ],
+   "r_calls": [
+    "rstudent(U_dl, progbar = FALSE)",
+    "rstudent(MH, progbar = FALSE)",
+    "rstudent(PE, progbar = FALSE)",
+    "rstudent(MV_fix, progbar = FALSE)",
+    "rstudent(MV_fix, parallel = \"no\", ncpus = 1L, cl = NULL)"
+   ]
+  },
+  "dfbetas": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 3,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 3,
+   "r_identical_to_default": 3,
+   "max_rel_gap_of_passing": 1.764438800587694e-13,
+   "port_name": "dfbetas",
+   "case_ids": [
+    "dfbetas/U_dl_m-progbar",
+    "dfbetas/MV_gls-progbar",
+    "dfbetas/MV_gls-cluster-progbar-parallel"
+   ],
+   "r_calls": [
+    "dfbetas(U_dl_m, progbar = FALSE)",
+    "dfbetas(MV_gls, progbar = FALSE)",
+    "dfbetas(MV_gls, cluster, progbar = FALSE, parallel = \"no\", ncpus = 1L)"
+   ]
+  },
+  "cooks.distance": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 3,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 3,
+   "r_identical_to_default": 3,
+   "max_rel_gap_of_passing": 1.6603954395843655e-13,
+   "port_name": "cooks_distance",
+   "case_ids": [
+    "cooks.distance/U_dl_m-progbar",
+    "cooks.distance/MV_gls-progbar",
+    "cooks.distance/MV_fix-snow-ncpus1-noreest"
+   ],
+   "r_calls": [
+    "cooks.distance(U_dl_m, progbar = FALSE)",
+    "cooks.distance(MV_gls, progbar = FALSE)",
+    "cooks.distance(MV_fix, reestimate, parallel = \"snow\", ncpus = 1L)"
+   ]
+  },
+  "rstandard": {
+   "cases": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 1,
+   "kindB": 0,
+   "kindS": 0,
+   "same_as_port_default": 1,
+   "r_identical_to_default": 1,
+   "max_rel_gap_of_passing": 6.836227519204559e-15,
+   "port_name": "rstandard",
+   "case_ids": [
+    "rstandard/MV_fix-progbar"
+   ],
+   "r_calls": [
+    "rstandard(MV_fix, progbar = FALSE)"
+   ]
+  }
+ },
+ "by_name": {
+  "cumul": {
+   "record_id": "cumul_progbar_py_fresh",
+   "r_function": "cumul",
+   "cases": 4,
+   "passed": 4
+  },
+  "leave1out": {
+   "record_id": "leave1out_progbar_py_fresh",
+   "r_function": "leave1out",
+   "cases": 4,
+   "passed": 4
+  },
+  "rstudent": {
+   "record_id": "rstudent_progbar_py_fresh",
+   "r_function": "rstudent",
+   "cases": 5,
+   "passed": 5
+  },
+  "dfbetas": {
+   "record_id": "dfbetas_progbar_py_fresh",
+   "r_function": "dfbetas",
+   "cases": 3,
+   "passed": 3
+  },
+  "cooks_distance": {
+   "record_id": "cooks_distance_progbar_py_fresh",
+   "r_function": "cooks.distance",
+   "cases": 3,
+   "passed": 3
+  },
+  "rstandard": {
+   "record_id": "rstandard_progbar_py_fresh",
+   "r_function": "rstandard",
+   "cases": 1,
+   "passed": 1
+  }
+ },
+ "r_faults_found": 0,
+ "harness_faults_found": 0,
+ "harness_fault_note": "none after the first compare. Before any run on the lane data, a smoke run of the harness on different data showed that run_r.R wrote no numbers for dfbetas of an rma.uni fit (a list.rma, not a data frame); the serialiser was corrected before the oracle was made."
+}

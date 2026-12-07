@@ -1,0 +1,2324 @@
+{
+ "lane": "py-predict-confint-allclasses (predict, confint, anova, coef, vcov, fitstats, logLik, AIC, BIC, summary on every model class and on edge inputs)",
+ "port": "python",
+ "date": "2026-12-05",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), run 2026-12-05 10:50",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src)",
+ "tolerance": {
+  "A": {
+   "atol": 1e-12,
+   "rtol": 1e-10
+  },
+  "B": {
+   "atol": 1e-08,
+   "rtol": 1e-06
+  }
+ },
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80)",
+ "classes": [
+  "uni (rma.uni)",
+  "ls (rma.ls)",
+  "mh (rma.mh)",
+  "peto (rma.peto)",
+  "glmm (rma.glmm: UM.FS, UM.RS, CM.EL)",
+  "mv (rma.mv)"
+ ],
+ "classes_not_supported_by_port": [],
+ "total": {
+  "cases": 1781,
+  "passed": 1690,
+  "failed": 91,
+  "failed_port_bug": 61,
+  "failed_r_noise": 30,
+  "r_errors": 177,
+  "r_errors_same_text": 150,
+  "kindA": 955,
+  "kindB": 826,
+  "with_text": 1141
+ },
+ "by_class": {
+  "uni": {
+   "cases": 819,
+   "passed": 784,
+   "failed": 35,
+   "failed_port_bug": 33,
+   "failed_r_noise": 2,
+   "r_errors": 91,
+   "r_errors_same_text": 64,
+   "kindA": 639,
+   "kindB": 180,
+   "with_text": 555
+  },
+  "ls": {
+   "cases": 158,
+   "passed": 137,
+   "failed": 21,
+   "failed_port_bug": 3,
+   "failed_r_noise": 18,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 158,
+   "with_text": 101
+  },
+  "mh": {
+   "cases": 218,
+   "passed": 217,
+   "failed": 1,
+   "failed_port_bug": 0,
+   "failed_r_noise": 1,
+   "r_errors": 33,
+   "r_errors_same_text": 33,
+   "kindA": 218,
+   "kindB": 0,
+   "with_text": 124
+  },
+  "peto": {
+   "cases": 98,
+   "passed": 97,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 14,
+   "r_errors_same_text": 14,
+   "kindA": 98,
+   "kindB": 0,
+   "with_text": 56
+  },
+  "glmm": {
+   "cases": 95,
+   "passed": 75,
+   "failed": 20,
+   "failed_port_bug": 20,
+   "failed_r_noise": 0,
+   "r_errors": 17,
+   "r_errors_same_text": 17,
+   "kindA": 0,
+   "kindB": 95,
+   "with_text": 55
+  },
+  "mv": {
+   "cases": 393,
+   "passed": 380,
+   "failed": 13,
+   "failed_port_bug": 4,
+   "failed_r_noise": 9,
+   "r_errors": 20,
+   "r_errors_same_text": 20,
+   "kindA": 0,
+   "kindB": 393,
+   "with_text": 250
+  }
+ },
+ "by_class_function": {
+  "uni/coef": {
+   "cases": 39,
+   "passed": 39,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 39,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "uni/vcov": {
+   "cases": 44,
+   "passed": 44,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 44,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "uni/logLik": {
+   "cases": 51,
+   "passed": 51,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 51,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "uni/AIC": {
+   "cases": 58,
+   "passed": 58,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 56,
+   "kindB": 2,
+   "with_text": 0
+  },
+  "uni/BIC": {
+   "cases": 46,
+   "passed": 46,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 44,
+   "kindB": 2,
+   "with_text": 0
+  },
+  "uni/fitstats": {
+   "cases": 58,
+   "passed": 56,
+   "failed": 2,
+   "failed_port_bug": 2,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 56,
+   "kindB": 2,
+   "with_text": 58
+  },
+  "uni/summary": {
+   "cases": 39,
+   "passed": 39,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 39,
+   "kindB": 0,
+   "with_text": 39
+  },
+  "uni/predict": {
+   "cases": 230,
+   "passed": 225,
+   "failed": 5,
+   "failed_port_bug": 3,
+   "failed_r_noise": 2,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 230,
+   "kindB": 0,
+   "with_text": 206
+  },
+  "uni/confint": {
+   "cases": 170,
+   "passed": 144,
+   "failed": 26,
+   "failed_port_bug": 26,
+   "failed_r_noise": 0,
+   "r_errors": 66,
+   "r_errors_same_text": 40,
+   "kindA": 0,
+   "kindB": 170,
+   "with_text": 168
+  },
+  "uni/anova": {
+   "cases": 84,
+   "passed": 82,
+   "failed": 2,
+   "failed_port_bug": 2,
+   "failed_r_noise": 0,
+   "r_errors": 12,
+   "r_errors_same_text": 11,
+   "kindA": 80,
+   "kindB": 4,
+   "with_text": 84
+  },
+  "ls/coef": {
+   "cases": 9,
+   "passed": 8,
+   "failed": 1,
+   "failed_port_bug": 0,
+   "failed_r_noise": 1,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 9,
+   "with_text": 0
+  },
+  "ls/vcov": {
+   "cases": 10,
+   "passed": 7,
+   "failed": 3,
+   "failed_port_bug": 0,
+   "failed_r_noise": 3,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 10,
+   "with_text": 0
+  },
+  "ls/logLik": {
+   "cases": 11,
+   "passed": 11,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 11,
+   "with_text": 0
+  },
+  "ls/AIC": {
+   "cases": 12,
+   "passed": 12,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 12,
+   "with_text": 0
+  },
+  "ls/BIC": {
+   "cases": 8,
+   "passed": 8,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 8,
+   "with_text": 0
+  },
+  "ls/fitstats": {
+   "cases": 12,
+   "passed": 12,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 12,
+   "with_text": 12
+  },
+  "ls/summary": {
+   "cases": 7,
+   "passed": 4,
+   "failed": 3,
+   "failed_port_bug": 0,
+   "failed_r_noise": 3,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 7,
+   "with_text": 7
+  },
+  "ls/predict": {
+   "cases": 49,
+   "passed": 47,
+   "failed": 2,
+   "failed_port_bug": 0,
+   "failed_r_noise": 2,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 49,
+   "with_text": 42
+  },
+  "ls/confint": {
+   "cases": 22,
+   "passed": 13,
+   "failed": 9,
+   "failed_port_bug": 2,
+   "failed_r_noise": 7,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 22,
+   "with_text": 22
+  },
+  "ls/anova": {
+   "cases": 18,
+   "passed": 15,
+   "failed": 3,
+   "failed_port_bug": 1,
+   "failed_r_noise": 2,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 18,
+   "with_text": 18
+  },
+  "mh/coef": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 15,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "mh/vcov": {
+   "cases": 17,
+   "passed": 17,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 17,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "mh/logLik": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 15,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "mh/AIC": {
+   "cases": 16,
+   "passed": 16,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 16,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "mh/BIC": {
+   "cases": 16,
+   "passed": 16,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 16,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "mh/fitstats": {
+   "cases": 16,
+   "passed": 15,
+   "failed": 1,
+   "failed_port_bug": 0,
+   "failed_r_noise": 1,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 16,
+   "kindB": 0,
+   "with_text": 16
+  },
+  "mh/summary": {
+   "cases": 15,
+   "passed": 15,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 15,
+   "kindB": 0,
+   "with_text": 15
+  },
+  "mh/predict": {
+   "cases": 61,
+   "passed": 61,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 15,
+   "r_errors_same_text": 15,
+   "kindA": 61,
+   "kindB": 0,
+   "with_text": 46
+  },
+  "mh/confint": {
+   "cases": 30,
+   "passed": 30,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 30,
+   "kindB": 0,
+   "with_text": 30
+  },
+  "mh/anova": {
+   "cases": 17,
+   "passed": 17,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 17,
+   "r_errors_same_text": 17,
+   "kindA": 17,
+   "kindB": 0,
+   "with_text": 17
+  },
+  "peto/coef": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "peto/vcov": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "peto/logLik": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "peto/AIC": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "peto/BIC": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 0
+  },
+  "peto/fitstats": {
+   "cases": 7,
+   "passed": 6,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 7
+  },
+  "peto/summary": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 7
+  },
+  "peto/predict": {
+   "cases": 28,
+   "passed": 28,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindA": 28,
+   "kindB": 0,
+   "with_text": 21
+  },
+  "peto/confint": {
+   "cases": 14,
+   "passed": 14,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 14,
+   "kindB": 0,
+   "with_text": 14
+  },
+  "peto/anova": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindA": 7,
+   "kindB": 0,
+   "with_text": 7
+  },
+  "glmm/coef": {
+   "cases": 7,
+   "passed": 6,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 7,
+   "with_text": 0
+  },
+  "glmm/vcov": {
+   "cases": 9,
+   "passed": 7,
+   "failed": 2,
+   "failed_port_bug": 2,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 9,
+   "with_text": 0
+  },
+  "glmm/logLik": {
+   "cases": 7,
+   "passed": 6,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 7,
+   "with_text": 0
+  },
+  "glmm/AIC": {
+   "cases": 8,
+   "passed": 7,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 8,
+   "with_text": 0
+  },
+  "glmm/BIC": {
+   "cases": 8,
+   "passed": 8,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 8,
+   "with_text": 0
+  },
+  "glmm/fitstats": {
+   "cases": 8,
+   "passed": 7,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 8,
+   "with_text": 8
+  },
+  "glmm/summary": {
+   "cases": 7,
+   "passed": 3,
+   "failed": 4,
+   "failed_port_bug": 4,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 7,
+   "with_text": 7
+  },
+  "glmm/predict": {
+   "cases": 25,
+   "passed": 15,
+   "failed": 10,
+   "failed_port_bug": 10,
+   "failed_r_noise": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 25,
+   "with_text": 24
+  },
+  "glmm/confint": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindA": 0,
+   "kindB": 7,
+   "with_text": 7
+  },
+  "glmm/anova": {
+   "cases": 9,
+   "passed": 9,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 9,
+   "r_errors_same_text": 9,
+   "kindA": 0,
+   "kindB": 9,
+   "with_text": 9
+  },
+  "mv/coef": {
+   "cases": 21,
+   "passed": 21,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 21,
+   "with_text": 0
+  },
+  "mv/vcov": {
+   "cases": 25,
+   "passed": 25,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 25,
+   "with_text": 0
+  },
+  "mv/logLik": {
+   "cases": 29,
+   "passed": 29,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 29,
+   "with_text": 0
+  },
+  "mv/AIC": {
+   "cases": 32,
+   "passed": 32,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 32,
+   "with_text": 0
+  },
+  "mv/BIC": {
+   "cases": 24,
+   "passed": 24,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 24,
+   "with_text": 0
+  },
+  "mv/fitstats": {
+   "cases": 32,
+   "passed": 32,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 32,
+   "with_text": 32
+  },
+  "mv/summary": {
+   "cases": 21,
+   "passed": 20,
+   "failed": 1,
+   "failed_port_bug": 0,
+   "failed_r_noise": 1,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 21,
+   "with_text": 21
+  },
+  "mv/predict": {
+   "cases": 105,
+   "passed": 97,
+   "failed": 8,
+   "failed_port_bug": 3,
+   "failed_r_noise": 5,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 0,
+   "kindB": 105,
+   "with_text": 93
+  },
+  "mv/anova": {
+   "cases": 41,
+   "passed": 41,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 6,
+   "kindA": 0,
+   "kindB": 41,
+   "with_text": 41
+  },
+  "mv/confint": {
+   "cases": 63,
+   "passed": 59,
+   "failed": 4,
+   "failed_port_bug": 1,
+   "failed_r_noise": 3,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 0,
+   "kindB": 63,
+   "with_text": 63
+  }
+ },
+ "failures": [
+  {
+   "id": "u_reml/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_ml/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_eb/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_pm/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_m1/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_m2/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_m1ml/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_kh/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_khm/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_tt/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_fac/predict/newmods_addx",
+   "group": "uni",
+   "fn": "predict",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P3",
+   "reason": [
+    "txt: 2 of 5 lines differ (R 5 lines, Python 5); first at line 2: R '    pred     se   ci.lb  ci.ub   pi.lb  pi.ub X.intrcpt X.factor.g.b' | Python '    pred     se   ci.lb  ci.ub   pi.lb  pi.ub X.intrcpt X.factor(g)b'"
+   ]
+  },
+  {
+   "id": "u_fac/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_noint/predict/newmods_addx",
+   "group": "uni",
+   "fn": "predict",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P3",
+   "reason": [
+    "txt: 4 of 5 lines differ (R 5 lines, Python 5); first at line 2: R '    pred     se  ci.lb  ci.ub   pi.lb  pi.ub x1m' | Python '    pred     se  ci.lb  ci.ub   pi.lb  pi.ub X.x1m'"
+   ]
+  },
+  {
+   "id": "u_noint/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_l90/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_m2ml/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_na/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_na0/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_k1/fitstats",
+   "group": "uni",
+   "fn": "fitstats",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P4",
+   "reason": [
+    "txt: 6 of 6 lines differ (R 6 lines, Python 6); first at line 1: R '                 REML' | Python '         REML'"
+   ]
+  },
+  {
+   "id": "u_k1/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P2",
+   "reason": [
+    "error text differs. R: Stopped because k = 1. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_k2/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_k2m/predict/newmods",
+   "group": "uni",
+   "fn": "predict",
+   "kind": "A",
+   "cls": "R-noise",
+   "cause": "P6",
+   "reason": [
+    "txt: 2 of 5 lines differ (R 5 lines, Python 5); first at line 4: R '2  0.3562 0.2813 -0.1951  0.9076' | Python '2  0.3563 0.2813 -0.1951  0.9076'"
+   ]
+  },
+  {
+   "id": "u_k2m/predict/newmods_addx",
+   "group": "uni",
+   "fn": "predict",
+   "kind": "A",
+   "cls": "R-noise",
+   "cause": "P6",
+   "reason": [
+    "txt: 2 of 5 lines differ (R 5 lines, Python 5); first at line 4: R '2  0.3562 0.2813 -0.1951  0.9076         1   1.5' | Python '2  0.3563 0.2813 -0.1951  0.9076         1   1.5'"
+   ]
+  },
+  {
+   "id": "u_zv/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_zvfe/fitstats",
+   "group": "uni",
+   "fn": "fitstats",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P4",
+   "reason": [
+    "txt: 6 of 6 lines differ (R 6 lines, Python 6); first at line 1: R '                    ML' | Python '                 ML'"
+   ]
+  },
+  {
+   "id": "u_zvm/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_v0/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_vall0/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_ties/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_tiesm/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "u_tiesml/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "l_1/vcov",
+   "group": "ls",
+   "fn": "vcov",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "vcov$alpha[0]: R 2952462563.16839 vs Python None"
+   ]
+  },
+  {
+   "id": "l_1/summary",
+   "group": "ls",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "se.alpha[0]: R 54336.5674584657 vs Python None"
+   ]
+  },
+  {
+   "id": "l_1/confint",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "txt: 1 of 6 lines differ (R 6 lines, Python 6); first at line 3: R 'alpha.1 -24.9282 <-274.2099 -1.7643' | Python 'alpha.1 -24.9282 <-274.2098 -1.7643'"
+   ]
+  },
+  {
+   "id": "l_1/confint/level90",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "txt: 1 of 6 lines differ (R 6 lines, Python 6); first at line 3: R 'alpha.1 -24.9282 <-274.2099 -2.3165' | Python 'alpha.1 -24.9282 <-274.2098 -2.3165'"
+   ]
+  },
+  {
+   "id": "l_3/vcov",
+   "group": "ls",
+   "fn": "vcov",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "vcov$alpha[0]: R 2137153569.48389 vs Python None"
+   ]
+  },
+  {
+   "id": "l_3/summary",
+   "group": "ls",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "se.alpha[0]: R 46229.3583070747 vs Python None"
+   ]
+  },
+  {
+   "id": "l_3/confint",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P7",
+   "reason": [
+    "txt: 1 of 6 lines differ (R 6 lines, Python 6); first at line 3: R 'alpha.1 -24.9041 <-273.9452 -2.1552' | Python 'alpha.1 -24.9041 <-273.9451 -2.1552'"
+   ]
+  },
+  {
+   "id": "l_3/confint/level90",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P7",
+   "reason": [
+    "txt: 1 of 6 lines differ (R 6 lines, Python 6); first at line 3: R 'alpha.1 -24.9041 <-273.9452 -2.6930' | Python 'alpha.1 -24.9041 <-273.9451 -2.6930'"
+   ]
+  },
+  {
+   "id": "l_ties/confint",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P14",
+   "reason": [
+    "ci1.random[1]: R -16.1228557448206 vs Python None"
+   ]
+  },
+  {
+   "id": "l_ties/confint/level90",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P14",
+   "reason": [
+    "ci1.random[1]: R -16.6618141808627 vs Python None"
+   ]
+  },
+  {
+   "id": "l_t/coef",
+   "group": "ls",
+   "fn": "coef",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "coef$alpha[1]: R -0.199147559573505 vs Python -0.19914730644000617 (abs 2.53e-07)"
+   ]
+  },
+  {
+   "id": "l_t/summary",
+   "group": "ls",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "alpha[1]: R -0.199147559573505 vs Python -0.19914730644000617 (abs 2.53e-07)"
+   ]
+  },
+  {
+   "id": "l_t/confint",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "ci2.random[1]: R -2.19062315530856 vs Python -2.190620370840068 (abs 2.78e-06)"
+   ]
+  },
+  {
+   "id": "l_t/confint/level90",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "ci2.random[1]: R -2.19062315530856 vs Python -2.190620370840068 (abs 2.78e-06)"
+   ]
+  },
+  {
+   "id": "h_or1/fitstats",
+   "group": "mh",
+   "fn": "fitstats",
+   "kind": "A",
+   "cls": "R-noise",
+   "cause": "P4",
+   "reason": [
+    "txt: 6 of 6 lines differ (R 6 lines, Python 6); first at line 1: R '                    ML' | Python '                 ML'"
+   ]
+  },
+  {
+   "id": "p_k1/fitstats",
+   "group": "peto",
+   "fn": "fitstats",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P4",
+   "reason": [
+    "txt: 6 of 6 lines differ (R 6 lines, Python 6); first at line 1: R '                    ML' | Python '                 ML'"
+   ]
+  },
+  {
+   "id": "g_umfs/summary",
+   "group": "glmm",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R -0.0670730024534757 vs Python -0.06707288078751417 (abs 1.22e-07)"
+   ]
+  },
+  {
+   "id": "g_umfs/predict/plain",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R -0.0670730024534757 vs Python -0.06707288078751417 (abs 1.22e-07)"
+   ]
+  },
+  {
+   "id": "g_umfs/predict/level90",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R -0.00190486535452866 vs Python -0.001904763131783338 (abs 1.02e-07)"
+   ]
+  },
+  {
+   "id": "g_cmel/vcov",
+   "group": "glmm",
+   "fn": "vcov",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "vcov[0]: R 0.043926700933028 vs Python 0.04391600228916174 (abs 1.07e-05)"
+   ]
+  },
+  {
+   "id": "g_cmel/summary",
+   "group": "glmm",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "se[0]: R 0.209586977011998 vs Python 0.20956145229779674 (abs 2.55e-05)"
+   ]
+  },
+  {
+   "id": "g_cmel/predict/plain",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "se[0]: R 0.209586977011998 vs Python 0.20956145229779674 (abs 2.55e-05)"
+   ]
+  },
+  {
+   "id": "g_cmel/predict/transf",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R 0.930446788079049 vs Python 0.9304933371624657 (abs 4.65e-05)"
+   ]
+  },
+  {
+   "id": "g_cmel/predict/level90",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "se[0]: R 0.209586977011998 vs Python 0.20956145229779674 (abs 2.55e-05)"
+   ]
+  },
+  {
+   "id": "g_irr/coef",
+   "group": "glmm",
+   "fn": "coef",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "coef[0]: R 0.311482167825602 vs Python 0.3114832106076696 (abs 1.04e-06)"
+   ]
+  },
+  {
+   "id": "g_irr/vcov",
+   "group": "glmm",
+   "fn": "vcov",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "vcov[0]: R 0.0326678044035155 vs Python 0.032667501052930016 (abs 3.03e-07)"
+   ]
+  },
+  {
+   "id": "g_irr/logLik",
+   "group": "glmm",
+   "fn": "logLik",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "logLik[0]: R -36.0469104084395 vs Python -36.046957118522556 (abs 4.67e-05)"
+   ]
+  },
+  {
+   "id": "g_irr/AIC",
+   "group": "glmm",
+   "fn": "AIC",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "AIC[0]: R 92.093820816879 vs Python 92.09391423704511 (abs 9.34e-05)"
+   ]
+  },
+  {
+   "id": "g_irr/fitstats",
+   "group": "glmm",
+   "fn": "fitstats",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "fitstats[1]: R 8.71299692070049 vs Python 8.713090340866565 (abs 9.34e-05)"
+   ]
+  },
+  {
+   "id": "g_irr/summary",
+   "group": "glmm",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "beta[0]: R 0.311482167825602 vs Python 0.3114832106076696 (abs 1.04e-06)"
+   ]
+  },
+  {
+   "id": "g_irr/predict/plain",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "pred[0]: R 0.311482167825602 vs Python 0.3114832106076696 (abs 1.04e-06)"
+   ]
+  },
+  {
+   "id": "g_irr/predict/transf",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "pred[0]: R 1.36544743730991 vs Python 1.3654488611747564 (abs 1.42e-06)"
+   ]
+  },
+  {
+   "id": "g_irr/predict/level90",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "pred[0]: R 0.311482167825602 vs Python 0.3114832106076696 (abs 1.04e-06)"
+   ]
+  },
+  {
+   "id": "g_umfs_l90/summary",
+   "group": "glmm",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R -0.00190486535452866 vs Python -0.001904763131783338 (abs 1.02e-07)"
+   ]
+  },
+  {
+   "id": "g_umfs_l90/predict/plain",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R -0.00190486535452866 vs Python -0.001904763131783338 (abs 1.02e-07)"
+   ]
+  },
+  {
+   "id": "g_umfs_l90/predict/level90",
+   "group": "glmm",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P8",
+   "reason": [
+    "ci.lb[0]: R -0.00190486535452866 vs Python -0.001904763131783338 (abs 1.02e-07)"
+   ]
+  },
+  {
+   "id": "m_dvi/summary",
+   "group": "mv",
+   "fn": "summary",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "rho[0]: R -0.866578727492966 vs Python -0.8665812813753028 (abs 2.55e-06)"
+   ]
+  },
+  {
+   "id": "m_dvi/predict/plain",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "pi.lb[0]: R -0.0202634361195548 vs Python -0.020263360800856334 (abs 7.53e-08)"
+   ]
+  },
+  {
+   "id": "m_dvi/predict/level90",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "pi.lb[0]: R 0.018998314371448 vs Python 0.018998382589984875 (abs 6.82e-08)"
+   ]
+  },
+  {
+   "id": "m_g/confint/tau2_1",
+   "group": "mv",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P11",
+   "reason": [
+    "ci1.random[4]: R 0.061050011979979 vs Python None"
+   ]
+  },
+  {
+   "id": "m_dvi/confint/rho_1",
+   "group": "mv",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "ci1.random[0]: R -0.866578727492966 vs Python -0.8665812813753028 (abs 2.55e-06)"
+   ]
+  },
+  {
+   "id": "m_g/confint/gamma2_1",
+   "group": "mv",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P11",
+   "reason": [
+    "ci1.random[4]: R None vs Python 0.8576718796946607"
+   ]
+  },
+  {
+   "id": "m_dvi/confint",
+   "group": "mv",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "ci2.random[0]: R -0.866578727492966 vs Python -0.8665812813753028 (abs 2.55e-06)"
+   ]
+  },
+  {
+   "id": "m_dvi/predict/tau2levels",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "pi.lb[0]: R -0.0202634361195548 vs Python -0.020263360800856334 (abs 7.53e-08)"
+   ]
+  },
+  {
+   "id": "m_dvi/predict/tau2levels_vcov",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "pi.lb[0]: R -0.0202634361195548 vs Python -0.020263360800856334 (abs 7.53e-08)"
+   ]
+  },
+  {
+   "id": "m_dvi/predict/newmods_noL",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P9",
+   "reason": [
+    "pi.lb[0]: R -0.0202634361195548 vs Python -0.020263360800856334 (abs 7.53e-08)"
+   ]
+  },
+  {
+   "id": "m_e/predict/newmods_noL",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P10",
+   "reason": [
+    "txt: 4 of 4 lines differ (R 4 lines, Python 1); first at line 1: R '' | Python '<ListRma pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, tau2_level, slab, digits, method, transf, pred_type, pi_dist, pi_se>'"
+   ]
+  },
+  {
+   "id": "m_f/predict/newmods_noL",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P10",
+   "reason": [
+    "txt: 4 of 4 lines differ (R 4 lines, Python 1); first at line 1: R '' | Python '<ListRma pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, tau2_level, slab, digits, method, transf, pred_type, pi_dist, pi_se>'"
+   ]
+  },
+  {
+   "id": "m_diag/predict/newmods_noL",
+   "group": "mv",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P10",
+   "reason": [
+    "txt: 4 of 4 lines differ (R 4 lines, Python 1); first at line 1: R '' | Python '<ListRma pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, tau2_level, slab, digits, method, transf, pred_type, pi_dist, pi_se>'"
+   ]
+  },
+  {
+   "id": "l_1/anova/att2",
+   "group": "ls",
+   "fn": "anova",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "QS[0]: R 9.41411174088661e-09 vs Python None"
+   ]
+  },
+  {
+   "id": "l_1/anova/Z",
+   "group": "ls",
+   "fn": "anova",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "QS[0]: R 9.41411174088661e-09 vs Python None"
+   ]
+  },
+  {
+   "id": "l_3/anova/att2",
+   "group": "ls",
+   "fn": "anova",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P7",
+   "reason": [
+    "QS[0]: R 4.22405526935769e-09 vs Python None"
+   ]
+  },
+  {
+   "id": "u_k2fe+u_k2m/anova/LRT",
+   "group": "uni",
+   "fn": "anova",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P12",
+   "reason": [
+    "R2[0]: R 'NaN' vs Python 0.0"
+   ]
+  },
+  {
+   "id": "u_ml+m_sml/anova/LRT",
+   "group": "uni",
+   "fn": "anova",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P13",
+   "reason": [
+    "error text differs. R: Class of 'object' must be the same as class of 'object2'. | Python: Argument 'object2' must be an object of class \"rma\"."
+   ]
+  },
+  {
+   "id": "l_1/vcov/alpha",
+   "group": "ls",
+   "fn": "vcov",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "vcov[0]: R 2952462563.16839 vs Python None"
+   ]
+  },
+  {
+   "id": "l_1/predict/newscale_only_error",
+   "group": "ls",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "se[0]: R 54336.5674584657 vs Python None"
+   ]
+  },
+  {
+   "id": "l_3/predict/newscale_only_error",
+   "group": "ls",
+   "fn": "predict",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "se[0]: R 102231.442221902 vs Python None"
+   ]
+  },
+  {
+   "id": "u_m1/predict/newmods_digits2",
+   "group": "uni",
+   "fn": "predict",
+   "kind": "A",
+   "cls": "port-bug",
+   "cause": "P5",
+   "reason": [
+    "txt: 3 of 4 lines differ (R 4 lines, Python 4); first at line 2: R '   pred   se ci.lb ci.ub pi.lb pi.ub' | Python '     pred     se   ci.lb   ci.ub   pi.lb   pi.ub'"
+   ]
+  },
+  {
+   "id": "u_dl/confint/type_GENQ",
+   "group": "uni",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "port-bug",
+   "cause": "P1",
+   "reason": [
+    "error text differs. R: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option. | Python: Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this method."
+   ]
+  },
+  {
+   "id": "l_1/confint/transf_error_or_ok",
+   "group": "ls",
+   "fn": "confint",
+   "kind": "B",
+   "cls": "R-noise",
+   "cause": "P7",
+   "reason": [
+    "txt: 1 of 6 lines differ (R 6 lines, Python 6); first at line 3: R 'alpha.1 -24.9282 <-274.2099 -1.7643' | Python 'alpha.1 -24.9282 <-274.2098 -1.7643'"
+   ]
+  }
+ ],
+ "by_function": {
+  "coef": {
+   "cases": 98,
+   "passed": 96,
+   "failed": 2,
+   "failed_port_bug": 1,
+   "failed_r_noise": 1,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 61,
+   "kindB": 37,
+   "with_text": 0,
+   "key": "pc_coef_fresh",
+   "label": "coef (all classes; type for rma.ls)",
+   "export": [
+    "coef"
+   ],
+   "failing_ids": [
+    "l_t/coef",
+    "g_irr/coef"
+   ]
+  },
+  "vcov": {
+   "cases": 112,
+   "passed": 107,
+   "failed": 5,
+   "failed_port_bug": 2,
+   "failed_r_noise": 3,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 68,
+   "kindB": 44,
+   "with_text": 0,
+   "key": "pc_vcov_fresh",
+   "label": "vcov (type fixed / beta / alpha / obs, all classes)",
+   "export": [
+    "vcov"
+   ],
+   "failing_ids": [
+    "l_1/vcov",
+    "l_3/vcov",
+    "g_cmel/vcov",
+    "g_irr/vcov",
+    "l_1/vcov/alpha"
+   ]
+  },
+  "logLik": {
+   "cases": 120,
+   "passed": 119,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 73,
+   "kindB": 47,
+   "with_text": 0,
+   "key": "pc_logLik_fresh",
+   "label": "logLik (all classes, REML = TRUE / FALSE)",
+   "export": [
+    "logLik"
+   ],
+   "failing_ids": [
+    "g_irr/logLik"
+   ]
+  },
+  "AIC": {
+   "cases": 133,
+   "passed": 132,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 79,
+   "kindB": 54,
+   "with_text": 0,
+   "key": "pc_AIC_fresh",
+   "label": "AIC (one and two models, k, correct)",
+   "export": [
+    "AIC"
+   ],
+   "failing_ids": [
+    "g_irr/AIC"
+   ]
+  },
+  "BIC": {
+   "cases": 109,
+   "passed": 109,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 67,
+   "kindB": 42,
+   "with_text": 0,
+   "key": "pc_BIC_fresh",
+   "label": "BIC (one and two models)",
+   "export": [
+    "BIC"
+   ],
+   "failing_ids": []
+  },
+  "fitstats": {
+   "cases": 133,
+   "passed": 128,
+   "failed": 5,
+   "failed_port_bug": 4,
+   "failed_r_noise": 1,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 79,
+   "kindB": 54,
+   "with_text": 133,
+   "key": "pc_fitstats_fresh",
+   "label": "fitstats (one and two models, REML = TRUE / FALSE, printed matrix)",
+   "export": [
+    "fitstats"
+   ],
+   "failing_ids": [
+    "u_k1/fitstats",
+    "u_zvfe/fitstats",
+    "h_or1/fitstats",
+    "p_k1/fitstats",
+    "g_irr/fitstats"
+   ]
+  },
+  "summary": {
+   "cases": 96,
+   "passed": 88,
+   "failed": 8,
+   "failed_port_bug": 4,
+   "failed_r_noise": 4,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 61,
+   "kindB": 35,
+   "with_text": 96,
+   "key": "pc_summary_fresh",
+   "label": "summary (printed text and the numbers of the summary object, all classes)",
+   "export": [
+    "summary"
+   ],
+   "failing_ids": [
+    "l_1/summary",
+    "l_3/summary",
+    "l_t/summary",
+    "g_umfs/summary",
+    "g_cmel/summary",
+    "g_irr/summary",
+    "g_umfs_l90/summary",
+    "m_dvi/summary"
+   ]
+  },
+  "predict": {
+   "cases": 498,
+   "passed": 473,
+   "failed": 25,
+   "failed_port_bug": 16,
+   "failed_r_noise": 9,
+   "r_errors": 31,
+   "r_errors_same_text": 31,
+   "kindA": 319,
+   "kindB": 179,
+   "with_text": 432,
+   "key": "pc_predict_fresh",
+   "label": "predict (newmods, transf, level, vcov = TRUE, targs, addx, adjust, intercept, digits, tau2.levels, newscale/addz for rma.ls) on all model classes and edge inputs",
+   "export": [
+    "predict"
+   ],
+   "failing_ids": [
+    "u_fac/predict/newmods_addx",
+    "u_noint/predict/newmods_addx",
+    "u_k2m/predict/newmods",
+    "u_k2m/predict/newmods_addx",
+    "g_umfs/predict/plain",
+    "g_umfs/predict/level90",
+    "g_cmel/predict/plain",
+    "g_cmel/predict/transf",
+    "g_cmel/predict/level90",
+    "g_irr/predict/plain",
+    "g_irr/predict/transf",
+    "g_irr/predict/level90",
+    "g_umfs_l90/predict/plain",
+    "g_umfs_l90/predict/level90",
+    "m_dvi/predict/plain",
+    "m_dvi/predict/level90",
+    "m_dvi/predict/tau2levels",
+    "m_dvi/predict/tau2levels_vcov",
+    "m_dvi/predict/newmods_noL",
+    "m_e/predict/newmods_noL",
+    "m_f/predict/newmods_noL",
+    "m_diag/predict/newmods_noL",
+    "l_1/predict/newscale_only_error",
+    "l_3/predict/newscale_only_error",
+    "u_m1/predict/newmods_digits2"
+   ]
+  },
+  "confint": {
+   "cases": 306,
+   "passed": 267,
+   "failed": 39,
+   "failed_port_bug": 29,
+   "failed_r_noise": 10,
+   "r_errors": 76,
+   "r_errors_same_text": 50,
+   "kindA": 44,
+   "kindB": 262,
+   "with_text": 304,
+   "key": "pc_confint_fresh",
+   "label": "confint (tau^2 / tau / I^2 / H^2 with the uniroot and GENQ types, fixed = TRUE, transf, level; rma.mv sigma2 / tau2 / rho / gamma2 / phi levels; rma.ls alpha; rma.mh and rma.peto; rma.glmm error)",
+   "export": [
+    "confint"
+   ],
+   "failing_ids": [
+    "u_reml/confint/type_GENQ",
+    "u_ml/confint/type_GENQ",
+    "u_eb/confint/type_GENQ",
+    "u_pm/confint/type_GENQ",
+    "u_m1/confint/type_GENQ",
+    "u_m2/confint/type_GENQ",
+    "u_m1ml/confint/type_GENQ",
+    "u_kh/confint/type_GENQ",
+    "u_khm/confint/type_GENQ",
+    "u_tt/confint/type_GENQ",
+    "u_fac/confint/type_GENQ",
+    "u_noint/confint/type_GENQ",
+    "u_l90/confint/type_GENQ",
+    "u_m2ml/confint/type_GENQ",
+    "u_na/confint/type_GENQ",
+    "u_na0/confint/type_GENQ",
+    "u_k1/confint/type_GENQ",
+    "u_k2/confint/type_GENQ",
+    "u_zv/confint/type_GENQ",
+    "u_zvm/confint/type_GENQ",
+    "u_v0/confint/type_GENQ",
+    "u_vall0/confint/type_GENQ",
+    "u_ties/confint/type_GENQ",
+    "u_tiesm/confint/type_GENQ",
+    "u_tiesml/confint/type_GENQ",
+    "l_1/confint",
+    "l_1/confint/level90",
+    "l_3/confint",
+    "l_3/confint/level90",
+    "l_ties/confint",
+    "l_ties/confint/level90",
+    "l_t/confint",
+    "l_t/confint/level90",
+    "m_g/confint/tau2_1",
+    "m_dvi/confint/rho_1",
+    "m_g/confint/gamma2_1",
+    "m_dvi/confint",
+    "u_dl/confint/type_GENQ",
+    "l_1/confint/transf_error_or_ok"
+   ]
+  },
+  "anova": {
+   "cases": 176,
+   "passed": 171,
+   "failed": 5,
+   "failed_port_bug": 3,
+   "failed_r_noise": 2,
+   "r_errors": 53,
+   "r_errors_same_text": 52,
+   "kindA": 104,
+   "kindB": 72,
+   "with_text": 176,
+   "key": "pc_anova_fresh",
+   "label": "anova (Wald tests btt / X / att / Z / rhs / adjust, likelihood ratio tests between nested fits with and without refit, and the errors R gives)",
+   "export": [
+    "anova"
+   ],
+   "failing_ids": [
+    "l_1/anova/att2",
+    "l_1/anova/Z",
+    "l_3/anova/att2",
+    "u_k2fe+u_k2m/anova/LRT",
+    "u_ml+m_sml/anova/LRT"
+   ]
+  }
+ },
+ "by_name": {
+  "coef": {
+   "record_id": "pc_coef_fresh",
+   "r_function": "coef",
+   "cases": 98,
+   "passed": 96,
+   "failed": 2,
+   "failed_port_bug": 1,
+   "failed_r_noise": 1,
+   "failing_ids": [
+    "l_t/coef",
+    "g_irr/coef"
+   ]
+  },
+  "vcov": {
+   "record_id": "pc_vcov_fresh",
+   "r_function": "vcov",
+   "cases": 112,
+   "passed": 107,
+   "failed": 5,
+   "failed_port_bug": 2,
+   "failed_r_noise": 3,
+   "failing_ids": [
+    "l_1/vcov",
+    "l_3/vcov",
+    "g_cmel/vcov",
+    "g_irr/vcov",
+    "l_1/vcov/alpha"
+   ]
+  },
+  "logLik": {
+   "record_id": "pc_logLik_fresh",
+   "r_function": "logLik",
+   "cases": 120,
+   "passed": 119,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "failing_ids": [
+    "g_irr/logLik"
+   ]
+  },
+  "AIC": {
+   "record_id": "pc_AIC_fresh",
+   "r_function": "AIC",
+   "cases": 133,
+   "passed": 132,
+   "failed": 1,
+   "failed_port_bug": 1,
+   "failed_r_noise": 0,
+   "failing_ids": [
+    "g_irr/AIC"
+   ]
+  },
+  "BIC": {
+   "record_id": "pc_BIC_fresh",
+   "r_function": "BIC",
+   "cases": 109,
+   "passed": 109,
+   "failed": 0,
+   "failed_port_bug": 0,
+   "failed_r_noise": 0,
+   "failing_ids": []
+  },
+  "fitstats": {
+   "record_id": "pc_fitstats_fresh",
+   "r_function": "fitstats",
+   "cases": 133,
+   "passed": 128,
+   "failed": 5,
+   "failed_port_bug": 4,
+   "failed_r_noise": 1,
+   "failing_ids": [
+    "u_k1/fitstats",
+    "u_zvfe/fitstats",
+    "h_or1/fitstats",
+    "p_k1/fitstats",
+    "g_irr/fitstats"
+   ]
+  },
+  "summary": {
+   "record_id": "pc_summary_fresh",
+   "r_function": "summary",
+   "cases": 96,
+   "passed": 88,
+   "failed": 8,
+   "failed_port_bug": 4,
+   "failed_r_noise": 4,
+   "failing_ids": [
+    "l_1/summary",
+    "l_3/summary",
+    "l_t/summary",
+    "g_umfs/summary",
+    "g_cmel/summary",
+    "g_irr/summary",
+    "g_umfs_l90/summary",
+    "m_dvi/summary"
+   ]
+  },
+  "predict": {
+   "record_id": "pc_predict_fresh",
+   "r_function": "predict",
+   "cases": 498,
+   "passed": 473,
+   "failed": 25,
+   "failed_port_bug": 16,
+   "failed_r_noise": 9,
+   "failing_ids": [
+    "u_fac/predict/newmods_addx",
+    "u_noint/predict/newmods_addx",
+    "u_k2m/predict/newmods",
+    "u_k2m/predict/newmods_addx",
+    "g_umfs/predict/plain",
+    "g_umfs/predict/level90",
+    "g_cmel/predict/plain",
+    "g_cmel/predict/transf",
+    "g_cmel/predict/level90",
+    "g_irr/predict/plain",
+    "g_irr/predict/transf",
+    "g_irr/predict/level90",
+    "g_umfs_l90/predict/plain",
+    "g_umfs_l90/predict/level90",
+    "m_dvi/predict/plain",
+    "m_dvi/predict/level90",
+    "m_dvi/predict/tau2levels",
+    "m_dvi/predict/tau2levels_vcov",
+    "m_dvi/predict/newmods_noL",
+    "m_e/predict/newmods_noL",
+    "m_f/predict/newmods_noL",
+    "m_diag/predict/newmods_noL",
+    "l_1/predict/newscale_only_error",
+    "l_3/predict/newscale_only_error",
+    "u_m1/predict/newmods_digits2"
+   ]
+  },
+  "confint": {
+   "record_id": "pc_confint_fresh",
+   "r_function": "confint",
+   "cases": 306,
+   "passed": 267,
+   "failed": 39,
+   "failed_port_bug": 29,
+   "failed_r_noise": 10,
+   "failing_ids": [
+    "u_reml/confint/type_GENQ",
+    "u_ml/confint/type_GENQ",
+    "u_eb/confint/type_GENQ",
+    "u_pm/confint/type_GENQ",
+    "u_m1/confint/type_GENQ",
+    "u_m2/confint/type_GENQ",
+    "u_m1ml/confint/type_GENQ",
+    "u_kh/confint/type_GENQ",
+    "u_khm/confint/type_GENQ",
+    "u_tt/confint/type_GENQ",
+    "u_fac/confint/type_GENQ",
+    "u_noint/confint/type_GENQ",
+    "u_l90/confint/type_GENQ",
+    "u_m2ml/confint/type_GENQ",
+    "u_na/confint/type_GENQ",
+    "u_na0/confint/type_GENQ",
+    "u_k1/confint/type_GENQ",
+    "u_k2/confint/type_GENQ",
+    "u_zv/confint/type_GENQ",
+    "u_zvm/confint/type_GENQ",
+    "u_v0/confint/type_GENQ",
+    "u_vall0/confint/type_GENQ",
+    "u_ties/confint/type_GENQ",
+    "u_tiesm/confint/type_GENQ",
+    "u_tiesml/confint/type_GENQ",
+    "l_1/confint",
+    "l_1/confint/level90",
+    "l_3/confint",
+    "l_3/confint/level90",
+    "l_ties/confint",
+    "l_ties/confint/level90",
+    "l_t/confint",
+    "l_t/confint/level90",
+    "m_g/confint/tau2_1",
+    "m_dvi/confint/rho_1",
+    "m_g/confint/gamma2_1",
+    "m_dvi/confint",
+    "u_dl/confint/type_GENQ",
+    "l_1/confint/transf_error_or_ok"
+   ]
+  },
+  "anova": {
+   "record_id": "pc_anova_fresh",
+   "r_function": "anova",
+   "cases": 176,
+   "passed": 171,
+   "failed": 5,
+   "failed_port_bug": 3,
+   "failed_r_noise": 2,
+   "failing_ids": [
+    "l_1/anova/att2",
+    "l_1/anova/Z",
+    "l_3/anova/att2",
+    "u_k2fe+u_k2m/anova/LRT",
+    "u_ml+m_sml/anova/LRT"
+   ]
+  }
+ },
+ "by_name_rule": "a case belongs to the generic function it calls; every case counts as one; a case passes only if all its numbers (kind A or B) and its printed text (kind S) agree, or both sides stop with the same message",
+ "failure_classes": "port-bug / R-noise (mechanical jitter test, classify.py); no R fault and no harness fault remains (three harness faults repaired, see REPORT.md)"
+}

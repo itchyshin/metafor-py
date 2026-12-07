@@ -51,6 +51,7 @@
     "lme4 stops at its own tolerance (UM.FS, UM.RS, PLO, IRR)": "port optimises to convergence; typical 1e-4..2.4e-4; worst ctrl.glmerCtrl-maxfun.UM.FS pval 0.73",
     "UM.RS standard errors": "exact Hessian vs lme4 finite differences; se 0.4% to 10% (IRR.hart.cor.UM.RS)",
     "CM.EL": "port numeric Hessian; QE.Wld 0.39 typical, up to 1.6e14 where R's own value is an optimiser artefact (inference, unverified)",
+    "CM.EL note added 2026-12-04": "The line above is the 28 November text, kept as recorded. Checked since (planning/w5/verify/cmel_hess.R and cmel_indep.R, R 4.6.0, metafor 5.3-4, numDeriv 2016.8-1.1): the 0.39 gap in QE.Wld is a fault of R's default numerical Hessian (numDeriv with r=16), not of the port. For dat.bcg R's default gives 268.4537; the exact analytic Hessian and a 256-bit finite-difference Hessian give 163.0894 to 163.0895; R with hessianCtrl=list(r=4) gives 163.0902 and with r=2 163.0895; R's default value changes with the order of the studies (177.6 to 275.0 in six orders). The '1.6e14 optimiser artefact' part was not checked there and stays unverified.",
     "CM.AL ctrl.scaleX-FALSE.CM.AL": "vb gap 1.02, se/zval/pval NaN in port (cause not isolated)",
     "optimiser options ctrl.optCtrl-*/ctrl.optimizer.*": "port fit does not depend on the named optimiser",
     "source": "PROVENANCE-glmm-utilities.md section 'Measured gaps'"

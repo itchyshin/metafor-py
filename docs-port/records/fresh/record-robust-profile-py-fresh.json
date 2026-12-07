@@ -15,11 +15,11 @@
    "robust": {
     "r_cases": 180,
     "compared": 180,
-    "passed": 179,
-    "failed": 1,
+    "passed": 180,
+    "failed": 0,
     "skipped": 0,
     "r_error_cases": 31,
-    "r_error_reproduced_with_same_text": 30,
+    "r_error_reproduced_with_same_text": 31,
     "r_value_cases": 149,
     "r_value_cases_passed": 149,
     "tolerance_kind_A_cases": 144,
@@ -28,12 +28,8 @@
     "max_abs_gap_in_passing_value_cases_kindA": 9.677023626863956e-10,
     "max_rel_gap_in_passing_value_cases_kindA": 8.905349605031281e-14,
     "max_rel_gap_in_passing_value_cases_kindB": 1.1713531129897652e-11,
-    "failing_ids": [
-     "robust|err/name-not-found"
-    ],
-    "causes": {
-     "robust-name-not-found-message": 1
-    }
+    "failing_ids": [],
+    "causes": {}
    },
    "profile": {
     "r_cases": 57,
@@ -75,7 +71,7 @@
     "numbers_compared": 325,
     "max_abs_gap_in_passing_value_cases_kindA": 0.0,
     "max_rel_gap_in_passing_value_cases_kindA": 0.0,
-    "max_rel_gap_in_passing_value_cases_kindB": 5.365875735946141e-08,
+    "max_rel_gap_in_passing_value_cases_kindB": 5.147465477213682e-09,
     "failing_ids": [
      "profile|ls/bcg-scale-ablat/alpha=2",
      "profile|ls/bcg-mods-scale/alpha=1",
@@ -115,59 +111,50 @@
    "confint_varcomp": {
     "r_cases": 90,
     "compared": 90,
-    "passed": 87,
-    "failed": 3,
+    "passed": 89,
+    "failed": 1,
     "skipped": 0,
     "r_error_cases": 5,
     "r_error_reproduced_with_same_text": 5,
     "r_value_cases": 85,
-    "r_value_cases_passed": 82,
+    "r_value_cases_passed": 84,
     "tolerance_kind_A_cases": 21,
     "tolerance_kind_B_cases": 69,
     "numbers_compared": 732,
-    "max_abs_gap_in_passing_value_cases_kindA": 1.7373436023149225e-11,
-    "max_rel_gap_in_passing_value_cases_kindA": 3.1121339703927905e-11,
+    "max_abs_gap_in_passing_value_cases_kindA": 2.348299332766146e-11,
+    "max_rel_gap_in_passing_value_cases_kindA": 3.276345538470961e-11,
     "max_rel_gap_in_passing_value_cases_kindB": 0.0,
     "failing_ids": [
-     "confint|mv/berkeyUN/tau2=2",
-     "confint|mv/berkeyUN/rho=1",
      "confint|err/mv/fixed-comp"
     ],
     "causes": {
-     "confint-mv-UN-gap-above-1e-6": 2,
      "tolerance-kind-A-assigned-by-mistake (value case named err/; 2.0e-9 relative)": 1
     }
    },
    "matreg": {
     "r_cases": 65,
     "compared": 65,
-    "passed": 59,
-    "failed": 6,
+    "passed": 62,
+    "failed": 3,
     "skipped": 0,
     "r_error_cases": 23,
-    "r_error_reproduced_with_same_text": 21,
+    "r_error_reproduced_with_same_text": 23,
     "r_value_cases": 42,
-    "r_value_cases_passed": 38,
+    "r_value_cases_passed": 39,
     "tolerance_kind_A_cases": 65,
     "tolerance_kind_B_cases": 0,
-    "numbers_compared": 1310,
+    "numbers_compared": 1313,
     "max_abs_gap_in_passing_value_cases_kindA": 8.313266741666325e-12,
     "max_rel_gap_in_passing_value_cases_kindA": 1.0084177276758165e-10,
     "max_rel_gap_in_passing_value_cases_kindB": 0.0,
     "failing_ids": [
      "matreg|ok/R-V-nearpd",
      "matreg|ok/R-n-nearpd",
-     "matreg|shape/R-n-F-full-vector",
-     "matreg|err/level-bad",
-     "matreg|err/cov-with-R-and-ztor-no-means",
-     "matreg|err/y-missing"
+     "matreg|err/cov-with-R-and-ztor-no-means"
     ],
     "causes": {
      "matreg-nearpd-ill-conditioned (8.3e-9 relative)": 2,
-     "matreg-F-is-a-3-vector-in-R": 1,
-     "matreg-level-not-validated": 1,
-     "tolerance-kind-A-assigned-by-mistake (value case named err/; 1.2e-10 relative, 8.1e-12 absolute)": 1,
-     "missing-argument-message-is-Python's-own": 1
+     "tolerance-kind-A-assigned-by-mistake (value case named err/; 1.2e-10 relative, 8.1e-12 absolute)": 1
     }
    },
    "reshape_blocks": {
@@ -193,8 +180,8 @@
   "totals": {
    "oracle_cases": 450,
    "case_runs": 450,
-   "pass": 430,
-   "fail": 20,
+   "pass": 436,
+   "fail": 14,
    "skipped_or_not_implemented": 0,
    "known_broken": 0
   },
@@ -219,9 +206,9 @@
  "struct_proposal_for_gen_py": {
   "robust": {
    "cases": 180,
-   "passes": 179,
+   "passes": 180,
    "tol": "1e-10 (kind A) / 1e-6 (kind B)",
-   "gaps": true,
+   "gaps": false,
    "unrec": false
   },
   "profile": {
@@ -247,14 +234,14 @@
   },
   "confint_varcomp": {
    "cases": 90,
-   "passes": 87,
+   "passes": 89,
    "tol": "1e-10 (kind A) / 1e-6 (kind B)",
    "gaps": true,
    "unrec": false
   },
   "matreg": {
    "cases": 65,
-   "passes": 59,
+   "passes": 62,
    "tol": "1e-10 (kind A) / 1e-6 (kind B)",
    "gaps": true,
    "unrec": false

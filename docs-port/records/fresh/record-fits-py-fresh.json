@@ -46,8 +46,8 @@
   },
   "uni_methods": {
    "cases": 175,
-   "passed": 169,
-   "failed": 6,
+   "passed": 172,
+   "failed": 3,
    "r_errors": 17,
    "r_errors_same_text": 17,
    "kindA": 147,
@@ -57,7 +57,7 @@
    "maxrel_B": 0.0,
    "maxabs_A": 1.447126862785808e-10,
    "maxabs_B": 4.4433079438022105e-09,
-   "values": 2631
+   "values": 2646
   },
   "permutest": {
    "cases": 37,
@@ -272,8 +272,8 @@
  },
  "total": {
   "cases": 1318,
-  "passed": 1225,
-  "failed": 93,
+  "passed": 1228,
+  "failed": 90,
   "r_errors": 163
  },
  "struct_proposal_for_gen_py": {
@@ -293,9 +293,9 @@
   },
   "uni_methods": {
    "cases": 175,
-   "passes": 169,
+   "passes": 172,
    "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
-   "gaps": 6,
+   "gaps": 3,
    "unrec": 0
   },
   "permutest": {
@@ -448,27 +448,6 @@
    "reason": [
     "QS[0]: R 9.69684820548864e-06 vs Python 9.697200821899183e-06 (abs 3.53e-10, rel 3.64e-05)",
     "QSp[0]: R 0.997515410427503 vs Python 0.9975153652532235 (abs 4.52e-08, rel 4.53e-08)"
-   ]
-  },
-  {
-   "id": "fitstats/bcg",
-   "group": "uni_methods",
-   "reason": [
-    "$: type R n vs Python list"
-   ]
-  },
-  {
-   "id": "fitstats/bcg-mod",
-   "group": "uni_methods",
-   "reason": [
-    "$: type R n vs Python list"
-   ]
-  },
-  {
-   "id": "fitstats/bcgNA",
-   "group": "uni_methods",
-   "reason": [
-    "$: type R n vs Python list"
    ]
   },
   {
@@ -1117,6 +1096,1162 @@
    ]
   }
  ],
+ "by_function": {
+  "uni_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 22,
+    "passed": 21,
+    "failed": 1,
+    "r_errors": 3,
+    "r_errors_same_text": 3,
+    "kindA": 22,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 5.983269605657994e-11,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "predict/plain",
+     "predict/mod-observed",
+     "predict/mod-newmods",
+     "predict/mod-newmods-level90",
+     "predict/mod-newmods-knha",
+     "predict/mod-newmods-t",
+     "predict/mod-newmods-FE",
+     "predict/mod-intercept-FALSE",
+     "predict/transf-exp",
+     "predict/transf-tanh",
+     "predict/digits",
+     "predict/anova-two-mods",
+     "predict/tau2-fixed",
+     "predict/addx",
+     "predict/vcov",
+     "predict/err/newmods-length",
+     "predict/err/newmods-no-mods",
+     "predict/err/level-190",
+     "predict/NA-fit",
+     "predict/NA-fit-exclude",
+     "predict/k1",
+     "predict/k2"
+    ],
+    "failing_ids": [
+     "predict/vcov"
+    ]
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 16,
+    "passed": 14,
+    "failed": 2,
+    "r_errors": 4,
+    "r_errors_same_text": 4,
+    "kindA": 16,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "anova/btt-default",
+     "anova/btt=2",
+     "anova/btt=23",
+     "anova/btt=3",
+     "anova/knha",
+     "anova/t-test",
+     "anova/X-contrast",
+     "anova/att-ls",
+     "anova/two-models-ML",
+     "anova/two-models-REML-same-fixed",
+     "anova/two-models-fixed-vs-random",
+     "anova/two-models-kon",
+     "anova/err/btt-bad",
+     "anova/err/not-nested",
+     "anova/err/different-k",
+     "anova/err/X-length"
+    ],
+    "failing_ids": [
+     "anova/X-contrast",
+     "anova/att-ls"
+    ]
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 58,
+    "passed": 58,
+    "failed": 0,
+    "r_errors": 5,
+    "r_errors_same_text": 5,
+    "kindA": 30,
+    "kindB": 28,
+    "kindS": 0,
+    "maxrel_A": 5.224828048823949e-12,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "confint/bcg-REML/fixed",
+     "confint/bcg-REML/random",
+     "confint/bcg-REML/level90",
+     "confint/bcg-REML/transf",
+     "confint/bcg-mod/fixed",
+     "confint/bcg-mod/random",
+     "confint/bcg-mod/level90",
+     "confint/bcg-mod/transf",
+     "confint/kon-REML/fixed",
+     "confint/kon-REML/random",
+     "confint/kon-REML/level90",
+     "confint/kon-REML/transf",
+     "confint/bcg-DL/fixed",
+     "confint/bcg-DL/random",
+     "confint/bcg-DL/level90",
+     "confint/bcg-DL/transf",
+     "confint/bcg-HE/fixed",
+     "confint/bcg-HE/random",
+     "confint/bcg-HE/level90",
+     "confint/bcg-HE/transf",
+     "confint/bcg-SJ/fixed",
+     "confint/bcg-SJ/random",
+     "confint/bcg-SJ/level90",
+     "confint/bcg-SJ/transf",
+     "confint/bcg-ML/fixed",
+     "confint/bcg-ML/random",
+     "confint/bcg-ML/level90",
+     "confint/bcg-ML/transf",
+     "confint/bcg-EB/fixed",
+     "confint/bcg-EB/random",
+     "confint/bcg-EB/level90",
+     "confint/bcg-EB/transf",
+     "confint/bcg-PM/fixed",
+     "confint/bcg-PM/random",
+     "confint/bcg-PM/level90",
+     "confint/bcg-PM/transf",
+     "confint/bcg-knha/fixed",
+     "confint/bcg-knha/random",
+     "confint/bcg-knha/level90",
+     "confint/bcg-knha/transf",
+     "confint/raud-DL/fixed",
+     "confint/raud-DL/random",
+     "confint/raud-DL/level90",
+     "confint/raud-DL/transf",
+     "confint/bcg-FE/fixed",
+     "confint/bcg-FE/random",
+     "confint/bcg-FE/level90",
+     "confint/bcg-FE/transf",
+     "confint/k2/fixed",
+     "confint/k2/random",
+     "confint/k2/level90",
+     "confint/k2/transf",
+     "confint/hack-ML/fixed",
+     "confint/hack-ML/random",
+     "confint/hack-ML/level90",
+     "confint/hack-ML/transf",
+     "confint/err/parm",
+     "confint/err/k1"
+    ],
+    "failing_ids": []
+   },
+   "regtest": {
+    "export": "regtest",
+    "cases": 31,
+    "passed": 31,
+    "failed": 0,
+    "r_errors": 5,
+    "r_errors_same_text": 5,
+    "kindA": 31,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 6.14454926533132e-11,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "regtest/bcg/rma/sei",
+     "regtest/bcg/rma/vi",
+     "regtest/bcg/rma/ni",
+     "regtest/bcg/rma/ninv",
+     "regtest/bcg/rma/sqrtni",
+     "regtest/bcg/rma/sqrtninv",
+     "regtest/kon/rma/sei",
+     "regtest/bcg-mod/rma",
+     "regtest/bcg-knha/rma",
+     "regtest/bcg-DL/rma",
+     "regtest/bcg-FE/rma",
+     "regtest/hack/rma",
+     "regtest/bcgNA/rma",
+     "regtest/bcg/lm/sei",
+     "regtest/bcg/lm/vi",
+     "regtest/bcg/lm/ni",
+     "regtest/bcg/lm/ninv",
+     "regtest/bcg/lm/sqrtni",
+     "regtest/bcg/lm/sqrtninv",
+     "regtest/kon/lm/sei",
+     "regtest/bcg-mod/lm",
+     "regtest/bcg-knha/lm",
+     "regtest/bcg-DL/lm",
+     "regtest/bcg-FE/lm",
+     "regtest/hack/lm",
+     "regtest/bcgNA/lm",
+     "regtest/err/ni-missing",
+     "regtest/err/predictor-bad",
+     "regtest/err/model-bad",
+     "regtest/err/k2",
+     "regtest/err/k1"
+    ],
+    "failing_ids": []
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "blup/bcg",
+     "blup/bcg-mod",
+     "blup/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "residuals/bcg",
+     "residuals/bcg-mod",
+     "residuals/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "rstandard": {
+    "export": "rstandard",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "rstandard/bcg",
+     "rstandard/bcg-mod",
+     "rstandard/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "rstudent": {
+    "export": "rstudent",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "rstudent/bcg",
+     "rstudent/bcg-mod",
+     "rstudent/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "hatvalues": {
+    "export": "hatvalues",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "hatvalues/bcg",
+     "hatvalues/bcg-mod",
+     "hatvalues/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "fitted": {
+    "export": "fitted",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "fitted/bcg",
+     "fitted/bcg-mod",
+     "fitted/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "vcov/bcg",
+     "vcov/bcg-mod",
+     "vcov/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "weights": {
+    "export": "weights",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "weights/bcg",
+     "weights/bcg-mod",
+     "weights/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "logLik": {
+    "export": "logLik",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "logLik/bcg",
+     "logLik/bcg-mod",
+     "logLik/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "AIC": {
+    "export": "AIC",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "AIC/bcg",
+     "AIC/bcg-mod",
+     "AIC/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "BIC": {
+    "export": "BIC",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "BIC/bcg",
+     "BIC/bcg-mod",
+     "BIC/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "deviance": {
+    "export": "deviance",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "deviance/bcg",
+     "deviance/bcg-mod",
+     "deviance/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "nobs": {
+    "export": "nobs",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "nobs/bcg",
+     "nobs/bcg-mod",
+     "nobs/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "coef": {
+    "export": "coef",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "coef/bcg",
+     "coef/bcg-mod",
+     "coef/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "fitstats": {
+    "export": "fitstats",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "fitstats/bcg",
+     "fitstats/bcg-mod",
+     "fitstats/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "profile/bcg-REML/xlim",
+     "profile/bcg-mod/xlim",
+     "profile/kon/xlim"
+    ],
+    "failing_ids": []
+   }
+  },
+  "ls_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 3,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lspredict/bcg",
+     "lspredict/bcg-obs",
+     "lspredict/bcg-level90"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 3,
+    "passed": 2,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 3,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsanova/bcg-btt",
+     "lsanova/bcg-att",
+     "lsanova/two-ML"
+    ],
+    "failing_ids": [
+     "lsanova/bcg-att"
+    ]
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 3,
+    "passed": 2,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 3,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsconfint/bcg",
+     "lsconfint/bcg-alpha1",
+     "lsconfint/bcg-alpha2"
+    ],
+    "failing_ids": [
+     "lsconfint/bcg-alpha1"
+    ]
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 2,
+    "passed": 0,
+    "failed": 2,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsvcov/bcg",
+     "lsvcov/bcg-alpha"
+    ],
+    "failing_ids": [
+     "lsvcov/bcg",
+     "lsvcov/bcg-alpha"
+    ]
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsresiduals/bcg"
+    ],
+    "failing_ids": []
+   },
+   "rstandard": {
+    "export": "rstandard",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsrstandard/bcg"
+    ],
+    "failing_ids": []
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsblup/bcg"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile_rma_ls",
+    "cases": 1,
+    "passed": 0,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsprofile/bcg-alpha1"
+    ],
+    "failing_ids": [
+     "lsprofile/bcg-alpha1"
+    ]
+   }
+  },
+  "sel_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selpredict/bcg",
+     "selpredict/bcg-mod"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selanova/bcg-mod"
+    ],
+    "failing_ids": []
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 4,
+    "passed": 3,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 4,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selconfint/bcg",
+     "selconfint/bcg-tau2",
+     "selconfint/bcg-delta1",
+     "selconfint/bcg-delta2"
+    ],
+    "failing_ids": [
+     "selconfint/bcg-delta1"
+    ]
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selvcov/bcg"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selresiduals/bcg"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile_selmodel",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 4.68578799105707e-09,
+    "case_ids": [
+     "selprofile/bcg-tau2",
+     "selprofile/bcg-delta1"
+    ],
+    "failing_ids": []
+   }
+  },
+  "mv_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 7,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvpredict/kon-plain",
+     "mvpredict/kon-mod",
+     "mvpredict/kon-newmods",
+     "mvpredict/kon-newmods-t",
+     "mvpredict/kon-level90",
+     "mvpredict/berkey-UN",
+     "mvpredict/ar-AR"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 7,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvanova/kon",
+     "mvanova/kon-btt",
+     "mvanova/berkey",
+     "mvanova/berkey-btt",
+     "mvanova/two-ML",
+     "mvanova/two-ML-mods",
+     "mvanova/refit"
+    ],
+    "failing_ids": []
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 6,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvconfint/kon-fixed",
+     "mvconfint/berkey-fixed",
+     "mvconfint/kon-random",
+     "mvconfint/kon-sigma2=1",
+     "mvconfint/kon-sigma2=2",
+     "mvconfint/err/two-args"
+    ],
+    "failing_ids": []
+   },
+   "ranef": {
+    "export": "ranef",
+    "cases": 2,
+    "passed": 0,
+    "failed": 2,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvranef/kon",
+     "mvranef/berkey"
+    ],
+    "failing_ids": [
+     "mvranef/kon",
+     "mvranef/berkey"
+    ]
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvblup/kon",
+     "mvblup/berkey"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvresiduals/kon",
+     "mvresiduals/berkey"
+    ],
+    "failing_ids": []
+   },
+   "fitted": {
+    "export": "fitted",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvfitted/kon",
+     "mvfitted/berkey"
+    ],
+    "failing_ids": []
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 8,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvvcov/kon",
+     "mvvcov-obs/kon",
+     "mvvcov-fitted/kon",
+     "mvvcov-resid/kon",
+     "mvvcov/berkey",
+     "mvvcov-obs/berkey",
+     "mvvcov-fitted/berkey",
+     "mvvcov-resid/berkey"
+    ],
+    "failing_ids": []
+   },
+   "rstandard": {
+    "export": "rstandard",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvrstandard/kon",
+     "mvrstandard/berkey"
+    ],
+    "failing_ids": []
+   },
+   "hatvalues": {
+    "export": "hatvalues",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvhatvalues/kon",
+     "mvhatvalues/berkey"
+    ],
+    "failing_ids": []
+   },
+   "weights": {
+    "export": "weights",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvweights/kon",
+     "mvweights/berkey"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvprofile/kon-sigma2=1",
+     "mvprofile/ar-rho"
+    ],
+    "failing_ids": []
+   }
+  },
+  "glmm_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmpredict/UM.FS",
+     "glmmpredict/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmanova/UM.FS",
+     "glmmanova/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmconfint/UM.FS",
+     "glmmconfint/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "ranef": {
+    "export": "ranef",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmranef/UM.FS",
+     "glmmranef/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmblup/UM.FS",
+     "glmmblup/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmvcov/UM.FS",
+     "glmmvcov/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmresiduals/UM.FS",
+     "glmmresiduals/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmprofile/UM.FS",
+     "glmmprofile/CM.EL"
+    ],
+    "failing_ids": []
+   }
+  }
+ },
  "r_noise_check": {
   "method": "every failing case of the 05:22 pass was rerun in R with each non-integer data value moved by one unit in the last place (run_r_jitter.R); R against jittered R compared with the same tolerances (compare-r-vs-rjitter.json)",
   "failing_cases": 93,
@@ -1182,5 +2317,6 @@
   "n_r_not_reproducible": 57
  },
  "date": "2026-12-04",
- "src_state": "Fri Dec  4 05:47:10 CST 2026\n-rw-r--r--@ 1 z3437171  staff   54038 Dec  3 16:10:49 2026 src/metafor/rma_glmm.py\n-rw-r--r--@ 1 z3437171  staff  104384 Dec  3 16:40:38 2026 src/metafor/rma_uni.py\n-rw-r--r--@ 1 z3437171  staff   14738 Dec  4 05:27:41 2026 src/metafor/_display.py\n-rw-r--r--@ 1 z3437171  staff    4834 Dec  4 05:28:24 2026 src/metafor/rma_plot.py\n-rw-r--r--@ 1 z3437171  staff   19053 Dec  4 05:32:24 2026 src/metafor/r_graphics_funs.py\n-rw-r--r--@ 1 z3437171  staff   34749 Dec  4 05:43:44 2026 src/metafor/_mv_optim.py\n"
+ "src_state": "Fri Dec  4 05:47:10 CST 2026\n-rw-r--r--@ 1 z3437171  staff   54038 Dec  3 16:10:49 2026 src/metafor/rma_glmm.py\n-rw-r--r--@ 1 z3437171  staff  104384 Dec  3 16:40:38 2026 src/metafor/rma_uni.py\n-rw-r--r--@ 1 z3437171  staff   14738 Dec  4 05:27:41 2026 src/metafor/_display.py\n-rw-r--r--@ 1 z3437171  staff    4834 Dec  4 05:28:24 2026 src/metafor/rma_plot.py\n-rw-r--r--@ 1 z3437171  staff   19053 Dec  4 05:32:24 2026 src/metafor/r_graphics_funs.py\n-rw-r--r--@ 1 z3437171  staff   34749 Dec  4 05:43:44 2026 src/metafor/_mv_optim.py\n",
+ "by_function_rule": "a case belongs to the function its R call ends in: fn of the last step of the case in spec.json (planning/w5/ASSIGNMENT-RULE-python.md); the functions of a group add up to the group"
 }
