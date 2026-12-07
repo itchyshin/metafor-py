@@ -7,6 +7,7 @@
 
 import math
 import warnings
+from ._print import warn_extra_args as _warn_extra_args
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -167,7 +168,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     tabfig = ddd.pop("tabfig", None)
     ddd.pop("addcred", None)
     if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
+        _warn_extra_args(ddd)
     if rowadj is None:
         rowadj = [0.0, 0.0, 0.0]
     else:
@@ -910,7 +911,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
             warnings.warn("The forest.default() function does not have %s '%s' argument." %
                           ("an" if _a[0] in "aeiou" else "a", _a), MetaforWarning, stacklevel=2)
     if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
+        _warn_extra_args(ddd)
     yi = np.asarray(x, float).copy()
     lvl = _level(level)
     digits = digits_as_r(digits)
@@ -1409,7 +1410,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
         olim = ddd.pop("clim")
     tabfig = ddd.pop("tabfig", None)
     if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
+        _warn_extra_args(ddd)
     se = np.asarray(x["se"], float)
     if x["transf"]:
         se = np.zeros(len(x["estimate"]))

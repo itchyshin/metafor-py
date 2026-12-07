@@ -17,8 +17,10 @@ _PAR_MAR = np.array([5.1, 4.1, 4.1, 2.1])   # par("mar") of the default device
 
 def radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None, aty=None, steps=7, level=None,
            digits=2, transf=None, targs=None, pch=21, col=None, bg=None, back=None, arc_res=100, cex=None,
-           cex_lab=None, cex_axis=None, draw=True, ax=None, _trace=None, par_cex=1.0):
+           cex_lab=None, cex_axis=None, draw=True, ax=None, _trace=None, par_cex=1.0, **ddd):
     """R: radial() / radial.rma().  Returns a PlotData (x, y, ids, slab, trace, fig, ax, usr)."""
+    from ._print import warn_extra_args
+    warn_extra_args(ddd)
     chkclass(x, must="rma", notav=("robust.rma", "rma.mv", "rma.ls", "rma.gen", "rma.uni.selmodel"))
     if getattr(x, "yi", None) is None or getattr(x, "vi", None) is None:
         raise ValueError("Information needed to construct the plot is not available in the model object.")

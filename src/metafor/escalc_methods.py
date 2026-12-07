@@ -42,6 +42,7 @@ import copy as _copy
 import math
 import re
 import warnings
+from ._print import spaced as _spaced
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -1535,6 +1536,7 @@ def _layout(rownames, colnames, cols, width, right=True, show_rn=True):
     return lines
 
 
+@_spaced
 def format_escalc(x, digits=None, row_names=True, right=True, max=None, width=80):
     """Return the text that printing an ``Escalc`` object produces.
 

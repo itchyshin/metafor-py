@@ -264,7 +264,7 @@ def _cluster_arg(x, cluster):
 
 
 def leave1out(x, cluster=None, digits=None, transf=None, targs=None, na_action=None, time=False, code1=None,
-              code2=None):
+              code2=None, **ddd):
     """Leave-one-out analysis for a model without moderators.
 
     The model is refitted repeatedly, leaving out one study (or one cluster level) at a time, so that one can
@@ -346,6 +346,8 @@ def leave1out(x, cluster=None, digits=None, transf=None, targs=None, na_action=N
     >>> np.round(mf.leave1out(mh).estimate, 4)
     array([0.6133, 0.7848, 0.579 , 0.7294, 0.5498])
     """
+    from ._print import warn_extra_args
+    warn_extra_args(ddd)
     na = _na(na_action, x)
     mhp = isinstance(x, (RmaMh, RmaPeto))
     if not mhp and not _is_uni(x):
@@ -450,7 +452,7 @@ def _cumul_data(x, sub, o, show):
 
 
 def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, decreasing=False, na_action=None,
-          time=False, code1=None, code2=None):
+          time=False, code1=None, code2=None, **ddd):
     """Cumulative meta-analysis for a model without moderators.
 
     Given k estimates, k meta-analyses are run: first with only the first estimate, then with the first two, and
@@ -527,6 +529,8 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
     >>> np.round(cm.estimate, 3)
     array([0.45 , 0.102, 0.093, 0.196, 0.215, 0.219, 0.176])
     """
+    from ._print import warn_extra_args
+    warn_extra_args(ddd)
     na = _na(na_action, x)
     mhp = isinstance(x, (RmaMh, RmaPeto))
     if type(x).__name__ == "RmaGlmm":   # R has no cumul() method for rma.glmm

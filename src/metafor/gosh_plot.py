@@ -152,7 +152,7 @@ def random_subsets(k, p, n, seed=None, _prob=None):
     return incl
 
 
-def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=None, fast=True, _prob=None):
+def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=None, fast=True, _prob=None, **ddd):
     """R: gosh() for rma.uni, rma.mh and rma.peto objects: the model fitted to all (or to random) subsets.
 
     Parameters
@@ -189,6 +189,8 @@ def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=No
         (boolean matrix, one row per subset, ordered by subset size), ``fit``, ``k``, ``int.only``, ``method``,
         ``measure``, ``digits``.
     """
+    from ._print import warn_extra_args
+    warn_extra_args(ddd)
     if parallel not in ("no", "snow", "multicore"):
         raise ValueError("'arg' should be one of 'no', 'snow', 'multicore'")
     ncpus = int(ncpus)

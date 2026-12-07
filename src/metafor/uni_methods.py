@@ -62,6 +62,22 @@ class NamedVec(dict):
     def tolist(self):
         return np.asarray(self).tolist()
 
+    @property
+    def names(self):
+        """R names()."""
+        return [str(k) for k in self.keys()]
+
+    def to_dict(self):
+        return dict(self)
+
+    def to_numpy(self):
+        return np.asarray(self)
+
+    def to_series(self):
+        """The values as a pandas Series indexed by the names."""
+        import pandas as pd
+        return pd.Series(np.asarray(self), index=self.names)
+
     __array_priority__ = 1000
 
     def head(self, n=6):

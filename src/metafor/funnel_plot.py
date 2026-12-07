@@ -7,6 +7,7 @@
 vectors (funnel.default)."""
 
 import warnings
+from ._print import warn_extra_args as _warn_extra_args
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -480,7 +481,7 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     # points and of the study labels)
     cexkw = {"cex": ddd.pop("cex")} if "cex" in ddd else {}
     if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
+        _warn_extra_args(ddd)
     if digits is None:
         digits = _DIGITS.get(yaxis, (2, 3))
     else:

@@ -45,6 +45,7 @@ from ._control import match_control as _match_control
 from . import _numderiv
 from ._warn import warn as _mfwarn
 from ._print import get_digits as _get_digits
+from ._print import set_digits as _set_digits
 from ._rhelp import chksubset as _chksubset, pandas_ni, pandas_measure
 from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubset, _is_intercept, _level, _chk_test_type, _chk_digits,
                       _col, _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
@@ -1557,7 +1558,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.int_only, res.int_incl, res.intercept, res.allvipos, res.coef_na = int_only, int_incl, intercept, allvipos, coef_na
     res.yi, res.vi, res.V, res.W, res.X = yi, vi, V, A, X
     res.yi_f, res.V_f, res.X_f, res.W_f, res.ni = yi_f, V_f, X_f, A_f, ni
-    res.vi_f, res.ni_f, res.digits = np.diag(V_f).copy(), ni_f, _get_digits(digits)   # R: vi.f, ni.f, digits (.set.digits: full named vector)
+    res.vi_f, res.ni_f, res.digits = np.diag(V_f).copy(), ni_f, _set_digits(digits)   # R: vi.f, ni.f, digits (.set.digits: full named vector)
     res.s_levels = s_levels if withS else None                           # R: s.levels (levels present after NA removal)
     res.s_levels_f = s_levels_f if withS else None                      # R: s.levels.f (levels before NA removal)
     res.slab_null = slab is None                                         # R: slab.null

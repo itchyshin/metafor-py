@@ -25,6 +25,17 @@ def dg(x_digits, digits):
     return get_digits(x_digits, digits)
 
 
+def dg_stored(x_digits, digits):
+    """R's print methods for result objects have ``digits = x$digits`` and pass ``dmiss = FALSE``: the digits stored
+    with the object win over the ``digits`` package option."""
+    if digits is None and x_digits is not None:
+        if isinstance(x_digits, (list, tuple, np.ndarray)):
+            x_digits = dict(zip(_DIGIT_NAMES, x_digits)) if len(x_digits) == len(_DIGIT_NAMES) else x_digits[0]
+        d = get_digits(x_digits, x_digits)
+        return d
+    return dg(x_digits, digits)
+
+
 def df_lines(rownames, colnames, cols, gap=1):
     """print(<data frame of strings>, quote=FALSE, right=TRUE, print.gap=gap), wrapped as R's printMatrix does
     (a further column is added to the current block only while the line stays below the width of 80)."""
@@ -370,7 +381,7 @@ def render_list(x, digits=None):
     if "pred" in raw and "vcov" in raw and hasattr(raw["pred"], "to_dict"):
         return ("$pred\n" + render_list(raw["pred"], digits) + "\n$vcov\n"
                 + render_vcovmat(raw["vcov"]) + "\n")
-    d = dg(getattr(x, "digits", None), digits)
+    d = dg_stored(getattr(x, "digits", None), digits)
     if "transf" in raw and isinstance(raw["transf"], str):
         raise ValueError("invalid 'y' type in 'x && y'")
     ordered = list(raw)
@@ -414,7 +425,7 @@ def render_list(x, digits=None):
 
 
 def render_confint_one(x, digits=None):
-    d = dg(getattr(x, "digits", None), digits)
+    d = dg_stored(getattr(x, "digits", None), digits)
     out = ["\n"]
     has_fixed = "fixed" in x
     if has_fixed:
@@ -445,7 +456,7 @@ def render_confint(x, digits=None):
 
 @spaced
 def render_anova(x, digits=None):
-    d = dg(getattr(x, "digits", None), digits)
+    d = dg_stored(getattr(x, "digits", None), digits)
     out = ["\n"]
     t_test = getattr(x, "test", "z") in ("knha", "adhoc", "t")
     cls = getattr(x, "class_", None) or []

@@ -526,3 +526,13 @@ def render_anova(x, digits=None):
         raise NotImplementedInPort("Printing of anova type '%s' is not implemented." % x.type)
     out.append("\n")
     return "".join(out)
+
+
+def warn_extra_args(ddd):
+    """R's .chkdots(): arguments a function does not know are disregarded with a warning, not refused."""
+    if ddd:
+        import warnings
+        from ._rhelp import MetaforWarning
+        warnings.warn("Extra argument%s(%s) disregarded." % ("s " if len(ddd) > 1 else " ",
+                                                             ", ".join("'%s'" % k for k in ddd)),
+                      MetaforWarning, stacklevel=3)
