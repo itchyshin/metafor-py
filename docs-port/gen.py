@@ -16,6 +16,7 @@ It never edits docs/, src/, tests/ or any __init__.py, and it bundles no dataset
 """
 from __future__ import annotations
 
+import collections
 import contextlib
 import datetime
 import hashlib
@@ -115,8 +116,8 @@ LOOSE: set = set()      # export names whose group has counts that are not recon
 NAME_CAVEAT = {
     "hatvalues": "For rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components. "
                  "The 27 November records disagreed about rma.mv hatvalues; they no longer stand behind this name.",
-    "ranef": "For rma.mv, ranef is part of the 3 December comparison (group mv_methods); the case with moderators is just outside the tolerance (see that group's gap line). "
-             "For rma_mh and rma_peto, ranef and blup give different error text from R.",
+    "ranef": "For rma.mv, ranef is part of the 3 December comparison (the groups \"ranef() on rma_mv fits\"); the case with moderators is just outside the tolerance, "
+             "and the returned object is a list of tables where R returns a list of matrices (see the gap lines of those groups).",
     **{n: extra_pages.FIT_STORY for n in ("fitstats", "logLik", "deviance", "AIC", "BIC", "df_residual", "fitted")},
     "nobs": extra_pages.FIT_STORY + extra_pages.NOBS_EXTRA,
 }
@@ -300,6 +301,7 @@ RETIRE = ["escalc", "escalc_methods", "helpers", "conv_fivenum", "rtet", "reshap
 RETIRED: dict[str, dict] = {k: REC.pop(k) for k in RETIRE}
 FRESH = FR.build()
 FR.check_quote_file(FRESH)
+_IPRINT = [k for k, v in FR.ITEM_PARENT.items() if v == "infl_bias_print"]     # the per-function groups of the printed influence and bias results
 for _k, _r in FRESH.items():
     rec(_k, _r["label"], _r["rc"], _r["py"], _r["gap"], _r["who"], [("FRESH", f"| {_k} |")], [str(_r["cases"]), str(_r["passes"])],
         (_r["note"] + (" " if _r["note"] else "") + (f"Tolerance not recorded for this group: {_r['tol_issue']}." if _r.get("tol_issue") else "")))
@@ -384,7 +386,7 @@ for _k in RETIRE:
     STRUCT.pop(_k)
 for _k, _r in FRESH.items():
     # a record whose counts do not add up goes to policy() as "counts not reconciled"; one whose tolerance is not in the record has no tolerance: neither can read Measured
-    STRUCT[_k] = dict(cases=_r["cases"], passes=_r["passes"], tol=_r["tol"], gaps=_r["gaps"])
+    STRUCT[_k] = dict(cases=_r["cases"], passes=_r["passes"], tol=_r["tol"], gaps=_r["gaps"], set_aside=len(_r.get("set_aside") or []))
     if _r.get("count_issues"):
         STRUCT[_k]["unrec"] = (lambda c, p, _i="; ".join(_r["count_issues"]): _i)
 REC_STATUS: dict[str, tuple] = {}
@@ -397,7 +399,7 @@ for _k, _st in STRUCT.items():
     if _st["tol"] and _st["tol"] not in _blob:
         raise SystemExit(f"STRUCT {_k}.tol={_st['tol']} is not in the record's evidence or text")
     _u = _st.get("unrec")
-    REC_STATUS[_k] = SP.policy(_st["cases"], _st["passes"], _st["tol"], _st["gaps"], _u(_st["cases"], _st["passes"]) if _u else None, _st.get("tol_part"))
+    REC_STATUS[_k] = SP.policy(_st["cases"], _st["passes"], _st["tol"], _st["gaps"], _u(_st["cases"], _st["passes"]) if _u else None, _st.get("tol_part"), _st.get("set_aside", 0))
 assert set(STRUCT) == set(REC), set(STRUCT) ^ set(REC)
 
 
@@ -481,10 +483,17 @@ ASSIGN: dict[str, tuple[str, list[str], str | None]] = {}   # name -> (section, 
 
 
 def put(section, names, recs=(), rname=None):
+    """recs: the groups typed here.  The per-function groups of a name (fresh_records.item_keys_of: its own cases of the method, influence, bias, print and
+    na.action comparisons, each case counted for the function its R call ends in) are appended for every name, so they are not typed in the lines below."""
     for n in names.split():
         if n in ASSIGN:
             raise SystemExit(f"duplicate assignment {n}")
-        ASSIGN[n] = (section_of(n), list(recs), rname)
+        ks = list(recs) + FR.item_keys_of(n)
+        if FR.item_keys_of(n):
+            # the first group of a name is the one the evidence file quotes; for a name with per-function groups, put a group that has an unmatched case or a listed
+            # gap first, so that the quoted group is one that explains the label (the order changes no label: a name carries the weakest label of all its groups)
+            ks.sort(key=lambda k: 0 if (k not in FRESH or FRESH[k]["gaps"]) else 1)
+        ASSIGN[n] = (section_of(n), ks, rname)
 
 
 # Effect sizes, transformations, data prep
@@ -503,55 +512,55 @@ put(S_ES, "rcalc", ["rcalc"])
 put(S_ES, "blsplit bldiag", ["reshape_blocks", "reshape_blocks_rp"])
 put(S_ES, "vcalc", ["vcalc"])
 # Model fitting
-put(S_FIT, "rma rma_uni", ["fits_uni", "fits_uni_print", "fits_ls", "fits_ls_print", "methods_print"])
+put(S_FIT, "rma rma_uni", ["fits_uni", "fits_uni_print", "fits_ls", "fits_ls_print", "methods_print"])     # + meth_fit
 put(S_FIT, "rma_mh rma_peto", ["mhpeto"])
-put(S_FIT, "rma_mv", ["fits_mv", "fits_mv_print", "fits_mv_methods", "mv_methods", "mv_methods_print"])
-put(S_FIT, "rma_glmm", ["fits_glmm", "fits_glmm_print", "fits_glmm_methods", "glmm_methods", "glmm_methods_print"])
+put(S_FIT, "rma_mv", ["fits_mv", "fits_mv_print", "mv_methods_print"])                               # + meth_mv_fit
+put(S_FIT, "rma_glmm", ["fits_glmm", "fits_glmm_print", "glmm_methods_print"])                       # + meth_glmm_fit
 put(S_FIT, "matreg", ["matreg"])
 put(S_FIT, "RmaUni RmaLs RmaMv RmaMh RmaPeto RmaGlmm ListRma Matreg")
 # Plots
-put(S_PLOT, "forest", ["plots_forest", "plots_na"])
-put(S_PLOT, "funnel", ["plots_funnel", "plots_na"])
-put(S_PLOT, "radial", ["plots_radial", "plots_na"])
+put(S_PLOT, "forest", ["plots_forest"])                 # + plots_na_forest
+put(S_PLOT, "funnel", ["plots_funnel"])
+put(S_PLOT, "radial", ["plots_radial"])
 put(S_PLOT, "labbe", ["plots_labbe"])
-put(S_PLOT, "baujat", ["plots_baujat", "plots_na"])
+put(S_PLOT, "baujat", ["plots_baujat"])
 put(S_PLOT, "llplot", ["p_llplot"])
-put(S_PLOT, "qqnorm", ["plots_qqnorm", "plots_na"])
-put(S_PLOT, "regplot", ["plots_regplot", "plots_na"])
+put(S_PLOT, "qqnorm", ["plots_qqnorm"])
+put(S_PLOT, "regplot", ["plots_regplot"])
 put(S_PLOT, "addpoly", ["p_addpoly"])
 put(S_PLOT, "gosh plot_gosh", ["p_gosh"])
-put(S_PLOT, "plot_rma", ["plots_plotrma", "plots_na"])
+put(S_PLOT, "plot_rma", ["plots_plotrma"])
 put(S_PLOT, "plot_infl", ["plots_infl"])
-put(S_PLOT, "plot_cumul", ["plots_cumul", "plots_na"])
+put(S_PLOT, "plot_cumul", ["plots_cumul"])             # its na.action cases are forest(cumul(fit)) calls: counted for forest
 put(S_PLOT, "plot_profile", ["p_profile"])
 # Publication bias
-put(S_PUB, "trimfill ranktest fsn tes", ["bias", "infl_bias_print"])
-put(S_PUB, "regtest", ["bias", "infl_bias_print", "fits_uni_methods"])
-put(S_PUB, "selmodel", ["fits_selmodel", "fits_sel_print", "fits_sel_methods"])
+put(S_PUB, "trimfill ranktest fsn tes")                # bias_<fn>, iprint_<fn>
+put(S_PUB, "regtest")                                  # bias_regtest, iprint_regtest, fits_uni_m_regtest
+put(S_PUB, "selmodel", ["fits_selmodel", "fits_sel_print"])      # no case of the selmodel methods group ends in selmodel()
 # Inference
-put(S_INF, "anova predict", ["methods", "fits_uni_methods", "fits_ls_methods", "fits_sel_methods"])
-put(S_INF, "blup", ["methods", "fits_uni_methods", "fits_ls_methods"])
-put(S_INF, "ranef", ["methods"])
-put(S_INF, "confint", ["methods", "confint_varcomp", "fits_uni_methods", "fits_ls_methods", "fits_sel_methods"])
+put(S_INF, "anova predict")                            # meth_<fn>, fits_uni_m_<fn>, fits_ls_m_<fn>, fits_sel_m_<fn>
+put(S_INF, "blup")
+put(S_INF, "ranef")
+put(S_INF, "confint", ["confint_varcomp"])
 put(S_INF, "permutest permutest_ls", ["fits_permutest"])
 put(S_INF, "robust", ["robust", "fits_club"])
 # Diagnostics
-put(S_DIAG, "influence dfbetas leave1out cumul", ["influence", "infl_bias_print"])
-put(S_DIAG, "rstandard", ["influence", "infl_bias_print", "fits_uni_methods", "fits_ls_methods"])
-put(S_DIAG, "rstudent", ["influence", "infl_bias_print", "fits_uni_methods"])
-put(S_DIAG, "hatvalues", ["influence", "fits_uni_methods"])
-put(S_DIAG, "cooks_distance", ["influence"])
-put(S_DIAG, "hc hettest vif", ["bias", "infl_bias_print"])
-put(S_DIAG, "profile", ["profile"])
-put(S_DIAG, "profile_rma_ls", ["profile_ls"])
-put(S_DIAG, "profile_selmodel", ["profile_sel"])
+put(S_DIAG, "influence dfbetas leave1out cumul")      # infl_<fn>, iprint_<fn>
+put(S_DIAG, "rstandard")
+put(S_DIAG, "rstudent")
+put(S_DIAG, "hatvalues")
+put(S_DIAG, "cooks_distance")
+put(S_DIAG, "hc hettest vif")
+put(S_DIAG, "profile", ["profile"])                    # + fits_uni_m_profile
+put(S_DIAG, "profile_rma_ls", ["profile_ls"])          # + fits_ls_m_profile
+put(S_DIAG, "profile_selmodel", ["profile_sel"])       # + fits_sel_m_profile
 # Print
 put(S_PRINT, "print_escalc format_escalc", ["escalc_methods"])
 # Extractors
-put(S_EXT, "coef fitstats weights", ["methods", "fits_uni_methods"])
-put(S_EXT, "vcov residuals", ["methods", "fits_uni_methods", "fits_ls_methods", "fits_sel_methods"])
-put(S_EXT, "fitted logLik deviance AIC BIC nobs", ["fits_uni_methods"])
-put(S_EXT, "df_residual model_matrix")
+put(S_EXT, "coef fitstats weights")                    # weights: also infl_weights
+put(S_EXT, "vcov residuals")
+put(S_EXT, "fitted logLik deviance AIC BIC nobs")      # meth_<fn>, fits_uni_m_<fn>
+put(S_EXT, "df_residual model_matrix")                 # meth_df_residual, meth_model_matrix
 # Convenience
 put(S_CONV, "fmtp fmtp2 fmtt fmtx", ["helpers_fmt"])
 put(S_CONV, "replmiss dfround", ["helpers_utils"])
@@ -885,6 +894,11 @@ def final_labels() -> dict:
         members.setdefault(find(x), []).append(x)
     comp = {r: SP.weakest(base[x] for x in xs) for r, xs in members.items()}
     key_label = {k: comp[find(("k", k))] for k in REC}
+    # the set-aside noise cases (group key, case id) of every group in the same component: a name whose component reads Measured shows them as "Measured, K cases set aside"
+    sa_comp: dict = {}
+    for r, xs in members.items():
+        sa_comp[r] = [(x[1], i) for x in xs if x[0] == "k" for i in (FRESH.get(x[1], {}).get("set_aside") or [])]
+    key_setaside = {k: sa_comp[find(("k", k))] for k in REC}
     ent_label, ent_nv = {}, {}
     for i, (f, e) in enumerate(items):
         # an entry that covers several exported names carries the weakest of them: a covered name with no record (NOT VERIFIED) makes the entry NOT VERIFIED
@@ -910,7 +924,7 @@ def final_labels() -> dict:
     for i, (f, e) in enumerate(items):
         for n in etg[i]:
             ent_by_name.setdefault(n, []).append((e["r_name"], ekey[i]))
-    _FINAL.update(key=key_label, entry=ent_label, why=why, ent_by_name=ent_by_name, ent_nv=ent_nv,
+    _FINAL.update(key=key_label, set_aside=key_setaside, entry=ent_label, why=why, ent_by_name=ent_by_name, ent_nv=ent_nv,
                   superseded={(f, e["r_name"]): sup[i] for i, (f, e) in enumerate(items)})
     return _FINAL
 
@@ -929,11 +943,64 @@ extra_pages.R_PAGE_FOR = lambda r: ((links_data()["by_r_name"].get(r) or {}).get
 extra_pages.R_EXPORTS = lambda r: r_exports_for(r)       # defined with the help-page data below; called only after import
 
 
+def name_set_aside(name: str) -> list:
+    """[(group key, case id)] of the unmatched cases set aside as R numerical noise for a name whose label is Measured (empty for every other name)."""
+    keys = ASSIGN[name][1]
+    if not keys or final_labels()["key"][keys[0]] != "measured":
+        return []
+    return list(final_labels()["set_aside"][keys[0]])
+
+
+def norc_name(name: str) -> bool:
+    """A name with NO R function or R behaviour to compare: an empty R-name list in the shared name map, no evidence group, no translation-test group, and no Compared with R
+    entry that is itself on record (an entry that is NOT VERIFIED or not applicable does not count).  A name that any record covers keeps the label of that record."""
+    return (not NAMEMAP[name]["r_names"] and not ASSIGN[name][1] and name not in _TR_OF
+            and all(l in ("nv", "na") for _r, l in final_labels()["ent_by_name"].get(name, [])))
+
+
+# One line for each name that has no R counterpart: what kind of name it is (typed here; which names get the label is decided by norc_name(), never by this table).
+NORC_KIND = {
+    "NA": "a constant: the missing-value marker of the Python package (R has NA as a language value, not a metafor object)",
+    "IMPLEMENTED": "a constant: the set of R function names that the package implements",
+    "Escalc": "a type: the container that escalc() returns (R returns a data frame with attributes)",
+    "AttrArray": "a type: a numpy array that carries R-style vector attributes",
+    "new_escalc": "a Python-only helper: builds an Escalc container directly",
+    "copy_escalc": "a Python-only helper: copies an Escalc container",
+    "escalc_info": "a Python-only helper: summarises an Escalc container",
+    "register_escalc_methods": "a Python-only helper: attaches the escalc methods to the Escalc type",
+    "unregister_escalc_methods": "a Python-only helper: undoes register_escalc_methods",
+    "NamedVector": "a type: an R-style vector with a names attribute",
+    "RDataFrame": "a type: a small R-style data-frame container",
+    "RStrVec": "a type: an R-style character vector or matrix",
+    "RFactor": "a type: a minimal R-style factor",
+    "RMatrix": "a type: a matrix with R-style dimnames",
+    "RFrame": "a type: a minimal R-style data frame",
+    "Factor": "a type: an R-style factor",
+    "RArray": "a type: an array with R-style dimnames and class",
+    "RSparse": "a type: a sparse matrix with R-style dimnames and class name",
+    "RList": "a type: an R-style list with names",
+    "RmaLs": "a type: the result class of a location-scale model (R has the class rma.ls, not a function)",
+    "RmaUni": "a type: the result class of rma_uni (R has the class rma.uni, not a function)",
+    "RmaMv": "a type: the result class of rma_mv (R has the class rma.mv, not a function)",
+    "RmaGlmm": "a type: the result class of rma_glmm (R has the class rma.glmm, not a function)",
+    "RmaMh": "a type: the result class of rma_mh (R has the class rma.mh, not a function)",
+    "RmaPeto": "a type: the result class of rma_peto (R has the class rma.peto, not a function)",
+    "ListRma": "a type: the result container of the list-like results (R: list.rma, predict.rma, confint.rma, anova.rma)",
+    "NamedVec": "a type: a named numeric vector",
+    "Matreg": "a type: the result of matreg() (R has a class, not a function)",
+    "EmmGrid": "a type: the reference grid that emmprep() returns",
+    "MetaforWarning": "a type: the category of every warning the package gives",
+}
+
+
 def name_label(name: str) -> str:
     keys = ASSIGN[name][1]
     if keys:
-        return final_labels()["key"][keys[0]]
-    return "tr" if _TR_OF.get(name) in TR_OK else "nv"
+        lab = final_labels()["key"][keys[0]]
+        return "mk" if lab == "measured" and name_set_aside(name) else lab
+    if _TR_OF.get(name) in TR_OK:
+        return "tr"
+    return "norc" if norc_name(name) else "nv"
 
 
 def name_display(name: str) -> str:
@@ -942,6 +1009,8 @@ def name_display(name: str) -> str:
     if lab == "tr":
         g = TR_GROUPS[_TR_OF[name]]
         return SP.tr_label(g["passes"], g["cases"])
+    if lab == "mk":
+        return SP.mk_label(len(name_set_aside(name)))
     return SP.DISPLAY[lab]
 
 
@@ -952,6 +1021,9 @@ def compute_tier(name: str, keys: list) -> dict:
     if not keys and name_label(name) == "tr":
         d = name_display(name)
         return dict(head=d + ".", label=d, css=SP.CSS["tr"], text="", key="tr")
+    if not keys and name_label(name) == "norc":
+        d = SP.DISPLAY["norc"]
+        return dict(head=d + ".", label=d, css=SP.CSS["norc"], text=NORC_KIND[name][0].upper() + NORC_KIND[name][1:] + ".", key="norc")
     if not keys:
         return dict(head="NOT VERIFIED against R.", label=SP.DISPLAY["nv"], css="nv", text="", key="nv")
     fl = final_labels()
@@ -978,7 +1050,11 @@ def compute_tier(name: str, keys: list) -> dict:
         text += " The recorded cases cover the plotting step only; the profile calculation that feeds the plot is NOT VERIFIED, so the plot as a whole is not verified."
     if "plots_qqnorm" in keys and FR.envelope_note():
         text += " " + FR.envelope_note()        # read from the plots record, so it follows a re-run
-    if lab != "measured":
+    if lab == "mk":
+        _sa = name_set_aside(name)
+        text += (f" {len(_sa)} unmatched case{'' if len(_sa) == 1 else 's'} {'is' if len(_sa) == 1 else 'are'} set aside as R numerical noise (the record's own R-against-R check, with one input moved by 1e-12, moves R by more than the tolerance); "
+                 "every other recorded case matched and no other unmatched case is recorded for any group of this name.")
+    if lab not in ("measured", "mk"):
         text += " Why the label is not Measured: " + "; ".join(x for x in other) + "." if other else ""
     if standard:
         text += " " + " ".join(standard)
@@ -986,7 +1062,8 @@ def compute_tier(name: str, keys: list) -> dict:
         text += " Some related entries on the Compared with R page have no comparison on record."
     if name in NAME_CAVEAT:
         text += " For this name the record has a limit, stated in the caution below."
-    return dict(head=SP.DISPLAY[lab] + ".", label=SP.DISPLAY[lab], css=SP.CSS[lab], text=text, key=lab)
+    disp = name_display(name)
+    return dict(head=disp + ".", label=disp, css=SP.CSS[lab], text=text, key=lab)
 
 
 NV_SHORT = "not yet compared with R"
@@ -2418,20 +2495,57 @@ def own_example(name: str) -> str | None:
 REF_OUT = HERE / "outputs" / "ref"
 
 
+REF_CODES: dict[str, str] = {}     # hash -> example code shown on a reference page; main() writes them to _build/ref-example-codes.json for tools/run_ref_outputs.py
+REF_OUT_STATS = {"labelled": 0, "plain": 0, "folded": 0}
+REF_FOLD_AT = 60                   # an output of more lines than this is shown folded (it was cut at 60 lines before)
+
+
+def _ref_segments(key: str, txt: str):
+    """The stored output split by the statement that printed it (outputs/ref/<hash>.json, written by tools/run_ref_outputs.py from
+    a real run, statement by statement).  Used only when the pieces put together are exactly the stored output; otherwise None."""
+    f = REF_OUT / (key + ".json")
+    if not f.exists():
+        return None
+    segs = [(g["src"], g["out"]) for g in json.loads(f.read_text(encoding="utf-8"))["segments"] if g["out"]]
+    if "".join(o for _s, o in segs).rstrip() != txt:
+        return None
+    return segs
+
+
+def _call_label(src: str) -> str:
+    lines = src.strip("\n").splitlines()
+    return "\n".join(lines) if len(lines) <= 4 else "\n".join(lines[:3] + ["..."])
+
+
 def ref_output(code: str) -> list[str]:
-    """What the example prints in this port (outputs/ref/<hash>.txt, written by running the code on the bundled data)."""
-    f = REF_OUT / (hashlib.md5(code.rstrip("\n").encode()).hexdigest()[:12] + ".txt")
+    """What the example prints in this port (outputs/ref/<hash>.txt, written by running the code on the bundled data): all of it,
+    each printed result under the call that printed it, folded when it is long."""
+    key = hashlib.md5(code.rstrip("\n").encode()).hexdigest()[:12]
+    REF_CODES[key] = code.rstrip("\n")
+    f = REF_OUT / (key + ".txt")
     if not f.exists():
         return []
     txt = f.read_text().rstrip()
     if not txt:
         return []
-    lines = txt.splitlines()
-    note = ""
-    if len(lines) > 60:
-        note = " (the first 60 lines)"
-        txt = "\n".join(lines[:60])
-    return [raw(f'<p class="small ex-out">What this prints with metafor for Python{note}:</p>'), code_block(txt, "text")]
+    n = len(txt.splitlines())
+    segs = _ref_segments(key, txt)
+    if "```" in txt or (segs and any("```" in s_ for s_, _o in segs)):
+        segs = None
+        body = None
+    elif segs:
+        body = "".join(f'<p class="small ex-call">Printed by <code class="ex-call-src">{verb(esc(_call_label(s_)))}</code></p><pre class="out">{verb(esc(o.strip(chr(10))))}</pre>'
+                       for s_, o in segs)
+    else:
+        body = f'<pre class="out">{verb(esc(txt))}</pre>'
+    REF_OUT_STATS["labelled" if segs else "plain"] += 1
+    if body is None:
+        return [raw('<p class="small ex-out">What this prints with metafor for Python:</p>'), code_block(txt, "text")]
+    fold = n > REF_FOLD_AT
+    REF_OUT_STATS["folded"] += fold
+    how = ", each result under the call that printed it" if segs else ""
+    return [raw(f'<details class="ex-output"{"" if fold else " open"}><summary class="ex-out">What this prints with metafor for Python{how} '
+                f'({n} line{"" if n == 1 else "s"}{", click to show" if fold else ""})</summary>{body}</details>')]
 
 
 def own_example_html(name: str, t: str, shared: bool) -> list[str]:
@@ -2752,8 +2866,21 @@ def status_r_html(name: str, keys: list) -> str:
         parts = [f'<div class="{"status-ok" if tr["css"] == "ok" else "notice"}"><p><strong>{esc(tr["head"])}</strong> {esc(tr["text"])}</p></div>']
         for k in keys:
             parts.append(ev_dl(REC[k], k))
+            if FRESH.get(k, {}).get("open_text"):
+                parts.append(f'<div class="notice" id="open-decision-{esc(k)}"><p><strong>Open decision.</strong> {esc(FRESH[k]["open_text"])} '
+                             f'See <a href="../verification.html#open-decision">the open decision on the Verification page</a>.</p></div>')
+        if tr["key"] == "mk":
+            _sa = name_set_aside(name)
+            parts.append('<p><strong>Cases set aside as R numerical noise (' + str(len(_sa)) + ').</strong> '
+                         + "; ".join(f'<code>{esc(i)}</code> (group "{esc(REC[g]["label"])}")' for g, i in _sa) + '. '
+                         "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
+        if name in FR.NAME_NOTES:
+            parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
         parts.append(f'<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. '
                      f'See <a href="../verification.html#{esc(keys[0])}">this group on the Verification page</a>.</p>')
+    elif tr["key"] == "norc":
+        parts.append(f'<div class="status-py"><p><strong>{esc(tr["head"])}</strong> R metafor has no function or behaviour of this name to compare with. This name is {esc(NORC_KIND[name])}. '
+                     "No record compares it, so it carries no match label (this is not the same as NOT VERIFIED, which is for names that have an R counterpart that has not been compared yet).</p></div>")
     elif tr["key"] == "tr":
         parts.append(f'<div class="status-tr"><p><strong>{esc(tr["head"])}</strong> {esc(tr_note(name))}</p></div>')
     elif not TOPIC.get(name) and kind_of(getattr(mp, name)) != "Function":
@@ -2996,7 +3123,19 @@ def ref_index():
              '<li><a href="confint.html"><code>confint</code></a>: confidence intervals for tau^2 and the heterogeneity measures.</li>'
              '<li><a href="forest.html"><code>forest</code></a>: draw a forest plot.</li>'
              '<li><a href="leave1out.html"><code>leave1out</code></a>: check whether one study drives the result.</li></ul>'
-             '<p class="small">What each status badge means, and the one rule that gives it, is on <a href="../compared-with-r.html">Compared with R</a>.</p></div>')
+             "</div>")
+    _keys = [k for k in ("measured", "mk", "matches", "partly", "tr", "nv", "norc") if any(SP.key_of_display(TIER[n]["label"]) == k for n in EXPORTS)]
+    _short = {"measured": "every recorded R case matched within a recorded tolerance, and the record lists no gaps.",
+              "mk": "as Measured, except that K unmatched cases are set aside as R numerical noise and listed by id on the function's page; no other case failed.",
+              "norc": "R has no function or behaviour of this name to compare (a type, constant, loader or helper of the Python package), and no record covers it.",
+              "matches": "every recorded R case matched and the record lists no gaps, but no tolerance is recorded.",
+              "partly": "a comparison with R is on record, but at least one case did not match, or the record lists parts not checked. The function's page says how many of how many matched.",
+              "tr": "no recorded comparison covers it, but its group passed tests against stored R output (N of M tests passed).",
+              "nv": "no comparison with R is on record yet. This does not mean it is wrong."}
+    _shown = dict(SP.DISPLAY, tr="Checked against R (translation test, N of M)")
+    legend = ('<div class="note label-key"><p><strong>What the status labels mean.</strong> Each name below carries one label:</p><ul>'
+              + "".join(f'<li><span class="badge {SP.CSS[k]}">{esc(_shown[k])}</span>: {esc(_short[k])}</li>' for k in _keys)
+              + '</ul><p class="small">The one rule that gives each label, in full, is on <a href="../compared-with-r.html">Compared with R</a>.</p></div>')
     h = ['<p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>.</p>', start, f"<p>{len(EXPORTS)} exported names of metafor for Python ({nfun} functions, {nconst} constants, {ntype} types), grouped in the {len(SECTIONS)} sections of R "
          "metafor's <code>_pkgdown.yml</code> plus the section <em>Python-side types and helpers</em> (names that have no R "
          "counterpart) and a last section, <em>Data types</em> (containers). Each name is listed once, in the section of its main R topic. "
@@ -3006,6 +3145,7 @@ def ref_index():
     h.append('<ul class="toc-list">' + "\n".join(
         f'<li><a href="#{slug(t)}">{esc(t)}</a> ({sum(1 for n in EXPORTS if section_of(n) == t and not isty(n))})</li>' for t, _ in allsec)
         + '<li><a href="#data-types">Data types</a> (' + str(ntype) + ')</li></ul>')
+    h.append(legend)
     out.append(raw("\n".join(h)))
     for t, desc in allsec:
         names = [n for n in EXPORTS if section_of(n) == t and not isty(n)]
@@ -3182,16 +3322,31 @@ def run_snippets() -> list[tuple]:
 
 def getting_started(env) -> str:
     out = ["# Getting started\n",
-           raw('<div class="status-ok"><p><strong>Under development.</strong> metafor for Python is <strong>not</strong> on PyPI yet, so '
-               "<code>pip install metafor</code> will not find it. You run it from a copy of the repository, which is open to read at <code>github.com/itchyshin/metafor-py</code>.</p></div>"
+           raw('<div class="status-ok"><p><strong>Under development, and the source code is not published yet.</strong> Publication is pending. '
+               "metafor for Python is <strong>not</strong> on PyPI yet, so <code>pip install metafor</code> will not find it, and a clone or download of the public repository "
+               "does not contain the code this site describes, so the steps below do not work there.</p>"
+               "<p>The steps below show what a reader who has a copy of the project folder (the folder that contains <code>src/</code> and <code>pyproject.toml</code>) would run. "
+               "The outputs shown on this page were produced from the developers' working copy.</p></div>"
                "<h2>Try it in four steps</h2>"
                "<ol>"
-               "<li>Get the repository (<code>git clone https://github.com/itchyshin/metafor-py.git</code>) and open a terminal in it. It is the folder that contains <code>src/</code> and <code>pyproject.toml</code>.</li>"
+               "<li>Open a terminal and go into the project folder. Replace <code>path/to/metafor-py</code> with the place where your copy of the folder is:"
+               '<pre class="code">cd path/to/metafor-py</pre>'
+               "Every command on this page is run from inside that folder. Check that the terminal is in the right folder:"
+               """<pre class="code">python -c "import os; print(os.path.isdir('src/metafor'))"</pre>"""
+               '<p class="small">Expected output:</p><pre class="out">True</pre>'
+               "<p class=\"small\">If this prints <code>False</code>, or if step 4 stops with <code>No module named 'metafor'</code> or <code>can't open file</code>, "
+               "the terminal is in the wrong folder. Go into the project folder with <code>cd</code> and run the check again.</p></li>"
                "<li>Use Python 3.10 or newer. The package itself needs <code>numpy</code> and <code>scipy</code> (the two packages the project declares as dependencies). "
-               "The code on this page also imports <code>pandas</code> (the meta-regression block) and uses <code>matplotlib</code> (the forest-plot block, through <code>metafor.plot_render</code>), "
-               "so make sure all four are available, for example with <code>python -m pip install numpy scipy pandas matplotlib</code>.</li>"
-               "<li>Copy the code blocks below, in order, into one file called <code>try_metafor.py</code>.</li>"
-               "<li>Run it with <code>PYTHONPATH=src python try_metafor.py</code>. <code>PYTHONPATH=src</code> tells Python where to find the package, because it is not installed. "
+               "The code on this page also imports <code>pandas</code> (the meta-regression block). "
+               + ("The forest-plot block draws its figure with <code>matplotlib</code> (through <code>metafor.plot_render</code>), " if env["mpl"] else
+                  "The forest-plot block calls <code>forest(fit, draw=False)</code>, which returns the plot data without drawing and does not need <code>matplotlib</code>; "
+                  "<code>matplotlib</code> is needed only when you leave <code>draw=False</code> out to draw the figure, ")
+               + "so to have all four available, for example:"
+               '<pre class="code">python -m pip install numpy scipy pandas matplotlib</pre></li>'
+               "<li>Copy the Python code blocks of the sections below (from <strong>Load the module</strong> on), in order, into one file called <code>try_metafor.py</code>, saved in the project folder.</li>"
+               "<li>Run it:"
+               '<pre class="code">PYTHONPATH=src python try_metafor.py</pre>'
+               "<code>PYTHONPATH=src</code> tells Python where to find the package, because it is not installed. "
                "On Windows PowerShell use <code>$env:PYTHONPATH = \"src\"; python try_metafor.py</code>.</li>"
                "</ol>"
                "<p class=\"small\">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with "
@@ -3217,9 +3372,9 @@ assert str(ROBUST_N) in RETIRED['robust']['py'] and str(ROBUST_PASS_OLD) in RETI
 # (title, what this means for you, details, source)
 LIMITS = [
     ("rma.ls (location-scale models)",
-     "A location-scale model lets the heterogeneity itself depend on a moderator. For these models metafor for Python uses a different search routine from R's, so results can differ noticeably "
-     "(in one test a scale parameter came out as -37.2 where R gave -24.2). Check rma.ls results against R before relying on them. The other gaps recorded for this group are measure=GEN input and a few options that are still missing (for example R's alpha.min/alpha.max and some optimiser names). link=identity, optbeta and randhet are available now and were checked against R.",
-     "The location-scale (rma.ls) fit uses BFGS plus Newton where R uses nlminb (rma_mv and selmodel use the translated nlminb). ls-norm: alpha2 -37.2 vs R -24.2 (rel 0.54); confint for ls ML/REML upper bound 2.3535 vs 2.3114 (rel 1.8e-2); alpha.min/alpha.max and some optimizer choices not implemented. link=identity, optbeta and randhet were listed here as not implemented when the records were made; they are available now and were checked on fresh R cases (28 cases, PYFIX14-VERIFY and PYFIX15-VERIFY). confint type=GENQ and GENQM have no R reference (CompQuadForm is absent here). permutest.rma.ls p-values differ up to 14%. The user decided to keep these gaps (the project notes (univariate-model comparison record)).",
+     "A location-scale model lets the heterogeneity itself depend on a moderator. For these models metafor for Python now uses a translation of R's default search routine (nlminb), as R does. The 27 November record was made with a different routine, and results could differ noticeably "
+     "(in one test a scale parameter came out as -37.2 where R gave -24.2; in a run of 3 December the same test differed from R by 2.9e-7). The later comparisons with R are on the Verification page. Check rma.ls results against R before relying on them. The other gaps recorded for this group are measure=GEN input and a few options that are still missing (for example R's alpha.min/alpha.max and some optimiser names). link=identity, optbeta and randhet are available now and were checked against R.",
+     "When the 27 November record was made, the location-scale (rma.ls) fit used BFGS plus Newton where R uses nlminb; it now uses the translated nlminb for the default optimiser with a log link (as rma_mv does; selmodel can use it). In the 27 November record: ls-norm: alpha2 -37.2 vs R -24.2 (rel 0.54); confint for ls ML/REML upper bound 2.3535 vs 2.3114 (rel 1.8e-2); alpha.min/alpha.max and some optimizer choices not implemented. link=identity, optbeta and randhet were listed here as not implemented when the records were made; they are available now and were checked on fresh R cases (28 cases, PYFIX14-VERIFY and PYFIX15-VERIFY). confint type=GENQ and GENQM have no R reference (CompQuadForm is absent here). permutest.rma.ls p-values differ up to 14%. The user decided to keep these gaps (the project notes (univariate-model comparison record)).",
      "the project notes (univariate-model comparison record); the project notes (overall summary)"),
     ("rma_mv (multilevel models)",
      "rma_mv fits models with several effect sizes per study or other nested structure. Its results agree with R only to a relative difference of about 1e-6 to 1e-4 (roughly 4 to 6 significant digits), because R's own optimiser stops early, and some model structures (listed in the details) give different answers from R. "
@@ -3245,8 +3400,7 @@ LIMITS = [
      "You can fit a matreg model, print it, summarise it, and get confidence intervals and predictions for it. All four are listed as Done in the 1 December ledger (they were not ported when the first records were made).",
      "print, summary, confint and predict were not implemented when the first records were made; they are ported now (print_matreg, summary_matreg, confint_matreg, predict_matreg) and count as Done. "
      "The 3 December comparison with R (matreg group, "
-     f"{STRUCT['matreg']['passes']} of {STRUCT['matreg']['cases']} cases matched) also checked the nearpd path: it equals R for a well-conditioned matrix and differs for a badly conditioned one (2 cases, relative gap 8.3e-9); "
-     "level above 100 is not rejected, and F is returned as a single value where R returns a vector of three.",
+     f"{STRUCT['matreg']['passes']} of {STRUCT['matreg']['cases']} cases matched) also checked the nearpd path: it equals R for a well-conditioned matrix and differs for a badly conditioned one (2 cases, relative gaps 5.5e-9 to 2.2e-8).",
      "the project notes (multivariate-model comparison record); the project notes (fresh comparison with R 5.3-4, 3 December 2026)"),
     ("Plots",
      "The recorded tests compared plot data and shapes with R's, not images; plots are re-drawn, not pixel copies of R's, and the figures in the Plots gallery were looked at, not tested. The gallery figures show the radial plot with its axis and labels; known drawing differences are listed on each plot page. The plot types that the older records listed as missing (qqnorm envelope, gosh random subsets, preddist, plot.permutest, plot.vif) are available now; the details say which others were not re-checked.",
@@ -3259,9 +3413,9 @@ LIMITS = [
     ("Print and summary text",
      "For most models the printed summary text matches R's. In the 3 December comparison with R, print and summary text matched in "
      f"{STRUCT['methods_print']['passes']} of {STRUCT['methods_print']['cases']} cases for rma_uni and rma_ls fits, {STRUCT['mv_methods_print']['passes']} of {STRUCT['mv_methods_print']['cases']} for rma_mv fits, "
-     f"{STRUCT['glmm_methods_print']['passes']} of {STRUCT['glmm_methods_print']['cases']} for rma_glmm fits and {STRUCT['infl_bias_print']['passes']} of {STRUCT['infl_bias_print']['cases']} for the printed results of the influence and bias functions. "
-     "The ones that differ are rma_ls with REML (the fourth decimal) and rma_glmm CM.EL and UM.FS. Printed text of robust, selmodel and matreg was not covered.",
-     "Counts are those of the groups methods_print, mv_methods_print, glmm_methods_print and infl_bias_print on the Verification page, compared as identical lines at width 80. "
+     f"{STRUCT['glmm_methods_print']['passes']} of {STRUCT['glmm_methods_print']['cases']} for rma_glmm fits and {sum(STRUCT[k]['passes'] for k in _IPRINT)} of {sum(STRUCT[k]['cases'] for k in _IPRINT)} for the printed results of the influence and bias functions. "
+     "The ones that differ in those groups are rma_glmm CM.EL and UM.FS. Printed text of robust, selmodel and matreg was not covered.",
+     "Counts are those of the groups methods_print, mv_methods_print and glmm_methods_print and of the per-function groups \"printed output of ...\" on the Verification page, compared as identical lines at width 80. "
      f"The 27 November record had {RETIRED['print']['rc']} R cases for print and summary text, of which {RETIRED['print']['py']} matched, mostly rma_ls and confint text; it no longer stands behind any name. "
      "Not covered by the 3 December comparison: print and summary text of robust, selmodel and matreg (rma_mv and matreg text is Done in the 1 December ledger).",
      "the project notes (fresh comparison with R 5.3-4, 3 December 2026); the project notes (overall summary)"),
@@ -3286,8 +3440,12 @@ LIMITS = [
      DATA_LINE + " metadat declares only GPL (>= 2) for the package and no data page states a licence for the underlying data; all 39 datasets are marked unresolved. The loader reads a folder you provide.",
      "the project notes (overall summary)"),
     ("Not yet decided",
-     "These are open questions for the developers, such as which of two versions of the influence diagnostics becomes the standard and whether to implement R's nlminb optimiser. They do not affect the basic examples.",
-     "Which influence implementation is the default (the univariate-model suite's or the diagnostics suite's); the `.default` methods, the `rma` and `rma_uni` alias, base-R links and the dependency policy; whether to implement nlminb; GENQM (farebrother).",
+     "These are open questions for the developers, such as which of two versions of the influence diagnostics becomes the standard. They do not affect the basic examples. One question that was listed here is settled: R's default optimiser nlminb is translated and in use; the details say which of R's other optimisers are not.",
+     "Which influence implementation is the default (the univariate-model suite's or the diagnostics suite's); the `.default` methods, the `rma` and `rma_uni` alias, base-R links and the dependency policy; GENQM (farebrother). "
+     "Settled since these notes were written: the question about nlminb. R's nlminb (the routine without bounds) is translated step by step. It is the default optimiser of rma_mv, of location-scale models with a log link and of rma_glmm with model CM.EL, and selmodel can use it; the variant of nlminb with bounds is not translated. "
+     "R's optim methods BFGS and Nelder-Mead and the solnp optimiser (Rsolnp) are translated too. "
+     "Not translated: nlm, ucminf, nloptr, the minqa optimisers (uobyqa, newuoa, bobyqa), subplex and optimParallel. In rma_mv a SciPy routine runs in their place under R's name and without a warning, so the result can differ from R's: in the 4 December comparison the nlm, nloptr and ucminf cases of rma_mv are among the cases that did not match (with ucminf Python returns a fit where R stops). "
+     "The dfoptim optimisers (hjk, nmk, mads) and lbfgsb3c, BBoptim, Rcgmin and Rvmmin stop in rma_mv with a 'not implemented' error, and so does nloptr in selmodel. In a location-scale model a name that is not available gives a warning and the fit runs with another optimiser.",
      "the project notes (overall summary)"),
     ("Release checklist",
      "This is not a release. The project keeps an internal release checklist that is not shipped with this site, so its state cannot be checked from here, and this site makes no claim about it. Nothing on this site is a checklist pass.",
@@ -3366,13 +3524,14 @@ def news(env) -> str:
 def home(env) -> str:
     nm = sum(1 for n in EXPORTS if STATUS[n] == "measured")
     ntr = sum(1 for n in EXPORTS if STATUS[n] == "tr")
-    nv = len(EXPORTS) - nm - ntr
+    nnorc = sum(1 for n in EXPORTS if STATUS[n] == "norc")
+    nv = len(EXPORTS) - nm - ntr - nnorc
     nfun = sum(1 for n in EXPORTS if callable(getattr(mp, n)) and not inspect.isclass(getattr(mp, n)))
     ntype = sum(1 for n in EXPORTS if inspect.isclass(getattr(mp, n)))
     nconst = len(EXPORTS) - nfun - ntype
     ndoc = sum(1 for n in EXPORTS if own_doc(getattr(mp, n))[1])
-    body = f"""<p class="lead"><strong>metafor for Python</strong> is the Python version of the R package <strong>metafor</strong> (version 5.3-4). It is developed by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, the author of the original R package. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
-<div class="note"><p><strong>Before you start.</strong> This is a preview: it is not on PyPI yet, so clone the repository and run Python with <code>PYTHONPATH=src</code> (see <a href="getting-started.html">Getting started</a>). Each function page says whether it has been compared with R; <strong>NOT VERIFIED</strong> means no comparison is on record yet, not that the function is wrong. If you only use R, cite the original metafor.</p></div>
+    body = f"""<p class="lead"><strong>metafor for Python</strong> brings the R package <strong>metafor</strong> (version 5.3-4), developed by Wolfgang Viechtbauer, to Python users. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
+<div class="note"><p><strong>Before you start.</strong> This is a preview: it is not on PyPI yet, and the source code is not published yet (publication is pending), so a clone of the public repository does not contain it. <a href="getting-started.html">Getting started</a> shows what a reader with a copy of the project folder would run (Python with <code>PYTHONPATH=src</code>). Each function page says whether it has been compared with R; <strong>NOT VERIFIED</strong> means no comparison is on record yet, not that the function is wrong. If you only use R, cite the original metafor.</p></div>
 <div class="cards">
 <a class="card" href="getting-started.html"><strong>Getting started</strong><span>Real calls, run when this site was built.</span></a>
 <a class="card" href="examples/index.html"><strong>Examples</strong><span>{len(EX_ORDER)} worked examples: the Python code, what it prints, and a note on how to read it.</span></a>
@@ -3399,7 +3558,7 @@ def home(env) -> str:
 <li>All three side by side: <a href="three-way.html">R, Python and Julia compared</a>.</li></ul></div>"""
     body2 = f"""<ul>
 <li>{len(EXPORTS)} exported names: {nfun} functions, {nconst} constants and {ntype} types (classes); {ndoc} have a docstring (built-in help text) of their own, {len(EXPORTS) - ndoc} do not.</li>
-<li>Against R: {nm} of the {len(EXPORTS)} names have a recorded comparison with R (a group result: the comparison covers a whole group of related functions, not each function on its own); {ntr} more are labelled <strong>Checked against R (translation test, N of M)</strong>: their group passed a translation test against stored R metafor 5.3-4 output on simulated data, which is weaker than a recorded comparison; and {nv} are <strong>NOT VERIFIED against R</strong> (not yet compared with R).</li>
+<li>Against R: {nm} of the {len(EXPORTS)} names have a recorded comparison with R (a group result: the comparison covers a whole group of related functions, not each function on its own); {ntr} more are labelled <strong>Checked against R (translation test, N of M)</strong>: their group passed a translation test against stored R metafor 5.3-4 output on simulated data, which is weaker than a recorded comparison; {nnorc} have <strong>No R counterpart</strong> (a type, constant, loader or helper of the Python package that R has nothing to compare it with); and {nv} are <strong>NOT VERIFIED against R</strong> (not yet compared with R).</li>
 <li>These counts differ from <a href="match-r.html">How closely we match R</a> because they count different things; see the first paragraph of <a href="verification.html">Verification</a>.</li>
 <li>Function pages: {sum(1 for n in EXPORTS if TOPIC[n])} exported functions show the full R help page that documents them ({len(RD)} help pages in all, translated for Python), with the R examples translated to Python where that translation exists.</li>
 <li>{DATA_LINE} Only <a href="getting-started.html">Getting started</a> uses numbers typed on the page. The Examples pages show recorded outputs; to regenerate them you need R with the metadat package installed.</li>
@@ -3413,7 +3572,8 @@ def home(env) -> str:
 def verification() -> str:
     nm = sum(1 for n in EXPORTS if STATUS[n] == "measured")
     ntr = sum(1 for n in EXPORTS if STATUS[n] == "tr")
-    nv = len(EXPORTS) - nm - ntr
+    nnorc = sum(1 for n in EXPORTS if STATUS[n] == "norc")
+    nv = len(EXPORTS) - nm - ntr - nnorc
     members: dict[str, list[str]] = {}
     for n in EXPORTS:
         for k in ASSIGN[n][1]:
@@ -3425,36 +3585,54 @@ def verification() -> str:
     _ex_txt = (f" (for example, for the group \"{esc(REC[_ex]['label'])}\": {esc(STRUCT[_ex]['unrec'](STRUCT[_ex]['cases'], STRUCT[_ex]['passes']))})" if _ex and STRUCT[_ex].get("unrec") else "")
     n_fresh = len(FRESH)
     labcount = {x: sum(1 for k in REC if final_labels()["key"][k] == x) for x in ("measured", "matches", "partly")}
-    h = [("<p><strong>Why this page and \"How closely we match R\" show different numbers.</strong> The two pages count different things. "
+    _bylab = collections.Counter(SP.key_of_display(TIER[n]["label"]) for n in EXPORTS)
+    assert sum(_bylab.values()) == len(EXPORTS) and None not in _bylab
+    _shown = dict(SP.DISPLAY, tr="Checked against R (translation test, N of M)")
+    _means = {"measured": "Every recorded R case matched within a recorded tolerance.",
+              "mk": "As Measured, except that K unmatched cases are set aside as R numerical noise; each is listed by id on the function's page, and no other case failed.",
+              "norc": "R has no function or behaviour of this name to compare (a type, constant, loader or helper of the Python package); listed apart below with the kind of name.",
+              "matches": "Every recorded R case matched, but no tolerance is recorded.",
+              "partly": "A comparison is on record, and at least one case did not match or a part was not checked.",
+              "tr": "No recorded comparison, but its group passed tests against stored R output.",
+              "nv": "No comparison with R is on record yet. This does not mean it is wrong."}
+    top = [f"<p>We ran the same inputs through R metafor 5.3-4 and through metafor for Python, and compared the answers. "
+           f"Each of the {len(EXPORTS)} names that metafor for Python exports gets one status label from those comparisons, and the first table counts the names under each label. "
+           "The second table gives the evidence, one row for each group of functions that was compared.</p>",
+           '<table class="ref label-counts"><thead><tr><th>Status label</th><th>Names</th><th>What it means</th></tr></thead><tbody>'
+           + "".join(f'<tr data-count="{k}"><td><span class="badge {SP.CSS[k]}">{esc(_shown[k])}</span></td><td>{_bylab[k]}</td><td>{esc(_means[k])}</td></tr>'
+                     for k in ("measured", "mk", "matches", "partly", "tr", "nv", "norc") if _bylab[k])
+           + f'<tr><td><strong>All exported names</strong></td><td><strong>{len(EXPORTS)}</strong></td><td></td></tr></tbody></table>']
+    FOLD = '<details class="fold"><summary>{}</summary>'
+    h = top + [FR.open_decision_html(), FOLD.format("Why this page and \"How closely we match R\" show different numbers") + ("<p>The two pages count different things. "
           "\"How closely we match R\" counts the 279 names that R <code>metafor</code> exports, one row each, and marks a name Done when an independent reviewer ran it against R 5.3-4 and found that it agreed (268 of 279). "
           f"This page counts the {len(EXPORTS)} names that <code>metafor</code> for Python exports, including names R does not have (classes, result types, helpers), and gives each name the weakest label that the stored test reports allow. "
           f"Those reports date from 27 November, except that {n_fresh} of the {len(REC)} groups below come from comparisons with R 5.3-4 made on 3 December 2026. All of them record results for whole groups of functions, with a case count, a tolerance and a pass count. "
           "A name can therefore be Done on \"How closely we match R\" and still read \"Partly matches R\" or \"NOT VERIFIED\" here: the reviewer's check is not written into these reports, a case in the report did not match, or the counts in the report do not add up" + _ex_txt + ". "
           "\"NOT VERIFIED\" here means that no stored report covers the name; it does not mean the name was not checked, and it does not mean it is wrong. "
-          "Where the two pages differ, \"How closely we match R\" was reviewed name by name on 2 December, while this page records group-level reports dated 27 November and the comparisons of 3 December.</p>"),
-         "<p>Ground truth is real R metafor 5.3-4 (pinned commit 0031b3e). The case counts and gap text in each row are quoted from the project's overall summary notes "
+          "Where the two pages differ, \"How closely we match R\" was reviewed name by name on 2 December, while this page records group-level reports dated 27 November and the comparisons of 3 December.</p>") + "</details>",
+         FOLD.format("Where the numbers come from, and the tolerances") + "<p>Ground truth is real R metafor 5.3-4 (pinned commit 0031b3e). The case counts and gap text in each row are quoted from the project's overall summary notes "
          "(dated 2026-11-27), from one of its recorded test reports, or from the comparison of 3 December 2026 (there R and Python were both run again, on new or re-checked inputs, with one stated tolerance per kind of quantity); the repository holds them. The Status column is not quoted: it is derived from those records by the one rule stated below. "
          "\"Re-run\" means the suite was run again in that session; \"recorded test report only\" means the report is the only source and the project team did not run it again. "
          "Nothing was re-measured by the site generator. Each row's source lines are quoted verbatim on the reference pages of its functions.</p>",
          "<p><strong>Tolerances.</strong> Where the reports record a tolerance, the default is a relative difference of 1e-10 (about ten significant digits). Several families used looser tolerances, "
-         f"{('and the records give them as: ' + esc(TOL_TEXT) + '. ') if TOL_TEXT else ''}The {esc(FRESH_TOL_TEXT)}. {esc(RTET_NOTE)} Each row shows its recorded tolerance on the line <em>Tolerance</em> in the Status column. For many groups the reports record no tolerance at all (the line then reads <em>none recorded</em>), so do not assume 1e-10 for them.</p>",
-         "<p><strong>Status column.</strong> One rule gives the status on every page of this site (this table, the reference pages, Compared with R). "
+         f"{('and the records give them as: ' + esc(TOL_TEXT) + '. ') if TOL_TEXT else ''}The {esc(FRESH_TOL_TEXT)}. {esc(RTET_NOTE)} Each row shows its recorded tolerance on the line <em>Tolerance</em> in the Status column. For many groups the reports record no tolerance at all (the line then reads <em>none recorded</em>), so do not assume 1e-10 for them.</p></details>",
+         FOLD.format("The rule that gives each status") + "<p><strong>Status column.</strong> One rule gives the status on every page of this site (this table, the reference pages, Compared with R). "
          f"{esc(SP.RULE)} A Compared with R entry that a group joins, and an entry that covers several exported names, also carries the weakest status of its members. "
          f"In this table {labcount['measured']} group(s) {'is' if labcount['measured'] == 1 else 'are'} {esc(SP.DISPLAY['measured'])}, {labcount['matches']} {'is' if labcount['matches'] == 1 else 'are'} {esc(SP.DISPLAY['matches'])} and {labcount['partly']} {'is' if labcount['partly'] == 1 else 'are'} {esc(SP.DISPLAY['partly'])}; "
-         f"{n_unrec} group(s) have counts that do not agree, marked <strong>{esc(SP.NOT_RECONCILED)}</strong>: their pass counts are shown as recorded, never as a match count.</p>",
+         f"{n_unrec} group(s) have counts that do not agree, marked <strong>{esc(SP.NOT_RECONCILED)}</strong>: their pass counts are shown as recorded, never as a match count.</p></details>",
          "<p><strong>How to read the table.</strong> A <em>case</em> is one model or calculation run in both R and Python with the same data. A case is recorded as matching when the report says every number agreed with R. "
          "The <em>gap</em> column says what differed and by how much; "
          "for example 2e-9 is 0.000000002. Terms: tau2 is the between-study variance; QM is the test statistic for the moderators. "
          "Where R's own optimiser stops early, a larger tolerance was accepted for those cases and recorded as an override. "
          "Plot results come from the plot test report and were not re-run by this site.</p>",
-         "<p><strong>Terms used below.</strong> <em>rtol</em> is a relative tolerance (how large a relative difference still counts as a match). An <em>override</em> is a larger tolerance accepted for one named case. "
-         "<em>nlminb</em>, <em>BFGS</em> and <em>ucminf</em> are optimisers (routines that search for the best-fitting parameter values); R's default one, nlminb, is translated in Python (used by default in rma_mv and selmodel), so only some older records mention a different optimiser. "
+         FOLD.format("Terms used in the table (rtol, override, nlminb, ...)") + "<p><strong>Terms used below.</strong> <em>rtol</em> is a relative tolerance (how large a relative difference still counts as a match). An <em>override</em> is a larger tolerance accepted for one named case. "
+         "<em>nlminb</em>, <em>BFGS</em> and <em>ucminf</em> are optimisers (routines that search for the best-fitting parameter values); R's default one, nlminb, is translated in Python (used by default in rma_mv and in location-scale models; selmodel can use it), so only some older records mention a different optimiser. "
          "<em>arm64 fused multiply-add</em> is a CPU instruction on Apple-silicon Macs that rounds a multiplication and an addition together, which changes the last digits. "
-         "<em>mpmath</em> is a Python library that computes with 40 or more digits, used as a precise check.</p>",
-         f"<p>Of the {len(EXPORTS)} exported names, <strong>{nm}</strong> have a recorded comparison with R (a group result), "
+         "<em>mpmath</em> is a Python library that computes with 40 or more digits, used as a precise check.</p></details>",
+         FOLD.format("How the names split between recorded comparisons, translation tests and no record") + f"<p>Of the {len(EXPORTS)} exported names, <strong>{nm}</strong> have a recorded comparison with R (a group result), "
          f"<strong>{ntr}</strong> are labelled Checked against R (translation test, N of M), and <strong>{nv}</strong> are <strong>NOT VERIFIED against R</strong>. "
          "The translation tests are not rows of this table: they were run once for this documentation build (each test compares Python with a stored R metafor 5.3-4 output file on simulated data), and the list near the end of this page names them. NOT VERIFIED means not yet compared with R: it does not mean wrong, it means there is no evidence either way yet. "
-         "Check the list at the bottom of this page before relying on those names.</p>",
+         "Check the list at the bottom of this page before relying on those names.</p></details>",
          '<div class="table-scroll"><table class="ref prose-table vtab"><thead><tr><th>Group</th><th>Status</th><th>R cases</th><th>Python result</th><th>Unmatched, measured gap</th><th>Source</th></tr></thead><tbody>']
     for k, r in REC.items():
         names = members.get(k, [])
@@ -3465,10 +3643,11 @@ def verification() -> str:
         why = "; ".join(x for x in REC_STATUS[k][1] if not x.startswith(SP.NOT_RECONCILED))
         wd = final_labels()["why"][k]
         _parts = (["the pass count and the R case count do not agree, so the counts are not a match count (see the Python result column)"] if unreconciled(k) else []) + ([why] if why else []) + ([f"the label is the weaker one of a group or entry that shares an exported name with this group ({'; '.join(wd)})"] if wd else [])
-        stat = (f'<span class="badge {SP.CSS[fk]}">{esc(SP.DISPLAY[fk])}</span><br><span class="small tol">Tolerance: {esc(tol_show(k))}</span>'
+        _own_k = len(FRESH.get(k, {}).get("set_aside") or []) if fk == "measured" else 0
+        stat = (f'<span class="badge {SP.CSS[fk]}">{esc(SP.mk_label(_own_k) if _own_k else SP.DISPLAY[fk])}</span><br><span class="small tol">Tolerance: {esc(tol_show(k))}</span>'
                 + (f'<br><span class="small">{esc(_cap_first("; ".join(_parts)))}.</span>' if fk != "measured" and _parts else ""))
         h.append(f'<tr id="{esc(k)}" data-label="{fk}"><td><strong>{esc(r["label"])}</strong><br><span class="small">{esc(shown)}</span></td><td>{stat}</td><td>{esc(r["rc"])}</td>'
-                 f'<td>{esc(py_display(k))}' + (f'<br><strong>{esc(unreconciled(k))}</strong>' if unreconciled(k) else '') + f'</td><td>{esc(r["gap"]) if r["gap"] else "none recorded"}</td><td><span class="small">{esc(file_tags(r))}</span></td></tr>')
+                 f'<td>{esc(py_display(k))}' + (f'<br><strong>{esc(unreconciled(k))}</strong>' if unreconciled(k) else '') + (f'<br><span class="small">{esc(FRESH[k]["postfix"])}</span>' if FRESH.get(k, {}).get("postfix") else '') + f'</td><td>{esc(r["gap"]) if r["gap"] else "none recorded"}</td><td><span class="small">{esc(file_tags(r))}</span></td></tr>')
     h.append("</tbody></table></div>")
     out.append(raw("\n".join(h)))
     guide_pages.THREE_WAY_EXTRA.append(cross_table_html().replace("## Compared with Julia", "## 9. Evidence groups: the Python record beside the Julia record", 1))
@@ -3486,6 +3665,17 @@ def verification() -> str:
                    + "; ".join(f'<code>{esc(k)}</code> ({g["passes"]} of {g["cases"]} passed, {g["fail"]} failed)' if g["cases"] else f"<code>{esc(k)}</code> (not run)"
                                for k, g in TR_GROUPS.items() if k not in TR_OK)
                    + "".join(f'; <code>{esc(m)}</code> (the test did not run)' for m in TR_NOT_RUN) + ".</p>"))
+    _norc = [n for n in EXPORTS if STATUS[n] == "norc"]
+    assert set(_norc) <= set(NORC_KIND), sorted(set(_norc) - set(NORC_KIND))     # every name given the label has its one line (a line for a name that has since gained a record is not used)
+    if _norc:
+        out.append("## Names with no R counterpart\n")
+    if _norc:
+        out.append(raw(f'<p>These {len(_norc)} names have <strong>No R counterpart</strong>: R metafor has no function or behaviour of this name to compare with, and no record compares them. '
+                   "This is not a weaker form of NOT VERIFIED. A name that has any R function or R behaviour to compare, or that any record covers, keeps the label of its record "
+                   "and is never listed here. Each line says what kind of name it is.</p>"
+                   '<table class="ref" id="no-r-counterpart"><thead><tr><th>Name</th><th>What kind of name it is</th></tr></thead><tbody>'
+                   + "".join(f'<tr><td><a href="reference/{_stems[n]}.html"><code>{esc(n)}</code></a></td><td>{esc(NORC_KIND[n])}</td></tr>' for n in _norc)
+                   + "</tbody></table>"))
     out.append("## Exported names with no R comparison on record\n")
     out.append(raw('<p>These functions are <strong>NOT VERIFIED against R</strong> (not yet compared with R in the recorded test reports). Data types (containers) are listed on the Reference page under Data types.</p>'
                    f'<p class="note"><strong>Fit statistics.</strong> {esc(extra_pages.FIT_STORY)}</p>'
@@ -4003,9 +4193,12 @@ def main():
     write(SRC / "conf.py", CONF.replace("@DATE@", env["date"]).replace("@DATALINE@", DATA_LINE))
     (HERE / "_build").mkdir(exist_ok=True)
     (HERE / "_build" / "evidence-by-name.json").write_text(json.dumps(EVB, indent=1), encoding="utf-8")
+    (HERE / "_build" / "ref-example-codes.json").write_text(json.dumps(REF_CODES, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"reference example outputs: {REF_OUT_STATS['labelled']} labelled by call, {REF_OUT_STATS['plain']} shown whole, {REF_OUT_STATS['folded']} folded (more than {REF_FOLD_AT} lines)")
     nm = sum(1 for n in EXPORTS if STATUS[n] == "measured")
     ntr = sum(1 for n in EXPORTS if STATUS[n] == "tr")
-    print(f"exports={len(EXPORTS)} measured={nm} translation_test={ntr} not_verified={len(EXPORTS) - nm - ntr} records={len(REC)} "
+    nnorc = sum(1 for n in EXPORTS if STATUS[n] == "norc")
+    print(f"exports={len(EXPORTS)} measured={nm} translation_test={ntr} no_r_counterpart={nnorc} not_verified={len(EXPORTS) - nm - ntr - nnorc} records={len(REC)} "
           f"topics={len(RD)} functions_with_topic={sum(1 for n in EXPORTS if TOPIC[n])} without_topic={sum(1 for n in EXPORTS if not TOPIC[n])}")
 
 

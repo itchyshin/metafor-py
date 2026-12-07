@@ -2,7 +2,7 @@
 
 The shared pages (content-shared) were written when a separate Python data package called metadat was
 available on the author's machine.  A public reader has only the repository: the data sets that ship with
-metafor for Python are read with load_dataset, and the code runs from a clone of the repository (Getting
+metafor for Python are read with load_dataset, and the code runs from the project folder (Getting
 started).  The rules here rewrite the Python text of the shared pages to say that.  They touch only the
 Python site (guide_pages.py applies them while it writes the Python pages); the shared sources are not edited.
 
@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-CLONE = "from a clone of the repository (see Getting started)"
+CLONE = "from the project folder (see Getting started)"
 LOAD_NOTE_CREDE = ("# dat.crede2010 is not bundled (its source is a personal communication): export it once from R with\n"
                    "#   write.csv(metadat::dat.crede2010, \"export/dat.crede2010.csv\", row.names = FALSE)\n")
 
@@ -222,7 +222,7 @@ PAGE: dict[str, list[tuple[str, str]]] = {
          "# A minimal reproducible example: a data set that ships with the package, one call, no files\nbcg = mf.load_dataset(\"dat.bcg\")"),
         ("In Python the version line prints a message instead of a number when the package is imported from a source folder and not installed with pip;\n"
          "after `pip install` it prints the installed version. This is a difference in how the package is installed here, not in the statistics.",
-         "The package is not on PyPI, so there is no installed version to print when you run it from a clone of the repository; the version is the `version` line of `pyproject.toml`. "
+         "The package is not on PyPI, so there is no installed version to print when you run it from a copy of the project folder; the version is the `version` line of `pyproject.toml`. "
          "After the editable install in the README, `python -m pip show metafor` prints it."),
         ("| Version | no pip version (source folder) | 5.3.4 |", "| Version | not printed by the snippet (see the paragraph above) | 5.3.4 |"),
         ("(data set `dat.bcg`, from the metadat package in R,\nfrom the companion metadat package in Python)",

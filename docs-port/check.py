@@ -82,7 +82,7 @@ for n in names:
     if f'href="{stem[n]}.html"' not in idx:
         noidx.append(n)
     t = pg.read_text(encoding="utf-8")
-    if "NOT VERIFIED against R" not in t and not _re0.search(r"<strong>(Measured\.|Matches R, tolerance not recorded\.|Partly matches R\.|Checked against R \(translation test, \d+ of \d+\)\.)</strong>", t):
+    if "NOT VERIFIED against R" not in t and not _re0.search(r"<strong>(Measured\.|Measured, \d+ cases? set aside\.|No R counterpart\.|Matches R, tolerance not recorded\.|Partly matches R\.|Checked against R \(translation test, \d+ of \d+\)\.)</strong>", t):
         nolabel.append(n)
     if "Compared with Julia" in t or '<div class="same-elsewhere">' not in t:   # each function page links R and the Julia version in one box, and shows no Julia comparison
         nocross.append(n)
@@ -311,10 +311,10 @@ SP_ = gen.SP
 LABELS_SHOWN = set(SP_.DISPLAY.values()) - {SP_.DISPLAY["tr"]}     # plus "Checked against R (translation test, N of M)": SP_.is_label
 ref_label, idx_label, ver_label = {}, {}, {}
 _vt = (ROOT / "verification.html").read_text(encoding="utf-8")
-for _m in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>', _vt, _re.S):
+for _m in _re.finditer(r'<tr id="([A-Za-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>', _vt, _re.S):
     _b = _re.search(r'<span class="badge [a-z]+">([^<]*)</span>', _m.group(3))
     ver_label[_m.group(1)] = _b.group(1) if _b else None
-    if _b and _b.group(1) != SP_.DISPLAY[_m.group(2)]:
+    if _b and _b.group(1) != SP_.DISPLAY[_m.group(2)] and not (_m.group(2) == "measured" and SP_.key_of_display(_b.group(1)) == "mk"):
         label_problems.append(f"verification: group {_m.group(1)} badge {_b.group(1)!r} is not the label for its key {_m.group(2)!r}")
 for n in names:
     t = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
@@ -337,6 +337,9 @@ _cf = (ROOT / "compared-with-r.html").read_text(encoding="utf-8")
 for _m in _re.finditer(r'<article class="cmp" id="([^"]+)">(.*?)</article>', _cf, _re.S):
     _lab = _re.search(r'<h3>.*?<span class="badge [a-z]+">([^<]*)</span>', _m.group(2), _re.S)
     _lab = _lab.group(1) if _lab else None
+    _h3x = _re.search(r"<h3>(.*?)</h3>", _m.group(2), _re.S)
+    if _h3x and len([b for b in _re.findall(r'<span class="badge [a-z]+">([^<]*)</span>', _h3x.group(1)) if b != "not confirmed yet"]) > 1:
+        continue    # several heading badges: each is checked against its own names in the loop below
     for _l in _re.findall(r'href="reference/([^"]+)\.html"', _m.group(2)):
         _n = next((x for x in names if stem[x] == _l), None)
         if _n is None or _lab in (SP_.DISPLAY["nv"], "Not applicable") or ref_label.get(_n) == SP_.DISPLAY["nv"]:
@@ -405,7 +408,7 @@ else:
     got = (len(_flags), _flags.count("DIFFER"), _flags.count("SAME") + _flags.count("SAME NUMBERS (groups differ)"), _flags.count("SAME NUMBERS (groups differ)"), _flags.count("NOT COMPARABLE"), _flags.count("TYPE VS FUNCTIONS"))
     if tuple(int(x) for x in _pm.groups()) != got:
         claim_problems.append(f"three-way: Julia pair summary {_pm.groups()} does not match the table {got}")
-_nv_idx = sum(1 for n in names if SP_.key_of_display(idx_label.get(n)) in ("nv", "tr"))
+_nv_idx = sum(1 for n in names if SP_.key_of_display(idx_label.get(n)) in ("nv", "tr", "norc"))
 _hm = _re.search(r"Against R: (\d+) of the (\d+) names", _html.unescape(_strip_all.sub(" ", (ROOT / "index.html").read_text(encoding="utf-8"))))
 if not _hm or (int(_hm.group(1)), int(_hm.group(2))) != (len(names) - _nv_idx, len(names)):
     claim_problems.append(f"index: 'Against R' count {_hm.groups() if _hm else None} does not match the Reference index ({len(names) - _nv_idx} of {len(names)})")
@@ -430,7 +433,7 @@ _cls = sum(1 for n in names if _insp.isclass(getattr(mp, n)))
 _fn = sum(1 for n in names if callable(getattr(mp, n)) and not _insp.isclass(getattr(mp, n)))
 if not _cm2 or tuple(int(x) for x in _cm2.groups()) != (len(names), _fn, len(names) - _fn - _cls, _cls):
     claim_problems.append(f"reference index: typed name counts {_cm2.groups() if _cm2 else None} do not match the package ({len(names)}, {_fn}, {len(names) - _fn - _cls}, {_cls})")
-for _m in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="measured">(.*?)</tr>', _vt, _re.S):
+for _m in _re.finditer(r'<tr id="([A-Za-z_0-9]+)" data-label="measured">(.*?)</tr>', _vt, _re.S):
     if SP_.NOT_RECONCILED in _m.group(2) or "no tolerance is recorded" in _m.group(2):
         claim_problems.append(f"verification: row {_m.group(1)} is labelled Measured but its own text gives a reason against it")
 for pg in ("limitations.html", "plots.html", "index.html", "compared-with-r.html"):
@@ -444,9 +447,12 @@ _KEY_OF_DISPLAY = _KD()
 def _rule(st):
     # Measured: tolerance, cases, passes == cases, no gaps.  Matches R, tolerance not recorded: the same without a tolerance.
     # Partly matches R: anything else that has a record (a failure, a gap, a missing count, more passes than cases, reports that disagree).
-    allm = st["cases"] is not None and st["passes"] is not None and st["passes"] == st["cases"] and not st.get("unrec") and not st["gaps"]
+    # A group whose only unmatched cases are set aside as R numerical noise (st["set_aside"] of them, all the unmatched cases) reads Measured, but only with a recorded tolerance.
+    sa = st.get("set_aside", 0)
+    allm = (st["cases"] is not None and st["passes"] is not None and st["passes"] + sa == st["cases"] and not st.get("unrec") and not st["gaps"]
+            and (sa == 0 or st["tol"] is not None))
     return "partly" if not allm else ("matches" if st["tol"] is None else "measured")
-_rows = {m_.group(1): (m_.group(2), m_.group(3)) for m_ in _re.finditer(r'<tr id="([a-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>', _vt, _re.S)}
+_rows = {m_.group(1): (m_.group(2), m_.group(3)) for m_ in _re.finditer(r'<tr id="([A-Za-z_0-9]+)" data-label="([a-z]+)">(.*?)</tr>', _vt, _re.S)}
 for k, st in gen.STRUCT.items():
     want = _rule(st)
     if gen.REC_STATUS[k][0] != want:
@@ -470,6 +476,27 @@ for k, st in gen.STRUCT.items():
         claim_problems.append(f"rule: Verification row {k} is {SP_.DISPLAY['partly']!r} but does not say how many of how many matched")
     if st["tol"] is None and not st.get("tol_part") and _tline != "none recorded" and not any(k in f[4] for f in gen.TOL_FAMILIES):
         claim_problems.append(f"rule: Verification row {k} shows a tolerance ({_tline!r}) the record does not give")
+# No R counterpart: listed apart with one line each; never given to a name that any record, translation test or recorded entry covers.  Measured, K cases set aside: K ids listed, and K equals the set-aside ids of the record.
+_norc_names = [n for n in names if SP_.key_of_display(ref_label.get(n)) == "norc"]
+_vsec = _vt.split('id="no-r-counterpart"', 1)[-1].split("</table>", 1)[0] if 'id="no-r-counterpart"' in _vt else ""
+for n in names:
+    if (n in _norc_names) != (f'href="reference/{stem[n]}.html"><code>{n}</code>' in _vsec):
+        claim_problems.append(f"verification: {n} is {'' if n in _norc_names else 'not '}labelled No R counterpart but {'is not ' if n in _norc_names else 'is '}in the list of names with no R counterpart")
+    if n in _norc_names and (gen.NAMEMAP[n]["r_names"] or gen.ASSIGN[n][1] or gen._TR_OF.get(n)):
+        claim_problems.append(f"{n}: labelled No R counterpart although it has R names, an evidence group or a translation test")
+for n in names:
+    if SP_.key_of_display(ref_label.get(n)) == "mk":
+        _ids = [i for _g, i in gen.name_set_aside(n)]
+        _kk = int(_re.search(r"Measured, (\d+) case", ref_label[n]).group(1))
+        _pg = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
+        if _kk != len(_ids) or not _ids or any(f"<code>{i}</code>" not in _pg for i in _ids):
+            claim_problems.append(f"{n}: label says {ref_label[n]!r} but the page does not list exactly its {len(_ids)} set-aside case ids {_ids}")
+        if any(gen.final_labels()["key"][k] != "measured" for k in gen.ASSIGN[n][1]):
+            claim_problems.append(f"{n}: Measured with cases set aside but a group of the name is weaker than Measured")
+# a group that sets cases aside has every unmatched case in the set-aside list (the rule is recomputed above from passes + set_aside == cases)
+for k, r in gen.FRESH.items():
+    if r.get("set_aside") and (r["passes"] + len(r["set_aside"]) != r["cases"] or r["gaps"] or not r["tol"]):
+        claim_problems.append(f"group {k}: cases are set aside but its counts, gaps or tolerance do not allow it")
 # every tolerance the paragraph lists is shown on the row(s) it belongs to, and no such row says 'no tolerance is recorded' without qualification
 for _n, _t, _e, _m, _keys in gen.TOL_FAMILIES:
     for k in _keys:
@@ -859,7 +886,7 @@ for n in names:
         if "Julia site wording" in m_.group(3) or "group result)" in m_.group(3):
             rd_problems.append(f"reference/{n}: Julia Status cell uses the other site's wording")
 # one distinct badge colour per status label, and every badge of a label uses its colour
-if len(set(SP_.CSS.values())) != len(SP_.CSS):
+if len(set(v for k, v in SP_.CSS.items() if k != "mk")) != len([k for k in SP_.CSS if k != "mk"]) or SP_.CSS["mk"] != SP_.CSS["measured"]:     # Measured, K cases set aside keeps the Measured colour
     rd_problems.append(f"status_policy.CSS: two labels share a badge colour {SP_.CSS}")
 _css = (HERE / "_theme" / "pydata_like" / "static" / "pydata-like.css").read_text(encoding="utf-8")
 for _k, _c in SP_.CSS.items():

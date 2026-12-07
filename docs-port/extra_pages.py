@@ -40,6 +40,16 @@ def show(key: str) -> str:
     return NA_LABEL if key == "na" else SP.DISPLAY[key]
 
 
+def entry_show(fstem: str, e: dict, tg: list) -> str:
+    """The shown label of an entry: its key's text, except that an entry that reads Measured and covers only names that read 'Measured, K cases set aside' shows that label."""
+    key = entry_key(fstem, e)
+    if key == "measured" and NAME_LABEL is not None and tg:
+        shown = {name_show(n) for n in tg}
+        if len(shown) == 1 and SP.key_of_display(next(iter(shown))) == "mk":
+            return next(iter(shown))
+    return show(key)
+
+
 def entry_key(fstem: str, e: dict) -> str:
     if ENTRY_LABEL is not None:
         return ENTRY_LABEL(fstem, e)
@@ -123,7 +133,7 @@ _NAME_EXTRA = {
     "fitstats": " Caution: " + FIT_STORY,
     "hatvalues": " Caution: for rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components.",
     "permutest": " Random numbers: permutest uses the code's own copy of R's generator, so a given seed reproduces R's permutations; only if you pass rng= does it use NumPy's generator, which does not match R.",
-    "ranef": " Caution: for rma.mv, ranef is part of the 3 December comparison and the case with moderators is just outside the tolerance; for rma_mh and rma_peto, ranef and blup give different error text from R.",
+    "ranef": " Caution: for rma.mv, ranef is part of the 3 December comparison and the case with moderators is just outside the tolerance.",
 }
 
 
@@ -424,7 +434,8 @@ def compare_page(here: Path, exports: list, stems: dict, namemap: dict, pkg: dic
                 hbadges = " ".join(f'<span class="badge {_CLASS[SP.key_of_display(k)]}">{esc(k)}</span> <span class="small">({esc(", ".join(by_lab[k]))})</span>'
                                    for k in sorted(by_lab, key=lambda k: SP.ORDER[SP.key_of_display(k)]))
             else:
-                hbadges = f'<span class="badge {_CLASS[lab]}">{esc(show(lab))}</span>'
+                _hs = entry_show(fstem_of[cid], e, tg if not own_nv else [])
+                hbadges = f'<span class="badge {_CLASS[SP.key_of_display(_hs) or lab]}">{esc(_hs)}</span>'
             own_note = (' <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that '
                         "function's own status, which comes from its own record (a recorded group comparison or a translation test).</span>") if (own_nv and tg and lab == "nv"
                                                                                                          and NAME_LABEL is not None and any(NAME_LABEL(n) != "nv" for n in tg)) else ""
@@ -501,7 +512,7 @@ def check(root: Path, here: Path, exports: list, stems: dict, namemap: dict) -> 
             bad.append(f"compared-with-r: unknown entry id {cid}")
             continue
         labs = re.findall(r'<h3>.*?<span class="badge [a-z]+">([^<]*)</span>', body, re.S)
-        want = show(entry_key(fstem_by_id[cid], e))
+        want = entry_show(fstem_by_id[cid], e, ref_targets(e, exports, namemap) if _KEY_OF_EFF[eff(e)[0]] not in ("nv", "na") else [])
         if not labs or not (labs[0] in ALLOWED or SP.is_label(labs[0])) or labs[0] != want:
             bad.append(f"compared-with-r: {e['r_name']}: status {labs[:1]} is not the allowed label {want!r}")
         rec_dd = re.search(r"<dt>What was recorded</dt><dd>(.*?)</dd>", body, re.S)

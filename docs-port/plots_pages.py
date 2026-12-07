@@ -416,7 +416,7 @@ def _page(p, state, vers, stems, evidence=False):
 
 
 def _lesson(p, state, vers, stems):
-    """The lesson page: the Python figure, its script, how to read it, links. The side-by-side figures are on r-check/plots/<id>."""
+    """The lesson page: the Python figure, then its script, how to read it, links. The side-by-side figures are on r-check/plots/<id>."""
     global rel
     rel = "../"
     miss = [f for f in p["figs"] if _missing(f, "py")]
@@ -426,13 +426,7 @@ def _lesson(p, state, vers, stems):
     h.append(f'<h2 id="what-it-shows">What it shows</h2><p>{_inline(p["shows"])}</p>')
     data = p.get("data", "<code>dat.bcg</code>, 13 trials, log risk ratio, random-effects model fitted by REML.")
     h.append(f'<p class="small">Function: <code>{esc(p["fn"])}</code>. Data: {data}</p>')
-    h.append('<h2 id="code">Code</h2>')
-    for fig in p["figs"]:
-        if len(p["figs"]) > 1:
-            h.append(f'<h3 id="code-{fig}">{esc(fig.replace("-", " ").capitalize())}</h3>')
-        f = SHARED / "scripts" / "py" / f"{fig}-py.py"
-        code = _clean_code(f.read_text(encoding="utf-8")) if f.exists() else "# No Python script is available for this figure yet."
-        h.append(f'<pre><code>{esc(code)}</code></pre>')
+    # the figure comes first (a reader looks, then reads the script), as on the Julia site
     h.append('<h2 id="figure">Figure</h2>')
     for fig in p["figs"]:
         if len(p["figs"]) > 1:
@@ -445,6 +439,13 @@ def _lesson(p, state, vers, stems):
             short = p["alt"][fig].split(":")[0] if ":" in p["alt"][fig] else p["name"]
             h.append(f'<figure class="plotfig lesson"><a href="{rel}_static/plots/{s_["full"]}"><img src="{rel}_static/plots/{shown}" alt="{esc(p["alt"][fig])} (Python version)" loading="lazy"></a>'
                      f'<figcaption>{esc(short)}. Click for the full-size image.</figcaption></figure>')
+    h.append('<h2 id="code">Code</h2>')
+    for fig in p["figs"]:
+        if len(p["figs"]) > 1:
+            h.append(f'<h3 id="code-{fig}">{esc(fig.replace("-", " ").capitalize())}</h3>')
+        f = SHARED / "scripts" / "py" / f"{fig}-py.py"
+        code = _clean_code(f.read_text(encoding="utf-8")) if f.exists() else "# No Python script is available for this figure yet."
+        h.append(f'<pre><code>{esc(code)}</code></pre>')
     h.append(f'<h2 id="how-to-read-this">How to read this</h2><p>{_inline(p["look"])}</p>')
     links = []
     _c = None

@@ -12,14 +12,16 @@ These are coverage targets, not names re-exported by the Python package. The Pyt
 |---|---:|---|
 | works | 148 | A Python function with the R name (dots as underscores) exists and was run against R. |
 | works-different | 126 | An S3 method without its own Python name (for example `print.rma.uni`, `confint.rma.mv`, `forest.rma`); it is reached through the generic (`print`, `confint`, `forest`). |
-| missing | 5 | `[.list.rma`, `coef.permutest.rma.uni`, `coef.summary.rma`, `metafor.news`, `plot.vif.rma`. |
+| missing | 5 | The probe finds no Python function under R's own name: `[.list.rma`, `coef.permutest.rma.uni`, `coef.summary.rma`, `metafor.news`, `plot.vif.rma`. Four of them are reached under another name (`subset_list_rma`, `coef` for the two `coef` methods, `plot_vif`); only `metafor.news` has no Python counterpart. |
 
-The package exports 294 names (`metafor.__all__`), which also include result types and data-frame helper classes that have no R export.
+The package exports 296 names (`metafor.__all__`), which also include result types and data-frame helper classes that have no R export.
+
+This table says whether a function exists under R's name. Two other counts say how well the functions agree with R, and they differ from this one and from each other because they count different things: the independent review of R's 279 names (268 done, 10 partial, 1 not applicable at the recount of 2 December 2026) and the site's labels for the 296 exported names (84 Measured, 67 Partly matches R, 69 Checked against R by a translation test, 76 NOT VERIFIED against R in the build of 4 December 2026). [COMPATIBILITY.md](COMPATIBILITY.md) explains the three counts.
 
 ## What is covered
 
 - Models: `rma` and `rma_uni` (FE, random-effects and mixed-effects models, location-scale models through `scale=`), `rma_mv`, `rma_mh`, `rma_peto`, `rma_glmm` (its own engine, checked against `lme4`), `selmodel` and `matreg`.
-- Effect sizes and data helpers: `escalc`, `vcalc`, `conv_*`, the `transf_*` family (57 functions), `to_long`, `to_table`, `to_wide`, `dfround` and the `fmt*` helpers.
+- Effect sizes and data helpers: `escalc`, `vcalc`, `conv_*`, the `transf_*` family (58 functions), `to_long`, `to_table`, `to_wide`, `dfround` and the `fmt*` helpers.
 - Inference and diagnostics: `predict`, `confint`, `anova`, `permutest`, `profile`, `robust`, `vif`, `blup`, `ranef`, `leave1out`, `cumul`, `influence` and related residuals and weights.
 - Bias tests: `trimfill`, `fsn`, `regtest`, `ranktest`, `hettest`, `tes`.
 - Plots (with matplotlib): `forest`, `funnel`, `baujat`, `radial`, `labbe`, `llplot`, `gosh`, `regplot`, `addpoly` and the `plot` methods.
@@ -28,7 +30,7 @@ The package exports 294 names (`metafor.__all__`), which also include result typ
 
 The list that is kept up to date is the Limitations page of the site. In short:
 
-- The five names marked `missing` above.
+- `metafor.news` (the other four names marked `missing` above are reached under another name).
 - Options that raise a "not implemented" error rather than return a wrong answer; the Limitations page lists them (for `selmodel` three of R's optimisers are among them).
 - Location-scale models, `rma_glmm`, `selmodel` and some plot and print outputs are recorded as partial: the site lists the cases that do not yet agree with R.
 - Output of drawing functions is re-drawn with matplotlib and is not a pixel copy of R's graphics.

@@ -1081,6 +1081,8 @@ _SM_INTRO = ("This code imports statsmodels, which metafor for Python does not i
              "The output below was printed by a run in a separate Python 3.13 environment that already had statsmodels 0.15.0 (NumPy 2.3.3, SciPy 1.16.2, pandas 2.3.3); nothing was installed to make it. "
              "What the code prints:")
 _OUT_INTRO = {"notes/regression-with-rma": _SM_INTRO, "notes/two-stage-analysis": _SM_INTRO}   # pages whose code needs statsmodels
+_OUT_INTRO["analyses/crede2010"] = ("What the code above prints, once the data set has been exported from R as the comment at the top of the code says "
+                                    "(it is not bundled with the Python package):")
 
 
 def restructure_page(md: str, sec: str, name: str) -> str:
@@ -2104,7 +2106,7 @@ def check(ROOT: Path, HERE: Path) -> list[str]:
     ix = ROOT / "index.html"
     if ix.exists():
         it = re.sub(r"\s+", " ", _text(ix.read_text(encoding="utf-8")))
-        if "is the Python version of the R package metafor" not in it or "Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer" not in it:
+        if "brings the R package metafor" not in it or "developed by Wolfgang Viechtbauer" not in it or "to Python users" not in it:
             probs.append("index.html: the sentence naming metafor for Python as the Python version is missing")
     probs += wave_check(ROOT, HERE)
     return probs
