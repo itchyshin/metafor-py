@@ -90,7 +90,7 @@ rt &lt;- regtest(res, model = &quot;rma&quot;, predictor = &quot;sei&quot;)
 rt</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (`contour2.R`, `contour2.py`) run these snippets
+These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (`contour2.R`, `contour2.py`) run these snippets
 and additionally write the numbers to a results file.
 
 ## Results

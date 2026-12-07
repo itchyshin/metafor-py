@@ -5,7 +5,7 @@
 # `conv_2x2`
 
 ```{raw} html
-<p class="rd-title sig-summary">Reconstruct Cell Frequencies of 2×2 Tables</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.conv_2x2(</span><span class="sig-l">    ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None,</span><span class="sig-l">    spec=None, ppv=None, npv=None, correct=True, drop01=True, data=None,</span><span class="sig-l">    include=None, var_names=(&#x27;ai&#x27;, &#x27;bi&#x27;, &#x27;ci&#x27;, &#x27;di&#x27;), append=True,</span><span class="sig-l">    replace=&quot;ifna&quot;, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/conv.py#L714-L1006">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Reconstruct Cell Frequencies of 2×2 Tables</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.conv_2x2(</span><span class="sig-l">    ori=None, ri=None, x2i=None, ni=None, n1i=None, n2i=None, sens=None,</span><span class="sig-l">    spec=None, ppv=None, npv=None, correct=True, drop01=True, data=None,</span><span class="sig-l">    include=None, var_names=(&#x27;ai&#x27;, &#x27;bi&#x27;, &#x27;ci&#x27;, &#x27;di&#x27;), append=True,</span><span class="sig-l">    replace=&quot;ifna&quot;, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/conv.py#L715-L1007">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -327,61 +327,33 @@ print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'ai': array([36., nan, nan, nan]), 'bi': array([86., nan, nan, nan]), 'ci': array([20., nan, nan, nan]), 'di': array([98., nan, nan, nan]), 'oddsratio': array([ nan, 2.05,  nan,  nan]), 'phi': array([ nan,  nan, 0.15,  nan]), 'chisq': array([ nan,  nan,  nan, 4.61]), 'ni': array([ nan, 240., 240., 240.]), 'n1i': array([ nan, 122., 122., 122.]), 'n2i': array([nan, 56., 56., 56.])}
-     ai    bi    ci    di  oddsratio   phi  chisq     ni    n1i   n2i
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (49 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;ai&#x27;: array([36., nan, nan, nan]), &#x27;bi&#x27;: array([86., nan, nan, nan]), &#x27;ci&#x27;: array([20., nan, nan, nan]), &#x27;di&#x27;: array([98., nan, nan, nan]), &#x27;oddsratio&#x27;: array([ nan, 2.05,  nan,  nan]), &#x27;phi&#x27;: array([ nan,  nan, 0.15,  nan]), &#x27;chisq&#x27;: array([ nan,  nan,  nan, 4.61]), &#x27;ni&#x27;: array([ nan, 240., 240., 240.]), &#x27;n1i&#x27;: array([ nan, 122., 122., 122.]), &#x27;n2i&#x27;: array([nan, 56., 56., 56.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">     ai    bi    ci    di  oddsratio   phi  chisq     ni    n1i   n2i
 0  36.0  86.0  20.0  98.0        NaN   NaN    NaN    NaN    NaN   NaN
 1  36.0  86.0  20.0  98.0       2.05   NaN    NaN  240.0  122.0  56.0
 2  36.0  86.0  20.0  98.0        NaN  0.15    NaN  240.0  122.0  56.0
-3  36.0  86.0  20.0  98.0        NaN   NaN   4.61  240.0  122.0  56.0
-      ai     bi     ci     di  oddsratio   phi  chisq      ni     n1i    n2i
+3  36.0  86.0  20.0  98.0        NaN   NaN   4.61  240.0  122.0  56.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">      ai     bi     ci     di  oddsratio   phi  chisq      ni     n1i    n2i
 0  360.0  860.0  200.0  980.0        NaN   NaN    NaN     NaN     NaN    NaN
 1  360.0  860.0  200.0  980.0       2.05   NaN    NaN  2400.0  1220.0  560.0
 2  361.0  859.0  199.0  981.0        NaN  0.15    NaN  2400.0  1220.0  560.0
-3  360.0  860.0  200.0  980.0        NaN   NaN  52.19  2400.0  1220.0  560.0
-
-      yi     vi 
-1 0.5357 0.0017 
-
-      ai    bi    ci     di
-0  176.0  24.0  72.0  128.0
-      ai    bi    ci     di
-0  154.0  46.0  46.0  154.0
-   ai  bi  ci  di
-0 NaN NaN NaN NaN
-     ai    bi    ci    di
-0  40.0  60.0  60.0  40.0
-     ai    bi    ci    di
-0  60.0  40.0  40.0  60.0
-     ai    bi    ci    di
-0  28.0  14.0  12.0  18.0
-     ai    bi    ci    di
-0  29.0  13.0  11.0  19.0
-     ai    bi    ci    di
-0  28.0  14.0  12.0  18.0
-     ai    bi    ci    di
-0  28.0  14.0  12.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
-     ai   bi   ci    di
-0  28.0  5.0  7.0  18.0
+3  360.0  860.0  200.0  980.0        NaN   NaN  52.19  2400.0  1220.0  560.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;PHI&quot;, ai=[176], bi=[24], ci=[72], di=[128]))</code></p><pre class="out">      yi     vi 
+1 0.5357 0.0017 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(ri=0.54, ni=400, n1i=200, n2i=248).to_pandas())</code></p><pre class="out">      ai    bi    ci     di
+0  176.0  24.0  72.0  128.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(ri=0.54, ni=400, n1i=200, n2i=200).to_pandas())</code></p><pre class="out">      ai    bi    ci     di
+0  154.0  46.0  46.0  154.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(ri=0.54, ni=400, n1i=200, n2i=50).to_pandas())</code></p><pre class="out">   ai  bi  ci  di
+0 NaN NaN NaN NaN</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(x2i=-chisq, ni=200, n1i=100, n2i=100).to_pandas())</code></p><pre class="out">     ai    bi    ci    di
+0  40.0  60.0  60.0  40.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(x2i=chisq, ni=200, n1i=100, n2i=100).to_pandas())</code></p><pre class="out">     ai    bi    ci    di
+0  60.0  40.0  40.0  60.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40).to_pandas())</code></p><pre class="out">     ai    bi    ci    di
+0  28.0  14.0  12.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40).to_pandas())</code></p><pre class="out">     ai    bi    ci    di
+0  29.0  13.0  11.0  19.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40, correct=False).to_pandas())</code></p><pre class="out">     ai    bi    ci    di
+0  28.0  14.0  12.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40).to_pandas())</code></p><pre class="out">     ai    bi    ci    di
+0  28.0  14.0  12.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(ori=dor, n1i=pos, n2i=cases, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(sens=sens, spec=spec, ppv=ppv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(sens=sens, spec=spec, npv=npv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(sens=sens, ppv=ppv, npv=npv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(ori=dor, n1i=pos, n2i=cases, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
+0  28.0  5.0  7.0  18.0</pre></details>
 ```
 
 ```{raw} html
@@ -395,7 +367,7 @@ print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())
 <dl class="ev">
 <dt>Group</dt><dd>conv.2x2 (tetrachoric and 2x2 conversions)</dd>
 <dt>R reference cases</dt><dd>52</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>52 of the 52 R cases matched, 0 did not; 0 of the 52 are R errors, which Python also raised with the same text in 0 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>52 of the 52 R cases matched, 0 did not; 0 of the 52 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

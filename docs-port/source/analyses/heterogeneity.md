@@ -77,7 +77,7 @@ pred_lat = mf.predict(rg, newmods=np.array([20.0, 35.0, 50.0]).reshape(-1, 1))
 print(pred_lat)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

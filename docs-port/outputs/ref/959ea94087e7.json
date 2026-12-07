@@ -1,0 +1,52 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"OR\", ai=\"ai\", n1i=\"n1i\", ci=\"ci\", n2i=\"n2i\", data=load_dataset(\"dat.lee2004\"))",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "\n   id        study year ai n1i ci n2i      yi     vi \n1   1      Agarwal 2000 18 100 20 100 -0.1301 0.1303 \n2   2      Agarwal 2002  5  50 18  50 -1.6219 0.3090 \n3   3     Alkaissi 1999  9  20  7  20  0.4184 0.4218 \n4   4     Alkaissi 2002 32 135 31 139  0.0792 0.0825 \n5   5        Allen 1994  9  23 10  23 -0.1795 0.3595 \n6   6 Andrzejowski 1996 11  18 12  18 -0.2412 0.4838 \n7   7       Duggal 1998 69 122 80 122 -0.3805 0.0697 \n8   8       Dundee 1986  3  25 12  25 -1.9124 0.5390 \n9   9 Ferrera-Love 1996  1  30  1  30  0.0000 2.0690 \n10 10       Gieron 1993 11  30 19  30 -1.0931 0.2871 \n11 11       Harmon 1999  7  44 16  39 -1.3021 0.2759 \n12 12       Harmon 2000  4  47  6  47 -0.4531 0.4643 \n13 13           Ho 1996  1  30 13  30 -3.0990 1.1702 \n14 14         Rusy 2002 24  40 71  80 -1.6600 0.2294 \n15 15         Wang 2002 16  50 53  88 -1.1687 0.1394 \n16 16       Zarate 2001 28 110 25 111  0.1610 0.0995 \n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nRandom-Effects Model (k = 16; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.3526 (SE = 0.2254)\ntau (square root of estimated tau^2 value):      0.5938\nI^2 (total heterogeneity / total variability):   62.35%\nH^2 (total variability / sampling variability):  2.66\n\nTest for Heterogeneity:\nQ(df = 15) = 38.4231, p-val = 0.0008\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.6820  0.2013  -3.3877  0.0007  -1.0766  -0.2874  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "funnel(res, yaxis=\"seinv\", refline=0, xlim=(-3, 3), ylim=(0.5, 3.5), steps=7, digits=1, back=\"white\")",
+   "out": ""
+  },
+  {
+   "src": "print(hc(res))",
+   "out": "\n    method   tau2 estimate     se   ci.lb   ci.ub \nrma   REML 0.3526  -0.6820 0.2013 -1.0766 -0.2874 \nhc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 \n\n"
+  },
+  {
+   "src": "print(hc(res, transf=np.exp))",
+   "out": "\n    method   tau2 estimate  ci.lb  ci.ub \nrma   REML 0.3526   0.5056 0.3408 0.7502 \nhc      DL 0.3325   0.5978 0.3681 0.9709 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.0,
+ "python": "3.13.2"
+}

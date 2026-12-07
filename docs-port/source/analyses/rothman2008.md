@@ -62,7 +62,7 @@ g_al_ml = mf.rma_glmm(measure="OR", model="CM.AL", method="ML", **cells)
 print(g_fs_ml.beta, g_fs_ml.se, g_fs_ml.tau2)
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started).
+The snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

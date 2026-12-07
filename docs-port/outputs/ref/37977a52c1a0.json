@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, rma_mv, confint, as_data_frame_list_confint",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.konstantopoulos2011\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ 1 | district/school\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "ci = confint(res)",
+   "out": ""
+  },
+  {
+   "src": "print(ci)",
+   "out": "\n          estimate  ci.lb  ci.ub \nsigma^2.1   0.0651 0.0222 0.2072 \nsigma.1     0.2551 0.1491 0.4552 \n\n          estimate  ci.lb  ci.ub \nsigma^2.2   0.0327 0.0163 0.0628 \nsigma.2     0.1809 0.1276 0.2507 \n\n"
+  },
+  {
+   "src": "print(as_data_frame_list_confint(ci))",
+   "out": "[[0.06506194 0.02223279 0.20724173]\n [0.25507243 0.14910664 0.4552381 ]\n [0.03273652 0.01627353 0.06282546]\n [0.18093235 0.12756774 0.25065007]]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.1,
+ "python": "3.13.2"
+}

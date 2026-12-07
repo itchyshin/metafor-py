@@ -62,7 +62,7 @@ fig, ax = render(r["trace"], figsize=(7, 5.5)); fig.set_size_inches(7, 5.5)
 fig.savefig("fig-regplot-Python.png", dpi=150); plt.close(fig)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). In the Python snippet the centred latitude is computed before `escalc` on purpose; see the note at the end of the page.
+These snippets run on their own from the project folder (see Getting started). In the Python snippet the centred latitude is computed before `escalc` on purpose; see the note at the end of the page.
 
 ## Output
 

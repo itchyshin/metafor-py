@@ -9,7 +9,7 @@ orphan: true
 # `influence.rma.mv`
 
 ```{raw} html
-<p class="rd-title">Model Diagnostics for &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="influence.rma.mv.html"><code>influence.rma.mv</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.mv.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cooks.distance.rma.mv</code>, <code>dfbetas.rma.mv</code>, <code>hatvalues.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a> <span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></li><li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a> <span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></li><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li></ul>
+<p class="rd-title">Model Diagnostics for &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="influence.rma.mv.html"><code>influence.rma.mv</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.mv.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cooks.distance.rma.mv</code>, <code>dfbetas.rma.mv</code>, <code>hatvalues.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance_mv.html"><code>cooks_distance_mv</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../dfbetas_mv.html"><code>dfbetas_mv</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a>)</span></li></ul>
 ```
 
 ```{raw} html
@@ -29,10 +29,14 @@ orphan: true
 
 # S3 method for class 'rma.mv'
 cooks_distance(
-    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False
+    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
 )
 # S3 method for class 'rma.mv'
-dfbetas(x, cluster=None, reestimate=True, na_action=None)
+dfbetas(
+    x, cluster=None, reestimate=True, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mv'
 hatvalues(x, type="diagonal", na_action=None)
 ```
@@ -40,7 +44,7 @@ hatvalues(x, type="diagonal", na_action=None)
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>A model fitted with rma_mv.<br><span class="small">Python: Named x in Python.</span></td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> Whether a progress bar should be shown (R default FALSE).<br><span class="small">Python: Not available in Python yet: progress bars are not implemented.</span></td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector (list or numpy array) to specify a clustering variable to use for computing the Cook&#x27;s distances and DFBETAS values. If unspecified, these measures are computed based on the individual estimates.</td></tr><tr data-args="reestimate" data-r="reestimate"><td><code>reestimate</code></td><td><code>reestimate</code></td><td><code>True</code></td><td>Whether variance/correlation components should be re-estimated after deletion of the $i$th case.</td></tr><tr data-args="" data-r="parallel"><td><em>not available</em></td><td><code>parallel</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Whether parallel processing should be used (R: &quot;no&quot;, &quot;snow&quot;, or &quot;multicore&quot;).<br><span class="small">Python: Not available in Python yet: the refits always run one after the other.</span></td></tr><tr data-args="" data-r="ncpus"><td><em>not available</em></td><td><code>ncpus</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Number of processes to use in the parallel processing.<br><span class="small">Python: Not available in Python yet: there is no parallel processing.</span></td></tr><tr data-args="" data-r="cl"><td><em>not available</em></td><td><code>cl</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">Python: Not available in Python yet: there is no parallel processing.</span></td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;diagonal&quot;</code></td><td>Whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned.<br><span class="small">Python: Hatvalues only.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: Python does not take extra arguments here.</span></td></tr><tr data-args="btt" data-r="..."><td><code>btt</code></td><td><code>...</code></td><td><code>None</code></td><td><strong>In R passed through <code>...</code> (as <code>btt</code>).</strong> Which model coefficients are used in the Cook&#x27;s distance (indices or a string to search for in the coefficient names). If unspecified, all coefficients are used. <span class="small">R passes it through ...</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How cases with missing values are handled in the result: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot;, or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>A model fitted with rma_mv.<br><span class="small">Python: Named x in Python.</span></td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> Whether a progress bar should be shown (R default FALSE).<br><span class="small">Python: Not available in Python yet: progress bars are not implemented.</span></td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector (list or numpy array) to specify a clustering variable to use for computing the Cook&#x27;s distances and DFBETAS values. If unspecified, these measures are computed based on the individual estimates.</td></tr><tr data-args="reestimate" data-r="reestimate"><td><code>reestimate</code></td><td><code>reestimate</code></td><td><code>True</code></td><td>Whether variance/correlation components should be re-estimated after deletion of the $i$th case.</td></tr><tr data-args="parallel" data-r="parallel"><td><code>parallel</code></td><td><code>parallel</code></td><td><code>&quot;no&quot;</code></td><td><strong>Not available yet.</strong> Whether parallel processing should be used (R: &quot;no&quot;, &quot;snow&quot;, or &quot;multicore&quot;).<br><span class="small">Python: Not available in Python yet: the refits always run one after the other.</span></td></tr><tr data-args="ncpus" data-r="ncpus"><td><code>ncpus</code></td><td><code>ncpus</code></td><td><code>1</code></td><td><strong>Not available yet.</strong> Number of processes to use in the parallel processing.<br><span class="small">Python: Not available in Python yet: there is no parallel processing.</span></td></tr><tr data-args="cl" data-r="cl"><td><code>cl</code></td><td><code>cl</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> Optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">Python: Not available in Python yet: there is no parallel processing.</span></td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;diagonal&quot;</code></td><td>Whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned.<br><span class="small">Python: Hatvalues only.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: Python does not take extra arguments here.</span></td></tr><tr data-args="btt" data-r="..."><td><code>btt</code></td><td><code>...</code></td><td><code>None</code></td><td><strong>In R passed through <code>...</code> (as <code>btt</code>).</strong> Which model coefficients are used in the Cook&#x27;s distance (indices or a string to search for in the coefficient names). If unspecified, all coefficients are used. <span class="small">R passes it through ...</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How cases with missing values are handled in the result: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot;, or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr></tbody></table>
 ```
 
 ## Details
@@ -112,14 +116,7 @@ print(hatvalues(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Multivariate Meta-Analysis Model (k = 56; method: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (47 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
 
 Variance Components:
 
@@ -128,7 +125,7 @@ sigma^2.1  0.0651  0.2551     11     no         district
 sigma^2.2  0.0327  0.1809     56     no  district/school 
 
 Test for Heterogeneity:
-Q(df = 55) = 578.8640, p-val < .0001
+Q(df = 55) = 578.8640, p-val &lt; .0001
 
 Model Results:
 
@@ -136,9 +133,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
   0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-[1.96521220e-03 2.98976843e-03 2.63814019e-03 3.87336819e-03
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(x[&quot;values&quot;])</code></p><pre class="out">[1.96521220e-03 2.98976843e-03 2.63814019e-03 3.87336819e-03
  1.95456247e-04 2.04967166e-02 1.17282060e-03 3.91380586e-03
  3.64629405e-03 3.85006783e-04 4.11167328e-04 5.63693282e-03
  8.69746246e-03 6.05250248e-04 4.75972920e-03 1.52726133e-05
@@ -151,11 +146,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  1.04800899e-04 3.32074164e-03 6.41225069e-03 3.83109772e-05
  3.93714415e-03 1.78043280e-03 1.37440837e-03 2.47976698e-02
  2.28184628e-02 2.80363638e-04 3.45369840e-03 1.10186728e-02
- 1.40534813e-04 1.25786933e-02 1.60617303e-03 4.73373854e-03]
-[6.93784140e-02 1.61880605e-02 4.19849759e-02 1.19208945e-01
+ 1.40534813e-04 1.25786933e-02 1.60617303e-03 4.73373854e-03]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(x[&quot;values&quot;])</code></p><pre class="out">[6.93784140e-02 1.61880605e-02 4.19849759e-02 1.19208945e-01
  2.13566370e-02 1.01450698e-01 5.58517486e-01 6.56500672e-02
- 3.74385172e-03 5.48839760e-02 3.44164653e-04]
-[0.01824641 0.01824641 0.01556215 0.01556215 0.02430599 0.02430599
+ 3.74385172e-03 5.48839760e-02 3.44164653e-04]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.01824641 0.01824641 0.01556215 0.01556215 0.02430599 0.02430599
  0.02379682 0.02002198 0.02862871 0.02106863 0.03566806 0.01828835
  0.02625355 0.02625355 0.02427148 0.01870008 0.0243473  0.02563768
  0.02633556 0.00814959 0.00847085 0.00830712 0.00785182 0.00814959
@@ -164,7 +157,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  0.0129002  0.0129002  0.0129002  0.0129002  0.0129002  0.01683693
  0.01645196 0.01683693 0.01724034 0.01573254 0.01573254 0.01823172
  0.01823172 0.01852232 0.01852232 0.01852232 0.01748465 0.0182466
- 0.02099082 0.02099082]
+ 0.02099082 0.02099082]</pre></details>
 ```
 
 ```{raw} html

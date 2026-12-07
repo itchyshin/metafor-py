@@ -1,0 +1,40 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, reporter",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "slab = [f\"{a}, {int(y)}\" for a, y in zip(dat_bcg[\"author\"], dat_bcg[\"year\"])]",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "reporter(res)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.9,
+ "python": "3.13.2"
+}

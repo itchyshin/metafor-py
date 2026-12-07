@@ -5,7 +5,7 @@
 # `dfround`
 
 ```{raw} html
-<p class="rd-title sig-summary">Round Variables in a Data Frame</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.dfround(x, digits=None, drop0=True)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/helpers.py#L173-L263">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Round Variables in a Data Frame</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.dfround(x, digits=None, drop0=True)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/helpers.py#L174-L264">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -128,20 +128,13 @@ print(dfround(tab, digits=[2, 3, 2, 3, 2, 2]).to_pandas())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-         estimate         se      zval      pval      ci.lb      ci.ub
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (8 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(tab.to_pandas())</code></p><pre class="out">         estimate         se      zval      pval      ci.lb      ci.ub
 intrcpt -3.545505  29.095880 -0.121856  0.903013 -60.572382  53.481371
 ablat   -0.028011   0.010234 -2.737069  0.006199  -0.048070  -0.007953
-year     0.001908   0.014684  0.129909  0.896639  -0.026872   0.030687
-         estimate      se  zval   pval  ci.lb  ci.ub
+year     0.001908   0.014684  0.129909  0.896639  -0.026872   0.030687</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dfround(tab, digits=[2, 3, 2, 3, 2, 2]).to_pandas())</code></p><pre class="out">         estimate      se  zval   pval  ci.lb  ci.ub
 intrcpt     -3.55  29.096 -0.12  0.903 -60.57  53.48
 ablat       -0.03   0.010 -2.74  0.006  -0.05  -0.01
-year         0.00   0.015  0.13  0.897  -0.03   0.03
+year         0.00   0.015  0.13  0.897  -0.03   0.03</pre></details>
 ```
 
 ```{raw} html
@@ -155,7 +148,7 @@ year         0.00   0.015  0.13  0.897  -0.03   0.03
 <dl class="ev">
 <dt>Group</dt><dd>replmiss, dfround</dd>
 <dt>R reference cases</dt><dd>88</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>88 of the 88 R cases matched, 0 did not; 8 of the 88 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 3.5e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>88 of the 88 R cases matched, 0 did not; 8 of the 88 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 3.5e-15 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

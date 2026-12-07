@@ -65,7 +65,7 @@ fig, ax = render(tr, figsize=(8, 6.5)); fig.set_size_inches(8, 6.5)
 fig.savefig("funnel_Python.png", dpi=200); plt.close(fig)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Figures
 

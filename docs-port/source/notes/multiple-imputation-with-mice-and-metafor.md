@@ -110,7 +110,7 @@ ci_ub  = qbar + stats.t.ppf(0.975, df) * se
 tau2_mean = np.mean([float(np.ravel(f.tau2)[0]) for f in fits])
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started) (the Python snippet uses scipy for the t distribution).
+The snippets run on their own from the project folder (see Getting started) (the Python snippet uses scipy for the t distribution).
 
 ## Output
 

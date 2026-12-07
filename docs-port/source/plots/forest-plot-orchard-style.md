@@ -86,7 +86,7 @@ fig.savefig("forest_orchard_Python.png", dpi=150)
 plt.close(fig)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself. The Python snippet also sets the x axis title (`Correlation`) with one extra line, because the renderer does not draw it. The first subphylum is drawn at the top.
+These snippets run on their own from the project folder (see Getting started). In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself. The Python snippet also sets the x axis title (`Correlation`) with one extra line, because the renderer does not draw it. The first subphylum is drawn at the top.
 
 ## Results
 

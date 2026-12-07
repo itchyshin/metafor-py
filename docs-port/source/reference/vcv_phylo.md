@@ -5,7 +5,7 @@
 # `vcv_phylo`
 
 ```{raw} html
-<p class="rd-title sig-summary">Brownian-motion covariance matrix of the tips of a tree, as ape::vcv.phylo(): element (i, j) is the length of the path that tips i and j share from the root (a root edge is ignored).  ``tree`` is a Newick string (for example ``load_dataset(&quot;dat.moura2021&quot;, &quot;tree&quot;)``).  With ``corr=True`` the correlation matrix is returned.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vcv_phylo(tree, corr=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/datasets.py#L375-L406">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Brownian-motion covariance matrix of the tips of a tree, as ape::vcv.phylo(): element (i, j) is the length of the path that tips i and j share from the root (a root edge is ignored).  ``tree`` is a Newick string (for example ``load_dataset(&quot;dat.moura2021&quot;, &quot;tree&quot;)``).  With ``corr=True`` the correlation matrix is returned.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vcv_phylo(tree, corr=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/datasets.py#L406-L442">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -40,7 +40,16 @@ lengths first, e.g. ``ape::compute.brlen()``).</pre>
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (rma.glmm and utilities comparison record): 2 line(s), but no row of those reports compares it with R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>ape::vcv.phylo (14 typed Newick trees x corr, two error cases)</dd>
+<dt>R reference cases</dt><dd>30</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>30 of the 30 R cases matched, 0 did not; 2 of the 30 are R errors, which Python also raised with the same text in 2 (first run on 5 December 2026 at 11:01, after the fixes made at about 10:51 (not blind to them), with R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0 and ape 5.8.1; post-fix rerun on 6 December 2026 of the Python side only, against the same stored R results and tolerances (not blind to the fixes): this rerun is the basis of the label)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Checked against the nearest R behaviour because these names have no R function of their own; the R function, option, dataset or file read that each stands for is named in the group label. No change was made to the comparison after its first run (adapters, R results, tolerances and inputs were fixed before it). Cases held only to &#x27;both sides stop&#x27; (kind T) show only that both sides stop, not that the messages agree. Not covered: 4 R datasets that Python does not bundle, and 37 Python names with no R function at all. Three passes compare empty or NULL results. The counts rest on the comparison&#x27;s own rule; a second check counts 656 matches and 8 not matched when a missing name is counted as a failure. 2 of the 30 cases are held only to &#x27;both sides stop&#x27; (kind T); the message texts are equal in 2 and differ in 0. Tip labels for trees without branch lengths come from a text scan in the comparison script. With one input moved by 1e-12, R&#x27;s own result moves beyond the tolerance in 1 case(s) (phylo/zerolen/corr-TRUE); all of them are counted as matched. Post-fix rerun, 6 December 2026, not blind: the first run on 5 December matched 660 of the 664 cases; after <code>metafor</code> for Python was fixed, the Python side was run again against the same stored R results and the same tolerances and matched 662 of the 664. No case changed from matched to unmatched. The two unmatched cases are read as a fault of the comparison script, not of <code>metafor</code> for Python: R&#x27;s reporter() stops with the same message as Python, but the script took an empty file left on disk as written output. This page&#x27;s label rests on the rerun (662 of 664). No case of this group changed in the rerun. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#ln_vcv_phylo_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

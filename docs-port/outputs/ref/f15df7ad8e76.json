@@ -1,0 +1,164 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, conv_wald, summary_escalc",
+   "out": ""
+  },
+  {
+   "src": "from metafor._rhelp import R_NA",
+   "out": ""
+  },
+  {
+   "src": "def col(s, *names):\n    for n in names:\n        try:\n            return np.asarray(s[n], float)\n        except Exception:\n            pass\n    raise KeyError(names)",
+   "out": ""
+  },
+  {
+   "src": "dat = {\"or\": np.array([1.37, 1.89]), \"or.lb\": np.array([1.03, 1.60]), \"or.ub\": np.array([1.82, 2.23])}",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'or': array([1.37, 1.89]), 'or.lb': array([1.03, 1.6 ]), 'or.ub': array([1.82, 2.23])}\n"
+  },
+  {
+   "src": "dat = conv_wald(out=\"or\", ci_lb=\"or.lb\", ci_ub=\"or.ub\", data=dat, transf=np.log)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "     or  or.lb  or.ub        yi        vi\n0  1.37   1.03   1.82  0.314811  0.021091\n1  1.89   1.60   2.23  0.636577  0.007173\n"
+  },
+  {
+   "src": "d0 = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = {k: d0[k] for k in (\"author\", \"year\", \"tpos\", \"tneg\", \"cpos\", \"cneg\")}",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'author': 0                  Aronson\n1         Ferguson & Simes\n2          Rosenthal et al\n3        Hart & Sutherland\n4     Frimodt-Moller et al\n5          Stein & Aronson\n6         Vandiviere et al\n7               TPT Madras\n8         Coetzee & Berjak\n9          Rosenthal et al\n10          Comstock et al\n11      Comstock & Webster\n12          Comstock et al\nName: author, dtype: object, 'year': 0     1948\n1     1949\n2     1960\n3     1977\n4     1973\n5     1953\n6     1973\n7     1980\n8     1968\n9     1961\n10    1974\n11    1969\n12    1976\nName: year, dtype: int64, 'tpos': 0       4\n1       6\n2       3\n3      62\n4      33\n5     180\n6       8\n7     505\n8      29\n9      17\n10    186\n11      5\n12     27\nName: tpos, dtype: int64, 'tneg': 0       119\n1       300\n2       228\n3     13536\n4      5036\n5      1361\n6      2537\n7     87886\n8      7470\n9      1699\n10    50448\n11     2493\n12    16886\nName: tneg, dtype: int64, 'cpos': 0      11\n1      29\n2      11\n3     248\n4      47\n5     372\n6      10\n7     499\n8      45\n9      65\n10    141\n11      3\n12     29\nName: cpos, dtype: int64, 'cneg': 0       128\n1       274\n2       209\n3     12619\n4      5761\n5      1079\n6       619\n7     87892\n8      7232\n9      1600\n10    27197\n11     2338\n12    17825\nName: cneg, dtype: int64}\n"
+  },
+  {
+   "src": "dat1 = escalc(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat1)",
+   "out": "\n                 author year tpos  tneg cpos  cneg      yi     vi \n1               Aronson 1948    4   119   11   128 -0.9387 0.3571 \n2      Ferguson & Simes 1949    6   300   29   274 -1.6662 0.2081 \n3       Rosenthal et al 1960    3   228   11   209 -1.3863 0.4334 \n4     Hart & Sutherland 1977   62 13536  248 12619 -1.4564 0.0203 \n5  Frimodt-Moller et al 1973   33  5036   47  5761 -0.2191 0.0520 \n6       Stein & Aronson 1953  180  1361  372  1079 -0.9581 0.0099 \n7      Vandiviere et al 1973    8  2537   10   619 -1.6338 0.2270 \n8            TPT Madras 1980  505 87886  499 87892  0.0120 0.0040 \n9      Coetzee & Berjak 1968   29  7470   45  7232 -0.4717 0.0570 \n10      Rosenthal et al 1961   17  1699   65  1600 -1.4012 0.0754 \n11       Comstock et al 1974  186 50448  141 27197 -0.3408 0.0125 \n12   Comstock & Webster 1969    5  2493    3  2338  0.4466 0.5342 \n13       Comstock et al 1976   27 16886   29 17825 -0.0173 0.0716 \n\n"
+  },
+  {
+   "src": "res1 = rma(\"yi\", \"vi\", data=dat1)",
+   "out": ""
+  },
+  {
+   "src": "print(res1)",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.3378 (SE = 0.1784)\ntau (square root of estimated tau^2 value):      0.5812\nI^2 (total heterogeneity / total variability):   92.07%\nH^2 (total variability / sampling variability):  12.61\n\nTest for Heterogeneity:\nQ(df = 12) = 163.1649, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7452  0.1860  -4.0057  <.0001  -1.1098  -0.3806  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "dat2 = None",
+   "out": ""
+  },
+  {
+   "src": "s1 = summary_escalc(dat1)",
+   "out": ""
+  },
+  {
+   "src": "s2 = summary_escalc(dat1, transf=np.exp)",
+   "out": ""
+  },
+  {
+   "src": "r2 = lambda v: np.round(np.asarray(v, float), 2)",
+   "out": ""
+  },
+  {
+   "src": "dat2 = {\"author\": np.asarray(dat[\"author\"], dtype=object), \"year\": np.asarray(dat[\"year\"], float)}",
+   "out": ""
+  },
+  {
+   "src": "for k in (\"tpos\", \"tneg\", \"cpos\", \"cneg\"):\n    dat2[k] = np.array(dat[k], float)",
+   "out": ""
+  },
+  {
+   "src": "dat2[\"or\"] = r2(col(s2, \"yi\"))",
+   "out": ""
+  },
+  {
+   "src": "dat2[\"pval\"] = r2(col(s1, \"pval\"))",
+   "out": ""
+  },
+  {
+   "src": "dat2[\"ci.lb\"] = r2(col(s2, \"ci.lb\", \"ci_lb\"))",
+   "out": ""
+  },
+  {
+   "src": "dat2[\"ci.ub\"] = r2(col(s2, \"ci.ub\", \"ci_ub\"))",
+   "out": ""
+  },
+  {
+   "src": "dat2[\"ntot\"] = dat2[\"tpos\"] + dat2[\"tneg\"] + dat2[\"cpos\"] + dat2[\"cneg\"]",
+   "out": ""
+  },
+  {
+   "src": "four = (\"tpos\", \"tneg\", \"cpos\", \"cneg\")",
+   "out": ""
+  },
+  {
+   "src": "for i in (0, 11):      # dat2[c(1,12), c(3:6, 9:10)] <- NA\n    for k in four + (\"ci.lb\", \"ci.ub\"):\n        dat2[k][i] = R_NA",
+   "out": ""
+  },
+  {
+   "src": "for i in (3, 8):       # dat2[c(4,9), c(3:6, 8)] <- NA\n    for k in four + (\"pval\",):\n        dat2[k][i] = R_NA",
+   "out": ""
+  },
+  {
+   "src": "for i in (1, 2, 4, 5, 6, 7, 9, 10, 12):   # dat2[c(2:3,5:8,10:11,13), c(7:10)] <- NA\n    for k in (\"or\", \"pval\", \"ci.lb\", \"ci.ub\"):\n        dat2[k][i] = R_NA",
+   "out": ""
+  },
+  {
+   "src": "dat2[\"ntot\"][~np.isnan(dat2[\"tpos\"])] = R_NA",
+   "out": ""
+  },
+  {
+   "src": "print(dat2)",
+   "out": "{'author': array(['Aronson', 'Ferguson & Simes', 'Rosenthal et al',\n       'Hart & Sutherland', 'Frimodt-Moller et al', 'Stein & Aronson',\n       'Vandiviere et al', 'TPT Madras', 'Coetzee & Berjak',\n       'Rosenthal et al', 'Comstock et al', 'Comstock & Webster',\n       'Comstock et al'], dtype=object), 'year': array([1948., 1949., 1960., 1977., 1973., 1953., 1973., 1980., 1968.,\n       1961., 1974., 1969., 1976.]), 'tpos': array([ nan,   6.,   3.,  nan,  33., 180.,   8., 505.,  nan,  17., 186.,\n        nan,  27.]), 'tneg': array([   nan,   300.,   228.,    nan,  5036.,  1361.,  2537., 87886.,\n          nan,  1699., 50448.,    nan, 16886.]), 'cpos': array([ nan,  29.,  11.,  nan,  47., 372.,  10., 499.,  nan,  65., 141.,\n        nan,  29.]), 'cneg': array([   nan,   274.,   209.,    nan,  5761.,  1079.,   619., 87892.,\n          nan,  1600., 27197.,    nan, 17825.]), 'or': array([0.39,  nan,  nan, 0.23,  nan,  nan,  nan,  nan, 0.62,  nan,  nan,\n       1.56,  nan]), 'pval': array([0.12,  nan,  nan,  nan,  nan,  nan,  nan,  nan,  nan,  nan,  nan,\n       0.54,  nan]), 'ci.lb': array([ nan,  nan,  nan, 0.18,  nan,  nan,  nan,  nan, 0.39,  nan,  nan,\n        nan,  nan]), 'ci.ub': array([ nan,  nan,  nan, 0.31,  nan,  nan,  nan,  nan, 1.  ,  nan,  nan,\n        nan,  nan]), 'ntot': array([  262.,    nan,    nan, 26465.,    nan,    nan,    nan,    nan,\n       14776.,    nan,    nan,  4839.,    nan])}\n"
+  },
+  {
+   "src": "dat2 = escalc(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat2)",
+   "out": ""
+  },
+  {
+   "src": "print(dat2)",
+   "out": "\n                 author year tpos  tneg cpos  cneg   or pval ci.lb ci.ub  ntot \n1               Aronson 1948   NA    NA   NA    NA 0.39 0.12    NA    NA   262 \n2      Ferguson & Simes 1949    6   300   29   274   NA   NA    NA    NA    NA \n3       Rosenthal et al 1960    3   228   11   209   NA   NA    NA    NA    NA \n4     Hart & Sutherland 1977   NA    NA   NA    NA 0.23   NA  0.18  0.31 26465 \n5  Frimodt-Moller et al 1973   33  5036   47  5761   NA   NA    NA    NA    NA \n6       Stein & Aronson 1953  180  1361  372  1079   NA   NA    NA    NA    NA \n7      Vandiviere et al 1973    8  2537   10   619   NA   NA    NA    NA    NA \n8            TPT Madras 1980  505 87886  499 87892   NA   NA    NA    NA    NA \n9      Coetzee & Berjak 1968   NA    NA   NA    NA 0.62   NA  0.39  1.00 14776 \n10      Rosenthal et al 1961   17  1699   65  1600   NA   NA    NA    NA    NA \n11       Comstock et al 1974  186 50448  141 27197   NA   NA    NA    NA    NA \n12   Comstock & Webster 1969   NA    NA   NA    NA 1.56 0.54    NA    NA  4839 \n13       Comstock et al 1976   27 16886   29 17825   NA   NA    NA    NA    NA \n        yi     vi \n1       NA     NA \n2  -1.6662 0.2081 \n3  -1.3863 0.4334 \n4       NA     NA \n5  -0.2191 0.0520 \n6  -0.9581 0.0099 \n7  -1.6338 0.2270 \n8   0.0120 0.0040 \n9       NA     NA \n10 -1.4012 0.0754 \n11 -0.3408 0.0125 \n12      NA     NA \n13 -0.0173 0.0716 \n\n"
+  },
+  {
+   "src": "dat2 = conv_wald(out=\"or\", ci_lb=\"ci.lb\", ci_ub=\"ci.ub\", pval=\"pval\", n=\"ntot\", data=dat2, transf=np.log)",
+   "out": ""
+  },
+  {
+   "src": "print(dat2.to_pandas())",
+   "out": "                  author    year   tpos  ...     ntot        yi        vi\n0                Aronson  1948.0    NaN  ...    262.0 -0.941609  0.366781\n1       Ferguson & Simes  1949.0    6.0  ...      NaN -1.666191  0.208132\n2        Rosenthal et al  1960.0    3.0  ...      NaN -1.386294  0.433413\n3      Hart & Sutherland  1977.0    NaN  ...  26465.0 -1.469676  0.019232\n4   Frimodt-Moller et al  1973.0   33.0  ...      NaN -0.219141  0.051952\n5        Stein & Aronson  1953.0  180.0  ...      NaN -0.958122  0.009905\n6       Vandiviere et al  1973.0    8.0  ...      NaN -1.633776  0.227010\n7             TPT Madras  1980.0  505.0  ...      NaN  0.012021  0.004007\n8       Coetzee & Berjak  1968.0    NaN  ...  14776.0 -0.478036  0.057701\n9        Rosenthal et al  1961.0   17.0  ...      NaN -1.401210  0.075422\n10        Comstock et al  1974.0  186.0  ...      NaN -0.340850  0.012525\n11    Comstock & Webster  1969.0    NaN  ...   4839.0  0.444686  0.526563\n12        Comstock et al  1976.0   27.0  ...      NaN -0.017342  0.071635\n\n[13 rows x 13 columns]\n"
+  },
+  {
+   "src": "res2 = rma(\"yi\", \"vi\", data=dat2)",
+   "out": ""
+  },
+  {
+   "src": "print(res2)",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.3408 (SE = 0.1798)\ntau (square root of estimated tau^2 value):      0.5838\nI^2 (total heterogeneity / total variability):   92.18%\nH^2 (total variability / sampling variability):  12.80\n\nTest for Heterogeneity:\nQ(df = 12) = 167.4513, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7472  0.1867  -4.0015  <.0001  -1.1132  -0.3812  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.5,
+ "python": "3.13.2"
+}

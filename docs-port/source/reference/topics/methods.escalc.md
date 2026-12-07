@@ -9,7 +9,7 @@ orphan: true
 # `methods.escalc`
 
 ```{raw} html
-<p class="rd-title">Methods for &#x27;escalc&#x27; Objects</p><p class="small">R help page <a href="methods.escalc.html"><code>methods.escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>[.escalc</code>, <code>$&lt;-.escalc</code>, <code>cbind.escalc</code>, <code>rbind.escalc</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../head_escalc.html"><code>head_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../cbind.html"><code>cbind</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li><li><a href="../rbind.html"><code>rbind</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Methods for &#x27;escalc&#x27; Objects</p><p class="small">R help page <a href="methods.escalc.html"><code>methods.escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>[.escalc</code>, <code>$&lt;-.escalc</code>, <code>cbind.escalc</code>, <code>rbind.escalc</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../getitem_escalc.html"><code>getitem_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../dollar_assign_escalc.html"><code>dollar_assign_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../cbind_escalc.html"><code>cbind_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../rbind_escalc.html"><code>rbind_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../head_escalc.html"><code>head_escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../cbind.html"><code>cbind</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../rbind.html"><code>rbind</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -86,31 +86,21 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, np.asarray(dat[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, lambda c: np.asarray(c[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre></details>
 ```
 
 ```{raw} html

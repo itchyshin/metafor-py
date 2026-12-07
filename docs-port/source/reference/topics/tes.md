@@ -9,7 +9,7 @@ orphan: true
 # `tes`
 
 ```{raw} html
-<p class="rd-title">Test of Excess Significance</p><p class="small">R help page <a href="tes.html"><code>tes</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/tes.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>tes</code>, <code>print.tes</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../tes.html"><code>tes</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_tes.html"><code>render_tes</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span></li></ul>
+<p class="rd-title">Test of Excess Significance</p><p class="small">R help page <a href="tes.html"><code>tes</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/tes.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>tes</code>, <code>print.tes</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../tes.html"><code>tes</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_tes.html"><code>render_tes</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -115,14 +115,7 @@ pvals = [tes(dat["yi"], vi=dat["vi"], test="chi2", alpha=a, progbar=False).pval 
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Test of Excess Significance
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(tes(dat[&quot;yi&quot;], vi=dat[&quot;vi&quot;], test=&quot;chi2&quot;, progbar=False))</code></p><pre class="out">Test of Excess Significance
 
 Observed Number of Significant Findings: 10 (out of 19)
 Expected Number of Significant Findings: 4.9233
@@ -134,10 +127,7 @@ Estimated Power of Tests (based on theta = 0.3123)
 0.0894  0.1270  0.2118  0.3537  0.5397 
 
 Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
-Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
-
-
-Test of Excess Significance
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(tes(res, test=&quot;chi2&quot;, progbar=False))</code></p><pre class="out">Test of Excess Significance
 
 Observed Number of Significant Findings: 10 (out of 19)
 Expected Number of Significant Findings: 4.9233
@@ -149,7 +139,7 @@ Estimated Power of Tests (based on theta = 0.3123)
 0.0894  0.1270  0.2118  0.3537  0.5397 
 
 Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
-Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)</pre></details>
 ```
 
 ```{raw} html

@@ -68,7 +68,7 @@ glmm_laplace = mf.rma_glmm(measure="PLO", nAGQ=1, **counts)
 glmm_ee      = mf.rma_glmm(measure="PLO", method="EE", **counts)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 The R snippet keeps one data frame per scale, as `escalc` returns the data with `yi` and `vi` added. The Python snippet
 holds the four results in a dictionary built by a comprehension and unpacks the four fits from a generator; the counts

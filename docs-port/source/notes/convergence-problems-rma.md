@@ -56,7 +56,7 @@ ll_grid = [float(mf.logLik(mf.rma(yi, vi, method="REML", tau2=t))) for t in grid
 prof = mf.profile(fit, xlim=(0, 0.1), steps=11, progbar=False)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

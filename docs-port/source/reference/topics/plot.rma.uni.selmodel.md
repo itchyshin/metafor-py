@@ -9,7 +9,7 @@ orphan: true
 # `plot.rma.uni.selmodel`
 
 ```{raw} html
-<p class="rd-title">Plot Method for Selection Model Objects</p><p class="small">R help page <a href="plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.uni.selmodel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.rma.uni.selmodel</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Plot Method for Selection Model Objects</p><p class="small">R help page <a href="plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.uni.selmodel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.rma.uni.selmodel</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_selmodel.html"><code>plot_selmodel</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -101,14 +101,7 @@ plot_selmodel(sel2, ci="wald")
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 37; tau^2 estimator: ML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (18 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 37; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0204 (SE = 0.0165)
 tau (square root of estimated tau^2 value):      0.1427
@@ -121,10 +114,10 @@ Q(df = 36) = 47.4979, p-val = 0.0952
 Model Results:
 
 estimate      se    zval    pval   ci.lb   ci.ub      
-  0.2171  0.0486  4.4712  <.0001  0.1219  0.3123  *** 
+  0.2171  0.0486  4.4712  &lt;.0001  0.1219  0.3123  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html

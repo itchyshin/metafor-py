@@ -71,7 +71,7 @@ p4 = mf.plot_permutest(permr3, lwd=(2, 2, 0, 4), legend=True)
 p4["fig"].set_size_inches(7, 4.5); p4["fig"].savefig("perm_bcg_Python.png", dpi=200); plt.close(p4["fig"])
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Figures
 

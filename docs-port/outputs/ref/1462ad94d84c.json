@@ -1,0 +1,60 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, forest",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, predict, addpoly",
+   "out": ""
+  },
+  {
+   "src": "dat0 = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "slab = np.array([\"%s, %d\" % (a, int(y)) for a, y in zip(dat0[\"author\"], dat0[\"year\"])])",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat0)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat\", slab=slab, data=dat)",
+   "out": ""
+  },
+  {
+   "src": "fo = None",
+   "out": ""
+  },
+  {
+   "src": "fo = forest(res, addfit=False, atransf=np.exp, xlim=(-9, 5), ylim=(-5, 16), cex=0.9,\n                order=np.asarray(dat0[\"ablat\"], float), ilab=np.asarray(dat0[\"ablat\"], float).reshape(-1, 1),\n                ilab_lab=[\"Lattitude\"], ilab_xpos=[-4.5], header=\"Author(s) and Year\")",
+   "out": ""
+  },
+  {
+   "src": "x = predict(res, newmods=np.array([[10.0], [30.0], [50.0]]))",
+   "out": ""
+  },
+  {
+   "src": "addpoly(np.ravel(x[\"pred\"]), sei=np.ravel(x[\"se\"]), rows=-2,\n        mlab=[\"- at 10 Degrees\", \"- at 30 Degrees\", \"- at 50 Degrees\"], trace=fo[\"trace\"])",
+   "out": ""
+  },
+  {
+   "src": "fo[\"trace\"].abline(h=0)",
+   "out": ""
+  },
+  {
+   "src": "fo[\"trace\"].text(-9, -1, \"Model-Based Estimates:\", pos=4, cex=0.9, font=2)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 3.5,
+ "python": "3.13.2"
+}

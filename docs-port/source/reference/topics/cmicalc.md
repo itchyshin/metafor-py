@@ -9,7 +9,7 @@ orphan: true
 # `cmicalc`
 
 ```{raw} html
-<p class="rd-title">Calculate the Bias Correction Factor for SMDs and Related Measures</p><p class="small">R help page <a href="cmicalc.html"><code>cmicalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/cmicalc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cmicalc</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cmicalc.html"><code>cmicalc</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li></ul>
+<p class="rd-title">Calculate the Bias Correction Factor for SMDs and Related Measures</p><p class="small">R help page <a href="cmicalc.html"><code>cmicalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/cmicalc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cmicalc</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cmicalc.html"><code>cmicalc</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -95,13 +95,7 @@ print(dat)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'author': 0       Blashki(75&150)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (141 lines, click to show)</summary><pre class="out">{&#x27;author&#x27;: 0       Blashki(75&amp;150)
 1        Hormazabal(86)
 2      Jacobson(75-100)
 3           Jenkins(75)
@@ -118,7 +112,7 @@ print(dat)
 14              Tan(70)
 15    Tetreault(50-100)
 16         Thompson(75)
-Name: author, dtype: str, 'Ne': 0      13
+Name: author, dtype: str, &#x27;Ne&#x27;: 0      13
 1      17
 2      10
 3       7
@@ -135,7 +129,7 @@ Name: author, dtype: str, 'Ne': 0      13
 14     23
 15     11
 16     11
-Name: Ne, dtype: int64, 'Me': 0      6.40
+Name: Ne, dtype: int64, &#x27;Me&#x27;: 0      6.40
 1     11.00
 2     17.50
 3     12.30
@@ -152,7 +146,7 @@ Name: Ne, dtype: int64, 'Me': 0      6.40
 14    -8.50
 15    51.90
 16     8.00
-Name: Me, dtype: float64, 'Se': 0      5.40
+Name: Me, dtype: float64, &#x27;Se&#x27;: 0      5.40
 1      8.20
 2      8.80
 3      9.90
@@ -161,6 +155,87 @@ Name: Me, dtype: float64, 'Se': 0      5.40
 6     24.00
 7      7.60
 8      3.90
+9      2.30
+10     7.60
+11     0.77
+12     8.20
+13     6.80
+14     8.60
+15    18.50
+16     8.10
+Name: Se, dtype: float64, &#x27;Nc&#x27;: 0     18
+1     16
+2      6
+3      7
+4     73
+5     28
+6     10
+7     10
+8     46
+9     19
+10    15
+11    39
+12    13
+13    71
+14    23
+15    11
+16    18
+Name: Nc, dtype: int64, &#x27;Mc&#x27;: 0     11.40
+1     19.00
+2     23.00
+3     20.00
+4     18.70
+5     14.50
+6     53.20
+7     10.00
+8     -8.50
+9     19.70
+10    12.50
+11     2.54
+12    15.00
+13    17.10
+14    -8.30
+15    74.30
+16    10.00
+Name: Mc, dtype: float64, &#x27;Sc&#x27;: 0      9.60
+1      8.20
+2      8.80
+3     10.50
+4     10.60
+5     11.00
+6     11.20
+7      7.60
+8      5.20
+9      1.30
+10     7.60
+11     0.77
+12     8.20
+13     7.20
+14     6.00
+15    18.50
+16     9.70
+Name: Sc, dtype: float64, &#x27;measure&#x27;: 0                        HRSD-17
+1                        HRSD-21
+2                        HRSD-24
+3                            BDI
+4                          MADRS
+5         ad hoc physician scale
+6                           HRSD
+7                        HRSD-17
+8                        HRSD-17
+9                           HRSD
+10                       HRSD-17
+11    Physician Depression Scale
+12                       HRSD-21
+13                         MADRS
+14                         MADRS
+15                Wechsler scale
+16                       HRSD-17
+Name: measure, dtype: str, &#x27;mi&#x27;: array([ 29.,  31.,  14.,  12., 144.,  52.,  25.,  19., 149.,  39.,  26.,
+        66.,  24., 147.,  44.,  20.,  27.]), &#x27;cmi&#x27;: array([0.97387498, 0.9755765 , 0.94528773, 0.93594182, 0.99478109,
+       0.98549553, 0.96964558, 0.95991035, 0.99495657, 0.98062424,
+       0.97082632, 0.9885859 , 0.96836523, 0.99488781, 0.98284074,
+       0.96194453, 0.97191864])}</pre></details>
 ```
 
 ```{raw} html

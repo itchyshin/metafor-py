@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_exp_mode",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([-0.5, 0.2, 0.7])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_exp_mode(x, targs={\"tau2\": 0.1}))",
+   "out": "[0.54881164 1.10517092 1.8221188 ]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

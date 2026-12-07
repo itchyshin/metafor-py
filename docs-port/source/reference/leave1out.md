@@ -5,7 +5,7 @@
 # `leave1out`
 
 ```{raw} html
-<p class="rd-title sig-summary">Leave-One-Out Diagnostics for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.leave1out(</span><span class="sig-l">    x, cluster=None, digits=None, transf=None, targs=None, na_action=None,</span><span class="sig-l">    time=False, code1=None, code2=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L263-L424">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Leave-One-Out Diagnostics for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.leave1out(</span><span class="sig-l">    x, cluster=None, digits=None, transf=None, targs=None, na_action=None,</span><span class="sig-l">    time=False, code1=None, code2=None, progbar=False</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L266-L427">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -112,29 +112,29 @@ array([0.6133, 0.7848, 0.579 , 0.7294, 0.5498])</pre></details><h4 class="py-not
 
 leave1out(
     x, cluster=None, digits=None, transf=None, targs=None, na_action=None,
-    time=False, code1=None, code2=None
+    time=False, code1=None, code2=None, progbar=False
 )
 # S3 method for class 'rma.uni'
 leave1out(
     x, cluster=None, digits=None, transf=None, targs=None, na_action=None,
-    time=False, code1=None, code2=None
+    time=False, code1=None, code2=None, progbar=False
 )
 # S3 method for class 'rma.mh'
 leave1out(
     x, cluster=None, digits=None, transf=None, targs=None, na_action=None,
-    time=False, code1=None, code2=None
+    time=False, code1=None, code2=None, progbar=False
 )
 # S3 method for class 'rma.peto'
 leave1out(
     x, cluster=None, digits=None, transf=None, targs=None, na_action=None,
-    time=False, code1=None, code2=None
+    time=False, code1=None, code2=None, progbar=False
 )
 ```
 
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model: the result of rma_uni (equal- or random-effects model, no moderators), rma_mh or rma_peto.</td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector to specify a clustering variable.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer: number of decimal places to which the printed results are rounded. If unspecified, the value stored in the model is used.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>Optional function to transform the estimates and interval bounds (e.g., transf=np.exp; see also the transf_* functions). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function given to transf.</td></tr><tr data-args="" data-r="progbar"><td><em>not available</em></td><td><code>progbar</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Logical: whether a progress bar should be shown.<br><span class="small">Python: Not available in Python yet: no progress bar is shown.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: No further arguments are accepted.</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How studies with missing values are handled (&quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot;), replacing R&#x27;s global na.action option.</td></tr><tr data-args="time" data-r=""><td><code>time</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code1" data-r=""><td><code>code1</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code2" data-r=""><td><code>code2</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>A fitted model: the result of rma_uni (equal- or random-effects model, no moderators), rma_mh or rma_peto.</td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector to specify a clustering variable.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer: number of decimal places to which the printed results are rounded. If unspecified, the value stored in the model is used.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>Optional function to transform the estimates and interval bounds (e.g., transf=np.exp; see also the transf_* functions). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function given to transf.</td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> Logical: whether a progress bar should be shown.<br><span class="small">Python: Not available in Python yet: no progress bar is shown.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: No further arguments are accepted.</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How studies with missing values are handled (&quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot;), replacing R&#x27;s global na.action option.</td></tr><tr data-args="time" data-r=""><td><code>time</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code1" data-r=""><td><code>code1</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code2" data-r=""><td><code>code2</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
 ```
 
 ## Details
@@ -210,14 +210,7 @@ print(leave1out(res, transf=np.exp))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-    estimate     se    zval   pval   ci.lb   ci.ub        Q     Qp   tau2 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (161 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res))</code></p><pre class="out">    estimate     se    zval   pval   ci.lb   ci.ub        Q     Qp   tau2 
 -1   -0.7071 0.1900 -3.7223 0.0002 -1.0794 -0.3348 151.5826 0.0000 0.3362 
 -2   -0.6540 0.1807 -3.6195 0.0003 -1.0082 -0.2999 145.3176 0.0000 0.2926 
 -3   -0.6856 0.1857 -3.6916 0.0002 -1.0495 -0.3216 150.1970 0.0000 0.3207 
@@ -244,10 +237,7 @@ print(leave1out(res, transf=np.exp))
 -10 92.2322 12.8737 
 -11 91.8110 12.2114 
 -12 92.6782 13.6579 
--13 92.3444 13.0623 
-
-
-    estimate    zval   pval  ci.lb  ci.ub        Q     Qp   tau2      I2 
+-13 92.3444 13.0623 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res, transf=np.exp))</code></p><pre class="out">    estimate    zval   pval  ci.lb  ci.ub        Q     Qp   tau2      I2 
 -1    0.4931 -3.7223 0.0002 0.3398 0.7155 151.5826 0.0000 0.3362 93.2259 
 -2    0.5199 -3.6195 0.0003 0.3649 0.7409 145.3176 0.0000 0.2926 92.2540 
 -3    0.5038 -3.6916 0.0002 0.3501 0.7250 150.1970 0.0000 0.3207 92.9354 
@@ -274,7 +264,94 @@ print(leave1out(res, transf=np.exp))
 -10 12.8737 
 -11 12.2114 
 -12 13.6579 
--13 13.0623 
+-13 13.0623 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res, cluster=bcg[&quot;alloc&quot;]))</code></p><pre class="out">            estimate     se    zval   pval   ci.lb   ci.ub        Q     Qp 
+-alternate   -0.7659 0.2159 -3.5482 0.0004 -1.1890 -0.3428 127.9750 0.0000 
+-random      -0.4813 0.2170 -2.2180 0.0266 -0.9066 -0.0560  28.2980 0.0000 
+-systematic  -0.8380 0.2169 -3.8635 0.0001 -1.2631 -0.4129 135.6025 0.0000 
+              tau2      I2      H2 
+-alternate  0.3817 91.4543 11.7018 
+-random     0.2116 87.8973  8.2626 
+-systematic 0.3177 92.7783 13.8471 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res))</code></p><pre class="out">    estimate     se     zval   pval   ci.lb   ci.ub        Q     Qp      I2 
+-1   -0.4514 0.0394 -11.4462 0.0000 -0.5287 -0.3741 151.9153 0.0000 92.7591 
+-2   -0.4410 0.0395 -11.1512 0.0000 -0.5185 -0.3635 145.5727 0.0000 92.4436 
+-3   -0.4495 0.0394 -11.4001 0.0000 -0.5267 -0.3722 150.5130 0.0000 92.6917 
+-4   -0.3392 0.0414  -8.1874 0.0000 -0.4205 -0.2580  96.5629 0.0000 88.6085 
+-5   -0.4614 0.0400 -11.5474 0.0000 -0.5397 -0.3831 151.6611 0.0000 92.7470 
+-6   -0.3666 0.0448  -8.1809 0.0000 -0.4544 -0.2788 129.2200 0.0000 91.4874 
+-7   -0.4466 0.0395 -11.3046 0.0000 -0.5241 -0.3692 146.2134 0.0000 92.4767 
+-8   -0.7758 0.0520 -14.9267 0.0000 -0.8777 -0.6739  68.3763 0.0000 83.9126 
+-9   -0.4532 0.0399 -11.3633 0.0000 -0.5314 -0.3751 152.5497 0.0000 92.7892 
+-10  -0.4278 0.0399 -10.7338 0.0000 -0.5059 -0.3497 140.0446 0.0000 92.1454 
+-11  -0.4698 0.0421 -11.1706 0.0000 -0.5522 -0.3874 151.8140 0.0000 92.7543 
+-12  -0.4566 0.0394 -11.5865 0.0000 -0.5338 -0.3794 151.1253 0.0000 92.7213 
+-13  -0.4637 0.0398 -11.6542 0.0000 -0.5417 -0.3858 150.1246 0.0000 92.6728 
+         H2 
+-1  13.8105 
+-2  13.2339 
+-3  13.6830 
+-4   8.7784 
+-5  13.7874 
+-6  11.7473 
+-7  13.2921 
+-8   6.2160 
+-9  13.8682 
+-10 12.7313 
+-11 13.8013 
+-12 13.7387 
+-13 13.6477 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res, transf=np.exp))</code></p><pre class="out">    estimate     zval   pval  ci.lb  ci.ub        Q     Qp      I2      H2 
+-1    0.6367 -11.4462 0.0000 0.5894 0.6879 151.9153 0.0000 92.7591 13.8105 
+-2    0.6434 -11.1512 0.0000 0.5954 0.6952 145.5727 0.0000 92.4436 13.2339 
+-3    0.6380 -11.4001 0.0000 0.5905 0.6892 150.5130 0.0000 92.6917 13.6830 
+-4    0.7123  -8.1874 0.0000 0.6568 0.7726  96.5629 0.0000 88.6085  8.7784 
+-5    0.6304 -11.5474 0.0000 0.5829 0.6818 151.6611 0.0000 92.7470 13.7874 
+-6    0.6931  -8.1809 0.0000 0.6348 0.7567 129.2200 0.0000 91.4874 11.7473 
+-7    0.6398 -11.3046 0.0000 0.5921 0.6913 146.2134 0.0000 92.4767 13.2921 
+-8    0.4603 -14.9267 0.0000 0.4158 0.5097  68.3763 0.0000 83.9126  6.2160 
+-9    0.6356 -11.3633 0.0000 0.5878 0.6872 152.5497 0.0000 92.7892 13.8682 
+-10   0.6520 -10.7338 0.0000 0.6030 0.7049 140.0446 0.0000 92.1454 12.7313 
+-11   0.6251 -11.1706 0.0000 0.5757 0.6788 151.8140 0.0000 92.7543 13.8013 
+-12   0.6334 -11.5865 0.0000 0.5864 0.6843 151.1253 0.0000 92.7213 13.7387 
+-13   0.6289 -11.6542 0.0000 0.5817 0.6799 150.1246 0.0000 92.6728 13.6477 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res))</code></p><pre class="out">    estimate     se     zval   pval   ci.lb   ci.ub        Q     Qp      I2 
+-1   -0.4722 0.0408 -11.5791 0.0000 -0.5521 -0.3923 167.2005 0.0000 93.4211 
+-2   -0.4616 0.0409 -11.2751 0.0000 -0.5418 -0.3814 160.5154 0.0000 93.1471 
+-3   -0.4702 0.0408 -11.5317 0.0000 -0.5501 -0.3903 165.7913 0.0000 93.3652 
+-4   -0.3591 0.0435  -8.2533 0.0000 -0.4443 -0.2738 112.1274 0.0000 90.1897 
+-5   -0.4832 0.0413 -11.6873 0.0000 -0.5642 -0.4021 166.3727 0.0000 93.3883 
+-6   -0.3710 0.0451  -8.2328 0.0000 -0.4593 -0.2827 139.3918 0.0000 92.1086 
+-7   -0.4660 0.0408 -11.4343 0.0000 -0.5459 -0.3861 158.6048 0.0000 93.0645 
+-8   -0.8161 0.0531 -15.3842 0.0000 -0.9201 -0.7122  67.1837 0.0000 83.6270 
+-9   -0.4747 0.0413 -11.4973 0.0000 -0.5557 -0.3938 167.7284 0.0000 93.4418 
+-10  -0.4486 0.0413 -10.8488 0.0000 -0.5296 -0.3675 155.8992 0.0000 92.9442 
+-11  -0.4911 0.0434 -11.3135 0.0000 -0.5762 -0.4060 166.5326 0.0000 93.3947 
+-12  -0.4775 0.0407 -11.7236 0.0000 -0.5573 -0.3976 166.0703 0.0000 93.3763 
+-13  -0.4853 0.0411 -11.7960 0.0000 -0.5659 -0.4046 164.7427 0.0000 93.3229 
+         H2 
+-1  15.2000 
+-2  14.5923 
+-3  15.0719 
+-4  10.1934 
+-5  15.1248 
+-6  12.6720 
+-7  14.4186 
+-8   6.1076 
+-9  15.2480 
+-10 14.1727 
+-11 15.1393 
+-12 15.0973 
+-13 14.9766 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(leave1out(res, transf=np.exp))</code></p><pre class="out">    estimate     zval   pval  ci.lb  ci.ub        Q     Qp      I2      H2 
+-1    0.6236 -11.5791 0.0000 0.5757 0.6755 167.2005 0.0000 93.4211 15.2000 
+-2    0.6303 -11.2751 0.0000 0.5817 0.6829 160.5154 0.0000 93.1471 14.5923 
+-3    0.6249 -11.5317 0.0000 0.5769 0.6769 165.7913 0.0000 93.3652 15.0719 
+-4    0.6983  -8.2533 0.0000 0.6413 0.7605 112.1274 0.0000 90.1897 10.1934 
+-5    0.6168 -11.6873 0.0000 0.5688 0.6689 166.3727 0.0000 93.3883 15.1248 
+-6    0.6900  -8.2328 0.0000 0.6317 0.7538 139.3918 0.0000 92.1086 12.6720 
+-7    0.6275 -11.4343 0.0000 0.5793 0.6797 158.6048 0.0000 93.0645 14.4186 
+-8    0.4421 -15.3842 0.0000 0.3985 0.4906  67.1837 0.0000 83.6270  6.1076 
+-9    0.6220 -11.4973 0.0000 0.5737 0.6745 167.7284 0.0000 93.4418 15.2480 
+-10   0.6385 -10.8488 0.0000 0.5888 0.6924 155.8992 0.0000 92.9442 14.1727 
+-11   0.6120 -11.3135 0.0000 0.5621 0.6663 166.5326 0.0000 93.3947 15.1393 
+-12   0.6204 -11.7236 0.0000 0.5728 0.6719 166.0703 0.0000 93.3763 15.0973 
+-13   0.6155 -11.7960 0.0000 0.5679 0.6672 164.7427 0.0000 93.3229 14.9766 </pre></details>
 ```
 
 ```{raw} html
@@ -284,24 +361,57 @@ print(leave1out(res, transf=np.exp))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul&quot;, matched: 409 of 446 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;leave1out (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 285 of 291 recorded R cases and the record lists gaps (see the gap line); for the group &quot;leave1out (influence and case-diagnostics comparison)&quot;, matched: 84 of 84 recorded R cases; for the group &quot;printed output of leave1out&quot;, matched: 5 of 5 recorded R cases; for the group &quot;leave1out on all six model classes and edge inputs&quot;, matched: 197 of 197 recorded R cases; for the group &quot;leave1out (the progbar, parallel, ncpus and cl arguments; R: leave1out)&quot;, matched: 4 of 4 recorded R cases; for the group &quot;leave1out (one non-default value for each of the 21 formal arguments of R&#x27;s leave1out.rma.uni, leave1out.rma.mh, leave1out.rma.peto; each argument tried once on small data)&quot;, matched: 18 of 18 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul</dd>
-<dt>R reference cases</dt><dd>446</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>409 of the 446 R cases matched, 37 did not; 61 of the 446 are R errors, which Python also raised with the same text in 57; largest relative gap among passing value cases 7.3e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_mv with reestimate=TRUE (20 cases): each refit is optimised by <code>metafor</code> for Python&#x27;s own optimiser, gaps up to 1.2e-5 absolute and 3.1e-3 relative. rma_uni with the uncentred year moderator (7 cases): differences up to 6.4e-9 absolute, consistent with a badly conditioned X&#x27;WX. rma_mv kon_mods with reestimate=FALSE (6 cases): up to 5.7e-11 absolute. na.fail error text with hatvalues and weights type=matrix (4 cases): R wraps the message, Python does not.</dd>
+<dt>Group</dt><dd>leave1out (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>291</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>285 of the 291 compared R cases matched, 6 did not; 61 of the 291 are R errors, which Python also raised with the same text in 60; first comparison 285 of 291 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match. 5 case(s) (u_DL_wts/leave1out/default/print, uk3_REML/leave1out/default/print, uk3_REML/leave1out/transf=exp/print, ueqv_DL/leave1out/default/print, ueqv_DL/leave1out/transf=exp/print): R numerical noise: printed last digit: the value sits on a decimal rounding tie and R and <code>metafor</code> for Python differ in the last bits (value case passes); 1 case(s) (V10/leave1out/default): implementation bug: error text: class without an R method</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">No per-case tolerance override (the 27 November suites had overrides up to 1e-4). </p>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 285 of 291; the post-fix rerun matched 285 of 291. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 71 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>leave1out (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>84</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>84 of the 84 R cases matched, 0 did not; 8 of the 84 are R errors, which Python also raised with the same text in 8 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#influence">this group on the Verification page</a>.</p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of leave1out</dd>
+<dt>R reference cases</dt><dd>5</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 5 R cases matched, 0 did not; 1 of the 5 are R errors, which Python also raised with the same text in 1 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>leave1out on all six model classes and edge inputs</dd>
+<dt>R reference cases</dt><dd>197</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>197 of the 197 compared R cases matched, 0 did not; 69 further cases were skipped and are not counted; 61 of the compared cases are R errors, which Python also raised with the same text in 61 (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); each case is counted for the R function its call exercises. Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. The whole comparison compared 2340 cases, 2308 matched and 32 did not. Of the 32: 10 are numbers of weakly identified rma_ls scale models and 17 are printed text, all 27 classed as R numerical noise because R&#x27;s own value or text moves under a change of 1e-12 in one input; the other 5 are classed as differences of the package (one rma_ls fit on a flat likelihood, and printed digits). 382 further cases were skipped and are not counted (models whose R fit stops, and print calls that stop in R). A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked (names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. The set-up fits of the models (124 cases, 3 not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here. Post-fix rerun, 6 December 2026: the first comparison gave 1734 of 2340 (1739 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 2308 of 2340, and no case changed from matched to unmatched. 413 of the matches are cases where R stops with an error and <code>metafor</code> for Python stops with the same message (259 in the first comparison); 562 matches have R names or labels that the Python result lacks. </p>
+<dl class="ev">
+<dt>Group</dt><dd>leave1out (the progbar, parallel, ncpus and cl arguments; R: leave1out)</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; the result equals Python&#x27;s own default call in 4 of 4 (run once on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job), on the package after the change that added these arguments; R&#x27;s behaviour was read from R beforehand, so the comparison is not blind to it)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">20 cases in all, one R call each, all compared numerically at the closed-form tolerance; the result of Python&#x27;s call with the extra arguments equals Python&#x27;s call without them bit for bit in 20 of 20, and R&#x27;s own two results are identical in 20 of 20. In plain words: the arguments are accepted, the models are fitted one after another, and the result equals the default call. No parallel processing and no progress bar is claimed (progbar = TRUE and real parallel work are not measured). The cases use progbar = FALSE and serial settings of parallel on closed-form fits (rma.uni, rma.mh, rma.peto and rma.mv with a fixed or no variance component); an rma.mv fit with estimated variance components is not covered. The warning and error texts for these arguments are checked in the package&#x27;s own tests, not in these 20 cases. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<dl class="ev">
+<dt>Group</dt><dd>leave1out (one non-default value for each of the 21 formal arguments of R&#x27;s leave1out.rma.uni, leave1out.rma.mh, leave1out.rma.peto; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>18</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>18 of the 18 argument rows matched, 0 did not; previous run 18 of 18; the 3 unknown-argument rows of the open decision are left out of this count (counted as not matched: 18 of 21) (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 18 matches, R&#x27;s own result changes with the argument in 12, and in 3 it does not (the row shows only that Python accepts the argument). </p>
+<div class="notice" id="open-decision-argsweep_leave1out_fresh"><p><strong>Open decision.</strong> A call with an unknown extra argument (an argument named zzz) is rejected by Python with an error, where R ignores it with a warning or hands it on to its graphics. 3 rows of this kind belong to this name: leave1out.rma.uni (leave1out() got an unexpected keyword argument &#x27;zzz&#x27;), leave1out.rma.mh (leave1out() got an unexpected keyword argument &#x27;zzz&#x27;), leave1out.rma.peto (leave1out() got an unexpected keyword argument &#x27;zzz&#x27;). They are counted in neither direction in this group&#x27;s label, which is read on the other 18 rows. Left out, the group reads 18 of 18; counted as not matched, it would read 18 of 21. Other functions accept an unknown argument, and their rows match, so Python is not consistent here. See <a href="../verification.html#open-decision">the open decision on the Verification page</a>.</p></div>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#biasall_leave1out">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

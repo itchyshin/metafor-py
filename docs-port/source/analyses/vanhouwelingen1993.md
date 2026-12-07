@@ -81,7 +81,7 @@ mix_var = float((w * (grid - mix_mean) ** 2).sum())
 ll_common = sum(np.log(condlik(*cell, float(el_ee.beta[0]))) for cell in cells)   # check against el_ee
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 In R the default for `CM.EL` takes the noncentral hypergeometric density from the BiasedUrn package. That package was not
 installed here, so the R snippet asks for the density that <code>metafor</code> computes itself (`control = list(dnchgcalc = "dnoncenhypergeom")`).

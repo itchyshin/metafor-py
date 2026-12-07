@@ -5,7 +5,7 @@
 # `format_real`
 
 ```{raw} html
-<p class="rd-title sig-summary">R&#x27;s format() of a numeric vector (formatReal with R_print.digits = digits, scipen = 0): fixed notation with a common number of decimals unless scientific notation is narrower; NA as &quot;NA&quot;; common width.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.format_real(vals, digits=7)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L106-L137">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">R&#x27;s format() of a numeric vector (formatReal with R_print.digits = digits, scipen = 0): fixed notation with a common number of decimals unless scientific notation is narrower; NA as &quot;NA&quot;; common width.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.format_real(vals, digits=7)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L134-L167">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -35,7 +35,16 @@ with a common number of decimals unless scientific notation is narrower; NA as &
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (5 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 61 of 67 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>format(x, digits =) (compared with the base R function, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>67</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>61 of the 67 R cases matched, 6 did not; 0 of the 67 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match. fmt/tiny300, fmt/huge300, fmt/exp3-mixed, fmt/avogadro-d8: a fault of R&#x27;s parser on arm64, which reads the typed constant a few units in the last place off; on R&#x27;s own doubles <code>metafor</code> for Python&#x27;s strings equal R&#x27;s (diag-format-rdoubles.json in the suite). Counted as not matched by the declared input rule; not a recorded difference of the function; fmt/nan, fmt/nan-mid: NaN: <code>metafor</code> for Python keeps one missing-value code, so NaN prints as &#x27;NA&#x27; where R prints &#x27;NaN&#x27; (a design choice of <code>metafor</code> for Python, not changed)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun, second: the first comparison gave 191 of 210 (printers); <code>metafor</code> for Python was then fixed (class-check texts, number formatting in format_real) and only the Python side was rerun, which gave 200 of 210; after further fixes elsewhere in the package it was rerun once more on 6 December 2026 and gave 200 of 210, with no case changed in either direction. Each rerun used the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 200 matches in this comparison, 11 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#printers_selperm_format_real_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

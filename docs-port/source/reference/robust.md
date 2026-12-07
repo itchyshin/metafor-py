@@ -5,7 +5,7 @@
 # `robust`
 
 ```{raw} html
-<p class="rd-title sig-summary">Cluster-Robust Tests and Confidence Intervals for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.robust(</span><span class="sig-l">    x, cluster=None, adjust=True, clubSandwich=False, digits=None, **kw</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/robust.py#L20-L34">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Cluster-Robust Tests and Confidence Intervals for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.robust(</span><span class="sig-l">    x, cluster=None, adjust=True, clubSandwich=False, digits=None, **kw</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/robust.py#L21-L35">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -161,14 +161,7 @@ print(robust(res, cluster=dat["trial"]))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (215 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -176,18 +169,15 @@ I^2 (total heterogeneity / total variability):   58.37%
 H^2 (total variability / sampling variability):  2.40
 
 Test for Heterogeneity:
-Q(df = 47) = 107.1061, p-val < .0001
+Q(df = 47) = 107.1061, p-val &lt; .0001
 
 Model Results:
 
 estimate      se    zval    pval   ci.lb   ci.ub      
-  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** 
+  0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 48; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;id&quot;]))</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -195,7 +185,7 @@ I^2 (total heterogeneity / total variability):   58.37%
 H^2 (total variability / sampling variability):  2.40
 
 Test for Heterogeneity:
-Q(df = 47) = 107.1061, p-val < .0001
+Q(df = 47) = 107.1061, p-val &lt; .0001
 
 Number of estimates:   48
 Number of clusters:    48
@@ -204,16 +194,13 @@ Estimates per cluster: 1
 Model Results:
 
 estimate      se¹    tval¹  df¹    pval¹   ci.lb¹   ci.ub¹      
-  0.2219  0.0460   4.8283   47   <.0001   0.1295   0.3144   *** 
+  0.2219  0.0460   4.8283   47   &lt;.0001   0.1295   0.3144   *** 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) results based on cluster-robust inference (var-cov estimator: CR1,
-   approx t-test and confidence interval, df: residual method)
-
-
-Mixed-Effects Model (k = 46; tau^2 estimator: REML)
+   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)
 tau (square root of estimated tau^2 value):             0.2100
@@ -222,10 +209,151 @@ H^2 (unaccounted variability / sampling variability):   2.24
 R^2 (amount of heterogeneity accounted for):            5.08%
 
 Test for Residual Heterogeneity:
-QE(df = 44) = 96.2810, p-val < .0001
+QE(df = 44) = 96.2810, p-val &lt; .0001
 
 Test of Moderators (coefficient 2):
 QM(df = 1) = 4.2266, p-val = 0.0398
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.0692  0.0825  0.8384  0.4018  -0.0925  0.2309    
+length     0.0149  0.0073  2.0559  0.0398   0.0007  0.0292  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;id&quot;]))</code></p><pre class="out">Mixed-Effects Model (k = 46; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0441 (SE = 0.0188)
+tau (square root of estimated tau^2 value):             0.2100
+I^2 (residual heterogeneity / unaccounted variability): 55.26%
+H^2 (unaccounted variability / sampling variability):   2.24
+R^2 (amount of heterogeneity accounted for):            5.08%
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 96.2810, p-val &lt; .0001
+
+Number of estimates:   46
+Number of clusters:    46
+Estimates per cluster: 1
+
+Test of Moderators (coefficient 2):¹
+F(df1 = 1, df2 = 44) = 6.4843, p-val = 0.0145
+
+Model Results:
+
+         estimate      se¹    tval¹  df¹    pval¹    ci.lb¹   ci.ub¹    
+intrcpt    0.0692  0.0651   1.0628   44   0.2937   -0.0620   0.2004     
+length     0.0149  0.0059   2.5464   44   0.0145    0.0031   0.0268   * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t/F-tests and confidence intervals, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;district&quot;]))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Number of estimates:   56
+Number of clusters:    11
+Estimates per cluster: 3-11 (mean: 5.09, median: 4)
+
+Model Results:
+
+estimate      se¹    tval¹  df¹    pval¹    ci.lb¹   ci.ub¹    
+  0.1847  0.0845   2.1859   10   0.0537   -0.0036   0.3730   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t-test and confidence interval, df: residual method)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0327  0.1807      5     no     AL 
+tau^2.2    0.0117  0.1083      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6088       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 108.8616, p-val &lt; .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3392  0.0879  -3.8589  0.0001  -0.5115  -0.1669  *** 
+outcomePD    0.3534  0.0588   6.0057  &lt;.0001   0.2381   0.4688  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(robust(res, cluster=dat[&quot;trial&quot;]))</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0327  0.1807      5     no     AL 
+tau^2.2    0.0117  0.1083      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6088       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val &lt; .0001
+
+Number of estimates:   10
+Number of clusters:    5
+Estimates per cluster: 2
+
+Test of Moderators (coefficients 1:2):¹
+F(df1 = 2, df2 = 3) = 41.6138, p-val = 0.0065
+
+Model Results:
+
+           estimate      se¹     tval¹  df¹    pval¹    ci.lb¹    ci.ub¹    
+outcomeAL   -0.3392  0.1010   -3.3597    3   0.0437   -0.6605   -0.0179   * 
+outcomePD    0.3534  0.0675    5.2338    3   0.0136    0.1385    0.5683   * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t/F-tests and confidence intervals, df: residual method)</pre></details>
 ```
 
 ```{raw} html
@@ -235,15 +363,7 @@ QM(df = 1) = 4.2266, p-val = 0.0398
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;robust (rma_uni and rma_mv)&quot;, matched: 179 of 180 recorded R cases and the record lists gaps (see the gap line); for the group &quot;robust with clubSandwich=TRUE on rma_uni and rma_mv (CR0 to CR3, coef_test, conf_test, wald_test, errors, print)&quot;, matched: 113 of 115 recorded R cases and the record lists gaps (see the gap line).</p></div>
-<dl class="ev">
-<dt>Group</dt><dd>robust (rma_uni and rma_mv)</dd>
-<dt>R reference cases</dt><dd>180</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>179 of the 180 R cases matched, 1 did not; 31 of the 180 are R errors, which Python also raised with the same text in 30; largest relative gap among passing value cases 8.9e-14 (closed-form cases) and 1.2e-11 (optimiser cases) (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>A cluster variable that does not exist: the error text differs (1 case).</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">clubSandwich=TRUE (CR2, Satterthwaite) is not covered: the R package is not installed, so it has no fresh R result. </p>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;robust with clubSandwich=TRUE on rma_uni and rma_mv (CR0 to CR3, coef_test, conf_test, wald_test, errors, print)&quot;, matched: 113 of 115 recorded R cases and the record lists gaps (see the gap line); for the group &quot;robust (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 564 of 568 recorded R cases and the record lists gaps (see the gap line); for the group &quot;robust (one non-default value for each of the 12 formal arguments of R&#x27;s robust.rma.uni, robust.rma.mv; each argument tried once on small data)&quot;, matched: 10 of 12 recorded R cases and the record lists gaps (see the gap line); for the group &quot;robust (rma_uni and rma_mv)&quot;, matched: 180 of 180 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>robust with clubSandwich=TRUE on rma_uni and rma_mv (CR0 to CR3, coef_test, conf_test, wald_test, errors, print)</dd>
 <dt>R reference cases</dt><dd>115</dd>
@@ -252,7 +372,31 @@ QM(df = 1) = 4.2266, p-val = 0.0398
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">The R side of this group ran under R 4.5.2 because clubSandwich is not installed for R 4.6; <code>metafor</code> 5.3.4 is the same package. Not covered: robust on an rma_glmm fit. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#robust">this group on the Verification page</a>.</p>
+<dl class="ev">
+<dt>Group</dt><dd>robust (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>568</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>564 of the 568 compared R cases matched, 4 did not; 224 of the 568 are R errors, which Python also raised with the same text in 223; first comparison 564 of 568 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>4 case(s) did not match. 3 case(s) (uk2_DL/robust/cluster=cl/print, uk2_DL/robust/cluster=cl,adjust=False/print, uk2_DL/robust/cluster=cl1/print): R numerical noise: printed last digit: the value sits on a decimal rounding tie and R and <code>metafor</code> for Python differ in the last bits (value case passes); 1 case(s) (V10/robust/default): implementation bug: error text: class without an R method</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 564 of 568; the post-fix rerun matched 564 of 568. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 242 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). In 172 of the matched cases R&#x27;s result carries names that <code>metafor</code> for Python&#x27;s lacks (counted, not failed). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>robust (one non-default value for each of the 12 formal arguments of R&#x27;s robust.rma.uni, robust.rma.mv; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>12</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 12 argument rows matched, 2 did not; previous run 10 of 12 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. 2 case(s) (robust.rma.uni clubSandwich, robust.rma.mv clubSandwich): R stops because the package clubSandwich is not installed in the R library used, and Python runs; there is no R result to compare (counted as not matched)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 10 matches, R&#x27;s own result changes with the argument in 6, and in 2 it does not (the row shows only that Python accepts the argument). </p>
+<dl class="ev">
+<dt>Group</dt><dd>robust (rma_uni and rma_mv)</dd>
+<dt>R reference cases</dt><dd>180</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>180 of the 180 R cases matched, 0 did not; 31 of the 180 are R errors, which Python also raised with the same text in 31; largest relative gap among passing value cases 8.9e-14 (closed-form cases) and 1.2e-11 (optimiser cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">clubSandwich=TRUE (CR2, Satterthwaite) is not covered: the R package is not installed, so it has no fresh R result. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_club">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

@@ -1,0 +1,208 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import math",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, conv_2x2",
+   "out": ""
+  },
+  {
+   "src": "from metafor._rhelp import R_NA, qnorm",
+   "out": ""
+  },
+  {
+   "src": "def na(*v):\n    return np.array([R_NA if x is None else float(x) for x in v], dtype=float)",
+   "out": ""
+  },
+  {
+   "src": "def chisq_test(tab, correct=True):\n    # R: chisq.test(2x2 table): statistic (with Yates' correction by default) and p-value (df = 1)\n    tab = np.asarray(tab, float)\n    E = np.outer(tab.sum(1), tab.sum(0)) / tab.sum()\n    yates = min(0.5, np.abs(tab - E).min()) if correct else 0.0\n    stat = float((((np.abs(tab - E) - yates) ** 2) / E).sum())\n    return stat, math.erfc(math.sqrt(stat / 2))",
+   "out": ""
+  },
+  {
+   "src": "def r2(x):\n    return float(np.round(x, 2))",
+   "out": ""
+  },
+  {
+   "src": "def block(scale):\n    dat = dict(ai=na(36 * scale, None, None, None), bi=na(86 * scale, None, None, None),\n               ci=na(20 * scale, None, None, None), di=na(98 * scale, None, None, None),\n               oddsratio=na(None, None, None, None), phi=na(None, None, None, None), chisq=na(None, None, None, None),\n               ni=na(None, None, None, None), n1i=na(None, None, None, None), n2i=na(None, None, None, None))\n    return dat",
+   "out": ""
+  },
+  {
+   "src": "def fill(dat):\n    dat[\"oddsratio\"][1] = r2(np.exp(np.asarray(escalc(measure=\"OR\", ai=\"ai\", bi=\"bi\", ci=\"ci\", di=\"di\", data=dat)[\"yi\"])[0]))\n    dat[\"phi\"][2] = r2(np.asarray(escalc(measure=\"PHI\", ai=\"ai\", bi=\"bi\", ci=\"ci\", di=\"di\", data=dat)[\"yi\"])[0])\n    tab = [[dat[\"ai\"][0], dat[\"bi\"][0]], [dat[\"ci\"][0], dat[\"di\"][0]]]\n    dat[\"chisq\"][3] = r2(chisq_test(tab)[0])\n    dat[\"ni\"][1:] = dat[\"ai\"][0] + dat[\"bi\"][0] + dat[\"ci\"][0] + dat[\"di\"][0]\n    dat[\"n1i\"][1:] = dat[\"ai\"][0] + dat[\"bi\"][0]\n    dat[\"n2i\"][1:] = dat[\"ai\"][0] + dat[\"ci\"][0]\n    return dat",
+   "out": ""
+  },
+  {
+   "src": "dat = fill(block(1))",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'ai': array([36., nan, nan, nan]), 'bi': array([86., nan, nan, nan]), 'ci': array([20., nan, nan, nan]), 'di': array([98., nan, nan, nan]), 'oddsratio': array([ nan, 2.05,  nan,  nan]), 'phi': array([ nan,  nan, 0.15,  nan]), 'chisq': array([ nan,  nan,  nan, 4.61]), 'ni': array([ nan, 240., 240., 240.]), 'n1i': array([ nan, 122., 122., 122.]), 'n2i': array([nan, 56., 56., 56.])}\n"
+  },
+  {
+   "src": "dat = conv_2x2(ri=\"phi\", ori=\"oddsratio\", x2i=\"chisq\", ni=\"ni\", n1i=\"n1i\", n2i=\"n2i\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "     ai    bi    ci    di  oddsratio   phi  chisq     ni    n1i   n2i\n0  36.0  86.0  20.0  98.0        NaN   NaN    NaN    NaN    NaN   NaN\n1  36.0  86.0  20.0  98.0       2.05   NaN    NaN  240.0  122.0  56.0\n2  36.0  86.0  20.0  98.0        NaN  0.15    NaN  240.0  122.0  56.0\n3  36.0  86.0  20.0  98.0        NaN   NaN   4.61  240.0  122.0  56.0\n"
+  },
+  {
+   "src": "dat = fill(block(10))",
+   "out": ""
+  },
+  {
+   "src": "dat = conv_2x2(ri=\"phi\", ori=\"oddsratio\", x2i=\"chisq\", ni=\"ni\", n1i=\"n1i\", n2i=\"n2i\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.to_pandas())",
+   "out": "      ai     bi     ci     di  oddsratio   phi  chisq      ni     n1i    n2i\n0  360.0  860.0  200.0  980.0        NaN   NaN    NaN     NaN     NaN    NaN\n1  360.0  860.0  200.0  980.0       2.05   NaN    NaN  2400.0  1220.0  560.0\n2  361.0  859.0  199.0  981.0        NaN  0.15    NaN  2400.0  1220.0  560.0\n3  360.0  860.0  200.0  980.0        NaN   NaN  52.19  2400.0  1220.0  560.0\n"
+  },
+  {
+   "src": "print(escalc(measure=\"PHI\", ai=[176], bi=[24], ci=[72], di=[128]))",
+   "out": "\n      yi     vi \n1 0.5357 0.0017 \n\n"
+  },
+  {
+   "src": "print(conv_2x2(ri=0.54, ni=400, n1i=200, n2i=248).to_pandas())",
+   "out": "      ai    bi    ci     di\n0  176.0  24.0  72.0  128.0\n"
+  },
+  {
+   "src": "print(conv_2x2(ri=0.54, ni=400, n1i=200, n2i=200).to_pandas())",
+   "out": "      ai    bi    ci     di\n0  154.0  46.0  46.0  154.0\n"
+  },
+  {
+   "src": "print(conv_2x2(ri=0.54, ni=400, n1i=200, n2i=50).to_pandas())",
+   "out": "   ai  bi  ci  di\n0 NaN NaN NaN NaN\n"
+  },
+  {
+   "src": "chisq = r2(chisq_test([[40, 60], [60, 40]])[0])",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(x2i=-chisq, ni=200, n1i=100, n2i=100).to_pandas())",
+   "out": "     ai    bi    ci    di\n0  40.0  60.0  60.0  40.0\n"
+  },
+  {
+   "src": "print(conv_2x2(x2i=chisq, ni=200, n1i=100, n2i=100).to_pandas())",
+   "out": "     ai    bi    ci    di\n0  60.0  40.0  40.0  60.0\n"
+  },
+  {
+   "src": "tab = [[28, 14], [12, 18]]",
+   "out": ""
+  },
+  {
+   "src": "chisq = r2(chisq_test(tab)[0])",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40).to_pandas())",
+   "out": "     ai    bi    ci    di\n0  28.0  14.0  12.0  18.0\n"
+  },
+  {
+   "src": "chisq = r2(chisq_test(tab, correct=False)[0])",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40).to_pandas())",
+   "out": "     ai    bi    ci    di\n0  29.0  13.0  11.0  19.0\n"
+  },
+  {
+   "src": "print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40, correct=False).to_pandas())",
+   "out": "     ai    bi    ci    di\n0  28.0  14.0  12.0  18.0\n"
+  },
+  {
+   "src": "pval = r2(chisq_test(tab)[1])",
+   "out": ""
+  },
+  {
+   "src": "chisq = qnorm(1 - pval / 2) ** 2",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(x2i=chisq, ni=72, n1i=42, n2i=40).to_pandas())",
+   "out": "     ai    bi    ci    di\n0  28.0  14.0  12.0  18.0\n"
+  },
+  {
+   "src": "tab = np.array([[28, 5], [7, 18]], float)",
+   "out": ""
+  },
+  {
+   "src": "dor = tab[0, 0] * tab[1, 1] / (tab[0, 1] * tab[1, 0])",
+   "out": ""
+  },
+  {
+   "src": "cases = tab[0, 0] + tab[1, 0]",
+   "out": ""
+  },
+  {
+   "src": "pos = tab[0, 0] + tab[0, 1]",
+   "out": ""
+  },
+  {
+   "src": "n = tab.sum()",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(ori=dor, n1i=pos, n2i=cases, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "sens = tab[0, 0] / tab[:, 0].sum()",
+   "out": ""
+  },
+  {
+   "src": "spec = tab[1, 1] / tab[:, 1].sum()",
+   "out": ""
+  },
+  {
+   "src": "ppv = tab[0, 0] / tab[0, :].sum()",
+   "out": ""
+  },
+  {
+   "src": "npv = tab[1, 1] / tab[1, :].sum()",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "print(conv_2x2(sens=sens, spec=spec, ppv=ppv, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "print(conv_2x2(sens=sens, spec=spec, npv=npv, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "print(conv_2x2(sens=sens, ppv=ppv, npv=npv, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "print(conv_2x2(spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "dor, sens, spec, ppv, npv = (r2(v) for v in (dor, sens, spec, ppv, npv))",
+   "out": ""
+  },
+  {
+   "src": "print(conv_2x2(ori=dor, n1i=pos, n2i=cases, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  },
+  {
+   "src": "print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())",
+   "out": "     ai   bi   ci    di\n0  28.0  5.0  7.0  18.0\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

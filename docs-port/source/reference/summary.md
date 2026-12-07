@@ -5,7 +5,7 @@
 # `summary`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary(object, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L245-L253">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary(object, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L301-L309">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -95,26 +95,19 @@ print(summary_escalc(dat, transf=np.exp))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (89 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
 13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
         yi     vi 
 1  -0.8893 0.3256 
@@ -129,37 +122,61 @@ print(summary_escalc(dat, transf=np.exp))
 10 -1.3713 0.0730 
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
-13 -0.0173 0.0714 
-
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(summary_escalc(dat))</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
 13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
         yi     vi    sei       zi   pval   ci.lb   ci.ub 
 1  -0.8893 0.3256 0.5706  -1.5586 0.1191 -2.0077  0.2290 
 2  -1.5854 0.1946 0.4411  -3.5941 0.0003 -2.4500 -0.7208 
 3  -1.3481 0.4154 0.6445  -2.0917 0.0365 -2.6113 -0.0849 
-4  -1.4416 0.0200 0.1415 -10.1908 <.0001 -1.7188 -1.1643 
+4  -1.4416 0.0200 0.1415 -10.1908 &lt;.0001 -1.7188 -1.1643 
 5  -0.2175 0.0512 0.2263  -0.9613 0.3364 -0.6611  0.2260 
-6  -0.7861 0.0069 0.0831  -9.4599 <.0001 -0.9490 -0.6232 
+6  -0.7861 0.0069 0.0831  -9.4599 &lt;.0001 -0.9490 -0.6232 
 7  -1.6209 0.2230 0.4722  -3.4323 0.0006 -2.5465 -0.6953 
 8   0.0120 0.0040 0.0629   0.1899 0.8494 -0.1114  0.1353 
 9  -0.4694 0.0564 0.2376  -1.9760 0.0482 -0.9350 -0.0038 
-10 -1.3713 0.0730 0.2702  -5.0747 <.0001 -1.9010 -0.8417 
+10 -1.3713 0.0730 0.2702  -5.0747 &lt;.0001 -1.9010 -0.8417 
 11 -0.3394 0.0124 0.1114  -3.0460 0.0023 -0.5577 -0.1210 
 12  0.4459 0.5325 0.7297   0.6111 0.5412 -0.9843  1.8762 
-13 -0.0173 0.0714 0.2672  -0.0648 0.9483 -0.5410  0.5064 
+13 -0.0173 0.0714 0.2672  -0.0648 0.9483 -0.5410  0.5064 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(summary_escalc(dat, transf=np.exp))</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc     yi 
+1      1              Aronson 1948    4   119   11   128    44     random 0.4109 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 0.2049 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 0.2597 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 0.2366 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 0.8045 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 0.4556 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 0.1977 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 1.0120 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 0.6254 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 0.2538 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 0.7122 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 1.5619 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 0.9828 
+    ci.lb  ci.ub 
+1  0.1343 1.2574 
+2  0.0863 0.4864 
+3  0.0734 0.9186 
+4  0.1793 0.3121 
+5  0.5163 1.2536 
+6  0.3871 0.5362 
+7  0.0784 0.4989 
+8  0.8946 1.1449 
+9  0.3926 0.9962 
+10 0.1494 0.4310 
+11 0.5725 0.8860 
+12 0.3737 6.5284 
+13 0.5821 1.6593 </pre></details>
 ```
 
 ```{raw} html
@@ -169,7 +186,40 @@ print(summary_escalc(dat, transf=np.exp))
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 3 line(s); project notes (univariate-model comparison record): 1 line(s); project notes (multivariate-model comparison record): 2 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 5 line(s), but no row of those reports compares it with R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;summary.rma called as summary() (fit statistics and stored digits)&quot;, matched: 12 of 13 recorded R cases and the record lists gaps (see the gap line); for the group &quot;summary (printed text and the numbers of the summary object, all classes)&quot;, matched: 88 of 96 recorded R cases and the record lists gaps (see the gap line); for the group &quot;summary.matreg called as summary()&quot;, matched: 3 of 3 recorded R cases; for the group &quot;summary.escalc called as summary()&quot;, matched: 4 of 4 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>summary.rma called as summary() (fit statistics and stored digits)</dd>
+<dt>R reference cases</dt><dd>13</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>12 of the 13 R cases matched, 1 did not; 1 of the 13 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. gen/summary.rma/err-class: the R side calls the method summary.rma on a number (R stops with its class message); Python has only the generic summary(), which stops with another message. A case of the design, counted as not matched</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<dl class="ev">
+<dt>Group</dt><dd>summary (printed text and the numbers of the summary object, all classes)</dd>
+<dt>R reference cases</dt><dd>96</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>88 of the 96 R cases matched, 8 did not; 2 of the 96 are R errors, which Python also raised with the same text in 2; of the 8 that did not match, 4 were classed as R numerical noise and 4 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>8 case(s) did not match. 4 case(s) (g_umfs/summary, g_cmel/summary, g_irr/summary, g_umfs_l90/summary): rma_glmm optimum differs by more than the kind B tolerance (UM.FS ci.lb by 1.2e-7, IRR beta by 1e-6 and logLik by 4.7e-5, CM.EL se by 2.6e-5 and vcov by 1.1e-5); 3 case(s) (l_1/summary, l_3/summary, l_t/summary): rma_ls at a degenerate scale fit (Hessian of alpha 5e4 to 3e9, or alpha moving by 2.5e-7): R&#x27;s own value changes or turns NA under a change of 1e-12 in one input, so it is classed as R numerical noise; 1 case(s) (m_dvi/summary): rma_mv with compound symmetry and a diagonal V near the boundary (rho about -0.867): R moves by more than the gap under a change of 1e-12 in one input, so it is classed as R numerical noise</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1 and 2, ties, zero variances); each case is counted for the generic its call exercises, and a case matches only if all its numbers and, where printed text is compared, its text agree, or R and Python both stop with the same message. R has no working confint or anova for rma_glmm and no anova for rma_mh or rma_peto; Python stops with the same text there, and those cases count as matched. Names are compared only where the Python result carries names. Not compared: printed text of logLik, AIC, BIC, coef and vcov (R returns classed objects). Not covered: selection models, robust, permutest, profile, blup; rma_glmm CM.AL and conditional IRR models; confint on rma_mv with UN structure over all components; predict(na_action) and confint(control) on rma_mv. A case is classed as R numerical noise when R&#x27;s own value or text moves under a change of 1e-12 in one input by more than the tolerance; such a case still counts as not matched. A second check re-counted every figure and re-ran failing cases by hand. It notes that 27 of the 150 error cases that match are errors at the fit step, before the function itself is reached, and that 9 matches lie above half of the tolerance. The comparison script had three faults of its own, repaired after the first run (1646 of 1781 matched at first); the first run is kept. Post-fix rerun, 6 December 2026: the first comparison gave 1646 of 1781 (1690 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 1728 of 1781, and no case changed from matched to unmatched. Of the 38 cases that changed to matched, 26 are one change of the wording of an error message and only 12 are changes in numbers or printed output; some matches are on R&#x27;s own incidental error messages. </p>
+<dl class="ev">
+<dt>Group</dt><dd>summary.matreg called as summary()</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<dl class="ev">
+<dt>Group</dt><dd>summary.escalc called as summary()</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 0 of the 4 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_summary_rma">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

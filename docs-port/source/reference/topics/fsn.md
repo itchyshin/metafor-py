@@ -9,7 +9,7 @@ orphan: true
 # `fsn`
 
 ```{raw} html
-<p class="rd-title">Fail-Safe N Analysis (File Drawer Analysis)</p><p class="small">R help page <a href="fsn.html"><code>fsn</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/fsn.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>fsn</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../fsn.html"><code>fsn</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Fail-Safe N Analysis (File Drawer Analysis)</p><p class="small">R help page <a href="fsn.html"><code>fsn</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/fsn.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>fsn</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../fsn.html"><code>fsn</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -110,70 +110,82 @@ print(fsn(res, target=np.log(0.95)))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Equal-Effects Model (k = 13)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (107 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;EE&quot;))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):   92.12%
 H^2 (total variability / sampling variability):  12.69
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se      zval    pval    ci.lb    ci.ub      
- -0.4303  0.0405  -10.6247  <.0001  -0.5097  -0.3509  *** 
+ -0.4303  0.0405  -10.6247  &lt;.0001  -0.5097  -0.3509  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi))</code></p><pre class="out">Fail-safe N Calculation Using the Rosenthal Approach
 
-
-Fail-safe N Calculation Using the Rosenthal Approach
-
-Observed Significance Level: <.0001
+Observed Significance Level: &lt;.0001
 Target Significance Level:   0.05
 
-Fail-safe N: 598
-
-
-Fail-safe N Calculation Using the Orwin Approach
+Fail-safe N: 598</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, type=&quot;Orwin&quot;, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the Orwin Approach
 
 Average Effect Size: -0.7407
 Target Effect Size:  -0.0513
 
-Fail-safe N: 175
-
-
-Fail-safe N Calculation Using the Orwin Approach
+Fail-safe N: 175</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;Orwin&quot;, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the Orwin Approach
 
 Average Effect Size: -0.4303
 Target Effect Size:  -0.0513
 
-Fail-safe N: 97
-
-
-Fail-safe N Calculation Using the General Approach
+Fail-safe N: 97</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;, target=np.log(0.95), method=&quot;EE&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
 
 Average Effect Size:         -0.4303 (with file drawer: -0.0509)
-Observed Significance Level:  <.0001 (with file drawer:  0.0003)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0003)
 Target Effect Size:          -0.0513
 
-Fail-safe N: 97
-
-
-Fail-safe N Calculation Using the Rosenberg Approach
+Fail-safe N: 97</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;Rosenberg&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the Rosenberg Approach
 
 Average Effect Size:         -0.4303
-Observed Significance Level:  <.0001
+Observed Significance Level:  &lt;.0001
 Target Significance Level:    0.05
 
-Fail-safe N: 370
+Fail-safe N: 370</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;, method=&quot;EE&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.4303 (with file drawer: -0.0146)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0503)
+Target Significance Level:    0.05
+
+Fail-safe N: 370</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.2112)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.4214)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0543)
+Target Significance Level:    0.05
+
+Fail-safe N: 26</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(yi, vi, type=&quot;General&quot;, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.0508)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.3516)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.3109)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 138</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(res))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.2112)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.4214)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0543)
+Target Significance Level:    0.05
+
+Fail-safe N: 26</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(fsn(res, target=np.log(0.95)))</code></p><pre class="out">Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.0508)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.3516)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.3109)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 138</pre></details>
 ```
 
 ```{raw} html

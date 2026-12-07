@@ -58,7 +58,7 @@ mf.regplot(fit_w, pi=True, xlab="Weeks of prior contact", ylab="Standardised mea
 fig.savefig("regplot_Python.png", dpi=200)
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started). In the Python calls the moderator is passed as a plain numeric vector, because these versions take a matrix or vector rather than an R formula; a single moderator needs no formula.
+The snippets run on their own from the project folder (see Getting started). In the Python calls the moderator is passed as a plain numeric vector, because these versions take a matrix or vector rather than an R formula; a single moderator needs no formula.
 
 ## Output
 

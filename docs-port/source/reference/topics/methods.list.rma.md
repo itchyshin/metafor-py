@@ -9,7 +9,7 @@ orphan: true
 # `methods.list.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for &#x27;list.rma&#x27; Objects</p><p class="small">R help page <a href="methods.list.rma.html"><code>methods.list.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.list.rma</code>, <code>as.matrix.list.rma</code>, <code>[.list.rma</code>, <code>head.list.rma</code>, <code>tail.list.rma</code>, <code>$&lt;-.list.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../set_list_rma.html"><code>set_list_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../head_list_rma.html"><code>head_list_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_matrix.html"><code>as_matrix</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../head.html"><code>head</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li><li><a href="../tail.html"><code>tail</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Methods for &#x27;list.rma&#x27; Objects</p><p class="small">R help page <a href="methods.list.rma.html"><code>methods.list.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.list.rma</code>, <code>as.matrix.list.rma</code>, <code>[.list.rma</code>, <code>head.list.rma</code>, <code>tail.list.rma</code>, <code>$&lt;-.list.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../subset_list_rma.html"><code>subset_list_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../set_list_rma.html"><code>set_list_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../head_list_rma.html"><code>head_list_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../tail_list_rma.html"><code>tail_list_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_matrix.html"><code>as_matrix</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../head.html"><code>head</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../tail.html"><code>tail</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -100,14 +100,7 @@ print(subset_list_rma(sav, sel))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-     resid     se       z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">     resid     se       z 
 1   0.5344 0.4849  1.1021 
 2  -0.3653 0.5163 -0.7076 
 3  -0.0468 0.4815 -0.0972 
@@ -127,17 +120,11 @@ print(subset_list_rma(sav, sel))
 17  0.2310 0.6001  0.3849 
 18  0.0103 0.4944  0.0207 
 19  0.3425 0.3941  0.8690 
-20 -0.3079 0.4618 -0.6667 
-
-
-    resid     se       z 
+20 -0.3079 0.4618 -0.6667 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(subset_list_rma(sav, sel))</code></p><pre class="out">    resid     se       z 
 6 -0.9963 0.3195 -3.1187 
-9  0.7779 0.3678  2.1149 
-
-
-    resid     se       z 
+9  0.7779 0.3678  2.1149 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(subset_list_rma(sav, sel))</code></p><pre class="out">    resid     se       z 
 6 -0.9963 0.3195 -3.1187 
-9  0.7779 0.3678  2.1149
+9  0.7779 0.3678  2.1149 </pre></details>
 ```
 
 ```{raw} html

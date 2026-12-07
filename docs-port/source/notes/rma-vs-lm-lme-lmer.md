@@ -114,7 +114,7 @@ lm_age  &lt;- lm(yi ~ meanage, weights = 1/(vi + res_age$tau2), data = dat)
 coef(res_age); coef(lm_age)</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) (nlme and lme4 for the R mixed-model fits, `statsmodels` for the Python regression). The scripts that produced the saved results
+These snippets run on their own from the project folder (see Getting started) (nlme and lme4 for the R mixed-model fits, `statsmodels` for the Python regression). The scripts that produced the saved results
 (`tips-rma-vs-lm-lme-lmer.R`, `tips-rma-vs-lm-lme-lmer.py`) run these snippets and additionally write the numbers to a results file.
 
 ## Results

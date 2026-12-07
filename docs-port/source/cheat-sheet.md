@@ -81,7 +81,7 @@ The parameters of ten commonly used functions, as Python names them. `forest` an
 | `rma_mv` | `yi`, `V`, `W`, `mods`, `data`, `slab`, `subset`, `random`, `struct`, `intercept`, `method`, `test`, `dfs`, `level`, and 15 more |
 | `trimfill` | `x`, `side`, `estimator`, `maxiter`, `verbose`, `ilim`, `ddd` |
 | `regtest` | `x`, `vi`, `sei`, `ni`, `model`, `predictor`, `ret_fit`, `digits`, `data`, `subset`, `ddd` |
-| `leave1out` | `x`, `cluster`, `digits`, `transf`, `targs`, `na_action`, `time`, `code1`, `code2` |
+| `leave1out` | `x`, `cluster`, `digits`, `transf`, `targs`, `na_action`, `time`, `code1`, `code2`, `progbar` |
 | `robust` | `x`, `cluster`, `adjust`, `clubSandwich`, `digits`, `kw` |
 | `permutest` | `x`, `exact`, `iter`, `btt`, `permci`, `progbar`, `digits`, `control`, `rng`, `ddd` |
 

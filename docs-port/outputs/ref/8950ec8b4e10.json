@@ -1,0 +1,44 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"OR\", ai=\"ai\", n1i=\"n1i\", ci=\"ci\", n2i=\"n2i\", data=load_dataset(\"dat.egger2001\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "sav = gosh(res, progbar=False)",
+   "out": ""
+  },
+  {
+   "src": "print(sav)",
+   "out": "\nModel fits attempted: 65535\nModel fits succeeded: 65535\n\n            mean     min      q1  median      q3     max \nk         8.0001  1.0000  7.0000  8.0000  9.0000 16.0000 \nQE       16.2141  0.0000  8.6068 14.1750 23.9552 47.0593 \nI2       45.1552  0.0000 24.8066 52.5244 68.6902 87.5350 \nH2        2.2396  0.0000  1.3299  2.1063  3.1939  8.0225 \n                                                         \ntau       0.0000  0.0000  0.0000  0.0000  0.0000  0.0000 \nestimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231 \n\n"
+  },
+  {
+   "src": "plot(sav, out=16, breaks=100)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 14.2,
+ "python": "3.13.2"
+}

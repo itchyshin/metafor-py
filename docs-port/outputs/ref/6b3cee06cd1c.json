@@ -1,0 +1,68 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import to_wide",
+   "out": ""
+  },
+  {
+   "src": "from metafor import contrmat",
+   "out": ""
+  },
+  {
+   "src": "def _cols(df):  # Python: rcalc/to_long/to_table/to_wide do not accept a DataFrame yet, so pass its columns\n    return {c: df[c].to_numpy() for c in df.columns} if hasattr(df, \"columns\") else df",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.senn2013\")",
+   "out": ""
+  },
+  {
+   "src": "names = list(dat.keys())",
+   "out": ""
+  },
+  {
+   "src": "dat = {names[i]: dat[names[i]] for i in (0, 3, 2, 1, 4, 5)}",
+   "out": ""
+  },
+  {
+   "src": "dat = to_wide(_cols(dat), study=\"study\", grp=\"treatment\", ref=\"placebo\", grpvars=[4, 5, 6])",
+   "out": ""
+  },
+  {
+   "src": "dat = contrmat(dat, grp1=\"treatment.1\", grp2=\"treatment.2\")",
+   "out": ""
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "                   study comment   treatment.1 ni.1  mi.1 sdi.1   treatment.2\n1            Alex (1998)  change     metformin  291  0.13 1.428  sulfonylurea\n2           Baksi (2004)  change rosiglitazone  218 -1.20 1.112       placebo\n3           Costa (1997)  change      acarbose   36 -1.10 0.360       placebo\n4        Davidson (2007)  change rosiglitazone  117 -1.20 1.097       placebo\n5       De Fronzo (1995)  change     metformin  213 -1.70 1.459       placebo\n6          Derosa (2004)     raw  pioglitazone   45  6.80 0.800 rosiglitazone\n7          Garber (2008)  change  vildagliptin  132 -0.63 1.034       placebo\n8  Gonzalez-Ortiz (2004)  change     metformin   34 -1.30 1.861       placebo\n9        Hanefeld (2004)     raw     metformin  320  7.45 1.073  pioglitazone\n10      Hermansen (2007)  change   sitagliptin  106 -0.30 0.940       placebo\n11       Johnston (1994)  change      miglitol   68 -0.41 1.072       placebo\n12      Johnston (1998a)  change      miglitol   91 -0.43 0.954       placebo\n13      Johnston (1998b)  change      miglitol   49 -0.12 1.400       placebo\n14        Kerenyi (2004)  change rosiglitazone  160 -0.91 0.990       placebo\n15            Kim (2007)  change     metformin   56 -1.10 1.139 rosiglitazone\n16         Kipnes (2001)  change  pioglitazone  182 -1.20 1.369       placebo\n17          Lewin (2007)  change     metformin  431 -0.74 1.106       placebo\n18         Moulin (2006)  change    benfluorex  161 -0.82 1.028       placebo\n19          Oyama (2008)  change      acarbose   41 -0.70 0.800  sulfonylurea\n20     Rosenstock (2008)  change rosiglitazone   59 -1.17 1.229       placebo\n21         Stucci (1996)     raw    benfluorex   28  8.03 1.290       placebo\n22 Vongthavaravat (2002)  change rosiglitazone  164 -1.10 1.559  sulfonylurea\n23         Willms (1999)  change      acarbose   31 -2.30 1.782       placebo\n24         Willms (1999)  change     metformin   29 -2.50 0.862       placebo\n25  Wolffenbuttel (1999)  change rosiglitazone  183 -0.90 1.100       placebo\n26           Yang (2003)  change     metformin   96 -0.95 1.500 rosiglitazone\n27            Zhu (2003)  change rosiglitazone  210 -1.90 1.470       placebo\n   ni.2  mi.2 sdi.2 id  comp   design acarbose benfluorex metformin miglitol\n1   300  0.50 1.450  1 me-su    me-su        0          0         1        0\n2   233  0.10 1.036  2 ro-pl    ro-pl        0          0         0        0\n3    29 -0.30 0.700  3 ac-pl    ac-pl        1          0         0        0\n4   116  0.14 1.093  4 ro-pl    ro-pl        0          0         0        0\n5   209  0.20 1.446  5 me-pl    me-pl        0          0         1        0\n6    42  6.70 0.900  6 pi-ro    pi-ro        0          0         0        0\n7   144  0.07 1.080  7 vi-pl    vi-pl        0          0         0        0\n8    37 -0.90 1.803  8 me-pl    me-pl        0          0         1        0\n9   319  7.61 1.072  9 me-pi    me-pi        0          0         1        0\n10  106  0.27 0.940 10 si-pl    si-pl        0          0         0        0\n11   63  0.33 1.032 11 mi-pl    mi-pl        0          0         0        1\n12   43  0.98 1.311 12 mi-pl    mi-pl        0          0         0        1\n13   34  0.56 1.166 13 mi-pl    mi-pl        0          0         0        1\n14  154 -0.14 0.920 14 ro-pl    ro-pl        0          0         0        0\n15   57 -1.10 1.341 15 me-ro    me-ro        0          0         1        0\n16  181  0.10 1.024 16 pi-pl    pi-pl        0          0         0        0\n17  144  0.08 1.004 17 me-pl    me-pl        0          0         1        0\n18  156  0.19 1.374 18 be-pl    be-pl        0          1         0        0\n19   43 -0.30 0.600 19 ac-su    ac-su        1          0         0        0\n20   57 -0.08 1.208 20 ro-pl    ro-pl        0          0         0        0\n21   30  8.26 1.350 21 be-pl    be-pl        0          1         0        0\n22  170  0.10 0.992 22 ro-su    ro-su        0          0         0        0\n23   29 -1.30 1.831 23 ac-pl ac-me-pl        1          0         0        0\n24   29 -1.30 1.831 24 me-pl ac-me-pl        0          0         1        0\n25  192  0.20 1.110 25 ro-pl    ro-pl        0          0         0        0\n26  102 -1.09 1.650 26 me-ro    me-ro        0          0         1        0\n27  105 -0.40 1.300 27 ro-pl    ro-pl        0          0         0        0\n   pioglitazone rosiglitazone sitagliptin sulfonylurea vildagliptin placebo\n1             0             0           0           -1            0       0\n2             0             1           0            0            0      -1\n3             0             0           0            0            0      -1\n4             0             1           0            0            0      -1\n5             0             0           0            0            0      -1\n6             1            -1           0            0            0       0\n7             0             0           0            0            1      -1\n8             0             0           0            0            0      -1\n9            -1             0           0            0            0       0\n10            0             0           1            0            0      -1\n11            0             0           0            0            0      -1\n12            0             0           0            0            0      -1\n13            0             0           0            0            0      -1\n14            0             1           0            0            0      -1\n15            0            -1           0            0            0       0\n16            1             0           0            0            0      -1\n17            0             0           0            0            0      -1\n18            0             0           0            0            0      -1\n19            0             0           0           -1            0       0\n20            0             1           0            0            0      -1\n21            0             0           0            0            0      -1\n22            0             1           0           -1            0       0\n23            0             0           0            0            0      -1\n24            0             0           0            0            0      -1\n25            0             1           0            0            0      -1\n26            0            -1           0            0            0       0\n27            0             1           0            0            0      -1\n"
+  },
+  {
+   "src": "dat = load_dataset(\"dat.hasselblad1998\")",
+   "out": ""
+  },
+  {
+   "src": "dat = to_wide(_cols(dat), study=\"study\", grp=\"trt\", ref=\"no_contact\", grpvars=[6, 7])",
+   "out": ""
+  },
+  {
+   "src": "dat = contrmat(dat, grp1=\"trt.1\", grp2=\"trt.2\", shorten=True, minlen=3)",
+   "out": ""
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   id study            authors year          trt.1 xi.1 ni.1          trt.2 xi.2\n1   1     1        Reid et al. 1974 ind_counseling  363  714     no_contact   75\n2   2     2    Cottraux et al. 1983 grp_counseling   10  138     no_contact    9\n3   3     2    Cottraux et al. 1983 ind_counseling   23  140     no_contact    9\n4   4     3       Slama et al. 1990 ind_counseling    9  205     no_contact    2\n5   5     4    Jamrozik et al. 1984 ind_counseling  237 1561     no_contact   58\n6   6     5      Rabkin et al. 1984 ind_counseling    9   48     no_contact    0\n7   7     6   Decker and Evans 1989 ind_counseling   16   43      self_help   20\n8   8     7    Richmond et al. 1986 ind_counseling   31   98     no_contact    3\n9   9     8              Leung 1991 ind_counseling   26   95     no_contact    1\n10 10     9  Mothersill et al. 1988 grp_counseling   29  170      self_help   11\n11 11     9  Mothersill et al. 1988 ind_counseling   12   85      self_help   11\n12 12    10    Langford et al. 1983 ind_counseling   17   77     no_contact    6\n13 13    11       Gritz et al. 1992      self_help   77  694     no_contact   79\n14 14    12    Campbell et al. 1986      self_help   21  535     no_contact   18\n15 15    13     Sanders et al. 1989 ind_counseling  107  761     no_contact   64\n16 16    14    Hilleman et al. 1993 grp_counseling   20   74 ind_counseling   12\n17 17    15     Gillams et al. 1984 grp_counseling    3   26 ind_counseling    9\n18 18    16 Mogielnicki et al. 1986 grp_counseling   32  127      self_help    7\n19 19    17        Page et al. 1986 ind_counseling    8   90     no_contact    5\n20 20    18    Vetter and Ford 1990 ind_counseling   34  237     no_contact   20\n21 21    19  Williams and Hall 1988 grp_counseling    9   20     no_contact    0\n22 22    20    Pallonen et al. 1994      self_help   19  149     no_contact    8\n23 23    21     Russell et al. 1983 ind_counseling  143 1031     no_contact   95\n24 24    22 Stewart and Rosser 1982 ind_counseling   36  504     no_contact   15\n25 25    23     Russell et al. 1979 ind_counseling   73  675     no_contact   78\n26 26    24    Kendrick et al. 1995 ind_counseling   54  888     no_contact   69\n   ni.2  comp   design grp ind sel no_\n1   731 in-no    in-no   0   1   0  -1\n2   140 gr-no gr-in-no   1   0   0  -1\n3   140 in-no gr-in-no   0   1   0  -1\n4   106 in-no    in-no   0   1   0  -1\n5   549 in-no    in-no   0   1   0  -1\n6    33 in-no    in-no   0   1   0  -1\n7    49 in-se    in-se   0   1  -1   0\n8   100 in-no    in-no   0   1   0  -1\n9    31 in-no    in-no   0   1   0  -1\n10   78 gr-se gr-in-se   1   0  -1   0\n11   78 in-se gr-in-se   0   1  -1   0\n12   39 in-no    in-no   0   1   0  -1\n13  702 se-no    se-no   0   0   1  -1\n14  671 se-no    se-no   0   0   1  -1\n15  642 in-no    in-no   0   1   0  -1\n16   76 gr-in    gr-in   1  -1   0   0\n17   55 gr-in    gr-in   1  -1   0   0\n18   66 gr-se    gr-se   1   0  -1   0\n19   62 in-no    in-no   0   1   0  -1\n20  234 in-no    in-no   0   1   0  -1\n21   20 gr-no    gr-no   1   0   0  -1\n22  116 se-no    se-no   0   0   1  -1\n23 1107 in-no    in-no   0   1   0  -1\n24  187 in-no    in-no   0   1   0  -1\n25  584 in-no    in-no   0   1   0  -1\n26 1177 in-no    in-no   0   1   0  -1\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

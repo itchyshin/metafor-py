@@ -5,7 +5,7 @@
 # `conv_fivenum`
 
 ```{raw} html
-<p class="rd-title sig-summary">Estimate Means and Standard Deviations from Five-Number Summary Values</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.conv_fivenum(</span><span class="sig-l">    min=None, q1=None, median=None, q3=None, max=None, n=None, data=None,</span><span class="sig-l">    include=None, method=&quot;default&quot;, dist=&quot;norm&quot;, transf=True, test=True,</span><span class="sig-l">    var_names=(&#x27;mean&#x27;, &#x27;sd&#x27;), append=True, replace=&quot;ifna&quot;, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/conv.py#L1029-L1465">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Estimate Means and Standard Deviations from Five-Number Summary Values</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.conv_fivenum(</span><span class="sig-l">    min=None, q1=None, median=None, q3=None, max=None, n=None, data=None,</span><span class="sig-l">    include=None, method=&quot;default&quot;, dist=&quot;norm&quot;, transf=True, test=True,</span><span class="sig-l">    var_names=(&#x27;mean&#x27;, &#x27;sd&#x27;), append=True, replace=&quot;ifna&quot;, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/conv.py#L1030-L1466">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -325,28 +325,15 @@ print(attrs_of(dat, "mean"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 10., nan]), 'max': array([14., nan, 14., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}
-   case  min   q1  median    q3   max      mean        sd     n
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (54 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;case&#x27;: array([ 1.,  2.,  3., nan]), &#x27;min&#x27;: array([ 2., nan,  2., nan]), &#x27;q1&#x27;: array([nan,  4.,  4., nan]), &#x27;median&#x27;: array([ 6.,  6.,  6., nan]), &#x27;q3&#x27;: array([nan, 10., 10., nan]), &#x27;max&#x27;: array([14., nan, 14., nan]), &#x27;mean&#x27;: array([nan, nan, nan,  7.]), &#x27;sd&#x27;: array([nan, nan, nan, 4.2]), &#x27;n&#x27;: array([20., 20., 20., 20.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   case  min   q1  median    q3   max      mean        sd     n
 0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
 1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
 2   3.0  2.0  4.0     6.0  10.0  14.0  6.938841  3.679435  20.0
-3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
-{'tval': array([0.333, 0.333, 0.491,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}
-
-  case min q1 median q3 max     mean       sd  n      yi     vi 
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(attrs_of(dat, &quot;mean&quot;))</code></p><pre class="out">{&#x27;tval&#x27;: array([0.333, 0.333, 0.491,   nan]), &#x27;crit&#x27;: array([0.416, 0.578, 0.666,   nan])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">  case min q1 median q3 max     mean       sd  n      yi     vi 
 1    1   2 NA      6 NA  14 6.594468 3.211576 20 -0.6932 0.0382 
 2    2  NA  4      6 10  NA 6.719500 4.787076 20 -0.3128 0.0517 
 3    3   2  4      6 10  14 6.938841 3.679435 20 -0.6081 0.0404 
-4   NA  NA NA     NA NA  NA 7.000000 4.200000 20 -0.4845 0.0443 
-
-
-Equal-Effects Model (k = 4)
+4   NA  NA NA     NA NA  NA 7.000000 4.200000 20 -0.4845 0.0443 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Equal-Effects Model (k = 4)
 
 I^2 (total heterogeneity / total variability):   0.00%
 H^2 (total variability / sampling variability):  0.60
@@ -357,34 +344,23 @@ Q(df = 3) = 1.7974, p-val = 0.6155
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.5405  0.1038  -5.2092  <.0001  -0.7439  -0.3372  *** 
+ -0.5405  0.1038  -5.2092  &lt;.0001  -0.7439  -0.3372  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-   pred  ci.lb  ci.ub 
- 0.5824 0.4753 0.7138 
-
-{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 10., nan]), 'max': array([14., nan, 14., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}
-   case  min   q1  median    q3   max      mean        sd     n
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp, digits=2))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5824 0.4753 0.7138 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;case&#x27;: array([ 1.,  2.,  3., nan]), &#x27;min&#x27;: array([ 2., nan,  2., nan]), &#x27;q1&#x27;: array([nan,  4.,  4., nan]), &#x27;median&#x27;: array([ 6.,  6.,  6., nan]), &#x27;q3&#x27;: array([nan, 10., 10., nan]), &#x27;max&#x27;: array([14., nan, 14., nan]), &#x27;mean&#x27;: array([nan, nan, nan,  7.]), &#x27;sd&#x27;: array([nan, nan, nan, 4.2]), &#x27;n&#x27;: array([20., 20., 20., 20.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_fivenum(min=&quot;min&quot;, q1=&quot;q1&quot;, median=&quot;median&quot;, q3=&quot;q3&quot;, max=&quot;max&quot;, n=&quot;n&quot;, data=dat).to_pandas())</code></p><pre class="out">   case  min   q1  median    q3   max      mean        sd     n
 0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
 1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
 2   3.0  2.0  4.0     6.0  10.0  14.0  6.938841  3.679435  20.0
-3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
-{'case': array([ 1.,  2.,  3., nan]), 'min': array([ 2., nan,  2., nan]), 'q1': array([nan,  4.,  4., nan]), 'median': array([ 6.,  6.,  6., nan]), 'q3': array([nan, 10., 14., nan]), 'max': array([14., nan, 20., nan]), 'mean': array([nan, nan, nan,  7.]), 'sd': array([nan, nan, nan, 4.2]), 'n': array([20., 20., 20., 20.])}
-   case  min   q1  median    q3   max      mean        sd     n
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">{&#x27;case&#x27;: array([ 1.,  2.,  3., nan]), &#x27;min&#x27;: array([ 2., nan,  2., nan]), &#x27;q1&#x27;: array([nan,  4.,  4., nan]), &#x27;median&#x27;: array([ 6.,  6.,  6., nan]), &#x27;q3&#x27;: array([nan, 10., 14., nan]), &#x27;max&#x27;: array([14., nan, 20., nan]), &#x27;mean&#x27;: array([nan, nan, nan,  7.]), &#x27;sd&#x27;: array([nan, nan, nan, 4.2]), &#x27;n&#x27;: array([20., 20., 20., 20.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   case  min   q1  median    q3   max      mean        sd     n
 0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
 1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
 2   3.0  2.0  4.0     6.0  14.0  20.0       NaN       NaN  20.0
-3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
-{'tval': array([0.333, 0.333, 0.818,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}
-   case  min   q1  median    q3   max      mean        sd     n
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(attrs_of(dat, &quot;mean&quot;))</code></p><pre class="out">{&#x27;tval&#x27;: array([0.333, 0.333, 0.818,   nan]), &#x27;crit&#x27;: array([0.416, 0.578, 0.666,   nan])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.to_pandas())</code></p><pre class="out">   case  min   q1  median    q3   max      mean        sd     n
 0   1.0  2.0  NaN     6.0   NaN  14.0  6.594468  3.211576  20.0
 1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
 2   3.0  2.0  4.0     6.0  14.0  20.0  8.758702  6.740320  20.0
-3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0
-{'tval': array([0.333, 0.333, 0.353,   nan]), 'crit': array([0.416, 0.578, 0.666,   nan])}
+3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(attrs_of(dat, &quot;mean&quot;))</code></p><pre class="out">{&#x27;tval&#x27;: array([0.333, 0.333, 0.353,   nan]), &#x27;crit&#x27;: array([0.416, 0.578, 0.666,   nan])}</pre></details>
 ```
 
 ```{raw} html
@@ -394,15 +370,23 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 114 of 120 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;conv.fivenum (all methods)&quot;, matched: 114 of 120 recorded R cases and the record lists gaps (see the gap line); for the group &quot;conv_fivenum (every model class and edge inputs; value, printed-text and plot-data cases)&quot;, matched: 170 of 175 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>conv.fivenum (all methods)</dd>
 <dt>R reference cases</dt><dd>120</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>114 of the 120 R cases matched, 6 did not; 2 of the 120 are R errors, which Python also raised with the same text in 2; largest relative gap among passing value cases 9.6e-13 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>114 of the 120 R cases matched, 6 did not; 2 of the 120 are R errors, which Python also raised with the same text in 2; largest relative gap among passing value cases 9.6e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>method qe, 6 cases (relative gaps 7e-8 to 3e-4): R&#x27;s L-BFGS-B stops at factr 1e7 and the gamma fit is sensitive to rounding in qgamma (SciPy&#x27;s inverse differs from R&#x27;s by up to 5e-16 relative).</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">Methods qe, bc and mln need the optional add-on <code>metafor</code>-estmeansd, which carries its own licence (GPL-3.0-or-later); the main package is GPL-2.0-only. </p>
+<dl class="ev">
+<dt>Group</dt><dd>conv_fivenum (every model class and edge inputs; value, printed-text and plot-data cases)</dd>
+<dt>R reference cases</dt><dd>175</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>170 of the 175 compared R cases matched, 5 did not; 4 of the 175 are R errors, which Python also raised with the same text in 4; first comparison 170 of 175 (first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match. 5 case(s) (fivenum/qe/S3skew/transfTrue-testTrue, fivenum/qe/S3skew/transfFalse-testTrue, fivenum/qe/S-2/transfTrue-testTrue, fivenum/qe/S-2/transfFalse-testTrue, fivenum/qe/dist-norm): numeric gap beyond the tolerance that R&#x27;s own movement under a change of 1e-12 in one input does not explain (a difference of the package)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. 1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). 41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R&#x27;s no-method error) and none changed from matched to not matched. The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R&#x27;s own value or text moves under a change of 1e-12 in one input); 12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only &#x27;NA where R has NA&#x27;; this was not recounted. 5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels. Independently verified, with caveats: the verifier&#x27;s own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 &#x27;R noise&#x27; cases were not recounted by the verifier and the first comparison&#x27;s cautions on noise, kind B matches and conv_fivenum still stand; two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy. Post-fix rerun, not blind: the first comparison matched 170 of 175; the post-fix rerun matched 170 of 175. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#conv_fivenum">this group on the Verification page</a>.</p>
 ```
 

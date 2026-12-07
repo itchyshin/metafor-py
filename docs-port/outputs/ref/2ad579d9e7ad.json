@@ -1,0 +1,276 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "slab = [\"%s, %d\" % (a, int(y)) for a, y in zip(bcg[\"author\"], bcg[\"year\"])]",
+   "out": ""
+  },
+  {
+   "src": "D = dict(draw=False)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "defaults = forest(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "print(defaults)",
+   "out": "{'xlim': [-7.74, 5.08], 'alim': [-3.0, 2.0], 'at': array([-3., -2., -1.,  0.,  1.,  2.]), 'ylim': [-2.0, 16.0], 'rows': array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), 'cex': 1.0, 'cex.lab': 1.0, 'cex.axis': 1.0, 'ilab.xpos': None, 'ilab.pos': None, 'textpos': [-7.74, 5.08], 'areas': [0.4, 0.35, 0.25], 'trace': <metafor.plot_trace.Trace object at 0x32032d590>, 'usr': [-7.74, 5.08, -2.0, 16.0], 'fig': None, 'ax': None}\n"
+  },
+  {
+   "src": "forest(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, alim=(-3, 3), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, alim=(-3, 3), order=\"rev\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, alim=(-3, 3), order=\"prec\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, alim=(-3, 3), order=\"est\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, alim=(-3, 3), order=bcg[\"ablat\"], **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, addpred=True, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"line\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"line2\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"polygon\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"polygon\", col=[\"black\", \"white\"], **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"bar\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"shade\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"dist\", **D)",
+   "out": ""
+  },
+  {
+   "src": "pred = predict(res)",
+   "out": ""
+  },
+  {
+   "src": "xs = np.linspace(-3, 3, 10000)",
+   "out": ""
+  },
+  {
+   "src": "mu = float(np.ravel(res.beta)[0])",
+   "out": ""
+  },
+  {
+   "src": "sd = float(np.ravel(pred.pi_se)[0])",
+   "out": ""
+  },
+  {
+   "src": "dens = {\"x\": xs, \"y\": np.exp(-0.5 * ((xs - mu) / sd) ** 2) / (sd * np.sqrt(2 * np.pi))}",
+   "out": ""
+  },
+  {
+   "src": "forest(res, predstyle=\"dist\", preddist=dens, **D)",
+   "out": ""
+  },
+  {
+   "src": "defaults = forest(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "print(defaults[\"xlim\"])",
+   "out": "[-7.74, 5.08]\n"
+  },
+  {
+   "src": "print(defaults[\"usr\"][:2])",
+   "out": "[-7.74, 5.08]\n"
+  },
+  {
+   "src": "forest(res, xlim=(-12, 16), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, xlim=(-18, 10), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, xlim=(-6, 4), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, transf=np.exp, at=np.arange(0, 8), xlim=(-8, 12), refline=1, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, atransf=np.exp, at=np.log([0.05, 0.25, 1, 4, 20]), xlim=(-8, 7), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, atransf=np.exp, at=np.log([0.05, 0.25, 1, 4, 20]), xlim=(-8, 8), order=\"prec\", showweights=True, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, shade=\"zebra\", **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, shade=np.asarray(bcg[\"year\"]) >= 1970, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, shade=[1, 5, 10], **D)",
+   "out": ""
+  },
+  {
+   "src": "ilab = np.column_stack([bcg[\"tpos\"], bcg[\"tneg\"], bcg[\"cpos\"], bcg[\"cneg\"]])",
+   "out": ""
+  },
+  {
+   "src": "forest(res, atransf=np.exp, at=np.log([0.05, 0.25, 1, 4]), xlim=(-16, 6), ilab=ilab, ilab_lab=[\"TB+\", \"TB-\", \"TB+\", \"TB-\"],\n                          ilab_xpos=[-9.5, -8, -6, -4.5], cex=0.85, header=\"Author(s) and Year\", **D)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", mods=\"~ ablat\", data=bcg, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, xlim=(-9, 5), at=np.log([0.05, 0.25, 1, 4]), order=\"fit\", ilab=np.asarray(bcg[\"ablat\"], dtype=float)[:, None], ilab_xpos=[-4.5],\n                          ilab_lab=[\"Latitude\"], atransf=np.exp, header=\"Author(s) and Year\", **D)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, ylim=(-2, 16), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, ylim=(-2, 20), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, ylim=(-2, 20), rows=[17, 16, 15, 12, 11, 10, 9, 8, 7, 6, 3, 2, 1], **D)",
+   "out": ""
+  },
+  {
+   "src": "tmp = forest(res, xlim=(-16, 6), at=np.log([0.05, 0.25, 1, 4]), atransf=np.exp, ilab=ilab, ilab_lab=[\"TB+\", \"TB-\", \"TB+\", \"TB-\"],\n                                 ilab_xpos=[-9.5, -8, -6, -4.5], cex=0.85, ylim=(-2, 21), order=np.unique(np.asarray(bcg[\"alloc\"]), return_inverse=True)[1] + 1,   # R: order=alloc (character); the package needs numeric sort keys\n                                 rows=[1, 2, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17], header=\"Author(s) and Year\", shade=[3, 12, 18], **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, efac=[0, 1, 1], **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, alim=(-3, 1), efac=[0, 1, 1], **D)",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"PR\", xi=\"xi\", ni=\"ni\", data=load_dataset(\"dat.pritz1997\"))",
+   "out": ""
+  },
+  {
+   "src": "pz = load_dataset(\"dat.pritz1997\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, slab=[\"%s) %s\" % (a, b) for a, b in zip(pz[\"study\"], pz[\"authors\"])])",
+   "out": ""
+  },
+  {
+   "src": "forest(res, xlim=(-0.8, 1.6), alim=(0, 1), psize=1, refline=float(np.ravel(res.beta)[0]), olim=(0, 1), **D)",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.konstantopoulos2011\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ 1 | district/school\", data=dat,\n             slab=[\"District %s, School: %s\" % (a, b) for a, b in zip(dat[\"district\"], dat[\"school\"])])",
+   "out": ""
+  },
+  {
+   "src": "dd = np.concatenate([[0], np.diff(np.asarray(dat[\"district\"], dtype=float))])",
+   "out": ""
+  },
+  {
+   "src": "dd[dd > 0] = 1",
+   "out": ""
+  },
+  {
+   "src": "rows = np.arange(1, int(res.k) + 1) + np.cumsum(dd)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, cex=0.5, rows=rows, ylim=(-2, rows.max() + 3), **D)",
+   "out": ""
+  },
+  {
+   "src": "forest(res, cex=0.6, shade=(np.unique(np.asarray(dat[\"district\"]), return_inverse=True)[1] + 1) % 2 != 0, **D)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

@@ -85,7 +85,7 @@ fig.tight_layout()
 fig.savefig("ci-for-r2-Python.png")
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) and the file `boot-indices.csv` is in the working directory.
+These snippets run on their own from the project folder (see Getting started) and the file `boot-indices.csv` is in the working directory.
 
 ## Output
 

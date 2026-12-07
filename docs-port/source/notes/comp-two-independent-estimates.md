@@ -65,7 +65,7 @@ an_lrt = mf.anova(fit_common, fit_sep)
 print(an_lrt.LRT, an_lrt.pval)
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started).
+The snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

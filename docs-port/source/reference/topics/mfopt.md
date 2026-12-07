@@ -82,16 +82,7 @@ print(getmfopt())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'check': True, 'silent': False, 'space': True, 'theme': 'default'}
-True
-{'check': True, 'silent': False, 'space': False, 'theme': 'default'}
-{'check': True, 'silent': False, 'space': True, 'theme': 'default'}
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (4 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt())</code></p><pre class="out">{&#x27;check&#x27;: True, &#x27;silent&#x27;: False, &#x27;space&#x27;: True, &#x27;theme&#x27;: &#x27;default&#x27;}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt(&quot;space&quot;))</code></p><pre class="out">True</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt())</code></p><pre class="out">{&#x27;check&#x27;: True, &#x27;silent&#x27;: False, &#x27;space&#x27;: False, &#x27;theme&#x27;: &#x27;default&#x27;}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt())</code></p><pre class="out">{&#x27;check&#x27;: True, &#x27;silent&#x27;: False, &#x27;space&#x27;: True, &#x27;theme&#x27;: &#x27;default&#x27;}</pre></details>
 ```
 
 ```{raw} html

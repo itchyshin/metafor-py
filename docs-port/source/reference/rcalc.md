@@ -5,7 +5,7 @@
 # `rcalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Calculate the Variance-Covariance of Dependent Correlation Coefficients</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rcalc(</span><span class="sig-l">    x, ni=None, data=None, rtoz=False, nfun=&quot;min&quot;, sparse=False, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L2003-L2264">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Calculate the Variance-Covariance of Dependent Correlation Coefficients</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rcalc(</span><span class="sig-l">    x, ni=None, data=None, rtoz=False, nfun=&quot;min&quot;, sparse=False, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L2015-L2276">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -250,13 +250,7 @@ print(blsplit(V, dat["id"], np.round, [4])["3"])
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-   study var1 var2 var1.var2    yi  ni
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (320 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">   study var1 var2 var1.var2    yi  ni
 1      1 acog perf acog.perf -0.55 142
 2      1 asom perf asom.perf -0.48 142
 3      1 conf perf conf.perf  0.66 142
@@ -316,6 +310,253 @@ print(blsplit(V, dat["id"], np.round, [4])["3"])
 57    38 conf perf conf.perf  0.15  30
 58    38 acog asom acog.asom  0.63  30
 59    38 acog conf acog.conf -0.68  30
+60    38 asom conf asom.conf -0.71  30</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(blsplit(V, dat[&quot;study&quot;], np.round, [4])[&quot;1&quot;])</code></p><pre class="out">[[ 0.0035  0.0013 -0.0006 -0.0014  0.0025  0.0009]
+ [ 0.0013  0.0042 -0.001  -0.0019  0.0013  0.0025]
+ [-0.0006 -0.001   0.0023  0.0006 -0.0015 -0.0011]
+ [-0.0014 -0.0019  0.0006  0.0043 -0.0018 -0.0012]
+ [ 0.0025  0.0013 -0.0015 -0.0018  0.0052  0.0019]
+ [ 0.0009  0.0025 -0.0011 -0.0012  0.0019  0.0044]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">   study var1 var2 var1.var2    yi  ni
+1      1 acog perf acog.perf -0.55 142
+2      1 asom perf asom.perf -0.48 142
+3      1 conf perf conf.perf  0.66 142
+4      1 acog asom acog.asom  0.47 142
+5      1 acog conf acog.conf -0.38 142
+6      1 asom conf asom.conf -0.46 142
+7      3 acog perf acog.perf  0.53  37
+8      3 asom perf asom.perf -0.12  37
+9      3 conf perf conf.perf  0.03  37
+10     3 acog asom acog.asom  0.52  37
+11     3 acog conf acog.conf -0.48  37
+12     3 asom conf asom.conf -0.40  37
+13     6 acog perf acog.perf  0.44  16
+14     6 asom perf asom.perf  0.46  16
+15     6 conf perf conf.perf    NA  16
+16     6 acog asom acog.asom  0.67  16
+17     6 acog conf acog.conf    NA  16
+18     6 asom conf asom.conf    NA  16
+19    10 acog perf acog.perf -0.39  14
+20    10 asom perf asom.perf -0.17  14
+21    10 conf perf conf.perf  0.19  14
+22    10 acog asom acog.asom  0.21  14
+23    10 acog conf acog.conf -0.54  14
+24    10 asom conf asom.conf -0.43  14
+25    17 acog perf acog.perf  0.10  45
+26    17 asom perf asom.perf  0.31  45
+27    17 conf perf conf.perf -0.17  45
+28    17 acog asom acog.asom    NA  45
+29    17 acog conf acog.conf    NA  45
+30    17 asom conf asom.conf    NA  45
+31    22 acog perf acog.perf  0.23 100
+32    22 asom perf asom.perf  0.08 100
+33    22 conf perf conf.perf  0.51 100
+34    22 acog asom acog.asom  0.45 100
+35    22 acog conf acog.conf -0.29 100
+36    22 asom conf asom.conf -0.44 100
+37    26 acog perf acog.perf -0.52  51
+38    26 asom perf asom.perf -0.43  51
+39    26 conf perf conf.perf  0.16  51
+40    26 acog asom acog.asom  0.57  51
+41    26 acog conf acog.conf -0.18  51
+42    26 asom conf asom.conf -0.26  51
+43    28 acog perf acog.perf  0.14 128
+44    28 asom perf asom.perf  0.02 128
+45    28 conf perf conf.perf  0.13 128
+46    28 acog asom acog.asom  0.56 128
+47    28 acog conf acog.conf -0.53 128
+48    28 asom conf asom.conf -0.27 128
+49    36 acog perf acog.perf -0.01  70
+50    36 asom perf asom.perf -0.16  70
+51    36 conf perf conf.perf  0.42  70
+52    36 acog asom acog.asom  0.62  70
+53    36 acog conf acog.conf -0.46  70
+54    36 asom conf asom.conf -0.54  70
+55    38 acog perf acog.perf -0.27  30
+56    38 asom perf asom.perf -0.13  30
+57    38 conf perf conf.perf  0.15  30
+58    38 acog asom acog.asom  0.63  30
+59    38 acog conf acog.conf -0.68  30
+60    38 asom conf asom.conf -0.71  30</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(blsplit(V, dat[&quot;study&quot;], np.round, [4])[&quot;6&quot;])</code></p><pre class="out">[[0.0434 0.0256    nan 0.0095    nan    nan]
+ [0.0256 0.0414    nan 0.0085    nan    nan]
+ [   nan    nan    nan    nan    nan    nan]
+ [0.0095 0.0085    nan 0.0202    nan    nan]
+ [   nan    nan    nan    nan    nan    nan]
+ [   nan    nan    nan    nan    nan    nan]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">   study var1 var2 var1.var2    yi  ni
+1      1 acog perf acog.perf -0.55 142
+2      1 asom perf asom.perf -0.48 142
+3      1 conf perf conf.perf  0.66 142
+4      1 acog asom acog.asom  0.47 142
+5      1 acog conf acog.conf -0.38 142
+6      1 asom conf asom.conf -0.46 142
+7      3 acog perf acog.perf  0.53  37
+8      3 asom perf asom.perf -0.12  37
+9      3 conf perf conf.perf  0.03  37
+10     3 acog asom acog.asom  0.52  37
+11     3 acog conf acog.conf -0.48  37
+12     3 asom conf asom.conf -0.40  37
+13     6 acog perf acog.perf  0.44  16
+14     6 asom perf asom.perf  0.46  16
+15     6 conf perf conf.perf    NA  16
+16     6 acog asom acog.asom  0.67  16
+17     6 acog conf acog.conf    NA  16
+18     6 asom conf asom.conf    NA  16
+19    10 acog perf acog.perf -0.39  14
+20    10 asom perf asom.perf -0.17  14
+21    10 conf perf conf.perf  0.19  14
+22    10 acog asom acog.asom  0.21  14
+23    10 acog conf acog.conf -0.54  14
+24    10 asom conf asom.conf -0.43  14
+25    17 acog perf acog.perf  0.10  45
+26    17 asom perf asom.perf  0.31  45
+27    17 conf perf conf.perf -0.17  45
+28    17 acog asom acog.asom    NA  45
+29    17 acog conf acog.conf    NA  45
+30    17 asom conf asom.conf    NA  45
+31    22 acog perf acog.perf  0.23 100
+32    22 asom perf asom.perf  0.08 100
+33    22 conf perf conf.perf  0.51 100
+34    22 acog asom acog.asom  0.45 100
+35    22 acog conf acog.conf -0.29 100
+36    22 asom conf asom.conf -0.44 100
+37    26 acog perf acog.perf -0.52  51
+38    26 asom perf asom.perf -0.43  51
+39    26 conf perf conf.perf  0.16  51
+40    26 acog asom acog.asom  0.57  51
+41    26 acog conf acog.conf -0.18  51
+42    26 asom conf asom.conf -0.26  51
+43    28 acog perf acog.perf  0.14 128
+44    28 asom perf asom.perf  0.02 128
+45    28 conf perf conf.perf  0.13 128
+46    28 acog asom acog.asom  0.56 128
+47    28 acog conf acog.conf -0.53 128
+48    28 asom conf asom.conf -0.27 128
+49    36 acog perf acog.perf -0.01  70
+50    36 asom perf asom.perf -0.16  70
+51    36 conf perf conf.perf  0.42  70
+52    36 acog asom acog.asom  0.62  70
+53    36 acog conf acog.conf -0.46  70
+54    36 asom conf asom.conf -0.54  70
+55    38 acog perf acog.perf -0.27  30
+56    38 asom perf asom.perf -0.13  30
+57    38 conf perf conf.perf  0.15  30
+58    38 acog asom acog.asom  0.63  30
+59    38 acog conf acog.conf -0.68  30
+60    38 asom conf asom.conf -0.71  30</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(blsplit(V, dat[&quot;study&quot;], np.round, [4])[&quot;17&quot;])</code></p><pre class="out">[[0.0223    nan    nan    nan    nan    nan]
+ [   nan 0.0186    nan    nan    nan    nan]
+ [   nan    nan 0.0214    nan    nan    nan]
+ [   nan    nan    nan    nan    nan    nan]
+ [   nan    nan    nan    nan    nan    nan]
+ [   nan    nan    nan    nan    nan    nan]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">    study   ni sport    ri  var1  var2
+0       1  142     I -0.55  acog  perf
+1       1  142     I -0.48  asom  perf
+2       1  142     I  0.66  conf  perf
+3       1  142     I  0.47  acog  asom
+4       1  142     I -0.38  acog  conf
+5       1  142     I -0.46  asom  conf
+6       3   37     I  0.53  acog  perf
+7       3   37     I -0.12  asom  perf
+8       3   37     I  0.03  conf  perf
+9       3   37     I  0.52  acog  asom
+10      3   37     I -0.48  acog  conf
+11      3   37     I -0.40  asom  conf
+12      6   16     T  0.44  acog  perf
+13      6   16     T  0.46  asom  perf
+14      6   16     T   NaN  conf  perf
+15      6   16     T  0.67  acog  asom
+16      6   16     T   NaN  acog  conf
+17      6   16     T   NaN  asom  conf
+18     10   14     I -0.39  acog  perf
+19     10   14     I -0.17  asom  perf
+20     10   14     I  0.19  conf  perf
+21     10   14     I  0.21  acog  asom
+22     10   14     I -0.54  acog  conf
+23     10   14     I -0.43  asom  conf
+24     17   45     I  0.10  acog  perf
+25     17   45     I  0.31  asom  perf
+26     17   45     I -0.17  conf  perf
+27     17   45     I   NaN  acog  asom
+28     17   45     I   NaN  acog  conf
+29     17   45     I   NaN  asom  conf
+30     22  100     I  0.23  acog  perf
+31     22  100     I  0.08  asom  perf
+32     22  100     I  0.51  conf  perf
+33     22  100     I  0.45  acog  asom
+34     22  100     I -0.29  acog  conf
+35     22  100     I -0.44  asom  conf
+36     26   51     T -0.52  acog  perf
+37     26   51     T -0.43  asom  perf
+38     26   51     T  0.16  conf  perf
+39     26   51     T  0.57  acog  asom
+40     26   51     T -0.18  acog  conf
+41     26   51     T -0.26  asom  conf
+42     28  128     T  0.14  acog  perf
+43     28  128     T  0.02  asom  perf
+44     28  128     T  0.13  conf  perf
+45     28  128     T  0.56  acog  asom
+46     28  128     T -0.53  acog  conf
+47     28  128     T -0.27  asom  conf
+48     36   70     T -0.01  acog  perf
+49     36   70     T -0.16  asom  perf
+50     36   70     T  0.42  conf  perf
+51     36   70     T  0.62  acog  asom
+52     36   70     T -0.46  acog  conf
+53     36   70     T -0.54  asom  conf
+54     38   30     I -0.27  acog  perf
+55     38   30     I -0.13  asom  perf
+56     38   30     I  0.15  conf  perf
+57     38   30     I  0.63  acog  asom
+58     38   30     I -0.68  acog  conf
+59     38   30     I -0.71  asom  conf</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(R1)</code></p><pre class="out">[[ 1.   -0.55 -0.48  0.66]
+ [-0.55  1.    0.47 -0.38]
+ [-0.48  0.47  1.   -0.46]
+ [ 0.66 -0.38 -0.46  1.  ]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(R3)</code></p><pre class="out">[[ 1.    0.53 -0.12  0.03]
+ [ 0.53  1.    0.52 -0.48]
+ [-0.12  0.52  1.   -0.4 ]
+ [ 0.03 -0.48 -0.4   1.  ]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rcalc(R1, ni=142))</code></p><pre class="out">{&#x27;dat&#x27;: RFrame(names=[&#x27;var1&#x27;, &#x27;var2&#x27;, &#x27;var1.var2&#x27;, &#x27;yi&#x27;, &#x27;ni&#x27;], nrow=6), &#x27;V&#x27;: RArray([[ 0.0034504 ,  0.00132651, -0.00055458, -0.00139678,  0.0025019 ,
+          0.00093224],
+        [ 0.00132651,  0.0042006 , -0.00095214, -0.00194336,  0.00126486,
+          0.00251608],
+        [-0.00055458, -0.00095214,  0.0022592 ,  0.00057911, -0.0015338 ,
+         -0.00106925],
+        [-0.00139678, -0.00194336,  0.00057911,  0.00430494, -0.00180269,
+         -0.00120506],
+        [ 0.0025019 ,  0.00126486, -0.0015338 , -0.00180269,  0.00519185,
+          0.0018844 ],
+        [ 0.00093224,  0.00251608, -0.00106925, -0.00120506,  0.0018844 ,
+          0.00440833]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">   id var1 var2 var1.var2    yi  ni
+1   1   x1   x2     x1.x2 -0.55 142
+2   1   x1   x3     x1.x3 -0.48 142
+3   1   x1   x4     x1.x4  0.66 142
+4   1   x2   x3     x2.x3  0.47 142
+5   1   x2   x4     x2.x4 -0.38 142
+6   1   x3   x4     x3.x4 -0.46 142
+7   3   x1   x2     x1.x2  0.53  37
+8   3   x1   x3     x1.x3 -0.12  37
+9   3   x1   x4     x1.x4  0.03  37
+10  3   x2   x3     x2.x3  0.52  37
+11  3   x2   x4     x2.x4 -0.48  37
+12  3   x3   x4     x3.x4 -0.40  37</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(blsplit(V, dat[&quot;id&quot;], np.round, [4])[&quot;1&quot;])</code></p><pre class="out">[[ 0.0035  0.0013 -0.0006 -0.0014  0.0025  0.0009]
+ [ 0.0013  0.0042 -0.001  -0.0019  0.0013  0.0025]
+ [-0.0006 -0.001   0.0023  0.0006 -0.0015 -0.0011]
+ [-0.0014 -0.0019  0.0006  0.0043 -0.0018 -0.0012]
+ [ 0.0025  0.0013 -0.0015 -0.0018  0.0052  0.0019]
+ [ 0.0009  0.0025 -0.0011 -0.0012  0.0019  0.0044]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">   id var1 var2 var1.var2    yi  ni
+1   1   x1   x2     x1.x2 -0.55 142
+2   1   x1   x3     x1.x3 -0.48 142
+3   1   x1   x4     x1.x4  0.66 142
+4   1   x2   x3     x2.x3  0.47 142
+5   1   x2   x4     x2.x4 -0.38 142
+6   1   x3   x4     x3.x4 -0.46 142
+7   3   x1   x2     x1.x2  0.53  37
+8   3   x1   x3     x1.x3 -0.12  37
+9   3   x1   x4     x1.x4  0.03  37
+10  3   x2   x3     x2.x3  0.52  37
+11  3   x2   x4     x2.x4 -0.48  37
+12  3   x3   x4     x3.x4 -0.40  37</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(blsplit(V, dat[&quot;id&quot;], np.round, [4])[&quot;3&quot;])</code></p><pre class="out">[[ 0.0144  0.0106 -0.0097 -0.0032  0.0021  0.0034]
+ [ 0.0106  0.027  -0.0109  0.0109 -0.002   0.0001]
+ [-0.0097 -0.0109  0.0277 -0.0013  0.0114 -0.0027]
+ [-0.0032  0.0109 -0.0013  0.0148 -0.0044 -0.0066]
+ [ 0.0021 -0.002   0.0114 -0.0044  0.0165  0.0079]
+ [ 0.0034  0.0001 -0.0027 -0.0066  0.0079  0.0196]]</pre></details>
 ```
 
 ```{raw} html
@@ -329,10 +570,18 @@ print(blsplit(V, dat["id"], np.round, [4])["3"])
 <dl class="ev">
 <dt>Group</dt><dd>rcalc</dd>
 <dt>R reference cases</dt><dd>26</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>26 of the 26 R cases matched, 0 did not; 8 of the 26 are R errors, which Python also raised with the same text in 8 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>26 of the 26 R cases matched, 0 did not; 8 of the 26 are R errors, which Python also raised with the same text in 8 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>rcalc (every model class and edge inputs; value, printed-text and plot-data cases)</dd>
+<dt>R reference cases</dt><dd>38</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>38 of the 38 compared R cases matched, 0 did not; 5 of the 38 are R errors, which Python also raised with the same text in 5; first comparison 38 of 38 (first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. 1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). 41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R&#x27;s no-method error) and none changed from matched to not matched. The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R&#x27;s own value or text moves under a change of 1e-12 in one input); 12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only &#x27;NA where R has NA&#x27;; this was not recounted. 5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels. Independently verified, with caveats: the verifier&#x27;s own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 &#x27;R noise&#x27; cases were not recounted by the verifier and the first comparison&#x27;s cautions on noise, kind B matches and conv_fivenum still stand; two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy. Post-fix rerun, not blind: the first comparison matched 38 of 38; the post-fix rerun matched 38 of 38. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#rcalc">this group on the Verification page</a>.</p>
 ```
 

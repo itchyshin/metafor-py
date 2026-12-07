@@ -9,7 +9,7 @@ orphan: true
 # `simulate.rma`
 
 ```{raw} html
-<p class="rd-title">Simulate Method for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="simulate.rma.html"><code>simulate.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>simulate</code>, <code>simulate.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../simulate_rma.html"><code>simulate_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></li><li><a href="../simulate.html"><code>simulate</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Simulate Method for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="simulate.rma.html"><code>simulate.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>simulate</code>, <code>simulate.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../simulate_rma.html"><code>simulate_rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../simulate.html"><code>simulate</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -103,26 +103,19 @@ print(newdat.to_pandas())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (63 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
 13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
         yi     vi 
 1  -0.8893 0.3256 
@@ -137,10 +130,7 @@ print(newdat.to_pandas())
 10 -1.3713 0.0730 
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
-13 -0.0173 0.0714 
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -148,17 +138,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-       sim_1     sim_2     sim_3     sim_4     sim_5
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(newdat.to_pandas())</code></p><pre class="out">       sim_1     sim_2     sim_3     sim_4     sim_5
 1  -1.679300 -0.663013 -0.255149 -1.086909 -1.600831
 2  -0.516831 -0.030780 -1.444008  0.318405 -1.437813
 3   0.211133 -0.808671 -0.727454 -1.626712 -0.853078
@@ -169,6 +157,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 8  -1.022401 -0.639013 -0.996846 -1.338184 -1.366621
 9  -1.057725 -1.012875 -1.705039 -1.475754 -0.315319
 10 -1.267695 -0.988335 -1.440213 -1.040094  0.869678
+11 -0.986848 -0.452262 -1.958599 -0.998066 -0.734369
+12 -1.632695 -1.352510 -1.947772 -2.375442 -1.330358
+13 -1.195965 -1.612709 -0.897053 -1.075536 -0.719249</pre></details>
 ```
 
 ```{raw} html

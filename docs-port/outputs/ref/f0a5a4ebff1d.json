@@ -1,0 +1,68 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import bldiag",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.berkey1998\")",
+   "out": ""
+  },
+  {
+   "src": "v1i = np.asarray(dat[\"v1i\"], float)",
+   "out": ""
+  },
+  {
+   "src": "v2i = np.asarray(dat[\"v2i\"], float)",
+   "out": ""
+  },
+  {
+   "src": "def split_v(by, numeric):\n    # R: lapply(split(dat[c(\"v1i\",\"v2i\")], by), as.matrix); names are the sorted unique levels\n    by = np.asarray(by, dtype=object)\n    levs = sorted(set(by.tolist()))\n    key = (lambda l: str(int(l))) if numeric else (lambda l: str(l))\n    return {key(l): np.column_stack([v1i[by == l], v2i[by == l]]) for l in levs}",
+   "out": ""
+  },
+  {
+   "src": "V = split_v(dat[\"trial\"], True)",
+   "out": ""
+  },
+  {
+   "src": "print(V)",
+   "out": "{'1': array([[0.0075, 0.003 ],\n       [0.003 , 0.0077]]), '2': array([[0.0057, 0.0009],\n       [0.0009, 0.0008]]), '3': array([[0.0021, 0.0007],\n       [0.0007, 0.0014]]), '4': array([[0.0029, 0.0009],\n       [0.0009, 0.0015]]), '5': array([[0.0148, 0.0072],\n       [0.0072, 0.0304]])}\n"
+  },
+  {
+   "src": "Vb = bldiag(V)",
+   "out": ""
+  },
+  {
+   "src": "print(Vb)",
+   "out": "[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]\n [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]\n [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]\n [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]\n [0.     0.     0.     0.     0.0021 0.0007 0.     0.     0.     0.    ]\n [0.     0.     0.     0.     0.0007 0.0014 0.     0.     0.     0.    ]\n [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]\n [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]\n [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]\n [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]\n"
+  },
+  {
+   "src": "V = split_v(dat[\"author\"], False)",
+   "out": ""
+  },
+  {
+   "src": "print(V)",
+   "out": "{'Becker et al.': array([[0.0148, 0.0072],\n       [0.0072, 0.0304]]), 'Knowles et al.': array([[0.0021, 0.0007],\n       [0.0007, 0.0014]]), 'Lindhe et al.': array([[0.0057, 0.0009],\n       [0.0009, 0.0008]]), 'Pihlstrom et al.': array([[0.0075, 0.003 ],\n       [0.003 , 0.0077]]), 'Ramfjord et al.': array([[0.0029, 0.0009],\n       [0.0009, 0.0015]])}\n"
+  },
+  {
+   "src": "Vb = bldiag(V, order=np.asarray(dat[\"author\"], dtype=object))",
+   "out": ""
+  },
+  {
+   "src": "print(Vb)",
+   "out": "[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]\n [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]\n [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]\n [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]\n [0.     0.     0.     0.     0.0021 0.0007 0.     0.     0.     0.    ]\n [0.     0.     0.     0.     0.0007 0.0014 0.     0.     0.     0.    ]\n [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]\n [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]\n [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]\n [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

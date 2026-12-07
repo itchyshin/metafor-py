@@ -9,7 +9,7 @@ orphan: true
 # `methods.confint.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for confint.rma Objects</p><p class="small">R help page <a href="methods.confint.rma.html"><code>methods.confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.confint.rma</code>, <code>as.data.frame.list.confint.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li></ul>
+<p class="rd-title">Methods for confint.rma Objects</p><p class="small">R help page <a href="methods.confint.rma.html"><code>methods.confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.confint.rma</code>, <code>as.data.frame.list.confint.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -94,25 +94,14 @@ print(as_data_frame(sav))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-       estimate   ci.lb   ci.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (28 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.3132  0.1197  1.1115 
 tau      0.5597  0.3460  1.0543 
 I^2(%)  92.2214 81.9177 97.6781 
-H^2     12.8558  5.5303 43.0680 
-
-[[ 0.31324333  0.11969531  1.11148626]
+H^2     12.8558  5.5303 43.0680 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav))</code></p><pre class="out">[[ 0.31324333  0.11969531  1.11148626]
  [ 0.55968145  0.3459701   1.05427049]
  [92.22138607 81.91772272 97.67808961]
- [12.8557608   5.53027688 43.06798411]]
-
-        estimate  ci.lb  ci.ub 
+ [12.8557608   5.53027688 43.06798411]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">        estimate  ci.lb  ci.ub 
 tau^2.1   0.0327 0.0095 0.2068 
 tau.1     0.1807 0.0974 0.4547 
 
@@ -121,13 +110,11 @@ tau^2.2   0.0117 0.0001 0.1114
 tau.2     0.1083 0.0098 0.3338 
 
     estimate   ci.lb  ci.ub 
-rho   0.6088 -0.5996 1.0000 
-
-[[ 3.26513205e-02  9.48949768e-03  2.06777604e-01]
+rho   0.6088 -0.5996 1.0000 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav))</code></p><pre class="out">[[ 3.26513205e-02  9.48949768e-03  2.06777604e-01]
  [ 1.80696764e-01  9.74140528e-02  4.54728055e-01]
  [ 1.17330230e-02  9.59730957e-05  1.11442905e-01]
  [ 1.08319080e-01  9.79658592e-03  3.33830653e-01]
- [ 6.08798575e-01 -5.99643854e-01  1.00000000e+00]]
+ [ 6.08798575e-01 -5.99643854e-01  1.00000000e+00]]</pre></details>
 ```
 
 ```{raw} html

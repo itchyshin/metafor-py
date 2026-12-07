@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_iarcsin",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([0.3, 0.6, 1.0])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_iarcsin(x))",
+   "out": "[0.08733219 0.31882112 0.70807342]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

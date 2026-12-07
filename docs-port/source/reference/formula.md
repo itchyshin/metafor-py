@@ -5,7 +5,7 @@
 # `formula`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract the Model Formula from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.formula(x, type=&quot;mods&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L230-L234">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract the Model Formula from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.formula(x, type=&quot;mods&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L283-L290">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -92,14 +92,7 @@ print(formula_rma(res, type="yi"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-~ ablat + alloc
-yi ~ ablat + alloc
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (2 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(formula_rma(res, type=&quot;mods&quot;))</code></p><pre class="out">~ ablat + alloc</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(formula_rma(res, type=&quot;yi&quot;))</code></p><pre class="out">yi ~ ablat + alloc</pre></details>
 ```
 
 ```{raw} html
@@ -109,7 +102,24 @@ yi ~ ablat + alloc
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (multivariate-model comparison record): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;formula (type mods, yi, scale on every class and after update; errors)&quot;, matched: 39 of 41 recorded R cases and the record lists gaps (see the gap line); for the group &quot;formula.rma&quot;, matched: 14 of 14 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>formula (type mods, yi, scale on every class and after update; errors)</dd>
+<dt>R reference cases</dt><dd>41</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>39 of the 41 R cases matched, 2 did not; 5 of the 41 are R errors, which Python also raised with the same text in 3 (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. 2 case(s) (formula/scale/mvX1, formula/scale/mh0): formula(type = &#x27;scale&#x27;) on an rma_mv or rma_mh fit: R stops with an internal message (&#x27;missing value where TRUE/FALSE needed&#x27;), Python gives the intended message (&#x27;Can only use type = scale for location-scale models&#x27;); a fault of R, not copied</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes and edge inputs (missing values, k = 1 and 2, zero variance, constant yi, ties); each case is counted for the R function its call exercises. Simulation is compared only with seeded draws (set.seed streams); unseeded draws are not compared. Not covered: rma_glmm beyond one 10-study odds-ratio table (UM.FS, UM.RS, CM.AL, CM.EL; no IRR, moderators only ~x1 or ~x2); rma_mv beyond ~1|slab, ~1|cl and a two-term list (no struct, R or V matrices); selmodel and robust objects; update of fits made through other call styles; plots, anova and predict on updated fits. Names are compared only where the Python result carries names. R was run again with one input moved by 1e-12: no failure is R numerical noise, but that check does not reach rma_glmm, rma_mh or rma_peto (their inputs are counts), and the rma_glmm failures rest on a separate check of R&#x27;s optimisers that is not part of the record. A second check on the first comparison re-counted every figure and re-ran failing cases by hand. The comparison script had six faults of its own, repaired after the first run (597 of 694 matched at first, no case changed from match to failure); one repair extended the rule for names after the results were seen. The first run is kept. 13 of the matches compare a missing formula on both sides (nothing is returned by either), so they test little. Post-fix rerun, 6 December 2026: the first comparison gave 597 of 694 (619 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 672 of 694, and no case changed from matched to unmatched. Of the 53 cases that changed to matched, 15 are error-text matches and most of the rest have one cause (the na.action setting is now read when the extractor is called). One unmatched case (sim/err/notrma) is read as a fault of the comparison script, which gives R an integer vector and Python a decimal one so that the two messages differ in one word; it is still counted as not matched. </p>
+<dl class="ev">
+<dt>Group</dt><dd>formula.rma</dd>
+<dt>R reference cases</dt><dd>14</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>14 of the 14 R cases matched, 0 did not; 3 of the 14 are R errors, which Python also raised with the same text in 3 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Each case was run through every exported name of the group that the case can reach, and matches only if all of them do. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#usa_formula_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

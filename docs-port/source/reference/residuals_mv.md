@@ -5,7 +5,7 @@
 # `residuals_mv`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.residuals_mv(x, type=&quot;response&quot;, na_action=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L274-L321">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.residuals_mv(x, type=&quot;response&quot;, na_action=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L296-L343">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -41,13 +41,25 @@ rstandard(x, type="marginal", cluster=None, digits=None, na_action=None)
 # S3 method for class 'rma.mv'
 rstandard(x, type="marginal", cluster=None, digits=None, na_action=None)
 # S3 method for class 'rma.uni'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mh'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.peto'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mv'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 ```
 
 ## Arguments
@@ -119,14 +131,7 @@ print(rstudent(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-     resid     se       z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (31 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rstudent(res))</code></p><pre class="out">     resid     se       z 
 1  -0.1822 0.8354 -0.2181 
 2  -0.9314 0.7210 -1.2918 
 3  -0.6625 0.8778 -0.7547 
@@ -139,10 +144,7 @@ print(rstudent(res))
 10 -0.7183 0.6369 -1.1277 
 11  0.4185 0.6255  0.6691 
 12  1.2057 0.9348  1.2898 
-13  0.7602 0.6400  1.1879 
-
-
-     resid     se       z 
+13  0.7602 0.6400  1.1879 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstudent(res))</code></p><pre class="out">     resid     se       z 
 1   0.1488 0.6587  0.2259 
 2  -0.2801 0.5811 -0.4819 
 3  -0.3906 0.7177 -0.5442 
@@ -155,7 +157,7 @@ print(rstudent(res))
 10 -0.4538 0.4002 -1.1338 
 11 -0.0704 0.3993 -0.1764 
 12  1.1763 0.7867  1.4954 
-13  0.7315 0.3529  2.0730
+13  0.7315 0.3529  2.0730 </pre></details>
 ```
 
 ```{raw} html
@@ -165,7 +167,16 @@ print(rstudent(res))
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 5 of 5).</strong> This name&#x27;s group (6 exported names) passed a translation test: 5 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 5 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>residuals of rma_mv fits (residuals.rma)</dd>
+<dt>R reference cases</dt><dd>13</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>13 of the 13 R cases matched, 0 did not; 3 of the 13 are R errors, which Python also raised with the same text in 3 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_residuals_mv">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

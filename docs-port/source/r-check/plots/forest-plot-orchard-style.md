@@ -138,7 +138,7 @@ text(sav$xlim[2], rws, as.integer(table(dat$subphylum)), pos = 2, cex = 0.8)
 dev.off()</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself. The Python snippet also sets the x axis title (`Correlation`) with one extra line, because the renderer does not draw it.
+These snippets run on their own from the project folder (see Getting started). In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does not do that by itself. The Python snippet also sets the x axis title (`Correlation`) with one extra line, because the renderer does not draw it.
 The first subphylum is drawn at the top. The vertical offsets use a fixed sequence rather than random numbers so that R and Python draw the same positions.
 The scripts that produced the saved results (`orchard.R`, `orchard.py`) run these snippets and additionally write the numbers to a results file.
 

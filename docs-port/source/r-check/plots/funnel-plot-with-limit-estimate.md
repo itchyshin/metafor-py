@@ -98,7 +98,7 @@ legend(&quot;topright&quot;, legend = c(&quot;Regression line&quot;, &quot;Limit
 dev.off()</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (`plots-funnel-plot-with-limit-estimate.R`, `plots-funnel-plot-with-limit-estimate.py`)
+These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (`plots-funnel-plot-with-limit-estimate.R`, `plots-funnel-plot-with-limit-estimate.py`)
 run these snippets and additionally write the numbers to a results file.
 
 ## Figures

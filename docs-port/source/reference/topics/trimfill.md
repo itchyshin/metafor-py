@@ -122,14 +122,7 @@ print(rma("yi", "vi", data=filled))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Estimated number of missing studies on the right side: 4 (SE = 2.3853)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (86 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 4 (SE = 2.3853)
 
 Equal-Effects Model (k = 17)
 
@@ -137,18 +130,15 @@ I^2 (total heterogeneity / total variability):   93.91%
 H^2 (total variability / sampling variability):  16.42
 
 Test for Heterogeneity:
-Q(df = 16) = 262.7316, p-val < .0001
+Q(df = 16) = 262.7316, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.2910  0.0383  -7.6057  <.0001  -0.3660  -0.2160  *** 
+ -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Estimated number of missing studies on the right side: 4 (SE = 3.1623)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 4 (SE = 3.1623)
 Test of H0: no missing studies on the right side:      p-val = 0.0312
 
 Equal-Effects Model (k = 17)
@@ -157,18 +147,15 @@ I^2 (total heterogeneity / total variability):   93.91%
 H^2 (total variability / sampling variability):  16.42
 
 Test for Heterogeneity:
-Q(df = 16) = 262.7316, p-val < .0001
+Q(df = 16) = 262.7316, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.2910  0.0383  -7.6057  <.0001  -0.3660  -0.2160  *** 
+ -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Estimated number of missing studies on the right side: 1 (SE = 2.4528)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 1 (SE = 2.4528)
 
 Random-Effects Model (k = 14; tau^2 estimator: REML)
 
@@ -178,7 +165,7 @@ I^2 (total heterogeneity / total variability):   92.14%
 H^2 (total variability / sampling variability):  12.72
 
 Test for Heterogeneity:
-Q(df = 13) = 154.6750, p-val < .0001
+Q(df = 13) = 154.6750, p-val &lt; .0001
 
 Model Results:
 
@@ -186,7 +173,30 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.6571  0.1785  -3.6805  0.0002  -1.0070  -0.3072  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(filled)</code></p><pre class="out">{&#x27;yi&#x27;: array([-0.88931133, -1.58538866, -1.34807315, -1.44155119, -0.21754732,
+       -0.78611559, -1.62089822,  0.01195233, -0.46941765, -1.3713448 ,
+       -0.33935883,  0.4459134 , -0.01731395,  0.78929282,  0.85949921,
+        1.00333667,  1.03884624]), &#x27;vi&#x27;: array([0.32558477, 0.19458112, 0.41536797, 0.02001003, 0.05121017,
+       0.00690562, 0.22301725, 0.00396158, 0.05643421, 0.07302479,
+       0.01241221, 0.53250585, 0.07140466, 0.07302479, 0.02001003,
+       0.19458112, 0.22301725]), &#x27;fill&#x27;: array([False, False, False, False, False, False, False, False, False,
+       False, False, False, False,  True,  True,  True,  True])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=filled))</code></p><pre class="out">Random-Effects Model (k = 17; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.7164 (SE = 0.2944)
+tau (square root of estimated tau^2 value):      0.8464
+I^2 (total heterogeneity / total variability):   96.03%
+H^2 (total variability / sampling variability):  25.19
+
+Test for Heterogeneity:
+Q(df = 16) = 262.7316, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.3422  0.2223  -1.5392  0.1237  -0.7780  0.0936    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html

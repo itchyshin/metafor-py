@@ -1,0 +1,76 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma, baujat",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.pignon2000\")",
+   "out": ""
+  },
+  {
+   "src": "OmE = np.asarray(dat[\"OmE\"], float)",
+   "out": ""
+  },
+  {
+   "src": "V = np.asarray(dat[\"V\"], float)",
+   "out": ""
+  },
+  {
+   "src": "yi = OmE / V",
+   "out": ""
+  },
+  {
+   "src": "vi = 1 / V",
+   "out": ""
+  },
+  {
+   "src": "res = rma(yi, vi, method=\"EE\", slab=np.asarray(dat[\"trial\"], dtype=object))",
+   "out": ""
+  },
+  {
+   "src": "baujat(res)",
+   "out": ""
+  },
+  {
+   "src": "baujat(res, symbol=19)",
+   "out": ""
+  },
+  {
+   "src": "baujat(res, symbol=\"slab\")",
+   "out": ""
+  },
+  {
+   "src": "sav = baujat(res, symbol=19, xlim=(0, 20))",
+   "out": ""
+  },
+  {
+   "src": "x = np.asarray(sav[\"x\"], float)",
+   "out": ""
+  },
+  {
+   "src": "y = np.asarray(sav[\"y\"], float)",
+   "out": ""
+  },
+  {
+   "src": "keep = (x >= 10) | (y >= 0.10)",
+   "out": ""
+  },
+  {
+   "src": "sav[\"trace\"].text(x[keep], y[keep], np.asarray(sav[\"slab\"], dtype=object)[keep], pos=1, cex=0.8)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.3,
+ "python": "3.13.2"
+}

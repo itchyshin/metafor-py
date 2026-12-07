@@ -1,0 +1,20 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, rma_glmm, plot_rma_glmm",
+   "out": ""
+  },
+  {
+   "src": "res = rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "try:\n    plot_rma_glmm(res)\nexcept ValueError as err:\n    print(err)",
+   "out": "Method not available for objects of class \"rma.glmm\".\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.0,
+ "python": "3.13.2"
+}

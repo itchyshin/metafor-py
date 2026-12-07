@@ -72,7 +72,7 @@ r3 = mf.plot_gosh(sav2, breaks=30, trim=0.01, draw=True)
 r3["fig"].set_size_inches(7, 7); r3["fig"].savefig("gosh_mods_trim_Python.png", dpi=150); plt.close(r3["fig"])
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Figures
 

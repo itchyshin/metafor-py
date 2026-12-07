@@ -63,7 +63,7 @@ rt = mf.regtest(res, model="rma", predictor="sei")
 print(rt)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Results
 

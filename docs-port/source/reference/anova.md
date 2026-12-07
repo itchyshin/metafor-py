@@ -5,7 +5,7 @@
 # `anova`
 
 ```{raw} html
-<p class="rd-title sig-summary">Likelihood Ratio and Wald-Type Tests for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.anova(</span><span class="sig-l">    x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=None,</span><span class="sig-l">    digits=None, refit=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1638-L1684">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Likelihood Ratio and Wald-Type Tests for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.anova(</span><span class="sig-l">    x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=None,</span><span class="sig-l">    digits=None, refit=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1675-L1721">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -193,14 +193,7 @@ print(anova_mv(res, res0))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (217 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res1)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.2800 (SE = 0.1443)
 tau (square root of estimated tau^2 value):      0.5292
@@ -208,18 +201,15 @@ I^2 (total heterogeneity / total variability):   91.38%
 H^2 (total variability / sampling variability):  11.60
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7112  0.1719  -4.1374  <.0001  -1.0481  -0.3743  *** 
+ -0.7112  0.1719  -4.1374  &lt;.0001  -1.0481  -0.3743  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res2)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0269 (SE = 0.0236)
 tau (square root of estimated tau^2 value):             0.1640
@@ -231,34 +221,135 @@ Test for Residual Heterogeneity:
 QE(df = 10) = 28.3251, p-val = 0.0016
 
 Test of Moderators (coefficients 2:3):
-QM(df = 2) = 33.9192, p-val < .0001
+QM(df = 2) = 33.9192, p-val &lt; .0001
 
 Model Results:
 
          estimate       se     zval    pval     ci.lb    ci.ub      
 intrcpt    6.6048  18.1960   0.3630  0.7166  -29.0587  42.2682      
-ablat     -0.0308   0.0063  -4.9057  <.0001   -0.0432  -0.0185  *** 
+ablat     -0.0308   0.0063  -4.9057  &lt;.0001   -0.0432  -0.0185  *** 
 year      -0.0032   0.0092  -0.3471  0.7285   -0.0212   0.0148      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Test of Moderators (coefficients 2:3):
-QM(df = 2) = 33.9192, p-val < .0001
-
-
-Hypotheses:             
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2))</code></p><pre class="out">Test of Moderators (coefficients 2:3):
+QM(df = 2) = 33.9192, p-val &lt; .0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=np.array([[0, 1, 0], [0, 0, 1]], float)))</code></p><pre class="out">Hypotheses:             
 1: ablat = 0 
 2:  year = 0 
 
 Results:
    estimate     se    zval   pval     
-1:  -0.0308 0.0063 -4.9057 <.0001 *** 
+1:  -0.0308 0.0063 -4.9057 &lt;.0001 *** 
 2:  -0.0032 0.0092 -0.3471 0.7285     
 
 Omnibus Test of Hypotheses:
-QM(df = 2) = 33.9192, p-val < .0001
+QM(df = 2) = 33.9192, p-val &lt; .0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res1, res2))</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 
+Full     4 23.2922 25.5520 28.2922  -7.6461                 28.3251 0.0269 
+Reduced  2 29.3302 30.4601 30.5302 -12.6651 10.0379 0.0066 152.2330 0.2800 
+             R^2 
+Full             
+Reduced 90.3948% </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=np.array([1.0, 35, 1970])))</code></p><pre class="out">Hypothesis:                                      
+1: intrcpt + 35*ablat + 1970*year = 0 
+
+Results:
+   estimate     se    zval   pval     
+1:  -0.7533 0.0837 -9.0039 &lt;.0001 *** 
+
+Test of Hypothesis:
+QM(df = 1) = 81.0700, p-val &lt; .0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res2, newmods=np.array([[35.0, 1970]])))</code></p><pre class="out">    pred     se   ci.lb   ci.ub   pi.lb   pi.ub 
+ -0.7533 0.0837 -0.9173 -0.5893 -1.1142 -0.3925 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=Xc))</code></p><pre class="out">Hypotheses:                                      
+1:            intrcpt + 1970*year = 0 
+2: intrcpt + 10*ablat + 1970*year = 0 
+3: intrcpt + 20*ablat + 1970*year = 0 
+4: intrcpt + 30*ablat + 1970*year = 0 
+5: intrcpt + 40*ablat + 1970*year = 0 
+6: intrcpt + 50*ablat + 1970*year = 0 
+7: intrcpt + 60*ablat + 1970*year = 0 
+
+Results:
+   estimate     se    zval   pval     
+1:   0.3264 0.2027  1.6104 0.1073     
+2:   0.0179 0.1465  0.1224 0.9025     
+3:  -0.2906 0.0987 -2.9431 0.0032  ** 
+4:  -0.5991 0.0771 -7.7740 &lt;.0001 *** 
+5:  -0.9076 0.1002 -9.0580 &lt;.0001 *** 
+6:  -1.2161 0.1485 -8.1895 &lt;.0001 *** 
+7:  -1.5246 0.2049 -7.4419 &lt;.0001 *** </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=Xc, adjust=&quot;bonf&quot;))</code></p><pre class="out">Hypotheses:                                      
+1:            intrcpt + 1970*year = 0 
+2: intrcpt + 10*ablat + 1970*year = 0 
+3: intrcpt + 20*ablat + 1970*year = 0 
+4: intrcpt + 30*ablat + 1970*year = 0 
+5: intrcpt + 40*ablat + 1970*year = 0 
+6: intrcpt + 50*ablat + 1970*year = 0 
+7: intrcpt + 60*ablat + 1970*year = 0 
+
+Results:
+   estimate     se    zval   pval     
+1:   0.3264 0.2027  1.6104 0.7512     
+2:   0.0179 0.1465  0.1224 1.0000     
+3:  -0.2906 0.0987 -2.9431 0.0227   * 
+4:  -0.5991 0.0771 -7.7740 &lt;.0001 *** 
+5:  -0.9076 0.1002 -9.0580 &lt;.0001 *** 
+6:  -1.2161 0.1485 -8.1895 &lt;.0001 *** 
+7:  -1.5246 0.2049 -7.4419 &lt;.0001 *** </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res3)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0329 (SE = 0.0272)
+tau (square root of estimated tau^2 value):             0.1814
+I^2 (residual heterogeneity / unaccounted variability): 33.24%
+H^2 (unaccounted variability / sampling variability):   1.50
+R^2 (amount of heterogeneity accounted for):            88.24%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:5):
+QM(df = 4) = 31.2609, p-val &lt; .0001
+
+Model Results:
+
+                 estimate       se     zval    pval     ci.lb    ci.ub      
+intrcpt          -10.0824  23.9973  -0.4201  0.6744  -57.1162  36.9514      
+ablat             -0.0277   0.0071  -3.9298  &lt;.0001   -0.0416  -0.0139  *** 
+year               0.0053   0.0122   0.4371  0.6620   -0.0185   0.0292      
+allocrandom       -0.2826   0.2540  -1.1127  0.2658   -0.7804   0.2152      
+allocsystematic   -0.1104   0.2551  -0.4330  0.6650   -0.6104   0.3895      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res3, btt=[4, 5]))</code></p><pre class="out">Test of Moderators (coefficients 4:5):
+QM(df = 2) = 1.4674, p-val = 0.4801</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res3, btt=&quot;alloc&quot;))</code></p><pre class="out">Test of Moderators (coefficients 4:5):
+QM(df = 2) = 1.4674, p-val = 0.4801</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(format_list_anova(anova(res3, btt=[[2], [3], [4, 5]])))</code></p><pre class="out">  coefs      QM df   pval     
+1     2 15.4434  1 &lt;.0001 *** 
+2     3  0.1911  1 0.6620     
+3   4:5  1.4674  2 0.4801     </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(format_list_anova(anova(res3, btt=[[2], [3], [4, 5]], adjust=&quot;bonf&quot;)))</code></p><pre class="out">  coefs      QM df   pval     
+1     2 15.4434  1 0.0003 *** 
+2     3  0.1911  1 1.0000     
+3   4:5  1.4674  2 1.0000     </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 37.6910 41.7057 37.9218 -16.8455 17.7736 &lt;.0001 578.8640 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 68.4330 72.4476 68.6637 -32.2165 48.5155 &lt;.0001 578.8640 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc    logLik      LRT   pval       QE 
+Full     3  21.9174  27.9394  22.3880   -7.9587                 578.8640 
+Reduced  1 439.7236 441.7310 439.7991 -218.8618 421.8062 &lt;.0001 578.8640 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed      factor 
+sigma^2.1  0.0807  0.2841     17     no       study 
+sigma^2.2  0.1545  0.3931    100     no  study/esid 
+
+Test for Heterogeneity:
+Q(df = 99) = 745.4385, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.3678  0.0965  3.8097  0.0001  0.1786  0.5570  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc   logLik    LRT   pval       QE 
+Full     3 151.5334 159.3188 151.7861 -72.7667               745.4385 
+Reduced  2 157.3625 162.5528 157.4875 -76.6813 7.8291 0.0051 745.4385 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc    logLik      LRT   pval       QE 
+Full     3 151.5334 159.3188 151.7861  -72.7667                 745.4385 
+Reduced  2 528.5630 533.7532 528.6880 -262.2815 379.0295 &lt;.0001 745.4385 </pre></details>
 ```
 
 ```{raw} html
@@ -268,37 +359,88 @@ QM(df = 2) = 33.9192, p-val < .0001
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)&quot;, matched: 1103 of 1144 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)&quot;, matched: 10 of 15 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)&quot;, matched: 10 of 11 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;anova() on rma_uni fits (fits comparison)&quot;, matched: 14 of 16 recorded R cases and the record lists gaps (see the gap line); for the group &quot;anova() on rma_ls fits (fits comparison)&quot;, matched: 2 of 3 recorded R cases and the record lists gaps (see the gap line); for the group &quot;anova (Wald tests btt / X / att / Z / rhs / adjust, likelihood ratio tests between nested fits with and without refit, and the errors R gives)&quot;, matched: 173 of 176 recorded R cases and the record lists gaps (see the gap line); for the group &quot;anova() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 50 of 50 recorded R cases; for the group &quot;anova() on rma_mv fits (methods comparison)&quot;, matched: 9 of 9 recorded R cases; for the group &quot;anova() on rma_glmm fits (methods comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;anova() on selmodel fits (fits comparison)&quot;, matched: 1 of 1 recorded R cases; for the group &quot;anova() on rma_mv fits (fits comparison)&quot;, matched: 7 of 7 recorded R cases; for the group &quot;anova() on rma_glmm fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;anova (one non-default value for each of the 11 formal arguments of R&#x27;s anova.rma; each argument tried once on small data)&quot;, matched: 10 of 11 recorded R cases; 1 further case set aside as R numerical noise (listed on this page).</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)</dd>
-<dt>R reference cases</dt><dd>1144</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1103 of the 1144 R cases matched, 41 did not; 32 of the 1144 are R errors, which Python also raised with the same text in 32; largest relative gap among passing value cases 3.3e-08 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>sigma() is missing for rma_uni and rma_ls (32 cases). Location-scale fits: se.alpha differs by 8e-7 relative (ML) and 2.5e-5 (REML) (4 cases). vcov(type obs or resid) under na.exclude returns fewer rows than R (2 cases). The na.action argument is accepted although R disregards it (3 cases, a implementation extension).</dd>
+<dt>Group</dt><dd>anova() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>16</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>14 of the 16 R cases matched, 2 did not; 4 of the 16 are R errors, which Python also raised with the same text in 4 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. anova/X-contrast: anova(X=): the hypothesis text hyp is returned as a small table with its row label where R returns a data frame of one cell, which this comparison reads as one string; the values agree (shape of the returned object); anova/att-ls: anova(att=) on a location-scale fit: QS differs by 3.6e-5 relative (QS itself is 9.7e-6) (1 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05). The record&#x27;s own check of R against R (every non-integer input moved by one unit in the last place) fails the same tolerance for 1 of these 2 case(s): anova/att-ls</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 363 of the 1144 cases are not checked for names. </p>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (172 of 175 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>anova() on rma_ls fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 3 R cases matched, 1 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. lsanova/bcg-att: anova(att=): QS differs by 1.3e-4 relative (QS itself is 8.4e-5) (1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.3e-04). The record&#x27;s own check of R against R (every non-integer input moved by one unit in the last place) fails the same tolerance for 1 of these 1 case(s): lsanova/bcg-att</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_ls fits&quot; (10 of 15 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)</dd>
-<dt>R reference cases</dt><dd>15</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 15 R cases matched, 5 did not; 0 of the 15 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match: 5 with numeric difference beyond the tolerance; largest relative gap listed among them 1.4e-04; first ids lsanova/bcg-att, lsconfint/bcg-alpha1, lsvcov/bcg</dd>
+<dt>Group</dt><dd>anova (Wald tests btt / X / att / Z / rhs / adjust, likelihood ratio tests between nested fits with and without refit, and the errors R gives)</dd>
+<dt>R reference cases</dt><dd>176</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>173 of the 176 R cases matched, 3 did not; 53 of the 176 are R errors, which Python also raised with the same text in 53; of the 3 that did not match, 2 were classed as R numerical noise and 1 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>3 case(s) did not match. 2 case(s) (l_1/anova/att2, l_1/anova/Z): rma_ls at a degenerate scale fit (Hessian of alpha 5e4 to 3e9, or alpha moving by 2.5e-7): R&#x27;s own value changes or turns NA under a change of 1e-12 in one input, so it is classed as R numerical noise; 1 case(s) (l_3/anova/att2): rma_ls at a degenerate scale fit (alpha about -24.9, tau2 = 0): R gives numbers (QS, a printed bound of -273.9452 against -273.9451) where Python gives NA; R&#x27;s own values do not move in these three cases when one input changes by 1e-12</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1 and 2, ties, zero variances); each case is counted for the generic its call exercises, and a case matches only if all its numbers and, where printed text is compared, its text agree, or R and Python both stop with the same message. R has no working confint or anova for rma_glmm and no anova for rma_mh or rma_peto; Python stops with the same text there, and those cases count as matched. Names are compared only where the Python result carries names. Not compared: printed text of logLik, AIC, BIC, coef and vcov (R returns classed objects). Not covered: selection models, robust, permutest, profile, blup; rma_glmm CM.AL and conditional IRR models; confint on rma_mv with UN structure over all components; predict(na_action) and confint(control) on rma_mv. A case is classed as R numerical noise when R&#x27;s own value or text moves under a change of 1e-12 in one input by more than the tolerance; such a case still counts as not matched. A second check re-counted every figure and re-ran failing cases by hand. It notes that 27 of the 150 error cases that match are errors at the fit step, before the function itself is reached, and that 9 matches lie above half of the tolerance. The comparison script had three faults of its own, repaired after the first run (1646 of 1781 matched at first); the first run is kept. Post-fix rerun, 6 December 2026: the first comparison gave 1646 of 1781 (1690 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 1728 of 1781, and no case changed from matched to unmatched. Of the 38 cases that changed to matched, 26 are one change of the wording of an error message and only 12 are changes in numbers or printed output; some matches are on R&#x27;s own incidental error messages. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)</dd>
+<dt>Group</dt><dd>anova() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>50</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>50 of the 50 R cases matched, 0 did not; 1 of the 50 are R errors, which Python also raised with the same text in 1; largest relative gap among passing value cases 3.2e-09 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>anova() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>9</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>9 of the 9 R cases matched, 0 did not; 0 of the 9 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.9e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>anova() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 6 of the 6 are R errors, which Python also raised with the same text in 6 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<dl class="ev">
+<dt>Group</dt><dd>anova() on selmodel fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 6 per-function groups that replace the group &quot;result methods of selmodel fits&quot; (10 of 11 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>anova() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>7</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 7 R cases matched, 0 did not; 0 of the 7 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>anova() on rma_glmm fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 2 of the 2 are R errors, which Python also raised with the same text in 2 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_glmm fits&quot; (16 of 16 cases in all): each case is counted for the function its R call ends in. 2 of the 2 cases are R errors (R itself stops), so 0 compare computed values. </p>
+<dl class="ev">
+<dt>Group</dt><dd>anova (one non-default value for each of the 11 formal arguments of R&#x27;s anova.rma; each argument tried once on small data)</dd>
 <dt>R reference cases</dt><dd>11</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 11 R cases matched, 1 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.7e-09 (kind B) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match: 1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.5e-02; first ids selconfint/bcg-delta1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 11 argument rows matched, 1 did not; previous run 7 of 11 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. 1 case(s) (anova.rma Z): R numerical noise by the rule fixed before the run: under a change of 1e-12 in one input R&#x27;s own value moves by at least the gap to Python. Set aside as R numerical noise (1): anova.rma Z</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#methods">this group on the Verification page</a>.</p>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 10 matches, R&#x27;s own result changes with the argument in 8, and in 1 it does not (the row shows only that Python accepts the argument). </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_uni_m_anova">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

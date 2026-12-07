@@ -41,7 +41,7 @@ print(fit)
 print(dict(k=fit.k, estimate=fit.beta[0], se=fit.se[0], tau2=fit.tau2, I2=fit.I2, QE=fit.QE))
 ```
 
-The package is not on PyPI, so there is no installed version to print when you run it from a clone of the repository; the version is the `version` line of `pyproject.toml`. After the editable install in the README, `python -m pip show metafor` prints it.
+The package is not on PyPI, so there is no installed version to print when you run it from a copy of the project folder; the version is the `version` line of `pyproject.toml`. After the editable install in the README, `python -m pip show metafor` prints it.
 
 Output of the help lines when the snippets were run for this page (the model summary is shown in the next section):
 

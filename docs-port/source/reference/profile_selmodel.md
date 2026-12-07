@@ -5,7 +5,7 @@
 # `profile_selmodel`
 
 ```{raw} html
-<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_selmodel(</span><span class="sig-l">    fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_sel_methods.py#L50-L155">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_selmodel(</span><span class="sig-l">    fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_sel_methods.py#L51-L163">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -149,14 +149,7 @@ profile(res, progbar=False)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   study group out1  out2      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (59 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">   study group out1  out2      yi     vi 
 1      1   exp    4   119 -3.3928 0.2584 
 2      1   con   11   128 -2.4541 0.0987 
 3      2   exp    6   300 -3.9120 0.1700 
@@ -182,10 +175,7 @@ profile(res, progbar=False)
 23    12   exp    5  2493 -6.2118 0.2004 
 24    12   con    3  2338 -6.6584 0.3338 
 25    13   exp   27 16886 -6.4384 0.0371 
-26    13   con   29 17825 -6.4211 0.0345 
-
-
-Multivariate Meta-Analysis Model (k = 26; method: REML)
+26    13   con   29 17825 -6.4211 0.0345 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 26; method: REML)
 
 Variance Components:
 
@@ -201,19 +191,19 @@ con        1               -   13
 exp   0.9450        1     no    - 
 
 Test for Residual Heterogeneity:
-QE(df = 24) = 5270.3863, p-val < .0001
+QE(df = 24) = 5270.3863, p-val &lt; .0001
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 15.5470, p-val < .0001
+QM(df = 1) = 15.5470, p-val &lt; .0001
 
 Model Results:
 
           estimate      se     zval    pval    ci.lb    ci.ub      
-intrcpt    -4.0960  0.4529  -9.0432  <.0001  -4.9837  -3.2082  *** 
-groupexp   -0.7414  0.1880  -3.9430  <.0001  -1.1099  -0.3729  *** 
+intrcpt    -4.0960  0.4529  -9.0432  &lt;.0001  -4.9837  -3.2082  *** 
+groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -223,14 +213,30 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 7 of 12 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;profile for selmodel&quot;, matched: 7 of 12 recorded R cases and the record lists gaps (see the gap line); for the group &quot;profile_selmodel (every model class and edge inputs; value, printed-text and plot-data cases)&quot;, matched: 13 of 24 recorded R cases and the record lists gaps (see the gap line); for the group &quot;profile() on selmodel fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>profile for selmodel</dd>
 <dt>R reference cases</dt><dd>12</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 12 R cases matched, 5 did not; 2 of the 12 are R errors, which Python also raised with the same text in 2 and 4.7e-09 (optimiser cases) (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>Gaps of 1.0e-6 to 1.9e-4 relative in the grid or in the interval-derived grid endpoints (5 cases); the selmodel fit is by an optimiser.</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 12 R cases matched, 5 did not; 2 of the 12 are R errors, which Python also raised with the same text in 2 and 4.7e-09 (optimiser cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>Gaps of 1.0e-6 to 2.5e-2 relative in the grid, the profiled coefficients or their interval bounds (5 cases; the largest is at a bound of 0.011, where the absolute gap is 2.7e-4); the selmodel fit is by an optimiser.</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>profile_selmodel (every model class and edge inputs; value, printed-text and plot-data cases)</dd>
+<dt>R reference cases</dt><dd>24</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>13 of the 24 compared R cases matched, 11 did not; 4 of the 24 are R errors, which Python also raised with the same text in 4; first comparison 13 of 24 (first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>11 case(s) did not match. 9 case(s) (psel/bcg-beta/tau2=1, psel/bcg-halfnorm/tau2=1, psel/bcg-negexp/tau2=1 and 6 more of the same kind): numeric gap beyond the tolerance that R&#x27;s own movement under a change of 1e-12 in one input does not explain (a difference of the package); 2 case(s) (psel/bcg-negexp/delta=1, psel/bcg-power/tau2=1): R numerical noise: under a change of 1e-12 in one input R&#x27;s own value moves by more than the gap to Python</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. 1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). 41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R&#x27;s no-method error) and none changed from matched to not matched. The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R&#x27;s own value or text moves under a change of 1e-12 in one input); 12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only &#x27;NA where R has NA&#x27;; this was not recounted. 5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels. Independently verified, with caveats: the verifier&#x27;s own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 &#x27;R noise&#x27; cases were not recounted by the verifier and the first comparison&#x27;s cautions on noise, kind B matches and conv_fivenum still stand; two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy. Post-fix rerun, not blind: the first comparison matched 13 of 24; the post-fix rerun matched 13 of 24. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>profile() on selmodel fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.7e-09 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 6 per-function groups that replace the group &quot;result methods of selmodel fits&quot; (10 of 11 cases in all): each case is counted for the function its R call ends in. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#profile_sel">this group on the Verification page</a>.</p>
 ```
 

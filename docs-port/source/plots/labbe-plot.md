@@ -100,7 +100,7 @@ for m in ("IRD", "IRSD"):
     ird[m] = float(np.sum(d["x"]) + np.sum(d["y"]))
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started). In Python, drawing needs matplotlib (the call itself returns the plot recipe, `draw=False`, and `render()` draws it).
+The snippets run on their own from the project folder (see Getting started). In Python, drawing needs matplotlib (the call itself returns the plot recipe, `draw=False`, and `render()` draws it).
 
 ## Results
 

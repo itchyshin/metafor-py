@@ -48,7 +48,7 @@ print(mv_reml.beta, mv_reml.se)
 print(mv_reml.sigma2)   # variance between districts, then between schools within districts
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

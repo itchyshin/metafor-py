@@ -58,7 +58,7 @@ importance = {t: float(sum(w[i] for i, s in enumerate(subsets) if t in s)) for t
 print(importance)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

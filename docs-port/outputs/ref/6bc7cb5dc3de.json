@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma_mv, dfbetas_mv",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ 1 | trial\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "out = dfbetas_mv(res)",
+   "out": ""
+  },
+  {
+   "src": "for study, value in zip(out[\"rownames\"], out[\"intrcpt\"]):\n    print(study, round(float(value), 4))",
+   "out": "1 -0.0403\n2 -0.3459\n3 -0.1597\n4 -0.5138\n5 0.2711\n6 -0.0192\n7 -0.3387\n8 0.4714\n9 0.1419\n10 -0.3487\n11 0.233\n12 0.2535\n13 0.3548\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.0,
+ "python": "3.13.2"
+}

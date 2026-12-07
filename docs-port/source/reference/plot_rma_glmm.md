@@ -5,7 +5,7 @@
 # `plot_rma_glmm`
 
 ```{raw} html
-<p class="rd-title sig-summary">Plot Method for Fitted Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_rma_glmm(x, qqplot=False, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_missing_plot_methods.py#L811-L813">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Plot Method for Fitted Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_rma_glmm(x, qqplot=False, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_missing_plot_methods.py#L815-L817">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -96,13 +96,10 @@ except ValueError as err:
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-Method not available for objects of class "rma.glmm".
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (1 line)</summary><p class="small ex-call">Printed by <code class="ex-call-src">try:
+    plot_rma_glmm(res)
+except ValueError as err:
+    print(err)</code></p><pre class="out">Method not available for objects of class &quot;rma.glmm&quot;.</pre></details>
 ```
 
 ```{raw} html
@@ -142,7 +139,16 @@ plot_rma(res, qqplot=True, envelope=False)
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>plot.rma.glmm (method not available: R&#x27;s error text)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 6 of the 6 are R errors, which Python also raised with the same text in 6 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_plot_rma_glmm_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere
@@ -154,6 +160,6 @@ plot_rma(res, qqplot=True, envelope=False)
 ```{raw} html
 <details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/plot.rma.html"><code>plot.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>plot.rma.glmm</code>.</p>
 <p>R help page: <a href="topics/plot.rma.html"><code>plot.rma</code></a> (translated for Python on this page).</p>
-<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>plot.rma</code> under Plots / Figures).</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
 <p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

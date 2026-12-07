@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_iahw",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([0.26, 0.42, 0.54])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_iahw(x))",
+   "out": "[0.594776 0.804888 0.902664]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

@@ -50,7 +50,7 @@ tau2_by_grade = np.exp(fit_ls.alpha)               # tau^2 in each grade
 fit_perm = mf.permutest(fit_lsd, iter=200, seed=1)
 ```
 
-The data come from the metadat collection; no rows are shown here. These snippets run on their own from a clone of the repository (see Getting started).
+The data come from the metadat collection; no rows are shown here. These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

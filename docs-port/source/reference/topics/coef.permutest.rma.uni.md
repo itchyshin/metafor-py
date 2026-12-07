@@ -91,16 +91,10 @@ print(coef(sav).to_pandas())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-         estimate         se      zval   pval      ci.lb      ci.ub
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (4 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(coef(sav).to_pandas())</code></p><pre class="out">         estimate         se      zval   pval      ci.lb      ci.ub
 intrcpt -3.545505  29.095880 -0.121856  0.915 -60.572382  53.481371
 ablat   -0.028011   0.010234 -2.737069  0.016  -0.048070  -0.007953
-year     0.001908   0.014684  0.129909  0.915  -0.026872   0.030687
+year     0.001908   0.014684  0.129909  0.915  -0.026872   0.030687</pre></details>
 ```
 
 ```{raw} html

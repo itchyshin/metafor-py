@@ -5,7 +5,7 @@
 # `matreg`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fit Regression Models based on a Correlation and Covariance Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.matreg(</span><span class="sig-l">    y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False,</span><span class="sig-l">    nearpd=False, level=95, digits=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/matreg_fit.py#L91-L339">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fit Regression Models based on a Correlation and Covariance Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.matreg(</span><span class="sig-l">    y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False,</span><span class="sig-l">    nearpd=False, level=95, digits=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/matreg_fit.py#L92-L340">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -237,62 +237,40 @@ print(matreg(y=2, x=[1], R=res.G, cov=True, means=np.ravel(res.beta), V=res.vvc)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-         estimate      se     tval  df    pval    ci.lb    ci.ub      
-intrcpt   34.0029  2.6427  12.8669  28  <.0001  28.5896  39.4161  *** 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (197 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">         estimate      se     tval  df    pval    ci.lb    ci.ub      
+intrcpt   34.0029  2.6427  12.8669  28  &lt;.0001  28.5896  39.4161  *** 
 hp        -0.0375  0.0096  -3.9018  28  0.0005  -0.0572  -0.0178  *** 
 wt        -2.8786  0.9050  -3.1808  28  0.0036  -4.7323  -1.0248   ** 
 am         2.0837  1.3764   1.5139  28  0.1413  -0.7358   4.9032      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-         estimate      se     tval  df    pval    ci.lb    ci.ub      
-intrcpt   34.0029  2.6427  12.8669  28  <.0001  28.5896  39.4161  *** 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">         estimate      se     tval  df    pval    ci.lb    ci.ub      
+intrcpt   34.0029  2.6427  12.8669  28  &lt;.0001  28.5896  39.4161  *** 
 hp        -0.0375  0.0096  -3.9018  28  0.0005  -0.0572  -0.0178  *** 
 wt        -2.8786  0.9050  -3.1808  28  0.0036  -4.7323  -1.0248   ** 
 am         2.0837  1.3764   1.5139  28  0.1413  -0.7358   4.9032      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-         estimate      se     tval  df    pval    ci.lb    ci.ub      
-intrcpt   34.0029  2.6427  12.8669  28  <.0001  28.5896  39.4161  *** 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">         estimate      se     tval  df    pval    ci.lb    ci.ub      
+intrcpt   34.0029  2.6427  12.8669  28  &lt;.0001  28.5896  39.4161  *** 
 hp        -0.0375  0.0096  -3.9018  28  0.0005  -0.0572  -0.0178  *** 
 wt        -2.8786  0.9050  -3.1808  28  0.0036  -4.7323  -1.0248   ** 
 am         2.0837  1.3764   1.5139  28  0.1413  -0.7358   4.9032      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-    estimate      se     tval  df    pval    ci.lb    ci.ub      
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">    estimate      se     tval  df    pval    ci.lb    ci.ub      
 hp   -0.4264  0.1074  -3.9709  29  0.0004  -0.6460  -0.2068  *** 
 wt   -0.4673  0.1444  -3.2372  29  0.0030  -0.7626  -0.1721   ** 
 am    0.1725  0.1120   1.5407  29  0.1342  -0.0565   0.4015      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-    estimate      se     zval    pval    ci.lb    ci.ub      
-hp   -0.4264  0.1060  -4.0218  <.0001  -0.6341  -0.2186  *** 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">    estimate      se     zval    pval    ci.lb    ci.ub      
+hp   -0.4264  0.1060  -4.0218  &lt;.0001  -0.6341  -0.2186  *** 
 wt   -0.4673  0.1378  -3.3920  0.0007  -0.7374  -0.1973  *** 
 am    0.1725  0.1097   1.5724  0.1158  -0.0425   0.3876      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Multivariate Meta-Analysis Model (k = 51; method: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 51; method: REML)
 
 Variance Components:
 
@@ -303,6 +281,122 @@ inner factor: var1.var2 (nlvls = 6)
 tau^2.1    0.1611  0.4014      9     no  acog.perf 
 tau^2.2    0.0604  0.2459      9     no  asom.perf 
 tau^2.3    0.0468  0.2163      8     no  conf.perf 
+tau^2.4    0.0047  0.0683      9     no  acog.asom 
+tau^2.5    0.0125  0.1119      8     no  acog.conf 
+tau^2.6    0.0111  0.1052      8     no  asom.conf 
+
+           rho.acg.p  rho.asm.p  rho.cnf.  rho.acg.s  rho.acg.c  rho.asm.c   
+acog.perf          1                                                         
+asom.perf     0.9497          1                                              
+conf.perf    -0.6178    -0.5969         1                                    
+acog.asom     0.5491     0.4604   -0.9345          1                         
+acog.conf     0.0432    -0.0495    0.7023    -0.6961          1              
+asom.conf     0.3532     0.2688   -0.1311    -0.0891     0.4193          1   
+           acg.p  asm.p  cnf.  acg.s  acg.c  asm.c 
+acog.perf      -      9     8      9      8      8 
+asom.perf     no      -     8      9      8      8 
+conf.perf     no     no     -      8      8      8 
+acog.asom     no     no    no      -      8      8 
+acog.conf     no     no    no     no      -      8 
+asom.conf     no     no    no     no     no      - 
+
+Test for Residual Heterogeneity:
+QE(df = 45) = 334.8358, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:6):
+QM(df = 6) = 596.7709, p-val &lt; .0001
+
+Model Results:
+
+                    estimate      se     zval    pval    ci.lb    ci.ub      
+var1.var2acog.perf   -0.0600  0.1408  -0.4264  0.6698  -0.3359   0.2159      
+var1.var2asom.perf   -0.1423  0.0917  -1.5527  0.1205  -0.3220   0.0373      
+var1.var2conf.perf    0.3167  0.0847   3.7393  0.0002   0.1507   0.4827  *** 
+var1.var2acog.asom    0.5671  0.0367  15.4640  &lt;.0001   0.4953   0.6390  *** 
+var1.var2acog.conf   -0.4888  0.0509  -9.6048  &lt;.0001  -0.5886  -0.3891  *** 
+var1.var2asom.conf   -0.4750  0.0506  -9.3900  &lt;.0001  -0.5741  -0.3758  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(R, 3))</code></p><pre class="out">[[ 1.    -0.06  -0.142  0.317]
+ [-0.06   1.     0.567 -0.489]
+ [-0.142  0.567  1.    -0.475]
+ [ 0.317 -0.489 -0.475  1.   ]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(res.vb, 4))</code></p><pre class="out">[[ 0.0198  0.0115 -0.0069  0.0017  0.0004  0.0018]
+ [ 0.0115  0.0084 -0.0043  0.0009 -0.0002  0.001 ]
+ [-0.0069 -0.0043  0.0072 -0.0017  0.0023 -0.0004]
+ [ 0.0017  0.0009 -0.0017  0.0013 -0.0009 -0.0004]
+ [ 0.0004 -0.0002  0.0023 -0.0009  0.0026  0.0011]
+ [ 0.0018  0.001  -0.0004 -0.0004  0.0011  0.0026]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(matreg(1, [2, 3, 4], R=(R, names4), V=res.vb))</code></p><pre class="out">      estimate      se     zval    pval    ci.lb   ci.ub      
+acog    0.1482  0.1566   0.9465  0.3439  -0.1587  0.4550      
+asom   -0.0536  0.0768  -0.6979  0.4852  -0.2043  0.0970      
+conf    0.3637  0.0910   3.9985  &lt;.0001   0.1854  0.5419  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(matreg(&quot;perf&quot;, [&quot;acog&quot;, &quot;asom&quot;, &quot;conf&quot;], R=(R, names4), V=res.vb))</code></p><pre class="out">      estimate      se     zval    pval    ci.lb   ci.ub      
+acog    0.1482  0.1566   0.9465  0.3439  -0.1587  0.4550      
+asom   -0.0536  0.0768  -0.6979  0.4852  -0.2043  0.0970      
+conf    0.3637  0.0910   3.9985  &lt;.0001   0.1854  0.5419  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(matreg(1, [2, 3, 4], R=R, V=vcov(res), ztor=True))</code></p><pre class="out">      estimate      se     zval    pval    ci.lb    ci.ub      
+acog    0.4254  0.0415  10.2421  &lt;.0001   0.3440   0.5068  *** 
+asom   -0.3126  0.0555  -5.6336  &lt;.0001  -0.4214  -0.2039  *** 
+conf    0.0970  0.1159   0.8366  0.4028  -0.1302   0.3242      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">{&#x27;study&#x27;: Factor([&#x27;1&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;4&#x27;, &#x27;5&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;6&#x27;, &#x27;7&#x27;, &#x27;7&#x27;, &#x27;8&#x27;, &#x27;8&#x27;, &#x27;9&#x27;, &#x27;9&#x27;, &#x27;10&#x27;, &#x27;10&#x27;, &#x27;11&#x27;, &#x27;11&#x27;, &#x27;12&#x27;, &#x27;12&#x27;, &#x27;13&#x27;, &#x27;13&#x27;], levels=[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;7&#x27;, &#x27;8&#x27;, &#x27;9&#x27;, &#x27;10&#x27;, &#x27;11&#x27;, &#x27;12&#x27;, &#x27;13&#x27;]), &#x27;group&#x27;: Factor([&#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;, &#x27;exp&#x27;, &#x27;con&#x27;], levels=[&#x27;con&#x27;, &#x27;exp&#x27;]), &#x27;out1&#x27;: array([  4.,  11.,   6.,  29.,   3.,  11.,  62., 248.,  33.,  47., 180.,
+       372.,   8.,  10., 505., 499.,  29.,  45.,  17.,  65., 186., 141.,
+         5.,   3.,  27.,  29.]), &#x27;out2&#x27;: array([  119.,   128.,   300.,   274.,   228.,   209., 13536., 12619.,
+        5036.,  5761.,  1361.,  1079.,  2537.,   619., 87886., 87892.,
+        7470.,  7232.,  1699.,  1600., 50448., 27197.,  2493.,  2338.,
+       16886., 17825.]), &#x27;yi&#x27;: array([-3.39282913, -2.45413499, -3.91202301, -2.24583228, -4.33073334,
+       -2.94443898, -5.3859737 , -3.92953015, -5.02785983, -4.80871875,
+       -2.02301815, -1.06489611, -5.75929602, -4.12552018, -5.15923737,
+       -5.17125797, -5.55135445, -5.07960841, -4.60458178, -3.20337164,
+       -5.60295171, -5.26210206, -6.21180417, -6.65843885, -6.43840329,
+       -6.42106142]), &#x27;vi&#x27;: array([0.25840336, 0.09872159, 0.17      , 0.03813239, 0.3377193 ,
+       0.09569378, 0.01620291, 0.0041115 , 0.0305016 , 0.02145018,
+       0.00629031, 0.00361496, 0.12539417, 0.10161551, 0.00199158,
+       0.00201539, 0.03461663, 0.0223605 , 0.05941211, 0.01600962,
+       0.00539617, 0.00712897, 0.20040112, 0.33376105, 0.03709626,
+       0.03453886])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 26; method: ML)
+
+Variance Components:
+
+outer factor: study (nlvls = 13)
+inner factor: group (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    2.4073  1.5516     13     no    con 
+tau^2.2    1.4314  1.1964     13     no    exp 
+
+     rho.con  rho.exp    con  exp 
+con        1               -   13 
+exp   0.9467        1     no    - 
+
+Test for Residual Heterogeneity:
+QE(df = 24) = 5270.3863, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 292.4633, p-val &lt; .0001
+
+Model Results:
+
+          estimate      se      zval    pval    ci.lb    ci.ub      
+groupcon   -4.0960  0.4347   -9.4226  &lt;.0001  -4.9480  -3.2440  *** 
+groupexp   -4.8337  0.3396  -14.2329  &lt;.0001  -5.4994  -4.1681  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(matreg(y=2, x=[1], R=res.G, cov=True, means=np.ravel(res.beta), n=res.g_levels_comb_k))</code></p><pre class="out">         estimate      se     tval  df    pval    ci.lb    ci.ub      
+intrcpt   -1.8437  0.3265  -5.6477  11  0.0001  -2.5623  -1.1252  *** 
+x1         0.7300  0.0749   9.7467  11  &lt;.0001   0.5651   0.8948  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(matreg(y=2, x=[1], R=res.G, cov=True, means=np.ravel(res.beta), V=res.vvc))</code></p><pre class="out">         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt   -1.8437  0.3548  -5.1967  &lt;.0001  -2.5391  -1.1484  *** 
+x1         0.7300  0.0866   8.4276  &lt;.0001   0.5602   0.8998  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -312,15 +406,23 @@ tau^2.3    0.0468  0.2163      8     no  conf.perf
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 59 of 65 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;matreg (fit, confint, predict, errors)&quot;, matched: 62 of 65 recorded R cases and the record lists gaps (see the gap line); for the group &quot;matreg (every model class and edge inputs; value, printed-text and plot-data cases)&quot;, matched: 107 of 114 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>matreg (fit, confint, predict, errors)</dd>
 <dt>R reference cases</dt><dd>65</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>59 of the 65 R cases matched, 6 did not; 23 of the 65 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 1.0e-10 (closed-form cases) (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>level above 100 is not rejected: Python returns NaN standard errors where R stops (1 case). nearpd on a badly conditioned matrix: first coefficient 47206195.3346141 where R gives 47206194.9433061, relative gap 8.3e-9 (2 cases). F is a single value with the degrees of freedom apart, where R returns a vector of three (1 case). A missing argument gives Python&#x27;s own message (1 case). One value case labelled as an error case in the harness (1.2e-10 relative, 1 case).</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>62 of the 65 R cases matched, 3 did not; 23 of the 65 are R errors, which Python also raised with the same text in 23; largest relative gap among passing value cases 1.0e-10 (closed-form cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>nearpd on a badly conditioned matrix: first coefficient 47206195.2009487 where R gives 47206194.9433061, relative gaps 5.5e-9 to 2.2e-8 (2 cases: matreg|ok/R-V-nearpd, matreg|ok/R-n-nearpd). One value case labelled as an error case in the harness, so it carries the closed-form tolerance: 1.2e-10 relative (1 case: matreg|err/cov-with-R-and-ztor-no-means).</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">matreg with a formula or a data frame is not covered. </p>
+<dl class="ev">
+<dt>Group</dt><dd>matreg (every model class and edge inputs; value, printed-text and plot-data cases)</dd>
+<dt>R reference cases</dt><dd>114</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 114 compared R cases matched, 7 did not; 23 of the 114 are R errors, which Python also raised with the same text in 23; first comparison 107 of 114 (first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>7 case(s) did not match. 3 case(s) (matreg/ok/R-n-ill-conditioned, matreg/ok/R-V-ill-conditioned, matreg/ok/R-n-ztor): numeric gap beyond the tolerance that R&#x27;s own movement under a change of 1e-12 in one input does not explain (a difference of the package); 2 case(s) (matreg/ok/R-V-ill-conditioned/print, matreg/ok/R-V-nearpd/print): R numerical noise: R&#x27;s own printed text changes under the 1e-12 jitter; 2 case(s) (matreg/ok/R-n-nearpd/print, matreg/ok/R-n-nearpd-level90/print): implementation bug: printed text</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. 1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). 41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R&#x27;s no-method error) and none changed from matched to not matched. The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R&#x27;s own value or text moves under a change of 1e-12 in one input); 12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only &#x27;NA where R has NA&#x27;; this was not recounted. 5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels. Independently verified, with caveats: the verifier&#x27;s own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 &#x27;R noise&#x27; cases were not recounted by the verifier and the first comparison&#x27;s cautions on noise, kind B matches and conv_fivenum still stand; two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy. Post-fix rerun, not blind: the first comparison matched 107 of 114; the post-fix rerun matched 107 of 114. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 1 further cases were skipped and are not counted (printed-text or plot cases whose underlying R call stops). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#matreg">this group on the Verification page</a>.</p>
 ```
 

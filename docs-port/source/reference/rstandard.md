@@ -5,7 +5,7 @@
 # `rstandard`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstandard(</span><span class="sig-l">    x, type=&quot;marginal&quot;, cluster=None, digits=None, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L795-L889">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstandard(</span><span class="sig-l">    x, type=&quot;marginal&quot;, cluster=None, digits=None, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L827-L921">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -73,7 +73,7 @@ Examples
 &gt;&gt;&gt; np.round(r.z, 3)
 array([-0.242,  1.004, -1.789,  0.606,  1.343, -0.683,  0.445])
 &gt;&gt;&gt; r.slab.tolist()
-[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;7&#x27;]</pre></details><h4 class="py-notes-h">Note: the Python version</h4><ul><li>In R, the refits can be spread over several worker processes (parallel=&quot;snow&quot; or &quot;multicore&quot; with ncpus &gt; 1, only for rma_mv fits); this is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>residuals returns a vector of residuals of the requested type. rstandard and rstudent return a ListRma object (R class &quot;list.rma&quot;) with the components below. When a clustering variable is given for rma_mv fits, the result has a first element obs as described here and a second element cluster with X2 (cluster-level multivariate standardized residuals) and k (number of estimates in each cluster). The object prints like R&#x27;s print.list.rma.</p><h4 class="py-notes-h">Examples</h4><p>The R examples of this help page, translated line by line.</p></div>
+[1, 2, 3, 4, 5, 6, 7]</pre></details><h4 class="py-notes-h">Note: the Python version</h4><ul><li>In R, the refits can be spread over several worker processes (parallel=&quot;snow&quot; or &quot;multicore&quot; with ncpus &gt; 1, only for rma_mv fits); this is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>residuals returns a vector of residuals of the requested type. rstandard and rstudent return a ListRma object (R class &quot;list.rma&quot;) with the components below. When a clustering variable is given for rma_mv fits, the result has a first element obs as described here and a second element cluster with X2 (cluster-level multivariate standardized residuals) and k (number of estimates in each cluster). The object prints like R&#x27;s print.list.rma.</p><h4 class="py-notes-h">Examples</h4><p>The R examples of this help page, translated line by line.</p></div>
 ```
 
 ## Description
@@ -98,13 +98,25 @@ rstandard(x, type="marginal", cluster=None, digits=None, na_action=None)
 # S3 method for class 'rma.mv'
 rstandard(x, type="marginal", cluster=None, digits=None, na_action=None)
 # S3 method for class 'rma.uni'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mh'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.peto'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mv'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 ```
 
 ## Arguments
@@ -183,14 +195,7 @@ print(rstandard(res_mv))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-     resid     se       z 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (79 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rstandard(res))</code></p><pre class="out">     resid     se       z 
 1  -0.1748 0.7788 -0.2244 
 2  -0.8709 0.6896 -1.2629 
 3  -0.6335 0.8344 -0.7592 
@@ -203,10 +208,7 @@ print(rstandard(res_mv))
 10 -0.6568 0.5949 -1.1040 
 11  0.3752 0.5416  0.6927 
 12  1.1604 0.9019  1.2867 
-13  0.6972 0.5936  1.1746 
-
-
-     resid     se       z 
+13  0.6972 0.5936  1.1746 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstandard(res, type=&quot;conditional&quot;))</code></p><pre class="out">     resid     se       z 
 1  -0.0891 0.3969 -0.2244 
 2  -0.3337 0.2642 -1.2629 
 3  -0.3612 0.4757 -0.7592 
@@ -219,10 +221,7 @@ print(rstandard(res_mv))
 10 -0.1242 0.1125 -1.1040 
 11  0.0143 0.0206  0.6927 
 12  0.7306 0.5679  1.2867 
-13  0.1294 0.1102  1.1746 
-
-
-     resid     se       z 
+13  0.1294 0.1102  1.1746 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstandard(res_mh))</code></p><pre class="out">     resid     se       z 
 1  -0.4356 0.5706 -0.7634 
 2  -1.1317 0.4411 -2.5655 
 3  -0.8944 0.6445 -1.3877 
@@ -235,10 +234,7 @@ print(rstandard(res_mv))
 10 -0.9176 0.2702 -3.3957 
 11  0.1144 0.1114  1.0264 
 12  0.8996 0.7297  1.2328 
-13  0.4364 0.2672  1.6331 
-
-
-     resid     se       z 
+13  0.4364 0.2672  1.6331 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstandard(res_peto))</code></p><pre class="out">     resid     se       z 
 1  -0.3859 0.5318 -0.7257 
 2  -0.9282 0.3479 -2.6676 
 3  -0.7534 0.5426 -1.3885 
@@ -249,6 +245,22 @@ print(rstandard(res_mv))
 8   0.4865 0.0633  7.6852 
 9   0.0096 0.2331  0.0410 
 10 -0.7562 0.2236 -3.3823 
+11  0.1190 0.1161  1.0251 
+12  0.9106 0.7080  1.2862 
+13  0.4571 0.2676  1.7084 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstandard(res_mv))</code></p><pre class="out">     resid     se       z 
+1  -0.1748 0.7788 -0.2244 
+2  -0.8709 0.6896 -1.2629 
+3  -0.6335 0.8344 -0.7592 
+4  -0.7270 0.5486 -1.3253 
+5   0.4970 0.5763  0.8624 
+6  -0.0716 0.5365 -0.1334 
+7  -0.9064 0.7099 -1.2768 
+8   0.7265 0.5337  1.3611 
+9   0.2451 0.5808  0.4220 
+10 -0.6568 0.5949 -1.1040 
+11  0.3752 0.5416  0.6927 
+12  1.1604 0.9019  1.2867 
+13  0.6972 0.5936  1.1746 </pre></details>
 ```
 
 ```{raw} html
@@ -280,14 +292,7 @@ print(rstudent(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-     resid     se       z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (31 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rstudent(res))</code></p><pre class="out">     resid     se       z 
 1  -0.1822 0.8354 -0.2181 
 2  -0.9314 0.7210 -1.2918 
 3  -0.6625 0.8778 -0.7547 
@@ -300,10 +305,7 @@ print(rstudent(res))
 10 -0.7183 0.6369 -1.1277 
 11  0.4185 0.6255  0.6691 
 12  1.2057 0.9348  1.2898 
-13  0.7602 0.6400  1.1879 
-
-
-     resid     se       z 
+13  0.7602 0.6400  1.1879 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstudent(res))</code></p><pre class="out">     resid     se       z 
 1   0.1488 0.6587  0.2259 
 2  -0.2801 0.5811 -0.4819 
 3  -0.3906 0.7177 -0.5442 
@@ -316,7 +318,7 @@ print(rstudent(res))
 10 -0.4538 0.4002 -1.1338 
 11 -0.0704 0.3993 -0.1764 
 12  1.1763 0.7867  1.4954 
-13  0.7315 0.3529  2.0730
+13  0.7315 0.3529  2.0730 </pre></details>
 ```
 
 ```{raw} html
@@ -326,38 +328,64 @@ print(rstudent(res))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul&quot;, matched: 409 of 446 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases; for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)&quot;, matched: 10 of 15 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rstandard (influence and case-diagnostics comparison)&quot;, matched: 54 of 56 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rstandard on all six model classes and edge inputs&quot;, matched: 255 of 257 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of rstandard&quot;, matched: 2 of 2 recorded R cases; for the group &quot;rstandard() on rma_uni fits (fits comparison)&quot;, matched: 3 of 3 recorded R cases; for the group &quot;rstandard() on rma_ls fits (fits comparison)&quot;, matched: 1 of 1 recorded R cases; for the group &quot;rstandard() on rma_mv fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;rstandard (the progbar, parallel, ncpus and cl arguments; R: rstandard)&quot;, matched: 1 of 1 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul</dd>
-<dt>R reference cases</dt><dd>446</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>409 of the 446 R cases matched, 37 did not; 61 of the 446 are R errors, which Python also raised with the same text in 57; largest relative gap among passing value cases 7.3e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_mv with reestimate=TRUE (20 cases): each refit is optimised by <code>metafor</code> for Python&#x27;s own optimiser, gaps up to 1.2e-5 absolute and 3.1e-3 relative. rma_uni with the uncentred year moderator (7 cases): differences up to 6.4e-9 absolute, consistent with a badly conditioned X&#x27;WX. rma_mv kon_mods with reestimate=FALSE (6 cases): up to 5.7e-11 absolute. na.fail error text with hatvalues and weights type=matrix (4 cases): R wraps the message, Python does not.</dd>
+<dt>Group</dt><dd>rstandard (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>56</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>54 of the 56 R cases matched, 2 did not; 10 of the 56 are R errors, which Python also raised with the same text in 10; largest relative gap among passing value cases 7.3e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. REML_mods/na.omit/rstandard-marg, REML_mods/na.omit/rstandard-cond: rma_uni with the uncentred moderators ablat + year (badly conditioned X&#x27;WX): gaps of 1.4e-10 to 6.8e-8 relative, up to 6.4e-9 absolute, just above the tolerance</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">No per-case tolerance override (the 27 November suites had overrides up to 1e-4). </p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>rstandard on all six model classes and edge inputs</dd>
+<dt>R reference cases</dt><dd>257</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>255 of the 257 compared R cases matched, 2 did not; 17 further cases were skipped and are not counted; 9 of the compared cases are R errors, which Python also raised with the same text in 9; of the 2 that did not match, 2 were classed as R numerical noise and 0 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. 1 case(s) (ueqv_FE/rstandard/default/print): printed text where R&#x27;s own text (the sign of -0.0000, or a late digit of an iterative fit) changes when one input moves by 1e-12, so it is classed as R numerical noise; printed text is never set aside; 1 case(s) (ls16_c/rstandard/default): weakly identified rma_ls scale model: R&#x27;s own value moves under a change of 1e-12 in one input by at least as much as the gap to Python, so it is classed as R numerical noise</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); each case is counted for the R function its call exercises. Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. The whole comparison compared 2340 cases, 2308 matched and 32 did not. Of the 32: 10 are numbers of weakly identified rma_ls scale models and 17 are printed text, all 27 classed as R numerical noise because R&#x27;s own value or text moves under a change of 1e-12 in one input; the other 5 are classed as differences of the package (one rma_ls fit on a flat likelihood, and printed digits). 382 further cases were skipped and are not counted (models whose R fit stops, and print calls that stop in R). A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked (names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. The set-up fits of the models (124 cases, 3 not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here. Post-fix rerun, 6 December 2026: the first comparison gave 1734 of 2340 (1739 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 2308 of 2340, and no case changed from matched to unmatched. 413 of the matches are cases where R stops with an error and <code>metafor</code> for Python stops with the same message (259 in the first comparison); 562 matches have R names or labels that the Python result lacks. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of rstandard</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>rstandard() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (172 of 175 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)</dd>
-<dt>R reference cases</dt><dd>15</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 15 R cases matched, 5 did not; 0 of the 15 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match: 5 with numeric difference beyond the tolerance; largest relative gap listed among them 1.4e-04; first ids lsanova/bcg-att, lsconfint/bcg-alpha1, lsvcov/bcg</dd>
+<dt>Group</dt><dd>rstandard() on rma_ls fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#influence">this group on the Verification page</a>.</p>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_ls fits&quot; (10 of 15 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rstandard() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rstandard (the progbar, parallel, ncpus and cl arguments; R: rstandard)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; the result equals Python&#x27;s own default call in 1 of 1 (run once on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job), on the package after the change that added these arguments; R&#x27;s behaviour was read from R beforehand, so the comparison is not blind to it)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">20 cases in all, one R call each, all compared numerically at the closed-form tolerance; the result of Python&#x27;s call with the extra arguments equals Python&#x27;s call without them bit for bit in 20 of 20, and R&#x27;s own two results are identical in 20 of 20. In plain words: the arguments are accepted, the models are fitted one after another, and the result equals the default call. No parallel processing and no progress bar is claimed (progbar = TRUE and real parallel work are not measured). The cases use progbar = FALSE and serial settings of parallel on closed-form fits (rma.uni, rma.mh, rma.peto and rma.mv with a fixed or no variance component); an rma.mv fit with estimated variance components is not covered. The warning and error texts for these arguments are checked in the package&#x27;s own tests, not in these 20 cases. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#infl_rstandard">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

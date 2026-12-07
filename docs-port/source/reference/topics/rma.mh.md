@@ -9,7 +9,7 @@ orphan: true
 # `rma.mh`
 
 ```{raw} html
-<p class="rd-title">Meta-Analysis via the Mantel-Haenszel Method</p><p class="small">R help page <a href="rma.mh.html"><code>rma.mh</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.mh</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_mh.html"><code>rma_mh</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Meta-Analysis via the Mantel-Haenszel Method</p><p class="small">R help page <a href="rma.mh.html"><code>rma.mh</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.mh</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_mh.html"><code>rma_mh</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -98,52 +98,42 @@ print(rma_mh(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=dat_
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Equal-Effects Model (k = 13)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (40 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mh(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.68%
 H^2 (total variability / sampling variability): 13.66
 
 Test for Heterogeneity: 
-Q(df = 12) = 163.9426, p-val < .0001
+Q(df = 12) = 163.9426, p-val &lt; .0001
 
 Model Results (log scale):
 
 estimate      se      zval    pval    ci.lb    ci.ub 
- -0.4734  0.0410  -11.5444  <.0001  -0.5538  -0.3930 
+ -0.4734  0.0410  -11.5444  &lt;.0001  -0.5538  -0.3930 
 
 Model Results (OR scale):
 
 estimate   ci.lb   ci.ub 
   0.6229  0.5748  0.6750 
 
-Cochran-Mantel-Haenszel Test:    CMH = 135.6889, df = 1,  p-val < 0.0001
-Tarone's Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val < 0.0001
-
-
-Equal-Effects Model (k = 13)
+Cochran-Mantel-Haenszel Test:    CMH = 135.6889, df = 1,  p-val &lt; 0.0001
+Tarone&#x27;s Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val &lt; 0.0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_mh(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.13%
 H^2 (total variability / sampling variability): 12.71
 
 Test for Heterogeneity: 
-Q(df = 12) = 152.5676, p-val < .0001
+Q(df = 12) = 152.5676, p-val &lt; .0001
 
 Model Results (log scale):
 
 estimate      se      zval    pval    ci.lb    ci.ub 
- -0.4537  0.0393  -11.5338  <.0001  -0.5308  -0.3766 
+ -0.4537  0.0393  -11.5338  &lt;.0001  -0.5308  -0.3766 
 
 Model Results (RR scale):
 
 estimate   ci.lb   ci.ub 
-  0.6353  0.5881  0.6862
+  0.6353  0.5881  0.6862 </pre></details>
 ```
 
 ```{raw} html

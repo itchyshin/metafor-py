@@ -112,14 +112,7 @@ labbe(res2)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 16; tau^2 estimator: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (18 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 16; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.2337 (SE = 0.1574)
 tau (square root of estimated tau^2 value):      0.4835
@@ -132,10 +125,10 @@ Q(df = 15) = 33.5329, p-val = 0.0040
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -1.3001  0.1700  -7.6483  <.0001  -1.6333  -0.9669  *** 
+ -1.3001  0.1700  -7.6483  &lt;.0001  -1.6333  -0.9669  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html

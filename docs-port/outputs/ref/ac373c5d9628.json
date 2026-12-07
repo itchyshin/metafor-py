@@ -1,0 +1,48 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "from metafor import formula_rma",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"),\n             slab=[a + \", \" + str(y) for a, y in zip(load_dataset(\"dat.bcg\")[\"author\"], load_dataset(\"dat.bcg\")[\"year\"])])",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + alloc\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(formula_rma(res, type=\"mods\"))",
+   "out": "~ ablat + alloc\n"
+  },
+  {
+   "src": "res = rma(\"yi ~ ablat + alloc\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(formula_rma(res, type=\"yi\"))",
+   "out": "yi ~ ablat + alloc\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

@@ -5,7 +5,7 @@
 # `deltamethod`
 
 ```{raw} html
-<p class="rd-title sig-summary">Apply the (Multivariate) Delta Method</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.deltamethod(</span><span class="sig-l">    x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_deltamethod_and_se_generics.py#L347-L526">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Apply the (Multivariate) Delta Method</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.deltamethod(x, vcov=None, fun, order=1, level=None, H0=0, digits=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_deltamethod_and_se_generics.py#L353-L537">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -30,13 +30,13 @@ coefficients; ``order`` 1, 2 or 3 (number of Taylor terms in the variance approx
 ```{code-block} python
 :class: rd-verbatim
 
-deltamethod(x, vcov=None, fun=None, order=1, level=None, H0=0, digits=None)
+deltamethod(x, vcov=None, fun, order=1, level=None, H0=0, digits=None)
 ```
 
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>Either a vector of estimates (list or numpy array) or a fitted model from which the model coefficients and their variance-covariance matrix can be extracted.</td></tr><tr data-args="vcov" data-r="vcov"><td><code>vcov</code></td><td><code>vcov</code></td><td><code>None</code></td><td>When x is a vector of estimates, the corresponding variance-covariance matrix (a vector is read as the variances). Ignored, with a warning, when x is a model object.</td></tr><tr data-args="fun" data-r="fun"><td><code>fun</code></td><td><code>fun</code></td><td><code>None</code></td><td>A function to apply to the estimates (required).</td></tr><tr data-args="order" data-r="order"><td><code>order</code></td><td><code>order</code></td><td><code>1</code></td><td>1, 2, or 3 to determine whether the first-, second-, or third-order delta method should be used.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>Numeric value between 0 and 100 to specify the confidence interval level. If unspecified, this either defaults to 95 or, if possible, the corresponding value from the model object.</td></tr><tr data-args="H0" data-r="H0"><td><code>H0</code></td><td><code>H0</code></td><td><code>0</code></td><td>Value under the null hypothesis for the Wald-type test(s). Can also be a vector.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer (or dict with est, se, test, pval, ci) to specify the number of decimal places to which the printed results should be rounded.</td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>Either a vector of estimates (list or numpy array) or a fitted model from which the model coefficients and their variance-covariance matrix can be extracted.</td></tr><tr data-args="vcov" data-r="vcov"><td><code>vcov</code></td><td><code>vcov</code></td><td><code>None</code></td><td>When x is a vector of estimates, the corresponding variance-covariance matrix (a vector is read as the variances). Ignored, with a warning, when x is a model object.</td></tr><tr data-args="fun" data-r="fun"><td><code>fun</code></td><td><code>fun</code></td><td><code>unset</code></td><td>A function to apply to the estimates (required).</td></tr><tr data-args="order" data-r="order"><td><code>order</code></td><td><code>order</code></td><td><code>1</code></td><td>1, 2, or 3 to determine whether the first-, second-, or third-order delta method should be used.</td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>Numeric value between 0 and 100 to specify the confidence interval level. If unspecified, this either defaults to 95 or, if possible, the corresponding value from the model object.</td></tr><tr data-args="H0" data-r="H0"><td><code>H0</code></td><td><code>H0</code></td><td><code>0</code></td><td>Value under the null hypothesis for the Wald-type test(s). Can also be a vector.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer (or dict with est, se, test, pval, ci) to specify the number of decimal places to which the printed results should be rounded.</td></tr></tbody></table>
 ```
 
 ## Details
@@ -94,25 +94,15 @@ print(deltamethod(res, fun=lambda b1, b2, b3, b4: b3 - b4))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-estimate      se    zval    pval   ci.lb   ci.ub      
-  0.4894  0.0880  5.5623  <.0001  0.3170  0.6619  *** 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (13 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(deltamethod(res, fun=lambda b: np.exp(b)))</code></p><pre class="out">estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4894  0.0880  5.5623  &lt;.0001  0.3170  0.6619  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-estimate      se     zval    pval    ci.lb   ci.ub    
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(deltamethod(res, fun=lambda b1, b2, b3, b4: b3 - b4))</code></p><pre class="out">estimate      se     zval    pval    ci.lb   ci.ub    
  -0.3260  0.3104  -1.0501  0.2937  -0.9343  0.2824    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -186,14 +176,7 @@ print(res)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Multivariate Meta-Analysis Model (k = 51; method: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (118 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 51; method: REML)
 
 Variance Components:
 
@@ -224,10 +207,10 @@ acog.conf     no     no    no     no      -      8
 asom.conf     no     no    no     no     no      - 
 
 Test for Residual Heterogeneity:
-QE(df = 45) = 334.8358, p-val < .0001
+QE(df = 45) = 334.8358, p-val &lt; .0001
 
 Test of Moderators (coefficients 1:6):
-QM(df = 6) = 596.7709, p-val < .0001
+QM(df = 6) = 596.7709, p-val &lt; .0001
 
 Model Results:
 
@@ -235,23 +218,73 @@ Model Results:
 var1.var2acog.perf   -0.0600  0.1408  -0.4264  0.6698  -0.3359   0.2159      
 var1.var2asom.perf   -0.1423  0.0917  -1.5527  0.1205  -0.3220   0.0373      
 var1.var2conf.perf    0.3167  0.0847   3.7393  0.0002   0.1507   0.4827  *** 
-var1.var2acog.asom    0.5671  0.0367  15.4640  <.0001   0.4953   0.6390  *** 
-var1.var2acog.conf   -0.4888  0.0509  -9.6048  <.0001  -0.5886  -0.3891  *** 
-var1.var2asom.conf   -0.4750  0.0506  -9.3900  <.0001  -0.5741  -0.3758  *** 
+var1.var2acog.asom    0.5671  0.0367  15.4640  &lt;.0001   0.4953   0.6390  *** 
+var1.var2acog.conf   -0.4888  0.0509  -9.6048  &lt;.0001  -0.5886  -0.3891  *** 
+var1.var2asom.conf   -0.4750  0.0506  -9.3900  &lt;.0001  -0.5741  -0.3758  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-[[ 1.    -0.06  -0.142  0.317]
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(R, 3))</code></p><pre class="out">[[ 1.    -0.06  -0.142  0.317]
  [-0.06   1.     0.567 -0.489]
  [-0.142  0.567  1.    -0.475]
- [ 0.317 -0.489 -0.475  1.   ]]
-[[ 0.0198  0.0115 -0.0069  0.0017  0.0004  0.0018]
+ [ 0.317 -0.489 -0.475  1.   ]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(res.vb, 4))</code></p><pre class="out">[[ 0.0198  0.0115 -0.0069  0.0017  0.0004  0.0018]
  [ 0.0115  0.0084 -0.0043  0.0009 -0.0002  0.001 ]
  [-0.0069 -0.0043  0.0072 -0.0017  0.0023 -0.0004]
  [ 0.0017  0.0009 -0.0017  0.0013 -0.0009 -0.0004]
  [ 0.0004 -0.0002  0.0023 -0.0009  0.0026  0.0011]
- [ 0.0018  0.001  -0.0004 -0.0004  0.0011  0.0026]]
+ [ 0.0018  0.001  -0.0004 -0.0004  0.0011  0.0026]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(matreg(1, [2, 3, 4], R=(R, [&quot;perf&quot;, &quot;acog&quot;, &quot;asom&quot;, &quot;conf&quot;]), V=res.vb))</code></p><pre class="out">      estimate      se     zval    pval    ci.lb   ci.ub      
+acog    0.1482  0.1566   0.9465  0.3439  -0.1587  0.4550      
+asom   -0.0536  0.0768  -0.6979  0.4852  -0.2043  0.0970      
+conf    0.3637  0.0910   3.9985  &lt;.0001   0.1854  0.5419  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 51; method: REML)
+
+Variance Components:
+
+outer factor: study     (nlvls = 9)
+inner factor: var1.var2 (nlvls = 6)
+
+            estim    sqrt  k.lvl  fixed      level 
+tau^2.1    0.1747  0.4180      9     no  acog.perf 
+tau^2.2    0.0581  0.2410      9     no  asom.perf 
+tau^2.3    0.0594  0.2438      8     no  conf.perf 
+tau^2.4    0.0095  0.0974      9     no  acog.asom 
+tau^2.5    0.0166  0.1290      8     no  acog.conf 
+tau^2.6    0.0110  0.1048      8     no  asom.conf 
+
+           rho.acg.p  rho.asm.p  rho.cnf.  rho.acg.s  rho.acg.c  rho.asm.c   
+acog.perf          1                                                         
+asom.perf     0.9426          1                                              
+conf.perf    -0.5875    -0.5611         1                                    
+acog.asom     0.6497     0.4954   -0.9122          1                         
+acog.conf    -0.0622    -0.1297    0.8080    -0.6220          1              
+asom.conf     0.2732     0.2499   -0.1899     0.1025     0.1724          1   
+           acg.p  asm.p  cnf.  acg.s  acg.c  asm.c 
+acog.perf      -      9     8      9      8      8 
+asom.perf     no      -     8      9      8      8 
+conf.perf     no     no     -      8      8      8 
+acog.asom     no     no    no      -      8      8 
+acog.conf     no     no    no     no      -      8 
+asom.conf     no     no    no     no     no      - 
+
+Test for Residual Heterogeneity:
+QE(df = 45) = 272.3337, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:6):
+QM(df = 6) = 400.3526, p-val &lt; .0001
+
+Model Results:
+
+                    estimate      se     zval    pval    ci.lb    ci.ub      
+var1.var2acog.perf   -0.0746  0.1493  -0.4995  0.6174  -0.3672   0.2180      
+var1.var2asom.perf   -0.1597  0.0927  -1.7226  0.0850  -0.3414   0.0220    . 
+var1.var2conf.perf    0.3460  0.0965   3.5839  0.0003   0.1568   0.5352  *** 
+var1.var2acog.asom    0.6203  0.0526  11.7875  &lt;.0001   0.5172   0.7234  *** 
+var1.var2acog.conf   -0.5135  0.0623  -8.2369  &lt;.0001  -0.6356  -0.3913  *** 
+var1.var2asom.conf   -0.4872  0.0580  -8.3964  &lt;.0001  -0.6010  -0.3735  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -261,7 +294,16 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong). Its group was also run in a translation test (4 tests, each against a stored R <code>metafor</code> 5.3-4 output file on simulated data; in the run for this documentation build 2 passed, 2 failed). Because at least one test failed, the label stays NOT VERIFIED; the test is reported here as text only.</p><p>The name appears in test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Some related entries on the Compared with R page have no comparison on record.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>deltamethod (coefficient vectors p = 1, 2, 3 with vcov, and rma FE/EE/DL fits; order 1 and 2; level 90/95/99; H0 0/1; edge cases and errors)</dd>
+<dt>R reference cases</dt><dd>272</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>272 of the 272 R cases matched, 0 did not; 21 of the 272 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 1.4e-15 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun, 6 December 2026: the first comparison gave 817 of 821 and the 5 December record 820 of 821; one fix was made (a call without fun now stops with R&#x27;s own message, &#x27;argument &quot;fun&quot; is missing, with no default&#x27;) and only the Python side was rerun against the same stored R results and the same tolerances: 821 of 821. Not blind: the failing case and R&#x27;s text were known before the fix. It shows that Python now gives R&#x27;s result for these cases, not an independent test. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#dm_deltamethod_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

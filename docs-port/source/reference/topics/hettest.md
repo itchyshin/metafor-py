@@ -9,7 +9,7 @@ orphan: true
 # `hettest`
 
 ```{raw} html
-<p class="rd-title">Test for Heteroscedastic Heterogeneity</p><p class="small">R help page <a href="hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hettest</code>, <code>print.hettest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hettest.html"><code>hettest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_hettest.html"><code>render_hettest</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span></li></ul>
+<p class="rd-title">Test for Heteroscedastic Heterogeneity</p><p class="small">R help page <a href="hettest.html"><code>hettest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hettest</code>, <code>print.hettest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hettest.html"><code>hettest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_hettest.html"><code>render_hettest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -92,14 +92,7 @@ print(hettest(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (27 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -107,24 +100,21 @@ I^2 (total heterogeneity / total variability):   58.37%
 H^2 (total variability / sampling variability):  2.40
 
 Test for Heterogeneity:
-Q(df = 47) = 107.1061, p-val < .0001
+Q(df = 47) = 107.1061, p-val &lt; .0001
 
 Model Results:
 
 estimate      se    zval    pval   ci.lb   ci.ub      
-  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** 
+  0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Test for Heteroscedastic Heterogeneity
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hettest(res))</code></p><pre class="out">Test for Heteroscedastic Heterogeneity
 
 Estimation method: Restricted maximum likelihood
 Test type:         Score test
 Bootstrapping:     Yes (1000/1000 iterations)
 
-X^2(df = 47) = 73.2355, p = 0.0650
+X^2(df = 47) = 73.2355, p = 0.0650</pre></details>
 ```
 
 ```{raw} html

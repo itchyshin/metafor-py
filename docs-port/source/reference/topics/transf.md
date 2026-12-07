@@ -155,27 +155,11 @@ print(predict(res, transf=transf_exp_int))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   pred  ci.lb  ci.ub  pi.lb  pi.ub 
- 0.4894 0.3441 0.6962 0.1546 1.5490 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (15 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4894 0.3441 0.6962 0.1546 1.5490 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int, targs={&quot;tau2&quot;: res.tau2, &quot;lower&quot;: -4, &quot;upper&quot;: 4}))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int, targs={&quot;tau2&quot;: res.tau2}))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre></details>
 ```
 
 ```{raw} html

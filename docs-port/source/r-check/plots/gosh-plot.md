@@ -119,7 +119,7 @@ plot(sav2, breaks = 30, trim = 0.01)
 dev.off()</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (`plots-gosh-plot.R`, `plots-gosh-plot.py`)
+These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (`plots-gosh-plot.R`, `plots-gosh-plot.py`)
 run these snippets and additionally write the numbers to a results file.
 
 ## Figures

@@ -57,7 +57,7 @@ fig, ax = render(fp["trace"], figsize=(7.3, 5.0)); fig.set_size_inches(7.3, 5.0)
 fig.savefig("forest-py.png", dpi=150); plt.close(fig)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). Python reads the data with `load_dataset("dat.hine1989")`.
+These snippets run on their own from the project folder (see Getting started). Python reads the data with `load_dataset("dat.hine1989")`.
 
 ## Output
 

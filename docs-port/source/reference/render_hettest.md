@@ -5,7 +5,7 @@
 # `render_hettest`
 
 ```{raw} html
-<p class="rd-title sig-summary">Test for Heteroscedastic Heterogeneity</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_hettest(x, digits=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L341-L368">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Test for Heteroscedastic Heterogeneity</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_hettest(x, digits=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L358-L386">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -92,14 +92,7 @@ print(hettest(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 48; tau^2 estimator: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (27 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
 tau (square root of estimated tau^2 value):      0.2235
@@ -107,24 +100,21 @@ I^2 (total heterogeneity / total variability):   58.37%
 H^2 (total variability / sampling variability):  2.40
 
 Test for Heterogeneity:
-Q(df = 47) = 107.1061, p-val < .0001
+Q(df = 47) = 107.1061, p-val &lt; .0001
 
 Model Results:
 
 estimate      se    zval    pval   ci.lb   ci.ub      
-  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** 
+  0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Test for Heteroscedastic Heterogeneity
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hettest(res))</code></p><pre class="out">Test for Heteroscedastic Heterogeneity
 
 Estimation method: Restricted maximum likelihood
 Test type:         Score test
 Bootstrapping:     Yes (1000/1000 iterations)
 
-X^2(df = 47) = 73.2355, p = 0.0650
+X^2(df = 47) = 73.2355, p = 0.0650</pre></details>
 ```
 
 ```{raw} html
@@ -134,7 +124,24 @@ X^2(df = 47) = 73.2355, p = 0.0650
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 60 of 61).</strong> This name&#x27;s group (9 exported names) passed a translation test: 61 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 60 passed, 1 skipped. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;render_hettest (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 122 of 124 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print.hettest (printed text, boot = FALSE)&quot;, matched: 6 of 6 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>render_hettest (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>124</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>122 of the 124 compared R cases matched, 2 did not; 0 of the 124 are R errors, which Python also raised with the same text in 0; first comparison 122 of 124; 1 regression (matched in the first comparison, not matched now) (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. 1 case(s) (uk2_REML/hettest/boot=False/print): REGRESSION (matched in the first comparison, not matched now): hettest on the two-study model uk2_REML with boot = FALSE. R returns a statistic of about 1e-15 and p = 0.99999997; the package now returns a missing value for both. Cause: a new rule that returns a missing value when the residual degrees of freedom are 0, which is right for regtest and was applied too widely to hettest. A difference of the package (the record&#x27;s own class text states the direction the wrong way round: R gives numbers, the package a missing value); 1 case(s) (uk2_REML/hettest/boot=False,test=wald/print): implementation bug: hettest with k = 2: R returns NA, <code>metafor</code> for Python a number</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 122 of 124; the post-fix rerun matched 122 of 124. 1 case changed from not matched to matched; 1 case changed from matched to not matched (REGRESSIONS, stated in the line on what differed): uk2_REML/hettest/boot=False/print. 68 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>print.hettest (printed text, boot = FALSE)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 1 of the 6 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#biasall_render_hettest">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

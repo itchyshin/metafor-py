@@ -9,7 +9,7 @@ orphan: true
 # `print.permutest.rma.uni`
 
 ```{raw} html
-<p class="rd-title">Print Method for &#x27;permutest.rma.uni&#x27; Objects</p><p class="small">R help page <a href="print.permutest.rma.uni.html"><code>print.permutest.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.permutest.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>print.permutest.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../render_permutest.html"><code>render_permutest</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li></ul>
+<p class="rd-title">Print Method for &#x27;permutest.rma.uni&#x27; Objects</p><p class="small">R help page <a href="print.permutest.rma.uni.html"><code>print.permutest.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/print.permutest.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>print.permutest.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../render_permutest.html"><code>render_permutest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html

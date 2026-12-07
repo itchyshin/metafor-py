@@ -63,7 +63,7 @@ un_ml_vcalc = fit("~ 0 + outcome", "UN", "ML", V=V2)
 print(un_ml.beta, lrt.LRT, lrt.pval)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

@@ -96,7 +96,7 @@ hand_grid = {nm: hand_sums(to2, keep2) for nm, (to2, keep2) in zip(sums_name, su
 print(hand_grid)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

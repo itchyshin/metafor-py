@@ -1,0 +1,60 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, plot_infl",
+   "out": ""
+  },
+  {
+   "src": "from metafor import influence",
+   "out": ""
+  },
+  {
+   "src": "b = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "slab = [\"%s, %d\" % (a, int(y)) for a, y in zip(b[\"author\"], b[\"year\"])]",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=b, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "inf = influence(res)",
+   "out": ""
+  },
+  {
+   "src": "plot_infl(inf)",
+   "out": ""
+  },
+  {
+   "src": "plot_infl(inf, slab_style=3, las=3)",
+   "out": ""
+  },
+  {
+   "src": "plot_infl(inf, plotinf=[1, 2, 3, 4])",
+   "out": ""
+  },
+  {
+   "src": "plot_infl(inf, plotinf=False, plotdfbs=True)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.8,
+ "python": "3.13.2"
+}

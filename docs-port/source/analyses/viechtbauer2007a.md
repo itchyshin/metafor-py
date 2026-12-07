@@ -78,7 +78,7 @@ print(np.quantile(tau2_boot, [0.025, 0.975]))   # percentile interval
 print(tau2_boot.mean(), np.mean(tau2_boot == 0))
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) and `boot-normals.csv` is in the working directory.
+These snippets run on their own from the project folder (see Getting started) and `boot-normals.csv` is in the working directory.
 
 ## Output
 

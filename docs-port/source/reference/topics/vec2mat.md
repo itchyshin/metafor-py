@@ -73,28 +73,19 @@ print(vec2mat(np.arange(1, 7), corr=False, dimnames=["A", "B", "C", "D"]))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[[nan  1.  2.  3.]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (16 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(1, 7), corr=False))</code></p><pre class="out">[[nan  1.  2.  3.]
  [ 1. nan  4.  5.]
  [ 2.  4. nan  6.]
- [ 3.  5.  6. nan]]
-[[1.  0.2 0.3 0.4]
+ [ 3.  5.  6. nan]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(0.2, 0.7001, 0.1), corr=True))</code></p><pre class="out">[[1.  0.2 0.3 0.4]
  [0.2 1.  0.5 0.6]
  [0.3 0.5 1.  0.7]
- [0.4 0.6 0.7 1. ]]
-[[ 1.  2.  3.  4.]
+ [0.4 0.6 0.7 1. ]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(1, 11), diag=True))</code></p><pre class="out">[[ 1.  2.  3.  4.]
  [ 2.  5.  6.  7.]
  [ 3.  6.  8.  9.]
- [ 4.  7.  9. 10.]]
-[[nan  1.  2.  3.]
+ [ 4.  7.  9. 10.]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(vec2mat(np.arange(1, 7), corr=False, dimnames=[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]))</code></p><pre class="out">[[nan  1.  2.  3.]
  [ 1. nan  4.  5.]
  [ 2.  4. nan  6.]
- [ 3.  5.  6. nan]]
+ [ 3.  5.  6. nan]]</pre></details>
 ```
 
 ```{raw} html

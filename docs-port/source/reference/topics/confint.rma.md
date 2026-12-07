@@ -9,7 +9,7 @@ orphan: true
 # `confint.rma`
 
 ```{raw} html
-<p class="rd-title">Confidence Intervals for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="confint.rma.html"><code>confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>confint.rma.uni</code>, <code>confint.rma.mh</code>, <code>confint.rma.peto</code>, <code>confint.rma.glmm</code>, <code>confint.rma.mv</code>, <code>confint.rma.uni.selmodel</code>, <code>confint.rma.ls</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../confint.html"><code>confint</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a> <span class="badge tr" title="Checked against R (translation test, 2 of 2)">Checked against R (translation test, 2 of 2)</span></li><li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Confidence Intervals for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="confint.rma.html"><code>confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>confint.rma.uni</code>, <code>confint.rma.mh</code>, <code>confint.rma.peto</code>, <code>confint.rma.glmm</code>, <code>confint.rma.mv</code>, <code>confint.rma.uni.selmodel</code>, <code>confint.rma.ls</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../confint.html"><code>confint</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../confint_rma_mv.html"><code>confint_rma_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../confint_selmodel.html"><code>confint_selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -175,44 +175,22 @@ print(sav)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-       estimate   ci.lb   ci.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(confint(res))</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.3132  0.1197  1.1115 
 tau      0.5597  0.3460  1.0543 
 I^2(%)  92.2214 81.9177 97.6781 
-H^2     12.8558  5.5303 43.0680 
-
-
-       estimate   ci.lb   ci.ub 
+H^2     12.8558  5.5303 43.0680 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(confint(res))</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.0764  0.0167  0.7849 
 tau      0.2763  0.1292  0.8859 
 I^2(%)  68.3931 32.1080 95.6976 
-H^2      3.1639  1.4729 23.2428 
-
-
-          estimate  ci.lb  ci.ub 
+H^2      3.1639  1.4729 23.2428 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">          estimate  ci.lb  ci.ub 
 sigma^2.1   0.0651 0.0222 0.2072 
-sigma.1     0.2551 0.1491 0.4552 
-
-
-          estimate  ci.lb  ci.ub 
+sigma.1     0.2551 0.1491 0.4552 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">          estimate  ci.lb  ci.ub 
 sigma^2.2   0.0327 0.0163 0.0628 
-sigma.2     0.1809 0.1276 0.2507 
-
-
-      estimate  ci.lb  ci.ub 
+sigma.2     0.1809 0.1276 0.2507 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">      estimate  ci.lb  ci.ub 
 tau^2   0.0978 0.0528 0.2398 
-tau     0.3127 0.2298 0.4897 
-
-
-    estimate  ci.lb  ci.ub 
-rho   0.6653 0.3282 0.8855
+tau     0.3127 0.2298 0.4897 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">    estimate  ci.lb  ci.ub 
+rho   0.6653 0.3282 0.8855 </pre></details>
 ```
 
 ```{raw} html

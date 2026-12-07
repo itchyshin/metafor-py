@@ -228,15 +228,9 @@ forest(res, cex=0.6, shade=(np.unique(np.asarray(dat["district"]), return_invers
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'xlim': [-7.74, 5.08], 'alim': [-3.0, 2.0], 'at': array([-3., -2., -1.,  0.,  1.,  2.]), 'ylim': [-2.0, 16.0], 'rows': array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), 'cex': 1.0, 'cex.lab': 1.0, 'cex.axis': 1.0, 'ilab.xpos': None, 'ilab.pos': None, 'textpos': [-7.74, 5.08], 'areas': [0.4, 0.35, 0.25], 'trace': <metafor.plot_trace.Trace object at 0x10e068910>, 'usr': [-7.74, 5.08, -2.0, 16.0], 'fig': None, 'ax': None}
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python (3 lines)</summary><pre class="out">{&#x27;xlim&#x27;: [-7.74, 5.08], &#x27;alim&#x27;: [-3.0, 2.0], &#x27;at&#x27;: array([-3., -2., -1.,  0.,  1.,  2.]), &#x27;ylim&#x27;: [-2.0, 16.0], &#x27;rows&#x27;: array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), &#x27;cex&#x27;: 1.0, &#x27;cex.lab&#x27;: 1.0, &#x27;cex.axis&#x27;: 1.0, &#x27;ilab.xpos&#x27;: None, &#x27;ilab.pos&#x27;: None, &#x27;textpos&#x27;: [-7.74, 5.08], &#x27;areas&#x27;: [0.4, 0.35, 0.25], &#x27;trace&#x27;: &lt;metafor.plot_trace.Trace object at 0x10e068910&gt;, &#x27;usr&#x27;: [-7.74, 5.08, -2.0, 16.0], &#x27;fig&#x27;: None, &#x27;ax&#x27;: None}
 [-7.74, 5.08]
-[-7.74, 5.08]
+[-7.74, 5.08]</pre></details>
 ```
 
 ```{raw} html

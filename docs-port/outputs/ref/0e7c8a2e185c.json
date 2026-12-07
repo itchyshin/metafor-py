@@ -1,0 +1,40 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, coef",
+   "out": ""
+  },
+  {
+   "src": "dat0 = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat0)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(coef(res).format())",
+   "out": "     intrcpt        ablat         year \n-3.545505079 -0.028011275  0.001907557 \n"
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMixed-Effects Model (k = 13; tau^2 estimator: REML)\n\ntau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)\ntau (square root of estimated tau^2 value):             0.3328\nI^2 (residual heterogeneity / unaccounted variability): 71.98%\nH^2 (unaccounted variability / sampling variability):   3.57\nR^2 (amount of heterogeneity accounted for):            64.63%\n\nTest for Residual Heterogeneity:\nQE(df = 10) = 28.3251, p-val = 0.0016\n\nTest of Moderators (coefficients 2:3):\nQM(df = 2) = 12.2043, p-val = 0.0022\n\nModel Results:\n\n         estimate       se     zval    pval     ci.lb    ci.ub     \nintrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     \nablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** \nyear       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

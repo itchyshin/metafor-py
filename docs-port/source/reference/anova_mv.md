@@ -5,7 +5,7 @@
 # `anova_mv`
 
 ```{raw} html
-<p class="rd-title sig-summary">Likelihood Ratio and Wald-Type Tests for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.anova_mv(</span><span class="sig-l">    x, object2=None, btt=None, X=None, rhs=None, adjust=None, digits=None,</span><span class="sig-l">    refit=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L540-L576">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Likelihood Ratio and Wald-Type Tests for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.anova_mv(</span><span class="sig-l">    x, object2=None, btt=None, X=None, rhs=None, adjust=None, digits=None,</span><span class="sig-l">    refit=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L562-L598">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -198,14 +198,7 @@ print(anova_mv(res, res0))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (217 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res1)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.2800 (SE = 0.1443)
 tau (square root of estimated tau^2 value):      0.5292
@@ -213,18 +206,15 @@ I^2 (total heterogeneity / total variability):   91.38%
 H^2 (total variability / sampling variability):  11.60
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7112  0.1719  -4.1374  <.0001  -1.0481  -0.3743  *** 
+ -0.7112  0.1719  -4.1374  &lt;.0001  -1.0481  -0.3743  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res2)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0269 (SE = 0.0236)
 tau (square root of estimated tau^2 value):             0.1640
@@ -236,34 +226,135 @@ Test for Residual Heterogeneity:
 QE(df = 10) = 28.3251, p-val = 0.0016
 
 Test of Moderators (coefficients 2:3):
-QM(df = 2) = 33.9192, p-val < .0001
+QM(df = 2) = 33.9192, p-val &lt; .0001
 
 Model Results:
 
          estimate       se     zval    pval     ci.lb    ci.ub      
 intrcpt    6.6048  18.1960   0.3630  0.7166  -29.0587  42.2682      
-ablat     -0.0308   0.0063  -4.9057  <.0001   -0.0432  -0.0185  *** 
+ablat     -0.0308   0.0063  -4.9057  &lt;.0001   -0.0432  -0.0185  *** 
 year      -0.0032   0.0092  -0.3471  0.7285   -0.0212   0.0148      
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Test of Moderators (coefficients 2:3):
-QM(df = 2) = 33.9192, p-val < .0001
-
-
-Hypotheses:             
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2))</code></p><pre class="out">Test of Moderators (coefficients 2:3):
+QM(df = 2) = 33.9192, p-val &lt; .0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=np.array([[0, 1, 0], [0, 0, 1]], float)))</code></p><pre class="out">Hypotheses:             
 1: ablat = 0 
 2:  year = 0 
 
 Results:
    estimate     se    zval   pval     
-1:  -0.0308 0.0063 -4.9057 <.0001 *** 
+1:  -0.0308 0.0063 -4.9057 &lt;.0001 *** 
 2:  -0.0032 0.0092 -0.3471 0.7285     
 
 Omnibus Test of Hypotheses:
-QM(df = 2) = 33.9192, p-val < .0001
+QM(df = 2) = 33.9192, p-val &lt; .0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res1, res2))</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 
+Full     4 23.2922 25.5520 28.2922  -7.6461                 28.3251 0.0269 
+Reduced  2 29.3302 30.4601 30.5302 -12.6651 10.0379 0.0066 152.2330 0.2800 
+             R^2 
+Full             
+Reduced 90.3948% </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=np.array([1.0, 35, 1970])))</code></p><pre class="out">Hypothesis:                                      
+1: intrcpt + 35*ablat + 1970*year = 0 
+
+Results:
+   estimate     se    zval   pval     
+1:  -0.7533 0.0837 -9.0039 &lt;.0001 *** 
+
+Test of Hypothesis:
+QM(df = 1) = 81.0700, p-val &lt; .0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res2, newmods=np.array([[35.0, 1970]])))</code></p><pre class="out">    pred     se   ci.lb   ci.ub   pi.lb   pi.ub 
+ -0.7533 0.0837 -0.9173 -0.5893 -1.1142 -0.3925 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=Xc))</code></p><pre class="out">Hypotheses:                                      
+1:            intrcpt + 1970*year = 0 
+2: intrcpt + 10*ablat + 1970*year = 0 
+3: intrcpt + 20*ablat + 1970*year = 0 
+4: intrcpt + 30*ablat + 1970*year = 0 
+5: intrcpt + 40*ablat + 1970*year = 0 
+6: intrcpt + 50*ablat + 1970*year = 0 
+7: intrcpt + 60*ablat + 1970*year = 0 
+
+Results:
+   estimate     se    zval   pval     
+1:   0.3264 0.2027  1.6104 0.1073     
+2:   0.0179 0.1465  0.1224 0.9025     
+3:  -0.2906 0.0987 -2.9431 0.0032  ** 
+4:  -0.5991 0.0771 -7.7740 &lt;.0001 *** 
+5:  -0.9076 0.1002 -9.0580 &lt;.0001 *** 
+6:  -1.2161 0.1485 -8.1895 &lt;.0001 *** 
+7:  -1.5246 0.2049 -7.4419 &lt;.0001 *** </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res2, X=Xc, adjust=&quot;bonf&quot;))</code></p><pre class="out">Hypotheses:                                      
+1:            intrcpt + 1970*year = 0 
+2: intrcpt + 10*ablat + 1970*year = 0 
+3: intrcpt + 20*ablat + 1970*year = 0 
+4: intrcpt + 30*ablat + 1970*year = 0 
+5: intrcpt + 40*ablat + 1970*year = 0 
+6: intrcpt + 50*ablat + 1970*year = 0 
+7: intrcpt + 60*ablat + 1970*year = 0 
+
+Results:
+   estimate     se    zval   pval     
+1:   0.3264 0.2027  1.6104 0.7512     
+2:   0.0179 0.1465  0.1224 1.0000     
+3:  -0.2906 0.0987 -2.9431 0.0227   * 
+4:  -0.5991 0.0771 -7.7740 &lt;.0001 *** 
+5:  -0.9076 0.1002 -9.0580 &lt;.0001 *** 
+6:  -1.2161 0.1485 -8.1895 &lt;.0001 *** 
+7:  -1.5246 0.2049 -7.4419 &lt;.0001 *** </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res3)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0329 (SE = 0.0272)
+tau (square root of estimated tau^2 value):             0.1814
+I^2 (residual heterogeneity / unaccounted variability): 33.24%
+H^2 (unaccounted variability / sampling variability):   1.50
+R^2 (amount of heterogeneity accounted for):            88.24%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:5):
+QM(df = 4) = 31.2609, p-val &lt; .0001
+
+Model Results:
+
+                 estimate       se     zval    pval     ci.lb    ci.ub      
+intrcpt          -10.0824  23.9973  -0.4201  0.6744  -57.1162  36.9514      
+ablat             -0.0277   0.0071  -3.9298  &lt;.0001   -0.0416  -0.0139  *** 
+year               0.0053   0.0122   0.4371  0.6620   -0.0185   0.0292      
+allocrandom       -0.2826   0.2540  -1.1127  0.2658   -0.7804   0.2152      
+allocsystematic   -0.1104   0.2551  -0.4330  0.6650   -0.6104   0.3895      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res3, btt=[4, 5]))</code></p><pre class="out">Test of Moderators (coefficients 4:5):
+QM(df = 2) = 1.4674, p-val = 0.4801</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res3, btt=&quot;alloc&quot;))</code></p><pre class="out">Test of Moderators (coefficients 4:5):
+QM(df = 2) = 1.4674, p-val = 0.4801</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(format_list_anova(anova(res3, btt=[[2], [3], [4, 5]])))</code></p><pre class="out">  coefs      QM df   pval     
+1     2 15.4434  1 &lt;.0001 *** 
+2     3  0.1911  1 0.6620     
+3   4:5  1.4674  2 0.4801     </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(format_list_anova(anova(res3, btt=[[2], [3], [4, 5]], adjust=&quot;bonf&quot;)))</code></p><pre class="out">  coefs      QM df   pval     
+1     2 15.4434  1 0.0003 *** 
+2     3  0.1911  1 1.0000     
+3   4:5  1.4674  2 1.0000     </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 37.6910 41.7057 37.9218 -16.8455 17.7736 &lt;.0001 578.8640 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 68.4330 72.4476 68.6637 -32.2165 48.5155 &lt;.0001 578.8640 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc    logLik      LRT   pval       QE 
+Full     3  21.9174  27.9394  22.3880   -7.9587                 578.8640 
+Reduced  1 439.7236 441.7310 439.7991 -218.8618 421.8062 &lt;.0001 578.8640 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed      factor 
+sigma^2.1  0.0807  0.2841     17     no       study 
+sigma^2.2  0.1545  0.3931    100     no  study/esid 
+
+Test for Heterogeneity:
+Q(df = 99) = 745.4385, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.3678  0.0965  3.8097  0.0001  0.1786  0.5570  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc   logLik    LRT   pval       QE 
+Full     3 151.5334 159.3188 151.7861 -72.7667               745.4385 
+Reduced  2 157.3625 162.5528 157.4875 -76.6813 7.8291 0.0051 745.4385 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc    logLik      LRT   pval       QE 
+Full     3 151.5334 159.3188 151.7861  -72.7667                 745.4385 
+Reduced  2 528.5630 533.7532 528.6880 -262.2815 379.0295 &lt;.0001 745.4385 </pre></details>
 ```
 
 ```{raw} html
@@ -273,7 +364,16 @@ QM(df = 2) = 33.9192, p-val < .0001
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 5 of 5).</strong> This name&#x27;s group (6 exported names) passed a translation test: 5 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 5 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>anova of rma_mv fits (anova.rma)</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 2 of the 8 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_anova_mv">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

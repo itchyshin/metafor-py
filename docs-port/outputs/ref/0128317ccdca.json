@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, ranktest",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(ranktest(res))",
+   "out": "\nRank Correlation Test for Funnel Plot Asymmetry\n\nKendall's tau = 0.0256, p = 0.9524\n\n"
+  },
+  {
+   "src": "print(ranktest(dat[\"yi\"], dat[\"vi\"]))",
+   "out": "\nRank Correlation Test for Funnel Plot Asymmetry\n\nKendall's tau = 0.0256, p = 0.9524\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.9,
+ "python": "3.13.2"
+}

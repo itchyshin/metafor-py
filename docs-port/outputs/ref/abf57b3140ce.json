@@ -1,0 +1,88 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, trimfill, funnel",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "taf = trimfill(res)",
+   "out": ""
+  },
+  {
+   "src": "print(taf)",
+   "out": "\nEstimated number of missing studies on the right side: 4 (SE = 2.3853)\n\nEqual-Effects Model (k = 17)\n\nI^2 (total heterogeneity / total variability):   93.91%\nH^2 (total variability / sampling variability):  16.42\n\nTest for Heterogeneity:\nQ(df = 16) = 262.7316, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.2910  0.0383  -7.6057  <.0001  -0.3660  -0.2160  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "funnel(taf, cex=1.2, legend={\"show\": \"cis\"})",
+   "out": ""
+  },
+  {
+   "src": "taf = trimfill(res, estimator=\"R0\")",
+   "out": ""
+  },
+  {
+   "src": "print(taf)",
+   "out": "\nEstimated number of missing studies on the right side: 4 (SE = 3.1623)\nTest of H0: no missing studies on the right side:      p-val = 0.0312\n\nEqual-Effects Model (k = 17)\n\nI^2 (total heterogeneity / total variability):   93.91%\nH^2 (total variability / sampling variability):  16.42\n\nTest for Heterogeneity:\nQ(df = 16) = 262.7316, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.2910  0.0383  -7.6057  <.0001  -0.3660  -0.2160  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "taf = trimfill(res)",
+   "out": ""
+  },
+  {
+   "src": "print(taf)",
+   "out": "\nEstimated number of missing studies on the right side: 1 (SE = 2.4528)\n\nRandom-Effects Model (k = 14; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.3313 (SE = 0.1701)\ntau (square root of estimated tau^2 value):      0.5756\nI^2 (total heterogeneity / total variability):   92.14%\nH^2 (total variability / sampling variability):  12.72\n\nTest for Heterogeneity:\nQ(df = 13) = 154.6750, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.6571  0.1785  -3.6805  0.0002  -1.0070  -0.3072  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "funnel(taf, cex=1.2, legend={\"show\": \"cis\"})",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "taf = trimfill(res)",
+   "out": ""
+  },
+  {
+   "src": "filled = {\"yi\": np.asarray(taf.yi, dtype=float), \"vi\": np.asarray(taf.vi, dtype=float), \"fill\": np.asarray(taf.fill)}",
+   "out": ""
+  },
+  {
+   "src": "print(filled)",
+   "out": "{'yi': array([-0.88931133, -1.58538866, -1.34807315, -1.44155119, -0.21754732,\n       -0.78611559, -1.62089822,  0.01195233, -0.46941765, -1.3713448 ,\n       -0.33935883,  0.4459134 , -0.01731395,  0.78929282,  0.85949921,\n        1.00333667,  1.03884624]), 'vi': array([0.32558477, 0.19458112, 0.41536797, 0.02001003, 0.05121017,\n       0.00690562, 0.22301725, 0.00396158, 0.05643421, 0.07302479,\n       0.01241221, 0.53250585, 0.07140466, 0.07302479, 0.02001003,\n       0.19458112, 0.22301725]), 'fill': array([False, False, False, False, False, False, False, False, False,\n       False, False, False, False,  True,  True,  True,  True])}\n"
+  },
+  {
+   "src": "print(rma(\"yi\", \"vi\", data=filled))",
+   "out": "\nRandom-Effects Model (k = 17; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.7164 (SE = 0.2944)\ntau (square root of estimated tau^2 value):      0.8464\nI^2 (total heterogeneity / total variability):   96.03%\nH^2 (total variability / sampling variability):  25.19\n\nTest for Heterogeneity:\nQ(df = 16) = 262.7316, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb   ci.ub    \n -0.3422  0.2223  -1.5392  0.1237  -0.7780  0.0936    \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.0,
+ "python": "3.13.2"
+}

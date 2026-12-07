@@ -90,15 +90,9 @@ print(fitted(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[-1.06208094 -1.36829741 -0.98316771 -1.230852   -0.14604249 -1.05254316
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python (3 lines)</summary><pre class="out">[-1.06208094 -1.36829741 -0.98316771 -1.230852   -0.14604249 -1.05254316
  -0.31411014 -0.1326896  -0.54773813 -0.98126015 -0.28419131 -0.71389822
- -0.70054533]
+ -0.70054533]</pre></details>
 ```
 
 ```{raw} html

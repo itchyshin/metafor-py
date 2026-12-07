@@ -5,7 +5,7 @@
 # `rma_glmm`
 
 ```{raw} html
-<p class="rd-title sig-summary">Meta-Analysis via Generalized Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_glmm(</span><span class="sig-l">    ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None,</span><span class="sig-l">    t1i=None, t2i=None, xi=None, mi=None, ti=None, ni=None, mods=None,</span><span class="sig-l">    measure=None, data=None, slab=None, subset=None, add=0.5, to=&quot;only0&quot;,</span><span class="sig-l">    drop00=True, intercept=True, model=None, method=&quot;ML&quot;, coding=0.5,</span><span class="sig-l">    cor=False, test=&quot;z&quot;, level=95, btt=None, nAGQ=7, verbose=False,</span><span class="sig-l">    digits=None, control=None, na_action=None, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_glmm.py#L174-L671">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Meta-Analysis via Generalized Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_glmm(</span><span class="sig-l">    ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i=None,</span><span class="sig-l">    t1i=None, t2i=None, xi=None, mi=None, ti=None, ni=None, mods=None,</span><span class="sig-l">    measure=None, data=None, slab=None, subset=None, add=0.5, to=&quot;only0&quot;,</span><span class="sig-l">    drop00=True, intercept=True, model=None, method=&quot;ML&quot;, coding=0.5,</span><span class="sig-l">    cor=False, test=&quot;z&quot;, level=95, btt=None, nAGQ=7, verbose=False,</span><span class="sig-l">    digits=None, control=None, na_action=None, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_glmm.py#L179-L673">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -159,14 +159,7 @@ print(predict(res, transf=transf_ilogit))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (109 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, method=&quot;ML&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3025 (SE = 0.1549)
 tau (square root of estimated tau^2 value):      0.5500
@@ -174,18 +167,15 @@ I^2 (total heterogeneity / total variability):   91.23%
 H^2 (total variability / sampling variability):  11.40
 
 Test for Heterogeneity:
-Q(df = 12) = 163.1649, p-val < .0001
+Q(df = 12) = 163.1649, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7420  0.1780  -4.1694  <.0001  -1.0907  -0.3932  *** 
+ -0.7420  0.1780  -4.1694  &lt;.0001  -1.0907  -0.3932  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;UM.FS&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 Model Type: Unconditional Model with Fixed Study Effects
 
 tau^2 (estimated amount of total heterogeneity): 0.2949
@@ -194,19 +184,16 @@ I^2 (total heterogeneity / total variability):   91.02%
 H^2 (total variability / sampling variability):  11.14
 
 Tests for Heterogeneity:
-Wld(df = 12) = 163.1649, p-val < .0001
-LRT(df = 12) = 176.9544, p-val < .0001
+Wld(df = 12) = 163.1649, p-val &lt; .0001
+LRT(df = 12) = 176.9544, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  *** 
+ -0.7450  0.1756  -4.2436  &lt;.0001  -1.0891  -0.4009  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;UM.RS&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 Model Type: Unconditional Model with Random Study Effects
 
 tau^2 (estimated amount of total heterogeneity): 0.3198
@@ -218,13 +205,53 @@ sigma^2 (estimated amount of study level variability): 1.8616
 sigma (square root of estimated sigma^2 value):        1.3644
 
 Tests for Heterogeneity:
-Wld(df = 12) = 161.1955, p-val < .0001
-LRT(df = 12) = 174.1317, p-val < .0001
+Wld(df = 12) = 161.1955, p-val &lt; .0001
+LRT(df = 12) = 174.1317, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7616  0.1815  -4.1969  <.0001  -1.1172  -0.4059  *** 
+ -0.7616  0.1815  -4.1969  &lt;.0001  -1.1172  -0.4059  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;CM.AL&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Approximate Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.2887
+tau (square root of estimated tau^2 value):      0.5373
+I^2 (total heterogeneity / total variability):   90.85%
+H^2 (total variability / sampling variability):  10.93
+
+Tests for Heterogeneity:
+Wld(df = 12) = 147.9061, p-val &lt; .0001
+LRT(df = 12) = 161.8210, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7221  0.1744  -4.1405  &lt;.0001  -1.0639  -0.3803  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;CM.EL&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Exact Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)
+tau (square root of estimated tau^2 value):      0.5582
+I^2 (total heterogeneity / total variability):   91.46%
+H^2 (total variability / sampling variability):  11.72
+
+Tests for Heterogeneity:
+Wld(df = 12) = 163.0895, p-val &lt; .0001
+LRT(df = 12) = 176.8738, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7538  0.1801  -4.1862  &lt;.0001  -1.1067  -0.4009  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_ilogit))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4721 0.3822 0.5638 0.2021 0.7594 </pre></details>
 ```
 
 ```{raw} html
@@ -234,7 +261,7 @@ estimate      se     zval    pval    ci.lb    ci.ub
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Only 38 of the 57 scored cases (67%) are within relative 1e-6, absolute 1e-8 of R; the other 19 are recorded gaps, some very large (see the gap line below). Do not read this as a general match with R. Why the label is not Measured: for the group &quot;rma_glmm fits (UM.FS, UM.RS, CM.AL, CM.EL by OR, IRR, PLO and IRLN; options; errors)&quot;, matched: 38 of 57 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_glmm fits&quot;, matched: 5 of 8 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_glmm fits&quot;, matched: 16 of 16 recorded R cases; for the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot;, matched: 135 of 136 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print and summary text of rma_glmm fits&quot;, matched: 9 of 12 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Only 38 of the 57 scored cases (67%) are within relative 1e-6, absolute 1e-8 of R; the other 19 are recorded gaps, some very large (see the gap line below). Do not read this as a general match with R. Why the label is not Measured: for the group &quot;rma_glmm fits (UM.FS, UM.RS, CM.AL, CM.EL by OR, IRR, PLO and IRLN; options; errors)&quot;, matched: 38 of 57 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_glmm fits&quot;, matched: 5 of 8 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print and summary text of rma_glmm fits&quot;, matched: 9 of 12 recorded R cases and the record lists gaps (see the gap line); for the group &quot;the fitted rma_glmm objects (a fixed list of result fields; methods comparison)&quot;, matched: 8 of 9 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_glmm with measure RR (log link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)&quot;, matched: 16 of 21 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_glmm with measure RD (identity link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)&quot;, matched: 14 of 17 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_glmm with measure PR (identity link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)&quot;, matched: 10 of 11 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_glmm (one non-default value for each of the 35 formal arguments of R&#x27;s rma.glmm; each argument tried once on small data)&quot;, matched: 12 of 35 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_glmm with measure PLN (log link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)&quot;, matched: 9 of 13 recorded R cases; 4 further cases set aside as R numerical noise (listed on this page).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma_glmm fits (UM.FS, UM.RS, CM.AL, CM.EL by OR, IRR, PLO and IRLN; options; errors)</dd>
 <dt>R reference cases</dt><dd>57</dd>
@@ -250,28 +277,61 @@ estimate      se     zval    pval    ci.lb    ci.ub
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_glmm fits</dd>
-<dt>R reference cases</dt><dd>16</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 16 R cases matched, 0 did not; 13 of the 16 are R errors, which Python also raised with the same text in 13 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">13 of the 16 cases are R errors, so 3 compare computed values. Most of these cases are R errors (R itself stops), so few cases compare computed values: do not read the count as method coverage of CM.EL. </p>
-<dl class="ev">
-<dt>Group</dt><dd>rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)</dd>
-<dt>R reference cases</dt><dd>136</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>135 of the 136 R cases matched, 1 did not; 39 of the 136 are R errors, which Python also raised with the same text in 39; largest relative gap among passing value cases 5.5e-05 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>CM.EL: se.tau2 0.16118929765921935 where R gives 0.161211675714032 (1 case).</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Not covered: UM.RS, CM with moderators, control options. Names are compared only where the Python result carries names; 30 of the 136 cases are not checked for names. </p>
-<dl class="ev">
 <dt>Group</dt><dd>print and summary text of rma_glmm fits</dd>
 <dt>R reference cases</dt><dd>12</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>9 of the 12 R cases matched, 3 did not; 0 of the 12 are R errors, which Python also raised with the same text in 0 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>9 of the 12 R cases matched, 3 did not; 0 of the 12 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>CM.EL: the Wald-type heterogeneity statistic prints as 163.0895 where R prints 268.4537 by default. The R value is a fault of R&#x27;s numerical Hessian (numDeriv with the setting r=16 that rma.glmm uses takes a step of about 5e-8 for coefficients near zero, and the value changes with the order of the studies, from 177.6 to 275.0); the exact value is 163.0895, and R with hessianCtrl=list(r=4) gives 163.0902. The case is still counted as a difference here because this record compares with R&#x27;s default output; UM.FS summary differs in the last digit (3 cases in all).</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>the fitted rma_glmm objects (a fixed list of result fields; methods comparison)</dd>
+<dt>R reference cases</dt><dd>9</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 9 R cases matched, 1 did not; 3 of the 9 are R errors, which Python also raised with the same text in 3; largest relative gap among passing value cases 5.5e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. g-bcg-CMEL-ML|fit: CM.EL: se.tau2 is 0.16118929765921935 where R gives 0.161211675714032 (R&#x27;s value comes from a numerically differentiated Hessian)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. Names are compared only where the Python result carries names; 6 of the 9 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_glmm with measure RR (log link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)</dd>
+<dt>R reference cases</dt><dd>21</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 21 R cases matched, 5 did not; 0 of the 21 are R errors; first comparison 16 of 21 (first comparison on 6 December 2026 (R 4.6.0, <code>metafor</code> 5.3.4 and lme4 2.0.1 run in the same job; dat.bcg was used while the new code was written, dat.hine1989 and dat.li2007 were not); post-fix rerun the same day of the Python side only against the same stored R results and tolerances: the counts are unchanged, because no fix was made for these cases)</dd>
+<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match. 4 case(s) (RR_FS_bcg_ML, RR_FS_li_ML, RR_FS_bcg_ML_mods, RR_FS_bcg_ML_t): model UM.FS with method ML and the log link: the standard error differs by about 5e-5 relative, and in two cases beta, tau2 and logLik differ as well; R&#x27;s own value moves much less than the gap under a change of 1e-12 in one input, so it is read as a difference of the package (the end point of a 15 to 25 parameter simplex search), not as R noise; 1 case(s) (RR_RS_bcg_EE): R numerical noise: the gap in QE.Wld (1.6e-3 absolute, 1.1e-5 relative) is smaller than R&#x27;s own movement under a change of 1e-12 in one input (1.9e-3)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 49 of 62 cases and the post-fix rerun matched 49 of 62, with the same 13 cases not matched; no case changed in either direction (regressions: none). This rerun is not evidence of any fix to rma_glmm: no change was made for these cases, so the unchanged count is the expected result. The 7 differences of the package and the 6 cases of R numerical noise are still open. Independent check, with caveats: the verifier&#x27;s own comparator gives the same 49 of 62 and the same 13 cases; it could not confirm that the package source stayed unchanged while the run was made (the source file of rma_glmm had a later modification time than the end of the run and a checksum that differs from the one recorded before it), so the result holds for the source as it stood at about 05:58 on 6 December 2026. 62 cases, 54 where R fits (compared at relative 1e-6, absolute 1e-8: beta, se, tau2, logLik, QE.Wld, QE.LRT) and 8 where R stops (Python must stop too; the message text is recorded, not required). 13 did not match: 7 differences of the package and 6 that the record classes as R numerical noise (R moves under a change of 1e-12 in one input by at least the gap). The 6 are not counted as agreement; the 5 whose gap is a number that R&#x27;s own movement exceeds are set aside, and the one NA case is not. Where the unmatched cases are all noise the group reads Measured with those cases set aside. On the two data sets not used while the code was written the unmatched cases are few (dat.hine1989 15 of 15, dat.li2007 14 of 17), but only 5 maximum-likelihood fits there have tau2 above zero, so this is not a statement about unseen data in general. 9 cases repeat a fit with test = &#x27;t&#x27;; p-values, QM and confidence limits were not compared. &#x27;Python stops where R stops&#x27; means the same final message only; the inner cause differs in 2 of 3 &#x27;Cannot fit ML model&#x27; cases. The identity-link saturated fits (PR on dat.li2007, RD on dat.li2007) flip between fit and stop on the last bit, so results for those cases belong to this R installation (Apple&#x27;s BLAS). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_glmm with measure RD (identity link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)</dd>
+<dt>R reference cases</dt><dd>17</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>14 of the 17 R cases matched, 3 did not; 6 of the 17 are R errors; first comparison 14 of 17 (first comparison on 6 December 2026 (R 4.6.0, <code>metafor</code> 5.3.4 and lme4 2.0.1 run in the same job; dat.bcg was used while the new code was written, dat.hine1989 and dat.li2007 were not); post-fix rerun the same day of the Python side only against the same stored R results and tolerances: the counts are unchanged, because no fix was made for these cases)</dd>
+<dt>Unmatched, measured gap</dt><dd>3 case(s) did not match. 3 case(s) (RD_RS_bcg_ML, RD_RS_bcg_ML_mods, RD_RS_bcg_ML_t): Python fits where R stops with &#x27;Cannot fit ML model&#x27; (R&#x27;s first optimiser stage ends with &#x27;PIRLS loop resulted in NaN value&#x27;; Python&#x27;s search reaches the minimum without visiting such a point); a difference of the package, not changed</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 49 of 62 cases and the post-fix rerun matched 49 of 62, with the same 13 cases not matched; no case changed in either direction (regressions: none). This rerun is not evidence of any fix to rma_glmm: no change was made for these cases, so the unchanged count is the expected result. The 7 differences of the package and the 6 cases of R numerical noise are still open. Independent check, with caveats: the verifier&#x27;s own comparator gives the same 49 of 62 and the same 13 cases; it could not confirm that the package source stayed unchanged while the run was made (the source file of rma_glmm had a later modification time than the end of the run and a checksum that differs from the one recorded before it), so the result holds for the source as it stood at about 05:58 on 6 December 2026. 62 cases, 54 where R fits (compared at relative 1e-6, absolute 1e-8: beta, se, tau2, logLik, QE.Wld, QE.LRT) and 8 where R stops (Python must stop too; the message text is recorded, not required). 13 did not match: 7 differences of the package and 6 that the record classes as R numerical noise (R moves under a change of 1e-12 in one input by at least the gap). The 6 are not counted as agreement; the 5 whose gap is a number that R&#x27;s own movement exceeds are set aside, and the one NA case is not. Where the unmatched cases are all noise the group reads Measured with those cases set aside. On the two data sets not used while the code was written the unmatched cases are few (dat.hine1989 15 of 15, dat.li2007 14 of 17), but only 5 maximum-likelihood fits there have tau2 above zero, so this is not a statement about unseen data in general. 9 cases repeat a fit with test = &#x27;t&#x27;; p-values, QM and confidence limits were not compared. &#x27;Python stops where R stops&#x27; means the same final message only; the inner cause differs in 2 of 3 &#x27;Cannot fit ML model&#x27; cases. The identity-link saturated fits (PR on dat.li2007, RD on dat.li2007) flip between fit and stop on the last bit, so results for those cases belong to this R installation (Apple&#x27;s BLAS). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_glmm with measure PR (identity link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)</dd>
+<dt>R reference cases</dt><dd>11</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 11 R cases matched, 1 did not; 2 of the 11 are R errors; first comparison 10 of 11 (first comparison on 6 December 2026 (R 4.6.0, <code>metafor</code> 5.3.4 and lme4 2.0.1 run in the same job; dat.bcg was used while the new code was written, dat.hine1989 and dat.li2007 were not); post-fix rerun the same day of the Python side only against the same stored R results and tolerances: the counts are unchanged, because no fix was made for these cases)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. 1 case(s) (PR_li_EE): QE.Wld and QE.LRT are NA in Python and a number in R (3221.82), where R itself turns NA under a change of 1e-12 in one input (the saturated identity-link fit depends on the last bit of a least-squares step; R here uses Apple&#x27;s BLAS). The record classes it as R noise because R&#x27;s NA pattern changes, but the rule has no gap to compare, so it is counted as not matched and not set aside</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 49 of 62 cases and the post-fix rerun matched 49 of 62, with the same 13 cases not matched; no case changed in either direction (regressions: none). This rerun is not evidence of any fix to rma_glmm: no change was made for these cases, so the unchanged count is the expected result. The 7 differences of the package and the 6 cases of R numerical noise are still open. Independent check, with caveats: the verifier&#x27;s own comparator gives the same 49 of 62 and the same 13 cases; it could not confirm that the package source stayed unchanged while the run was made (the source file of rma_glmm had a later modification time than the end of the run and a checksum that differs from the one recorded before it), so the result holds for the source as it stood at about 05:58 on 6 December 2026. 62 cases, 54 where R fits (compared at relative 1e-6, absolute 1e-8: beta, se, tau2, logLik, QE.Wld, QE.LRT) and 8 where R stops (Python must stop too; the message text is recorded, not required). 13 did not match: 7 differences of the package and 6 that the record classes as R numerical noise (R moves under a change of 1e-12 in one input by at least the gap). The 6 are not counted as agreement; the 5 whose gap is a number that R&#x27;s own movement exceeds are set aside, and the one NA case is not. Where the unmatched cases are all noise the group reads Measured with those cases set aside. On the two data sets not used while the code was written the unmatched cases are few (dat.hine1989 15 of 15, dat.li2007 14 of 17), but only 5 maximum-likelihood fits there have tau2 above zero, so this is not a statement about unseen data in general. 9 cases repeat a fit with test = &#x27;t&#x27;; p-values, QM and confidence limits were not compared. &#x27;Python stops where R stops&#x27; means the same final message only; the inner cause differs in 2 of 3 &#x27;Cannot fit ML model&#x27; cases. The identity-link saturated fits (PR on dat.li2007, RD on dat.li2007) flip between fit and stop on the last bit, so results for those cases belong to this R installation (Apple&#x27;s BLAS). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_glmm (one non-default value for each of the 35 formal arguments of R&#x27;s rma.glmm; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>35</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>12 of the 35 argument rows matched, 23 did not; previous run 12 of 35 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>23 case(s) did not match. 16 case(s) (rma.glmm bi, rma.glmm ci, rma.glmm n1i and 13 more of the same kind): R numerical noise by the rule fixed before the run: under a change of 1e-12 in one input R&#x27;s own value moves by at least the gap to Python; 5 case(s) (rma.glmm xi, rma.glmm mi, rma.glmm ni, rma.glmm subset, rma.glmm coding): differs where the default call of the same function already differs and R is not reproducible under a change of 1e-12 in one input; this row alone does not meet the noise rule, so it is counted as not matched and not set aside; 1 case(s) (rma.glmm ai): an optimiser end point where R moves by slightly less than the gap under a change of 1e-12 in one input, so the noise rule is not met: numbers differ (H2, I2, QM, QMp, beta, ci_lb, ci_ub, pval, se, tau2, vb, zval); 1 case(s) (rma.glmm di): an optimiser end point where R moves by slightly less than the gap under a change of 1e-12 in one input, so the noise rule is not met: numbers differ (H2, I2, QM, QMp, ci_lb, ci_ub, pval, se, tau2, vb, zval)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 12 matches, R&#x27;s own result changes with the argument in 11, and in 0 it does not (the row shows only that Python accepts the argument). </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_glmm with measure PLN (log link; models UM.FS and UM.RS, methods ML and EE, moderators, test = &#x27;t&#x27;; R: rma.glmm)</dd>
+<dt>R reference cases</dt><dd>13</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>9 of the 13 R cases matched, 4 did not; 0 of the 13 are R errors; first comparison 9 of 13 (first comparison on 6 December 2026 (R 4.6.0, <code>metafor</code> 5.3.4 and lme4 2.0.1 run in the same job; dat.bcg was used while the new code was written, dat.hine1989 and dat.li2007 were not); post-fix rerun the same day of the Python side only against the same stored R results and tolerances: the counts are unchanged, because no fix was made for these cases)</dd>
+<dt>Unmatched, measured gap</dt><dd>4 case(s) did not match. 4 case(s) (PLN_bcg_ML, PLN_li_ML, PLN_bcg_ML_mods, PLN_bcg_ML_t): R numerical noise: the gap in the standard error (2.6e-7 to 1.6e-5 absolute) is smaller than R&#x27;s own movement (4.2e-7 to 1.8e-5) under a change of 1e-12 in one input. Set aside as R numerical noise (4): PLN_bcg_ML, PLN_li_ML, PLN_bcg_ML_mods, PLN_bcg_ML_t</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 49 of 62 cases and the post-fix rerun matched 49 of 62, with the same 13 cases not matched; no case changed in either direction (regressions: none). This rerun is not evidence of any fix to rma_glmm: no change was made for these cases, so the unchanged count is the expected result. The 7 differences of the package and the 6 cases of R numerical noise are still open. Independent check, with caveats: the verifier&#x27;s own comparator gives the same 49 of 62 and the same 13 cases; it could not confirm that the package source stayed unchanged while the run was made (the source file of rma_glmm had a later modification time than the end of the run and a checksum that differs from the one recorded before it), so the result holds for the source as it stood at about 05:58 on 6 December 2026. 62 cases, 54 where R fits (compared at relative 1e-6, absolute 1e-8: beta, se, tau2, logLik, QE.Wld, QE.LRT) and 8 where R stops (Python must stop too; the message text is recorded, not required). 13 did not match: 7 differences of the package and 6 that the record classes as R numerical noise (R moves under a change of 1e-12 in one input by at least the gap). The 6 are not counted as agreement; the 5 whose gap is a number that R&#x27;s own movement exceeds are set aside, and the one NA case is not. Where the unmatched cases are all noise the group reads Measured with those cases set aside. On the two data sets not used while the code was written the unmatched cases are few (dat.hine1989 15 of 15, dat.li2007 14 of 17), but only 5 maximum-likelihood fits there have tau2 above zero, so this is not a statement about unseen data in general. 9 cases repeat a fit with test = &#x27;t&#x27;; p-values, QM and confidence limits were not compared. &#x27;Python stops where R stops&#x27; means the same final message only; the inner cause differs in 2 of 3 &#x27;Cannot fit ML model&#x27; cases. The identity-link saturated fits (PR on dat.li2007, RD on dat.li2007) flip between fit and stop on the last bit, so results for those cases belong to this R installation (Apple&#x27;s BLAS). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<p class="note"><strong>Further evidence (no effect on the label above).</strong> A diagnosis of whether the differences of rma_glmm from R are optimiser end points, run on 6 December 2026 with a criterion written before the run (R&#x27;s own tightened refit must lie within 1e-7 of <code>metafor</code> for Python&#x27;s beta in at least 18 of 20 cases, both implementations together). The criterion was not met: 5 of 20 cases, and for Python 2 of 10. So the differences are not confirmed as end points of the optimiser. What was measured: R&#x27;s own default fit is not converged to 1e-7 of its own optimum, R&#x27;s tightened refits disagree with each other by up to 5.4e-6 in beta, and Python&#x27;s beta equals R&#x27;s default end point within 1e-7 in 6 of its 10 cases and differs by more in the other 4. This holds for these 20 hand-chosen fits only; &#x27;matched&#x27; in that record means &#x27;meets the criterion&#x27;, not agreement with R, and it adds nothing to the match counts above.</p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_glmm">this group on the Verification page</a>.</p>
 ```
 

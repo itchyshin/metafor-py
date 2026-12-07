@@ -5,7 +5,7 @@
 # `as_data_frame_confint`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for confint.rma Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.as_data_frame_confint(x, fixed=None, random=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_list_rma_vcovmat.py#L436-L453">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for confint.rma Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.as_data_frame_confint(x, fixed=None, random=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_list_rma_vcovmat.py#L458-L476">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -73,23 +73,14 @@ print(as_data_frame_confint(ci))   # rows: tau^2, tau, I^2(%), H^2; columns: est
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-       estimate   ci.lb   ci.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (11 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(ci)</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.3132  0.1197  1.1115 
 tau      0.5597  0.3460  1.0543 
 I^2(%)  92.2214 81.9177 97.6781 
-H^2     12.8558  5.5303 43.0680 
-
-[[ 0.31324333  0.11969531  1.11148626]
+H^2     12.8558  5.5303 43.0680 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame_confint(ci))</code></p><pre class="out">[[ 0.31324333  0.11969531  1.11148626]
  [ 0.55968145  0.3459701   1.05427049]
  [92.22138607 81.91772272 97.67808961]
- [12.8557608   5.53027688 43.06798411]]
+ [12.8557608   5.53027688 43.06798411]]</pre></details>
 ```
 
 ```{raw} html
@@ -137,25 +128,14 @@ print(as_data_frame(sav))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-       estimate   ci.lb   ci.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (28 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.3132  0.1197  1.1115 
 tau      0.5597  0.3460  1.0543 
 I^2(%)  92.2214 81.9177 97.6781 
-H^2     12.8558  5.5303 43.0680 
-
-[[ 0.31324333  0.11969531  1.11148626]
+H^2     12.8558  5.5303 43.0680 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav))</code></p><pre class="out">[[ 0.31324333  0.11969531  1.11148626]
  [ 0.55968145  0.3459701   1.05427049]
  [92.22138607 81.91772272 97.67808961]
- [12.8557608   5.53027688 43.06798411]]
-
-        estimate  ci.lb  ci.ub 
+ [12.8557608   5.53027688 43.06798411]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">        estimate  ci.lb  ci.ub 
 tau^2.1   0.0327 0.0095 0.2068 
 tau.1     0.1807 0.0974 0.4547 
 
@@ -164,13 +144,11 @@ tau^2.2   0.0117 0.0001 0.1114
 tau.2     0.1083 0.0098 0.3338 
 
     estimate   ci.lb  ci.ub 
-rho   0.6088 -0.5996 1.0000 
-
-[[ 3.26513205e-02  9.48949768e-03  2.06777604e-01]
+rho   0.6088 -0.5996 1.0000 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav))</code></p><pre class="out">[[ 3.26513205e-02  9.48949768e-03  2.06777604e-01]
  [ 1.80696764e-01  9.74140528e-02  4.54728055e-01]
  [ 1.17330230e-02  9.59730957e-05  1.11442905e-01]
  [ 1.08319080e-01  9.79658592e-03  3.33830653e-01]
- [ 6.08798575e-01 -5.99643854e-01  1.00000000e+00]]
+ [ 6.08798575e-01 -5.99643854e-01  1.00000000e+00]]</pre></details>
 ```
 
 ```{raw} html
@@ -180,7 +158,24 @@ rho   0.6088 -0.5996 1.0000
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (19 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;R functions: as.data.frame.confint.rma (every model class and edge inputs)&quot;, matched: 198 of 207 recorded R cases and the record lists gaps (see the gap line); for the group &quot;as.data.frame.confint.rma&quot;, matched: 4 of 4 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>R functions: as.data.frame.confint.rma (every model class and edge inputs)</dd>
+<dt>R reference cases</dt><dd>207</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>198 of the 207 compared R cases matched, 9 did not; 1 of the 207 are R errors; first comparison 197 of 207 (first comparison on 6 December 2026 (3489 of 3742 counted); post-fix rerun the same day of the Python side only (3610 of 3742) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>9 case(s) did not match. 5 case(s) (ls16_ML/confint/alpha=1/as.data.frame, ls16NA/confint/alpha=1/as.data.frame, ls16NA_excl/confint/alpha=1/as.data.frame, lsk3/confint/alpha=1/as.data.frame, selNA_logistic/confint/fixed=True/as.data.frame): undecided (not set aside, counted as unmatched): R&#x27;s own value is not reproducible under a change of 1e-12 in one input, but the rule fixed before the run is not met; 3 case(s) (lszh/confint/alpha=1/as.data.frame, sel_beta/confint/fixed=True/as.data.frame, sel_power_m1/confint/fixed=True/as.data.frame): R numerical noise by the rule fixed before the run: R&#x27;s own value moves under a change of 1e-12 in one input by at least the gap to Python (the standard errors or coefficients of location-scale and selection-model fits that R itself cannot reproduce); 1 case(s) (ls16_a/confint/alpha=1/as.data.frame): undecided (not set aside, counted as unmatched): R&#x27;s own value turns NA under a change of 1e-12 in one input while <code>metafor</code> for Python returns a number; the rule fixed before the run has no clause for this</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparison of the as_data_frame family, se and the list.rma methods (the fault of that comparison, which read R&#x27;s confint matrix as a data frame, is gone). 4426 cases were fixed before the first run; 684 were skipped by rules fixed before the run (an R fit or R producer stops) and are not counted, leaving 3742 counted. Post-fix rerun, not blind: the first comparison matched 3489 of 3742 cases; after fixes to the package the Python side alone was run again against the same stored R results, tolerances and script, and 3610 of 3742 matched (132 did not). 121 cases changed from not matched to matched and none changed from matched to not matched; 90 of the 121 are cases where R stops and the package now stops with the matching error text, not numeric agreement (cases that depend on a set-up where R stops, 64; vcov, 22; as.matrix of a vcov matrix, 17; as.matrix of list.rma results, 13; and one case each for se, as.data.frame of confint, as.data.frame of list.anova, print of list.anova and vif). The 132 that still differ are 19 differences of the package, 34 R numerical noise by the rule fixed before the run, 22 where R itself fails at k = 1 and the package also stops with another text, and 57 undecided: R does not reproduce itself under a change of 1e-12 in one input, but the rule is not met (a fifth class that the written rules did not have). The undecided cases are neither noise nor bugs here and count as not matched; they were not changed by the fixes. All numeric and NA failures sit on 12 location-scale or selection-model fits that R does not reproduce under the 1e-12 change. In the first comparison, 312 of the matches were identical error messages, 212 an R NULL equal to a Python None with no value compared, and 98 had R names that the package&#x27;s result lacks (counted, not failed); these were not recounted for the rerun. 260 cases where R stops while building the object belong to no exported name and are counted only in the total. A per-function count depends on which way the cases are labelled (by the call typed for the case, or by the R function reached); the numbers here are by exported name. Independently verified, with caveats: the verifier&#x27;s own recount agrees case by case (3489 before, 3610 after, 121 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 90 of the 121 fixes are cases where R stops and the package now stops with matching error text, not numeric agreement; the 132 that still differ include 57 undecided cases; the review of the source changes was limited (the working copy held 821 changed files, so the fixes could not be separated from other work). From the first comparison: no record of an earlier dry run is kept, so &#x27;tolerance fixed before any R output&#x27; holds for the retained outputs only; the numeric and NA failures sit on 12 fits (nine location-scale and three selection-model fits); the &#x27;undecided&#x27; class was made after the results and is conservative, so do not read it as settled noise; the 22 cases where R fails at k = 1 are internal errors on both sides, and the package&#x27;s own messages there are raw Python errors, so it is not clean either. Post-fix rerun, not blind: the first comparison matched 197 of 207; the post-fix rerun matched 198 of 207. 1 case changed from not matched to matched; no case changed from matched to not matched (regressions: none). The earlier comparison of this name on typed inputs (5 December) gave 4 of 4; this redo is wider and is listed apart. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>as.data.frame.confint.rma</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 0 of the 4 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Each case was run through every exported name of the group that the case can reach, and matches only if all of them do. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#asdfse_as_data_frame_confint">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere
@@ -192,6 +187,6 @@ rho   0.6088 -0.5996 1.0000
 ```{raw} html
 <details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/methods.confint.rma.html"><code>methods.confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>as.data.frame.confint.rma</code>.</p>
 <p>R help page: <a href="topics/methods.confint.rma.html"><code>methods.confint.rma</code></a> (translated for Python on this page).</p>
-<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>methods.confint.rma</code> under Other Methods).</p>
+<p>pkgdown section: <a href="index.html#other-methods">Other Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
 <p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

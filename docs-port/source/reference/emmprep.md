@@ -5,7 +5,7 @@
 # `emmprep`
 
 ```{raw} html
-<p class="rd-title sig-summary">Create a Reference Grid for the &#x27;emmeans&#x27; Function</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.emmprep(x, verbose=False, file=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/mf_options.py#L444-L576">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Create a Reference Grid for the &#x27;emmeans&#x27; Function</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.emmprep(x, verbose=False, file=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/mf_options.py#L461-L593">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -220,14 +220,7 @@ sav.emmeans("1")
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (170 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
 tau (square root of estimated tau^2 value):             0.2763
@@ -239,28 +232,19 @@ Test for Residual Heterogeneity:
 QE(df = 11) = 30.7331, p-val = 0.0012
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 16.3571, p-val < .0001
+QM(df = 1) = 16.3571, p-val &lt; .0001
 
 Model Results:
 
          estimate      se     zval    pval    ci.lb    ci.ub      
 intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
-ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+ablat     -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Extracted formula:  ~ ablat 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">sav = emmprep(res, verbose=True)</code></p><pre class="out">Extracted formula:  ~ ablat 
 Value of tau^2:     0.0764 
-Transformation:     log
-
-
-   pred  ci.lb  ci.ub  pi.lb  pi.ub 
- 0.4856 0.3932 0.5997 0.2716 0.8684 
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Transformation:     log</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.mean(np.asarray(bcg[&quot;ablat&quot;], dtype=float)), transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4856 0.3932 0.5997 0.2716 0.8684 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
 tau (square root of estimated tau^2 value):             0.6013
@@ -269,7 +253,7 @@ H^2 (unaccounted variability / sampling variability):   8.91
 R^2 (amount of heterogeneity accounted for):            0.00%
 
 Test for Residual Heterogeneity:
-QE(df = 10) = 132.3676, p-val < .0001
+QE(df = 10) = 132.3676, p-val &lt; .0001
 
 Test of Moderators (coefficients 2:3):
 QM(df = 2) = 1.7675, p-val = 0.4132
@@ -282,10 +266,87 @@ allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632
 allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=cm, transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4811 0.3307 0.6999 0.1397 1.6569 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[1 / 3, 1 / 3], transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.5286 0.3524 0.7928 0.1520 1.8380 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
+tau^2 (estimated amount of residual heterogeneity):     0.1446 (SE = 0.1124)
+tau (square root of estimated tau^2 value):             0.3803
+I^2 (residual heterogeneity / unaccounted variability): 70.11%
+H^2 (unaccounted variability / sampling variability):   3.35
+R^2 (amount of heterogeneity accounted for):            53.84%
 
-   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+Test for Residual Heterogeneity:
+QE(df = 9) = 26.2034, p-val = 0.0019
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt            0.2932  0.4050   0.7239  0.4691  -0.5006   1.0870     
+ablat             -0.0273  0.0092  -2.9650  0.0030  -0.0453  -0.0092  ** 
+allocrandom       -0.2675  0.3504  -0.7633  0.4453  -0.9543   0.4193     
+allocsystematic    0.0585  0.3795   0.1540  0.8776  -0.6854   0.8023     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[np.mean(np.asarray(bcg[&quot;ablat&quot;], dtype=float)), 1 / 3, 1 / 3], transf=np.exp, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.5020 0.3793 0.6644 0.2264 1.1130 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.column_stack([[10, 30, 50], np.full(3, 1 / 3), np.full(3, 1 / 3)]), transf=np.exp, digits=3))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.9520 0.5926 1.5293 0.3936 2.3026 
+2 0.5517 0.4175 0.7289 0.2490 1.2225 
+3 0.3197 0.2066 0.4948 0.1348 0.7584 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 157; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0282 (SE = 0.0049)
+tau (square root of estimated tau^2 value):             0.1681
+I^2 (residual heterogeneity / unaccounted variability): 79.62%
+H^2 (unaccounted variability / sampling variability):   4.91
+R^2 (amount of heterogeneity accounted for):            1.92%
+
+Test for Residual Heterogeneity:
+QE(df = 154) = 738.4411, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+F(df1 = 2, df2 = 154) = 2.6775, p-val = 0.0719
+
+Model Results:
+
+               estimate      se     tval   df    pval    ci.lb    ci.ub      
+intrcpt          0.2474  0.0196  12.6425  154  &lt;.0001   0.2088   0.2861  *** 
+factor(type)p   -0.1228  0.0608  -2.0210  154  0.0450  -0.2429  -0.0028    * 
+factor(type)s    0.0573  0.0625   0.9176  154  0.3603  -0.0661   0.1807      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">sav = emmprep(res, verbose=True)</code></p><pre class="out">Extracted formula:  ~ factor(type) 
+Degrees of freedom: 154 
+Value of tau^2:     0.0282 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[1 / 3, 1 / 3], transf=transf_ztor, digits=3))</code></p><pre class="out">   pred  ci.lb  ci.ub   pi.lb  pi.ub 
+ 0.2218 0.1681 0.2743 -0.1106 0.5097 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.array([[0, 0], [1, 0], [0, 1]]), transf=transf_ztor, digits=3))</code></p><pre class="out">    pred  ci.lb  ci.ub   pi.lb  pi.ub 
+1 0.2425 0.2058 0.2785 -0.0866 0.5239 
+2 0.1240 0.0109 0.2339 -0.2225 0.4426 
+3 0.2957 0.1854 0.3986 -0.0473 0.5762 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 157; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.0282  0.1681    157     no   study 
+
+Test for Residual Heterogeneity:
+QE(df = 154) = 738.4411, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+F(df1 = 2, df2 = 154) = 2.9228, p-val = 0.0568
+
+Model Results:
+
+               estimate      se     tval   df    pval    ci.lb    ci.ub      
+intrcpt          0.2474  0.0187  13.2089  154  &lt;.0001   0.2104   0.2844  *** 
+factor(type)p   -0.1228  0.0582  -2.1115  154  0.0363  -0.2377  -0.0079    * 
+factor(type)s    0.0573  0.0598   0.9587  154  0.3392  -0.0608   0.1754      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">sav = emmprep(res, verbose=True, df=154, sigma=0.1681)</code></p><pre class="out">Extracted formula:  ~ factor(type) 
+Degrees of freedom: 154 
+Value of tau^2:     0.0283 </pre></details>
 ```
 
 ```{raw} html
@@ -295,7 +356,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: the total number of R cases is not stated (27 passes are recorded); the record lists gaps (see the gap line). Counts not reconciled: 27 cases within 1e-4 and 8 not implemented are recorded, but the total number of cases is not stated. These numbers are not a match count.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;emmprep&quot;, the total number of R cases is not stated (27 passes are recorded) and the record lists gaps (see the gap line); for the group &quot;emmprep (R: emmprep)&quot;, matched: 53 of 168 recorded R cases and the record lists gaps (see the gap line). Counts not reconciled: 27 cases within 1e-4 and 8 not implemented are recorded, but the total number of cases is not stated. These numbers are not a match count.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>emmprep</dd>
 <dt>R reference cases</dt><dd>27 listed (the report does not say whether the 8 not implemented are among them, so the total number of cases is not stated)</dd>
@@ -305,6 +366,14 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 </dl>
 <p class="notice"><strong>Counts not reconciled: 27 cases within 1e-4 and 8 not implemented are recorded, but the total number of cases is not stated. These numbers are not a match count.</strong></p>
 <p class="note">The report gives 27 cases within 1e-4 and 8 not implemented.</p>
+<dl class="ev">
+<dt>Group</dt><dd>emmprep (R: emmprep)</dd>
+<dt>R reference cases</dt><dd>168</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>53 of the 168 compared R cases matched, 115 did not; 6 of the 168 are R errors, which Python also raised with the same text in 4; largest relative gap among passing value cases 1.4e-07; first comparison 53 of 168 (first comparison on 6 December 2026 (545 of 730); two post-fix reruns the same day of the Python side only (592, then 600 of 730) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>115 case(s) did not match. 37 case(s) (emm/emmeans/e_gx/g/dfInf, emm/emmeans/e_gx/g/sigma03, emm/emmeans/e_gx/g/tranlog and 34 more of the same kind): implementation bug: the df column is NaN where emmeans gives Inf (z-test fits); every other column is within kind B (pass_without_df true); 36 case(s) (emm/pairs/e_g, emm/pairs/e_gx, emm/pairs/e_knha and 33 more of the same kind): implementation gap: not implemented: EmmGrid has only emmeans(); no pairs, contrast, joint_tests, test, regrid; 30 case(s) (emm/grid/e_g, emm/grid/e_x, emm/grid/e_gx and 27 more of the same kind): implementation gap: EmmGrid has no levels and no linfct (the reference grid itself is not exposed); R&#x27;s emmGrid has @levels, @linfct, @grid; 5 case(s) (emm/emmeans/e_gx/g/at012, emm/emmeans/e_gx/g/covmedian, emm/emmeans/e_gx/g/covrange, emm/emmeans/e_gx/g-x1/at012, emm/emmeans/e_gix/g/at012): implementation gap: emmprep(at=, cov.reduce=) are accepted and silently ignored: the grid stays at the covariate mean; 2 case(s) (emm/slots/e_mh, emm/slots/e_peto): R fault: R&#x27;s emmprep() does not refuse rma.mh/rma.peto fits and returns a grid with bhat NA and a 0 x 0 V (coef(x, type=&#x27;beta&#x27;) is not defined for these classes); <code>metafor</code> for Python returns a working grid with the pooled estimate; 2 case(s) (emm/emmeans/e_gh/g*h, emm/emmeans/e_gh/g|h): implementation bug: two-factor grids come out in the wrong row order (R varies the first factor fastest: a u, b u, c u, a v, ...; <code>metafor</code> for Python a u, a v, b u, ...); the df column is also NaN; 2 case(s) (emm/joint_tests/e_xx, emm/emtrends/e_gix): implementation gap: R itself stops here (its own message); <code>metafor</code> for Python stops because the method does not exist, with another text, so the error-text rule fails; 1 case(s) (emm/emmeans/e_fac/hn): implementation bug: emmeans on a fit with factor(hn) in the formula stops with a matmul shape error (ValueError)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">getmfopt and setmfopt sequences, the digits, space and style options and their effect on printed output, emmprep and the emmeans functions, and the text of reporter. Nothing is rendered: html, pdf and Word output of reporter are not compared. Post-fix rerun, not blind: the first comparison matched 545 of 730 cases; after fixes to the package the Python side alone was run again twice against the same stored R results and tolerances, first 592 of 730 and then, after a second round of fixes, 600 of 730 (130 did not). The failing cases of the earlier runs were known before each rerun. Since the first rerun 8 cases changed from not matched to matched (printed output of a fit made under one digits setting and printed under another, for rma_uni, rma_mh and the multi-model case, and the printed escalc table, which now uses the digits stored when it was made) and none changed from matched to not matched. Against the first comparison 56 cases changed to matched and 1 to not matched: setmfopt(space = an empty list), which R refuses and the package now accepts. That case is a limit of the comparison script, not a decision of the package: the script writes an R list and an R logical vector the same way, so the package cannot tell them apart; two other setmfopt cases (digits given as a list and as NA) fail for the same reason. Of the 130 that still differ, 49 are differences of the package (one of them the case just described), 73 are features the package lacks (the grid of emmprep cannot be inspected; pairs, contrast, joint_tests, test and regrid do not exist; at and cov.reduce are ignored), 6 are faults of R, and 2 are faults of the comparison script (the same kind: an R list and a named vector both written as a dict); they are counted as unmatched. Printed output still differs in 6 cases: a multi-model fit made under digits 2 and printed with the option unset (R applies the option when printing, the package keeps the fit-time value); the printed anova, predict and confint results made with the option unset and printed under digits 2 (R stores the digits in the object, the package prints with 2); and two escalc tables printed with space = FALSE, which the package ignores. The fixes were made while the comparison was being prepared, so it is not blind to them. Independently verified (first comparison, first rerun and second rerun), with caveats: the verifier&#x27;s own recount agrees with every count (545, 592 and 600 of 730; 8 cases changed to matched since the first rerun and none the other way; 56 changed to matched and 1 to not matched since the first comparison) and found no loosening of a tolerance, no change of the stored R results and no change of the comparison script. Caveats: the state of the package during the second rerun is known only from the times its source files were last changed (six files were changed before the run began, one of them one second before), not from a saved copy, so it is inferred and not recorded; the package&#x27;s own unit tests were not run; the record&#x27;s class of the one regression (space = an empty list) is &#x27;difference of the package&#x27;, which this page reads as a limit of the comparison script; the record&#x27;s reference to the file that describes the state of the package points to a file that does not exist. From the first comparison: do not call setmfopt, emmprep or the option-aware printers verified; the clean counts of getmfopt, get_digits, space_on, default_digits and fmtx are for stored and returned values only; of the 5 unmatched setmfopt cases of the first comparison 2 or 3 were real divergences and 2 or 3 had no faithful Python twin; emmprep matches only the slots, the verbose text, 4 error texts and 7 summaries with finite df; reporter and reporter_rmd cover the text of the .rmd only, and 52 of the 219 matches are both sides stopping; the option-effect grid is smaller than 20 objects by 14 settings (the settings for style, theme, check and silent have 1 case each, on one object, and show only &#x27;text unchanged&#x27;); the 2 reporter &#x27;package bugs&#x27; about the saved model file compare a stubbed R render with a non-rendering package call, which is more a design asymmetry than a defect. Post-fix rerun, not blind: the first comparison matched 53 of 168; the previous rerun matched 53 of 168; the post-fix rerun matched 53 of 168. The counts of changes that follow are against the last earlier run named. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#emm">this group on the Verification page</a>.</p>
 ```
 

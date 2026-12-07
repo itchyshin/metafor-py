@@ -5,7 +5,7 @@
 # `render_vif`
 
 ```{raw} html
-<p class="rd-title sig-summary">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_vif(x, digits=None, num=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L379-L459">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_vif(x, digits=None, num=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L397-L478">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -167,13 +167,7 @@ print(vif(res, btt=[2, [3, 4], 5], sim=True, seed=1234))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (132 lines, click to show)</summary><pre class="out">
 length     wic  feedback    info    pers    imag    meta 
 1.5371  1.3860    1.6490  1.8340  5.6780  1.1554  4.5333 
 
@@ -197,7 +191,7 @@ scale(length)  scale(wic)  scale(feedback)  scale(info)  scale(pers)  scale(imag
 
 
                 estimate     se    zval   pval   ci.lb  ci.ub    vif    sif 
-intrcpt           0.1825 0.0406  4.4898 <.0001  0.1028 0.2621     NA     NA 
+intrcpt           0.1825 0.0406  4.4898 &lt;.0001  0.1028 0.2621     NA     NA 
 scale(length)     0.0458 0.0496  0.9240 0.3555 -0.0514 0.1431 1.3877 1.1780 
 scale(wic)       -0.0210 0.0487 -0.4308 0.6666 -0.1164 0.0744 1.2043 1.0974 
 scale(feedback)   0.0329 0.0524  0.6265 0.5310 -0.0699 0.1357 1.5060 1.2272 
@@ -216,7 +210,7 @@ H^2 (unaccounted variability / sampling variability):   5.03
 R^2 (amount of heterogeneity accounted for):            0.82%
 
 Test for Residual Heterogeneity:
-QE(df = 141) = 699.1018, p-val < .0001
+QE(df = 141) = 699.1018, p-val &lt; .0001
 
 Test of Moderators (coefficients 2:4):
 QM(df = 3) = 4.8181, p-val = 0.1856
@@ -224,13 +218,87 @@ QM(df = 3) = 4.8181, p-val = 0.1856
 Model Results:
 
                  estimate      se     zval    pval    ci.lb   ci.ub      
-intrcpt            0.2652  0.0228  11.6339  <.0001   0.2206  0.3099  *** 
+intrcpt            0.2652  0.0228  11.6339  &lt;.0001   0.2206  0.3099  *** 
 factor(type)p     -0.0688  0.0916  -0.7506  0.4529  -0.2483  0.1108      
 factor(type)s      0.0402  0.0622   0.6455  0.5186  -0.0818  0.1622      
 factor(struct)u   -0.0653  0.0424  -1.5394  0.1237  -0.1485  0.0179      
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0703         1.0431           1.1107 
+
+
+                    vif  prop 
+factor(type)p    1.0703  0.99 
+factor(type)s    1.0431  0.97 
+factor(struct)u  1.1107  1.00 
+
+
+Location-Scale Model (k = 145; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 141) = 699.1018, p-val &lt; .0001
+
+Test of Location Coefficients (coefficients 2:4):
+QM(df = 3) = 8.7224, p-val = 0.0332
+
+Model Results (Location):
+
+                 estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt            0.2646  0.0260  10.1919  &lt;.0001   0.2137  0.3154  *** 
+factor(type)p     -0.0707  0.0543  -1.3029  0.1926  -0.1770  0.0356      
+factor(type)s      0.0287  0.0499   0.5756  0.5649  -0.0691  0.1266      
+factor(struct)u   -0.0656  0.0357  -1.8385  0.0660  -0.1356  0.0043    . 
+
+Test of Scale Coefficients (coefficients 2:4):
+QM(df = 3) = 10.0588, p-val = 0.0181
+
+Model Results (Scale):
+
+                 estimate      se      zval    pval     ci.lb    ci.ub      
+intrcpt           -3.1082  0.2150  -14.4600  &lt;.0001   -3.5295  -2.6869  *** 
+factor(type)p     -3.1571  9.5670   -0.3300  0.7414  -21.9081  15.5940      
+factor(type)s     -1.6582  1.0660   -1.5556  0.1198   -3.7474   0.4311      
+factor(struct)u   -1.4484  0.5121   -2.8285  0.0047   -2.4520  -0.4447   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Location Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0585         1.1737           1.2137 
+
+Scale Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0069         1.0073           1.0142 
+
+
+                estimate      se    zval   pval    ci.lb   ci.ub    vif    sif 
+intrcpt         -14.4984 38.3943 -0.3776 0.7057 -89.7498 60.7531     NA     NA 
+ablat            -0.0236  0.0132 -1.7816 0.0748  -0.0495  0.0024 1.7697 1.3303 
+allocrandom      -0.3421  0.4180 -0.8183 0.4132  -1.1613  0.4772 2.0858 1.4442 
+allocsystematic   0.0101  0.4467  0.0226 0.9820  -0.8654  0.8856 2.0193 1.4210 
+year              0.0075  0.0194  0.3849 0.7003  -0.0306  0.0456 1.9148 1.3838 
+
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+  coefs m    vif    sif prop 
+1     2 1 1.7697 1.3303 0.83 
+2   3:4 2 1.2339 1.0540 0.23 
+3     5 1 1.9148 1.3838 0.87</pre></details>
 ```
 
 ```{raw} html
@@ -240,7 +308,24 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 60 of 61).</strong> This name&#x27;s group (9 exported names) passed a translation test: 61 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 60 passed, 1 skipped. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;render_vif (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 125 of 129 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print.vif.rma (printed text)&quot;, matched: 5 of 5 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>render_vif (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>129</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>125 of the 129 compared R cases matched, 4 did not; 0 of the 129 are R errors, which Python also raised with the same text in 0; first comparison 125 of 129 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>4 case(s) did not match. 4 case(s) (ls_b/vif/table=True/print, ls_c/vif/table=True/print, ls_ML/vif/table=True/print, lsNA_c/vif/table=True/print): R fault: print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, &lt;.1); <code>metafor</code> for Python prints 4 digits as R does for rma.uni</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 125 of 129; the post-fix rerun matched 125 of 129. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 68 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>print.vif.rma (printed text)</dd>
+<dt>R reference cases</dt><dd>5</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 5 R cases matched, 0 did not; 1 of the 5 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#biasall_render_vif">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

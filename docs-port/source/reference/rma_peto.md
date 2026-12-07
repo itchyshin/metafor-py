@@ -5,7 +5,7 @@
 # `rma_peto`
 
 ```{raw} html
-<p class="rd-title sig-summary">Meta-Analysis via Peto&#x27;s Method</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_peto(</span><span class="sig-l">    ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None,</span><span class="sig-l">    slab=None, subset=None, add=0.5, to=&quot;only0&quot;, drop00=True, level=95,</span><span class="sig-l">    verbose=False, digits=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_mh_peto.py#L491-L550">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Meta-Analysis via Peto&#x27;s Method</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_peto(</span><span class="sig-l">    ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None,</span><span class="sig-l">    slab=None, subset=None, add=0.5, to=&quot;only0&quot;, drop00=True, level=95,</span><span class="sig-l">    verbose=False, digits=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_mh_peto.py#L495-L554">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -108,30 +108,23 @@ print(rma_peto(ai="tpos", bi="tneg", ci="cpos", di="cneg", data=dat_bcg))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Equal-Effects Model (k = 13)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (18 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_peto(ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.85%
 H^2 (total variability / sampling variability): 13.98
 
 Test for Heterogeneity: 
-Q(df = 12) = 167.7302, p-val < .0001
+Q(df = 12) = 167.7302, p-val &lt; .0001
 
 Model Results (log scale):
 
 estimate      se      zval    pval    ci.lb    ci.ub 
- -0.4744  0.0407  -11.6689  <.0001  -0.5541  -0.3948 
+ -0.4744  0.0407  -11.6689  &lt;.0001  -0.5541  -0.3948 
 
 Model Results (OR scale):
 
 estimate   ci.lb   ci.ub 
-  0.6222  0.5746  0.6738
+  0.6222  0.5746  0.6738 </pre></details>
 ```
 
 ```{raw} html
@@ -141,15 +134,23 @@ estimate   ci.lb   ci.ub
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 723 of 744 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma_mh, rma_peto and their methods</dd>
 <dt>R reference cases</dt><dd>744</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>723 of the 744 R cases matched, 21 did not; 31 of the 744 are R errors, which Python also raised with the same text in 16; largest relative gap among passing value cases 4.8e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>ranef and blup on rma_mh and rma_peto: different error text from R (14 cases). The na.action argument is accepted although R disregards it (4 cases, a implementation extension). rma_mh print and summary with every study double-zero: R prints a CMH of NA, Python a message (2 cases). Data vectors of different length: different error text (1 case).</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>744 of the 744 R cases matched, 0 did not; 31 of the 744 are R errors, which Python also raised with the same text in 31; largest relative gap among passing value cases 4.8e-15 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 241 of the 744 cases are not checked for names. </p>
+<p class="note">Names are compared only where the Python result carries names; 151 of the 744 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_peto (one non-default value for each of the 16 formal arguments of R&#x27;s rma.peto; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>16</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 16 argument rows matched, 0 did not; previous run 16 of 16 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 16 matches, R&#x27;s own result changes with the argument in 13, and in 2 it does not (the row shows only that Python accepts the argument). </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#mhpeto">this group on the Verification page</a>.</p>
 ```
 

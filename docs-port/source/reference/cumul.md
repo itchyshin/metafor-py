@@ -5,7 +5,7 @@
 # `cumul`
 
 ```{raw} html
-<p class="rd-title sig-summary">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cumul(</span><span class="sig-l">    x, order=None, digits=None, transf=None, targs=None, collapse=False,</span><span class="sig-l">    decreasing=False, na_action=None, time=False, code1=None, code2=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L431-L622">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cumul(</span><span class="sig-l">    x, order=None, digits=None, transf=None, targs=None, collapse=False,</span><span class="sig-l">    decreasing=False, na_action=None, time=False, code1=None, code2=None,</span><span class="sig-l">    progbar=False</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L452-L646">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -89,7 +89,7 @@ array([0.12 , 0.255, 0.093, 0.144, 0.215, 0.166, 0.176])
 &gt;&gt;&gt; year = [2001, 1999, 2000, 2003, 2002, 2005, 2004]
 &gt;&gt;&gt; cm = mf.cumul(res, order=year)
 &gt;&gt;&gt; cm.slab.tolist()
-[&#x27;2&#x27;, &#x27;3&#x27;, &#x27;1&#x27;, &#x27;5&#x27;, &#x27;4&#x27;, &#x27;7&#x27;, &#x27;6&#x27;]
+[2, 3, 1, 5, 4, 7, 6]
 &gt;&gt;&gt; np.round(cm.estimate, 3)
 array([0.45 , 0.102, 0.093, 0.196, 0.215, 0.219, 0.176])</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>A ListRma object (R class c(&quot;list.rma&quot;,&quot;cumul.rma&quot;)); attributes use R&#x27;s names with &#x27;.&#x27; replaced by &#x27;_&#x27; (ci_lb), and obj[&quot;ci.lb&quot;] also works. When the model was fitted with test=&quot;t&quot;, &quot;knha&quot;, &quot;hksj&quot; or &quot;adhoc&quot;, zval is called tval. The object prints like R&#x27;s print.list.rma; as_data_frame gives a data frame; forest() draws a cumulative forest plot and plot_cumul offers a different visualization.</p><h4 class="py-notes-h">Examples</h4><p>R&#x27;s subset=-2 is written as a boolean mask (np.arange(13) != 1) because integer subsets are 0-based in Python.</p></div>
 ```
@@ -107,29 +107,33 @@ array([0.45 , 0.102, 0.093, 0.196, 0.215, 0.219, 0.176])</pre></details><h4 clas
 
 cumul(
     x, order=None, digits=None, transf=None, targs=None, collapse=False,
-    decreasing=False, na_action=None, time=False, code1=None, code2=None
+    decreasing=False, na_action=None, time=False, code1=None, code2=None,
+    progbar=False
 )
 # S3 method for class 'rma.uni'
 cumul(
     x, order=None, digits=None, transf=None, targs=None, collapse=False,
-    decreasing=False, na_action=None, time=False, code1=None, code2=None
+    decreasing=False, na_action=None, time=False, code1=None, code2=None,
+    progbar=False
 )
 # S3 method for class 'rma.mh'
 cumul(
     x, order=None, digits=None, transf=None, targs=None, collapse=False,
-    decreasing=False, na_action=None, time=False, code1=None, code2=None
+    decreasing=False, na_action=None, time=False, code1=None, code2=None,
+    progbar=False
 )
 # S3 method for class 'rma.peto'
 cumul(
     x, order=None, digits=None, transf=None, targs=None, collapse=False,
-    decreasing=False, na_action=None, time=False, code1=None, code2=None
+    decreasing=False, na_action=None, time=False, code1=None, code2=None,
+    progbar=False
 )
 ```
 
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>An object of class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;.<br><span class="small">Python: An RmaUni (no moderators), RmaMh or RmaPeto object.</span></td></tr><tr data-args="order" data-r="order"><td><code>order</code></td><td><code>order</code></td><td><code>None</code></td><td>Optional argument to specify a variable based on which the estimates will be ordered for the cumulative meta-analysis.<br><span class="small">Python: A list or array of the same length as the original data (for example dat[&quot;year&quot;]).</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>Optional argument to specify a function to transform the model coefficients and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.<br><span class="small">Python: A callable, for example np.exp.</span></td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function specified under transf.</td></tr><tr data-args="collapse" data-r="collapse"><td><code>collapse</code></td><td><code>collapse</code></td><td><code>False</code></td><td>Logical to specify whether estimates with the same value of the order variable should be added simultaneously (the default is False).</td></tr><tr data-args="" data-r="progbar"><td><em>not available</em></td><td><code>progbar</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Logical to specify whether a progress bar should be shown (the default is False).<br><span class="small">Python: Not available in Python yet; no progress bar is shown.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: Not available in Python yet; the extra arguments are listed below as named keywords.</span></td></tr><tr data-args="decreasing" data-r="..."><td><code>decreasing</code></td><td><code>...</code></td><td><code>False</code></td><td><strong>In R passed through <code>...</code> (as <code>decreasing</code>).</strong> Sort the order variable in decreasing instead of increasing order (passed through ... in R).</td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr><tr data-args="time" data-r=""><td><code>time</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code1" data-r=""><td><code>code1</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code2" data-r=""><td><code>code2</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="x"><td><code>x</code></td><td><code>x</code></td><td><code>required</code></td><td>An object of class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;.<br><span class="small">Python: An RmaUni (no moderators), RmaMh or RmaPeto object.</span></td></tr><tr data-args="order" data-r="order"><td><code>order</code></td><td><code>order</code></td><td><code>None</code></td><td>Optional argument to specify a variable based on which the estimates will be ordered for the cumulative meta-analysis.<br><span class="small">Python: A list or array of the same length as the original data (for example dat[&quot;year&quot;]).</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>Optional argument to specify a function to transform the model coefficients and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.<br><span class="small">Python: A callable, for example np.exp.</span></td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>Optional arguments needed by the function specified under transf.</td></tr><tr data-args="collapse" data-r="collapse"><td><code>collapse</code></td><td><code>collapse</code></td><td><code>False</code></td><td>Logical to specify whether estimates with the same value of the order variable should be added simultaneously (the default is False).</td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> Logical to specify whether a progress bar should be shown (the default is False).<br><span class="small">Python: Not available in Python yet; no progress bar is shown.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Other arguments.<br><span class="small">Python: Not available in Python yet; the extra arguments are listed below as named keywords.</span></td></tr><tr data-args="decreasing" data-r="..."><td><code>decreasing</code></td><td><code>...</code></td><td><code>False</code></td><td><strong>In R passed through <code>...</code> (as <code>decreasing</code>).</strong> Sort the order variable in decreasing instead of increasing order (passed through ... in R).</td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr><tr data-args="time" data-r=""><td><code>time</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code1" data-r=""><td><code>code1</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code2" data-r=""><td><code>code2</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
 ```
 
 ## Details
@@ -231,71 +235,228 @@ print(cumul(res, transf=np.exp, order=year))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-                            k estimate    se   zval  pval  ci.lb  ci.ub       Q 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (250 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year))</code></p><pre class="out">                            k estimate    se   zval  pval  ci.lb  ci.ub       Q 
 Aronson, 1948               1   -0.889 0.571 -1.559 0.119 -2.008  0.229   0.000 
-Ferguson & Simes, 1949      2   -1.325 0.349 -3.797 0.000 -2.009 -0.641   0.931 
-Stein & Aronson, 1953       3   -0.972 0.245 -3.960 0.000 -1.453 -0.491   3.188 
+Ferguson &amp; Simes, 1949      2   -1.325 0.349 -3.797 0.000 -2.009 -0.641   0.931 
+Stein &amp; Aronson, 1953       3   -0.972 0.245 -3.960 0.000 -1.453 -0.491   3.188 
 Rosenthal et al, 1960       4   -1.001 0.222 -4.504 0.000 -1.437 -0.565   3.861 
 Rosenthal et al, 1961       5   -1.101 0.200 -5.516 0.000 -1.493 -0.710   7.642 
-Coetzee & Berjak, 1968      6   -0.973 0.188 -5.188 0.000 -1.341 -0.606  10.185 
-Comstock & Webster, 1969    7   -0.901 0.191 -4.725 0.000 -1.275 -0.527  13.212 
+Coetzee &amp; Berjak, 1968      6   -0.973 0.188 -5.188 0.000 -1.341 -0.606  10.185 
+Comstock &amp; Webster, 1969    7   -0.901 0.191 -4.725 0.000 -1.275 -0.527  13.212 
 Frimodt-Moller et al, 1973  8   -0.789 0.197 -4.004 0.000 -1.175 -0.403  19.575 
 Vandiviere et al, 1973      9   -0.866 0.196 -4.411 0.000 -1.250 -0.481  22.821 
 Comstock et al, 1974       10   -0.785 0.180 -4.359 0.000 -1.138 -0.432  34.120 
 Comstock et al, 1976       11   -0.708 0.178 -3.970 0.000 -1.058 -0.359  39.612 
-Hart & Sutherland, 1977    12   -0.795 0.180 -4.418 0.000 -1.147 -0.442  67.986 
+Hart &amp; Sutherland, 1977    12   -0.795 0.180 -4.418 0.000 -1.147 -0.442  67.986 
 TPT Madras, 1980           13   -0.715 0.180 -3.974 0.000 -1.067 -0.362 152.233 
                               Qp  tau2     I2     H2 
 Aronson, 1948              1.000 0.000  0.000  1.000 
-Ferguson & Simes, 1949     0.334 0.000  0.000  1.000 
-Stein & Aronson, 1953      0.203 0.087 40.709  1.687 
+Ferguson &amp; Simes, 1949     0.334 0.000  0.000  1.000 
+Stein &amp; Aronson, 1953      0.203 0.087 40.709  1.687 
 Rosenthal et al, 1960      0.277 0.076 33.975  1.515 
 Rosenthal et al, 1961      0.106 0.086 48.412  1.938 
-Coetzee & Berjak, 1968     0.070 0.105 60.001  2.500 
-Comstock & Webster, 1969   0.040 0.120 59.998  2.500 
+Coetzee &amp; Berjak, 1968     0.070 0.105 60.001  2.500 
+Comstock &amp; Webster, 1969   0.040 0.120 59.998  2.500 
 Frimodt-Moller et al, 1973 0.007 0.178 72.390  3.622 
 Vandiviere et al, 1973     0.004 0.202 73.506  3.775 
 Comstock et al, 1974       0.000 0.201 81.403  5.377 
 Comstock et al, 1976       0.000 0.228 83.011  5.886 
-Hart & Sutherland, 1977    0.000 0.273 87.031  7.711 
-TPT Madras, 1980           0.000 0.313 92.221 12.856 
-
-
-                            k estimate   zval  pval ci.lb ci.ub       Q    Qp 
+Hart &amp; Sutherland, 1977    0.000 0.273 87.031  7.711 
+TPT Madras, 1980           0.000 0.313 92.221 12.856 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year, transf=np.exp))</code></p><pre class="out">                            k estimate   zval  pval ci.lb ci.ub       Q    Qp 
 Aronson, 1948               1    0.411 -1.559 0.119 0.134 1.257   0.000 1.000 
-Ferguson & Simes, 1949      2    0.266 -3.797 0.000 0.134 0.527   0.931 0.334 
-Stein & Aronson, 1953       3    0.378 -3.960 0.000 0.234 0.612   3.188 0.203 
+Ferguson &amp; Simes, 1949      2    0.266 -3.797 0.000 0.134 0.527   0.931 0.334 
+Stein &amp; Aronson, 1953       3    0.378 -3.960 0.000 0.234 0.612   3.188 0.203 
 Rosenthal et al, 1960       4    0.367 -4.504 0.000 0.238 0.568   3.861 0.277 
 Rosenthal et al, 1961       5    0.332 -5.516 0.000 0.225 0.492   7.642 0.106 
-Coetzee & Berjak, 1968      6    0.378 -5.188 0.000 0.262 0.546  10.185 0.070 
-Comstock & Webster, 1969    7    0.406 -4.725 0.000 0.279 0.590  13.212 0.040 
+Coetzee &amp; Berjak, 1968      6    0.378 -5.188 0.000 0.262 0.546  10.185 0.070 
+Comstock &amp; Webster, 1969    7    0.406 -4.725 0.000 0.279 0.590  13.212 0.040 
 Frimodt-Moller et al, 1973  8    0.454 -4.004 0.000 0.309 0.669  19.575 0.007 
 Vandiviere et al, 1973      9    0.421 -4.411 0.000 0.286 0.618  22.821 0.004 
 Comstock et al, 1974       10    0.456 -4.359 0.000 0.320 0.649  34.120 0.000 
 Comstock et al, 1976       11    0.493 -3.970 0.000 0.347 0.699  39.612 0.000 
-Hart & Sutherland, 1977    12    0.452 -4.418 0.000 0.317 0.643  67.986 0.000 
+Hart &amp; Sutherland, 1977    12    0.452 -4.418 0.000 0.317 0.643  67.986 0.000 
 TPT Madras, 1980           13    0.489 -3.974 0.000 0.344 0.696 152.233 0.000 
                             tau2     I2     H2 
 Aronson, 1948              0.000  0.000  1.000 
-Ferguson & Simes, 1949     0.000  0.000  1.000 
-Stein & Aronson, 1953      0.087 40.709  1.687 
+Ferguson &amp; Simes, 1949     0.000  0.000  1.000 
+Stein &amp; Aronson, 1953      0.087 40.709  1.687 
 Rosenthal et al, 1960      0.076 33.975  1.515 
 Rosenthal et al, 1961      0.086 48.412  1.938 
-Coetzee & Berjak, 1968     0.105 60.001  2.500 
-Comstock & Webster, 1969   0.120 59.998  2.500 
+Coetzee &amp; Berjak, 1968     0.105 60.001  2.500 
+Comstock &amp; Webster, 1969   0.120 59.998  2.500 
 Frimodt-Moller et al, 1973 0.178 72.390  3.622 
 Vandiviere et al, 1973     0.202 73.506  3.775 
 Comstock et al, 1974       0.201 81.403  5.377 
 Comstock et al, 1976       0.228 83.011  5.886 
-Hart & Sutherland, 1977    0.273 87.031  7.711 
-TPT Madras, 1980           0.313 92.221 12.856 
+Hart &amp; Sutherland, 1977    0.273 87.031  7.711 
+TPT Madras, 1980           0.313 92.221 12.856 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year, transf=np.exp, collapse=True))</code></p><pre class="out">      k estimate   zval  pval ci.lb ci.ub       Q    Qp  tau2     I2     H2 
+1948  1    0.411 -1.559 0.119 0.134 1.257   0.000 1.000 0.000  0.000  1.000 
+1949  2    0.266 -3.797 0.000 0.134 0.527   0.931 0.334 0.000  0.000  1.000 
+1953  3    0.378 -3.960 0.000 0.234 0.612   3.188 0.203 0.087 40.709  1.687 
+1960  4    0.367 -4.504 0.000 0.238 0.568   3.861 0.277 0.076 33.975  1.515 
+1961  5    0.332 -5.516 0.000 0.225 0.492   7.642 0.106 0.086 48.412  1.938 
+1968  6    0.378 -5.188 0.000 0.262 0.546  10.185 0.070 0.105 60.001  2.500 
+1969  7    0.406 -4.725 0.000 0.279 0.590  13.212 0.040 0.120 59.998  2.500 
+1973  9    0.421 -4.411 0.000 0.286 0.618  22.821 0.004 0.202 73.506  3.775 
+1974 10    0.456 -4.359 0.000 0.320 0.649  34.120 0.000 0.201 81.403  5.377 
+1976 11    0.493 -3.970 0.000 0.347 0.699  39.612 0.000 0.228 83.011  5.886 
+1977 12    0.452 -4.418 0.000 0.317 0.643  67.986 0.000 0.273 87.031  7.711 
+1980 13    0.489 -3.974 0.000 0.344 0.696 152.233 0.000 0.313 92.221 12.856 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year))</code></p><pre class="out">                            k estimate    se    zval  pval  ci.lb  ci.ub 
+Aronson, 1948               1   -0.889 0.571  -1.559 0.119 -2.008  0.229 
+Ferguson &amp; Simes, 1949      2   -1.352 0.346  -3.912 0.000 -2.029 -0.675 
+Stein &amp; Aronson, 1953       3   -0.827 0.081 -10.237 0.000 -0.986 -0.669 
+Rosenthal et al, 1960       4   -0.838 0.080 -10.449 0.000 -0.995 -0.681 
+Rosenthal et al, 1961       5   -0.894 0.077 -11.625 0.000 -1.045 -0.743 
+Coetzee &amp; Berjak, 1968      6   -0.851 0.073 -11.648 0.000 -0.994 -0.708 
+Comstock &amp; Webster, 1969    7   -0.836 0.073 -11.528 0.000 -0.978 -0.694 
+Frimodt-Moller et al, 1973  8   -0.774 0.069 -11.262 0.000 -0.909 -0.640 
+Vandiviere et al, 1973      9   -0.790 0.068 -11.619 0.000 -0.923 -0.656 
+Comstock et al, 1974       10   -0.666 0.058 -11.537 0.000 -0.779 -0.553 
+Comstock et al, 1976       11   -0.635 0.056 -11.281 0.000 -0.745 -0.525 
+Hart &amp; Sutherland, 1977    12   -0.776 0.052 -14.927 0.000 -0.878 -0.674 
+TPT Madras, 1980           13   -0.454 0.039 -11.534 0.000 -0.531 -0.377 
+                                 Q    Qp     I2     H2 
+Aronson, 1948                0.000 1.000  0.000  1.000 
+Ferguson &amp; Simes, 1949       0.937 0.333  0.000  0.937 
+Stein &amp; Aronson, 1953        3.211 0.201 37.713  1.605 
+Rosenthal et al, 1960        3.895 0.273 22.969  1.298 
+Rosenthal et al, 1961        7.759 0.101 48.446  1.940 
+Coetzee &amp; Berjak, 1968      10.266 0.068 51.296  2.053 
+Comstock &amp; Webster, 1969    13.277 0.039 54.808  2.213 
+Frimodt-Moller et al, 1973  19.613 0.006 64.309  2.802 
+Vandiviere et al, 1973      22.844 0.004 64.980  2.856 
+Comstock et al, 1974        34.138 0.000 73.636  3.793 
+Comstock et al, 1976        39.623 0.000 74.762  3.962 
+Hart &amp; Sutherland, 1977     68.376 0.000 83.913  6.216 
+TPT Madras, 1980           152.568 0.000 92.135 12.714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year, transf=np.exp))</code></p><pre class="out">                            k estimate    zval  pval ci.lb ci.ub       Q    Qp 
+Aronson, 1948               1    0.411  -1.559 0.119 0.134 1.257   0.000 1.000 
+Ferguson &amp; Simes, 1949      2    0.259  -3.912 0.000 0.131 0.509   0.937 0.333 
+Stein &amp; Aronson, 1953       3    0.437 -10.237 0.000 0.373 0.512   3.211 0.201 
+Rosenthal et al, 1960       4    0.433 -10.449 0.000 0.370 0.506   3.895 0.273 
+Rosenthal et al, 1961       5    0.409 -11.625 0.000 0.352 0.476   7.759 0.101 
+Coetzee &amp; Berjak, 1968      6    0.427 -11.648 0.000 0.370 0.493  10.266 0.068 
+Comstock &amp; Webster, 1969    7    0.434 -11.528 0.000 0.376 0.500  13.277 0.039 
+Frimodt-Moller et al, 1973  8    0.461 -11.262 0.000 0.403 0.527  19.613 0.006 
+Vandiviere et al, 1973      9    0.454 -11.619 0.000 0.397 0.519  22.844 0.004 
+Comstock et al, 1974       10    0.514 -11.537 0.000 0.459 0.575  34.138 0.000 
+Comstock et al, 1976       11    0.530 -11.281 0.000 0.475 0.592  39.623 0.000 
+Hart &amp; Sutherland, 1977    12    0.460 -14.927 0.000 0.416 0.510  68.376 0.000 
+TPT Madras, 1980           13    0.635 -11.534 0.000 0.588 0.686 152.568 0.000 
+                               I2     H2 
+Aronson, 1948               0.000  1.000 
+Ferguson &amp; Simes, 1949      0.000  0.937 
+Stein &amp; Aronson, 1953      37.713  1.605 
+Rosenthal et al, 1960      22.969  1.298 
+Rosenthal et al, 1961      48.446  1.940 
+Coetzee &amp; Berjak, 1968     51.296  2.053 
+Comstock &amp; Webster, 1969   54.808  2.213 
+Frimodt-Moller et al, 1973 64.309  2.802 
+Vandiviere et al, 1973     64.980  2.856 
+Comstock et al, 1974       73.636  3.793 
+Comstock et al, 1976       74.762  3.962 
+Hart &amp; Sutherland, 1977    83.913  6.216 
+TPT Madras, 1980           92.135 12.714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year, transf=np.exp, collapse=True))</code></p><pre class="out">      k estimate    zval  pval ci.lb ci.ub       Q    Qp     I2     H2 
+1948  1    0.411  -1.559 0.119 0.134 1.257   0.000 1.000  0.000  1.000 
+1949  2    0.259  -3.912 0.000 0.131 0.509   0.937 0.333  0.000  0.937 
+1953  3    0.437 -10.237 0.000 0.373 0.512   3.211 0.201 37.713  1.605 
+1960  4    0.433 -10.449 0.000 0.370 0.506   3.895 0.273 22.969  1.298 
+1961  5    0.409 -11.625 0.000 0.352 0.476   7.759 0.101 48.446  1.940 
+1968  6    0.427 -11.648 0.000 0.370 0.493  10.266 0.068 51.296  2.053 
+1969  7    0.434 -11.528 0.000 0.376 0.500  13.277 0.039 54.808  2.213 
+1973  9    0.454 -11.619 0.000 0.397 0.519  22.844 0.004 64.980  2.856 
+1974 10    0.514 -11.537 0.000 0.459 0.575  34.138 0.000 73.636  3.793 
+1976 11    0.530 -11.281 0.000 0.475 0.592  39.623 0.000 74.762  3.962 
+1977 12    0.460 -14.927 0.000 0.416 0.510  68.376 0.000 83.913  6.216 
+1980 13    0.635 -11.534 0.000 0.588 0.686 152.568 0.000 92.135 12.714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year))</code></p><pre class="out">                            k estimate    se    zval  pval  ci.lb  ci.ub 
+Aronson, 1948               1   -0.860 0.532  -1.618 0.106 -1.903  0.182 
+Ferguson &amp; Simes, 1949      2   -1.240 0.291  -4.259 0.000 -1.811 -0.669 
+Stein &amp; Aronson, 1953       3   -0.957 0.090 -10.669 0.000 -1.133 -0.781 
+Rosenthal et al, 1960       4   -0.964 0.089 -10.895 0.000 -1.138 -0.791 
+Rosenthal et al, 1961       5   -1.000 0.082 -12.156 0.000 -1.162 -0.839 
+Coetzee &amp; Berjak, 1968      6   -0.941 0.078 -12.126 0.000 -1.093 -0.789 
+Comstock &amp; Webster, 1969    7   -0.925 0.077 -11.987 0.000 -1.076 -0.773 
+Frimodt-Moller et al, 1973  8   -0.850 0.073 -11.652 0.000 -0.993 -0.707 
+Vandiviere et al, 1973      9   -0.871 0.072 -12.030 0.000 -1.013 -0.729 
+Comstock et al, 1974       10   -0.727 0.061 -11.827 0.000 -0.847 -0.606 
+Comstock et al, 1976       11   -0.691 0.060 -11.542 0.000 -0.809 -0.574 
+Hart &amp; Sutherland, 1977    12   -0.816 0.053 -15.384 0.000 -0.920 -0.712 
+TPT Madras, 1980           13   -0.474 0.041 -11.669 0.000 -0.554 -0.395 
+                                 Q    Qp     I2     H2 
+Aronson, 1948                0.000 1.000  0.000  1.000 
+Ferguson &amp; Simes, 1949       0.728 0.394  0.000  0.728 
+Stein &amp; Aronson, 1953        1.772 0.412  0.000  0.886 
+Rosenthal et al, 1960        2.015 0.569  0.000  0.672 
+Rosenthal et al, 1961        3.243 0.518  0.000  0.811 
+Coetzee &amp; Berjak, 1968       7.934 0.160 36.981  1.587 
+Comstock &amp; Webster, 1969    11.673 0.070 48.599  1.945 
+Frimodt-Moller et al, 1973  20.536 0.005 65.913  2.934 
+Vandiviere et al, 1973      26.116 0.001 69.367  3.264 
+Comstock et al, 1974        40.319 0.000 77.678  4.480 
+Comstock et al, 1976        46.997 0.000 78.722  4.700 
+Hart &amp; Sutherland, 1977     67.184 0.000 83.627  6.108 
+TPT Madras, 1980           167.730 0.000 92.846 13.978 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year, transf=np.exp))</code></p><pre class="out">                            k estimate    zval  pval ci.lb ci.ub       Q    Qp 
+Aronson, 1948               1    0.423  -1.618 0.106 0.149 1.200   0.000 1.000 
+Ferguson &amp; Simes, 1949      2    0.289  -4.259 0.000 0.164 0.512   0.728 0.394 
+Stein &amp; Aronson, 1953       3    0.384 -10.669 0.000 0.322 0.458   1.772 0.412 
+Rosenthal et al, 1960       4    0.381 -10.895 0.000 0.321 0.454   2.015 0.569 
+Rosenthal et al, 1961       5    0.368 -12.156 0.000 0.313 0.432   3.243 0.518 
+Coetzee &amp; Berjak, 1968      6    0.390 -12.126 0.000 0.335 0.454   7.934 0.160 
+Comstock &amp; Webster, 1969    7    0.397 -11.987 0.000 0.341 0.461  11.673 0.070 
+Frimodt-Moller et al, 1973  8    0.427 -11.652 0.000 0.370 0.493  20.536 0.005 
+Vandiviere et al, 1973      9    0.418 -12.030 0.000 0.363 0.482  26.116 0.001 
+Comstock et al, 1974       10    0.483 -11.827 0.000 0.429 0.545  40.319 0.000 
+Comstock et al, 1976       11    0.501 -11.542 0.000 0.445 0.563  46.997 0.000 
+Hart &amp; Sutherland, 1977    12    0.442 -15.384 0.000 0.398 0.491  67.184 0.000 
+TPT Madras, 1980           13    0.622 -11.669 0.000 0.575 0.674 167.730 0.000 
+                               I2     H2 
+Aronson, 1948               0.000  1.000 
+Ferguson &amp; Simes, 1949      0.000  0.728 
+Stein &amp; Aronson, 1953       0.000  0.886 
+Rosenthal et al, 1960       0.000  0.672 
+Rosenthal et al, 1961       0.000  0.811 
+Coetzee &amp; Berjak, 1968     36.981  1.587 
+Comstock &amp; Webster, 1969   48.599  1.945 
+Frimodt-Moller et al, 1973 65.913  2.934 
+Vandiviere et al, 1973     69.367  3.264 
+Comstock et al, 1974       77.678  4.480 
+Comstock et al, 1976       78.722  4.700 
+Hart &amp; Sutherland, 1977    83.627  6.108 
+TPT Madras, 1980           92.846 13.978 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, order=year, transf=np.exp, collapse=True))</code></p><pre class="out">      k estimate    zval  pval ci.lb ci.ub       Q    Qp     I2     H2 
+1948  1    0.423  -1.618 0.106 0.149 1.200   0.000 1.000  0.000  1.000 
+1949  2    0.289  -4.259 0.000 0.164 0.512   0.728 0.394  0.000  0.728 
+1953  3    0.384 -10.669 0.000 0.322 0.458   1.772 0.412  0.000  0.886 
+1960  4    0.381 -10.895 0.000 0.321 0.454   2.015 0.569  0.000  0.672 
+1961  5    0.368 -12.156 0.000 0.313 0.432   3.243 0.518  0.000  0.811 
+1968  6    0.390 -12.126 0.000 0.335 0.454   7.934 0.160 36.981  1.587 
+1969  7    0.397 -11.987 0.000 0.341 0.461  11.673 0.070 48.599  1.945 
+1973  9    0.418 -12.030 0.000 0.363 0.482  26.116 0.001 69.367  3.264 
+1974 10    0.483 -11.827 0.000 0.429 0.545  40.319 0.000 77.678  4.480 
+1976 11    0.501 -11.542 0.000 0.445 0.563  46.997 0.000 78.722  4.700 
+1977 12    0.442 -15.384 0.000 0.398 0.491  67.184 0.000 83.627  6.108 
+1980 13    0.622 -11.669 0.000 0.575 0.674 167.730 0.000 92.846 13.978 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cumul(res, transf=np.exp, order=year))</code></p><pre class="out">                            k estimate   zval  pval ci.lb ci.ub       Q    Qp 
+Stein &amp; Aronson, 1953       1    0.456 -9.460 0.000 0.387 0.536   0.000 1.000 
+Rosenthal et al, 1960       2    0.451 -9.650 0.000 0.384 0.531   0.748 0.387 
+Rosenthal et al, 1961       3    0.350 -4.321 0.000 0.218 0.564   4.905 0.086 
+Coetzee &amp; Berjak, 1968      4    0.410 -4.268 0.000 0.272 0.617   7.149 0.067 
+Comstock &amp; Webster, 1969    5    0.448 -3.670 0.000 0.292 0.688  10.067 0.039 
+Frimodt-Moller et al, 1973  6    0.507 -3.167 0.002 0.334 0.772  15.924 0.007 
+Vandiviere et al, 1973      7    0.458 -3.554 0.000 0.298 0.705  19.344 0.004 
+Comstock et al, 1974        8    0.497 -3.680 0.000 0.342 0.721  29.434 0.000 
+Comstock et al, 1976        9    0.539 -3.344 0.001 0.375 0.774  34.595 0.000 
+Hart &amp; Sutherland, 1977    10    0.484 -3.729 0.000 0.330 0.708  64.205 0.000 
+TPT Madras, 1980           11    0.526 -3.358 0.001 0.362 0.765 144.639 0.000 
+                            tau2     I2     H2 
+Stein &amp; Aronson, 1953      0.000  0.000  1.000 
+Rosenthal et al, 1960      0.000  0.000  1.000 
+Rosenthal et al, 1961      0.101 59.691  2.481 
+Coetzee &amp; Berjak, 1968     0.103 66.811  3.013 
+Comstock &amp; Webster, 1969   0.130 66.725  3.005 
+Frimodt-Moller et al, 1973 0.170 75.563  4.092 
+Vandiviere et al, 1973     0.213 77.609  4.466 
+Comstock et al, 1974       0.188 83.286  5.983 
+Comstock et al, 1976       0.208 84.088  6.284 
+Hart &amp; Sutherland, 1977    0.283 89.108  9.181 
+TPT Madras, 1980           0.314 93.304 14.935 </pre></details>
 ```
 
 ```{raw} html
@@ -305,24 +466,49 @@ TPT Madras, 1980           0.313 92.221 12.856
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul&quot;, matched: 409 of 446 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;cumul (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 297 of 354 recorded R cases and the record lists gaps (see the gap line); for the group &quot;cumul (influence and case-diagnostics comparison)&quot;, matched: 114 of 114 recorded R cases; for the group &quot;printed output of cumul&quot;, matched: 4 of 4 recorded R cases; for the group &quot;cumul (the progbar, parallel, ncpus and cl arguments; R: cumul)&quot;, matched: 4 of 4 recorded R cases; for the group &quot;cumul (one non-default value for each of the 24 formal arguments of R&#x27;s cumul.rma.uni, cumul.rma.mh, cumul.rma.peto; each argument tried once on small data)&quot;, matched: 21 of 21 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul</dd>
-<dt>R reference cases</dt><dd>446</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>409 of the 446 R cases matched, 37 did not; 61 of the 446 are R errors, which Python also raised with the same text in 57; largest relative gap among passing value cases 7.3e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_mv with reestimate=TRUE (20 cases): each refit is optimised by <code>metafor</code> for Python&#x27;s own optimiser, gaps up to 1.2e-5 absolute and 3.1e-3 relative. rma_uni with the uncentred year moderator (7 cases): differences up to 6.4e-9 absolute, consistent with a badly conditioned X&#x27;WX. rma_mv kon_mods with reestimate=FALSE (6 cases): up to 5.7e-11 absolute. na.fail error text with hatvalues and weights type=matrix (4 cases): R wraps the message, Python does not.</dd>
+<dt>Group</dt><dd>cumul (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>354</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>297 of the 354 compared R cases matched, 57 did not; 46 of the 354 are R errors, which Python also raised with the same text in 19; first comparison 297 of 354 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>57 case(s) did not match. 14 case(s) (u_FE/cumul/order=cl,collapse=True/print, u_EE/cumul/order=cl,collapse=True/print, u_DL/cumul/order=cl,collapse=True/print and 11 more of the same kind): implementation bug: cumul(collapse = TRUE): printed row labels are &#x27;1.0&#x27; where R prints &#x27;1&#x27;; 14 case(s) (u_DL/cumul/default/print, u_DL/cumul/transf=exp/print, u_DL_slab/cumul/default/print and 11 more of the same kind): R numerical noise: printed last digit: the value sits on a decimal rounding tie and R and <code>metafor</code> for Python differ in the last bits (value case passes); 14 case(s) (mv_nest_REML/cumul/default, mv_nest_REML/cumul/order=year, mv_g_Vblock_REML_m12/cumul/default and 11 more of the same kind): implementation bug: error text: class without an R method; 7 case(s) (ls_a/cumul/default, ls_a/cumul/order=year, ls3_a/cumul/default and 4 more of the same kind): implementation bug: cumul on an rma.ls or selmodel fit: R refuses the class; <code>metafor</code> for Python returns a result; 6 case(s) (ls_b/cumul/default, ls_c/cumul/default, ls_ML/cumul/default, lsNA_c/cumul/default, lsNA_c_excl/cumul/default, sel_logistic_m1/cumul/default): implementation bug: cumul on an rma.ls or selmodel fit: R refuses the class; <code>metafor</code> for Python stops with another text; 2 case(s) (ptT/cumul/default, ptT/cumul/default/print): implementation bug: rma.peto cumul with tied 2x2 tables: <code>metafor</code> for Python returns an NA row at step 2</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">No per-case tolerance override (the 27 November suites had overrides up to 1e-4). </p>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 297 of 354; the post-fix rerun matched 297 of 354. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 56 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>cumul (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>114</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>114 of the 114 R cases matched, 0 did not; 22 of the 114 are R errors, which Python also raised with the same text in 22 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#influence">this group on the Verification page</a>.</p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of cumul</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 0 of the 4 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>cumul (the progbar, parallel, ncpus and cl arguments; R: cumul)</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; the result equals Python&#x27;s own default call in 4 of 4 (run once on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job), on the package after the change that added these arguments; R&#x27;s behaviour was read from R beforehand, so the comparison is not blind to it)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">20 cases in all, one R call each, all compared numerically at the closed-form tolerance; the result of Python&#x27;s call with the extra arguments equals Python&#x27;s call without them bit for bit in 20 of 20, and R&#x27;s own two results are identical in 20 of 20. In plain words: the arguments are accepted, the models are fitted one after another, and the result equals the default call. No parallel processing and no progress bar is claimed (progbar = TRUE and real parallel work are not measured). The cases use progbar = FALSE and serial settings of parallel on closed-form fits (rma.uni, rma.mh, rma.peto and rma.mv with a fixed or no variance component); an rma.mv fit with estimated variance components is not covered. The warning and error texts for these arguments are checked in the package&#x27;s own tests, not in these 20 cases. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<dl class="ev">
+<dt>Group</dt><dd>cumul (one non-default value for each of the 24 formal arguments of R&#x27;s cumul.rma.uni, cumul.rma.mh, cumul.rma.peto; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>21</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>21 of the 21 argument rows matched, 0 did not; previous run 20 of 21; the 3 unknown-argument rows of the open decision are left out of this count (counted as not matched: 21 of 24) (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 21 matches, R&#x27;s own result changes with the argument in 15, and in 3 it does not (the row shows only that Python accepts the argument). </p>
+<div class="notice" id="open-decision-argsweep_cumul_fresh"><p><strong>Open decision.</strong> A call with an unknown extra argument (an argument named zzz) is rejected by Python with an error, where R ignores it with a warning or hands it on to its graphics. 3 rows of this kind belong to this name: cumul.rma.uni (cumul() got an unexpected keyword argument &#x27;zzz&#x27;), cumul.rma.mh (cumul() got an unexpected keyword argument &#x27;zzz&#x27;), cumul.rma.peto (cumul() got an unexpected keyword argument &#x27;zzz&#x27;). They are counted in neither direction in this group&#x27;s label, which is read on the other 21 rows. Left out, the group reads 21 of 21; counted as not matched, it would read 21 of 24. Other functions accept an unknown argument, and their rows match, so Python is not consistent here. See <a href="../verification.html#open-decision">the open decision on the Verification page</a>.</p></div>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#biasall_cumul">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

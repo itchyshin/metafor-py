@@ -70,7 +70,7 @@ biv_reg = mf.rma_mv(long["yi"], long["vi"], mods="~ 0 + arm + arm:ablat", random
 glmm = mf.rma_glmm(measure="OR", model="UM.RS", nAGQ=1, **tabs)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 The long data set has this structure (first three rows of the columns used; `group` 1 is the vaccinated arm, `out1` the
 number with tuberculosis, `out2` the number without):

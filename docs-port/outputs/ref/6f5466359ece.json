@@ -1,0 +1,32 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, rstudent, as_data_frame_list_rma",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "out = rstudent(res)",
+   "out": ""
+  },
+  {
+   "src": "tab = as_data_frame_list_rma(out)",
+   "out": ""
+  },
+  {
+   "src": "print(tab.format())",
+   "out": "         resid        se          z\n1  -0.18222755 0.8353602 -0.2181425\n2  -0.93135746 0.7209820 -1.2917902\n3  -0.66251873 0.8778342 -0.7547197\n4  -0.81314178 0.5603237 -1.4512001\n5   0.54662277 0.6448224  0.8477106\n6  -0.07523902 0.6376217 -0.1179995\n7  -0.96565062 0.7406847 -1.3037271\n8   0.80671994 0.5563278  1.4500803\n9   0.27177965 0.6667588  0.4076132\n10 -0.71831188 0.6369489 -1.1277386\n11  0.41849980 0.6254862  0.6690792\n12  1.20572550 0.9347862  1.2898410\n13  0.76022223 0.6399700  1.1879029\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.9,
+ "python": "3.13.2"
+}

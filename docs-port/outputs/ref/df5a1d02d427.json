@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import cmicalc",
+   "out": ""
+  },
+  {
+   "src": "dat = dict(load_dataset(\"dat.furukawa2003\"))",
+   "out": ""
+  },
+  {
+   "src": "dat[\"mi\"] = np.asarray(dat[\"Ne\"], float) + np.asarray(dat[\"Nc\"], float) - 2",
+   "out": ""
+  },
+  {
+   "src": "dat[\"cmi\"] = cmicalc(dat[\"mi\"])",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "{'author': 0       Blashki(75&150)\n1        Hormazabal(86)\n2      Jacobson(75-100)\n3           Jenkins(75)\n4        Lecrubier(100)\n5           Murphy(100)\n6             Nandi(97)\n7         Petracca(100)\n8          Philipp(100)\n9         Rampello(100)\n10          Reifler(83)\n11          Rickels(70)\n12        Robertson(75)\n13         Rouillon(98)\n14              Tan(70)\n15    Tetreault(50-100)\n16         Thompson(75)\nName: author, dtype: object, 'Ne': 0      13\n1      17\n2      10\n3       7\n4      73\n5      26\n6      17\n7      11\n8     105\n9      22\n10     13\n11     29\n12     13\n13     78\n14     23\n15     11\n16     11\nName: Ne, dtype: int64, 'Me': 0      6.40\n1     11.00\n2     17.50\n3     12.30\n4     15.70\n5      8.50\n6     25.50\n7      6.20\n8     -8.10\n9     13.40\n10    12.50\n11     1.99\n12    11.00\n13    15.80\n14    -8.50\n15    51.90\n16     8.00\nName: Me, dtype: float64, 'Se': 0      5.40\n1      8.20\n2      8.80\n3      9.90\n4     10.60\n5     11.00\n6     24.00\n7      7.60\n8      3.90\n9      2.30\n10     7.60\n11     0.77\n12     8.20\n13     6.80\n14     8.60\n15    18.50\n16     8.10\nName: Se, dtype: float64, 'Nc': 0     18\n1     16\n2      6\n3      7\n4     73\n5     28\n6     10\n7     10\n8     46\n9     19\n10    15\n11    39\n12    13\n13    71\n14    23\n15    11\n16    18\nName: Nc, dtype: int64, 'Mc': 0     11.40\n1     19.00\n2     23.00\n3     20.00\n4     18.70\n5     14.50\n6     53.20\n7     10.00\n8     -8.50\n9     19.70\n10    12.50\n11     2.54\n12    15.00\n13    17.10\n14    -8.30\n15    74.30\n16    10.00\nName: Mc, dtype: float64, 'Sc': 0      9.60\n1      8.20\n2      8.80\n3     10.50\n4     10.60\n5     11.00\n6     11.20\n7      7.60\n8      5.20\n9      1.30\n10     7.60\n11     0.77\n12     8.20\n13     7.20\n14     6.00\n15    18.50\n16     9.70\nName: Sc, dtype: float64, 'measure': 0                        HRSD-17\n1                        HRSD-21\n2                        HRSD-24\n3                            BDI\n4                          MADRS\n5         ad hoc physician scale\n6                           HRSD\n7                        HRSD-17\n8                        HRSD-17\n9                           HRSD\n10                       HRSD-17\n11    Physician Depression Scale\n12                       HRSD-21\n13                         MADRS\n14                         MADRS\n15                Wechsler scale\n16                       HRSD-17\nName: measure, dtype: object, 'mi': array([ 29.,  31.,  14.,  12., 144.,  52.,  25.,  19., 149.,  39.,  26.,\n        66.,  24., 147.,  44.,  20.,  27.]), 'cmi': array([0.97387498, 0.9755765 , 0.94528773, 0.93594182, 0.99478109,\n       0.98549553, 0.96964558, 0.95991035, 0.99495657, 0.98062424,\n       0.97082632, 0.9885859 , 0.96836523, 0.99488781, 0.98284074,\n       0.96194453, 0.97191864])}\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

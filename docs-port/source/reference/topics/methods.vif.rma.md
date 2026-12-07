@@ -9,7 +9,7 @@ orphan: true
 # `methods.vif.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for &#x27;vif.rma&#x27; Objects</p><p class="small">R help page <a href="methods.vif.rma.html"><code>methods.vif.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span> <span class="small">(its main page is the help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a>)</span></li></ul>
+<p class="rd-title">Methods for &#x27;vif.rma&#x27; Objects</p><p class="small">R help page <a href="methods.vif.rma.html"><code>methods.vif.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a>)</span></li></ul>
 ```
 
 ```{raw} html
@@ -83,31 +83,18 @@ print(as_data_frame_vif(sav).format())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
- ablat    year  allocrandom  allocsystematic 
-1.7697  1.9148       2.0858           2.0193 
-
-                coefs m      vif      sif
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out"> ablat    year  allocrandom  allocsystematic 
+1.7697  1.9148       2.0858           2.0193 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame_vif(sav).format())</code></p><pre class="out">                coefs m      vif      sif
 ablat               2 1 1.769732 1.330313
 year                3 1 1.914820 1.383770
 allocrandom         4 1 2.085765 1.444218
-allocsystematic     5 1 2.019317 1.421027
-
-   spec coefs m    vif    sif 
+allocsystematic     5 1 2.019317 1.421027</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">   spec coefs m    vif    sif 
 1 ablat     2 1 1.7697 1.3303 
 2 alloc   4:5 2 1.2339 1.0540 
-3  year     3 1 1.9148 1.3838 
-
-   spec coefs m      vif      sif
+3  year     3 1 1.9148 1.3838 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame_vif(sav).format())</code></p><pre class="out">   spec coefs m      vif      sif
 1 ablat     2 1 1.769732 1.330313
 2 alloc   4:5 2 1.233922 1.053955
-3  year     3 1 1.914820 1.383770
+3  year     3 1 1.914820 1.383770</pre></details>
 ```
 
 ```{raw} html

@@ -5,7 +5,7 @@
 # `rma`
 
 ```{raw} html
-<p class="rd-title sig-summary">Meta-Analysis via Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma(</span><span class="sig-l">    yi=None, vi=None, sei=None, weights=None, mods=None, scale=None,</span><span class="sig-l">    measure=&quot;GEN&quot;, data=None, slab=None, subset=None, add=None, to=&quot;only0&quot;,</span><span class="sig-l">    drop00=False, intercept=True, method=&quot;REML&quot;, weighted=True, test=&quot;z&quot;,</span><span class="sig-l">    level=95, btt=None, att=None, tau2=None, verbose=False, digits=None,</span><span class="sig-l">    control=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L618-L1321">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Meta-Analysis via Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma(</span><span class="sig-l">    yi=None, vi=None, sei=None, weights=None, mods=None, scale=None,</span><span class="sig-l">    measure=&quot;GEN&quot;, data=None, slab=None, subset=None, add=None, to=&quot;only0&quot;,</span><span class="sig-l">    drop00=False, intercept=True, method=&quot;REML&quot;, weighted=True, test=&quot;z&quot;,</span><span class="sig-l">    level=95, btt=None, att=None, tau2=None, verbose=False, digits=None,</span><span class="sig-l">    control=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L651-L1354">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -237,14 +237,7 @@ print(res)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (484 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=dat, method=&quot;REML&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -252,18 +245,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, sei=&quot;sei&quot;, data=dat))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -271,18 +261,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -290,18 +277,380 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=np.column_stack([dat[&quot;ablat&quot;], dat[&quot;year&quot;]]), data=dat))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
 
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+.1        -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+.2         0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ ablat + year&quot;, data=dat))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi ~ ablat + year&quot;, &quot;vi&quot;, data=dat))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
+tau (square root of estimated tau^2 value):             0.3328
+I^2 (residual heterogeneity / unaccounted variability): 71.98%
+H^2 (unaccounted variability / sampling variability):   3.57
+R^2 (amount of heterogeneity accounted for):            64.63%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 12.2043, p-val = 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ alloc_random + alloc_systematic + year + ablat&quot;, data=dat, btt=[2, 3]))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+Model Results:
+
+                  estimate       se     zval    pval     ci.lb    ci.ub    
+intrcpt           -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531    
+alloc_random       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772    
+alloc_systematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856    
+year                0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456    
+ablat              -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, mods=&quot;~ factor(alloc) + year + ablat&quot;, data=dat, btt=[2, 3]))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+Model Results:
+
+                         estimate       se     zval    pval     ci.lb    ci.ub 
+intrcpt                  -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531 
+factor(alloc)random       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772 
+factor(alloc)systematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856 
+year                       0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456 
+ablat                     -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024 
+                           
+intrcpt                    
+factor(alloc)random        
+factor(alloc)systematic    
+year                       
+ablat                    . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+Model Results:
+
+                 estimate       se     zval    pval     ci.lb    ci.ub    
+intrcpt          -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531    
+allocrandom       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772    
+allocsystematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856    
+year               0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456    
+ablat             -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova(res, X=pairmat(res, btt=&quot;alloc&quot;)))</code></p><pre class="out">Hypothesis:                                      
+1: -allocrandom + allocsystematic = 0 
+
+Results:
+   estimate     se   zval   pval   
+1:   0.3522 0.3357 1.0489 0.2942   
+
+Test of Hypothesis:
+QM(df = 1) = 1.1002, p-val = 0.2942</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_a)</code></p><pre class="out">Random-Effects Model (k = 2; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1326 (SE = 0.2286)
+tau (square root of estimated tau^2 value):      0.3641
+I^2 (total heterogeneity / total variability):   82.02%
+H^2 (total variability / sampling variability):  5.56
+
+Test for Heterogeneity:
+Q(df = 1) = 5.5625, p-val = 0.0183
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.5408  0.2816  -1.9204  0.0548  -1.0927  0.0111  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_r)</code></p><pre class="out">Random-Effects Model (k = 7; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3925 (SE = 0.3029)
+tau (square root of estimated tau^2 value):      0.6265
+I^2 (total heterogeneity / total variability):   89.93%
+H^2 (total variability / sampling variability):  9.93
+
+Test for Heterogeneity:
+Q(df = 6) = 110.2133, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.9710  0.2760  -3.5186  0.0004  -1.5118  -0.4301  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_s)</code></p><pre class="out">Random-Effects Model (k = 4; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.4003 (SE = 0.4199)
+tau (square root of estimated tau^2 value):      0.6327
+I^2 (total heterogeneity / total variability):   86.42%
+H^2 (total variability / sampling variability):  7.36
+
+Test for Heterogeneity:
+Q(df = 3) = 16.5919, p-val = 0.0009
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.4242  0.3597  -1.1792  0.2383  -1.1293  0.2809    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 1:3):
+QM(df = 3) = 15.9842, p-val = 0.0011
+
+Model Results:
+
+                         estimate      se     zval    pval    ci.lb    ci.ub 
+factor(alloc)alternate    -0.5180  0.4412  -1.1740  0.2404  -1.3827   0.3468 
+factor(alloc)random       -0.9658  0.2672  -3.6138  0.0003  -1.4896  -0.4420 
+factor(alloc)systematic   -0.4289  0.3449  -1.2434  0.2137  -1.1050   0.2472 
+                             
+factor(alloc)alternate       
+factor(alloc)random      *** 
+factor(alloc)systematic      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Fixed-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  &lt;.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Fixed-Effects with Moderators Model (k = 13)
+
+I^2 (residual heterogeneity / unaccounted variability): 64.70%
+H^2 (unaccounted variability / sampling variability):   2.83
+R^2 (amount of heterogeneity accounted for):            77.67%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 28.3251, p-val = 0.0016
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 123.9079, p-val &lt; .0001
+
+Model Results:
+
+         estimate       se     zval    pval    ci.lb    ci.ub      
+intrcpt   17.1518  10.8321   1.5834  0.1133  -4.0786  38.3822      
+ablat     -0.0339   0.0040  -8.4766  &lt;.0001  -0.0417  -0.0260  *** 
+year      -0.0085   0.0055  -1.5518  0.1207  -0.0192   0.0022      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.QE + res.QM)</code></p><pre class="out">152.23300808165618</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt                   -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+factor(alloc)random       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+factor(alloc)systematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_a.QE)</code></p><pre class="out">5.562513507983851</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_r.QE)</code></p><pre class="out">110.21326117518791</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_s.QE)</code></p><pre class="out">16.59186357953582</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.QE)</code></p><pre class="out">132.3676382627076</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res_a.QE + res_r.QE + res_s.QE)</code></p><pre class="out">132.36763826270757</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8209  &lt;.0001  0.1317  0.3122  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Location-Scale Model (k = 48; tau^2 estimator: REML)
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val &lt; .0001
+
+Model Results (Location):
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8210  &lt;.0001  0.1317  0.3122  *** 
+
+Model Results (Scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -2.9970  0.4603  -6.5107  &lt;.0001  -3.8992  -2.0948  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newscale=1, transf=np.exp))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.0499 0.0203 0.1231 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Location-Scale Model (k = 48; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 46) = 95.1352, p-val &lt; .0001
+
+Test of Location Coefficients (coefficient 2):
+QM(df = 1) = 7.8268, p-val = 0.0051
+
+Model Results (Location):
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.3017  0.0661   4.5629  &lt;.0001   0.1721   0.4313  *** 
+ni100     -0.0553  0.0198  -2.7976  0.0051  -0.0940  -0.0165   ** 
+
+Test of Scale Coefficients (coefficient 2):
+QM(df = 1) = 3.1850, p-val = 0.0743
+
+Model Results (Scale):
+
+         estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt   -1.9209  0.6690  -2.8713  0.0041  -3.2321  -0.6097  ** 
+ni100     -0.9174  0.5141  -1.7847  0.0743  -1.9250   0.0901   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Location-Scale Model (k = 46; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 43) = 82.2711, p-val = 0.0003
+
+Test of Location Coefficients (coefficients 2:3):
+QM(df = 2) = 12.4826, p-val = 0.0019
+
+Model Results (Location):
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2303  0.0655   3.5166  0.0004   0.1019   0.3586  *** 
+ni100     -0.0565  0.0188  -3.0113  0.0026  -0.0933  -0.0197   ** 
+meta       0.1469  0.0690   2.1305  0.0331   0.0118   0.2820    * 
+
+Test of Scale Coefficients (coefficients 2:3):
+QM(df = 2) = 5.0289, p-val = 0.0809
+
+Model Results (Scale):
+
+         estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt   -2.3456  0.8354  -2.8079  0.0050  -3.9829  -0.7084  ** 
+ni100     -0.9995  0.6087  -1.6421  0.1006  -2.1925   0.1935     
+imag       2.1258  1.1857   1.7929  0.0730  -0.1981   4.4497   . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -311,7 +660,7 @@ Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rma_uni fits (16 tau2 estimators, test z/t/knha, moderators, weights, subset, missing values, k = 1 and 2, error paths)&quot;, matched: 355 of 359 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_uni fits (8 methods by 16 models, plus edge cases)&quot;, matched: 132 of 132 recorded R cases; for the group &quot;rma_ls fits (scale formulas, links, optimisers, tests, fixed alpha, errors)&quot;, matched: 31 of 50 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_ls fits&quot;, matched: 2 of 5 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print and summary text of rma_uni and rma_ls fits&quot;, matched: 62 of 64 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rma_uni fits (16 tau2 estimators, test z/t/knha, moderators, weights, subset, missing values, k = 1 and 2, error paths)&quot;, matched: 355 of 359 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_ls fits (scale formulas, links, optimisers, tests, fixed alpha, errors)&quot;, matched: 31 of 50 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_ls fits&quot;, matched: 2 of 5 recorded R cases and the record lists gaps (see the gap line); for the group &quot;the fitted rma_uni and rma_ls objects (a fixed list of result fields; methods comparison)&quot;, matched: 37 of 39 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rma_uni (one non-default value for each of the 50 formal arguments of R&#x27;s rma.uni; each argument tried once on small data)&quot;, matched: 48 of 50 recorded R cases and the record lists gaps (see the gap line); for the group &quot;print of rma_uni fits (8 methods by 16 models, plus edge cases)&quot;, matched: 132 of 132 recorded R cases; for the group &quot;print and summary text of rma_uni and rma_ls fits&quot;, matched: 64 of 64 recorded R cases; for the group &quot;rma (the measure that a fit takes from the data it is given (column names, pandas columns, an escalc object, a subset, an explicit measure) and R&#x27;s size warning; R: rma.uni)&quot;, matched: 90 of 90 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma_uni fits (16 tau2 estimators, test z/t/knha, moderators, weights, subset, missing values, k = 1 and 2, error paths)</dd>
 <dt>R reference cases</dt><dd>359</dd>
@@ -320,13 +669,6 @@ Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">The largest relative gap among passing cases (1.1e-10) is above the relative bound 1e-10; the tolerance is an absolute term plus a relative term, and the passing case is a large value where the absolute term applies. </p>
-<dl class="ev">
-<dt>Group</dt><dd>print of rma_uni fits (8 methods by 16 models, plus edge cases)</dd>
-<dt>R reference cases</dt><dd>132</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>132 of the 132 R cases matched, 0 did not; 0 of the 132 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
 <dl class="ev">
 <dt>Group</dt><dd>rma_ls fits (scale formulas, links, optimisers, tests, fixed alpha, errors)</dd>
 <dt>R reference cases</dt><dd>50</dd>
@@ -342,12 +684,44 @@ Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <dl class="ev">
-<dt>Group</dt><dd>print and summary text of rma_uni and rma_ls fits</dd>
-<dt>R reference cases</dt><dd>64</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>62 of the 64 R cases matched, 2 did not; 0 of the 64 are R errors, which Python also raised with the same text in 0 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_ls with REML: print and summary differ in the fourth decimal (2 cases).</dd>
+<dt>Group</dt><dd>the fitted rma_uni and rma_ls objects (a fixed list of result fields; methods comparison)</dd>
+<dt>R reference cases</dt><dd>39</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>37 of the 39 R cases matched, 2 did not; 5 of the 39 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 3.1e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. u-ML-ls|fit, u-REML-ls|fit: location-scale fits: se.alpha differs from R by 7.6e-7 (ML) and 1.9e-6 (REML) relative, the alpha part of vcov by 1.5e-6 and 3.7e-6; both sides take them from a numerically differentiated Hessian</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 34 of the 39 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rma_uni (one non-default value for each of the 50 formal arguments of R&#x27;s rma.uni; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>50</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>48 of the 50 argument rows matched, 2 did not; previous run 48 of 50; 1 of the 50 are rows where R also stops, 0 with the same message as Python (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. 1 case(s) (rma.uni r2i): R stops too, with another message (R: object &#x27;vi0&#x27; not found; Python: DL estimator cannot be used when there are non-positive sampling variances in the data.); the base call itself is invalid, so the argument is not measured; 1 case(s) (rma.uni btt): rounding-size difference: kind A exceeded by at most 1.9e-10 relative (beta, zval)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 48 matches, R&#x27;s own result changes with the argument in 43, and in 2 it does not (the row shows only that Python accepts the argument). </p>
+<dl class="ev">
+<dt>Group</dt><dd>print of rma_uni fits (8 methods by 16 models, plus edge cases)</dd>
+<dt>R reference cases</dt><dd>132</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>132 of the 132 R cases matched, 0 did not; 0 of the 132 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<dl class="ev">
+<dt>Group</dt><dd>print and summary text of rma_uni and rma_ls fits</dd>
+<dt>R reference cases</dt><dd>64</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>64 of the 64 R cases matched, 0 did not; 0 of the 64 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<dl class="ev">
+<dt>Group</dt><dd>rma (the measure that a fit takes from the data it is given (column names, pandas columns, an escalc object, a subset, an explicit measure) and R&#x27;s size warning; R: rma.uni)</dd>
+<dt>R reference cases</dt><dd>90</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>90 of the 90 compared cases matched, 0 did not; first comparison 76 of 90; previous rerun 76 of 90 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 256 of 283 cases (27 did not); a first rerun after two fixes (the width rule of the printed layout, and a copy of the data frame so that its attributes reach a column taken from it) matched 258 of 283 (the two printed-output cases that were known to fail); a second rerun, after two more fixes in the fit functions (the measure and the sample sizes are now read from the attributes of a pandas column, and the measure of the second to fourth outcome column of an escalc object is read from that column&#x27;s own attribute), matched 283 of 283. Each rerun was of the Python side alone, against the same stored R results and the same tolerances. 25 cases changed from not matched to matched in the second rerun (27 against the first comparison) and no case changed from matched to not matched, against either earlier run (regressions: none). The two fixes of the second rerun are the changes that the first comparison itself proposed, so a match after them is not independent evidence of agreement. R and Python numbers are compared from 15-digit text, so agreement is shown to about 1e-13 relative at best. Independent check, with caveats: the verifier&#x27;s own comparator gives 283 of 283 (258 and 256 for the earlier runs) and found no loosening. It could not confirm that the package source stayed unchanged while these runs were made: the runs ended about 05:59 on 6 December 2026, and the source files of rma_uni, rma_mv and rma_glmm had a later modification time (06:00) and checksums that differ from those recorded before the runs, so the result holds for the source as it stood at about 05:58 and cannot be reproduced byte for byte now (the working copy is shared and uncommitted, and was being edited by others). The fixes themselves read correctly against R, but the same two files carry unrelated edits of others, so the change cannot be attributed to these fixes alone; one possible side effect was not tested: in rma_mv a measure read from a pandas column&#x27;s attributes may override a measure the user passed. Fit-measure check: all 112 fit cases match in the second rerun; in the first comparison 25 did not (the measure that a fit takes from the data was not met for a pandas column passed on its own, 11 of 14 cases for rma and 11 of 14 for rma_mv, and for the second to fourth outcome column of an escalc object given as data, 3 of 14). Only dat.assink2016 has effect sizes large enough to trigger R&#x27;s size warning: R warns in four call forms and Python now matches all four. The cutoff argument is barely tested: 3 of its 4 cases hit a fault of R (&quot;object &#x27;addtxt&#x27; not found&quot;) that Python copies with the same text, and the fourth gives no warning. The four cases in which R stops (one with k = 0, three with that internal fault of R) are stopped by the package with the same text. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<p class="note"><strong>Further evidence (no effect on the label above).</strong> A diagnosis of the end points of location-scale (scale model) fits, run on 6 December 2026 with rules written before the run. R&#x27;s own log-likelihood was computed at R&#x27;s end point and at Python&#x27;s, for 25 models from earlier comparisons. For Python, 18 end points equal R&#x27;s, 5 have the same likelihood as R&#x27;s within 1e-10 relative, and 2 are lower than R&#x27;s (1 read as R numerical noise because R&#x27;s own end point loses at least as much under a change of 1e-12 in one input, 1 read as a difference of the package); no Python end point is lower than R&#x27;s by more than 3.6e-10 in log-likelihood. The diagnosis&#x27;s own criterion (no counted case is a difference of the package) is not met, by that one case.</p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_uni">this group on the Verification page</a>.</p>
 ```
 

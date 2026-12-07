@@ -5,7 +5,7 @@
 # `df_residual`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.df_residual(x, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2142-L2144">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.df_residual(x, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2185-L2187">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -100,13 +100,7 @@ print(df_residual(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-11
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (1 line)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(df_residual(res))</code></p><pre class="out">11</pre></details>
 ```
 
 ```{raw} html
@@ -144,25 +138,12 @@ print(BIC(res1, res2, names=["res1", "res2"]))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-              res1      res2
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (13 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(fitstats(res1, res2, names=[&quot;res1&quot;, &quot;res2&quot;]))</code></p><pre class="out">              res1      res2
 logLik   -12.66508 -7.646115
 deviance  37.11602 27.078099
 AIC       29.33015 23.292231
 BIC       30.46005 25.552028
-AICc      30.53015 28.292231
--12.665076348276836
--7.646115373297084
-37.11602097006506
-27.078099020105554
-{'df': array([2., 4.]), 'AIC': array([29.3301527 , 23.29223075]), '.rownames': ['res1', 'res2']}
-{'df': array([2., 4.]), 'AICc': array([30.5301527 , 28.29223075]), '.rownames': ['res1', 'res2']}
-{'df': array([2., 4.]), 'BIC': array([30.46005141, 25.55202818]), '.rownames': ['res1', 'res2']}
+AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(logLik(res1))</code></p><pre class="out">-12.665076348276836</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(logLik(res2))</code></p><pre class="out">-7.646115373297084</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(deviance(res1))</code></p><pre class="out">37.11602097006506</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(deviance(res2))</code></p><pre class="out">27.078099020105554</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(AIC(res1, res2, names=[&quot;res1&quot;, &quot;res2&quot;]))</code></p><pre class="out">{&#x27;df&#x27;: array([2., 4.]), &#x27;AIC&#x27;: array([29.3301527 , 23.29223075]), &#x27;.rownames&#x27;: [&#x27;res1&#x27;, &#x27;res2&#x27;]}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(AIC(res1, res2, correct=True, names=[&quot;res1&quot;, &quot;res2&quot;]))</code></p><pre class="out">{&#x27;df&#x27;: array([2., 4.]), &#x27;AICc&#x27;: array([30.5301527 , 28.29223075]), &#x27;.rownames&#x27;: [&#x27;res1&#x27;, &#x27;res2&#x27;]}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(BIC(res1, res2, names=[&quot;res1&quot;, &quot;res2&quot;]))</code></p><pre class="out">{&#x27;df&#x27;: array([2., 4.]), &#x27;BIC&#x27;: array([30.46005141, 25.55202818]), &#x27;.rownames&#x27;: [&#x27;res1&#x27;, &#x27;res2&#x27;]}</pre></details>
 ```
 
 ```{raw} html
@@ -172,7 +153,32 @@ AICc      30.53015 28.292231
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong). Checked in an R 5.3-4 cross-check only (see the caution below); these checks are reported, but they do not make the status a match.</p><p>The name does not appear in any of the recorded test reports against R <code>metafor</code> 5.3-4 (a worked example or cross-check noted on this page is separate from those reports).</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. For this name the record has a limit, stated in the caution below.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>df.residual() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>32</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 32 R cases matched, 0 did not; 0 of the 32 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>df.residual() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>df.residual() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_df_residual">this group on the Verification page</a>.</p>
 <div class="notice"><p><strong>Caution.</strong> logLik, deviance, AIC, BIC, nobs and df_residual are not named in the recorded test reports against R <code>metafor</code> 5.3-4, so they have no group result of their own (fitstats returns logLik, deviance, AIC, BIC and AICc together; its group result is for the result-methods group as a whole, and the reports do not say whether these statistics are inside that count). Against R 5.3-4 they were checked in one worked example only (the REML example on the Examples pages): logLik and AIC as full-precision numbers, and the printed block (logLik, deviance, AIC, BIC, AICc) as R&#x27;s rounded printed text, which matches; nobs and df_residual were not checked there. A separate R 5.3-4 cross-check on simulated data (first run against R 5.0-1 and re-run against 5.3-4 with identical results; it is not one of the recorded test reports, so it does not change any status here) compared logLik, deviance, AIC, BIC, nobs, df_residual and fitted: 72 of 73 checks match, and the one left is fitted for an rma_mv ML fit (2.9e-8 relative).</p></div>
 ```
 

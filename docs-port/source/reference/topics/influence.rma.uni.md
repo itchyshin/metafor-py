@@ -9,7 +9,7 @@ orphan: true
 # `influence.rma.uni`
 
 ```{raw} html
-<p class="rd-title">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>influence.rma.uni</code>, <code>print.infl.rma.uni</code>, <code>cooks.distance.rma.uni</code>, <code>dfbetas.rma.uni</code>, <code>hatvalues.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../influence.html"><code>influence</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_infl.html"><code>render_infl</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span></li></ul>
+<p class="rd-title">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>influence.rma.uni</code>, <code>print.infl.rma.uni</code>, <code>cooks.distance.rma.uni</code>, <code>dfbetas.rma.uni</code>, <code>hatvalues.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../influence.html"><code>influence</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_infl.html"><code>render_infl</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -36,10 +36,14 @@ influence(
 render_infl(x, digits=None, infonly=False)
 # S3 method for class 'rma.uni'
 cooks_distance(
-    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False
+    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
 )
 # S3 method for class 'rma.uni'
-dfbetas(x, cluster=None, reestimate=True, na_action=None)
+dfbetas(
+    x, cluster=None, reestimate=True, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.uni'
 hatvalues(x, type="diagonal", na_action=None)
 ```
@@ -47,7 +51,7 @@ hatvalues(x, type="diagonal", na_action=None)
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>a fitted model from rma_uni (RmaUni).<br><span class="small">Python: R calls this argument model; here it is the first positional argument x.</span></td></tr><tr data-args="" data-r="x"><td><em>not available</em></td><td><code>x</code></td><td><code>n/a</code></td><td>the result of influence() (for render_infl).</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> logical to specify whether a progress bar should be shown.<br><span class="small">Python: No progress bar is shown in Python yet, and the exported functions do not accept this argument.</span></td></tr><tr data-args="infonly" data-r="infonly"><td><code>infonly</code></td><td><code>infonly</code></td><td><code>False</code></td><td>logical to specify whether only the influential cases should be printed.</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;diagonal&quot;</code></td><td>character string to specify whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned (for hatvalues).</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: Extra arguments are not accepted in Python.</span></td></tr><tr data-args="cluster" data-r=""><td><code>cluster</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="reestimate" data-r=""><td><code>reestimate</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="btt" data-r=""><td><code>btt</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Which model coefficients are used when computing Cook&#x27;s distance and the covariance ratio (influence and cooks_distance). If not given, all coefficients are used.</td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr><tr data-args="measure" data-r=""><td><code>measure</code></td><td><em>not in R</em></td><td><code>&quot;all&quot;</code></td><td><strong>Python only.</strong> &quot;all&quot; returns the full result; &quot;rstudent&quot;, &quot;cooks.distance&quot; or &quot;dfbetas&quot; return only that diagnostic (this is how rstudent, cooks_distance and dfbetas call influence).</td></tr><tr data-args="time" data-r=""><td><code>time</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code1" data-r=""><td><code>code1</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code2" data-r=""><td><code>code2</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>a fitted model from rma_uni (RmaUni).<br><span class="small">Python: R calls this argument model; here it is the first positional argument x.</span></td></tr><tr data-args="" data-r="x"><td><em>not available</em></td><td><code>x</code></td><td><code>n/a</code></td><td>the result of influence() (for render_infl).</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> logical to specify whether a progress bar should be shown.<br><span class="small">Python: No progress bar is shown in Python yet, and the exported functions do not accept this argument.</span></td></tr><tr data-args="infonly" data-r="infonly"><td><code>infonly</code></td><td><code>infonly</code></td><td><code>False</code></td><td>logical to specify whether only the influential cases should be printed.</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;diagonal&quot;</code></td><td>character string to specify whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned (for hatvalues).</td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: Extra arguments are not accepted in Python.</span></td></tr><tr data-args="cluster" data-r=""><td><code>cluster</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="reestimate" data-r=""><td><code>reestimate</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="btt" data-r=""><td><code>btt</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Which model coefficients are used when computing Cook&#x27;s distance and the covariance ratio (influence and cooks_distance). If not given, all coefficients are used.</td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr><tr data-args="parallel" data-r=""><td><code>parallel</code></td><td><em>not in R</em></td><td><code>&quot;no&quot;</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="ncpus" data-r=""><td><code>ncpus</code></td><td><em>not in R</em></td><td><code>1</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="cl" data-r=""><td><code>cl</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="measure" data-r=""><td><code>measure</code></td><td><em>not in R</em></td><td><code>&quot;all&quot;</code></td><td><strong>Python only.</strong> &quot;all&quot; returns the full result; &quot;rstudent&quot;, &quot;cooks.distance&quot; or &quot;dfbetas&quot; return only that diagnostic (this is how rstudent, cooks_distance and dfbetas call influence).</td></tr><tr data-args="time" data-r=""><td><code>time</code></td><td><em>not in R</em></td><td><code>False</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code1" data-r=""><td><code>code1</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="code2" data-r=""><td><code>code2</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr></tbody></table>
 ```
 
 ## Details
@@ -117,13 +121,7 @@ plot_infl(influence(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-$inf
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (57 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(inf)</code></p><pre class="out">$inf
 
    rstudent  dffits cook.d  cov.r tau2.del  QE.del    hat  weight inf 
 1    0.2978  0.1785 0.0348 1.8003   0.1317 28.3142 0.1725  3.3664     
@@ -155,14 +153,10 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cooks_distance(res))</code></p><pre class="out">[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
  3.23697384e-03 7.20524896e-01 4.17263935e-01 1.89852980e-01
  2.37229291e-02 1.46959602e-01 5.23279506e-03 4.69153992e-02
- 4.99370066e-01]
-
-   intrcpt   ablat    year 
+ 4.99370066e-01]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dfbetas(res))</code></p><pre class="out">   intrcpt   ablat    year 
 1   0.1492 -0.0622 -0.1491 
 2  -0.0949 -0.1001  0.0963 
 3  -0.0280 -0.0403  0.0283 
@@ -175,11 +169,9 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
  0.07657599 0.36274386 0.10304034 0.13102564 0.22140605 0.02353859
- 0.1612458 ]
+ 0.1612458 ]</pre></details>
 ```
 
 ```{raw} html

@@ -51,7 +51,7 @@ fit_f = mf.rma_mv(dat["yi"], VCV, random=["~ 1 | study", "~ 1 | id"], data=dat, 
 print(mf.logLik(fit_f))
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) and the file `sim-multilevel.csv` is in the working directory.
+These snippets run on their own from the project folder (see Getting started) and the file `sim-multilevel.csv` is in the working directory.
 
 ## Output
 

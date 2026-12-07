@@ -5,7 +5,7 @@
 # `fit_call`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Updating for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fit_call(fn, *args, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L482-L503">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Updating for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fit_call(fn, *args, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L507-L528">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -111,14 +111,7 @@ print(update_rma(res, model="CM.AL"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (141 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.313 (SE = 0.166)
 tau (square root of estimated tau^2 value):      0.560
@@ -126,18 +119,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.233, p-val < .001
+Q(df = 12) = 152.233, p-val &lt; .001
 
 Model Results:
 
 estimate     se    zval   pval   ci.lb   ci.ub      
-  -0.715  0.180  -3.974  <.001  -1.067  -0.362  *** 
+  -0.715  0.180  -3.974  &lt;.001  -1.067  -0.362  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.111 (SE = 0.084)
 tau (square root of estimated tau^2 value):             0.333
@@ -159,10 +149,7 @@ ablat      -0.028   0.010  -2.737  0.006   -0.048  -0.008  **
 year        0.002   0.015   0.130  0.897   -0.027   0.031     
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.076 (SE = 0.059)
 tau (square root of estimated tau^2 value):             0.276
@@ -174,9 +161,81 @@ Test for Residual Heterogeneity:
 QE(df = 11) = 30.733, p-val = 0.001
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 16.357, p-val < .001
+QM(df = 1) = 16.357, p-val &lt; .001
 
 Model Results:
+
+         estimate     se    zval   pval   ci.lb   ci.ub      
+intrcpt     0.251  0.249   1.009  0.313  -0.237   0.740      
+ablat      -0.029  0.007  -4.044  &lt;.001  -0.043  -0.015  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(update_rma(res, method=&quot;ML&quot;))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.034 (SE = 0.028)
+tau (square root of estimated tau^2 value):             0.185
+I^2 (residual heterogeneity / unaccounted variability): 49.33%
+H^2 (unaccounted variability / sampling variability):   1.97
+R^2 (amount of heterogeneity accounted for):            87.73%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.733, p-val = 0.001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 28.911, p-val &lt; .001
+
+Model Results:
+
+         estimate     se    zval   pval   ci.lb   ci.ub      
+intrcpt     0.282  0.187   1.507  0.132  -0.085   0.649      
+ablat      -0.030  0.005  -5.377  &lt;.001  -0.040  -0.019  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Unconditional Model with Fixed Study Effects
+
+tau^2 (estimated amount of residual heterogeneity):     0
+tau (square root of estimated tau^2 value):             0
+I^2 (residual heterogeneity / unaccounted variability): 0.00%
+H^2 (unaccounted variability / sampling variability):   1.00
+
+Tests for Residual Heterogeneity:
+Wld(df = 11) = 25.095, p-val = 0.009
+LRT(df = 11) = 25.014, p-val = 0.009
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 143.181, p-val &lt; .001
+
+Model Results:
+
+         estimate     se     zval   pval   ci.lb   ci.ub      
+intrcpt     0.399  0.082    4.851  &lt;.001   0.238   0.560  *** 
+ablat      -0.033  0.003  -11.966  &lt;.001  -0.039  -0.028  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(update_rma(res, model=&quot;CM.AL&quot;))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Approximate Likelihood
+
+tau^2 (estimated amount of residual heterogeneity):     0.032
+tau (square root of estimated tau^2 value):             0.179
+I^2 (residual heterogeneity / unaccounted variability): 45.97%
+H^2 (unaccounted variability / sampling variability):   1.85
+
+Tests for Residual Heterogeneity:
+Wld(df = 11) = 29.895, p-val = 0.002
+LRT(df = 11) = 30.013, p-val = 0.002
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 31.169, p-val &lt; .001
+
+Model Results:
+
+         estimate     se    zval   pval   ci.lb   ci.ub      
+intrcpt     0.293  0.187   1.568  0.117  -0.073   0.659      
+ablat      -0.030  0.005  -5.583  &lt;.001  -0.040  -0.019  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -186,7 +245,16 @@ Model Results:
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 94 of 94).</strong> This name&#x27;s group (9 exported names) passed a translation test: 94 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 94 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>res$call (match.call(): function name and argument names in R&#x27;s order)</dd>
+<dt>R reference cases</dt><dd>11</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>11 of the 11 R cases matched, 0 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0 (first run on 5 December 2026 at 11:01, after the fixes made at about 10:51 (not blind to them), with R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0 and ape 5.8.1; post-fix rerun on 6 December 2026 of the Python side only, against the same stored R results and tolerances (not blind to the fixes): this rerun is the basis of the label)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Checked against the nearest R behaviour because these names have no R function of their own; the R function, option, dataset or file read that each stands for is named in the group label. No change was made to the comparison after its first run (adapters, R results, tolerances and inputs were fixed before it). Cases held only to &#x27;both sides stop&#x27; (kind T) show only that both sides stop, not that the messages agree. Not covered: 4 R datasets that Python does not bundle, and 37 Python names with no R function at all. Three passes compare empty or NULL results. The counts rest on the comparison&#x27;s own rule; a second check counts 656 matches and 8 not matched when a missing name is counted as a failure. Post-fix rerun, 6 December 2026, not blind: the first run on 5 December matched 660 of the 664 cases; after <code>metafor</code> for Python was fixed, the Python side was run again against the same stored R results and the same tolerances and matched 662 of the 664. No case changed from matched to unmatched. The two unmatched cases are read as a fault of the comparison script, not of <code>metafor</code> for Python: R&#x27;s reporter() stops with the same message as Python, but the script took an empty file left on disk as written output. This page&#x27;s label rests on the rerun (662 of 664). No case of this group changed in the rerun. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#ln_match_call_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

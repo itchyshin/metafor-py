@@ -5,7 +5,7 @@
 # `vcov`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vcov(x, type=&quot;fixed&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2065-L2128">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vcov(x, type=&quot;fixed&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2108-L2171">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -96,16 +96,9 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[[ 8.46570223e+02 -1.78375158e-01 -4.27217686e-01]
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (81 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(vcov(res))</code></p><pre class="out">[[ 8.46570223e+02 -1.78375158e-01 -4.27217686e-01]
  [-1.78375158e-01  1.04735594e-04  8.89397020e-05]
- [-4.27217686e-01  8.89397020e-05  2.15614447e-04]]
-[[0.436 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
+ [-4.27217686e-01  8.89397020e-05  2.15614447e-04]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(vcov(res, type=&quot;marginal&quot;), dtype=float), 3))</code></p><pre class="out">[[0.436 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
   0.   ]
  [0.    0.305 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
   0.   ]
@@ -130,8 +123,7 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
  [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.643
   0.   ]
  [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-  0.182]]
-[[ 0.075  0.066  0.037 -0.024  0.009  0.059  0.006 -0.014  0.018  0.034
+  0.182]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(vcov(res, type=&quot;fitted&quot;), dtype=float), 3))</code></p><pre class="out">[[ 0.075  0.066  0.037 -0.024  0.009  0.059  0.006 -0.014  0.018  0.034
    0.003  0.012 -0.011]
  [ 0.066  0.072  0.04   0.011 -0.009  0.056 -0.004 -0.023  0.012  0.038
   -0.007  0.014 -0.   ]
@@ -156,12 +148,32 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
  [ 0.012  0.014  0.015  0.021  0.012  0.013  0.013  0.014  0.014  0.015
    0.013  0.015  0.017]
  [-0.011 -0.     0.008  0.047  0.008 -0.002  0.012  0.02   0.01   0.01
-   0.013  0.017  0.029]]
-[[ 0.361 -0.066 -0.037  0.024 -0.009 -0.059 -0.006  0.014 -0.018 -0.034
+   0.013  0.017  0.029]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(vcov(res, type=&quot;resid&quot;), dtype=float), 3))</code></p><pre class="out">[[ 0.361 -0.066 -0.037  0.024 -0.009 -0.059 -0.006  0.014 -0.018 -0.034
   -0.003 -0.012  0.011]
  [-0.066  0.233 -0.04  -0.011  0.009 -0.056  0.004  0.023 -0.012 -0.038
    0.007 -0.014  0.   ]
  [-0.037 -0.04   0.501 -0.014 -0.004 -0.032 -0.006  0.002 -0.013 -0.025
+  -0.005 -0.015 -0.008]
+ [ 0.024 -0.011 -0.014  0.025  0.022  0.006  0.005 -0.003  0.    -0.018
+   0.004 -0.021 -0.047]
+ [-0.009  0.009 -0.004  0.022  0.122 -0.006 -0.031 -0.036 -0.022 -0.004
+  -0.032 -0.012 -0.008]
+ [-0.059 -0.056 -0.032  0.006 -0.006  0.07  -0.005  0.01  -0.016 -0.03
+  -0.003 -0.013  0.002]
+ [-0.006  0.004 -0.006  0.005 -0.031 -0.005  0.308 -0.03  -0.019 -0.006
+  -0.026 -0.013 -0.012]
+ [ 0.014  0.023  0.002 -0.003 -0.036  0.01  -0.03   0.073 -0.019  0.001
+  -0.032 -0.014 -0.02 ]
+ [-0.018 -0.012 -0.013  0.    -0.022 -0.016 -0.019 -0.019  0.15  -0.013
+  -0.019 -0.014 -0.01 ]
+ [-0.034 -0.038 -0.025 -0.018 -0.004 -0.03  -0.006  0.001 -0.013  0.16
+  -0.005 -0.015 -0.01 ]
+ [-0.003  0.007 -0.005  0.004 -0.032 -0.003 -0.026 -0.032 -0.019 -0.005
+   0.096 -0.013 -0.013]
+ [-0.012 -0.014 -0.015 -0.021 -0.012 -0.013 -0.013 -0.014 -0.014 -0.015
+  -0.013  0.628 -0.017]
+ [ 0.011  0.    -0.008 -0.047 -0.008  0.002 -0.012 -0.02  -0.01  -0.01
+  -0.013 -0.017  0.153]]</pre></details>
 ```
 
 ```{raw} html
@@ -171,37 +183,80 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)&quot;, matched: 1103 of 1144 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)&quot;, matched: 10 of 15 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)&quot;, matched: 10 of 11 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;vcov() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 94 of 96 recorded R cases and the record lists gaps (see the gap line); for the group &quot;vcov() on rma_ls fits (fits comparison)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;vcov (type fixed / beta / alpha / obs, all classes)&quot;, matched: 107 of 112 recorded R cases and the record lists gaps (see the gap line); for the group &quot;vcov() on rma_mv fits (methods comparison)&quot;, matched: 16 of 16 recorded R cases; for the group &quot;vcov() on rma_glmm fits (methods comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;vcov() on rma_uni fits (fits comparison)&quot;, matched: 3 of 3 recorded R cases; for the group &quot;vcov() on selmodel fits (fits comparison)&quot;, matched: 1 of 1 recorded R cases; for the group &quot;vcov() on rma_mv fits (fits comparison)&quot;, matched: 8 of 8 recorded R cases; for the group &quot;vcov() on rma_glmm fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)</dd>
-<dt>R reference cases</dt><dd>1144</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1103 of the 1144 R cases matched, 41 did not; 32 of the 1144 are R errors, which Python also raised with the same text in 32; largest relative gap among passing value cases 3.3e-08 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>sigma() is missing for rma_uni and rma_ls (32 cases). Location-scale fits: se.alpha differs by 8e-7 relative (ML) and 2.5e-5 (REML) (4 cases). vcov(type obs or resid) under na.exclude returns fewer rows than R (2 cases). The na.action argument is accepted although R disregards it (3 cases, a implementation extension).</dd>
+<dt>Group</dt><dd>vcov() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>96</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>94 of the 96 R cases matched, 2 did not; 0 of the 96 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 1.5e-09 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. u-ML-ls|vcov, u-REML-ls|vcov: location-scale fits: se.alpha differs from R by 7.6e-7 (ML) and 1.9e-6 (REML) relative, the alpha part of vcov by 1.5e-6 and 3.7e-6; both sides take them from a numerically differentiated Hessian</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 363 of the 1144 cases are not checked for names. </p>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 95 of the 96 cases are not checked for names. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>vcov() on rma_ls fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. lsvcov/bcg, lsvcov/bcg-alpha: vcov of the scale coefficients differs by 3.8e-5 to 1.3e-4 relative (numerically differentiated Hessian) (2 with numeric difference beyond the tolerance; largest relative gap listed among them 1.4e-04). The record&#x27;s own check of R against R (every non-integer input moved by one unit in the last place) fails the same tolerance for 2 of these 2 case(s): lsvcov/bcg, lsvcov/bcg-alpha</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_ls fits&quot; (10 of 15 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)</dd>
-<dt>R reference cases</dt><dd>15</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 15 R cases matched, 5 did not; 0 of the 15 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match: 5 with numeric difference beyond the tolerance; largest relative gap listed among them 1.4e-04; first ids lsanova/bcg-att, lsconfint/bcg-alpha1, lsvcov/bcg</dd>
+<dt>Group</dt><dd>vcov (type fixed / beta / alpha / obs, all classes)</dd>
+<dt>R reference cases</dt><dd>112</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 112 R cases matched, 5 did not; 5 of the 112 are R errors, which Python also raised with the same text in 5; of the 5 that did not match, 3 were classed as R numerical noise and 2 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match. 3 case(s) (l_1/vcov, l_3/vcov, l_1/vcov/alpha): rma_ls at a degenerate scale fit (Hessian of alpha 5e4 to 3e9, or alpha moving by 2.5e-7): R&#x27;s own value changes or turns NA under a change of 1e-12 in one input, so it is classed as R numerical noise; 2 case(s) (g_cmel/vcov, g_irr/vcov): rma_glmm optimum differs by more than the kind B tolerance (UM.FS ci.lb by 1.2e-7, IRR beta by 1e-6 and logLik by 4.7e-5, CM.EL se by 2.6e-5 and vcov by 1.1e-5)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1 and 2, ties, zero variances); each case is counted for the generic its call exercises, and a case matches only if all its numbers and, where printed text is compared, its text agree, or R and Python both stop with the same message. R has no working confint or anova for rma_glmm and no anova for rma_mh or rma_peto; Python stops with the same text there, and those cases count as matched. Names are compared only where the Python result carries names. Not compared: printed text of logLik, AIC, BIC, coef and vcov (R returns classed objects). Not covered: selection models, robust, permutest, profile, blup; rma_glmm CM.AL and conditional IRR models; confint on rma_mv with UN structure over all components; predict(na_action) and confint(control) on rma_mv. A case is classed as R numerical noise when R&#x27;s own value or text moves under a change of 1e-12 in one input by more than the tolerance; such a case still counts as not matched. A second check re-counted every figure and re-ran failing cases by hand. It notes that 27 of the 150 error cases that match are errors at the fit step, before the function itself is reached, and that 9 matches lie above half of the tolerance. The comparison script had three faults of its own, repaired after the first run (1646 of 1781 matched at first); the first run is kept. Post-fix rerun, 6 December 2026: the first comparison gave 1646 of 1781 (1690 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 1728 of 1781, and no case changed from matched to unmatched. Of the 38 cases that changed to matched, 26 are one change of the wording of an error message and only 12 are changes in numbers or printed output; some matches are on R&#x27;s own incidental error messages. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)</dd>
-<dt>R reference cases</dt><dd>11</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 11 R cases matched, 1 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.7e-09 (kind B) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match: 1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.5e-02; first ids selconfint/bcg-delta1</dd>
+<dt>Group</dt><dd>vcov() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>16</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>16 of the 16 R cases matched, 0 did not; 0 of the 16 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 8.1e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#methods">this group on the Verification page</a>.</p>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 16 of the 16 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>vcov() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.2e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. Names are compared only where the Python result carries names; 6 of the 6 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>vcov() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (172 of 175 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>vcov() on selmodel fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 6 per-function groups that replace the group &quot;result methods of selmodel fits&quot; (10 of 11 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>vcov() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>vcov() on rma_glmm fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 1 of the 2 are R errors, which Python also raised with the same text in 1 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_glmm fits&quot; (16 of 16 cases in all): each case is counted for the function its R call ends in. 1 of the 2 cases are R errors (R itself stops), so 1 compare computed values. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_vcov">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

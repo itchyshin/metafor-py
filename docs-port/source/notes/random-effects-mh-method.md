@@ -74,7 +74,7 @@ fig, ax = render(r["trace"], figsize=(8, 4.5)); fig.set_size_inches(8, 4.5)
 fig.savefig("forest_Python.png", dpi=150); plt.close(fig)
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started) .
+The snippets run on their own from the project folder (see Getting started) .
 
 ## Output
 

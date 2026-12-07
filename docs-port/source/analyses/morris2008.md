@@ -68,7 +68,7 @@ fig, ax = render(fp["trace"], figsize=(6.7, 4.4)); fig.set_size_inches(6.7, 4.4)
 fig.savefig("forest-py.png", dpi=150); plt.close(fig)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

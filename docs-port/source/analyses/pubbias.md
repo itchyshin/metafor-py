@@ -85,6 +85,29 @@ m.plot_selmodel(m.selmodel(res, type="negexp"))
 
 In Python the calls are made with `draw=False` and the recorded drawing is rendered to an image with `metafor.plot_render.render`. The scripts hold the exact code, including the image sizes.
 
+## Output
+
+What the code above prints:
+
+```text
+random-effects fit [0.21888977] [0.04939579] 0.02239517493128792
+regtest sei 2.1055070024313447 0.035247198423027495 0.021609667878164235 -0.17744167387677065 0.22066100963309912
+regtest vi 1.839607373815951 0.0658259010168085 0.14054684231394285 0.0194981323718494 0.2615955522560363
+regtest lm 2.3824144166025643 0.02276419970340669 35 0.005037323075463597 -0.16935367122428294 0.17942831737521012
+ranktest 0.14414414414414414 0.2156881246696123
+trimfill L0 7 4.039937260046916 [0.17447117] [0.07954674] [0.2693956]
+trimfill R0 7 4.0 [0.17447117] [0.07954674] [0.2693956]
+fsn Rosenthal 393.0
+fsn Orwin 37.0
+fsn Rosenberg 202.0
+fsn General 112.0
+tes 7 7.0244184718049105 0.9965237731916282 0.00010477572921915179 0.5040835025207542 0.10283370342677209
+selmodel stepfun [0.19440154] 0.016622629712481487 0.7643952430312769 0.5989381987525157 0.11705272748246287 0.7322532918273605
+selmodel negexp [0.00488639] 0.026217277234634243 [2.77677842] [1.54162094] 4.127702396899533 0.0421865910856211
+selmodel halfnorm [0.10111117] 0.032101963477261984 [2.02868338] [1.41262153] 2.5336618708308087 0.11144132599183898
+selmodel logistic [0.03238775] 0.029190412710735837 [3.19686912] [1.54012655] 3.6886984682368933 0.05478234869617624
+```
+
 ## Results
 
 ### Funnel plots
@@ -109,101 +132,6 @@ Selection function of the negative exponential model (relative likelihood that a
 
 The observed p-values are marked as a rug along the bottom axis.
 
-### The random-effects model
-
-| Quantity | Python |
-|---|---|
-| Pooled log odds ratio | 0.21889 |
-| standard error | 0.0493958 |
-| tau^2 | 0.0223952 |
-| I^2 (%) | 29.57 |
-
-### Tests for funnel plot asymmetry
-
-| Test | Python |
-|---|---|
-| regression on standard error: test statistic | 2.10551 |
-| regression on standard error: p-value | 0.0352472 |
-| regression on standard error: limit estimate (effect at standard error zero) | 0.0216097 |
-| regression on standard error: limit estimate, CI lower | -0.177442 |
-| regression on standard error: limit estimate, CI upper | 0.220661 |
-| regression on sampling variance: test statistic | 1.83961 |
-| regression on sampling variance: p-value | 0.0658259 |
-| regression on sampling variance: limit estimate (effect at standard error zero) | 0.140547 |
-| regression on sampling variance: limit estimate, CI lower | 0.0194981 |
-| regression on sampling variance: limit estimate, CI upper | 0.261596 |
-| weighted regression (t test): test statistic | 2.38241 |
-| weighted regression (t test): p-value | 0.0227642 |
-| weighted regression (t test): limit estimate (effect at standard error zero) | 0.00503732 |
-| weighted regression (t test): limit estimate, CI lower | -0.169354 |
-| weighted regression (t test): limit estimate, CI upper | 0.179428 |
-| rank correlation: Kendall's tau | 0.144144 |
-| rank correlation: p-value | 0.215688 |
-
-### Trim and fill
-
-| Estimator and quantity | Python |
-|---|---|
-| L0: missing studies (k0) | 7 |
-| L0: standard error of k0 | 4.03994 |
-| L0: adjusted log odds ratio | 0.174471 |
-| L0: CI lower | 0.0795467 |
-| L0: CI upper | 0.269396 |
-| L0: tau^2 after filling | 0.0244557 |
-| R0: missing studies (k0) | 7 |
-| R0: standard error of k0 | 4 |
-| R0: adjusted log odds ratio | 0.174471 |
-| R0: CI lower | 0.0795467 |
-| R0: CI upper | 0.269396 |
-| R0: tau^2 after filling | 0.0244557 |
-
-### Fail-safe N and test of excess significance
-
-| Quantity | Python |
-|---|---|
-| fail-safe N, Rosenthal | 393 |
-| fail-safe N, Orwin | 37 |
-| fail-safe N, Rosenberg | 202 |
-| fail-safe N, General | 112 |
-| excess significance: observed significant | 7 |
-| excess significance: expected significant | 7.02442 |
-| excess significance: observed / expected | 0.996524 |
-| excess significance: chi-square | 0.000104776 |
-| excess significance: p-value | 0.504084 |
-| excess significance: limit estimate (effect size at which this test's p-value is 0.10) | 0.102834 |
-
-### Selection models
-
-| Model and quantity | Python |
-|---|---|
-| stepfun: adjusted log odds ratio | 0.194402 |
-| stepfun: standard error | 0.0797835 |
-| stepfun: tau^2 | 0.0166226 |
-| stepfun: selection parameter (delta) | 0.764395 |
-| stepfun: standard error of delta | 0.598938 |
-| stepfun: likelihood ratio test | 0.117053 |
-| stepfun: p-value | 0.732253 |
-| negexp: adjusted log odds ratio | 0.00488639 |
-| negexp: standard error | 0.155763 |
-| negexp: tau^2 | 0.0262173 |
-| negexp: selection parameter (delta) | 2.77678 |
-| negexp: standard error of delta | 1.54162 |
-| negexp: likelihood ratio test | 4.1277 |
-| negexp: p-value | 0.0421866 |
-| halfnorm: adjusted log odds ratio | 0.101111 |
-| halfnorm: standard error | 0.117468 |
-| halfnorm: tau^2 | 0.032102 |
-| halfnorm: selection parameter (delta) | 2.02868 |
-| halfnorm: standard error of delta | 1.41262 |
-| halfnorm: likelihood ratio test | 2.53366 |
-| halfnorm: p-value | 0.111441 |
-| logistic: adjusted log odds ratio | 0.0323878 |
-| logistic: standard error | 0.15022 |
-| logistic: tau^2 | 0.0291904 |
-| logistic: selection parameter (delta) | 3.19687 |
-| logistic: standard error of delta | 1.54013 |
-| logistic: likelihood ratio test | 3.6887 |
-| logistic: p-value | 0.0547823 |
 
 ## How to read this
 

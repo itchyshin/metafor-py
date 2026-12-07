@@ -5,7 +5,7 @@
 # `escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Calculate Effect Sizes and Outcome Measures</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.escalc(</span><span class="sig-l">    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,</span><span class="sig-l">    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,</span><span class="sig-l">    sd2i=None, xi=None, mi=None, ri=None, ti=None, fi=None, pi=None, sdi=None,</span><span class="sig-l">    r2i=None, mini=None, maxi=None, ni=None, yi=None, vi=None, sei=None,</span><span class="sig-l">    data=None, slab=None, flip=None, subset=None, include=None, add=None,</span><span class="sig-l">    to=&quot;only0&quot;, drop00=False, vtype=&quot;LS&quot;, correct=True, cutoff=None,</span><span class="sig-l">    var_names=(&#x27;yi&#x27;, &#x27;vi&#x27;), add_measure=False, append=True, replace=True,</span><span class="sig-l">    digits=None, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc.py#L691-L1231">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Calculate Effect Sizes and Outcome Measures</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.escalc(</span><span class="sig-l">    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,</span><span class="sig-l">    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,</span><span class="sig-l">    sd2i=None, xi=None, mi=None, ri=None, ti=None, fi=None, pi=None, sdi=None,</span><span class="sig-l">    r2i=None, mini=None, maxi=None, ni=None, yi=None, vi=None, sei=None,</span><span class="sig-l">    data=None, slab=None, flip=None, subset=None, include=None, add=None,</span><span class="sig-l">    to=&quot;only0&quot;, drop00=False, vtype=&quot;LS&quot;, correct=True, cutoff=None,</span><span class="sig-l">    var_names=(&#x27;yi&#x27;, &#x27;vi&#x27;), add_measure=False, append=True, replace=True,</span><span class="sig-l">    digits=None, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc.py#L693-L1233">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -462,26 +462,19 @@ print(escalc(measure="SMD", yi="yi", vi="vi", data=d, slab=["Study ID: %d" % i f
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (201 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
 13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
         yi     vi 
 1  -0.8893 0.3256 
@@ -496,38 +489,158 @@ print(escalc(measure="SMD", yi="yi", vi="vi", data=d, slab=["Study ID: %d" % i f
 10 -1.3713 0.0730 
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
-13 -0.0173 0.0714 
-
-{'trial': array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13]), 'author': array(['Aronson', 'Ferguson & Simes', 'Rosenthal et al',
-       'Hart & Sutherland', 'Frimodt-Moller et al', 'Stein & Aronson',
-       'Vandiviere et al', 'TPT Madras', 'Coetzee & Berjak',
-       'Rosenthal et al', 'Comstock et al', 'Comstock & Webster',
-       'Comstock et al'], dtype=object), 'year': array([1948, 1949, 1960, 1977, 1973, 1953, 1973, 1980, 1968, 1961, 1974,
-       1969, 1976]), 'tpos': array([  4.,   6.,   3.,  62.,  33., 180.,   8., 505.,  29.,  17., 186.,
-         5.,  nan]), 'tneg': array([  119.,   300.,   228., 13536.,  5036.,  1361.,  2537., 87886.,
-        7470.,  1699., 50448.,  2493.,    nan]), 'cpos': array([ 11.,  29.,  11., 248.,  47., 372.,  10., 499.,  45.,  65., 141.,
-         3.,  nan]), 'cneg': array([  128.,   274.,   209., 12619.,  5761.,  1079.,   619., 87892.,
-        7232.,  1600., 27197.,  2338.,    nan]), 'ablat': array([44, 55, 42, 52, 13, 44, 19, 13, 27, 42, 18, 33, 33]), 'alloc': array(['random', 'random', 'random', 'random', 'alternate', 'alternate',
-       'random', 'random', 'random', 'systematic', 'systematic',
-       'systematic', 'systematic'], dtype=object), 'yi': array([        nan,         nan,         nan,         nan,         nan,
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cols)</code></p><pre class="out">{&#x27;trial&#x27;: array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13]), &#x27;author&#x27;: array([&#x27;Aronson&#x27;, &#x27;Ferguson &amp; Simes&#x27;, &#x27;Rosenthal et al&#x27;,
+       &#x27;Hart &amp; Sutherland&#x27;, &#x27;Frimodt-Moller et al&#x27;, &#x27;Stein &amp; Aronson&#x27;,
+       &#x27;Vandiviere et al&#x27;, &#x27;TPT Madras&#x27;, &#x27;Coetzee &amp; Berjak&#x27;,
+       &#x27;Rosenthal et al&#x27;, &#x27;Comstock et al&#x27;, &#x27;Comstock &amp; Webster&#x27;,
+       &#x27;Comstock et al&#x27;], dtype=object), &#x27;year&#x27;: array([1948, 1949, 1960, 1977, 1973, 1953, 1973, 1980, 1968, 1961, 1974,
+       1969, 1976]), &#x27;tpos&#x27;: array([  4.,   6.,   3.,  62.,  33., 180.,   8., 505.,  29.,  17., 186.,
+         5.,  nan]), &#x27;tneg&#x27;: array([  119.,   300.,   228., 13536.,  5036.,  1361.,  2537., 87886.,
+        7470.,  1699., 50448.,  2493.,    nan]), &#x27;cpos&#x27;: array([ 11.,  29.,  11., 248.,  47., 372.,  10., 499.,  45.,  65., 141.,
+         3.,  nan]), &#x27;cneg&#x27;: array([  128.,   274.,   209., 12619.,  5761.,  1079.,   619., 87892.,
+        7232.,  1600., 27197.,  2338.,    nan]), &#x27;ablat&#x27;: array([44, 55, 42, 52, 13, 44, 19, 13, 27, 42, 18, 33, 33]), &#x27;alloc&#x27;: array([&#x27;random&#x27;, &#x27;random&#x27;, &#x27;random&#x27;, &#x27;random&#x27;, &#x27;alternate&#x27;, &#x27;alternate&#x27;,
+       &#x27;random&#x27;, &#x27;random&#x27;, &#x27;random&#x27;, &#x27;systematic&#x27;, &#x27;systematic&#x27;,
+       &#x27;systematic&#x27;, &#x27;systematic&#x27;], dtype=object), &#x27;yi&#x27;: array([        nan,         nan,         nan,         nan,         nan,
                nan,         nan,         nan,         nan,         nan,
-               nan,         nan, -0.01731395]), 'vi': array([       nan,        nan,        nan,        nan,        nan,
+               nan,         nan, -0.01731395]), &#x27;vi&#x27;: array([       nan,        nan,        nan,        nan,        nan,
               nan,        nan,        nan,        nan,        nan,
-              nan,        nan, 0.07140466])}
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+              nan,        nan, 0.07140466])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat2)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   NA    NA   NA    NA    33 systematic 
+        yi     vi 
+1  -0.8893 0.3256 
+2  -1.5854 0.1946 
+3  -1.3481 0.4154 
+4  -1.4416 0.0200 
+5  -0.2175 0.0512 
+6  -0.7861 0.0069 
+7  -1.6209 0.2230 
+8   0.0120 0.0040 
+9  -0.4694 0.0564 
+10 -1.3713 0.0730 
+11 -0.3394 0.0124 
+12  0.4459 0.5325 
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg, subset=[1, 2, 3, 4, 5, 6]))</code></p><pre class="out">  trial               author year tpos  tneg cpos  cneg ablat     alloc      yi 
+1     1              Aronson 1948    4   119   11   128    44    random -0.8893 
+2     2     Ferguson &amp; Simes 1949    6   300   29   274    55    random -1.5854 
+3     3      Rosenthal et al 1960    3   228   11   209    42    random -1.3481 
+4     4    Hart &amp; Sutherland 1977   62 13536  248 12619    52    random -1.4416 
+5     5 Frimodt-Moller et al 1973   33  5036   47  5761    13 alternate -0.2175 
+6     6      Stein &amp; Aronson 1953  180  1361  372  1079    44 alternate -0.7861 
+      vi 
+1 0.3256 
+2 0.1946 
+3 0.4154 
+4 0.0200 
+5 0.0512 
+6 0.0069 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg, include=[1, 2, 3, 4, 5, 6]))</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+1      1              Aronson 1948    4   119   11   128    44     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
+        yi     vi 
+1  -0.8893 0.3256 
+2  -1.5854 0.1946 
+3  -1.3481 0.4154 
+4  -1.4416 0.0200 
+5  -0.2175 0.0512 
+6  -0.7861 0.0069 
+7       NA     NA 
+8       NA     NA 
+9       NA     NA 
+10      NA     NA 
+11      NA     NA 
+12      NA     NA 
+13      NA     NA </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;RR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=bcg, var_names=(&quot;lnrr&quot;, &quot;var&quot;)))</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+1      1              Aronson 1948    4   119   11   128    44     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
+      lnrr    var 
+1  -0.8893 0.3256 
+2  -1.5854 0.1946 
+3  -1.3481 0.4154 
+4  -1.4416 0.0200 
+5  -0.2175 0.0512 
+6  -0.7861 0.0069 
+7  -1.6209 0.2230 
+8   0.0120 0.0040 
+9  -0.4694 0.0564 
+10 -1.3713 0.0730 
+11 -0.3394 0.0124 
+12  0.4459 0.5325 
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+1      1              Aronson 1948    4   119   11   128    44     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
+3      3      Rosenthal et al 1960    3   228   11   209    42     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
+5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
+7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
+8      8           TPT Madras 1980  505 87886  499 87892    13     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
+10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
+11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
+13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
+        yi     vi 
+1  -0.8893 0.3256 
+2  -1.5854 0.1946 
+3  -1.3481 0.4154 
+4  -1.4416 0.0200 
+5  -0.2175 0.0512 
+6  -0.7861 0.0069 
+7  -1.6209 0.2230 
+8   0.0120 0.0040 
+9  -0.4694 0.0564 
+10 -1.3713 0.0730 
+11 -0.3394 0.0124 
+12  0.4459 0.5325 
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat[&quot;yi&quot;])</code></p><pre class="out">[-0.88931133 -1.58538866 -1.34807315 -1.44155119 -0.21754732 -0.78611559
+ -1.62089822  0.01195233 -0.46941765 -1.3713448  -0.33935883  0.4459134
+ -0.01731395]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(d)</code></p><pre class="out">{&#x27;id&#x27;: array([ 100.,  308., 1596., 2479., 9021., 9028.,  161.,  172.,  537.,
+       7049.]), &#x27;yi&#x27;: array([-0.33,  0.32,  0.39,  0.31,  0.17,  0.64, -0.33,  0.15, -0.02,
+        0.  ]), &#x27;vi&#x27;: array([0.084, 0.035, 0.017, 0.034, 0.072, 0.117, 0.102, 0.093, 0.012,
+       0.067]), &#x27;random&#x27;: array([0., 0., 0., 0., 0., 0., 1., 1., 1., 1.]), &#x27;intensity&#x27;: array([7., 3., 7., 5., 7., 7., 4., 4., 5., 6.])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(escalc(measure=&quot;SMD&quot;, yi=&quot;yi&quot;, vi=&quot;vi&quot;, data=d, slab=[&quot;Study ID: %d&quot; % i for i in d[&quot;id&quot;]], digits=3))</code></p><pre class="out">     id     yi    vi random intensity 
+1   100 -0.330 0.084      0         7 
+2   308  0.320 0.035      0         3 
+3  1596  0.390 0.017      0         7 
+4  2479  0.310 0.034      0         5 
+5  9021  0.170 0.072      0         7 
+6  9028  0.640 0.117      0         7 
+7   161 -0.330 0.102      1         4 
+8   172  0.150 0.093      1         4 
+9   537 -0.020 0.012      1         5 
+10 7049  0.000 0.067      1         6 </pre></details>
 ```
 
 ```{raw} html
@@ -537,15 +650,23 @@ print(escalc(measure="SMD", yi="yi", vi="vi", data=d, slab=["Study ID: %d" % i f
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 993 of 999 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;escalc (88 measures with a value case; HR and HD give an R error), all checks of the result table&quot;, matched: 993 of 999 recorded R cases and the record lists gaps (see the gap line); for the group &quot;escalc (one non-default value for each of the 46 formal arguments of R&#x27;s escalc; each argument tried once on small data)&quot;, matched: 45 of 46 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>escalc (88 measures with a value case; HR and HD give an R error), all checks of the result table</dd>
 <dt>R reference cases</dt><dd>999</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>993 of the 999 R cases matched, 6 did not; 170 of the 999 are R errors, which Python also raised with the same text in 170; largest relative gap among passing value cases 7.3e-12 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>993 of the 999 R cases matched, 6 did not; 170 of the 999 are R errors, which Python also raised with the same text in 170; largest relative gap among passing value cases 7.3e-12 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>RTET with zero cells (4 cases): R&#x27;s own value comes from a numerically differentiated Hessian on a flat boundary and Python gives NA or a value 7 percent away. SMD1 and SMD1H with 900000 per group (2 cases, relative gap 9.3e-10): R&#x27;s lgamma rounds as a fused multiply-add on arm64.</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">One suite and one count. The 27 November record listed 2491 R cases against 2254 passes; this record replaces it for the same names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>escalc (one non-default value for each of the 46 formal arguments of R&#x27;s escalc; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>46</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>45 of the 46 argument rows matched, 1 did not; previous run 45 of 46; 1 of the 46 are rows where R also stops, 1 with the same message as Python (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. 1 case(s) (escalc cutoff): R stops too, with the same message (object &#x27;addtxt&#x27; not found); counted as not matched here because the record does not count it among the matches</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 45 matches, R&#x27;s own result changes with the argument in 40, and in 4 it does not (the row shows only that Python accepts the argument). </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#escalc">this group on the Verification page</a>.</p>
 ```
 

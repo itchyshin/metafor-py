@@ -67,7 +67,7 @@ ax.tick_params(axis="x", labelsize=8.5)
 fig.savefig("forest_Python.png", dpi=200); plt.close(fig)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) and `trials.csv` is in the working directory.
+These snippets run on their own from the project folder (see Getting started) and `trials.csv` is in the working directory.
 
 ## Figures
 

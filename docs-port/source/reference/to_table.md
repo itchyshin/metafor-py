@@ -5,7 +5,7 @@
 # `to_table`
 
 ```{raw} html
-<p class="rd-title sig-summary">Convert Data from Vector to Table Format</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.to_table(</span><span class="sig-l">    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,</span><span class="sig-l">    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,</span><span class="sig-l">    sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None,</span><span class="sig-l">    data=None, slab=None, subset=None, add=0.5, to=&quot;none&quot;, drop00=False,</span><span class="sig-l">    rows=None, cols=None, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1125-L1298">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Convert Data from Vector to Table Format</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.to_table(</span><span class="sig-l">    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,</span><span class="sig-l">    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,</span><span class="sig-l">    sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None,</span><span class="sig-l">    data=None, slab=None, subset=None, add=0.5, to=&quot;none&quot;, drop00=False,</span><span class="sig-l">    rows=None, cols=None, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1137-L1310">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -203,13 +203,7 @@ print(dat)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[[[4.0000e+00 6.0000e+00 3.0000e+00 6.2000e+01 3.3000e+01 1.8000e+02
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (25 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">[[[4.0000e+00 6.0000e+00 3.0000e+00 6.2000e+01 3.3000e+01 1.8000e+02
    8.0000e+00 5.0500e+02 2.9000e+01 1.7000e+01 1.8600e+02 5.0000e+00
    2.7000e+01]
   [1.1900e+02 3.0000e+02 2.2800e+02 1.3536e+04 5.0360e+03 1.3610e+03
@@ -221,19 +215,17 @@ print(dat)
    2.9000e+01]
   [1.2800e+02 2.7400e+02 2.0900e+02 1.2619e+04 5.7610e+03 1.0790e+03
    6.1900e+02 8.7892e+04 7.2320e+03 1.6000e+03 2.7197e+04 2.3380e+03
-   1.7825e+04]]]
-[[[  9.   8.   3.   6.   7.  20.]
+   1.7825e+04]]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">[[[  9.   8.   3.   6.   7.  20.]
   [413. 263. 487. 237. 489. 507.]]
 
  [[ 19.  19.  13.   9.  23.  50.]
-  [398. 245. 435. 241. 483. 405.]]]
-[[[ 55.  27.  64.  66.  14.  19.  52.  21.  30.]
+  [398. 245. 435. 241. 483. 405.]]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">[[[ 55.  27.  64.  66.  14.  19.  52.  21.  30.]
   [ 47.   7.  17.  20.   8.   7.  45.  16.  27.]
   [155.  31.  75.  18.   8.  57.  34. 110.  60.]]
 
  [[ 75.  29. 119. 137.  18.  18.  41.  31.  23.]
   [ 64.   4.  29.  48.  11.   4.  34.  27.  20.]
-  [156.  32.  71.  18.  13.  52.  33. 183.  52.]]]
+  [156.  32.  71.  18.  13.  52.  33. 183.  52.]]]</pre></details>
 ```
 
 ```{raw} html
@@ -247,7 +239,7 @@ print(dat)
 <dl class="ev">
 <dt>Group</dt><dd>to_table</dd>
 <dt>R reference cases</dt><dd>474</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>474 of the 474 R cases matched, 0 did not; 63 of the 474 are R errors, which Python also raised with the same text in 63; largest relative gap among passing value cases 2.1e-16 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>474 of the 474 R cases matched, 0 did not; 63 of the 474 are R errors, which Python also raised with the same text in 63; largest relative gap among passing value cases 2.1e-16 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

@@ -64,7 +64,7 @@ print(fit_cl.params, fit_cl.bse)
 
 Cross-check outside <code>metafor</code>, with statsmodels:
 
-These snippets run on their own from a clone of the repository (see Getting started) and the files in this folder are in the working directory.
+These snippets run on their own from the project folder (see Getting started) and the files in this folder are in the working directory.
 
 ## Output
 

@@ -62,7 +62,7 @@ pu = mf.llplot("OR", ai=ai, bi=bi, ci=ci, di=di, scale=False, draw=True)   # uns
 pu.fig.savefig("likelihood-py-unscaled.png", dpi=150)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) (Python also needs matplotlib for the figures).
+These snippets run on their own from the project folder (see Getting started) (Python also needs matplotlib for the figures).
 
 ## Output
 

@@ -9,7 +9,7 @@ orphan: true
 # `methods.anova.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for &#x27;anova.rma&#x27; Objects</p><p class="small">R help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.anova.rma</code>, <code>as.data.frame.list.anova.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li></ul>
+<p class="rd-title">Methods for &#x27;anova.rma&#x27; Objects</p><p class="small">R help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.anova.rma</code>, <code>as.data.frame.list.anova.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -100,20 +100,9 @@ print(as_data_frame(sav).format())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Test of Moderators (coefficients 2:3):
-QM(df = 2) = 1.2850, p-val = 0.5260
-
-  coefs       QM df      pval
-1   2:3 1.285017  2 0.5259714
-
-Hypothesis:                                     
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (33 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.2850, p-val = 0.5260</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav).format())</code></p><pre class="out">  coefs       QM df      pval
+1   2:3 1.285017  2 0.5259714</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">Hypothesis:                                     
 1: allocrandom - allocsystematic = 0 
 
 Results:
@@ -121,24 +110,18 @@ Results:
 1:  -0.3260 0.3104 -1.0501 0.2937   
 
 Test of Hypothesis:
-QM(df = 1) = 1.1027, p-val = 0.2937
-
-                                 hyp   estimate        se      zval      pval
-1: allocrandom - allocsystematic = 0 -0.3259536 0.3104031 -1.050098 0.2936731
-
-        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 
+QM(df = 1) = 1.1027, p-val = 0.2937</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav).format())</code></p><pre class="out">                                 hyp   estimate        se      zval      pval
+1: allocrandom - allocsystematic = 0 -0.3259536 0.3104031 -1.050098 0.2936731</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">        df     AIC     BIC    AICc   logLik     LRT   pval       QE  tau^2 
 Full     5 24.0269 26.8517 32.5984  -7.0135                 26.2034 0.0294 
 Reduced  2 29.3302 30.4601 30.5302 -12.6651 11.3032 0.0102 152.2330 0.2800 
              R^2 
 Full             
-Reduced 89.4967% 
-
-        df      AIC      BIC     AICc     logLik      LRT       pval        QE
+Reduced 89.4967% </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(as_data_frame(sav).format())</code></p><pre class="out">        df      AIC      BIC     AICc     logLik      LRT       pval        QE
 Full     5 24.02692 26.85167 32.59835  -7.013462       NA         NA  26.20344
 Reduced  2 29.33015 30.46005 30.53015 -12.665076 11.30323 0.01019428 152.23301
              tau^2      R^2
 Full    0.02941209       NA
-Reduced 0.28002817 89.49674
+Reduced 0.28002817 89.49674</pre></details>
 ```
 
 ```{raw} html

@@ -74,7 +74,7 @@ cum_year      = mf.cumul(re, order=dat["year"])
 print(cum_precision)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 R builds the grid of options with `expand.grid` and `sapply`. Python loops over `itertools.product` and collects the rows in a pandas `DataFrame`.
 

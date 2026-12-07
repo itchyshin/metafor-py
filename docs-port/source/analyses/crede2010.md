@@ -110,113 +110,149 @@ fig.savefig("correlations_Python.png", dpi=200)
 plt.close(fig)
 ```
 
+## Output
+
+What the code above prints, once the data set has been exported from R as the comment at the top of the code says (it is not bundled with the Python package):
+
+```text
+criterion
+grade    67
+gpa      30
+Name: count, dtype: int64
+1    48
+2     5
+9     1
+Name: count, dtype: int64
+
+Random-Effects Model (k = 67; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0511 (SE = 0.0104)
+tau (square root of estimated tau^2 value):      0.2261
+I^2 (total heterogeneity / total variability):   93.83%
+H^2 (total variability / sampling variability):  16.21
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4547  0.0300  15.1343  <.0001  0.3958  0.5136  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4257 0.3764 0.4727 0.0077 0.7171 
+
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0376  0.1939     54     no           studyid 
+sigma^2.2  0.0159  0.1259     67     no  studyid/sampleid 
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4798  0.0331  14.5167  <.0001  0.4151  0.5446  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4461 0.3928 0.4965 0.0221 0.7341 
+
+
+        df    AIC     BIC   AICc  logLik    LRT   pval        QE 
+Full     3 3.3911  9.9601 3.7782  1.3044               1068.7213 
+Reduced  2 6.5060 10.8853 6.6964 -1.2530 5.1149 0.0237 1068.7213 
+
+
+Random-Effects Model (k = 67; tau^2 estimator: HS)
+
+tau^2 (estimated amount of total heterogeneity): 0.0208 (SE = 0.0066)
+tau (square root of estimated tau^2 value):      0.1441
+I^2 (total heterogeneity / total variability):   90.57%
+H^2 (total variability / sampling variability):  10.61
+
+Test for Heterogeneity:
+Q(df = 66) = 741.1519, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4419  0.0355  12.4472  <.0001  0.3723  0.5115  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0382  0.1954     54     no           studyid 
+sigma^2.2  0.0161  0.1268     67     no  studyid/sampleid 
+
+Test for Residual Heterogeneity:
+QE(df = 65) = 1009.6949, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1700, p-val = 0.6801
+
+Model Results:
+
+              estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt         0.4732  0.0370  12.7761  <.0001   0.4006  0.5458  *** 
+classscience    0.0348  0.0843   0.4123  0.6801  -0.1305  0.2000      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0369  0.1922     54     no           studyid 
+sigma^2.2  0.0156  0.1247     67     no  studyid/sampleid 
+
+Test for Residual Heterogeneity:
+QE(df = 65) = 1050.5282, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.7802, p-val = 0.1821
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt    0.4919  0.0340  14.4582  <.0001   0.4252  0.5586  *** 
+decade     0.0440  0.0329   1.3342  0.1821  -0.0206  0.1085      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+   pred  ci.lb  ci.ub   pi.lb  pi.ub 
+ 0.3461 0.2502 0.4354 -0.1432 0.6995 
+```
+
 ## Results
 
 Attendance and class grades are clearly related. With samples nested in studies the mean correlation is 0.446 (95% interval 0.393 to 0.496);
 treating the samples as independent gives 0.426 (0.376 to 0.473), and the Hunter-Schmidt analysis of raw correlations gives 0.442 (0.372 to 0.511).
 The studies disagree a great deal: the 95% prediction interval for the correlation in a new sample runs from 0.02 to 0.73.
 For GPA the three-level mean correlation is 0.346 (0.250 to 0.435).
-
-### Data check
-
-| Data check | Python |
-|---|---|
-| Samples with a class grade | 67 |
-| Studies they come from | 54 |
-| Samples from science classes | 11 |
-| Samples with a grade point average | 30 |
-| Studies they come from (GPA) | 24 |
-| Sum of the 67 z values | 30.203 |
-| Sum of their sampling variances | 0.731315 |
-| Sum of the raw-correlation variances | 0.453978 |
-
-### Model 1: samples treated as independent (REML)
-
-| Model 1: samples treated as independent (REML) | Python |
-|---|---|
-| Mean z | 0.454688 |
-| Standard error | 0.0300436 |
-| CI lower | 0.395804 |
-| CI upper | 0.513572 |
-| tau^2 | 0.0511159 |
-| I^2 (percent) | 93.8306 |
-| Q statistic (66 df) | 1068.72 |
-| Mean correlation | 0.425745 |
-| CI lower (r) | 0.376353 |
-| CI upper (r) | 0.472724 |
-| Prediction interval lower (r) | 0.00766775 |
-| Prediction interval upper (r) | 0.717129 |
-
-### Model 2: samples nested in studies (REML)
-
-| Model 2: samples nested in studies (REML) | Python |
-|---|---|
-| Mean z | 0.479838 |
-| Standard error | 0.0330541 |
-| z value | 14.5167 |
-| CI lower | 0.415053 |
-| CI upper | 0.544623 |
-| Variance between studies | 0.0375993 |
-| Variance between samples within studies | 0.0158608 |
-| Share of heterogeneity between studies | 0.703315 |
-| Restricted log-likelihood | 1.30445 |
-| Mean correlation | 0.446114 |
-| CI lower (r) | 0.392755 |
-| CI upper (r) | 0.49648 |
-| Prediction interval lower (r) | 0.0220555 |
-| Prediction interval upper (r) | 0.734126 |
-| Test of the study level: likelihood ratio | 5.11485 |
-| Test of the study level: p value | 0.0237219 |
-| Model without the study level: log-likelihood | -1.25298 |
-| Model without the study level: sample variance | 0.051116 |
-
-### Model 3: Hunter-Schmidt (raw correlations, weights n)
-
-| Model 3: Hunter-Schmidt (raw correlations, weights n) | Python |
-|---|---|
-| Mean correlation | 0.441903 |
-| Standard error | 0.0355021 |
-| CI lower | 0.37232 |
-| CI upper | 0.511486 |
-| tau^2 | 0.0207621 |
-| I^2 (percent) | 90.5719 |
-| Q statistic (66 df) | 741.152 |
-
-### Moderators in the three-level model
-
-| Moderators in the three-level model | Python |
-|---|---|
-| Intercept (non-science) | 0.473182 |
-| Slope: science against non-science | 0.0347613 |
-| Slope: standard error | 0.0843124 |
-| Slope: CI lower | -0.130488 |
-| Slope: CI upper | 0.200011 |
-| Test of the moderator (QM, 1 df) | 0.169984 |
-| Test of the moderator: p value | 0.680126 |
-| Intercept (year 2000) | 0.491935 |
-| Slope: per decade | 0.0439501 |
-| Slope: standard error | 0.0329401 |
-| Slope: CI lower | -0.0206112 |
-| Slope: CI upper | 0.108511 |
-| Test of the moderator (QM, 1 df) | 1.78021 |
-| Test of the moderator: p value | 0.182123 |
-
-### Grade point average as the criterion (30 samples)
-
-| Grade point average as the criterion (30 samples) | Python |
-|---|---|
-| Two-level model: mean z | 0.372403 |
-| Two-level model: tau^2 | 0.0555264 |
-| Two-level model: mean correlation | 0.356092 |
-| Three-level model: mean z | 0.361053 |
-| Three-level model: standard error | 0.053806 |
-| Three-level model: variance between studies | 0.0572197 |
-| Three-level model: variance within studies | 0.00632888 |
-| Three-level model: mean correlation | 0.346141 |
-| CI lower (r) | 0.25017 |
-| CI upper (r) | 0.435375 |
-| Prediction interval lower (r) | -0.14317 |
-| Prediction interval upper (r) | 0.699472 |
 
 ### Figure: The 67 correlations with class grade, in order
 

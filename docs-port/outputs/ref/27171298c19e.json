@@ -1,0 +1,84 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "slab = [\"%s, %d\" % (a, int(y)) for a, y in zip(bcg[\"author\"], bcg[\"year\"])]",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "yi, vi = dat[\"yi\"], dat[\"vi\"]",
+   "out": ""
+  },
+  {
+   "src": "at5 = np.log([0.05, 0.25, 1, 4, 20])",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "out = summary_escalc(dat)",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, ci_lb=out[\"ci.lb\"], ci_ub=out[\"ci.ub\"], slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab)",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab, transf=np.exp, alim=(0, 2), steps=5, xlim=(-2.5, 4), refline=1)",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab, atransf=np.exp, at=at5, xlim=(-10, 8))",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab, atransf=np.exp, at=at5, xlim=(-10, 8), psize=1)",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab, atransf=np.exp, at=at5, xlim=(-10, 8), psize=1, efac=0)",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab, atransf=np.exp, at=at5, xlim=(-10, 8), order=\"est\")",
+   "out": ""
+  },
+  {
+   "src": "forest(yi, vi, slab=slab, atransf=np.exp, at=at5, xlim=(-10, 8), order=bcg[\"ablat\"])",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.2,
+ "python": "3.13.2"
+}

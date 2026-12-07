@@ -9,7 +9,7 @@ orphan: true
 # `plot.vif.rma`
 
 ```{raw} html
-<p class="rd-title">Plot Method for &#x27;vif.rma&#x27; Objects</p><p class="small">R help page <a href="plot.vif.rma.html"><code>plot.vif.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.vif.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_vif.html"><code>plot_vif</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Plot Method for &#x27;vif.rma&#x27; Objects</p><p class="small">R help page <a href="plot.vif.rma.html"><code>plot.vif.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.vif.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_vif.html"><code>plot_vif</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -96,21 +96,14 @@ plot(vifs, lwd=[2, 2], trim=0.01, breaks=np.arange(1, 2.2 + 1e-9, 0.05), adjust=
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-             vif  prop 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (9 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(vifs)</code></p><pre class="out">             vif  prop 
 length    1.5371  0.95 
 wic       1.3860  0.86 
 feedback  1.6490  0.98 
 info      1.8340  0.98 
 pers      5.6780  1.00 
 imag      1.1554  0.47 
-meta      4.5333  1.00
+meta      4.5333  1.00 </pre></details>
 ```
 
 ```{raw} html

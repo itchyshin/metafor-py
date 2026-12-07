@@ -87,7 +87,7 @@ tidy(sav, ["district variance", "school variance"], "profile_three_level_tidy_Py
 tidy(savb, ["variance, AL outcome", "variance, PD outcome", "correlation"], "profile_multivariate_tidy_Python.png", 12)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). In Python the plot function is `mf.plot_profile(profile_object)` (R calls `plot` on the profile object); it returns the recorded drawing, and the figure is a matplotlib figure.
+These snippets run on their own from the project folder (see Getting started). In Python the plot function is `mf.plot_profile(profile_object)` (R calls `plot` on the profile object); it returns the recorded drawing, and the figure is a matplotlib figure.
 
 ## Figures
 

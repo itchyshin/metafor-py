@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_dtorpb",
+   "out": ""
+  },
+  {
+   "src": "d = np.array([0.2, 0.5, 0.8])",
+   "out": ""
+  },
+  {
+   "src": "n1 = np.array([10, 20, 30])",
+   "out": ""
+  },
+  {
+   "src": "n2 = np.array([40, 20, 30])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_dtorpb(d))",
+   "out": "[0.09950372 0.24253563 0.37139068]\n"
+  },
+  {
+   "src": "print(transf_dtorpb(d, n1i=n1, n2i=n2))",
+   "out": "[0.08137885 0.248452   0.37684458]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

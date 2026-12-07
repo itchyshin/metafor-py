@@ -5,7 +5,7 @@
 # `aggregate_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1676-L2042">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1764-L2130">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -231,14 +231,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   district school study   year      yi     vi ki 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (80 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   district school study   year      yi     vi ki 
 1        11    2.5   2.5 1976.0 -0.1257 0.0324  4 
 2        12    2.5   6.5 1989.0  0.0665 0.0040  4 
 3        18    2.0  10.0 1994.0  0.3503 0.0067  3 
@@ -249,10 +242,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 8        86    4.5  37.5 1997.0 -0.0288 0.0001  8 
 9        91    3.5  44.5 2000.0  0.2505 0.0018  6 
 10      108    3.0  50.0 2000.0  0.0150 0.0061  5 
-11      644    2.5  54.5 1994.5  0.1619 0.0187  4 
-
-
-   study esid   id      yi     vi pubstatus  year deltype 
+11      644    2.5  54.5 1994.5  0.1619 0.0187  4 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   study esid   id      yi     vi pubstatus  year deltype 
 1      1  3.5  3.5  0.1629 0.0197         1   4.5 general 
 2      2  2.0  8.0  0.4060 0.0056         1   1.5 general 
 3      3  5.5 14.5  1.0790 0.0832         1  -7.7 general 
@@ -269,10 +259,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 14    14  3.5 72.5  0.0356 0.0014         1  -1.5 general 
 15    15  2.0 77.0  0.0908 0.1269         1 -13.5 general 
 16    16  8.5 86.5  0.0181 0.0169         1   2.5  covert 
-17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general 
-
-
-   study esid   id      yi     vi pubstatus  year deltype 
+17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   study esid   id      yi     vi pubstatus  year deltype 
 1      1  3.5  3.5  0.1629 0.0197         1   4.5 general 
 2      2  2.0  8.0  0.4060 0.0056         1   1.5 general 
 3      3  5.5 14.5  1.0790 0.0832         1  -7.7 general 
@@ -289,14 +276,28 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 14    14  3.5 72.5  0.0356 0.0014         1  -1.5 general 
 15    15  2.0 77.0  0.0908 0.1269         1 -13.5 general 
 16    16  8.5 86.5  0.0181 0.0169         1   2.5  covert 
-17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general 
-
-
-   study esid   id      yi     vi pubstatus  year deltype 
+17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   study esid   id      yi     vi pubstatus  year deltype 
 1      1  3.5  3.5  0.1275 0.0190         1   4.5 general 
 2      2  2.0  8.0  0.3922 0.0059         1   1.5 general 
 3      3  5.5 14.5  0.9909 0.0783         1  -7.7 general 
 4      4  1.0 20.0 -0.0447 0.0331         1  -7.5 general 
+5      5  1.0 21.0  1.5490 0.1384         1 -11.5 general 
+6      6  3.0 24.0 -0.0838 0.0193         1   5.5 general 
+7      7  3.5 29.5  1.0821 0.0573         1   3.5 general 
+8      8  1.0 33.0  0.3695 0.0199         1   1.5 general 
+9      9  1.5 34.5  0.1372 0.0287         1   5.5 general 
+10    10  3.0 38.0  0.1025 0.0102         1   4.5 general 
+11    11 11.5 51.5  0.4522 0.0093         0  -6.5 general 
+12    12  3.0 65.0  0.2840 0.0028         0   4.5   overt 
+13    13  1.5 68.5  0.3016 0.0117         1  -3.5 general 
+14    14  3.5 72.5  0.0334 0.0012         1  -1.5 general 
+15    15  2.0 77.0  0.0827 0.1359         1 -13.5 general 
+16    16  8.5 86.5 -0.2268 0.0176         1   2.5  covert 
+17    17  3.5 97.5 -0.0914 0.0071         1   5.5 general </pre><p class="small ex-call">Printed by <code class="ex-call-src">print({k: v[:8] for k, v in long.items()})</code></p><pre class="out">{&#x27;study&#x27;: array([&#x27;Alegret (2001)&#x27;, &#x27;Barichella (2003)&#x27;, &#x27;Barichella (2003)&#x27;,
+       &#x27;Berney (2002)&#x27;, &#x27;Burchiel (1999)&#x27;, &#x27;Burchiel (1999)&#x27;,
+       &#x27;Burchiel (1999)&#x27;, &#x27;Chen (2003)&#x27;], dtype=object), &#x27;mdur&#x27;: array([16.1, 13.5, 13.5, 13.6, 13.6, 13.6, 13.6, 12.1]), &#x27;mbase&#x27;: array([53.6, 45.3, 45.3, 45.6, 48. , 48. , 48. , 65.7]), &#x27;time&#x27;: array([1., 1., 3., 1., 1., 2., 3., 2.]), &#x27;yi&#x27;: array([-33.4, -20. , -30. , -21.1, -20. , -20. , -18. , -32.9]), &#x27;vi&#x27;: array([ 14.3,   7.3,   5.7,   7.3,   8. ,   8. ,   5. , 125. ])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print({k: np.asarray(agg[k])[:5] for k in (&quot;mdur&quot;, &quot;mbase&quot;, &quot;time&quot;, &quot;yi&quot;, &quot;vi&quot;)})</code></p><pre class="out">{&#x27;mdur&#x27;: array([16.1, 13.5, 13.6, 13.6, 12.1]), &#x27;mbase&#x27;: array([53.6, 45.3, 45.6, 48. , 65.7]), &#x27;time&#x27;: array([1., 2., 1., 2., 2.]), &#x27;yi&#x27;: array([-33.4       , -28.13718332, -21.1       , -17.22907957,
+       -32.9       ]), &#x27;vi&#x27;: array([ 14.3       ,   5.61151079,   7.3       ,   4.56237127,
+       125.        ])}</pre></details>
 ```
 
 ```{raw} html
@@ -310,10 +311,18 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 <dl class="ev">
 <dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
 <dt>R reference cases</dt><dd>46</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>aggregate_escalc (aggregate of three escalc data sets)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 compared cases matched, 0 did not; first comparison 3 of 3; previous rerun 3 of 3 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 256 of 283 cases (27 did not); a first rerun after two fixes (the width rule of the printed layout, and a copy of the data frame so that its attributes reach a column taken from it) matched 258 of 283 (the two printed-output cases that were known to fail); a second rerun, after two more fixes in the fit functions (the measure and the sample sizes are now read from the attributes of a pandas column, and the measure of the second to fourth outcome column of an escalc object is read from that column&#x27;s own attribute), matched 283 of 283. Each rerun was of the Python side alone, against the same stored R results and the same tolerances. 25 cases changed from not matched to matched in the second rerun (27 against the first comparison) and no case changed from matched to not matched, against either earlier run (regressions: none). The two fixes of the second rerun are the changes that the first comparison itself proposed, so a match after them is not independent evidence of agreement. R and Python numbers are compared from 15-digit text, so agreement is shown to about 1e-13 relative at best. Independent check, with caveats: the verifier&#x27;s own comparator gives 283 of 283 (258 and 256 for the earlier runs) and found no loosening. It could not confirm that the package source stayed unchanged while these runs were made: the runs ended about 05:59 on 6 December 2026, and the source files of rma_uni, rma_mv and rma_glmm had a later modification time (06:00) and checksums that differ from those recorded before the runs, so the result holds for the source as it stood at about 05:58 and cannot be reproduced byte for byte now (the working copy is shared and uncommitted, and was being edited by others). The fixes themselves read correctly against R, but the same two files carry unrelated edits of others, so the change cannot be attributed to these fixes alone; one possible side effect was not tested: in rma_mv a measure read from a pandas column&#x27;s attributes may override a measure the user passed. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#escalc_methods">this group on the Verification page</a>.</p>
 ```
 

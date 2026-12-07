@@ -64,7 +64,7 @@ mf.addpoly(pred, rows=[1, 0, -1], mlab=["alternate", "random", "systematic"])
 plt.savefig("fig-adjusted-Python.png", dpi=150)
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started).
+The snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

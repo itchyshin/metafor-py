@@ -5,7 +5,7 @@
 # `model_matrix`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract the Model Matrix from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.model_matrix(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L219-L227">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract the Model Matrix from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.model_matrix(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L269-L280">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -86,13 +86,7 @@ print(model_matrix_rma(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[[1.000e+00 4.400e+01 1.948e+03]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (13 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(model_matrix_rma(res))</code></p><pre class="out">[[1.000e+00 4.400e+01 1.948e+03]
  [1.000e+00 5.500e+01 1.949e+03]
  [1.000e+00 4.200e+01 1.960e+03]
  [1.000e+00 5.200e+01 1.977e+03]
@@ -104,7 +98,7 @@ print(model_matrix_rma(res))
  [1.000e+00 4.200e+01 1.961e+03]
  [1.000e+00 1.800e+01 1.974e+03]
  [1.000e+00 3.300e+01 1.969e+03]
- [1.000e+00 3.300e+01 1.976e+03]]
+ [1.000e+00 3.300e+01 1.976e+03]]</pre></details>
 ```
 
 ```{raw} html
@@ -114,7 +108,40 @@ print(model_matrix_rma(res))
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name does not appear in any of the recorded test reports against R <code>metafor</code> 5.3-4 (a worked example or cross-check noted on this page is separate from those reports).</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Some related entries on the Compared with R page have no comparison on record.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>model.matrix() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>32</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 32 R cases matched, 0 did not; 0 of the 32 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 32 of the 32 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>model.matrix() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 8 of the 8 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>model.matrix() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. Names are compared only where the Python result carries names; 6 of the 6 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>model.matrix (every class, asdf, every na.action, edge data, escalc objects)</dd>
+<dt>R reference cases</dt><dd>47</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 6 of the 47 are R errors, which Python also raised with the same text in 6 (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes and edge inputs (missing values, k = 1 and 2, zero variance, constant yi, ties); each case is counted for the R function its call exercises. Simulation is compared only with seeded draws (set.seed streams); unseeded draws are not compared. Not covered: rma_glmm beyond one 10-study odds-ratio table (UM.FS, UM.RS, CM.AL, CM.EL; no IRR, moderators only ~x1 or ~x2); rma_mv beyond ~1|slab, ~1|cl and a two-term list (no struct, R or V matrices); selmodel and robust objects; update of fits made through other call styles; plots, anova and predict on updated fits. Names are compared only where the Python result carries names. R was run again with one input moved by 1e-12: no failure is R numerical noise, but that check does not reach rma_glmm, rma_mh or rma_peto (their inputs are counts), and the rma_glmm failures rest on a separate check of R&#x27;s optimisers that is not part of the record. A second check on the first comparison re-counted every figure and re-ran failing cases by hand. The comparison script had six faults of its own, repaired after the first run (597 of 694 matched at first, no case changed from match to failure); one repair extended the rule for names after the results were seen. The first run is kept. 39 of the 47 cases are not checked for names (R has names, the Python result has none). Post-fix rerun, 6 December 2026: the first comparison gave 597 of 694 (619 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 672 of 694, and no case changed from matched to unmatched. Of the 53 cases that changed to matched, 15 are error-text matches and most of the rest have one cause (the na.action setting is now read when the extractor is called). One unmatched case (sim/err/notrma) is read as a fault of the comparison script, which gives R an integer vector and Python a decimal one so that the two messages differ in one word; it is still counted as not matched. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_model_matrix">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

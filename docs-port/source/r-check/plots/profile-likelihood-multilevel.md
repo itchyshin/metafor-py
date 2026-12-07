@@ -158,7 +158,7 @@ tidy(sav, c(&quot;district variance&quot;, &quot;school variance&quot;), &quot;p
 tidy(savb, c(&quot;variance, AL outcome&quot;, &quot;variance, PD outcome&quot;, &quot;correlation&quot;), &quot;profile_multivariate_tidy_R.png&quot;, 12)</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (`plots-profile-likelihood-multilevel.R`, `plots-profile-likelihood-multilevel.py`) run these snippets and
+These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (`plots-profile-likelihood-multilevel.R`, `plots-profile-likelihood-multilevel.py`) run these snippets and
 additionally write the numbers to a results file. In Python the plot function is `mf.plot_profile(profile_object)` (R calls `plot` on the profile object); it
 returns the recorded drawing, and the figure is a matplotlib figure.
 

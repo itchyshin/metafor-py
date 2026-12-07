@@ -109,7 +109,7 @@ text(-9, -2, het, pos = 4, cex = 0.8)
 dev.off()</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) and `trials.csv` is in the working directory. The scripts that produced the saved results
+These snippets run on their own from the project folder (see Getting started) and `trials.csv` is in the working directory. The scripts that produced the saved results
 (`plots-forest-plot-revman.R`, `plots-forest-plot-revman.py`) run these snippets and additionally write the numbers to a results file.
 
 ## Figures

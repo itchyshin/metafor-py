@@ -5,7 +5,7 @@
 # `contrmat`
 
 ```{raw} html
-<p class="rd-title sig-summary">Construct Contrast Matrix for Two-Group Comparisons</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.contrmat(</span><span class="sig-l">    data=None, grp1=None, grp2=None, last=None, shorten=False, minlen=2,</span><span class="sig-l">    check=True, append=True</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_contrast_pair_vector_matrix_helpers.py#L97-L162">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Construct Contrast Matrix for Two-Group Comparisons</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.contrmat(</span><span class="sig-l">    data=None, grp1=None, grp2=None, last=None, shorten=False, minlen=2,</span><span class="sig-l">    check=True, append=True</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_contrast_pair_vector_matrix_helpers.py#L98-L163">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -112,13 +112,7 @@ print(dat.format())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-                   study comment   treatment.1 ni.1  mi.1 sdi.1   treatment.2
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (138 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">                   study comment   treatment.1 ni.1  mi.1 sdi.1   treatment.2
 1            Alex (1998)  change     metformin  291  0.13 1.428  sulfonylurea
 2           Baksi (2004)  change rosiglitazone  218 -1.20 1.112       placebo
 3           Costa (1997)  change      acarbose   36 -1.10 0.360       placebo
@@ -178,6 +172,83 @@ print(dat.format())
 1             0             0           0           -1            0       0
 2             0             1           0            0            0      -1
 3             0             0           0            0            0      -1
+4             0             1           0            0            0      -1
+5             0             0           0            0            0      -1
+6             1            -1           0            0            0       0
+7             0             0           0            0            1      -1
+8             0             0           0            0            0      -1
+9            -1             0           0            0            0       0
+10            0             0           1            0            0      -1
+11            0             0           0            0            0      -1
+12            0             0           0            0            0      -1
+13            0             0           0            0            0      -1
+14            0             1           0            0            0      -1
+15            0            -1           0            0            0       0
+16            1             0           0            0            0      -1
+17            0             0           0            0            0      -1
+18            0             0           0            0            0      -1
+19            0             0           0           -1            0       0
+20            0             1           0            0            0      -1
+21            0             0           0            0            0      -1
+22            0             1           0           -1            0       0
+23            0             0           0            0            0      -1
+24            0             0           0            0            0      -1
+25            0             1           0            0            0      -1
+26            0            -1           0            0            0       0
+27            0             1           0            0            0      -1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dat.format())</code></p><pre class="out">   id study            authors year          trt.1 xi.1 ni.1          trt.2 xi.2
+1   1     1        Reid et al. 1974 ind_counseling  363  714     no_contact   75
+2   2     2    Cottraux et al. 1983 grp_counseling   10  138     no_contact    9
+3   3     2    Cottraux et al. 1983 ind_counseling   23  140     no_contact    9
+4   4     3       Slama et al. 1990 ind_counseling    9  205     no_contact    2
+5   5     4    Jamrozik et al. 1984 ind_counseling  237 1561     no_contact   58
+6   6     5      Rabkin et al. 1984 ind_counseling    9   48     no_contact    0
+7   7     6   Decker and Evans 1989 ind_counseling   16   43      self_help   20
+8   8     7    Richmond et al. 1986 ind_counseling   31   98     no_contact    3
+9   9     8              Leung 1991 ind_counseling   26   95     no_contact    1
+10 10     9  Mothersill et al. 1988 grp_counseling   29  170      self_help   11
+11 11     9  Mothersill et al. 1988 ind_counseling   12   85      self_help   11
+12 12    10    Langford et al. 1983 ind_counseling   17   77     no_contact    6
+13 13    11       Gritz et al. 1992      self_help   77  694     no_contact   79
+14 14    12    Campbell et al. 1986      self_help   21  535     no_contact   18
+15 15    13     Sanders et al. 1989 ind_counseling  107  761     no_contact   64
+16 16    14    Hilleman et al. 1993 grp_counseling   20   74 ind_counseling   12
+17 17    15     Gillams et al. 1984 grp_counseling    3   26 ind_counseling    9
+18 18    16 Mogielnicki et al. 1986 grp_counseling   32  127      self_help    7
+19 19    17        Page et al. 1986 ind_counseling    8   90     no_contact    5
+20 20    18    Vetter and Ford 1990 ind_counseling   34  237     no_contact   20
+21 21    19  Williams and Hall 1988 grp_counseling    9   20     no_contact    0
+22 22    20    Pallonen et al. 1994      self_help   19  149     no_contact    8
+23 23    21     Russell et al. 1983 ind_counseling  143 1031     no_contact   95
+24 24    22 Stewart and Rosser 1982 ind_counseling   36  504     no_contact   15
+25 25    23     Russell et al. 1979 ind_counseling   73  675     no_contact   78
+26 26    24    Kendrick et al. 1995 ind_counseling   54  888     no_contact   69
+   ni.2  comp   design grp ind sel no_
+1   731 in-no    in-no   0   1   0  -1
+2   140 gr-no gr-in-no   1   0   0  -1
+3   140 in-no gr-in-no   0   1   0  -1
+4   106 in-no    in-no   0   1   0  -1
+5   549 in-no    in-no   0   1   0  -1
+6    33 in-no    in-no   0   1   0  -1
+7    49 in-se    in-se   0   1  -1   0
+8   100 in-no    in-no   0   1   0  -1
+9    31 in-no    in-no   0   1   0  -1
+10   78 gr-se gr-in-se   1   0  -1   0
+11   78 in-se gr-in-se   0   1  -1   0
+12   39 in-no    in-no   0   1   0  -1
+13  702 se-no    se-no   0   0   1  -1
+14  671 se-no    se-no   0   0   1  -1
+15  642 in-no    in-no   0   1   0  -1
+16   76 gr-in    gr-in   1  -1   0   0
+17   55 gr-in    gr-in   1  -1   0   0
+18   66 gr-se    gr-se   1   0  -1   0
+19   62 in-no    in-no   0   1   0  -1
+20  234 in-no    in-no   0   1   0  -1
+21   20 gr-no    gr-no   1   0   0  -1
+22  116 se-no    se-no   0   0   1  -1
+23 1107 in-no    in-no   0   1   0  -1
+24  187 in-no    in-no   0   1   0  -1
+25  584 in-no    in-no   0   1   0  -1
+26 1177 in-no    in-no   0   1   0  -1</pre></details>
 ```
 
 ```{raw} html
@@ -187,7 +258,16 @@ print(dat.format())
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (4 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Some related entries on the Compared with R page have no comparison on record.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>contrmat</dd>
+<dt>R reference cases</dt><dd>17</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>17 of the 17 R cases matched, 0 did not; 6 of the 17 are R errors, which Python also raised with the same text in 6 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_contrmat">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

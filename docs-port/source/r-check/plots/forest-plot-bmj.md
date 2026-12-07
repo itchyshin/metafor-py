@@ -150,7 +150,7 @@ invisible(dev.off())
 cat(&quot;fonts:&quot;, fonts_status, &quot;\n&quot;)</code></pre></div></div>
 ```
 
-The first three snippets run on their own from a clone of the repository (see Getting started); the second-figure snippets continue from them. In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does
+The first three snippets run on their own from the project folder (see Getting started); the second-figure snippets continue from them. In Python, `textstyle.py` (in this folder) is a small helper that makes the headers bold and sets the size of the tick labels; the renderer does
 not do that by itself. The scripts that produced the saved results (`bmj.R`, `bmj.py`) run these snippets and additionally write the numbers to a results file.
 
 ## Results

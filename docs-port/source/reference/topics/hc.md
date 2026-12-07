@@ -9,7 +9,7 @@ orphan: true
 # `hc`
 
 ```{raw} html
-<p class="rd-title">Meta-Analysis based on the Method by Henmi and Copas (2010)</p><p class="small">R help page <a href="hc.html"><code>hc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hc</code>, <code>hc.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hc.html"><code>hc</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_hc.html"><code>render_hc</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span> <span class="small">(its main page is the help page <a href="print.hc.rma.uni.html"><code>print.hc.rma.uni</code></a>)</span></li></ul>
+<p class="rd-title">Meta-Analysis based on the Method by Henmi and Copas (2010)</p><p class="small">R help page <a href="hc.html"><code>hc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hc</code>, <code>hc.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hc.html"><code>hc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_hc.html"><code>render_hc</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="print.hc.rma.uni.html"><code>print.hc.rma.uni</code></a>)</span></li></ul>
 ```
 
 ```{raw} html
@@ -103,14 +103,7 @@ print(hc(res, transf=np.exp))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   id        study year ai n1i ci n2i      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (47 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   id        study year ai n1i ci n2i      yi     vi 
 1   1      Agarwal 2000 18 100 20 100 -0.1301 0.1303 
 2   2      Agarwal 2002  5  50 18  50 -1.6219 0.3090 
 3   3     Alkaissi 1999  9  20  7  20  0.4184 0.4218 
@@ -126,10 +119,7 @@ print(hc(res, transf=np.exp))
 13 13           Ho 1996  1  30 13  30 -3.0990 1.1702 
 14 14         Rusy 2002 24  40 71  80 -1.6600 0.2294 
 15 15         Wang 2002 16  50 53  88 -1.1687 0.1394 
-16 16       Zarate 2001 28 110 25 111  0.1610 0.0995 
-
-
-Random-Effects Model (k = 16; tau^2 estimator: REML)
+16 16       Zarate 2001 28 110 25 111  0.1610 0.0995 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 16; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3526 (SE = 0.2254)
 tau (square root of estimated tau^2 value):      0.5938
@@ -145,17 +135,11 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.6820  0.2013  -3.3877  0.0007  -1.0766  -0.2874  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-    method   tau2 estimate     se   ci.lb   ci.ub 
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hc(res))</code></p><pre class="out">    method   tau2 estimate     se   ci.lb   ci.ub 
 rma   REML 0.3526  -0.6820 0.2013 -1.0766 -0.2874 
-hc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 
-
-
-    method   tau2 estimate  ci.lb  ci.ub 
+hc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hc(res, transf=np.exp))</code></p><pre class="out">    method   tau2 estimate  ci.lb  ci.ub 
 rma   REML 0.3526   0.5056 0.3408 0.7502 
-hc      DL 0.3325   0.5978 0.3681 0.9709
+hc      DL 0.3325   0.5978 0.3681 0.9709 </pre></details>
 ```
 
 ```{raw} html

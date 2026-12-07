@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, df_residual",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(df_residual(res))",
+   "out": "11\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

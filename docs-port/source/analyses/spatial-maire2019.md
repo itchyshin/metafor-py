@@ -64,6 +64,95 @@ prof_tau2, prof_rho = prof["parts"]
 
 Idioms differ. In Python the distance matrix goes in as a tuple of the matrix and its names, inside a list (`dist=[(matrix, names)]`), and the random-effects term is a string. In R it is `dist = list(dmat)` with a matrix that carries its row names.
 
+## Output
+
+The code above fits the models and prints nothing. Add these lines at the end to print the results:
+
+```python
+print(res0)
+print(res_exp)
+print(res_gau)
+for name, fit in (("exponential", res_exp), ("Gaussian", res_gau), ("rational quadratic", res_rat), ("spherical", res_sph)):
+    print(name, "logLik", round(float(mf.logLik(fit)), 4), "AIC", round(float(mf.AIC(fit)), 4))
+print(pr)
+```
+
+What the code prints with those lines added:
+
+```text
+Random-Effects Model (k = 35; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 10522.1763 (SE = 3358.8625)
+tau (square root of estimated tau^2 value):      102.5777
+I^2 (total heterogeneity / total variability):   83.41%
+H^2 (total variability / sampling variability):  6.03
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+187.5809  20.0424  9.3592  <.0001  148.2984  226.8633  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const         (nlvls = 1)
+inner term:   ~site_station (nlvls = 35)
+
+               estim     sqrt  fixed 
+tau^2      9899.5476  99.4965     no 
+rho          38.3725              no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+179.8375  31.5443  5.7011  <.0001  118.0118  241.6632  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const         (nlvls = 1)
+inner term:   ~site_station (nlvls = 35)
+
+                estim      sqrt  fixed 
+tau^2      10585.5805  102.8863     no 
+rho          128.9950               no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+183.2994  39.6480  4.6232  <.0001  105.5907  261.0081  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+exponential logLik -199.7604 AIC 405.5208
+Gaussian logLik -202.628 AIC 411.256
+rational quadratic logLik -202.7328 AIC 411.4657
+spherical logLik -200.4475 AIC 406.895
+
+     pred      se    ci.lb    ci.ub    pi.lb    pi.ub 
+ 179.8375 31.5443 118.0118 241.6632 -24.7379 384.4130 
+```
+
 ## Results
 
 ### The data and the distance matrix
@@ -75,52 +164,6 @@ Idioms differ. In Python the distance matrix goes in as a tuple of the matrix an
 | Pairs of stations connected through the river network | 223 |
 | Largest distance among connected pairs (km) | 423 |
 | Mean trend statistic s1 | 202.429 |
-
-### Ordinary random-effects model (stations independent)
-
-| Ordinary random-effects model (stations independent) | Python |
-|---|---|
-| Estimate (mean trend statistic) | 187.581 |
-| Standard error | 20.0424 |
-| tau2 | 10522.2 |
-| I2 (percent) | 83.4089 |
-| H2 | 6.02734 |
-| QE (34 df) | 191.484 |
-| Log-likelihood (REML) | -209.903 |
-| AIC | 423.805 |
-| BIC | 426.858 |
-
-### Exponential decay (SPEXP)
-
-| Exponential decay (SPEXP) | Python |
-|---|---|
-| Estimate | 179.838 |
-| Standard error | 31.5443 |
-| z value | 5.70111 |
-| p value | 1.19031e-08 |
-| CI lower | 118.012 |
-| CI upper | 241.663 |
-| tau2 | 9899.55 |
-| rho (range parameter, km) | 38.3725 |
-| Log-likelihood (REML) | -199.76 |
-| AIC | 405.521 |
-| BIC | 410.1 |
-
-### Gaussian decay (SPGAU)
-
-| Gaussian decay (SPGAU) | Python |
-|---|---|
-| Estimate | 183.299 |
-| Standard error | 39.648 |
-| z value | 4.62316 |
-| p value | 3.77931e-06 |
-| CI lower | 105.591 |
-| CI upper | 261.008 |
-| tau2 | 10585.6 |
-| rho (range parameter, km) | 128.995 |
-| Log-likelihood (REML) | -202.628 |
-| AIC | 411.256 |
-| BIC | 415.835 |
 
 ### Rational quadratic decay (SPRAT)
 
@@ -153,17 +196,6 @@ Idioms differ. In Python the distance matrix goes in as a tuple of the matrix an
 | Log-likelihood (REML) | -200.448 |
 | AIC | 406.895 |
 | BIC | 411.474 |
-
-### predict() under the exponential model
-
-| predict() under the exponential model | Python |
-|---|---|
-| Prediction | 179.838 |
-| Standard error | 31.5443 |
-| CI lower | 118.012 |
-| CI upper | 241.663 |
-| Prediction interval lower | -24.7379 |
-| Prediction interval upper | 384.413 |
 
 ### Profile likelihood (20 grid points per component; values shown are the last grid point, the difference is the largest over the grid)
 

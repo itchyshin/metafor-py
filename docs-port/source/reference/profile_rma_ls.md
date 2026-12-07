@@ -5,7 +5,7 @@
 # `profile_rma_ls`
 
 ```{raw} html
-<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_rma_ls(</span><span class="sig-l">    fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_ls_methods.py#L39-L117">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.profile_rma_ls(</span><span class="sig-l">    fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=0.001,</span><span class="sig-l">    progbar=True, parallel=&quot;no&quot;, ncpus=1, cl=None, plot=False, exp=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/profile_ls_methods.py#L40-L124">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -149,14 +149,7 @@ profile(res, progbar=False)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   study group out1  out2      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (59 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">   study group out1  out2      yi     vi 
 1      1   exp    4   119 -3.3928 0.2584 
 2      1   con   11   128 -2.4541 0.0987 
 3      2   exp    6   300 -3.9120 0.1700 
@@ -182,10 +175,7 @@ profile(res, progbar=False)
 23    12   exp    5  2493 -6.2118 0.2004 
 24    12   con    3  2338 -6.6584 0.3338 
 25    13   exp   27 16886 -6.4384 0.0371 
-26    13   con   29 17825 -6.4211 0.0345 
-
-
-Multivariate Meta-Analysis Model (k = 26; method: REML)
+26    13   con   29 17825 -6.4211 0.0345 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 26; method: REML)
 
 Variance Components:
 
@@ -201,19 +191,19 @@ con        1               -   13
 exp   0.9450        1     no    - 
 
 Test for Residual Heterogeneity:
-QE(df = 24) = 5270.3863, p-val < .0001
+QE(df = 24) = 5270.3863, p-val &lt; .0001
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 15.5470, p-val < .0001
+QM(df = 1) = 15.5470, p-val &lt; .0001
 
 Model Results:
 
           estimate      se     zval    pval    ci.lb    ci.ub      
-intrcpt    -4.0960  0.4529  -9.0432  <.0001  -4.9837  -3.2082  *** 
-groupexp   -0.7414  0.1880  -3.9430  <.0001  -1.1099  -0.3729  *** 
+intrcpt    -4.0960  0.4529  -9.0432  &lt;.0001  -4.9837  -3.2082  *** 
+groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -223,14 +213,31 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 7 of 10 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;profile for rma_ls&quot;, matched: 7 of 10 recorded R cases and the record lists gaps (see the gap line); for the group &quot;profile() on rma_ls fits (fits comparison)&quot;, matched: 0 of 1 recorded R cases and the record lists gaps (see the gap line); for the group &quot;profile_rma_ls (every model class and edge inputs; value, printed-text and plot-data cases)&quot;, matched: 15 of 21 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>profile for rma_ls</dd>
 <dt>R reference cases</dt><dd>10</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 10 R cases matched, 3 did not; 1 of the 10 are R errors, which Python also raised with the same text in 1 and 5.4e-08 (optimiser cases) (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>The default grid for alpha differs from R&#x27;s at 6.1e-6 and 3.7e-5 relative, because the confidence interval that sets the grid differs by about 1e-5 (3 cases).</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 10 R cases matched, 3 did not; 1 of the 10 are R errors, which Python also raised with the same text in 1 and 5.1e-09 (optimiser cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>The default grid for alpha, and the likelihood on it, differ from R&#x27;s by 1.9e-6 to 6.7e-5 relative (the differences the comparison lists for the 3 cases), because the confidence interval that sets the grid differs by about 1e-5.</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>profile() on rma_ls fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>1</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 1 R cases matched, 1 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. lsprofile/bcg-alpha1: profile(alpha=1): the default grid differs by about 1e-5 relative, because the confidence interval that sets the grid differs (1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.0e-05). The record&#x27;s own check of R against R (every non-integer input moved by one unit in the last place) fails the same tolerance for 1 of these 1 case(s): lsprofile/bcg-alpha1</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_ls fits&quot; (10 of 15 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>profile_rma_ls (every model class and edge inputs; value, printed-text and plot-data cases)</dd>
+<dt>R reference cases</dt><dd>21</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>15 of the 21 compared R cases matched, 6 did not; 2 of the 21 are R errors, which Python also raised with the same text in 2; first comparison 15 of 21 (first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match. 5 case(s) (pls/bcg-scale-ablatc/alpha=2, pls/bcg-mods-scale/alpha=1, pls/bcg-mods-scale/alpha=2, pls/bcg-scale-ablatc/all-steps5, pls/bcg-scale-ablatc/direct-call): R numerical noise: under a change of 1e-12 in one input R&#x27;s own value moves by more than the gap to Python; 1 case(s) (pls/hom-scale-x/alpha=1): implementation bug: NA position, numeric gap</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. 1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). 41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R&#x27;s no-method error) and none changed from matched to not matched. The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R&#x27;s own value or text moves under a change of 1e-12 in one input); 12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only &#x27;NA where R has NA&#x27;; this was not recounted. 5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels. Independently verified, with caveats: the verifier&#x27;s own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 &#x27;R noise&#x27; cases were not recounted by the verifier and the first comparison&#x27;s cautions on noise, kind B matches and conv_fivenum still stand; two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy. Post-fix rerun, not blind: the first comparison matched 15 of 21; the post-fix rerun matched 15 of 21. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<p class="note"><strong>Further evidence (no effect on the label above).</strong> A diagnosis of the end points of location-scale (scale model) fits, run on 6 December 2026 with rules written before the run. R&#x27;s own log-likelihood was computed at R&#x27;s end point and at Python&#x27;s, for 25 models from earlier comparisons. For Python, 18 end points equal R&#x27;s, 5 have the same likelihood as R&#x27;s within 1e-10 relative, and 2 are lower than R&#x27;s (1 read as R numerical noise because R&#x27;s own end point loses at least as much under a change of 1e-12 in one input, 1 read as a difference of the package); no Python end point is lower than R&#x27;s by more than 3.6e-10 in log-likelihood. The diagnosis&#x27;s own criterion (no counted case is a difference of the package) is not met, by that one case.</p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#profile_ls">this group on the Verification page</a>.</p>
 ```
 

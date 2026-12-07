@@ -5,7 +5,7 @@
 # `rbind`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rbind(*args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L316-L318">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rbind(*args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L372-L374">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -86,31 +86,21 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, np.asarray(dat[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, lambda c: np.asarray(c[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre></details>
 ```
 
 ```{raw} html
@@ -120,7 +110,24 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (fresh comparison with R 5.3-4, 3 December 2026): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rbind() of plain data frames and lists (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rbind() on escalc objects (with and without matching columns)&quot;, matched: 6 of 6 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>rbind() of plain data frames and lists (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/rbind/df-df, base/rbind/list-list: rbind of plain data frames or lists: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rbind() on escalc objects (with and without matching columns)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 2 of the 6 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_rbind_generic_base_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

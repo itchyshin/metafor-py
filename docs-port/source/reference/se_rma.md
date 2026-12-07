@@ -5,7 +5,7 @@
 # `se_rma`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract the Standard Errors from Fitted Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.se_rma(object, type=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_deltamethod_and_se_generics.py#L614-L640">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract the Standard Errors from Fitted Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.se_rma(object, type=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_deltamethod_and_se_generics.py#L629-L655">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -92,14 +92,7 @@ print(se(res).format())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
 tau (square root of estimated tau^2 value):             0.3328
@@ -121,12 +114,9 @@ ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  **
 year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-     intrcpt        ablat         year 
--3.545505079 -0.028011275  0.001907557 
-    intrcpt       ablat        year 
-29.09587983  0.01023404  0.01468382
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(coef(res).format())</code></p><pre class="out">     intrcpt        ablat         year 
+-3.545505079 -0.028011275  0.001907557 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(se(res).format())</code></p><pre class="out">    intrcpt       ablat        year 
+29.09587983  0.01023404  0.01468382 </pre></details>
 ```
 
 ```{raw} html
@@ -136,7 +126,24 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong). Its group was also run in a translation test (4 tests, each against a stored R <code>metafor</code> 5.3-4 output file on simulated data; in the run for this documentation build 2 passed, 2 failed). Because at least one test failed, the label stays NOT VERIFIED; the test is reported here as text only.</p><p>The name appears in test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;se.rma (standard errors of rma_uni, rma_ls, selmodel, rma_mv and rma_mh fits)&quot;, matched: 18 of 20 recorded R cases and the record lists gaps (see the gap line); for the group &quot;R functions: se.rma (every model class and edge inputs)&quot;, matched: 129 of 148 recorded R cases and the record lists gaps (see the gap line). Some related entries on the Compared with R page have no comparison on record.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>se.rma (standard errors of rma_uni, rma_ls, selmodel, rma_mv and rma_mh fits)</dd>
+<dt>R reference cases</dt><dd>20</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>18 of the 20 R cases matched, 2 did not; 1 of the 20 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. se/rma/ls, se/rma/ls-type-alpha: se of the scale coefficients of a location-scale fit whose heterogeneity is estimated as 0: R gives 41725 and 38841, Python 41992 and 43138. R itself warns that the Hessian cannot be inverted, and R against R is not reproducible here (one input moved by one unit in the last place gives NA; the rows reversed give 41595 and 57730)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Each case was run through every exported name of the group that the case can reach, and matches only if all of them do. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<dl class="ev">
+<dt>Group</dt><dd>R functions: se.rma (every model class and edge inputs)</dd>
+<dt>R reference cases</dt><dd>148</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>129 of the 148 compared R cases matched, 19 did not; 2 of the 148 are R errors; first comparison 129 of 148 (first comparison on 6 December 2026 (3489 of 3742 counted); post-fix rerun the same day of the Python side only (3610 of 3742) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>19 case(s) did not match. 7 case(s) (ls16_ML/se/default, ls16_ML/se/type=alpha, lsk3/se/default and 4 more of the same kind): undecided (not set aside, counted as unmatched): R&#x27;s own value is not reproducible under a change of 1e-12 in one input, but the rule fixed before the run is not met; 6 case(s) (ls10_wp5/se/default, ls10_wp5/se/type=alpha, ls10_slab/se/default, ls10_slab/se/type=alpha, lszh/se/default, lszh/se/type=alpha): undecided (not set aside, counted as unmatched): R&#x27;s own value turns NA under a change of 1e-12 in one input while <code>metafor</code> for Python returns a number; the rule fixed before the run has no clause for this; 6 case(s) (sel_beta/se/default, sel_beta/se/type=beta, sel_beta/se/type=delta, sel_power_m1/se/default, sel_power_m1/se/type=beta, sel_power_m1/se/type=delta): R numerical noise by the rule fixed before the run: R&#x27;s own value moves under a change of 1e-12 in one input by at least the gap to Python (the standard errors or coefficients of location-scale and selection-model fits that R itself cannot reproduce)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparison of the as_data_frame family, se and the list.rma methods (the fault of that comparison, which read R&#x27;s confint matrix as a data frame, is gone). 4426 cases were fixed before the first run; 684 were skipped by rules fixed before the run (an R fit or R producer stops) and are not counted, leaving 3742 counted. Post-fix rerun, not blind: the first comparison matched 3489 of 3742 cases; after fixes to the package the Python side alone was run again against the same stored R results, tolerances and script, and 3610 of 3742 matched (132 did not). 121 cases changed from not matched to matched and none changed from matched to not matched; 90 of the 121 are cases where R stops and the package now stops with the matching error text, not numeric agreement (cases that depend on a set-up where R stops, 64; vcov, 22; as.matrix of a vcov matrix, 17; as.matrix of list.rma results, 13; and one case each for se, as.data.frame of confint, as.data.frame of list.anova, print of list.anova and vif). The 132 that still differ are 19 differences of the package, 34 R numerical noise by the rule fixed before the run, 22 where R itself fails at k = 1 and the package also stops with another text, and 57 undecided: R does not reproduce itself under a change of 1e-12 in one input, but the rule is not met (a fifth class that the written rules did not have). The undecided cases are neither noise nor bugs here and count as not matched; they were not changed by the fixes. All numeric and NA failures sit on 12 location-scale or selection-model fits that R does not reproduce under the 1e-12 change. In the first comparison, 312 of the matches were identical error messages, 212 an R NULL equal to a Python None with no value compared, and 98 had R names that the package&#x27;s result lacks (counted, not failed); these were not recounted for the rerun. 260 cases where R stops while building the object belong to no exported name and are counted only in the total. A per-function count depends on which way the cases are labelled (by the call typed for the case, or by the R function reached); the numbers here are by exported name. Independently verified, with caveats: the verifier&#x27;s own recount agrees case by case (3489 before, 3610 after, 121 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 90 of the 121 fixes are cases where R stops and the package now stops with matching error text, not numeric agreement; the 132 that still differ include 57 undecided cases; the review of the source changes was limited (the working copy held 821 changed files, so the fixes could not be separated from other work). From the first comparison: no record of an earlier dry run is kept, so &#x27;tolerance fixed before any R output&#x27; holds for the retained outputs only; the numeric and NA failures sit on 12 fits (nine location-scale and three selection-model fits); the &#x27;undecided&#x27; class was made after the results and is conservative, so do not read it as settled noise; the 22 cases where R fails at k = 1 are internal errors on both sides, and the package&#x27;s own messages there are raw Python errors, so it is not clean either. Post-fix rerun, not blind: the first comparison matched 129 of 148; the post-fix rerun matched 129 of 148. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). The earlier comparison of this name on typed inputs (5 December) gave 18 of 20; this redo is wider and is listed apart. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_se_rma">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere
@@ -148,6 +155,6 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ```{raw} html
 <details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/se.html"><code>se</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/se.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>se.rma</code>.</p>
 <p>R help page: <a href="topics/se.html"><code>se</code></a> (translated for Python on this page).</p>
-<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>se</code> under Extractor Functions).</p>
+<p>pkgdown section: <a href="index.html#extractor-functions">Extractor Functions</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
 <p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

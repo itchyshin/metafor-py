@@ -169,7 +169,7 @@ ird &lt;- sapply(c(&quot;IRD&quot;, &quot;IRSD&quot;), function(m) {
   png(&quot;labbe_tmp_R.png&quot;); d &lt;- labbe(r); dev.off(); unlink(&quot;labbe_tmp_R.png&quot;); sum(d$x) + sum(d$y) })</code></pre></div></div>
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started). In Python, drawing needs matplotlib (the call itself returns the plot recipe, `draw=False`, and `render()` draws it). The scripts `labbe_plot.R` and `labbe_plot.py` run these snippets and also write the numbers compared below to a results file; `python3 build_page.py` rebuilds this page from those files.
+The snippets run on their own from the project folder (see Getting started). In Python, drawing needs matplotlib (the call itself returns the plot recipe, `draw=False`, and `render()` draws it). The scripts `labbe_plot.R` and `labbe_plot.py` run these snippets and also write the numbers compared below to a results file; `python3 build_page.py` rebuilds this page from those files.
 
 ## Results
 

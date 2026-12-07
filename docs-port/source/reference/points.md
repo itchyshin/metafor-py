@@ -5,7 +5,7 @@
 # `points`
 
 ```{raw} html
-<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.points(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L321-L323">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.points(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L377-L379">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -216,14 +216,7 @@ regplot(res, mod=2, pred=pred, xvals=[1, 2, 3], xlim=[1, 3], xlab="Allocation Me
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (191 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
 tau (square root of estimated tau^2 value):             0.2763
@@ -235,19 +228,16 @@ Test for Residual Heterogeneity:
 QE(df = 11) = 30.7331, p-val = 0.0012
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 16.3571, p-val < .0001
+QM(df = 1) = 16.3571, p-val &lt; .0001
 
 Model Results:
 
          estimate      se     zval    pval    ci.lb    ci.ub      
 intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
-ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+ablat     -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
 tau (square root of estimated tau^2 value):             0.3328
@@ -269,10 +259,7 @@ ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  **
 year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0806 (SE = 0.0658)
 tau (square root of estimated tau^2 value):             0.2840
@@ -282,6 +269,119 @@ R^2 (amount of heterogeneity accounted for):            74.26%
 
 Test for Residual Heterogeneity:
 QE(df = 10) = 28.4961, p-val = 0.0015
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 16.9151, p-val = 0.0002
+
+Model Results:
+
+            estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt      -0.3889  0.6285  -0.6188  0.5360  -1.6207  0.8429    
+ablat         0.0218  0.0464   0.4699  0.6385  -0.0692  0.1128    
+I(ablat^2)   -0.0008  0.0007  -1.1100  0.2670  -0.0022  0.0006    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.2465 (SE = 0.2085)
+tau (square root of estimated tau^2 value):             0.4965
+I^2 (residual heterogeneity / unaccounted variability): 70.49%
+H^2 (unaccounted variability / sampling variability):   3.39
+R^2 (amount of heterogeneity accounted for):            21.30%
+
+Test for Residual Heterogeneity:
+QE(df = 7) = 20.7809, p-val = 0.0041
+
+Test of Moderators (coefficients 2:6):
+QM(df = 5) = 7.4799, p-val = 0.1873
+
+Model Results:
+
+                       estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt                  0.0209  0.8027   0.0260  0.9792  -1.5525  1.5942    
+ablat                   -0.0183  0.0239  -0.7658  0.4438  -0.0653  0.0286    
+allocrandom              0.0068  0.9689   0.0070  0.9944  -1.8922  1.9058    
+allocsystematic          0.4711  1.2713   0.3705  0.7110  -2.0206  2.9627    
+ablat:allocrandom       -0.0098  0.0279  -0.3518  0.7250  -0.0645  0.0449    
+ablat:allocsystematic   -0.0125  0.0391  -0.3193  0.7495  -0.0892  0.0642    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3184 (SE = 0.1779)
+tau (square root of estimated tau^2 value):             0.5642
+I^2 (residual heterogeneity / unaccounted variability): 89.92%
+H^2 (unaccounted variability / sampling variability):   9.92
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 138.5113, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.8327, p-val = 0.1758
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt   -0.4673  0.2574  -1.8157  0.0694  -0.9717  0.0371  . 
+random    -0.4900  0.3619  -1.3538  0.1758  -1.1994  0.2194    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.array([[0, 0], [1, 0], [0, 1]], dtype=float)))</code></p><pre class="out">     pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 
+2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 
+3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                                     estimate      se     zval    pval    ci.lb 
+intrcpt                                0.9145  1.5854   0.5768  0.5641  -2.1929 
+poly(anum, degree = 2, raw = TRUE)1   -1.9248  1.6208  -1.1876  0.2350  -5.1015 
+poly(anum, degree = 2, raw = TRUE)2    0.4923  0.3871   1.2719  0.2034  -0.2663 
+                                      ci.ub    
+intrcpt                              4.0219    
+poly(anum, degree = 2, raw = TRUE)1  1.2519    
+poly(anum, degree = 2, raw = TRUE)2  1.2510    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(pred)</code></p><pre class="out">     pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 
+2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 
+3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 </pre></details>
 ```
 
 ```{raw} html
@@ -291,7 +391,24 @@ QE(df = 10) = 28.4961, p-val = 0.0015
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (plot comparison record): 1 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;points() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;points() on regplot results (dispatch; outcome and error)&quot;, matched: 4 of 4 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>points() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 1 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/points/df, base/points/list: the generic given a plain data frame or list: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<dl class="ev">
+<dt>Group</dt><dd>points() on regplot results (dispatch; outcome and error)</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 1 of the 4 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_points_generic_base_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

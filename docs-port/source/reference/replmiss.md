@@ -5,7 +5,7 @@
 # `replmiss`
 
 ```{raw} html
-<p class="rd-title sig-summary">Replace Missing Values in a Vector</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.replmiss(x, y, data=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/helpers.py#L35-L170">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Replace Missing Values in a Vector</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.replmiss(x, y, data=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/helpers.py#L36-L171">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -115,14 +115,7 @@ print(x)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[4. 2. 7. 0. 1. 0. 5.]
-[4. 2. 7. 5. 1. 1. 5.]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (2 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(x)</code></p><pre class="out">[4. 2. 7. 0. 1. 0. 5.]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(x)</code></p><pre class="out">[4. 2. 7. 5. 1. 1. 5.]</pre></details>
 ```
 
 ```{raw} html
@@ -136,7 +129,7 @@ print(x)
 <dl class="ev">
 <dt>Group</dt><dd>replmiss, dfround</dd>
 <dt>R reference cases</dt><dd>88</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>88 of the 88 R cases matched, 0 did not; 8 of the 88 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 3.5e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>88 of the 88 R cases matched, 0 did not; 8 of the 88 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 3.5e-15 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

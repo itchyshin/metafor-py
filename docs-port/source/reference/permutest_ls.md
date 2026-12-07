@@ -5,7 +5,7 @@
 # `permutest_ls`
 
 ```{raw} html
-<p class="rd-title sig-summary">Permutation Tests for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.permutest_ls(</span><span class="sig-l">    x, exact=False, iter=1000, btt=None, att=None, progbar=False, digits=None,</span><span class="sig-l">    control=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/permutest_location_scale.py#L76-L265">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Permutation Tests for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.permutest_ls(</span><span class="sig-l">    x, exact=False, iter=1000, btt=None, att=None, progbar=False, digits=None,</span><span class="sig-l">    control=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/permutest_location_scale.py#L86-L275">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -145,14 +145,7 @@ print(render_permutest(permutest(res, btt="alloc", rng=rng)))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (128 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -160,18 +153,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Model Results:
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permutest(res, rng=rng)))</code></p><pre class="out">Model Results:
 
 estimate      se     zval    pval¹    ci.lb    ci.ub     
  -0.7145  0.1798  -3.9744  0.0030   -1.0669  -0.3622  ** 
@@ -179,11 +169,7 @@ estimate      se     zval    pval¹    ci.lb    ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-1) p-value based on permutation testing
-
-
-
-Model Results:
+1) p-value based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permutest(res, exact=True)))</code></p><pre class="out">Model Results:
 
 estimate      se     zval    pval¹    ci.lb    ci.ub     
  -0.7145  0.1798  -3.9744  0.0015   -1.0669  -0.3622  ** 
@@ -191,11 +177,7 @@ estimate      se     zval    pval¹    ci.lb    ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-1) p-value based on permutation testing
-
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+1) p-value based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
 tau (square root of estimated tau^2 value):             0.3328
@@ -210,6 +192,64 @@ Test of Moderators (coefficients 2:3):
 QM(df = 2) = 12.2043, p-val = 0.0022
 
 Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permres))</code></p><pre class="out">Test of Moderators (coefficients 2:3):¹
+QM(df = 2) = 12.2043, p-val = 0.0247
+
+Model Results:
+
+         estimate       se     zval    pval¹     ci.lb    ci.ub    
+intrcpt   -3.5455  29.0959  -0.1219  0.9178   -60.5724  53.4814    
+ablat     -0.0280   0.0102  -2.7371  0.0191    -0.0481  -0.0080  * 
+year       0.0019   0.0147   0.1299  0.9130    -0.0269   0.0307    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-values based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(permutest(res, exact=&quot;i&quot;))</code></p><pre class="out">6227020800</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1446 (SE = 0.1124)
+tau (square root of estimated tau^2 value):             0.3803
+I^2 (residual heterogeneity / unaccounted variability): 70.11%
+H^2 (unaccounted variability / sampling variability):   3.35
+R^2 (amount of heterogeneity accounted for):            53.84%
+
+Test for Residual Heterogeneity:
+QE(df = 9) = 26.2034, p-val = 0.0019
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 11.0605, p-val = 0.0114
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt            0.2932  0.4050   0.7239  0.4691  -0.5006   1.0870     
+ablat             -0.0273  0.0092  -2.9650  0.0030  -0.0453  -0.0092  ** 
+allocrandom       -0.2675  0.3504  -0.7633  0.4453  -0.9543   0.4193     
+allocsystematic    0.0585  0.3795   0.1540  0.8776  -0.6854   0.8023     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permutest(res, btt=&quot;alloc&quot;, rng=rng)))</code></p><pre class="out">Test of Moderators (coefficients 3:4):¹
+QM(df = 2) = 1.2850, p-val = 0.5670
+
+Model Results:
+
+                 estimate      se     zval    pval¹    ci.lb    ci.ub    
+intrcpt            0.2932  0.4050   0.7239  0.6800   -0.5006   1.0870    
+ablat             -0.0273  0.0092  -2.9650  0.0240   -0.0453  -0.0092  * 
+allocrandom       -0.2675  0.3504  -0.7633  0.4870   -0.9543   0.4193    
+allocsystematic    0.0585  0.3795   0.1540  0.8710   -0.6854   0.8023    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) p-values based on permutation testing</pre></details>
 ```
 
 ```{raw} html
@@ -219,7 +259,7 @@ Model Results:
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 32 of 37 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;permutest for rma_uni and rma_ls (exact, seeded random, permci, print)&quot;, matched: 32 of 37 recorded R cases and the record lists gaps (see the gap line); for the group &quot;permutest_ls (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 5 of 32 recorded R cases and the record lists gaps (see the gap line).</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>permutest for rma_uni and rma_ls (exact, seeded random, permci, print)</dd>
 <dt>R reference cases</dt><dd>37</dd>
@@ -228,6 +268,15 @@ Model Results:
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">Exact permutation was run only for k up to 8; the random version uses a shared seed on both sides. </p>
+<dl class="ev">
+<dt>Group</dt><dd>permutest_ls (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>32</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>5 of the 32 compared R cases matched, 27 did not; 0 of the 32 are R errors, which Python also raised with the same text in 0; first comparison 5 of 32 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>27 case(s) did not match. 14 case(s) (ls_a/permutest/iter=40,seed=1234, ls_a/permutest/iter=40,seed=1234/dist, ls_a/permutest/iter=40,seed=42,att=2 and 11 more of the same kind): R numerical noise: rma.ls permutation refits on a flat boundary: jitter moves R more than the gap; 9 case(s) (ls_b/permutest/iter=40,seed=42,att=2/dist, ls_b/permutest/iter=40,seed=42,btt=1/dist, ls_b/permutest/iter=40,seed=42,control=(stat=coef)/dist and 6 more of the same kind): implementation bug: unresolved: rma.ls permutation refits (R&#x27;s own draws move under jitter in the same way, by less than the gap); 4 case(s) (lsNA_c/permutest/iter=40,seed=1234, lsNA_c/permutest/iter=40,seed=1234/dist, lsNA_c_excl/permutest/iter=40,seed=1234, lsNA_c_excl/permutest/iter=40,seed=1234/dist): implementation bug: unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; <code>metafor</code> for Python&#x27;s log-likelihood is higher by 4.5e-10)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 5 of 32; the post-fix rerun matched 5 of 32. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). In 16 of the matched cases R&#x27;s result carries names that <code>metafor</code> for Python&#x27;s lacks (counted, not failed). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<p class="note"><strong>Further evidence (no effect on the label above).</strong> A diagnosis of the end points of location-scale (scale model) fits, run on 6 December 2026 with rules written before the run. R&#x27;s own log-likelihood was computed at R&#x27;s end point and at Python&#x27;s, for 25 models from earlier comparisons. For Python, 18 end points equal R&#x27;s, 5 have the same likelihood as R&#x27;s within 1e-10 relative, and 2 are lower than R&#x27;s (1 read as R numerical noise because R&#x27;s own end point loses at least as much under a change of 1e-12 in one input, 1 read as a difference of the package); no Python end point is lower than R&#x27;s by more than 3.6e-10 in log-likelihood. The diagnosis&#x27;s own criterion (no counted case is a difference of the package) is not met, by that one case.</p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#fits_permutest">this group on the Verification page</a>.</p>
 ```
 

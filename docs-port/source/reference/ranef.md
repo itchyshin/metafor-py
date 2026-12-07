@@ -5,7 +5,7 @@
 # `ranef`
 
 ```{raw} html
-<p class="rd-title sig-summary">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.ranef(x, level=None, transf=None, targs=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L518-L528">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.ranef(x, level=None, digits=None, transf=None, targs=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L545-L555">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -13,7 +13,7 @@
 ```
 
 ```{raw} html
-<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: ranef.rma.uni() and ranef.rma.mv() (extra keywords of the latter: digits, verbose, expand, vcov).</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>For objects of class &quot;rma.uni&quot;, an object of class &quot;list.rma&quot; (ListRma). The object is formatted and printed with the print function; to format the results as a data frame, use as_data_frame_list_rma. For objects of class &quot;rma.mv&quot;, a list of data frames with the same components (a dict keyed by term), one per random-effects term, named like R&#x27;s list (e.g., &quot;study&quot;, &quot;study/esid&quot;, &quot;~outcome | study&quot;); the prediction column is named intrcpt.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated to Python.</p></div>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: ranef.rma.uni() and ranef.rma.mv() (extra keywords of the latter: verbose, expand, vcov).</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>For objects of class &quot;rma.uni&quot;, an object of class &quot;list.rma&quot; (ListRma). The object is formatted and printed with the print function; to format the results as a data frame, use as_data_frame_list_rma. For objects of class &quot;rma.mv&quot;, a list of data frames with the same components (a dict keyed by term), one per random-effects term, named like R&#x27;s list (e.g., &quot;study&quot;, &quot;study/esid&quot;, &quot;~outcome | study&quot;); the prediction column is named intrcpt.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated to Python.</p></div>
 ```
 
 ## Description
@@ -28,7 +28,7 @@
 :class: rd-verbatim
 
 # S3 method for class 'rma.uni'
-ranef(x, level=None, transf=None, targs=None, **ddd)
+ranef(x, level=None, digits=None, transf=None, targs=None, **ddd)
 # S3 method for class 'rma.mv'
 ranef_mv(
     x, level=None, digits=None, transf=None, targs=None, verbose=False,
@@ -39,7 +39,7 @@ ranef_mv(
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="object"><td><code>x</code></td><td><code>object</code></td><td><code>required</code></td><td>an object of class &quot;rma.uni&quot; or &quot;rma.mv&quot;.<br><span class="small">Python: Ranef takes an RmaUni object, ranef_mv an RmaMv object.</span></td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>numeric value between 0 and 100 to specify the prediction interval level. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="" data-r="digits"><td><em>not an argument of ranef</em></td><td><code>digits</code></td><td><code>n/a</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.<br><span class="small">Python: Ranef for rma.uni fits does not take digits yet; the printed result uses the digits of the object.</span><br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>digits</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>optional argument to specify a function to transform the predicted values and interval bounds (e.g., transf=np.exp). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>optional arguments needed by the function specified under transf.</td></tr><tr data-args="" data-r="verbose"><td><em>not an argument of ranef</em></td><td><code>verbose</code></td><td><code>n/a</code></td><td>logical to specify whether output should be generated on the progress of the computations (the default is False).<br><span class="small">Python: rma.mv only.</span><br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>verbose</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Only the explicit arguments listed here are accepted.</span><br><span class="small">Python: also accepted here: <code>expand</code> (rma.mv only: R&#x27;s expand option (read from ...), which expands the predictions for the inner levels of &#x27;~ inner | outer&#x27; terms.); <code>vcov</code> (rma.mv only: R&#x27;s vcov option (read from ...); also return the variance-covariance matrices of the predictions.); <code>na_action</code> (How missing values are handled; stands in for R&#x27;s global option na.action.)</span></td></tr><tr data-args="" data-r=""><td><code>expand</code><br><em>not an argument of ranef</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> rma.mv only: R&#x27;s expand option (read from ...), which expands the predictions for the inner levels of &#x27;~ inner | outer&#x27; terms.<br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>expand</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>vcov</code><br><em>not an argument of ranef</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> rma.mv only: R&#x27;s vcov option (read from ...); also return the variance-covariance matrices of the predictions.<br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>vcov</code>, default <code>False</code>), which this help page also documents.</span></td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="object"><td><code>x</code></td><td><code>object</code></td><td><code>required</code></td><td>an object of class &quot;rma.uni&quot; or &quot;rma.mv&quot;.<br><span class="small">Python: Ranef takes an RmaUni object, ranef_mv an RmaMv object.</span></td></tr><tr data-args="level" data-r="level"><td><code>level</code></td><td><code>level</code></td><td><code>None</code></td><td>numeric value between 0 and 100 to specify the prediction interval level. If unspecified, the default is to take the value from the object.</td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.<br><span class="small">Python: Ranef for rma.uni fits does not take digits yet; the printed result uses the digits of the object.</span></td></tr><tr data-args="transf" data-r="transf"><td><code>transf</code></td><td><code>transf</code></td><td><code>None</code></td><td>optional argument to specify a function to transform the predicted values and interval bounds (e.g., transf=np.exp). If unspecified, no transformation is used.</td></tr><tr data-args="targs" data-r="targs"><td><code>targs</code></td><td><code>targs</code></td><td><code>None</code></td><td>optional arguments needed by the function specified under transf.</td></tr><tr data-args="" data-r="verbose"><td><em>not an argument of ranef</em></td><td><code>verbose</code></td><td><code>n/a</code></td><td>logical to specify whether output should be generated on the progress of the computations (the default is False).<br><span class="small">Python: rma.mv only.</span><br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>verbose</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>other arguments.<br><span class="small">Python: Only the explicit arguments listed here are accepted.</span><br><span class="small">Python: also accepted here: <code>expand</code> (rma.mv only: R&#x27;s expand option (read from ...), which expands the predictions for the inner levels of &#x27;~ inner | outer&#x27; terms.); <code>vcov</code> (rma.mv only: R&#x27;s vcov option (read from ...); also return the variance-covariance matrices of the predictions.); <code>na_action</code> (How missing values are handled; stands in for R&#x27;s global option na.action.)</span></td></tr><tr data-args="" data-r=""><td><code>expand</code><br><em>not an argument of ranef</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> rma.mv only: R&#x27;s expand option (read from ...), which expands the predictions for the inner levels of &#x27;~ inner | outer&#x27; terms.<br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>expand</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>vcov</code><br><em>not an argument of ranef</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> rma.mv only: R&#x27;s vcov option (read from ...); also return the variance-covariance matrices of the predictions.<br><span class="small">Python: taken by <a href="ranef_mv.html"><code>ranef_mv</code></a> (<code>vcov</code>, default <code>False</code>), which this help page also documents.</span></td></tr></tbody></table>
 ```
 
 ## Value
@@ -94,14 +94,7 @@ print(ranef(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-      pred     se   pi.lb   pi.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (15 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(ranef(res))</code></p><pre class="out">      pred     se   pi.lb   pi.ub 
 1  -0.0857 0.4092 -0.8877  0.7163 
 2  -0.5372 0.3638 -1.2501  0.1758 
 3  -0.2724 0.4296 -1.1144  0.5696 
@@ -114,7 +107,7 @@ print(ranef(res))
 10 -0.5326 0.2837 -1.0886  0.0234 
 11  0.3609 0.2046 -0.0401  0.7618 
 12  0.4298 0.4491 -0.4504  1.3100 
-13  0.5678 0.2821  0.0149  1.1207
+13  0.5678 0.2821  0.0149  1.1207 </pre></details>
 ```
 
 ```{raw} html
@@ -124,17 +117,57 @@ print(ranef(res))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 1103 of 1144 recorded R cases; the record lists gaps (see the gap line). For this name the record has a limit, stated in the caution below.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;ranef() on rma_mv fits (methods comparison)&quot;, matched: 7 of 8 recorded R cases and the record lists gaps (see the gap line); for the group &quot;ranef() on rma_mv fits (fits comparison)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;ranef on all six model classes and edge inputs&quot;, matched: 213 of 224 recorded R cases and the record lists gaps (see the gap line); for the group &quot;ranef() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 64 of 64 recorded R cases; for the group &quot;ranef() on rma_glmm fits (methods comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;ranef() on rma_glmm fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases. For this name the record has a limit, stated in the caution below.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)</dd>
-<dt>R reference cases</dt><dd>1144</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1103 of the 1144 R cases matched, 41 did not; 32 of the 1144 are R errors, which Python also raised with the same text in 32; largest relative gap among passing value cases 3.3e-08 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>sigma() is missing for rma_uni and rma_ls (32 cases). Location-scale fits: se.alpha differs by 8e-7 relative (ML) and 2.5e-5 (REML) (4 cases). vcov(type obs or resid) under na.exclude returns fewer rows than R (2 cases). The na.action argument is accepted although R disregards it (3 cases, a implementation extension).</dd>
+<dt>Group</dt><dd>ranef() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 8 R cases matched, 1 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 7.5e-09 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. m-konst-mods|ranef: ranef on the rma_mv model with a moderator: two values are 1.5e-8 and 2.4e-8 from R in absolute terms where 1.0e-8 and 1.7e-8 are allowed (the fit is by an optimiser on both sides)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 363 of the 1144 cases are not checked for names. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#methods">this group on the Verification page</a>.</p>
-<div class="notice"><p><strong>Caution.</strong> For rma.mv, ranef is part of the 3 December comparison (group mv_methods); the case with moderators is just outside the tolerance (see that group&#x27;s gap line). For rma_mh and rma_peto, ranef and blup give different error text from R.</p></div>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>ranef() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. mvranef/kon, mvranef/berkey: ranef() of an rma_mv fit: returned as a list of tables of named columns (pi_lb, pi_ub and the row names as a column) where R returns a list of data frames, which this comparison reads as numeric matrices; the values agree (shape of the returned object) (2 with type, length or names of a returned item differ)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>ranef on all six model classes and edge inputs</dd>
+<dt>R reference cases</dt><dd>224</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>213 of the 224 compared R cases matched, 11 did not; 50 further cases were skipped and are not counted; 41 of the compared cases are R errors, which Python also raised with the same text in 41; of the 11 that did not match, 9 were classed as R numerical noise and 2 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>11 case(s) did not match. 7 case(s) (uzy_DL/ranef/default/print, uzy_REML/ranef/default/print, mv_nest_REML/ranef/default/print and 4 more of the same kind): printed text where R&#x27;s own text (the sign of -0.0000, or a late digit of an iterative fit) changes when one input moves by 1e-12, so it is classed as R numerical noise; printed text is never set aside; 2 case(s) (ls16_c/ranef/default, ls3_a/ranef/default): weakly identified rma_ls scale model: R&#x27;s own value moves under a change of 1e-12 in one input by at least as much as the gap to Python, so it is classed as R numerical noise; 1 case(s) (ls16_ML/ranef/default): rma_ls fit by maximum likelihood with a flat likelihood: alpha is -27.58 in R and -23.33 in Python; R&#x27;s own value moves by 3.1 under a change of 1e-12 in one input and the gap is 4.2, so it is not shown to be noise and is counted as a difference of the package; 1 case(s) (mv_nest_m1_ML/ranef/default/print): printed late digit of an iterative rma_mv fit (0.07704831 in R, 0.07704830 in Python; -0.004224186 and -0.004224185); R&#x27;s own text does not change under a change of 1e-12 in one input, so it is counted as a difference of the package</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); each case is counted for the R function its call exercises, and the names ending in _mv are exercised through the generic. Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. The whole comparison compared 2340 cases, 2308 matched and 32 did not. Of the 32: 10 are numbers of weakly identified rma_ls scale models and 17 are printed text, all 27 classed as R numerical noise because R&#x27;s own value or text moves under a change of 1e-12 in one input; the other 5 are classed as differences of the package (one rma_ls fit on a flat likelihood, and printed digits). 382 further cases were skipped and are not counted (models whose R fit stops, and print calls that stop in R). A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked (names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. The set-up fits of the models (124 cases, 3 not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here. Post-fix rerun, 6 December 2026: the first comparison gave 1734 of 2340 (1739 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 2308 of 2340, and no case changed from matched to unmatched. 413 of the matches are cases where R stops with an error and <code>metafor</code> for Python stops with the same message (259 in the first comparison); 562 matches have R names or labels that the Python result lacks. </p>
+<dl class="ev">
+<dt>Group</dt><dd>ranef() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>64</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>64 of the 64 R cases matched, 0 did not; 4 of the 64 are R errors, which Python also raised with the same text in 4; largest relative gap among passing value cases 2.9e-08 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>ranef() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 6 of the 6 are R errors, which Python also raised with the same text in 6 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<dl class="ev">
+<dt>Group</dt><dd>ranef() on rma_glmm fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 2 of the 2 are R errors, which Python also raised with the same text in 2 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_glmm fits&quot; (16 of 16 cases in all): each case is counted for the function its R call ends in. 2 of the 2 cases are R errors (R itself stops), so 0 compare computed values. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_mv_ranef">this group on the Verification page</a>.</p>
+<div class="notice"><p><strong>Caution.</strong> For rma.mv, ranef is part of the 3 December comparison (the groups &quot;ranef() on rma_mv fits&quot;); the case with moderators is just outside the tolerance, and the returned object is a list of tables where R returns a list of matrices (see the gap lines of those groups).</p></div>
 ```
 
 ## Same function elsewhere

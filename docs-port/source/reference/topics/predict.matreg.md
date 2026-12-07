@@ -9,7 +9,7 @@ orphan: true
 # `predict.matreg`
 
 ```{raw} html
-<p class="rd-title">Predicted Values for &#x27;matreg&#x27; Objects</p><p class="small">R help page <a href="predict.matreg.html"><code>predict.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>predict.matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../predict_matreg.html"><code>predict_matreg</code></a> <span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></li><li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a> <span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></li><li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a> <span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></li></ul>
+<p class="rd-title">Predicted Values for &#x27;matreg&#x27; Objects</p><p class="small">R help page <a href="predict.matreg.html"><code>predict.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>predict.matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../predict_matreg.html"><code>predict_matreg</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../format_predict_matreg.html"><code>format_predict_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../print_predict_matreg.html"><code>print_predict_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -111,15 +111,8 @@ print(predict_matreg(res, newmods=[120, 4.2, 1], names=["hp", "wt", "am"]))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-    pred     se   ci.lb   ci.ub 
- 19.4991 1.8083 15.7950 23.2033
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (3 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(predict_matreg(res, newmods=[120, 4.2, 1], names=[&quot;hp&quot;, &quot;wt&quot;, &quot;am&quot;]))</code></p><pre class="out">    pred     se   ci.lb   ci.ub 
+ 19.4991 1.8083 15.7950 23.2033 </pre></details>
 ```
 
 ```{raw} html

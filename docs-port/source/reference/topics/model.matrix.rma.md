@@ -9,7 +9,7 @@ orphan: true
 # `model.matrix.rma`
 
 ```{raw} html
-<p class="rd-title">Extract the Model Matrix from &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="model.matrix.rma.html"><code>model.matrix.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/model.matrix.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>model.matrix.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../model_matrix.html"><code>model_matrix</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li><li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a> <span class="badge tr" title="Checked against R (translation test, 94 of 94)">Checked against R (translation test, 94 of 94)</span></li></ul>
+<p class="rd-title">Extract the Model Matrix from &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="model.matrix.rma.html"><code>model.matrix.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/model.matrix.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>model.matrix.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../model_matrix.html"><code>model_matrix</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../model_matrix_rma.html"><code>model_matrix_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -84,13 +84,7 @@ print(model_matrix_rma(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[[1.000e+00 4.400e+01 1.948e+03]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (13 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(model_matrix_rma(res))</code></p><pre class="out">[[1.000e+00 4.400e+01 1.948e+03]
  [1.000e+00 5.500e+01 1.949e+03]
  [1.000e+00 4.200e+01 1.960e+03]
  [1.000e+00 5.200e+01 1.977e+03]
@@ -102,7 +96,7 @@ print(model_matrix_rma(res))
  [1.000e+00 4.200e+01 1.961e+03]
  [1.000e+00 1.800e+01 1.974e+03]
  [1.000e+00 3.300e+01 1.969e+03]
- [1.000e+00 3.300e+01 1.976e+03]]
+ [1.000e+00 3.300e+01 1.976e+03]]</pre></details>
 ```
 
 ```{raw} html

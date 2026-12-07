@@ -9,7 +9,7 @@ orphan: true
 # `profile.rma`
 
 ```{raw} html
-<p class="rd-title">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="profile.rma.html"><code>profile.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>profile</code>, <code>profile.rma.uni</code>, <code>profile.rma.mv</code>, <code>profile.rma.uni.selmodel</code>, <code>profile.rma.ls</code>, <code>print.profile.rma</code>, <code>plot.profile.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_profile.html"><code>plot_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile.html"><code>profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_profile.html"><code>render_profile</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li></ul>
+<p class="rd-title">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="profile.rma.html"><code>profile.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>profile</code>, <code>profile.rma.uni</code>, <code>profile.rma.mv</code>, <code>profile.rma.uni.selmodel</code>, <code>profile.rma.ls</code>, <code>print.profile.rma</code>, <code>plot.profile.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_profile.html"><code>plot_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile.html"><code>profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_profile.html"><code>render_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -149,14 +149,7 @@ profile(res, progbar=False)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   study group out1  out2      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (59 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat_long)</code></p><pre class="out">   study group out1  out2      yi     vi 
 1      1   exp    4   119 -3.3928 0.2584 
 2      1   con   11   128 -2.4541 0.0987 
 3      2   exp    6   300 -3.9120 0.1700 
@@ -182,10 +175,7 @@ profile(res, progbar=False)
 23    12   exp    5  2493 -6.2118 0.2004 
 24    12   con    3  2338 -6.6584 0.3338 
 25    13   exp   27 16886 -6.4384 0.0371 
-26    13   con   29 17825 -6.4211 0.0345 
-
-
-Multivariate Meta-Analysis Model (k = 26; method: REML)
+26    13   con   29 17825 -6.4211 0.0345 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Multivariate Meta-Analysis Model (k = 26; method: REML)
 
 Variance Components:
 
@@ -201,19 +191,19 @@ con        1               -   13
 exp   0.9450        1     no    - 
 
 Test for Residual Heterogeneity:
-QE(df = 24) = 5270.3863, p-val < .0001
+QE(df = 24) = 5270.3863, p-val &lt; .0001
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 15.5470, p-val < .0001
+QM(df = 1) = 15.5470, p-val &lt; .0001
 
 Model Results:
 
           estimate      se     zval    pval    ci.lb    ci.ub      
-intrcpt    -4.0960  0.4529  -9.0432  <.0001  -4.9837  -3.2082  *** 
-groupexp   -0.7414  0.1880  -3.9430  <.0001  -1.1099  -0.3729  *** 
+intrcpt    -4.0960  0.4529  -9.0432  &lt;.0001  -4.9837  -3.2082  *** 
+groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html

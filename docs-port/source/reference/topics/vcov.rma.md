@@ -9,7 +9,7 @@ orphan: true
 # `vcov.rma`
 
 ```{raw} html
-<p class="rd-title">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="vcov.rma.html"><code>vcov.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vcov.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>vcov</code>, <code>vcov.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../vcov.html"><code>vcov</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li><li><a href="../vcov_mat.html"><code>vcov_mat</code></a> <span class="badge tr" title="Checked against R (translation test, 1 of 1)">Checked against R (translation test, 1 of 1)</span></li></ul>
+<p class="rd-title">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="vcov.rma.html"><code>vcov.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vcov.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>vcov</code>, <code>vcov.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../vcov.html"><code>vcov</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_vcovmat.html"><code>as_vcovmat</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../vcov_mat.html"><code>vcov_mat</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -96,16 +96,9 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[[ 8.46570223e+02 -1.78375158e-01 -4.27217686e-01]
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (81 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(vcov(res))</code></p><pre class="out">[[ 8.46570223e+02 -1.78375158e-01 -4.27217686e-01]
  [-1.78375158e-01  1.04735594e-04  8.89397020e-05]
- [-4.27217686e-01  8.89397020e-05  2.15614447e-04]]
-[[0.436 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
+ [-4.27217686e-01  8.89397020e-05  2.15614447e-04]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(vcov(res, type=&quot;marginal&quot;), dtype=float), 3))</code></p><pre class="out">[[0.436 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
   0.   ]
  [0.    0.305 0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
   0.   ]
@@ -130,8 +123,7 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
  [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.643
   0.   ]
  [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
-  0.182]]
-[[ 0.075  0.066  0.037 -0.024  0.009  0.059  0.006 -0.014  0.018  0.034
+  0.182]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(vcov(res, type=&quot;fitted&quot;), dtype=float), 3))</code></p><pre class="out">[[ 0.075  0.066  0.037 -0.024  0.009  0.059  0.006 -0.014  0.018  0.034
    0.003  0.012 -0.011]
  [ 0.066  0.072  0.04   0.011 -0.009  0.056 -0.004 -0.023  0.012  0.038
   -0.007  0.014 -0.   ]
@@ -156,12 +148,32 @@ print(np.round(np.asarray(vcov(res, type="resid"), dtype=float), 3))
  [ 0.012  0.014  0.015  0.021  0.012  0.013  0.013  0.014  0.014  0.015
    0.013  0.015  0.017]
  [-0.011 -0.     0.008  0.047  0.008 -0.002  0.012  0.02   0.01   0.01
-   0.013  0.017  0.029]]
-[[ 0.361 -0.066 -0.037  0.024 -0.009 -0.059 -0.006  0.014 -0.018 -0.034
+   0.013  0.017  0.029]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(vcov(res, type=&quot;resid&quot;), dtype=float), 3))</code></p><pre class="out">[[ 0.361 -0.066 -0.037  0.024 -0.009 -0.059 -0.006  0.014 -0.018 -0.034
   -0.003 -0.012  0.011]
  [-0.066  0.233 -0.04  -0.011  0.009 -0.056  0.004  0.023 -0.012 -0.038
    0.007 -0.014  0.   ]
  [-0.037 -0.04   0.501 -0.014 -0.004 -0.032 -0.006  0.002 -0.013 -0.025
+  -0.005 -0.015 -0.008]
+ [ 0.024 -0.011 -0.014  0.025  0.022  0.006  0.005 -0.003  0.    -0.018
+   0.004 -0.021 -0.047]
+ [-0.009  0.009 -0.004  0.022  0.122 -0.006 -0.031 -0.036 -0.022 -0.004
+  -0.032 -0.012 -0.008]
+ [-0.059 -0.056 -0.032  0.006 -0.006  0.07  -0.005  0.01  -0.016 -0.03
+  -0.003 -0.013  0.002]
+ [-0.006  0.004 -0.006  0.005 -0.031 -0.005  0.308 -0.03  -0.019 -0.006
+  -0.026 -0.013 -0.012]
+ [ 0.014  0.023  0.002 -0.003 -0.036  0.01  -0.03   0.073 -0.019  0.001
+  -0.032 -0.014 -0.02 ]
+ [-0.018 -0.012 -0.013  0.    -0.022 -0.016 -0.019 -0.019  0.15  -0.013
+  -0.019 -0.014 -0.01 ]
+ [-0.034 -0.038 -0.025 -0.018 -0.004 -0.03  -0.006  0.001 -0.013  0.16
+  -0.005 -0.015 -0.01 ]
+ [-0.003  0.007 -0.005  0.004 -0.032 -0.003 -0.026 -0.032 -0.019 -0.005
+   0.096 -0.013 -0.013]
+ [-0.012 -0.014 -0.015 -0.021 -0.012 -0.013 -0.013 -0.014 -0.014 -0.015
+  -0.013  0.628 -0.017]
+ [ 0.011  0.    -0.008 -0.047 -0.008  0.002 -0.012 -0.02  -0.01  -0.01
+  -0.013 -0.017  0.153]]</pre></details>
 ```
 
 ```{raw} html

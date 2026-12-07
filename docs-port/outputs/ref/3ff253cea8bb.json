@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_lnortorr",
+   "out": ""
+  },
+  {
+   "src": "lnor = np.array([0.3, 0.7, 1.2])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_lnortorr(lnor, pc=0.2))",
+   "out": "[1.26158358 1.67428959 2.2678032 ]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

@@ -5,7 +5,7 @@
 # `blsplit`
 
 ```{raw} html
-<p class="rd-title sig-summary">Split Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.blsplit(x, cluster=None, fun=None, args=None, sort=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1826-L1942">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Split Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.blsplit(x, cluster=None, fun=None, args=None, sort=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1838-L1954">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -144,13 +144,7 @@ print(first2(blsplit(V, cluster=np.asarray(dat["study"], float), fun=np.round, a
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'1': array([[0.074     , 0.03256182, 0.03579642, 0.02523284, 0.02969485,
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (38 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(first2(Vs))</code></p><pre class="out">{&#x27;1&#x27;: array([[0.074     , 0.03256182, 0.03579642, 0.02523284, 0.02969485,
         0.04858296],
        [0.03256182, 0.0398    , 0.02625218, 0.01850511, 0.02177744,
         0.03562949],
@@ -161,33 +155,30 @@ print(first2(blsplit(V, cluster=np.asarray(dat["study"], float), fun=np.round, a
        [0.02969485, 0.02177744, 0.02394075, 0.01687579, 0.0331    ,
         0.03249242],
        [0.04858296, 0.03562949, 0.03916883, 0.02761004, 0.03249242,
-        0.0886    ]]), '2': array([[0.0115    , 0.00560928, 0.00518748],
+        0.0886    ]]), &#x27;2&#x27;: array([[0.0115    , 0.00560928, 0.00518748],
        [0.00560928, 0.0076    , 0.00421711],
-       [0.00518748, 0.00421711, 0.0065    ]])}
-{'1': array([[1. , 0.6, 0.6, 0.6, 0.6, 0.6],
+       [0.00518748, 0.00421711, 0.0065    ]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print({k: cov2cor(v) for k, v in first2(Vs).items()})</code></p><pre class="out">{&#x27;1&#x27;: array([[1. , 0.6, 0.6, 0.6, 0.6, 0.6],
        [0.6, 1. , 0.6, 0.6, 0.6, 0.6],
        [0.6, 0.6, 1. , 0.6, 0.6, 0.6],
        [0.6, 0.6, 0.6, 1. , 0.6, 0.6],
        [0.6, 0.6, 0.6, 0.6, 1. , 0.6],
-       [0.6, 0.6, 0.6, 0.6, 0.6, 1. ]]), '2': array([[1. , 0.6, 0.6],
+       [0.6, 0.6, 0.6, 0.6, 0.6, 1. ]]), &#x27;2&#x27;: array([[1. , 0.6, 0.6],
        [0.6, 1. , 0.6],
-       [0.6, 0.6, 1. ]])}
-{'1': array([[1. , 0.6, 0.6, 0.6, 0.6, 0.6],
+       [0.6, 0.6, 1. ]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(first2(blsplit(V, cluster=np.asarray(dat[&quot;study&quot;], float), fun=cov2cor)))</code></p><pre class="out">{&#x27;1&#x27;: array([[1. , 0.6, 0.6, 0.6, 0.6, 0.6],
        [0.6, 1. , 0.6, 0.6, 0.6, 0.6],
        [0.6, 0.6, 1. , 0.6, 0.6, 0.6],
        [0.6, 0.6, 0.6, 1. , 0.6, 0.6],
        [0.6, 0.6, 0.6, 0.6, 1. , 0.6],
-       [0.6, 0.6, 0.6, 0.6, 0.6, 1. ]]), '2': array([[1. , 0.6, 0.6],
+       [0.6, 0.6, 0.6, 0.6, 0.6, 1. ]]), &#x27;2&#x27;: array([[1. , 0.6, 0.6],
        [0.6, 1. , 0.6],
-       [0.6, 0.6, 1. ]])}
-{'1': array([[0.074, 0.033, 0.036, 0.025, 0.03 , 0.049],
+       [0.6, 0.6, 1. ]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(first2(blsplit(V, cluster=np.asarray(dat[&quot;study&quot;], float), fun=np.round, args=[3])))</code></p><pre class="out">{&#x27;1&#x27;: array([[0.074, 0.033, 0.036, 0.025, 0.03 , 0.049],
        [0.033, 0.04 , 0.026, 0.019, 0.022, 0.036],
        [0.036, 0.026, 0.048, 0.02 , 0.024, 0.039],
        [0.025, 0.019, 0.02 , 0.024, 0.017, 0.028],
        [0.03 , 0.022, 0.024, 0.017, 0.033, 0.032],
-       [0.049, 0.036, 0.039, 0.028, 0.032, 0.089]]), '2': array([[0.012, 0.006, 0.005],
+       [0.049, 0.036, 0.039, 0.028, 0.032, 0.089]]), &#x27;2&#x27;: array([[0.012, 0.006, 0.005],
        [0.006, 0.008, 0.004],
-       [0.005, 0.004, 0.006]])}
+       [0.005, 0.004, 0.006]])}</pre></details>
 ```
 
 ```{raw} html
@@ -201,14 +192,14 @@ print(first2(blsplit(V, cluster=np.asarray(dat["study"], float), fun=np.round, a
 <dl class="ev">
 <dt>Group</dt><dd>blsplit, bldiag</dd>
 <dt>R reference cases</dt><dd>107</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 107 R cases matched, 0 did not; 8 of the 107 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 1.6e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 107 R cases matched, 0 did not; 8 of the 107 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 1.6e-15 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <dl class="ev">
 <dt>Group</dt><dd>bldiag, blsplit, vec2mat</dd>
 <dt>R reference cases</dt><dd>36</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

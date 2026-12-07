@@ -117,26 +117,19 @@ radial(res, transf=np.exp)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (31 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
 13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
         yi     vi 
 1  -0.8893 0.3256 
@@ -151,9 +144,7 @@ radial(res, transf=np.exp)
 10 -1.3713 0.0730 
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
-13 -0.0173 0.0714 
-
--1.4415511900213054
+13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.asarray(dat[&quot;yi&quot;], dtype=float)[3])</code></p><pre class="out">-1.4415511900213054</pre></details>
 ```
 
 ```{raw} html

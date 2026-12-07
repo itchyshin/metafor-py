@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_rtorpb",
+   "out": ""
+  },
+  {
+   "src": "r = np.array([0.2, 0.5, 0.8])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_rtorpb(r))",
+   "out": "[0.15957691 0.39894228 0.63830765]\n"
+  },
+  {
+   "src": "print(transf_rtorpb(r, pi=0.2))",
+   "out": "[0.13998096 0.3499524  0.55992384]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

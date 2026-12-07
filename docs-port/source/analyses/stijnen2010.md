@@ -70,7 +70,7 @@ irr_el = mf.rma_glmm(measure="IRR", model="CM.EL", **rates)
 print(mf.predict(irr_el, transf=np.exp))
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 In R the default for `CM.EL` with odds ratios takes the noncentral hypergeometric density from the BiasedUrn package. That
 package was not installed here, so the R snippet asks for the density that <code>metafor</code> computes itself

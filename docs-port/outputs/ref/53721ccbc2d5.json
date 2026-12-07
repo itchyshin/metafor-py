@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_lnortortet_digby",
+   "out": ""
+  },
+  {
+   "src": "lnor = np.array([0.3, 0.7, 1.2])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_lnortortet_digby(lnor))",
+   "out": "[0.11202778 0.25663238 0.42189901]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.2,
+ "python": "3.13.2"
+}

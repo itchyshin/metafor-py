@@ -57,7 +57,7 @@ bl = mf.blup(fits["DL"])
 print(bl.pred[:3])
 ```
 
-The snippets run on their own from a clone of the repository (see Getting started). The Python calls take the moderator as a plain numeric vector (no R formula); a single moderator does not need one.
+The snippets run on their own from the project folder (see Getting started). The Python calls take the moderator as a plain numeric vector (no R formula); a single moderator does not need one.
 
 ## Output
 

@@ -5,7 +5,7 @@
 # `ranef_mv`
 
 ```{raw} html
-<p class="rd-title sig-summary">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.ranef_mv(</span><span class="sig-l">    x, level=None, digits=None, transf=None, targs=None, verbose=False,</span><span class="sig-l">    expand=False, vcov=False, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L135-L226">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.ranef_mv(</span><span class="sig-l">    x, level=None, digits=None, transf=None, targs=None, verbose=False,</span><span class="sig-l">    expand=False, vcov=False, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L156-L247">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -34,7 +34,7 @@ hold ``intrcpt``, ``se``, ``pi_lb``, ``pi_ub`` and ``rownames``. With ``vcov=Tru
 :class: rd-verbatim
 
 # S3 method for class 'rma.uni'
-ranef(x, level=None, transf=None, targs=None, **ddd)
+ranef(x, level=None, digits=None, transf=None, targs=None, **ddd)
 # S3 method for class 'rma.mv'
 ranef_mv(
     x, level=None, digits=None, transf=None, targs=None, verbose=False,
@@ -100,14 +100,7 @@ print(ranef(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-      pred     se   pi.lb   pi.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (15 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(ranef(res))</code></p><pre class="out">      pred     se   pi.lb   pi.ub 
 1  -0.0857 0.4092 -0.8877  0.7163 
 2  -0.5372 0.3638 -1.2501  0.1758 
 3  -0.2724 0.4296 -1.1144  0.5696 
@@ -120,7 +113,7 @@ print(ranef(res))
 10 -0.5326 0.2837 -1.0886  0.0234 
 11  0.3609 0.2046 -0.0401  0.7618 
 12  0.4298 0.4491 -0.4504  1.3100 
-13  0.5678 0.2821  0.0149  1.1207
+13  0.5678 0.2821  0.0149  1.1207 </pre></details>
 ```
 
 ```{raw} html
@@ -130,7 +123,24 @@ print(ranef(res))
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 5 of 5).</strong> This name&#x27;s group (6 exported names) passed a translation test: 5 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 5 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;ranef on all six model classes and edge inputs&quot;, matched: 213 of 224 recorded R cases and the record lists gaps (see the gap line); for the group &quot;ranef.rma.mv&quot;, matched: 6 of 6 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>ranef on all six model classes and edge inputs</dd>
+<dt>R reference cases</dt><dd>224</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>213 of the 224 compared R cases matched, 11 did not; 50 further cases were skipped and are not counted; 41 of the compared cases are R errors, which Python also raised with the same text in 41; of the 11 that did not match, 9 were classed as R numerical noise and 2 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>11 case(s) did not match. 7 case(s) (uzy_DL/ranef/default/print, uzy_REML/ranef/default/print, mv_nest_REML/ranef/default/print and 4 more of the same kind): printed text where R&#x27;s own text (the sign of -0.0000, or a late digit of an iterative fit) changes when one input moves by 1e-12, so it is classed as R numerical noise; printed text is never set aside; 2 case(s) (ls16_c/ranef/default, ls3_a/ranef/default): weakly identified rma_ls scale model: R&#x27;s own value moves under a change of 1e-12 in one input by at least as much as the gap to Python, so it is classed as R numerical noise; 1 case(s) (ls16_ML/ranef/default): rma_ls fit by maximum likelihood with a flat likelihood: alpha is -27.58 in R and -23.33 in Python; R&#x27;s own value moves by 3.1 under a change of 1e-12 in one input and the gap is 4.2, so it is not shown to be noise and is counted as a difference of the package; 1 case(s) (mv_nest_m1_ML/ranef/default/print): printed late digit of an iterative rma_mv fit (0.07704831 in R, 0.07704830 in Python; -0.004224186 and -0.004224185); R&#x27;s own text does not change under a change of 1e-12 in one input, so it is counted as a difference of the package</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); each case is counted for the R function its call exercises, and the names ending in _mv are exercised through the generic. Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. The whole comparison compared 2340 cases, 2308 matched and 32 did not. Of the 32: 10 are numbers of weakly identified rma_ls scale models and 17 are printed text, all 27 classed as R numerical noise because R&#x27;s own value or text moves under a change of 1e-12 in one input; the other 5 are classed as differences of the package (one rma_ls fit on a flat likelihood, and printed digits). 382 further cases were skipped and are not counted (models whose R fit stops, and print calls that stop in R). A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked (names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. The set-up fits of the models (124 cases, 3 not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here. Post-fix rerun, 6 December 2026: the first comparison gave 1734 of 2340 (1739 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 2308 of 2340, and no case changed from matched to unmatched. 413 of the matches are cases where R stops with an error and <code>metafor</code> for Python stops with the same message (259 in the first comparison); 562 matches have R names or labels that the Python result lacks. </p>
+<dl class="ev">
+<dt>Group</dt><dd>ranef.rma.mv</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 1 of the 6 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#ri_ranef_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

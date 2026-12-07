@@ -9,7 +9,7 @@ orphan: true
 # `vif`
 
 ```{raw} html
-<p class="rd-title">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="vif.html"><code>vif</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vif.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>vif</code>, <code>vif.rma</code>, <code>print.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../vif.html"><code>vif</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_vif.html"><code>render_vif</code></a> <span class="badge tr" title="Checked against R (translation test, 60 of 61)">Checked against R (translation test, 60 of 61)</span></li></ul>
+<p class="rd-title">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="vif.html"><code>vif</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/vif.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>vif</code>, <code>vif.rma</code>, <code>print.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../vif.html"><code>vif</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_vif.html"><code>render_vif</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -167,13 +167,7 @@ print(vif(res, btt=[2, [3, 4], 5], sim=True, seed=1234))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python (132 lines, click to show)</summary><pre class="out">
 length     wic  feedback    info    pers    imag    meta 
 1.5371  1.3860    1.6490  1.8340  5.6780  1.1554  4.5333 
 
@@ -197,7 +191,7 @@ scale(length)  scale(wic)  scale(feedback)  scale(info)  scale(pers)  scale(imag
 
 
                 estimate     se    zval   pval   ci.lb  ci.ub    vif    sif 
-intrcpt           0.1825 0.0406  4.4898 <.0001  0.1028 0.2621     NA     NA 
+intrcpt           0.1825 0.0406  4.4898 &lt;.0001  0.1028 0.2621     NA     NA 
 scale(length)     0.0458 0.0496  0.9240 0.3555 -0.0514 0.1431 1.3877 1.1780 
 scale(wic)       -0.0210 0.0487 -0.4308 0.6666 -0.1164 0.0744 1.2043 1.0974 
 scale(feedback)   0.0329 0.0524  0.6265 0.5310 -0.0699 0.1357 1.5060 1.2272 
@@ -216,7 +210,7 @@ H^2 (unaccounted variability / sampling variability):   5.03
 R^2 (amount of heterogeneity accounted for):            0.82%
 
 Test for Residual Heterogeneity:
-QE(df = 141) = 699.1018, p-val < .0001
+QE(df = 141) = 699.1018, p-val &lt; .0001
 
 Test of Moderators (coefficients 2:4):
 QM(df = 3) = 4.8181, p-val = 0.1856
@@ -224,13 +218,87 @@ QM(df = 3) = 4.8181, p-val = 0.1856
 Model Results:
 
                  estimate      se     zval    pval    ci.lb   ci.ub      
-intrcpt            0.2652  0.0228  11.6339  <.0001   0.2206  0.3099  *** 
+intrcpt            0.2652  0.0228  11.6339  &lt;.0001   0.2206  0.3099  *** 
 factor(type)p     -0.0688  0.0916  -0.7506  0.4529  -0.2483  0.1108      
 factor(type)s      0.0402  0.0622   0.6455  0.5186  -0.0818  0.1622      
 factor(struct)u   -0.0653  0.0424  -1.5394  0.1237  -0.1485  0.0179      
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0703         1.0431           1.1107 
+
+
+                    vif  prop 
+factor(type)p    1.0703  0.99 
+factor(type)s    1.0431  0.97 
+factor(struct)u  1.1107  1.00 
+
+
+Location-Scale Model (k = 145; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 141) = 699.1018, p-val &lt; .0001
+
+Test of Location Coefficients (coefficients 2:4):
+QM(df = 3) = 8.7224, p-val = 0.0332
+
+Model Results (Location):
+
+                 estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt            0.2646  0.0260  10.1919  &lt;.0001   0.2137  0.3154  *** 
+factor(type)p     -0.0707  0.0543  -1.3029  0.1926  -0.1770  0.0356      
+factor(type)s      0.0287  0.0499   0.5756  0.5649  -0.0691  0.1266      
+factor(struct)u   -0.0656  0.0357  -1.8385  0.0660  -0.1356  0.0043    . 
+
+Test of Scale Coefficients (coefficients 2:4):
+QM(df = 3) = 10.0588, p-val = 0.0181
+
+Model Results (Scale):
+
+                 estimate      se      zval    pval     ci.lb    ci.ub      
+intrcpt           -3.1082  0.2150  -14.4600  &lt;.0001   -3.5295  -2.6869  *** 
+factor(type)p     -3.1571  9.5670   -0.3300  0.7414  -21.9081  15.5940      
+factor(type)s     -1.6582  1.0660   -1.5556  0.1198   -3.7474   0.4311      
+factor(struct)u   -1.4484  0.5121   -2.8285  0.0047   -2.4520  -0.4447   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Location Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0585         1.1737           1.2137 
+
+Scale Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0069         1.0073           1.0142 
+
+
+                estimate      se    zval   pval    ci.lb   ci.ub    vif    sif 
+intrcpt         -14.4984 38.3943 -0.3776 0.7057 -89.7498 60.7531     NA     NA 
+ablat            -0.0236  0.0132 -1.7816 0.0748  -0.0495  0.0024 1.7697 1.3303 
+allocrandom      -0.3421  0.4180 -0.8183 0.4132  -1.1613  0.4772 2.0858 1.4442 
+allocsystematic   0.0101  0.4467  0.0226 0.9820  -0.8654  0.8856 2.0193 1.4210 
+year              0.0075  0.0194  0.3849 0.7003  -0.0306  0.0456 1.9148 1.3838 
+
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+  coefs m    vif    sif prop 
+1     2 1 1.7697 1.3303 0.83 
+2   3:4 2 1.2339 1.0540 0.23 
+3     5 1 1.9148 1.3838 0.87</pre></details>
 ```
 
 ```{raw} html

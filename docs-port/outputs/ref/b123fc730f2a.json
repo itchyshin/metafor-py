@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma_mv, plot_rma_mv",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", \"vi\", random=\"~ 1 | trial\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "try:\n    plot_rma_mv(res)\nexcept ValueError as err:\n    print(err)",
+   "out": "Method not available for objects of class \"rma.mv\".\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

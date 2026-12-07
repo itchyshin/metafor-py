@@ -9,7 +9,7 @@ orphan: true
 # `ranktest`
 
 ```{raw} html
-<p class="rd-title">Rank Correlation Test for Funnel Plot Asymmetry</p><p class="small">R help page <a href="ranktest.html"><code>ranktest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranktest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranktest.html"><code>ranktest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Rank Correlation Test for Funnel Plot Asymmetry</p><p class="small">R help page <a href="ranktest.html"><code>ranktest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranktest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranktest.html"><code>ranktest</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -97,21 +97,11 @@ print(ranktest(dat["yi"], dat["vi"]))   # the package has no data= lookup of nam
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (9 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(ranktest(res))</code></p><pre class="out">Rank Correlation Test for Funnel Plot Asymmetry
 
-```{code-block} text
-:class: rd-verbatim
+Kendall&#x27;s tau = 0.0256, p = 0.9524</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(ranktest(dat[&quot;yi&quot;], dat[&quot;vi&quot;]))</code></p><pre class="out">Rank Correlation Test for Funnel Plot Asymmetry
 
-
-Rank Correlation Test for Funnel Plot Asymmetry
-
-Kendall's tau = 0.0256, p = 0.9524
-
-
-Rank Correlation Test for Funnel Plot Asymmetry
-
-Kendall's tau = 0.0256, p = 0.9524
+Kendall&#x27;s tau = 0.0256, p = 0.9524</pre></details>
 ```
 
 ```{raw} html

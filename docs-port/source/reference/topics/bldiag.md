@@ -97,19 +97,12 @@ print(Vb)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'1': array([[0.0075, 0.003 ],
-       [0.003 , 0.0077]]), '2': array([[0.0057, 0.0009],
-       [0.0009, 0.0008]]), '3': array([[0.0021, 0.0007],
-       [0.0007, 0.0014]]), '4': array([[0.0029, 0.0009],
-       [0.0009, 0.0015]]), '5': array([[0.0148, 0.0072],
-       [0.0072, 0.0304]])}
-[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(V)</code></p><pre class="out">{&#x27;1&#x27;: array([[0.0075, 0.003 ],
+       [0.003 , 0.0077]]), &#x27;2&#x27;: array([[0.0057, 0.0009],
+       [0.0009, 0.0008]]), &#x27;3&#x27;: array([[0.0021, 0.0007],
+       [0.0007, 0.0014]]), &#x27;4&#x27;: array([[0.0029, 0.0009],
+       [0.0009, 0.0015]]), &#x27;5&#x27;: array([[0.0148, 0.0072],
+       [0.0072, 0.0304]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(Vb)</code></p><pre class="out">[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]
@@ -118,14 +111,12 @@ print(Vb)
  [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
- [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]
-{'Becker et al.': array([[0.0148, 0.0072],
-       [0.0072, 0.0304]]), 'Knowles et al.': array([[0.0021, 0.0007],
-       [0.0007, 0.0014]]), 'Lindhe et al.': array([[0.0057, 0.0009],
-       [0.0009, 0.0008]]), 'Pihlstrom et al.': array([[0.0075, 0.003 ],
-       [0.003 , 0.0077]]), 'Ramfjord et al.': array([[0.0029, 0.0009],
-       [0.0009, 0.0015]])}
-[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(V)</code></p><pre class="out">{&#x27;Becker et al.&#x27;: array([[0.0148, 0.0072],
+       [0.0072, 0.0304]]), &#x27;Knowles et al.&#x27;: array([[0.0021, 0.0007],
+       [0.0007, 0.0014]]), &#x27;Lindhe et al.&#x27;: array([[0.0057, 0.0009],
+       [0.0009, 0.0008]]), &#x27;Pihlstrom et al.&#x27;: array([[0.0075, 0.003 ],
+       [0.003 , 0.0077]]), &#x27;Ramfjord et al.&#x27;: array([[0.0029, 0.0009],
+       [0.0009, 0.0015]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(Vb)</code></p><pre class="out">[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]
@@ -134,7 +125,7 @@ print(Vb)
  [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
- [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]</pre></details>
 ```
 
 ```{raw} html

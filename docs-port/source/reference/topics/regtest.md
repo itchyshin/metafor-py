@@ -157,14 +157,7 @@ print(regtest(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 15; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (140 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 15; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.1911 (SE = 0.2106)
 tau (square root of estimated tau^2 value):      0.4371
@@ -177,52 +170,89 @@ Q(df = 14) = 20.9184, p-val = 0.1037
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.8745  0.2080  -4.2049  <.0001  -1.2822  -0.4669  *** 
+ -0.8745  0.2080  -4.2049  &lt;.0001  -1.2822  -0.4669  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Regression Test for Funnel Plot Asymmetry
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     weighted regression with multiplicative dispersion
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: t = -3.1783, df = 13, p = 0.0073
-Limit Estimate (as sei -> 0):   b = -0.1512 (CI: -0.5130, 0.2106)
-
-
-Regression Test for Funnel Plot Asymmetry
+Limit Estimate (as sei -&gt; 0):   b = -0.1512 (CI: -0.5130, 0.2106)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     mixed-effects meta-regression model
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: z = -2.8062, p = 0.0050
-Limit Estimate (as sei -> 0):   b = -0.1639 (CI: -0.5681, 0.2402)
-
-
-Regression Test for Funnel Plot Asymmetry
+Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi, model=&quot;lm&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     weighted regression with multiplicative dispersion
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: t = -3.1783, df = 13, p = 0.0073
-Limit Estimate (as sei -> 0):   b = -0.1512 (CI: -0.5130, 0.2106)
-
-
-Regression Test for Funnel Plot Asymmetry
+Limit Estimate (as sei -&gt; 0):   b = -0.1512 (CI: -0.5130, 0.2106)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
 Model:     mixed-effects meta-regression model
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: z = -2.8062, p = 0.0050
-Limit Estimate (as sei -> 0):   b = -0.1639 (CI: -0.5681, 0.2402)
-
-[-0.8303483  -1.05605267 -1.27833981 -0.04348511  0.22314355 -2.40751999
+Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.asarray(dat[&quot;yi&quot;], dtype=float))</code></p><pre class="out">[-0.8303483  -1.05605267 -1.27833981 -0.04348511  0.22314355 -2.40751999
  -1.28093385 -1.19170271 -0.69574796 -2.20827441 -2.03815988 -0.85015093
- -0.79323064 -0.29933987 -1.57078846]
+ -0.79323064 -0.29933987 -1.57078846]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi, ni=nitotal, predictor=&quot;ni&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
 
-Regression Test for Funnel Plot Asymmetry
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;, predictor=&quot;ni&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: t = 2.8955, df = 13, p = 0.0125</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;, predictor=&quot;ninv&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: inverse of the sample size
+
+Test for Funnel Plot Asymmetry: t = -2.3230, df = 13, p = 0.0370
+Limit Estimate (as ni -&gt; inf):  b = -0.3731 (CI: -0.6872, -0.0591)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, predictor=&quot;ni&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, predictor=&quot;ninv&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: inverse of the sample size
+
+Test for Funnel Plot Asymmetry: z = -1.4313, p = 0.1524
+Limit Estimate (as ni -&gt; inf):  b = -0.5636 (CI: -1.0712, -0.0559)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(yi, vi=vi, ni=nitotal, predictor=&quot;ni&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, predictor=&quot;ni&quot;, ni=nitotal))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: sample size
+
+Test for Funnel Plot Asymmetry: z = 1.7938, p = 0.0728</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(reg)</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: z = -2.8062, p = 0.0050
+Limit Estimate (as sei -&gt; 0):   b = -0.1639 (CI: -0.5681, 0.2402)</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res, model=&quot;lm&quot;))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: t = -3.1057, df = 12, p = 0.0091</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(regtest(res))</code></p><pre class="out">Regression Test for Funnel Plot Asymmetry
+
+Model:     mixed-effects meta-regression model
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: z = -2.3198, p = 0.0204</pre></details>
 ```
 
 ```{raw} html

@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_iprobit_mode",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([-1.0, 0.0, 1.96])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_iprobit_mode(x, targs={\"tau2\": 0.2}))",
+   "out": "[0.10565258 0.5        0.99286775]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.0,
+ "python": "3.13.2"
+}

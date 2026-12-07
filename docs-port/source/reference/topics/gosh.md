@@ -112,14 +112,7 @@ plot(sav, out=16, breaks=100)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Model fits attempted: 65535
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (12 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">Model fits attempted: 65535
 Model fits succeeded: 65535
 
             mean     min      q1  median      q3     max 
@@ -129,7 +122,7 @@ I2       45.1552  0.0000 24.8066 52.5244 68.6902 87.5350
 H2        2.2396  0.0000  1.3299  2.1063  3.1939  8.0225 
                                                          
 tau       0.0000  0.0000  0.0000  0.0000  0.0000  0.0000 
-estimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231
+estimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231 </pre></details>
 ```
 
 ```{raw} html

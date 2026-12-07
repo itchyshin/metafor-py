@@ -64,7 +64,7 @@ res_orig = mf.rma(np.asarray(orig_es["yi"], float), np.asarray(orig_es["vi"], fl
 print(res.beta, res.tau2, res_orig.beta, res_orig.tau2)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) (the data set `dat.normand1999` ships with the package). Python indexes from 0, so studies 2, 5 and 7 sit at positions 1, 4, 6 in Python.
+These snippets run on their own from the project folder (see Getting started) (the data set `dat.normand1999` ships with the package). Python indexes from 0, so studies 2, 5 and 7 sit at positions 1, 4, 6 in Python.
 
 ## Output
 

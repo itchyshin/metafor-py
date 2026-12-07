@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_lnortortet_pearson",
+   "out": ""
+  },
+  {
+   "src": "lnor = np.array([0.3, 0.7, 1.2])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_lnortortet_pearson(lnor))",
+   "out": "[0.11731852 0.26877128 0.44178983]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

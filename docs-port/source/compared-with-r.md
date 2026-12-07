@@ -5,7 +5,7 @@ orphan: true
 # Compared with R
 
 ```{raw} html
-<p>One entry for most R <code>metafor</code> functions or help topics (191 entries; a few, such as plain <code>rma</code> and <code>profile.rma</code>, have no entry of their own and their reference pages use the label of their group), grouped in the 12 sections of R <code>metafor</code>'s reference index. Each entry gives the R name, the name used here, renamed arguments, how the returned result differs, differences in behaviour, and the status of the comparison with R. Every status is worked out by the one site rule (see Verification) from the project's recorded comparison data; nothing is added. Each status is derived from the records by one rule. Measured: the record gives a tolerance and the number of R cases, every recorded case matched (no more passes than cases), and no gaps are listed. Matches R, tolerance not recorded: every recorded case matched and no gaps are listed, but no tolerance is recorded. Partly matches R: any recorded failure, gap or unmatched case, or counts that do not show that every case matched; the status line gives N of M matched. Checked against R (translation test, N of M): no recorded comparison covers it, but its group passed a translation test against stored R <code>metafor</code> 5.3-4 output on simulated data with no failed test, and N of M tests passed. NOT VERIFIED against R: no comparison with R is on record (a check in one worked example or an R 5.3-4 cross-check is reported in the text, but it does not make the status a match). Where groups share an exported name, each carries the weakest status of the members. Each exported name has one status, the same on every page. The Reference index counts group results per exported name, so its counts are not the same as the counts of entries here.</p><p><strong>Status labels.</strong> The same one rule gives the status on every page of this site. Each exported name has one status, the same on its reference page, on Verification and here; a function in a group carries the weakest status of the group's members. An entry that covers several exported names shows the weakest of their statuses in its heading, and each name's own status next to its link under <em>Name here</em>. The text under <em>What was recorded</em> states what the record says; it is not a status.</p><ul><li><span class="badge ok">Measured</span> (83): The record gives a tolerance, the number of R cases and the number matched; every recorded case matched within that tolerance, and the record lists no gaps.</li><li><span class="badge matches">Matches R, tolerance not recorded</span> (0): Every recorded R case matched and the record lists no gaps, but the record gives no tolerance (how close counts as a match), so the closeness of the agreement is not stated.</li><li><span class="badge partly">Partly matches R</span> (63): A comparison with R is on record, but at least one recorded case did not match, the record lists gaps (options not implemented or parts not checked), or the counts do not show that every case matched (no case count, or counts that do not agree with each other). The status line says how many of how many matched.</li><li><span class="badge nv">NOT VERIFIED against R</span> (42): No comparison with R is recorded for this one. Treat its results as unchecked; this does not mean it is wrong. A check in one worked example, or an R 5.3-4 cross-check, is reported in the text where there is one, but it does not make the status a match.</li><li><span class="badge na">Not applicable</span> (3): There is no function to compare: the R entry is a help page or a method with no separate code.</li></ul><p class="note">Most counts are for a whole group of functions that were tested together, not for one function alone. The recorded text under <em>What was recorded</em> says which group a count belongs to. An entry marked <em>not confirmed yet</em> has a record that the project has not finished checking.</p><p>Each entry links to its reference page where one exists. There is no search box: use the section list below or your browser's find.</p><p><strong>Differences that apply to many functions.</strong></p><ul><li><strong>Missing values (na_action).</strong> In R, how studies with missing values are handled is set with <code>options(na.action = ...)</code>. In Python it is a module option: <code>metafor.set_na_action(&quot;na.exclude&quot;)</code> sets it (and returns the old value, as <code>options()</code> does) and <code>metafor.get_na_action()</code> reads it; the default is <code>&quot;na.omit&quot;</code>. <code>rma</code>, <code>rma_uni</code>, <code>rma_mh</code>, <code>rma_peto</code>, <code>rma_mv</code> and <code>rma_glmm</code> read the option. <code>na_action</code> is no longer a working argument of these functions: as in R, where it would fall into <code>...</code>, it is disregarded with the warning &quot;Extra argument (&#x27;na.action&#x27;) disregarded.&quot; The value in force at fit time is stored on the fit and is the default of the diagnostics, many of which keep an <code>na_action</code> keyword that overrides it for one call. <code>forest()</code> reads the option when it is called: with <code>&quot;na.pass&quot;</code> it keeps a row for each study with missing values (checked on a six-study example with one missing estimate: rows 1 to 6, against 1 to 5 under <code>&quot;na.omit&quot;</code>).</li><li><strong>Digits of the axis labels (forest, funnel and the cumulative plots).</strong> R drops trailing zeros from axis labels only when <code>digits</code> is an R integer (<code>2L</code> gives -1, -0.5, 0) and keeps them when it is a double (<code>digits=2</code> gives -1.00, -0.50, 0.00). Python makes the same distinction. The default is an R-style integer 2, so the default labels are those of R. A plain Python int that you pass (<code>digits=1</code>) is read as an R double, as when an R user types <code>digits=1</code>, and the zeros are kept (-1.0, -0.5, 0.0). To get R&#x27;s <code>1L</code>, pass a NumPy integer such as <code>numpy.int32(1)</code>. Only the axis labels are affected, not the annotations. This is a change of behaviour for calls that pass <code>digits</code> as a plain int: earlier builds of the Python version did not make the distinction.</li><li><strong>Known numerical difference: an uncentred year moderator.</strong> For the BCG data with <code>mods = ~ ablat + year</code> (year about 1948 to 1980, not centred), the weighted cross-product matrix of the model, X&#x27;WX, is ill-conditioned in every tool: its condition number is about 2.8e11 with fixed-effect weights and 2.2e11 with REML weights (the model matrix X itself: 4.96e5). Results then differ from R by about 1e-10 in relative terms, which is just above the tolerance used for most comparisons: 1.0e-10 to 1.8e-10 on the polygon of the forest plot, up to 9.1e-10 on the p-value of the Q-test, and up to 6.4e-9 in absolute terms on the influence diagnostics. The tolerance was not changed, and these cases are counted as differences. Centring year (for example <code>year - 1970</code>) removes the ill-conditioning and is the advice for R too. An independent check against an exact reference computed with 100 digits (4 December) found that, for fixed-effect and DL fits, Python is closer to the exact values than R on predictions, confidence-interval bounds and hat values: the largest relative error is 3.4e-10 for R and 3.6e-12 for Python on the predictions, and 1.9e-9 for R and 1.6e-11 for Python on the upper confidence bounds. This does not extend to REML fits: there R is the nearest to the exact values on the coefficients and the variances. Python itself carries errors of up to about 2e-10 on bounds that are close to zero.</li><li><strong>Known difference from R&#x27;s default output: the Wald-type heterogeneity test of <code>rma_glmm</code> with <code>model=&quot;CM.EL&quot;</code>.</strong> For the BCG data R prints 268.45 by default and Python returns 163.0895. An independent check (4 December) found that the R value is a fault in R, which Python does not copy: R takes the statistic from a numerical Hessian (numDeriv), and with <code>metafor</code>&#x27;s setting <code>r=16</code> the step is about 5e-8 for coefficients near zero, which is too small. R&#x27;s value changes with the order of the studies (from 177.6 to 275.0). The exact value is 163.0895; R with <code>control=list(hessianCtrl=list(r=4))</code> gives 163.0902 and with <code>r=2</code> gives 163.0895. Where this statistic is compared, Python is compared with R at <code>r=4</code>; against R&#x27;s default output the case is counted as a difference.</li></ul><p class="small">For developers and auditors: <a href="base-functions.html">R base functions and what the Python code calls instead</a> (not needed to use <code>metafor</code>).</p><ul class="toc-list"><li><a href="#package-introduction">Package Introduction</a> (1)</li>
+<p>One entry for most R <code>metafor</code> functions or help topics (191 entries; a few, such as plain <code>rma</code> and <code>profile.rma</code>, have no entry of their own and their reference pages use the label of their group), grouped in the 12 sections of R <code>metafor</code>'s reference index. Each entry gives the R name, the name used here, renamed arguments, how the returned result differs, differences in behaviour, and the status of the comparison with R. Every status is worked out by the one site rule (see Verification) from the project's recorded comparison data; nothing is added. Each status is derived from the records by one rule. Measured: the record gives a tolerance and the number of R cases, every recorded case matched (no more passes than cases), and no gaps are listed. Matches R, tolerance not recorded: every recorded case matched and no gaps are listed, but no tolerance is recorded. Measured, K cases set aside: the same as Measured, except that K unmatched cases are set aside, and only when every unmatched case of the group is classed in the record as R numerical noise (the comparison itself ran R against R, with one input changed by 1e-12, as a check fixed before the run, and R moved by more than the tolerance, so the package could not be required to match R there). Set aside never covers a bug of the package, an error-text difference, a fault of R, a fault of the comparison script, a case where the gap is not shown to exceed the movement of R itself, or a noise rule based only on printed text; if any other unmatched case exists, the status is Partly matches R. Each set-aside case is listed by id. Partly matches R: any recorded failure, gap or unmatched case (other than the set-aside noise cases), or counts that do not show that every case matched; the status line gives N of M matched. Checked against R (translation test, N of M): no recorded comparison covers it, but its group passed a translation test against stored R <code>metafor</code> 5.3-4 output on simulated data with no failed test, and N of M tests passed. NOT VERIFIED against R: no comparison with R is on record (a check in one worked example or an R 5.3-4 cross-check is reported in the text, but it does not make the status a match). No R counterpart: the name has no R function or R behaviour to compare (a type, constant, loader or helper of the Python package) and no record compares it; such names are listed apart with one line each on what kind of name they are. A name that any record covers keeps the label of that record. Where groups share an exported name, each carries the weakest status of the members. Each exported name has one status, the same on every page. The Reference index counts group results per exported name, so its counts are not the same as the counts of entries here.</p><p><strong>Status labels.</strong> The same one rule gives the status on every page of this site. Each exported name has one status, the same on its reference page, on Verification and here; a function in a group carries the weakest status of the group's members. An entry that covers several exported names shows the weakest of their statuses in its heading, and each name's own status next to its link under <em>Name here</em>. The text under <em>What was recorded</em> states what the record says; it is not a status.</p><ul><li><span class="badge ok">Measured</span> (91): The record gives a tolerance, the number of R cases and the number matched; every recorded case matched within that tolerance, and the record lists no gaps.</li><li><span class="badge matches">Matches R, tolerance not recorded</span> (0): Every recorded R case matched and the record lists no gaps, but the record gives no tolerance (how close counts as a match), so the closeness of the agreement is not stated.</li><li><span class="badge partly">Partly matches R</span> (67): A comparison with R is on record, but at least one recorded case did not match, the record lists gaps (options not implemented or parts not checked), or the counts do not show that every case matched (no case count, or counts that do not agree with each other). The status line says how many of how many matched.</li><li><span class="badge nv">NOT VERIFIED against R</span> (30): No comparison with R is recorded for this one. Treat its results as unchecked; this does not mean it is wrong. A check in one worked example, or an R 5.3-4 cross-check, is reported in the text where there is one, but it does not make the status a match.</li><li><span class="badge na">Not applicable</span> (3): There is no function to compare: the R entry is a help page or a method with no separate code.</li></ul><p class="note">Most counts are for a whole group of functions that were tested together, not for one function alone. The recorded text under <em>What was recorded</em> says which group a count belongs to. An entry marked <em>not confirmed yet</em> has a record that the project has not finished checking.</p><p>Each entry links to its reference page where one exists. There is no search box: use the section list below or your browser's find.</p><p><strong>Differences that apply to many functions.</strong></p><ul><li><strong>Missing values (na_action).</strong> In R, how studies with missing values are handled is set with <code>options(na.action = ...)</code>. In Python it is a module option: <code>metafor.set_na_action(&quot;na.exclude&quot;)</code> sets it (and returns the old value, as <code>options()</code> does) and <code>metafor.get_na_action()</code> reads it; the default is <code>&quot;na.omit&quot;</code>. <code>rma</code>, <code>rma_uni</code>, <code>rma_mh</code>, <code>rma_peto</code>, <code>rma_mv</code> and <code>rma_glmm</code> read the option. <code>na_action</code> is no longer a working argument of these functions: as in R, where it would fall into <code>...</code>, it is disregarded with the warning &quot;Extra argument (&#x27;na.action&#x27;) disregarded.&quot; The value in force at fit time is stored on the fit and is the default of the diagnostics, many of which keep an <code>na_action</code> keyword that overrides it for one call. <code>forest()</code> reads the option when it is called: with <code>&quot;na.pass&quot;</code> it keeps a row for each study with missing values (checked on a six-study example with one missing estimate: rows 1 to 6, against 1 to 5 under <code>&quot;na.omit&quot;</code>).</li><li><strong>Digits of the axis labels (forest, funnel and the cumulative plots).</strong> R drops trailing zeros from axis labels only when <code>digits</code> is an R integer (<code>2L</code> gives -1, -0.5, 0) and keeps them when it is a double (<code>digits=2</code> gives -1.00, -0.50, 0.00). Python makes the same distinction. The default is an R-style integer 2, so the default labels are those of R. A plain Python int that you pass (<code>digits=1</code>) is read as an R double, as when an R user types <code>digits=1</code>, and the zeros are kept (-1.0, -0.5, 0.0). To get R&#x27;s <code>1L</code>, pass a NumPy integer such as <code>numpy.int32(1)</code>. Only the axis labels are affected, not the annotations. This is a change of behaviour for calls that pass <code>digits</code> as a plain int: earlier builds of the Python version did not make the distinction.</li><li><strong>Known numerical difference: an uncentred year moderator.</strong> For the BCG data with <code>mods = ~ ablat + year</code> (year about 1948 to 1980, not centred), the weighted cross-product matrix of the model, X&#x27;WX, is ill-conditioned in every tool: its condition number is about 2.8e11 with fixed-effect weights and 2.2e11 with REML weights (the model matrix X itself: 4.96e5). Results then differ from R by about 1e-10 in relative terms, which is just above the tolerance used for most comparisons: 1.0e-10 to 1.8e-10 on the polygon of the forest plot, up to 9.1e-10 on the p-value of the Q-test, and up to 6.4e-9 in absolute terms on the influence diagnostics. The tolerance was not changed, and these cases are counted as differences. Centring year (for example <code>year - 1970</code>) removes the ill-conditioning and is the advice for R too. An independent check against an exact reference computed with 100 digits (4 December) found that, for fixed-effect and DL fits, Python is closer to the exact values than R on predictions, confidence-interval bounds and hat values: the largest relative error is 3.4e-10 for R and 3.6e-12 for Python on the predictions, and 1.9e-9 for R and 1.6e-11 for Python on the upper confidence bounds. This does not extend to REML fits: there R is the nearest to the exact values on the coefficients and the variances. Python itself carries errors of up to about 2e-10 on bounds that are close to zero.</li><li><strong>Known difference from R&#x27;s default output: the Wald-type heterogeneity test of <code>rma_glmm</code> with <code>model=&quot;CM.EL&quot;</code>.</strong> For the BCG data R prints 268.45 by default and Python returns 163.0895. An independent check (4 December) found that the R value is a fault in R, which Python does not copy: R takes the statistic from a numerical Hessian (numDeriv), and with <code>metafor</code>&#x27;s setting <code>r=16</code> the step is about 5e-8 for coefficients near zero, which is too small. R&#x27;s value changes with the order of the studies (from 177.6 to 275.0). The exact value is 163.0895; R with <code>control=list(hessianCtrl=list(r=4))</code> gives 163.0902 and with <code>r=2</code> gives 163.0895. Where this statistic is compared, Python is compared with R at <code>r=4</code>; against R&#x27;s default output the case is counted as a difference.</li></ul><p class="small">For developers and auditors: <a href="base-functions.html">R base functions and what the Python code calls instead</a> (not needed to use <code>metafor</code>).</p><ul class="toc-list"><li><a href="#package-introduction">Package Introduction</a> (1)</li>
 <li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
 <li><a href="#model-fitting">Model Fitting</a> (5)</li>
 <li><a href="#plots-figures">Plots / Figures</a> (24)</li>
@@ -172,9 +172,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-rma-mh">
-<h3><code>rma.mh</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>rma.mh</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>rma_mh</code> &rarr; reference: <a href="reference/rma_mh.html"><code>rma_mh</code></a> <span class="badge partly" data-name="rma_mh">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>rma_mh</code> &rarr; reference: <a href="reference/rma_mh.html"><code>rma_mh</code></a> <span class="badge ok" data-name="rma_mh">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a Python class instance (RmaMh) in place of an R list of class c(&quot;rma.mh&quot;,&quot;rma&quot;). Entries are attributes named as in R with &#x27;.&#x27; replaced by &#x27;_&#x27; (for example res.QE, res.tau2; res[&#x27;QE&#x27;] also works). Arrays are NumPy arrays with 0-based element access. R&#x27;s NA appears as NaN (the package also exposes an NA constant carrying R&#x27;s NA bit pattern). Printing the object gives R&#x27;s print text.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Defaults match R (measure=&#x27;OR&#x27;, drop00=True, correct=True, add=1/2, to=&#x27;only0&#x27;).</li><li>Counts for each study can be passed by keyword (ai, bi, ci, di, n1i, n2i, x1i, ...), as in R.</li><li>Missing values: R reads options(na.action = ...); Python reads a module option. Set it with <code>metafor</code>.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with <code>metafor</code>.get_na_action(); the default is &#x27;na.omit&#x27;. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into &#x27;...&#x27;, it is disregarded with the warning &quot;Extra argument (&#x27;na.action&#x27;) disregarded.&quot; The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics.</li></ul></dd>
@@ -187,9 +187,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-rma-peto">
-<h3><code>rma.peto</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>rma.peto</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>rma_peto</code> &rarr; reference: <a href="reference/rma_peto.html"><code>rma_peto</code></a> <span class="badge partly" data-name="rma_peto">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>rma_peto</code> &rarr; reference: <a href="reference/rma_peto.html"><code>rma_peto</code></a> <span class="badge ok" data-name="rma_peto">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a Python class instance (RmaPeto, a subclass of RmaMh) in place of an R list of class c(&quot;rma.peto&quot;,&quot;rma&quot;). Entries are attributes named as in R with &#x27;.&#x27; replaced by &#x27;_&#x27; (for example res.QE, res.tau2; res[&#x27;QE&#x27;] also works). Arrays are NumPy arrays with 0-based element access. R&#x27;s NA appears as NaN (the package also exposes an NA constant carrying R&#x27;s NA bit pattern). Printing the object gives R&#x27;s print text.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Defaults match R (drop00=True, add=1/2, to=&#x27;only0&#x27;).</li><li>Because RmaPeto is built on RmaMh, a Peto fit is also an instance of the Mantel-Haenszel result class; R keeps them as separate classes.</li><li>Missing values: R reads options(na.action = ...); Python reads a module option. Set it with <code>metafor</code>.set_na_action(value) before fitting (it returns the old value, as options() does) and read it with <code>metafor</code>.get_na_action(); the default is &#x27;na.omit&#x27;. The Python signature still lists an na_action argument (default None), but it is not a working argument: as in R, where an na.action argument falls into &#x27;...&#x27;, it is disregarded with the warning &quot;Extra argument (&#x27;na.action&#x27;) disregarded.&quot; The value in force at fit time is stored on the fit (res.na_action) and is the default of the diagnostics.</li></ul></dd>
@@ -477,13 +477,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-plot-permutest-rma-uni">
-<h3><code>plot.permutest.rma.uni</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>plot.permutest.rma.uni</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>plot_permutest</code> &rarr; reference: <a href="reference/plot_permutest.html"><code>plot_permutest</code></a> <span class="badge nv" data-name="plot_permutest">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>plot_permutest</code> &rarr; reference: <a href="reference/plot_permutest.html"><code>plot_permutest</code></a> <span class="badge partly" data-name="plot_permutest">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a dictionary (whose entries can also be read as attributes), carrying the matplotlib figure and axes, in place of R&#x27;s invisibly returned list.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no plot method for the permutest result was found; plot_permutest exists and runs on a permutest result (a test call with draw=False returned plot data). The 1 December status record lists it as Done: tested on R&#x27;s own permutest objects, end to end only for exact DL fits.</li><li>The plot is re-drawn with matplotlib, so it does not match R&#x27;s picture pixel for pixel.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own; tested on R&#x27;s own permutest objects; end to end only for exact DL fits)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own; tested on R&#x27;s own permutest objects; end to end only for exact DL fits) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html">R <code>metafor</code>: <code>plot.permutest.rma.uni</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_missing_plot_methods.py:387</code></dd>
 </dl>
@@ -492,9 +492,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-plot-rma">
-<h3><code>plot.rma</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>plot.rma</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>plot_rma</code> &rarr; reference: <a href="reference/plot_rma.html"><code>plot_rma</code></a> <span class="badge partly" data-name="plot_rma">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>plot_rma</code> &rarr; reference: <a href="reference/plot_rma.html"><code>plot_rma</code></a> <span class="badge ok" data-name="plot_rma">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a dictionary (whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R&#x27;s invisibly returned list.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>A single plot_rma function covers R&#x27;s plot.rma.uni, plot.rma.mh and plot.rma.peto; models with moderators work for rma.uni only.</li><li>The qqplot panel exists only in Python&#x27;s record (the comparison notes it as Python only).</li><li>The plot is re-drawn with matplotlib, so it does not match R&#x27;s picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.</li></ul></dd>
@@ -521,9 +521,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-plot-infl-rma-uni">
-<h3><code>plot.infl.rma.uni</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>plot.infl.rma.uni</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>plot_infl</code> &rarr; reference: <a href="reference/plot_infl.html"><code>plot_infl</code></a> <span class="badge partly" data-name="plot_infl">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>plot_infl</code> &rarr; reference: <a href="reference/plot_infl.html"><code>plot_infl</code></a> <span class="badge ok" data-name="plot_infl">Measured</span></dd>
 <dt>Argument renames</dt><dd><code>slab.style</code> is <code>slab_style</code> here; <code>bg.infl</code> is <code>bg_infl</code> here; <code>col.na</code> is <code>col_na</code> here</dd>
 <dt>How results differ</dt><dd>Returns a dictionary (whose entries can also be read as attributes, e.g. res.xlim), carrying the matplotlib figure and axes, in place of R&#x27;s invisibly returned list.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>slab.style, bg.infl and col.na are written with underscores.</li><li>The plot is re-drawn with matplotlib, so it does not match R&#x27;s picture pixel for pixel; with draw=False the function only returns the numbers behind the plot. The record states: data and shapes agree with R, rendering is a re-draw, not a pixel copy.</li></ul></dd>
@@ -551,13 +551,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-plot-rma-uni-selmodel">
-<h3><code>plot.rma.uni.selmodel</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>plot.rma.uni.selmodel</code> <span class="badge ok">Measured, 2 cases set aside</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>plot_selmodel</code> &rarr; reference: <a href="reference/plot_selmodel.html"><code>plot_selmodel</code></a> <span class="badge nv" data-name="plot_selmodel">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>plot_selmodel</code> &rarr; reference: <a href="reference/plot_selmodel.html"><code>plot_selmodel</code></a> <span class="badge ok" data-name="plot_selmodel">Measured, 2 cases set aside</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a dictionary of plot data, in place of R&#x27;s invisibly returned list.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no plot method for selection-model fits was found; plot_selmodel exists. The 1 December status record lists it as Done, independently checked on 4 fresh R cases from Python&#x27;s own fit (8e-10 or better); ci=&#x27;boot&#x27; was not checked afresh.</li><li>The plot is re-drawn with matplotlib, so it does not match R&#x27;s picture pixel for pixel.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (4 fresh R cases, 1 December status record)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (4 fresh R cases, 1 December status record) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/plot.rma.uni.selmodel.html">R <code>metafor</code>: <code>plot.rma.uni.selmodel</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_selmodel_confint_plot.py:370</code></dd>
 </dl>
@@ -566,13 +566,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-plot-vif-rma">
-<h3><code>plot.vif.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>plot.vif.rma</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>plot_vif</code> &rarr; reference: <a href="reference/plot_vif.html"><code>plot_vif</code></a> <span class="badge nv" data-name="plot_vif">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>plot_vif</code> &rarr; reference: <a href="reference/plot_vif.html"><code>plot_vif</code></a> <span class="badge ok" data-name="plot_vif">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a dictionary of plot data, in place of R&#x27;s invisibly returned list.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no plot method for vif results was found; plot_vif exists. The 1 December status record lists it as Done, independently checked on 3 fresh R cases with Python&#x27;s own vif(sim=).</li><li>The plot is re-drawn with matplotlib, so it does not match R&#x27;s picture pixel for pixel.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (3 fresh R cases, 1 December status record)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (3 fresh R cases, 1 December status record) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/plot.vif.rma.html">R <code>metafor</code>: <code>plot.vif.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_missing_plot_methods.py:625</code></dd>
 </dl>
@@ -616,9 +616,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-ranktest">
-<h3><code>ranktest</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>ranktest</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>ranktest</code> &rarr; reference: <a href="reference/ranktest.html"><code>ranktest</code></a> <span class="badge partly" data-name="ranktest">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>ranktest</code> &rarr; reference: <a href="reference/ranktest.html"><code>ranktest</code></a> <span class="badge ok" data-name="ranktest">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a BiasResult object with fields tau, pval and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The arguments subset and data are not in the Python signature; pass the model or the vectors directly.</li></ul></dd>
@@ -661,9 +661,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-hc">
-<h3><code>hc (hc.rma.uni)</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>hc (hc.rma.uni)</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>hc</code> &rarr; reference: <a href="reference/hc.html"><code>hc</code></a> <span class="badge partly" data-name="hc">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>hc</code> &rarr; reference: <a href="reference/hc.html"><code>hc</code></a> <span class="badge ok" data-name="hc">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a BiasResult object with fields beta, se, ci_lb, ci_ub, tau2 and method, plus the same quantities from the ordinary model under names ending in _rma (beta_rma, se_rma, ...). not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>In the Python signature transf defaults to False; in R it has no default value in the usage line. What happens with transf=True was not checked.</li></ul></dd>
@@ -676,9 +676,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-fsn">
-<h3><code>fsn</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>fsn</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>fsn</code> &rarr; reference: <a href="reference/fsn.html"><code>fsn</code></a> <span class="badge partly" data-name="fsn">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>fsn</code> &rarr; reference: <a href="reference/fsn.html"><code>fsn</code></a> <span class="badge ok" data-name="fsn">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a BiasResult object with fields fsnum, alpha, type, method, target, meanes, pval, tau2, est and their _fsn variants, plus ub_sign and digits. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The arguments subset and data are not in the Python signature; pass the model or the vectors directly.</li></ul></dd>
@@ -822,7 +822,7 @@ orphan: true
 <dt>Argument renames</dt><dd><code>object</code> is <code>x</code> here</dd>
 <dt>How results differ</dt><dd>Returns a ListRma object with fields pred, se, pi_lb, pi_ub, slab and transf. not confirmed in the code or reports read: how missing values are returned (R NA versus NaN or missing) and whether any index fields count from 0 or 1.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The Python signature has no digits argument and no ... argument, so extra arguments raise an error.</li><li>Whether Python handles rma.mv models here (R has a separate method with a verbose argument) was not confirmed.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record lists gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown Caution: for rma.mv, ranef is part of the 3 December comparison and the case with moderators is just outside the tolerance; for rma_mh and rma_peto, ranef and blup give different error text from R. <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
+<dt>What was recorded</dt><dd>The record lists gaps: group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown Caution: for rma.mv, ranef is part of the 3 December comparison and the case with moderators is just outside the tolerance. <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/ranef.html">R <code>metafor</code>: <code>ranef</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/uni_methods.py:377</code></dd>
 </dl>
@@ -846,13 +846,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-fitstats">
-<h3><code>fitstats (fitstats.rma and the logLik, deviance, AIC, BIC, df.residual and nobs methods on the same help page)</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="small">(df_residual)</span> <span class="badge partly">Partly matches R</span> <span class="small">(fitstats, deviance, nobs, logLik, AIC, BIC)</span></h3>
+<h3><code>fitstats (fitstats.rma and the logLik, deviance, AIC, BIC, df.residual and nobs methods on the same help page)</code> <span class="badge partly">Partly matches R</span> <span class="small">(fitstats, logLik, AIC)</span> <span class="badge ok">Measured</span> <span class="small">(deviance, nobs, df_residual, BIC)</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>fitstats; also deviance, nobs, df_residual</code> &rarr; reference: <a href="reference/fitstats.html"><code>fitstats</code></a> <span class="badge partly" data-name="fitstats">Partly matches R</span>, <a href="reference/deviance.html"><code>deviance</code></a> <span class="badge partly" data-name="deviance">Partly matches R</span>, <a href="reference/nobs.html"><code>nobs</code></a> <span class="badge partly" data-name="nobs">Partly matches R</span>, <a href="reference/df_residual.html"><code>df_residual</code></a> <span class="badge nv" data-name="df_residual">NOT VERIFIED against R</span>, <a href="reference/logLik.html"><code>logLik</code></a> <span class="badge partly" data-name="logLik">Partly matches R</span>, <a href="reference/AIC.html"><code>AIC</code></a> <span class="badge partly" data-name="AIC">Partly matches R</span>, <a href="reference/BIC.html"><code>BIC</code></a> <span class="badge partly" data-name="BIC">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>fitstats; also deviance, nobs, df_residual</code> &rarr; reference: <a href="reference/fitstats.html"><code>fitstats</code></a> <span class="badge partly" data-name="fitstats">Partly matches R</span>, <a href="reference/deviance.html"><code>deviance</code></a> <span class="badge ok" data-name="deviance">Measured</span>, <a href="reference/nobs.html"><code>nobs</code></a> <span class="badge ok" data-name="nobs">Measured</span>, <a href="reference/df_residual.html"><code>df_residual</code></a> <span class="badge ok" data-name="df_residual">Measured</span>, <a href="reference/logLik.html"><code>logLik</code></a> <span class="badge partly" data-name="logLik">Partly matches R</span>, <a href="reference/AIC.html"><code>AIC</code></a> <span class="badge partly" data-name="AIC">Partly matches R</span>, <a href="reference/BIC.html"><code>BIC</code></a> <span class="badge ok" data-name="BIC">Measured</span></dd>
 <dt>Argument renames</dt><dd><code>object</code> is <code>x</code> here</dd>
 <dt>How results differ</dt><dd>fitstats returns a plain dict {column name: {row name: value}} (columns ML or REML for one model, obj1, obj2, ... or the names given for several), with rows logLik, deviance, AIC, BIC, AICc; R returns a 5-row matrix. logLik, AIC and BIC are also exported (src/metafor/__init__.py:61); their signatures were not compared here. The native_signature lists only the four functions checked.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Several models are passed as extra positional arguments and named with the names argument; R takes them through ... and names them from the call.</li><li>Results are a nested dict, not a matrix, so use dict indexing (result[&#x27;REML&#x27;][&#x27;AIC&#x27;]).</li></ul></dd>
-<dt>What was recorded</dt><dd>For fitstats only, the record lists gaps (deviance, nobs, df_residual, logLik, AIC and BIC are not verified): group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown Caution: logLik, deviance, AIC, BIC, nobs and df_residual are not named in the recorded test reports against R <code>metafor</code> 5.3-4, so they have no group result of their own (fitstats returns logLik, deviance, AIC, BIC and AICc together; its group result is for the result-methods group as a whole, and the reports do not say whether these statistics are inside that count). Against R 5.3-4 they were checked in one worked example only (the REML example on the Examples pages): logLik and AIC as full-precision numbers, and the printed block (logLik, deviance, AIC, BIC, AICc) as R&#x27;s rounded printed text, which matches; nobs and df_residual were not checked there. A separate R 5.3-4 cross-check on simulated data (first run against R 5.0-1 and re-run against 5.3-4 with identical results; it is not one of the recorded test reports, so it does not change any status here) compared logLik, deviance, AIC, BIC, nobs, df_residual and fitted: 72 of 73 checks match, and the one left is fitted for an rma_mv ML fit (2.9e-8 relative).</dd>
+<dt>What was recorded</dt><dd>For fitstats only, the record lists gaps (deviance, nobs, df_residual, logLik, AIC and BIC are not verified): group record for the result methods (predict, confint, anova, coef, vcov, fitstats, ranef, blup, residuals, weights, influence): 1295 R cases, 1293 Python passes; the recorded gap is confint for rma.ls ML/REML (R stops at the edge of its search window or another local optimum, relative gap 1.8e-2); no per-function breakdown Caution: logLik, deviance, AIC, BIC, nobs and df_residual are not named in the recorded test reports against R <code>metafor</code> 5.3-4, so they have no group result of their own (fitstats returns logLik, deviance, AIC, BIC and AICc together; its group result is for the result-methods group as a whole, and the reports do not say whether these statistics are inside that count). Against R 5.3-4 they were checked in one worked example only (the REML example on the Examples pages): logLik and AIC as full-precision numbers, and the printed block (logLik, deviance, AIC, BIC, AICc) as R&#x27;s rounded printed text, which matches; nobs and df_residual were not checked there. A separate R 5.3-4 cross-check on simulated data (first run against R 5.0-1 and re-run against 5.3-4 with identical results; it is not one of the recorded test reports, so it does not change any status here) compared logLik, deviance, AIC, BIC, nobs, df_residual and fitted: 72 of 73 checks match, and the one left is fitted for an rma_mv ML fit (2.9e-8 relative). <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/fitstats.html">R <code>metafor</code>: <code>fitstats</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/uni_methods.py:1064; deviance src/metafor/uni_methods.py:1013; nobs src/metafor/uni_methods.py:1493; df_residual src/metafor/uni_methods.py:1488</code></dd>
 </dl>
@@ -876,13 +876,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-simulate-rma">
-<h3><code>simulate.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>simulate.rma</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>simulate_rma</code> &rarr; reference: <a href="reference/simulate_rma.html"><code>simulate_rma</code></a> <span class="badge tr" data-name="simulate_rma">Checked against R (translation test, 94 of 94)</span></dd>
+<dt>Name here</dt><dd><code>simulate_rma</code> &rarr; reference: <a href="reference/simulate_rma.html"><code>simulate_rma</code></a> <span class="badge partly" data-name="simulate_rma">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the new fit(s), as R does (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>No generic simulate(): call simulate_rma(x, nsim, seed). The seed uses a translation of R&#x27;s generator. This row said that no such function was found; it exists and the 1 December status record lists it as Done (a naming difference only).</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own; a naming difference)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own; a naming difference) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html">R <code>metafor</code>: <code>simulate.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_rma_model_object_utilities.py:602</code></dd>
 </dl>
@@ -891,13 +891,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-update-rma">
-<h3><code>update.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>update.rma</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>update_rma</code> &rarr; reference: <a href="reference/update_rma.html"><code>update_rma</code></a> <span class="badge tr" data-name="update_rma">Checked against R (translation test, 94 of 94)</span></dd>
+<dt>Name here</dt><dd><code>update_rma</code> &rarr; reference: <a href="reference/update_rma.html"><code>update_rma</code></a> <span class="badge partly" data-name="update_rma">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the new fit(s), as R does (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>No generic update(): call update_rma(x, formula_, ...); it needs the stored call record of the fit. This row said that no such function was found; it exists and the 1 December status record lists it as Done (a naming difference only).</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own; a naming difference)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own; a naming difference) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/update.rma.html">R <code>metafor</code>: <code>update.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_rma_model_object_utilities.py:518</code></dd>
 </dl>
@@ -984,9 +984,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-residuals-rma">
-<h3><code>residuals.rma</code> <span class="badge partly">Partly matches R</span></h3>
+<h3><code>residuals.rma</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>residuals</code> &rarr; reference: <a href="reference/residuals.html"><code>residuals</code></a> <span class="badge partly" data-name="residuals">Partly matches R</span></dd>
+<dt>Name here</dt><dd><code>residuals</code> &rarr; reference: <a href="reference/residuals.html"><code>residuals</code></a> <span class="badge ok" data-name="residuals">Measured</span></dd>
 <dt>Argument renames</dt><dd><code>object</code> is <code>x</code> here</dd>
 <dt>How results differ</dt><dd>R returns a named numeric vector; Python returns a plain NumPy array without names. Rows removed because of missing values are dropped (as with R&#x27;s default na.omit); missing results are NaN. Values below 100 machine epsilons are cleaned to zero.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>type accepts &#x27;response&#x27;, &#x27;rstandard&#x27;, &#x27;rstudent&#x27;, &#x27;pearson&#x27; and &#x27;cholesky&#x27;; for rma_mh fits &#x27;pearson&#x27; is treated as &#x27;rstandard&#x27;, as in R.</li><li>Missing-value handling follows the option in force when the model was fitted (set_na_action, the counterpart of R&#x27;s options(&#x27;na.action&#x27;)). Under &#x27;na.exclude&#x27; the result keeps an entry for each study with missing values (checked on a six-study example with one missing estimate: 6 values, against 5 under &#x27;na.omit&#x27;). residuals() also accepts an na_action keyword that overrides the option for one call, although its signature, residuals(x, *args, **kw), does not list it. This was not compared with R case by case here.</li><li>Cholesky residuals are refused for rma_mh fits with an error, as in R.</li></ul></dd>
@@ -1063,7 +1063,7 @@ orphan: true
 <article class="cmp" id="c-print-vcovmat">
 <h3><code>print.vcovmat</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="badge nv">not confirmed yet</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>format_vcovmat</code> &rarr; reference: <a href="reference/format_vcovmat.html"><code>format_vcovmat</code></a> <span class="badge tr" data-name="format_vcovmat">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>format_vcovmat</code> &rarr; reference: <a href="reference/format_vcovmat.html"><code>format_vcovmat</code></a> <span class="badge partly" data-name="format_vcovmat">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>format_vcovmat</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd><code>x</code> is <code>m</code> here</dd>
 <dt>How results differ</dt><dd>Returns text, not printed output; no Vcovmat class was found (the vcov entry of a ListRma is used).</dd>
@@ -1123,7 +1123,7 @@ orphan: true
 <article class="cmp" id="c-print-confint-matreg">
 <h3><code>print.confint.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>format_confint_matreg</code>, <code>print_confint_matreg</code> &rarr; reference: <a href="reference/format_confint_matreg.html"><code>format_confint_matreg</code></a> <span class="badge tr" data-name="format_confint_matreg">Checked against R (translation test, 27 of 27)</span>, <a href="reference/print_confint_matreg.html"><code>print_confint_matreg</code></a> <span class="badge tr" data-name="print_confint_matreg">Checked against R (translation test, 27 of 27)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>format_confint_matreg</code>, <code>print_confint_matreg</code> &rarr; reference: <a href="reference/format_confint_matreg.html"><code>format_confint_matreg</code></a> <span class="badge ok" data-name="format_confint_matreg">Measured</span>, <a href="reference/print_confint_matreg.html"><code>print_confint_matreg</code></a> <span class="badge ok" data-name="print_confint_matreg">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>format_confint_matreg</code>, <code>print_confint_matreg</code> were added, so where it says there is no Python version it is out of date. They are the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>Not available.</dd>
@@ -1144,11 +1144,11 @@ orphan: true
 <article class="cmp" id="c-aic-matreg">
 <h3><code>AIC.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>Matreg.AIC</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge nv" data-name="Matreg">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>Matreg.AIC</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge partly" data-name="Matreg">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Python returns a plain float.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The AIC is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); the R arguments k and correct and extra model arguments (...) are not accepted.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)</dd>
+<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised) <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">R <code>metafor</code>: <code>AIC.matreg</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/matreg_fit.py:60</code></dd>
 </dl>
@@ -1159,11 +1159,11 @@ orphan: true
 <article class="cmp" id="c-bic-matreg">
 <h3><code>BIC.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>Matreg.BIC</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge nv" data-name="Matreg">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>Matreg.BIC</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge partly" data-name="Matreg">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Python returns a plain float.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The BIC is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); extra model arguments (...) are not accepted.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)</dd>
+<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised) <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">R <code>metafor</code>: <code>BIC.matreg</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/matreg_fit.py:65</code></dd>
 </dl>
@@ -1174,12 +1174,12 @@ orphan: true
 <article class="cmp" id="c-coef-deltamethod">
 <h3><code>coef.deltamethod</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>coef_deltamethod</code> &rarr; reference: <a href="reference/coef_deltamethod.html"><code>coef_deltamethod</code></a> <span class="badge nv" data-name="coef_deltamethod">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>coef_deltamethod</code> &rarr; reference: <a href="reference/coef_deltamethod.html"><code>coef_deltamethod</code></a> <span class="badge ok" data-name="coef_deltamethod">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>coef_deltamethod</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python equivalent because deltamethod() is not provided.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>deltamethod() is not exported, so there is no result object to extract from.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified</dd>
+<dt>What was recorded</dt><dd>not verified <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.deltamethod.html">R <code>metafor</code>: <code>coef.deltamethod</code></a></dd>
 </dl>
 </article>
@@ -1189,11 +1189,11 @@ orphan: true
 <article class="cmp" id="c-coef-matreg">
 <h3><code>coef.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>Matreg.coef</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge nv" data-name="Matreg">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>Matreg.coef</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge partly" data-name="Matreg">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns a named numeric vector. Python returns a NamedVec (an ordered name-to-number mapping) from coef().</dd>
 <dt>Behaviour differences</dt><dd><ul><li>coef() of a Matreg result works through the package-level coef() function (1 December status record: Done). This row said that it raised a TypeError.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)</dd>
+<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised) <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">R <code>metafor</code>: <code>coef.matreg</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/matreg_fit.py:44</code></dd>
 </dl>
@@ -1247,7 +1247,7 @@ orphan: true
 <article class="cmp" id="c-confint-matreg">
 <h3><code>confint.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>confint_matreg</code> &rarr; reference: <a href="reference/confint_matreg.html"><code>confint_matreg</code></a> <span class="badge tr" data-name="confint_matreg">Checked against R (translation test, 27 of 27)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>confint_matreg</code> &rarr; reference: <a href="reference/confint_matreg.html"><code>confint_matreg</code></a> <span class="badge partly" data-name="confint_matreg">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>confint_matreg</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>Not available: the Matreg result has no confint method.</dd>
@@ -1262,7 +1262,7 @@ orphan: true
 <article class="cmp" id="c-formula-rma">
 <h3><code>formula.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>formula_rma</code> &rarr; reference: <a href="reference/formula_rma.html"><code>formula_rma</code></a> <span class="badge tr" data-name="formula_rma">Checked against R (translation test, 94 of 94)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>formula_rma</code> &rarr; reference: <a href="reference/formula_rma.html"><code>formula_rma</code></a> <span class="badge partly" data-name="formula_rma">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>formula_rma</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>R returns a formula object. A formula(x) function in the code returns the stored formula text of the moderators (None when no formula was given) but is not exported from the package.</dd>
@@ -1278,11 +1278,11 @@ orphan: true
 <article class="cmp" id="c-loglik-matreg">
 <h3><code>logLik.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>Matreg.logLik</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge nv" data-name="Matreg">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>Matreg.logLik</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge partly" data-name="Matreg">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Python returns a plain float. R&#x27;s logLik returns an object of class logLik that carries extra attributes (such as the number of parameters); the Python float carries none.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The log-likelihood is available only for the regression fitted from sample sizes (t-tests); otherwise a ValueError is raised. The method takes only REML (default False); extra model arguments (...) are not accepted.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)</dd>
+<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised) <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">R <code>metafor</code>: <code>logLik.matreg</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/matreg_fit.py:55</code></dd>
 </dl>
@@ -1293,11 +1293,11 @@ orphan: true
 <article class="cmp" id="c-model-matrix-rma">
 <h3><code>model.matrix.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>model_matrix (different meaning)</code> &rarr; reference: <a href="reference/model_matrix.html"><code>model_matrix</code></a> <span class="badge nv" data-name="model_matrix">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>model_matrix (different meaning)</code> &rarr; reference: <a href="reference/model_matrix.html"><code>model_matrix</code></a> <span class="badge ok" data-name="model_matrix">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns the model matrix of a fitted model. The exported name model_matrix does something else: it builds a design matrix from a formula text and a data table and returns (matrix, column_names).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Do not use the exported model_matrix to get the design matrix of a fitted model; its arguments are (rhs, data, k) and it expands a formula. The design matrix of a fit is the .X attribute (a NumPy array with k rows). An extractor with the R meaning exists in the code but is not exported.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified</dd>
+<dt>What was recorded</dt><dd>not verified <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/model.matrix.rma.html">R <code>metafor</code>: <code>model.matrix.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/formula_utils.py:202</code></dd>
 </dl>
@@ -1308,11 +1308,11 @@ orphan: true
 <article class="cmp" id="c-sigma-matreg">
 <h3><code>sigma.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>Matreg.sigma</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge nv" data-name="Matreg">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>Matreg.sigma</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge partly" data-name="Matreg">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Python returns a plain float.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The method raises a ValueError unless the regression was fitted from sample sizes with t-tests (test is &#x27;t&#x27;). The REML argument defaults to True, as in R.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)</dd>
+<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised) <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">R <code>metafor</code>: <code>sigma.matreg</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/matreg_fit.py:50</code></dd>
 </dl>
@@ -1323,12 +1323,12 @@ orphan: true
 <article class="cmp" id="c-vcov-deltamethod">
 <h3><code>vcov.deltamethod</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>vcov_deltamethod</code> &rarr; reference: <a href="reference/vcov_deltamethod.html"><code>vcov_deltamethod</code></a> <span class="badge nv" data-name="vcov_deltamethod">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>vcov_deltamethod</code> &rarr; reference: <a href="reference/vcov_deltamethod.html"><code>vcov_deltamethod</code></a> <span class="badge ok" data-name="vcov_deltamethod">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>vcov_deltamethod</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python equivalent because deltamethod() is not provided.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>deltamethod() is not exported, so there is no result object to extract from.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified</dd>
+<dt>What was recorded</dt><dd>not verified <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.deltamethod.html">R <code>metafor</code>: <code>vcov.deltamethod</code></a></dd>
 </dl>
 </article>
@@ -1338,11 +1338,11 @@ orphan: true
 <article class="cmp" id="c-vcov-matreg">
 <h3><code>vcov.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>Matreg.vcov</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge nv" data-name="Matreg">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd><code>Matreg.vcov</code> &rarr; reference: <a href="reference/Matreg-class.html"><code>Matreg</code></a> <span class="badge partly" data-name="Matreg">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns a named matrix. Python returns a plain NumPy array (vb) with no names; the names are in the result&#x27;s rownames.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>vcov() of a Matreg result works through the package-level vcov() function (1 December status record: Done). This row said that it raised a TypeError.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised)</dd>
+<dt>What was recorded</dt><dd>not verified (the matreg record covers only the matreg() fit itself; methods on the result are not itemised) <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">R <code>metafor</code>: <code>vcov.matreg</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/matreg_fit.py:47</code></dd>
 </dl>
@@ -1368,12 +1368,12 @@ orphan: true
 <article class="cmp" id="c-se-rma">
 <h3><code>se.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>se_rma</code> &rarr; reference: <a href="reference/se_rma.html"><code>se_rma</code></a> <span class="badge nv" data-name="se_rma">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>se_rma</code> &rarr; reference: <a href="reference/se_rma.html"><code>se_rma</code></a> <span class="badge partly" data-name="se_rma">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>se_rma</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>R returns a named numeric vector of standard errors. A function se(x) exists in the code (named dict of the standard errors) but is not exported from the package.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>The package does not export se(); standard errors are available as the .se attribute of the fitted model (an array) and in the coefficient table.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified</dd>
+<dt>What was recorded</dt><dd>not verified <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/se.html">R <code>metafor</code>: <code>se.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/glmm_methods.py:264 (defined, not exported)</code></dd>
 </dl>
@@ -1435,7 +1435,7 @@ orphan: true
 <article class="cmp" id="c-cmicalc">
 <h3><code>cmicalc</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>cmicalc</code> &rarr; reference: <a href="reference/cmicalc.html"><code>cmicalc</code></a> <span class="badge tr" data-name="cmicalc">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>cmicalc</code> &rarr; reference: <a href="reference/cmicalc.html"><code>cmicalc</code></a> <span class="badge ok" data-name="cmicalc">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>cmicalc</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python function of this name; nothing is returned.</dd>
@@ -1450,7 +1450,7 @@ orphan: true
 <article class="cmp" id="c-contrmat">
 <h3><code>contrmat</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>contrmat</code> &rarr; reference: <a href="reference/contrmat.html"><code>contrmat</code></a> <span class="badge tr" data-name="contrmat">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>contrmat</code> &rarr; reference: <a href="reference/contrmat.html"><code>contrmat</code></a> <span class="badge ok" data-name="contrmat">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>contrmat</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python function of this name; nothing is returned.</dd>
@@ -1465,12 +1465,12 @@ orphan: true
 <article class="cmp" id="c-deltamethod">
 <h3><code>deltamethod</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>deltamethod</code> &rarr; reference: <a href="reference/deltamethod.html"><code>deltamethod</code></a> <span class="badge nv" data-name="deltamethod">NOT VERIFIED against R</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>deltamethod</code> &rarr; reference: <a href="reference/deltamethod.html"><code>deltamethod</code></a> <span class="badge ok" data-name="deltamethod">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>deltamethod</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python function of this name; nothing is returned.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This function is not provided in the Python package (not in the list of exported names); use the R package for it.</li></ul></dd>
-<dt>What was recorded</dt><dd>not verified</dd>
+<dt>What was recorded</dt><dd>not verified <span class="small">This R function itself has no comparison with R on record. The status next to each Python name above is that function's own status, which comes from its own record (a recorded group comparison or a translation test).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/deltamethod.html">R <code>metafor</code>: <code>deltamethod</code></a></dd>
 </dl>
 </article>
@@ -1508,9 +1508,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-fmtp">
-<h3><code>fmtp</code> <span class="badge ok">Measured</span></h3>
+<h3><code>fmtp</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>fmtp</code> &rarr; reference: <a href="reference/fmtp.html"><code>fmtp</code></a> <span class="badge ok" data-name="fmtp">Measured</span></dd>
+<dt>Name here</dt><dd><code>fmtp</code> &rarr; reference: <a href="reference/fmtp.html"><code>fmtp</code></a> <span class="badge partly" data-name="fmtp">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Formats p-values as text. Defaults match R (digits 4, no leading zero added).</li></ul></dd>
@@ -1523,9 +1523,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-fmtp2">
-<h3><code>fmtp2</code> <span class="badge ok">Measured</span></h3>
+<h3><code>fmtp2</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>fmtp2</code> &rarr; reference: <a href="reference/fmtp2.html"><code>fmtp2</code></a> <span class="badge ok" data-name="fmtp2">Measured</span></dd>
+<dt>Name here</dt><dd><code>fmtp2</code> &rarr; reference: <a href="reference/fmtp2.html"><code>fmtp2</code></a> <span class="badge partly" data-name="fmtp2">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Formats p-values as text using the two cutoffs (0.001 and 0.06) as R does; defaults match R.</li></ul></dd>
@@ -1538,9 +1538,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-fmtt">
-<h3><code>fmtt</code> <span class="badge ok">Measured</span></h3>
+<h3><code>fmtt</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>fmtt</code> &rarr; reference: <a href="reference/fmtt.html"><code>fmtt</code></a> <span class="badge ok" data-name="fmtt">Measured</span></dd>
+<dt>Name here</dt><dd><code>fmtt</code> &rarr; reference: <a href="reference/fmtt.html"><code>fmtt</code></a> <span class="badge partly" data-name="fmtt">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Formats a test statistic with its degrees of freedom and p-value as text. Python&#x27;s digits default is 4.0 (a float) where R has 4; the output was shown to agree on one example (t(df = 5) = 2.1000, p-val = 0.0300).</li></ul></dd>
@@ -1553,9 +1553,9 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-fmtx">
-<h3><code>fmtx</code> <span class="badge ok">Measured</span></h3>
+<h3><code>fmtx</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>fmtx</code> &rarr; reference: <a href="reference/fmtx.html"><code>fmtx</code></a> <span class="badge ok" data-name="fmtx">Measured</span></dd>
+<dt>Name here</dt><dd><code>fmtx</code> &rarr; reference: <a href="reference/fmtx.html"><code>fmtx</code></a> <span class="badge partly" data-name="fmtx">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>R returns a character vector. Python returns an RStrVec (a list of strings that prints like an R character vector, with a leading [1]).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>Formats numbers as text with a fixed number of digits; defaults match R.</li></ul></dd>
@@ -1614,7 +1614,7 @@ orphan: true
 <article class="cmp" id="c-pairmat">
 <h3><code>pairmat</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>pairmat</code> &rarr; reference: <a href="reference/pairmat.html"><code>pairmat</code></a> <span class="badge tr" data-name="pairmat">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>pairmat</code> &rarr; reference: <a href="reference/pairmat.html"><code>pairmat</code></a> <span class="badge ok" data-name="pairmat">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>pairmat</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python function of this name; nothing is returned.</dd>
@@ -1629,7 +1629,7 @@ orphan: true
 <article class="cmp" id="c-predict-matreg">
 <h3><code>predict.matreg</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>predict_matreg</code>, <code>format_predict_matreg</code>, <code>print_predict_matreg</code> &rarr; reference: <a href="reference/predict_matreg.html"><code>predict_matreg</code></a> <span class="badge tr" data-name="predict_matreg">Checked against R (translation test, 27 of 27)</span>, <a href="reference/format_predict_matreg.html"><code>format_predict_matreg</code></a> <span class="badge tr" data-name="format_predict_matreg">Checked against R (translation test, 27 of 27)</span>, <a href="reference/print_predict_matreg.html"><code>print_predict_matreg</code></a> <span class="badge tr" data-name="print_predict_matreg">Checked against R (translation test, 27 of 27)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>predict_matreg</code>, <code>format_predict_matreg</code>, <code>print_predict_matreg</code> &rarr; reference: <a href="reference/predict_matreg.html"><code>predict_matreg</code></a> <span class="badge partly" data-name="predict_matreg">Partly matches R</span>, <a href="reference/format_predict_matreg.html"><code>format_predict_matreg</code></a> <span class="badge ok" data-name="format_predict_matreg">Measured</span>, <a href="reference/print_predict_matreg.html"><code>print_predict_matreg</code></a> <span class="badge ok" data-name="print_predict_matreg">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>predict_matreg</code>, <code>format_predict_matreg</code>, <code>print_predict_matreg</code> were added, so where it says there is no Python version it is out of date. They are the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>Not available: the Matreg result has no predict method.</dd>
@@ -2712,13 +2712,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-as-data-frame-list-rma">
-<h3><code>as.data.frame.list.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>as.data.frame.list.rma</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>as_data_frame_list_rma</code> &rarr; reference: <a href="reference/as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a> <span class="badge tr" data-name="as_data_frame_list_rma">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>as_data_frame_list_rma</code> &rarr; reference: <a href="reference/as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a> <span class="badge partly" data-name="as_data_frame_list_rma">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the same content as R (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no Python counterpart was found; as_data_frame_list_rma exists and the 1 December status record lists it as Done.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">R <code>metafor</code>: <code>as.data.frame.list.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_list_rma_vcovmat.py:144</code></dd>
 </dl>
@@ -2727,13 +2727,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-as-matrix-list-rma">
-<h3><code>as.matrix.list.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>as.matrix.list.rma</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>as_matrix_list_rma</code> &rarr; reference: <a href="reference/as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a> <span class="badge tr" data-name="as_matrix_list_rma">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>as_matrix_list_rma</code> &rarr; reference: <a href="reference/as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a> <span class="badge partly" data-name="as_matrix_list_rma">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the same content as R (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no Python counterpart was found; as_matrix_list_rma exists and the 1 December status record lists it as Done.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">R <code>metafor</code>: <code>as.matrix.list.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_list_rma_vcovmat.py:168</code></dd>
 </dl>
@@ -2744,7 +2744,7 @@ orphan: true
 <article class="cmp" id="c-list-rma">
 <h3><code>[.list.rma</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="badge nv">not confirmed yet</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>subset_list_rma</code> &rarr; reference: <a href="reference/subset_list_rma.html"><code>subset_list_rma</code></a> <span class="badge tr" data-name="subset_list_rma">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>subset_list_rma</code> &rarr; reference: <a href="reference/subset_list_rma.html"><code>subset_list_rma</code></a> <span class="badge ok" data-name="subset_list_rma">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>subset_list_rma</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python counterpart found.</dd>
@@ -2758,13 +2758,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-head-list-rma">
-<h3><code>head.list.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>head.list.rma</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>head_list_rma</code> &rarr; reference: <a href="reference/head_list_rma.html"><code>head_list_rma</code></a> <span class="badge tr" data-name="head_list_rma">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>head_list_rma</code> &rarr; reference: <a href="reference/head_list_rma.html"><code>head_list_rma</code></a> <span class="badge ok" data-name="head_list_rma">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the same content as R (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no Python counterpart was found; head_list_rma exists and the 1 December status record lists it as Done. There is no generic head() or tail(): call the function by name.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">R <code>metafor</code>: <code>head.list.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_list_rma_vcovmat.py:119</code></dd>
 </dl>
@@ -2773,13 +2773,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-tail-list-rma">
-<h3><code>tail.list.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>tail.list.rma</code> <span class="badge ok">Measured</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>tail_list_rma</code> &rarr; reference: <a href="reference/tail_list_rma.html"><code>tail_list_rma</code></a> <span class="badge tr" data-name="tail_list_rma">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>tail_list_rma</code> &rarr; reference: <a href="reference/tail_list_rma.html"><code>tail_list_rma</code></a> <span class="badge ok" data-name="tail_list_rma">Measured</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the same content as R (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no Python counterpart was found; tail_list_rma exists and the 1 December status record lists it as Done. There is no generic head() or tail(): call the function by name.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">R <code>metafor</code>: <code>tail.list.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_list_rma_vcovmat.py:126</code></dd>
 </dl>
@@ -2790,7 +2790,7 @@ orphan: true
 <article class="cmp" id="c-list-rma-2">
 <h3><code>$&lt;-.list.rma</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="badge nv">not confirmed yet</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>set_list_rma</code> &rarr; reference: <a href="reference/set_list_rma.html"><code>set_list_rma</code></a> <span class="badge tr" data-name="set_list_rma">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>set_list_rma</code> &rarr; reference: <a href="reference/set_list_rma.html"><code>set_list_rma</code></a> <span class="badge ok" data-name="set_list_rma">Measured</span></dd>
 <dt>Update</dt><dd>This record was written before <code>set_list_rma</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python counterpart found.</dd>
@@ -2804,13 +2804,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-as-data-frame-confint-rma">
-<h3><code>as.data.frame.confint.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>as.data.frame.confint.rma</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>as_data_frame_confint</code> &rarr; reference: <a href="reference/as_data_frame_confint.html"><code>as_data_frame_confint</code></a> <span class="badge tr" data-name="as_data_frame_confint">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>as_data_frame_confint</code> &rarr; reference: <a href="reference/as_data_frame_confint.html"><code>as_data_frame_confint</code></a> <span class="badge partly" data-name="as_data_frame_confint">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the same content as R (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no Python counterpart was found; as_data_frame_confint exists and the 1 December status record lists it as Done.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">R <code>metafor</code>: <code>as.data.frame.confint.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_list_rma_vcovmat.py:436</code></dd>
 </dl>
@@ -2821,7 +2821,7 @@ orphan: true
 <article class="cmp" id="c-as-data-frame-list-confint-rma">
 <h3><code>as.data.frame.list.confint.rma</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="badge nv">not confirmed yet</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>as_data_frame_list_confint</code> &rarr; reference: <a href="reference/as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a> <span class="badge tr" data-name="as_data_frame_list_confint">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>as_data_frame_list_confint</code> &rarr; reference: <a href="reference/as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a> <span class="badge partly" data-name="as_data_frame_list_confint">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>as_data_frame_list_confint</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python counterpart found.</dd>
@@ -2837,7 +2837,7 @@ orphan: true
 <article class="cmp" id="c-as-data-frame-anova-rma">
 <h3><code>as.data.frame.anova.rma</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="badge nv">not confirmed yet</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>as_data_frame_anova</code> &rarr; reference: <a href="reference/as_data_frame_anova.html"><code>as_data_frame_anova</code></a> <span class="badge tr" data-name="as_data_frame_anova">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>as_data_frame_anova</code> &rarr; reference: <a href="reference/as_data_frame_anova.html"><code>as_data_frame_anova</code></a> <span class="badge partly" data-name="as_data_frame_anova">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>as_data_frame_anova</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python counterpart found.</dd>
@@ -2851,13 +2851,13 @@ orphan: true
 
 ```{raw} html
 <article class="cmp" id="c-as-data-frame-list-anova-rma">
-<h3><code>as.data.frame.list.anova.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
+<h3><code>as.data.frame.list.anova.rma</code> <span class="badge partly">Partly matches R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>as_data_frame_list_anova</code> &rarr; reference: <a href="reference/as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a> <span class="badge tr" data-name="as_data_frame_list_anova">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>as_data_frame_list_anova</code> &rarr; reference: <a href="reference/as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a> <span class="badge partly" data-name="as_data_frame_list_anova">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns the same content as R (return type not compared in this record).</dd>
 <dt>Behaviour differences</dt><dd><ul><li>This row said that no Python counterpart was found; as_data_frame_list_anova exists and the 1 December status record lists it as Done.</li></ul></dd>
-<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own)</dd>
+<dt>What was recorded</dt><dd>The record reports agreement with R but gives no numerical tolerance (the 1 December status record lists it as Done; this record has no case count of its own) <span class="small">This text records the 27 November comparison. For every Python name this entry covers, a comparison with R 5.3-4 made on 3 December 2026 has replaced it; the status shown here comes from that comparison (see Verification).</span></dd>
 <dt>R page</dt><dd><a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">R <code>metafor</code>: <code>as.data.frame.list.anova.rma</code></a></dd>
 <dt>In the source</dt><dd><code>src/metafor/tr_list_rma_vcovmat.py:374</code></dd>
 </dl>
@@ -2868,7 +2868,7 @@ orphan: true
 <article class="cmp" id="c-as-data-frame-vif-rma">
 <h3><code>as.data.frame.vif.rma</code> <span class="badge nv">NOT VERIFIED against R</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd><code>as_data_frame_vif</code> &rarr; reference: <a href="reference/as_data_frame_vif.html"><code>as_data_frame_vif</code></a> <span class="badge tr" data-name="as_data_frame_vif">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd><code>as_data_frame_vif</code> &rarr; reference: <a href="reference/as_data_frame_vif.html"><code>as_data_frame_vif</code></a> <span class="badge partly" data-name="as_data_frame_vif">Partly matches R</span></dd>
 <dt>Argument renames</dt><dd>none (same argument names)</dd>
 <dt>How results differ</dt><dd>Returns a plain dict of columns (spec, coefs, m, vif, sif and rownames), not a data frame; for a model with location and scale parts it returns a dict with beta and alpha entries.</dd>
 <dt>Behaviour differences</dt><dd><ul><li>It is exported as <code>metafor</code>.as_data_frame_vif (earlier builds did not export it).</li><li>The spec column is dropped when every specification is numeric.</li></ul></dd>
@@ -2883,7 +2883,7 @@ orphan: true
 <article class="cmp" id="c-vcovmat">
 <h3><code>[.vcovmat</code> <span class="badge nv">NOT VERIFIED against R</span> <span class="badge nv">not confirmed yet</span></h3>
 <dl class="ev">
-<dt>Name here</dt><dd>none when this record was written; now <code>subset_vcovmat</code> &rarr; reference: <a href="reference/subset_vcovmat.html"><code>subset_vcovmat</code></a> <span class="badge tr" data-name="subset_vcovmat">Checked against R (translation test, 1 of 1)</span></dd>
+<dt>Name here</dt><dd>none when this record was written; now <code>subset_vcovmat</code> &rarr; reference: <a href="reference/subset_vcovmat.html"><code>subset_vcovmat</code></a> <span class="badge partly" data-name="subset_vcovmat">Partly matches R</span></dd>
 <dt>Update</dt><dd>This record was written before <code>subset_vcovmat</code> was added, so where it says there is no Python version it is out of date. It is the Python version of this R function now; the status of each is shown next to its link under Name here.</dd>
 <dt>Argument renames</dt><dd>none</dd>
 <dt>How results differ</dt><dd>No Python counterpart found.</dd>

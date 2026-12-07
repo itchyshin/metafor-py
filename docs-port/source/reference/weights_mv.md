@@ -5,7 +5,7 @@
 # `weights_mv`
 
 ```{raw} html
-<p class="rd-title sig-summary">Compute Weights for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.weights_mv(x, type=&quot;diagonal&quot;, na_action=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L229-L271">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Compute Weights for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.weights_mv(x, type=&quot;diagonal&quot;, na_action=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py#L250-L293">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -18,7 +18,8 @@
 ``type=&quot;diagonal&quot;``: the diagonal of the weight matrix in percent; ``&quot;matrix&quot;``: the full weight matrix;
 ``&quot;rowsum&quot;``: row-sum weights in percent (intercept-only models). The weight matrix is the inverse of the
 marginal var-cov matrix, or the user-supplied ``W``. Vectors are ``NamedVec`` keyed by the study labels; the
-matrix is returned as ``(matrix, slab)``.</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>Either a vector (numpy array; for weights_mv a vector keyed by the study labels) with the diagonal elements of the weight matrix or the entire weight matrix (for weights_mv returned as a tuple (matrix, slab)). When only the diagonal elements are returned, they are given in % (and they add up to 100%).</p><p>When the entire weight matrix is requested, this is always a diagonal matrix for rma_uni, rma_mh and rma_peto fits.</p><p>For rma_mv fits, the structure of the weight matrix depends on the model fitted (i.e., the random effects included and the variance-covariance matrix of the sampling errors) but is often more complex and not just diagonal.</p><p>For intercept-only rma_mv models, one can also take the sum over the rows in the weight matrix, which are actually the weights assigned to the estimates when estimating the model intercept. These weights can be obtained with type=&quot;rowsum&quot; (as with type=&quot;diagonal&quot;, they are also given in %). See <a href="https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models">https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models</a> for a discussion of this.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div>
+matrix is returned as R returns it, a matrix whose ``names`` attribute holds the study labels (R: its row and
+column names).</pre></details><h4 class="py-notes-h">Value: the Python result</h4><p>Either a vector (numpy array; for weights_mv a vector keyed by the study labels) with the diagonal elements of the weight matrix or the entire weight matrix (for weights_mv returned as a tuple (matrix, slab)). When only the diagonal elements are returned, they are given in % (and they add up to 100%).</p><p>When the entire weight matrix is requested, this is always a diagonal matrix for rma_uni, rma_mh and rma_peto fits.</p><p>For rma_mv fits, the structure of the weight matrix depends on the model fitted (i.e., the random effects included and the variance-covariance matrix of the sampling errors) but is often more complex and not just diagonal.</p><p>For intercept-only rma_mv models, one can also take the sum over the rows in the weight matrix, which are actually the weights assigned to the estimates when estimating the model intercept. These weights can be obtained with type=&quot;rowsum&quot; (as with type=&quot;diagonal&quot;, they are also given in %). See <a href="https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models">https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models</a> for a discussion of this.</p><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div>
 ```
 
 ## Description
@@ -99,16 +100,9 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(weights(res))</code></p><pre class="out">[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
   4.40081421 12.80196696  8.78482418  7.99192034 11.92384093  2.28358084
-  8.06298812]
-[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
+  8.06298812]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(weights(res, type=&quot;matrix&quot;), dtype=float), 4))</code></p><pre class="out">[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
  [0.     3.2747 0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
@@ -133,7 +127,7 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     1.5545 0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
-  0.     0.     5.4887]]
+  0.     0.     5.4887]]</pre></details>
 ```
 
 ```{raw} html
@@ -143,7 +137,16 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 5 of 5).</strong> This name&#x27;s group (6 exported names) passed a translation test: 5 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 5 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>weights.rma.mv</dd>
+<dt>R reference cases</dt><dd>8</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 3 of the 8 are R errors, which Python also raised with the same text in 3 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#wp5_weights_mv">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

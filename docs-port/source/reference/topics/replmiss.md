@@ -71,14 +71,7 @@ print(x)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[4. 2. 7. 0. 1. 0. 5.]
-[4. 2. 7. 5. 1. 1. 5.]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (2 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(x)</code></p><pre class="out">[4. 2. 7. 0. 1. 0. 5.]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(x)</code></p><pre class="out">[4. 2. 7. 5. 1. 1. 5.]</pre></details>
 ```
 
 ```{raw} html

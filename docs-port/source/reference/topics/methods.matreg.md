@@ -9,7 +9,7 @@ orphan: true
 # `methods.matreg`
 
 ```{raw} html
-<p class="rd-title">Extractor Functions for Matreg Objects</p><p class="small">R help page <a href="methods.matreg.html"><code>methods.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>coef.matreg</code>, <code>vcov.matreg</code>, <code>sigma.matreg</code>, <code>confint.matreg</code>, <code>print.confint.matreg</code>, <code>logLik.matreg</code>, <code>AIC.matreg</code>, <code>BIC.matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../confint_matreg.html"><code>confint_matreg</code></a> <span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></li><li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a> <span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></li><li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a> <span class="badge tr" title="Checked against R (translation test, 27 of 27)">Checked against R (translation test, 27 of 27)</span></li><li><a href="../sigma.html"><code>sigma</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Extractor Functions for Matreg Objects</p><p class="small">R help page <a href="methods.matreg.html"><code>methods.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>coef.matreg</code>, <code>vcov.matreg</code>, <code>sigma.matreg</code>, <code>confint.matreg</code>, <code>print.confint.matreg</code>, <code>logLik.matreg</code>, <code>AIC.matreg</code>, <code>BIC.matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../confint_matreg.html"><code>confint_matreg</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../sigma.html"><code>sigma</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -126,15 +126,8 @@ print(res.BIC())
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-         estimate      se     tval  df    pval    ci.lb    ci.ub      
-intrcpt   34.0029  2.6427  12.8669  28  <.0001  28.5896  39.4161  *** 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (31 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(summary_matreg(res))</code></p><pre class="out">         estimate      se     tval  df    pval    ci.lb    ci.ub      
+intrcpt   34.0029  2.6427  12.8669  28  &lt;.0001  28.5896  39.4161  *** 
 hp        -0.0375  0.0096  -3.9018  28  0.0005  -0.0572  -0.0178  *** 
 wt        -2.8786  0.9050  -3.1808  28  0.0036  -4.7323  -1.0248   ** 
 am         2.0837  1.3764   1.5139  28  0.1413  -0.7358   4.9032      
@@ -144,25 +137,14 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 Residual standard error: 2.5375 on 28 degrees of freedom
 Multiple R-squared: 0.8399,  Adjusted R-squared: 0.8227
-F-statistic: 48.9600 on 3 and 28 DF,  p-value: <.0001
-
-[34.00287512 -0.03747873 -2.87857541  2.08371013]
-[[ 6.98364837e+00  8.16982913e-03 -2.11045374e+00 -2.93165581e+00]
+F-statistic: 48.9600 on 3 and 28 DF,  p-value: &lt;.0001</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.coef())</code></p><pre class="out">[34.00287512 -0.03747873 -2.87857541  2.08371013]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.vcov())</code></p><pre class="out">[[ 6.98364837e+00  8.16982913e-03 -2.11045374e+00 -2.93165581e+00]
  [ 8.16982913e-03  9.22641348e-05 -6.09100873e-03 -5.18775773e-03]
  [-2.11045374e+00 -6.09100873e-03  8.18971675e-01  9.08534063e-01]
- [-2.93165581e+00 -5.18775773e-03  9.08534063e-01  1.89453244e+00]]
-[2.64265934 0.00960542 0.90497054 1.37642015]
-2.537511939942703
-
-        estimate   ci.lb   ci.ub 
+ [-2.93165581e+00 -5.18775773e-03  9.08534063e-01  1.89453244e+00]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.sqrt(np.diag(res.vcov())))</code></p><pre class="out">[2.64265934 0.00960542 0.90497054 1.37642015]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.sigma())</code></p><pre class="out">2.537511939942703</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(confint_matreg(res))</code></p><pre class="out">        estimate   ci.lb   ci.ub 
 intrcpt  34.0029 28.5896 39.4161 
 hp       -0.0375 -0.0572 -0.0178 
 wt       -2.8786 -4.7323 -1.0248 
-am        2.0837 -0.7358  4.9032 
-
--73.06742037265235
-156.1348407453047
-163.46352025930332
+am        2.0837 -0.7358  4.9032 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.logLik())</code></p><pre class="out">-73.06742037265235</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.AIC())</code></p><pre class="out">156.1348407453047</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.BIC())</code></p><pre class="out">163.46352025930332</pre></details>
 ```
 
 ```{raw} html

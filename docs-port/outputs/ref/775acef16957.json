@@ -1,0 +1,44 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.bangertdrowns2004\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nRandom-Effects Model (k = 48; tau^2 estimator: REML)\n\ntau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)\ntau (square root of estimated tau^2 value):      0.2235\nI^2 (total heterogeneity / total variability):   58.37%\nH^2 (total variability / sampling variability):  2.40\n\nTest for Heterogeneity:\nQ(df = 47) = 107.1061, p-val < .0001\n\nModel Results:\n\nestimate      se    zval    pval   ci.lb   ci.ub      \n  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "np.random.seed(1234)",
+   "out": ""
+  },
+  {
+   "src": "print(hettest(res))",
+   "out": "\nTest for Heteroscedastic Heterogeneity\n\nEstimation method: Restricted maximum likelihood\nTest type:         Score test\nBootstrapping:     Yes (1000/1000 iterations)\n\nX^2(df = 47) = 73.2355, p = 0.0650\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.0,
+ "python": "3.13.2"
+}

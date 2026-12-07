@@ -79,7 +79,7 @@ cv_el   = mf.rma_glmm(measure="OR", model="CM.EL", method="EE", **cv)
 print(mf.predict(cv_peto, transf=np.exp))
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 Two remarks on the code.
 

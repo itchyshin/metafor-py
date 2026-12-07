@@ -1,0 +1,40 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import load_dataset, escalc, rma, forest",
+   "out": ""
+  },
+  {
+   "src": "bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg)",
+   "out": ""
+  },
+  {
+   "src": "labels = [\"%s, %d\" % (a, y) for a, y in zip(bcg[\"author\"], bcg[\"year\"])]",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, slab=labels)",
+   "out": ""
+  },
+  {
+   "src": "out = forest(res, atransf=np.exp, header=True)",
+   "out": ""
+  },
+  {
+   "src": "out[\"fig\"].savefig(\"forest.png\")",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.8,
+ "python": "3.13.2"
+}

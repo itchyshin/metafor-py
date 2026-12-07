@@ -5,7 +5,7 @@
 # `update_rma`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Updating for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.update_rma(x, formula_=None, evaluate=True, **extras)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L518-L561">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Updating for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.update_rma(x, formula_=None, evaluate=True, **extras)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L543-L586">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -115,14 +115,7 @@ print(update_rma(res, model="CM.AL"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (141 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.313 (SE = 0.166)
 tau (square root of estimated tau^2 value):      0.560
@@ -130,18 +123,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.233, p-val < .001
+Q(df = 12) = 152.233, p-val &lt; .001
 
 Model Results:
 
 estimate     se    zval   pval   ci.lb   ci.ub      
-  -0.715  0.180  -3.974  <.001  -1.067  -0.362  *** 
+  -0.715  0.180  -3.974  &lt;.001  -1.067  -0.362  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.111 (SE = 0.084)
 tau (square root of estimated tau^2 value):             0.333
@@ -163,10 +153,7 @@ ablat      -0.028   0.010  -2.737  0.006   -0.048  -0.008  **
 year        0.002   0.015   0.130  0.897   -0.027   0.031     
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.076 (SE = 0.059)
 tau (square root of estimated tau^2 value):             0.276
@@ -178,9 +165,81 @@ Test for Residual Heterogeneity:
 QE(df = 11) = 30.733, p-val = 0.001
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 16.357, p-val < .001
+QM(df = 1) = 16.357, p-val &lt; .001
 
 Model Results:
+
+         estimate     se    zval   pval   ci.lb   ci.ub      
+intrcpt     0.251  0.249   1.009  0.313  -0.237   0.740      
+ablat      -0.029  0.007  -4.044  &lt;.001  -0.043  -0.015  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(update_rma(res, method=&quot;ML&quot;))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.034 (SE = 0.028)
+tau (square root of estimated tau^2 value):             0.185
+I^2 (residual heterogeneity / unaccounted variability): 49.33%
+H^2 (unaccounted variability / sampling variability):   1.97
+R^2 (amount of heterogeneity accounted for):            87.73%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.733, p-val = 0.001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 28.911, p-val &lt; .001
+
+Model Results:
+
+         estimate     se    zval   pval   ci.lb   ci.ub      
+intrcpt     0.282  0.187   1.507  0.132  -0.085   0.649      
+ablat      -0.030  0.005  -5.377  &lt;.001  -0.040  -0.019  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Unconditional Model with Fixed Study Effects
+
+tau^2 (estimated amount of residual heterogeneity):     0
+tau (square root of estimated tau^2 value):             0
+I^2 (residual heterogeneity / unaccounted variability): 0.00%
+H^2 (unaccounted variability / sampling variability):   1.00
+
+Tests for Residual Heterogeneity:
+Wld(df = 11) = 25.095, p-val = 0.009
+LRT(df = 11) = 25.014, p-val = 0.009
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 143.181, p-val &lt; .001
+
+Model Results:
+
+         estimate     se     zval   pval   ci.lb   ci.ub      
+intrcpt     0.399  0.082    4.851  &lt;.001   0.238   0.560  *** 
+ablat      -0.033  0.003  -11.966  &lt;.001  -0.039  -0.028  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(update_rma(res, model=&quot;CM.AL&quot;))</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Approximate Likelihood
+
+tau^2 (estimated amount of residual heterogeneity):     0.032
+tau (square root of estimated tau^2 value):             0.179
+I^2 (residual heterogeneity / unaccounted variability): 45.97%
+H^2 (unaccounted variability / sampling variability):   1.85
+
+Tests for Residual Heterogeneity:
+Wld(df = 11) = 29.895, p-val = 0.002
+LRT(df = 11) = 30.013, p-val = 0.002
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 31.169, p-val &lt; .001
+
+Model Results:
+
+         estimate     se    zval   pval   ci.lb   ci.ub      
+intrcpt     0.293  0.187   1.568  0.117  -0.073   0.659      
+ablat      -0.030  0.005  -5.583  &lt;.001  -0.040  -0.019  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -190,7 +249,24 @@ Model Results:
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 94 of 94).</strong> This name&#x27;s group (9 exported names) passed a translation test: 94 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 94 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;update (refit by update on rma.uni, rma.mv, rma.ls, rma.mh, rma.peto, rma.glmm; method, mods, formula, random, scale, model, measure, data, subset, escalc-object data; edge data; evaluate = FALSE)&quot;, matched: 419 of 433 recorded R cases and the record lists gaps (see the gap line); for the group &quot;update.rma (rma_uni fits)&quot;, matched: 15 of 15 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>update (refit by update on rma.uni, rma.mv, rma.ls, rma.mh, rma.peto, rma.glmm; method, mods, formula, random, scale, model, measure, data, subset, escalc-object data; edge data; evaluate = FALSE)</dd>
+<dt>R reference cases</dt><dd>433</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>419 of the 433 R cases matched, 14 did not; 8 of the 433 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 4.4e-07 (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>14 case(s) did not match. 9 case(s) (glmm/gFS/model_UMRS/print, glmm/gFS/model_CMEL/q, glmm/gFS/model_CMEL/print and 6 more of the same kind): rma_glmm refitted by update: values or printed text differ beyond the kind B tolerance (relative gaps from 1.2e-6 to 4.7e-3 in the estimates, 7.7% in the CM.EL standard error); 3 case(s) (uni/evalfalse/none, uni/evalfalse/method, uni/evalfalse/mods): update(evaluate = FALSE) returns a call that prints differently: R prints rma(yi = yi, vi = vi, mods = ~x1, data = dat), Python prints the call with the whole data set written out; 2 case(s) (glmm/gFS/measure_RR/q, glmm/gFS/measure_RR/print): rma_glmm(measure = &#x27;RR&#x27;) is not implemented in Python (R fits it)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes and edge inputs (missing values, k = 1 and 2, zero variance, constant yi, ties); each case is counted for the R function its call exercises. Simulation is compared only with seeded draws (set.seed streams); unseeded draws are not compared. Not covered: rma_glmm beyond one 10-study odds-ratio table (UM.FS, UM.RS, CM.AL, CM.EL; no IRR, moderators only ~x1 or ~x2); rma_mv beyond ~1|slab, ~1|cl and a two-term list (no struct, R or V matrices); selmodel and robust objects; update of fits made through other call styles; plots, anova and predict on updated fits. Names are compared only where the Python result carries names. R was run again with one input moved by 1e-12: no failure is R numerical noise, but that check does not reach rma_glmm, rma_mh or rma_peto (their inputs are counts), and the rma_glmm failures rest on a separate check of R&#x27;s optimisers that is not part of the record. A second check on the first comparison re-counted every figure and re-ran failing cases by hand. The comparison script had six faults of its own, repaired after the first run (597 of 694 matched at first, no case changed from match to failure); one repair extended the rule for names after the results were seen. The first run is kept. Post-fix rerun, 6 December 2026: the first comparison gave 597 of 694 (619 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 672 of 694, and no case changed from matched to unmatched. Of the 53 cases that changed to matched, 15 are error-text matches and most of the rest have one cause (the na.action setting is now read when the extractor is called). One unmatched case (sim/err/notrma) is read as a fault of the comparison script, which gives R an integer vector and Python a decimal one so that the two messages differ in one word; it is still counted as not matched. </p>
+<dl class="ev">
+<dt>Group</dt><dd>update.rma (rma_uni fits)</dd>
+<dt>R reference cases</dt><dd>15</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>15 of the 15 R cases matched, 0 did not; 2 of the 15 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Each case was run through every exported name of the group that the case can reach, and matches only if all of them do. Post-fix rerun with two repairs of the comparison script, 6 December 2026, not blind: the first comparison gave 516 of 549 and the 5 December record 530 of 549; after the fixes, a rerun of the Python side against the same stored R results and tolerances, with the comparison script unchanged, gave 536 of 549; after two repairs of the script&#x27;s adapter (a named vector is read without a dictionary method; a matrix is written the way R&#x27;s serialiser wrote R&#x27;s) it gave 546 of 549. So 546 is a repaired, not a blind count and 536 is the count with the script unchanged. The four as.data.frame(confint) cases no longer compare column names; a side check found them equal (estimate, ci.lb, ci.ub). The values of the ten repaired cases had been seen to agree in that earlier rerun. The two se cases of a location-scale fit on the flat boundary are unresolved (an ill-conditioned fit; R&#x27;s own result is unstable) and are not set aside. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#usa_update_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere
@@ -202,6 +278,6 @@ Model Results:
 ```{raw} html
 <details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/update.rma.html"><code>update.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/update.rma.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>update.rma</code>.</p>
 <p>R help page: <a href="topics/update.rma.html"><code>update.rma</code></a> (translated for Python on this page).</p>
-<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>update.rma</code> under Inference Methods).</p>
+<p>pkgdown section: <a href="index.html#inference-methods">Inference Methods</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
 <p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

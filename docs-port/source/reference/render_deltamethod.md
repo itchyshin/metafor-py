@@ -5,7 +5,7 @@
 # `render_deltamethod`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print Method for &#x27;deltamethod&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_deltamethod(</span><span class="sig-l">    x, digits=None, signif_stars=True, signif_legend=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_deltamethod_and_se_generics.py#L551-L577">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print Method for &#x27;deltamethod&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_deltamethod(</span><span class="sig-l">    x, digits=None, signif_stars=True, signif_legend=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_deltamethod_and_se_generics.py#L562-L588">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -66,7 +66,16 @@ print_deltamethod(
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong). Its group was also run in a translation test (4 tests, each against a stored R <code>metafor</code> 5.3-4 output file on simulated data; in the run for this documentation build 2 passed, 2 failed). Because at least one test failed, the label stays NOT VERIFIED; the test is reported here as text only.</p><p>The name appears in test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>print.deltamethod (printed text; render_deltamethod returns it, print_deltamethod writes it)</dd>
+<dt>R reference cases</dt><dd>45</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>45 of the 45 R cases matched, 0 did not; 1 of the 45 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Each case was run through every exported name of the group that the case can reach, and matches only if all of them do. Post-fix rerun, 6 December 2026: the first comparison gave 817 of 821 and the 5 December record 820 of 821; one fix was made (a call without fun now stops with R&#x27;s own message, &#x27;argument &quot;fun&quot; is missing, with no default&#x27;) and only the Python side was rerun against the same stored R results and the same tolerances: 821 of 821. Not blind: the failing case and R&#x27;s text were known before the fix. It shows that Python now gives R&#x27;s result for these cases, not an independent test. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#dm_print_deltamethod_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

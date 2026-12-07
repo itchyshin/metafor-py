@@ -9,7 +9,7 @@ orphan: true
 # `residuals.rma`
 
 ```{raw} html
-<p class="rd-title">Residual Values based on &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="residuals.rma.html"><code>residuals.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>residuals.rma</code>, <code>rstandard.rma.uni</code>, <code>rstandard.rma.mh</code>, <code>rstandard.rma.peto</code>, <code>rstandard.rma.mv</code>, <code>rstudent.rma.uni</code>, <code>rstudent.rma.mh</code>, <code>rstudent.rma.peto</code>, <code>rstudent.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rstandard.html"><code>rstandard</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../rstudent.html"><code>rstudent</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../residuals.html"><code>residuals</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../residuals_mv.html"><code>residuals_mv</code></a> <span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></li></ul>
+<p class="rd-title">Residual Values based on &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="residuals.rma.html"><code>residuals.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>residuals.rma</code>, <code>rstandard.rma.uni</code>, <code>rstandard.rma.mh</code>, <code>rstandard.rma.peto</code>, <code>rstandard.rma.mv</code>, <code>rstudent.rma.uni</code>, <code>rstudent.rma.mh</code>, <code>rstudent.rma.peto</code>, <code>rstudent.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rstandard.html"><code>rstandard</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../rstudent.html"><code>rstudent</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../residuals.html"><code>residuals</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../residuals_mv.html"><code>residuals_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -38,19 +38,31 @@ rstandard(x, type="marginal", cluster=None, digits=None, na_action=None)
 # S3 method for class 'rma.mv'
 rstandard(x, type="marginal", cluster=None, digits=None, na_action=None)
 # S3 method for class 'rma.uni'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mh'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.peto'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.mv'
-rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None)
+rstudent(
+    x, cluster=None, reestimate=True, digits=None, na_action=None,
+    progbar=False, parallel="no", ncpus=1, cl=None
+)
 ```
 
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="object"><td><code>x</code></td><td><code>object</code></td><td><code>required</code></td><td>A fitted model (for residuals).</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;marginal&quot;</code></td><td>The type of residuals to return. For residuals: &quot;response&quot; (default), &quot;rstandard&quot;, &quot;rstudent&quot; and &quot;pearson&quot;. For rstandard with rma_uni fits: &quot;marginal&quot; (default) and &quot;conditional&quot;. See Details.<br><span class="small">Python: Residuals also accepts &quot;cholesky&quot;.</span></td></tr><tr data-args="" data-r="model"><td><em>not available</em></td><td><code>model</code></td><td><code>n/a</code></td><td>A fitted model from rma_uni, rma_mh, rma_peto or rma_mv (for rstandard and rstudent).</td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector to specify a clustering variable for computing cluster-level multivariate standardized residuals (only for rma_mv fits).</td></tr><tr data-args="reestimate" data-r="reestimate"><td><code>reestimate</code></td><td><code>reestimate</code></td><td><code>True</code></td><td>Whether variance/correlation components should be re-estimated after deleting the $i$th case when computing externally standardized residuals for rma_mv fits.</td></tr><tr data-args="" data-r="parallel"><td><em>not available</em></td><td><code>parallel</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Whether parallel processing should be used (&quot;no&quot;, &quot;snow&quot; or &quot;multicore&quot;).<br><span class="small">Python: Parallel processing is not available in Python yet.</span></td></tr><tr data-args="" data-r="ncpus"><td><em>not available</em></td><td><code>ncpus</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Number of processes to use in the parallel processing.<br><span class="small">Python: Parallel processing is not available in Python yet.</span></td></tr><tr data-args="" data-r="cl"><td><em>not available</em></td><td><code>cl</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">Python: Parallel processing is not available in Python yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.</td></tr><tr data-args="" data-r="progbar"><td><em>not available</em></td><td><code>progbar</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> Whether a progress bar should be shown (only for rstudent).<br><span class="small">Python: A progress bar is not available in Python yet; rstudent runs without one.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments.<br><span class="small">Python: Not used.</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How studies with missing values are handled: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from the na.action option).</td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="object"><td><code>x</code></td><td><code>object</code></td><td><code>required</code></td><td>A fitted model (for residuals).</td></tr><tr data-args="type" data-r="type"><td><code>type</code></td><td><code>type</code></td><td><code>&quot;marginal&quot;</code></td><td>The type of residuals to return. For residuals: &quot;response&quot; (default), &quot;rstandard&quot;, &quot;rstudent&quot; and &quot;pearson&quot;. For rstandard with rma_uni fits: &quot;marginal&quot; (default) and &quot;conditional&quot;. See Details.<br><span class="small">Python: Residuals also accepts &quot;cholesky&quot;.</span></td></tr><tr data-args="" data-r="model"><td><em>not available</em></td><td><code>model</code></td><td><code>n/a</code></td><td>A fitted model from rma_uni, rma_mh, rma_peto or rma_mv (for rstandard and rstudent).</td></tr><tr data-args="cluster" data-r="cluster"><td><code>cluster</code></td><td><code>cluster</code></td><td><code>None</code></td><td>Optional vector to specify a clustering variable for computing cluster-level multivariate standardized residuals (only for rma_mv fits).</td></tr><tr data-args="reestimate" data-r="reestimate"><td><code>reestimate</code></td><td><code>reestimate</code></td><td><code>True</code></td><td>Whether variance/correlation components should be re-estimated after deleting the $i$th case when computing externally standardized residuals for rma_mv fits.</td></tr><tr data-args="parallel" data-r="parallel"><td><code>parallel</code></td><td><code>parallel</code></td><td><code>&quot;no&quot;</code></td><td><strong>Not available yet.</strong> Whether parallel processing should be used (&quot;no&quot;, &quot;snow&quot; or &quot;multicore&quot;).<br><span class="small">Python: Parallel processing is not available in Python yet.</span></td></tr><tr data-args="ncpus" data-r="ncpus"><td><code>ncpus</code></td><td><code>ncpus</code></td><td><code>1</code></td><td><strong>Not available yet.</strong> Number of processes to use in the parallel processing.<br><span class="small">Python: Parallel processing is not available in Python yet.</span></td></tr><tr data-args="cl" data-r="cl"><td><code>cl</code></td><td><code>cl</code></td><td><code>None</code></td><td><strong>Not available yet.</strong> Optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">Python: Parallel processing is not available in Python yet.</span></td></tr><tr data-args="digits" data-r="digits"><td><code>digits</code></td><td><code>digits</code></td><td><code>None</code></td><td>Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.</td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> Whether a progress bar should be shown (only for rstudent).<br><span class="small">Python: A progress bar is not available in Python yet; rstudent runs without one.</span></td></tr><tr data-args="ddd" data-r="..."><td><code>**ddd</code></td><td><code>...</code></td><td><code>n/a</code></td><td>Other arguments.<br><span class="small">Python: Not used.</span></td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How studies with missing values are handled: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from the na.action option).</td></tr></tbody></table>
 ```
 
 ## Details
@@ -116,14 +128,7 @@ print(rstudent(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-     resid     se       z 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (31 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rstudent(res))</code></p><pre class="out">     resid     se       z 
 1  -0.1822 0.8354 -0.2181 
 2  -0.9314 0.7210 -1.2918 
 3  -0.6625 0.8778 -0.7547 
@@ -136,10 +141,7 @@ print(rstudent(res))
 10 -0.7183 0.6369 -1.1277 
 11  0.4185 0.6255  0.6691 
 12  1.2057 0.9348  1.2898 
-13  0.7602 0.6400  1.1879 
-
-
-     resid     se       z 
+13  0.7602 0.6400  1.1879 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rstudent(res))</code></p><pre class="out">     resid     se       z 
 1   0.1488 0.6587  0.2259 
 2  -0.2801 0.5811 -0.4819 
 3  -0.3906 0.7177 -0.5442 
@@ -152,7 +154,7 @@ print(rstudent(res))
 10 -0.4538 0.4002 -1.1338 
 11 -0.0704 0.3993 -0.1764 
 12  1.1763 0.7867  1.4954 
-13  0.7315 0.3529  2.0730
+13  0.7315 0.3529  2.0730 </pre></details>
 ```
 
 ```{raw} html

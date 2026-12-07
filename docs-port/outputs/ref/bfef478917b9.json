@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", mods=\"~ ablat + year\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(fitted(res))",
+   "out": "{'1': np.float64(-1.0620809387744787), '2': np.float64(-1.3682974095210574), '3': np.float64(-0.9831677091936506), '4': np.float64(-1.2308519991874307), '5': np.float64(-0.14604249226603452), '6': np.float64(-1.0525431557932865), '7': np.float64(-0.3141101435439348), '8': np.float64(-0.13268959609236533), '9': np.float64(-0.5477381282289935), '10': np.float64(-0.9812601525974122), '11': np.float64(-0.284191311734713), '12': np.float64(-0.7138982229106547), '13': np.float64(-0.7005453267369856)}\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

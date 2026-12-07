@@ -152,14 +152,7 @@ print(predict(res, transf=transf_ilogit))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (109 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, method=&quot;ML&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3025 (SE = 0.1549)
 tau (square root of estimated tau^2 value):      0.5500
@@ -167,18 +160,15 @@ I^2 (total heterogeneity / total variability):   91.23%
 H^2 (total variability / sampling variability):  11.40
 
 Test for Heterogeneity:
-Q(df = 12) = 163.1649, p-val < .0001
+Q(df = 12) = 163.1649, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7420  0.1780  -4.1694  <.0001  -1.0907  -0.3932  *** 
+ -0.7420  0.1780  -4.1694  &lt;.0001  -1.0907  -0.3932  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;UM.FS&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 Model Type: Unconditional Model with Fixed Study Effects
 
 tau^2 (estimated amount of total heterogeneity): 0.2949
@@ -187,19 +177,16 @@ I^2 (total heterogeneity / total variability):   91.02%
 H^2 (total variability / sampling variability):  11.14
 
 Tests for Heterogeneity:
-Wld(df = 12) = 163.1649, p-val < .0001
-LRT(df = 12) = 176.9544, p-val < .0001
+Wld(df = 12) = 163.1649, p-val &lt; .0001
+LRT(df = 12) = 176.9544, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  *** 
+ -0.7450  0.1756  -4.2436  &lt;.0001  -1.0891  -0.4009  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Random-Effects Model (k = 13; tau^2 estimator: ML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;UM.RS&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
 Model Type: Unconditional Model with Random Study Effects
 
 tau^2 (estimated amount of total heterogeneity): 0.3198
@@ -211,13 +198,53 @@ sigma^2 (estimated amount of study level variability): 1.8616
 sigma (square root of estimated sigma^2 value):        1.3644
 
 Tests for Heterogeneity:
-Wld(df = 12) = 161.1955, p-val < .0001
-LRT(df = 12) = 174.1317, p-val < .0001
+Wld(df = 12) = 161.1955, p-val &lt; .0001
+LRT(df = 12) = 174.1317, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7616  0.1815  -4.1969  <.0001  -1.1172  -0.4059  *** 
+ -0.7616  0.1815  -4.1969  &lt;.0001  -1.1172  -0.4059  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;CM.AL&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Approximate Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.2887
+tau (square root of estimated tau^2 value):      0.5373
+I^2 (total heterogeneity / total variability):   90.85%
+H^2 (total variability / sampling variability):  10.93
+
+Tests for Heterogeneity:
+Wld(df = 12) = 147.9061, p-val &lt; .0001
+LRT(df = 12) = 161.8210, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7221  0.1744  -4.1405  &lt;.0001  -1.0639  -0.3803  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_glmm(measure=&quot;OR&quot;, ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg, model=&quot;CM.EL&quot;))</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: ML)
+Model Type: Conditional Model with Exact Likelihood
+
+tau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)
+tau (square root of estimated tau^2 value):      0.5582
+I^2 (total heterogeneity / total variability):   91.46%
+H^2 (total variability / sampling variability):  11.72
+
+Tests for Heterogeneity:
+Wld(df = 12) = 163.0895, p-val &lt; .0001
+LRT(df = 12) = 176.8738, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7538  0.1801  -4.1862  &lt;.0001  -1.1067  -0.4009  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_ilogit))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4721 0.3822 0.5638 0.2021 0.7594 </pre></details>
 ```
 
 ```{raw} html

@@ -69,7 +69,7 @@ res_full = mf.rma(np.asarray(full["yi"], float), np.asarray(full["vi"], float), 
 print(res.beta, res.tau2, res_full.beta, res_full.tau2)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) (the data set `dat.bcg` ships with the package).
+These snippets run on their own from the project folder (see Getting started) (the data set `dat.bcg` ships with the package).
 
 One small point about the inputs.
 

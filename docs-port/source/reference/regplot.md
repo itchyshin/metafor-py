@@ -5,7 +5,7 @@
 # `regplot`
 
 ```{raw} html
-<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.regplot(</span><span class="sig-l">    x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None,</span><span class="sig-l">    ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None,</span><span class="sig-l">    digits=2, transf=None, atransf=None, targs=None, level=None, pch=None,</span><span class="sig-l">    psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False,</span><span class="sig-l">    refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None,</span><span class="sig-l">    lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None,</span><span class="sig-l">    draw=True, ax=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/regression_plot.py#L61-L509">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.regplot(</span><span class="sig-l">    x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None,</span><span class="sig-l">    ylim=None, predlim=None, olim=None, xlab=None, ylab=None, at=None,</span><span class="sig-l">    digits=2, transf=None, atransf=None, targs=None, level=None, pch=None,</span><span class="sig-l">    psize=None, plim=(0.5, 3), col=None, bg=None, slab=None, grid=False,</span><span class="sig-l">    refline=None, label=None, offset=(1, 1), labsize=1, lcol=None, lwd=None,</span><span class="sig-l">    lty=None, legend=False, xvals=None, grep=False, fixed=False, at_lab=None,</span><span class="sig-l">    draw=True, ax=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/regression_plot.py#L62-L514">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -227,14 +227,7 @@ regplot(res, mod=2, pred=pred, xvals=[1, 2, 3], xlim=[1, 3], xlab="Allocation Me
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (191 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
 tau (square root of estimated tau^2 value):             0.2763
@@ -246,19 +239,16 @@ Test for Residual Heterogeneity:
 QE(df = 11) = 30.7331, p-val = 0.0012
 
 Test of Moderators (coefficient 2):
-QM(df = 1) = 16.3571, p-val < .0001
+QM(df = 1) = 16.3571, p-val &lt; .0001
 
 Model Results:
 
          estimate      se     zval    pval    ci.lb    ci.ub      
 intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
-ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+ablat     -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
 tau (square root of estimated tau^2 value):             0.3328
@@ -280,10 +270,7 @@ ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  **
 year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.0806 (SE = 0.0658)
 tau (square root of estimated tau^2 value):             0.2840
@@ -293,6 +280,119 @@ R^2 (amount of heterogeneity accounted for):            74.26%
 
 Test for Residual Heterogeneity:
 QE(df = 10) = 28.4961, p-val = 0.0015
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 16.9151, p-val = 0.0002
+
+Model Results:
+
+            estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt      -0.3889  0.6285  -0.6188  0.5360  -1.6207  0.8429    
+ablat         0.0218  0.0464   0.4699  0.6385  -0.0692  0.1128    
+I(ablat^2)   -0.0008  0.0007  -1.1100  0.2670  -0.0022  0.0006    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.2465 (SE = 0.2085)
+tau (square root of estimated tau^2 value):             0.4965
+I^2 (residual heterogeneity / unaccounted variability): 70.49%
+H^2 (unaccounted variability / sampling variability):   3.39
+R^2 (amount of heterogeneity accounted for):            21.30%
+
+Test for Residual Heterogeneity:
+QE(df = 7) = 20.7809, p-val = 0.0041
+
+Test of Moderators (coefficients 2:6):
+QM(df = 5) = 7.4799, p-val = 0.1873
+
+Model Results:
+
+                       estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt                  0.0209  0.8027   0.0260  0.9792  -1.5525  1.5942    
+ablat                   -0.0183  0.0239  -0.7658  0.4438  -0.0653  0.0286    
+allocrandom              0.0068  0.9689   0.0070  0.9944  -1.8922  1.9058    
+allocsystematic          0.4711  1.2713   0.3705  0.7110  -2.0206  2.9627    
+ablat:allocrandom       -0.0098  0.0279  -0.3518  0.7250  -0.0645  0.0449    
+ablat:allocsystematic   -0.0125  0.0391  -0.3193  0.7495  -0.0892  0.0642    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3184 (SE = 0.1779)
+tau (square root of estimated tau^2 value):             0.5642
+I^2 (residual heterogeneity / unaccounted variability): 89.92%
+H^2 (unaccounted variability / sampling variability):   9.92
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 138.5113, p-val &lt; .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.8327, p-val = 0.1758
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt   -0.4673  0.2574  -1.8157  0.0694  -0.9717  0.0371  . 
+random    -0.4900  0.3619  -1.3538  0.1758  -1.1994  0.2194    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.array([[0, 0], [1, 0], [0, 1]], dtype=float)))</code></p><pre class="out">     pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 
+2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 
+3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                                     estimate      se     zval    pval    ci.lb 
+intrcpt                                0.9145  1.5854   0.5768  0.5641  -2.1929 
+poly(anum, degree = 2, raw = TRUE)1   -1.9248  1.6208  -1.1876  0.2350  -5.1015 
+poly(anum, degree = 2, raw = TRUE)2    0.4923  0.3871   1.2719  0.2034  -0.2663 
+                                      ci.ub    
+intrcpt                              4.0219    
+poly(anum, degree = 2, raw = TRUE)1  1.2519    
+poly(anum, degree = 2, raw = TRUE)2  1.2510    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(pred)</code></p><pre class="out">     pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 
+2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 
+3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 </pre></details>
 ```
 
 ```{raw} html
@@ -302,23 +402,39 @@ QE(df = 10) = 28.4961, p-val = 0.0015
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;regplot&quot;, matched: 22 of 24 recorded R cases and the record lists gaps (see the gap line); for the group &quot;na.action paths (exclude, pass, fail, invalid) in the plot functions&quot;, matched: 22 of 22 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;regplot&quot;, matched: 25 of 27 recorded R cases and the record lists gaps (see the gap line); for the group &quot;regplot (returned plot data on every model class, edge inputs and named arguments)&quot;, matched: 47 of 48 recorded R cases and the record lists gaps (see the gap line); for the group &quot;na.action paths (exclude, pass, fail, invalid option) in regplot&quot;, matched: 2 of 2 recorded R cases; for the group &quot;regplot (one non-default value for each of the 35 formal arguments of R&#x27;s regplot.rma; each argument tried once on small data)&quot;, matched: 35 of 35 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>regplot</dd>
-<dt>R reference cases</dt><dd>24</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 24 R cases matched, 2 did not; 3 of the 24 are R errors, which Python also raised with the same text in 3 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>R reference cases</dt><dd>27</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>25 of the 27 R cases matched, 2 did not; 3 of the 27 are R errors, which Python also raised with the same text in 3 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. g.mod2: moderator model with an uncentred year (DL): confidence-band polygon coordinates differ from R by about 1e-10 to 2e-10 relative, just above the tolerance (ill-conditioned X&#x27;WX; R&#x27;s own rounding); g.mod.index: moderator model with an uncentred year (DL): confidence-band polygon coordinates differ from R by about 1e-10 to 2e-10 relative, just above the tolerance (ill-conditioned X&#x27;WX; R&#x27;s own rounding)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
 <dl class="ev">
-<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid) in the plot functions</dd>
-<dt>R reference cases</dt><dd>22</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 R cases matched, 0 did not; 2 of the 22 are R errors, which Python also raised with the same text in 2 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>regplot (returned plot data on every model class, edge inputs and named arguments)</dd>
+<dt>R reference cases</dt><dd>48</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 48 compared R cases matched, 1 did not; 44 of the 48 are R errors, which Python also raised with the same text in 43 (run on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); post-fix rerun of an earlier comparison of the same cases (984 of 1241 first, 1051 of 1241 after); not blind to fixes made before the run)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. 1 case(s) (grid/lsTIE/regplot): implementation difference: text difference at the fit: rma(yi, vi, scale = ~ x1) on the tied data stops on both sides, R with &quot;No missing values allowed in &#x27;alpha.init&#x27;.&quot;, <code>metafor</code> for Python with another message</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Returned plot data (the sequence of drawing calls with every argument R recorded, the plot limits, hist and density results, and every returned value) on every model class, edge inputs and named arguments. This is a post-fix rerun of an earlier comparison of the same 1241 cases, not blind: the first comparison gave 984 of 1241 matched and 257 not; three faults of that comparison&#x27;s own script were then repaired (the 1e-12 change did not reach one data set; qqnorm was called with an envelope and seed for rma_mh and rma_peto; the pairs layout of plot_gosh), R and <code>metafor</code> for Python were run again, and 1051 of 1241 matched. 67 cases changed from not matched to matched, none the other way; <code>metafor</code> for Python&#x27;s output is identical to the first run for all 1241 cases, and no implementation source file changed between the two runs. The 190 unmatched cases are 117 differences of the package (the same 117 as in the first comparison), 34 undecided numeric differences on rma_glmm (UM.FS), 20 where R&#x27;s own rounding error is shown by a 50-digit calculation, 14 R numerical noise on rma_glmm, and 5 faults of R that <code>metafor</code> for Python does not copy. 406 arguments that are R expressions or functions were not compared. 22 error cases stop on both sides with different text, and they are counted as unmatched. Independently verified, with caveats: the verifier checked the first comparison (984 of 1241, recounted exactly); the rerun (1051 of 1241) was not checked separately. Caveats: 984 is not 984 plots matching: of the 970 cases in which R completes, 740 matched in the first comparison, and in 244 of the 271 cases where R stops <code>metafor</code> for Python stops with the same message; the plot data are the package&#x27;s own record of its drawing calls against a trace of R&#x27;s graphics calls, with no pixels compared; qqnorm on rma_glmm and rma_mv, and the 43 text matches of regplot, mean &#x27;stops like R&#x27;, not verified output; 12 labbe matches reproduce an internal R error text; of the 117 differences of the package, 51 are a strict-argument design difference (an unknown argument and a na.action argument, which R ignores) and 11 are curly against straight quotes in a message; the rma_glmm numeric gaps are up to 3e-5 relative, so do not read these plots as agreeing within tolerance; the comparison is not blind: its code was written after R values for 104 of the 1241 cases already existed. 40,888 numbers were compared in these cases. Post-fix rerun, not blind: the first comparison of the whole set matched 984 of 1241 cases; after the repair of three faults of the comparison script <code>metafor</code> for Python was run again and 1051 of 1241 matched. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>na.action paths (exclude, pass, fail, invalid option) in regplot</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 and 4 December 2026 (re-run after fixes), with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Figures are compared as recorded graphics calls (coordinates, limits, labels, colours, usr) and return values, never as pixels. R labels given as expression() are compared only when <code>metafor</code> for Python records the same deparsed text. Not covered: llplot, addpoly, gosh, profile and permutest plots, plot.vif, plots of rma.mv, rma.glmm, rma.ls and selmodel fits, factor moderators in regplot. </p>
+<p class="note">One of the 7 per-function groups that replace the group &quot;na.action paths in the plot functions&quot; (22 of 22 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>regplot (one non-default value for each of the 35 formal arguments of R&#x27;s regplot.rma; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>35</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>35 of the 35 argument rows matched, 0 did not; previous run 35 of 35 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 35 matches, R&#x27;s own result changes with the argument in 35, and in 0 it does not (the row shows only that Python accepts the argument). </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#plots_regplot">this group on the Verification page</a>.</p>
 ```
 

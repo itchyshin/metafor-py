@@ -81,68 +81,78 @@ for i in (1, 2):
 
 In `sigma2 = c(0, NA)` (R), `[0, None]` (Python), 0 fixes that component and a missing value means "estimate it".
 
+## Output
+
+What the code above prints:
+
+```text
+Random-Effects Model (k = 56; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0884 (SE = 0.0202)
+tau (square root of estimated tau^2 value):      0.2974
+I^2 (total heterogeneity / total variability):   94.70%
+H^2 (total variability / sampling variability):  18.89
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.1279  0.0439  2.9161  0.0035  0.0419  0.2139  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-7.958724033710965
+
+          estimate  ci.lb  ci.ub 
+sigma^2.1   0.0651 0.0222 0.2072 
+sigma.1     0.2551 0.1491 0.4552 
+
+
+          estimate  ci.lb  ci.ub 
+sigma^2.2   0.0327 0.0163 0.0628 
+sigma.2     0.1809 0.1276 0.2507 
+
+
+        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 37.6910 41.7057 37.9218 -16.8455 17.7736 <.0001 578.8640 
+
+
+        df     AIC     BIC    AICc   logLik     LRT   pval       QE 
+Full     3 21.9174 27.9394 22.3880  -7.9587                578.8640 
+Reduced  2 68.4330 72.4476 68.6637 -32.2165 48.5155 <.0001 578.8640 
+```
+
 ## Results
 
 Ignoring the districts, the average effect is 0.1279 (standard error 0.0439, interval 0.0419 to 0.2139) with tau^2 = 0.0884.
 The three-level model gives an average of 0.1847 (standard error 0.0846, interval 0.0190 to 0.3504), with variance 0.0651 between districts and 0.0327 within districts.
 The standard error is about 1.9 times larger once districts are modelled, because effect sizes from one district carry overlapping information.
 
-### Two-level model that ignores districts (REML)
-
-| Two-level model that ignores districts (REML) | Python |
-|---|---|
-| Estimate (average standardised mean difference) | 0.127932 |
-| Standard error | 0.0438703 |
-| CI lower | 0.0419479 |
-| CI upper | 0.213916 |
-| tau^2 | 0.0884385 |
-| I^2 (percent) | 94.7049 |
-| Q statistic (55 df) | 578.864 |
-| REML log-likelihood | -16.8455 |
-
-### Three-level model, districts and effect sizes within districts (REML)
-
-| Three-level model, districts and effect sizes within districts (REML) | Python |
-|---|---|
-| Estimate | 0.184713 |
-| Standard error | 0.0845559 |
-| z value | 2.18451 |
-| p value | 0.0289249 |
-| CI lower | 0.0189866 |
-| CI upper | 0.35044 |
-| Variance between districts (sigma^2.1) | 0.0650619 |
-| Variance within districts (sigma^2.2) | 0.0327365 |
-| Q statistic (55 df) | 578.864 |
-| REML log-likelihood | -7.95872 |
-| Deviance | 15.9174 |
-| AIC | 21.9174 |
-| BIC | 27.9394 |
-
-### Profile-likelihood confidence intervals for the variance components
-
-| Profile-likelihood confidence intervals for the variance components | Python |
-|---|---|
-| sigma^2.1: estimate | 0.0650619 |
-| sigma^2.1: lower limit | 0.0222328 |
-| sigma^2.1: upper limit | 0.207242 |
-| sigma.1 (square root): lower limit | 0.149107 |
-| sigma.1 (square root): upper limit | 0.455238 |
-| sigma^2.2: estimate | 0.0327365 |
-| sigma^2.2: lower limit | 0.0162735 |
-| sigma^2.2: upper limit | 0.0628255 |
-| sigma.2 (square root): lower limit | 0.127568 |
-| sigma.2 (square root): upper limit | 0.25065 |
-
 ### Likelihood-ratio tests of the variance components
-
-| Likelihood-ratio tests of the variance components | Python |
-|---|---|
-| Between districts = 0: LRT statistic | 17.7736 |
-| Between districts = 0: p value | 2.48818e-05 |
-| Between districts = 0: log-likelihood of the reduced model | -16.8455 |
-| Within districts = 0: LRT statistic | 48.5155 |
-| Within districts = 0: p value | 3.27688e-12 |
-| Within districts = 0: log-likelihood of the reduced model | -32.2165 |
 
 The tests compare the full model with a model where one component is fixed at zero; the p value uses a chi-square distribution with 1 degree of freedom, which is conservative for a variance on the boundary of zero.
 
@@ -173,19 +183,6 @@ Each plot is drawn by the plot function. The dotted lines mark the estimate and 
 
 The R version of this analysis, with its own figure, is at [the <code>metafor</code> project page](https://www.metafor-project.org/doku.php/analyses:konstantopoulos2011).
 
-### Two specifications of the same model, and the common mistake
-
-| Two specifications of the same model, and the common mistake | Python |
-|---|---|
-| Nested shorthand: sigma^2 (districts) | 0.0650619 |
-| Nested shorthand: sigma^2 (effect sizes) | 0.0327365 |
-| Unique id (study) instead: sigma^2 (districts) | 0.0650619 |
-| Unique id (study) instead: sigma^2 (effect sizes) | 0.0327365 |
-| Unique id (study) instead: log-likelihood | -7.95872 |
-| Crossed by mistake: sigma^2 (districts) | 0.0813913 |
-| Crossed by mistake: sigma^2 (school numbers) | 0.000951015 |
-| Crossed by mistake: estimate | 0.19132 |
-| Crossed by mistake: log-likelihood | -30.5102 |
 
 ## How to read this
 

@@ -5,7 +5,7 @@
 # `plot_selmodel`
 
 ```{raw} html
-<p class="rd-title sig-summary">Plot Method for Selection Model Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_selmodel(</span><span class="sig-l">    x, xlim=None, ylim=None, n=1000, prec=&quot;max&quot;, scale=False, ci=False,</span><span class="sig-l">    reps=1000, shade=True, rug=True, add=False, lty=(&#x27;solid&#x27;, &#x27;dotted&#x27;),</span><span class="sig-l">    lwd=(2, 1), draw=True, ax=None, seed=None, _dsim=None, **kw</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_selmodel_confint_plot.py#L370-L499">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Plot Method for Selection Model Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_selmodel(</span><span class="sig-l">    x, xlim=None, ylim=None, n=1000, prec=&quot;max&quot;, scale=False, ci=False,</span><span class="sig-l">    reps=1000, shade=True, rug=True, add=False, lty=(&#x27;solid&#x27;, &#x27;dotted&#x27;),</span><span class="sig-l">    lwd=(2, 1), draw=True, ax=None, seed=None, _dsim=None, **kw</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_selmodel_confint_plot.py#L379-L508">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -106,14 +106,7 @@ plot_selmodel(sel2, ci="wald")
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 37; tau^2 estimator: ML)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (18 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 37; tau^2 estimator: ML)
 
 tau^2 (estimated amount of total heterogeneity): 0.0204 (SE = 0.0165)
 tau (square root of estimated tau^2 value):      0.1427
@@ -126,10 +119,10 @@ Q(df = 36) = 47.4979, p-val = 0.0952
 Model Results:
 
 estimate      se    zval    pval   ci.lb   ci.ub      
-  0.2171  0.0486  4.4712  <.0001  0.1219  0.3123  *** 
+  0.2171  0.0486  4.4712  &lt;.0001  0.1219  0.3123  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -139,7 +132,17 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong). Its group was also run in a translation test (44 tests, each against a stored R <code>metafor</code> 5.3-4 output file on simulated data; in the run for this documentation build 42 passed, 2 failed). Because at least one test failed, the label stays NOT VERIFIED; the test is reported here as text only.</p><p>The name appears in test record of the newly translated groups (R-reference tests run for this site build): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="status-ok"><p><strong>Measured, 2 cases set aside.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. 2 unmatched cases are set aside as R numerical noise (the record&#x27;s own R-against-R check, with one input moved by 1e-12, moves R by more than the tolerance); every other recorded case matched and no other unmatched case is recorded for any group of this name.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>plot.rma.uni.selmodel (returned xs, ys, ys.lb, ys.ub for 16 selection types; errors)</dd>
+<dt>R reference cases</dt><dd>302</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>300 of the 302 R cases matched, 2 did not; 21 of the 302 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 4.0e-07 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. sel/negexp/wald-scale, sel/negexp1/wald-scale: R noise: the gap at ys.ub[23] is 1.95e-8, while R&#x27;s own value moves by 1.21e-7 under a change of 1e-12 in one input (column maximum 2.30e-7). Set aside as R numerical noise (2): sel/negexp/wald-scale, sel/negexp1/wald-scale</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
+<p><strong>Cases set aside as R numerical noise (2).</strong> <code>sel/negexp/wald-scale</code> (group "plot.rma.uni.selmodel (returned xs, ys, ys.lb, ys.ub for 16 selection types; errors)"); <code>sel/negexp1/wald-scale</code> (group "plot.rma.uni.selmodel (returned xs, ys, ys.lb, ys.ub for 16 selection types; errors)"). In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_plot_selmodel_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere
@@ -151,6 +154,6 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ```{raw} html
 <details class="about-page"><summary>About this page</summary><p class="small">R help page <a href="topics/plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.uni.selmodel.html">wviechtb.github.io/metafor</a>).</p><div class="rd-where small"><p>R name(s): <code>plot.rma.uni.selmodel</code>.</p>
 <p>R help page: <a href="topics/plot.rma.uni.selmodel.html"><code>plot.rma.uni.selmodel</code></a> (translated for Python on this page).</p>
-<p>Reference index group: <a href="index.html#python-side-types-and-helpers">Python-side types and helpers</a> (a group of this site, not a section of R <code>metafor</code>'s <code>_pkgdown.yml</code>; R lists its help page <code>plot.rma.uni.selmodel</code> under Plots / Figures).</p>
+<p>pkgdown section: <a href="index.html#plots-figures">Plots / Figures</a> (R <code>metafor</code> <code>_pkgdown.yml</code>, pinned commit 0031b3e).</p>
 <p>R <code>metafor</code> is by Wolfgang Viechtbauer, GPL (>= 2). <code>metafor</code> for Python is translated from it and may differ in defaults and options; see Limitations.</p></div></details>
 ```

@@ -1,0 +1,128 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rcalc, blsplit",
+   "out": ""
+  },
+  {
+   "src": "def _cols(df):  # Python: rcalc/to_long/to_table/to_wide do not accept a DataFrame yet, so pass its columns\n    return {c: df[c].to_numpy() for c in df.columns} if hasattr(df, \"columns\") else df",
+   "out": ""
+  },
+  {
+   "src": "dat = load_dataset(\"dat.craft2003\")",
+   "out": ""
+  },
+  {
+   "src": "tmp = rcalc(\"ri ~ var1 + var2 | study\", ni=\"ni\", data=_cols(dat))",
+   "out": ""
+  },
+  {
+   "src": "V = tmp[\"V\"]",
+   "out": ""
+  },
+  {
+   "src": "dat = tmp[\"dat\"]",
+   "out": ""
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   study var1 var2 var1.var2    yi  ni\n1      1 acog perf acog.perf -0.55 142\n2      1 asom perf asom.perf -0.48 142\n3      1 conf perf conf.perf  0.66 142\n4      1 acog asom acog.asom  0.47 142\n5      1 acog conf acog.conf -0.38 142\n6      1 asom conf asom.conf -0.46 142\n7      3 acog perf acog.perf  0.53  37\n8      3 asom perf asom.perf -0.12  37\n9      3 conf perf conf.perf  0.03  37\n10     3 acog asom acog.asom  0.52  37\n11     3 acog conf acog.conf -0.48  37\n12     3 asom conf asom.conf -0.40  37\n13     6 acog perf acog.perf  0.44  16\n14     6 asom perf asom.perf  0.46  16\n15     6 conf perf conf.perf    NA  16\n16     6 acog asom acog.asom  0.67  16\n17     6 acog conf acog.conf    NA  16\n18     6 asom conf asom.conf    NA  16\n19    10 acog perf acog.perf -0.39  14\n20    10 asom perf asom.perf -0.17  14\n21    10 conf perf conf.perf  0.19  14\n22    10 acog asom acog.asom  0.21  14\n23    10 acog conf acog.conf -0.54  14\n24    10 asom conf asom.conf -0.43  14\n25    17 acog perf acog.perf  0.10  45\n26    17 asom perf asom.perf  0.31  45\n27    17 conf perf conf.perf -0.17  45\n28    17 acog asom acog.asom    NA  45\n29    17 acog conf acog.conf    NA  45\n30    17 asom conf asom.conf    NA  45\n31    22 acog perf acog.perf  0.23 100\n32    22 asom perf asom.perf  0.08 100\n33    22 conf perf conf.perf  0.51 100\n34    22 acog asom acog.asom  0.45 100\n35    22 acog conf acog.conf -0.29 100\n36    22 asom conf asom.conf -0.44 100\n37    26 acog perf acog.perf -0.52  51\n38    26 asom perf asom.perf -0.43  51\n39    26 conf perf conf.perf  0.16  51\n40    26 acog asom acog.asom  0.57  51\n41    26 acog conf acog.conf -0.18  51\n42    26 asom conf asom.conf -0.26  51\n43    28 acog perf acog.perf  0.14 128\n44    28 asom perf asom.perf  0.02 128\n45    28 conf perf conf.perf  0.13 128\n46    28 acog asom acog.asom  0.56 128\n47    28 acog conf acog.conf -0.53 128\n48    28 asom conf asom.conf -0.27 128\n49    36 acog perf acog.perf -0.01  70\n50    36 asom perf asom.perf -0.16  70\n51    36 conf perf conf.perf  0.42  70\n52    36 acog asom acog.asom  0.62  70\n53    36 acog conf acog.conf -0.46  70\n54    36 asom conf asom.conf -0.54  70\n55    38 acog perf acog.perf -0.27  30\n56    38 asom perf asom.perf -0.13  30\n57    38 conf perf conf.perf  0.15  30\n58    38 acog asom acog.asom  0.63  30\n59    38 acog conf acog.conf -0.68  30\n60    38 asom conf asom.conf -0.71  30\n"
+  },
+  {
+   "src": "print(blsplit(V, dat[\"study\"], np.round, [4])[\"1\"])",
+   "out": "[[ 0.0035  0.0013 -0.0006 -0.0014  0.0025  0.0009]\n [ 0.0013  0.0042 -0.001  -0.0019  0.0013  0.0025]\n [-0.0006 -0.001   0.0023  0.0006 -0.0015 -0.0011]\n [-0.0014 -0.0019  0.0006  0.0043 -0.0018 -0.0012]\n [ 0.0025  0.0013 -0.0015 -0.0018  0.0052  0.0019]\n [ 0.0009  0.0025 -0.0011 -0.0012  0.0019  0.0044]]\n"
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   study var1 var2 var1.var2    yi  ni\n1      1 acog perf acog.perf -0.55 142\n2      1 asom perf asom.perf -0.48 142\n3      1 conf perf conf.perf  0.66 142\n4      1 acog asom acog.asom  0.47 142\n5      1 acog conf acog.conf -0.38 142\n6      1 asom conf asom.conf -0.46 142\n7      3 acog perf acog.perf  0.53  37\n8      3 asom perf asom.perf -0.12  37\n9      3 conf perf conf.perf  0.03  37\n10     3 acog asom acog.asom  0.52  37\n11     3 acog conf acog.conf -0.48  37\n12     3 asom conf asom.conf -0.40  37\n13     6 acog perf acog.perf  0.44  16\n14     6 asom perf asom.perf  0.46  16\n15     6 conf perf conf.perf    NA  16\n16     6 acog asom acog.asom  0.67  16\n17     6 acog conf acog.conf    NA  16\n18     6 asom conf asom.conf    NA  16\n19    10 acog perf acog.perf -0.39  14\n20    10 asom perf asom.perf -0.17  14\n21    10 conf perf conf.perf  0.19  14\n22    10 acog asom acog.asom  0.21  14\n23    10 acog conf acog.conf -0.54  14\n24    10 asom conf asom.conf -0.43  14\n25    17 acog perf acog.perf  0.10  45\n26    17 asom perf asom.perf  0.31  45\n27    17 conf perf conf.perf -0.17  45\n28    17 acog asom acog.asom    NA  45\n29    17 acog conf acog.conf    NA  45\n30    17 asom conf asom.conf    NA  45\n31    22 acog perf acog.perf  0.23 100\n32    22 asom perf asom.perf  0.08 100\n33    22 conf perf conf.perf  0.51 100\n34    22 acog asom acog.asom  0.45 100\n35    22 acog conf acog.conf -0.29 100\n36    22 asom conf asom.conf -0.44 100\n37    26 acog perf acog.perf -0.52  51\n38    26 asom perf asom.perf -0.43  51\n39    26 conf perf conf.perf  0.16  51\n40    26 acog asom acog.asom  0.57  51\n41    26 acog conf acog.conf -0.18  51\n42    26 asom conf asom.conf -0.26  51\n43    28 acog perf acog.perf  0.14 128\n44    28 asom perf asom.perf  0.02 128\n45    28 conf perf conf.perf  0.13 128\n46    28 acog asom acog.asom  0.56 128\n47    28 acog conf acog.conf -0.53 128\n48    28 asom conf asom.conf -0.27 128\n49    36 acog perf acog.perf -0.01  70\n50    36 asom perf asom.perf -0.16  70\n51    36 conf perf conf.perf  0.42  70\n52    36 acog asom acog.asom  0.62  70\n53    36 acog conf acog.conf -0.46  70\n54    36 asom conf asom.conf -0.54  70\n55    38 acog perf acog.perf -0.27  30\n56    38 asom perf asom.perf -0.13  30\n57    38 conf perf conf.perf  0.15  30\n58    38 acog asom acog.asom  0.63  30\n59    38 acog conf acog.conf -0.68  30\n60    38 asom conf asom.conf -0.71  30\n"
+  },
+  {
+   "src": "print(blsplit(V, dat[\"study\"], np.round, [4])[\"6\"])",
+   "out": "[[0.0434 0.0256    nan 0.0095    nan    nan]\n [0.0256 0.0414    nan 0.0085    nan    nan]\n [   nan    nan    nan    nan    nan    nan]\n [0.0095 0.0085    nan 0.0202    nan    nan]\n [   nan    nan    nan    nan    nan    nan]\n [   nan    nan    nan    nan    nan    nan]]\n"
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   study var1 var2 var1.var2    yi  ni\n1      1 acog perf acog.perf -0.55 142\n2      1 asom perf asom.perf -0.48 142\n3      1 conf perf conf.perf  0.66 142\n4      1 acog asom acog.asom  0.47 142\n5      1 acog conf acog.conf -0.38 142\n6      1 asom conf asom.conf -0.46 142\n7      3 acog perf acog.perf  0.53  37\n8      3 asom perf asom.perf -0.12  37\n9      3 conf perf conf.perf  0.03  37\n10     3 acog asom acog.asom  0.52  37\n11     3 acog conf acog.conf -0.48  37\n12     3 asom conf asom.conf -0.40  37\n13     6 acog perf acog.perf  0.44  16\n14     6 asom perf asom.perf  0.46  16\n15     6 conf perf conf.perf    NA  16\n16     6 acog asom acog.asom  0.67  16\n17     6 acog conf acog.conf    NA  16\n18     6 asom conf asom.conf    NA  16\n19    10 acog perf acog.perf -0.39  14\n20    10 asom perf asom.perf -0.17  14\n21    10 conf perf conf.perf  0.19  14\n22    10 acog asom acog.asom  0.21  14\n23    10 acog conf acog.conf -0.54  14\n24    10 asom conf asom.conf -0.43  14\n25    17 acog perf acog.perf  0.10  45\n26    17 asom perf asom.perf  0.31  45\n27    17 conf perf conf.perf -0.17  45\n28    17 acog asom acog.asom    NA  45\n29    17 acog conf acog.conf    NA  45\n30    17 asom conf asom.conf    NA  45\n31    22 acog perf acog.perf  0.23 100\n32    22 asom perf asom.perf  0.08 100\n33    22 conf perf conf.perf  0.51 100\n34    22 acog asom acog.asom  0.45 100\n35    22 acog conf acog.conf -0.29 100\n36    22 asom conf asom.conf -0.44 100\n37    26 acog perf acog.perf -0.52  51\n38    26 asom perf asom.perf -0.43  51\n39    26 conf perf conf.perf  0.16  51\n40    26 acog asom acog.asom  0.57  51\n41    26 acog conf acog.conf -0.18  51\n42    26 asom conf asom.conf -0.26  51\n43    28 acog perf acog.perf  0.14 128\n44    28 asom perf asom.perf  0.02 128\n45    28 conf perf conf.perf  0.13 128\n46    28 acog asom acog.asom  0.56 128\n47    28 acog conf acog.conf -0.53 128\n48    28 asom conf asom.conf -0.27 128\n49    36 acog perf acog.perf -0.01  70\n50    36 asom perf asom.perf -0.16  70\n51    36 conf perf conf.perf  0.42  70\n52    36 acog asom acog.asom  0.62  70\n53    36 acog conf acog.conf -0.46  70\n54    36 asom conf asom.conf -0.54  70\n55    38 acog perf acog.perf -0.27  30\n56    38 asom perf asom.perf -0.13  30\n57    38 conf perf conf.perf  0.15  30\n58    38 acog asom acog.asom  0.63  30\n59    38 acog conf acog.conf -0.68  30\n60    38 asom conf asom.conf -0.71  30\n"
+  },
+  {
+   "src": "print(blsplit(V, dat[\"study\"], np.round, [4])[\"17\"])",
+   "out": "[[0.0223    nan    nan    nan    nan    nan]\n [   nan 0.0186    nan    nan    nan    nan]\n [   nan    nan 0.0214    nan    nan    nan]\n [   nan    nan    nan    nan    nan    nan]\n [   nan    nan    nan    nan    nan    nan]\n [   nan    nan    nan    nan    nan    nan]]\n"
+  },
+  {
+   "src": "dat = load_dataset(\"dat.craft2003\")",
+   "out": ""
+  },
+  {
+   "src": "print(dat)",
+   "out": "    study   ni sport    ri  var1  var2\n0       1  142     I -0.55  acog  perf\n1       1  142     I -0.48  asom  perf\n2       1  142     I  0.66  conf  perf\n3       1  142     I  0.47  acog  asom\n4       1  142     I -0.38  acog  conf\n5       1  142     I -0.46  asom  conf\n6       3   37     I  0.53  acog  perf\n7       3   37     I -0.12  asom  perf\n8       3   37     I  0.03  conf  perf\n9       3   37     I  0.52  acog  asom\n10      3   37     I -0.48  acog  conf\n11      3   37     I -0.40  asom  conf\n12      6   16     T  0.44  acog  perf\n13      6   16     T  0.46  asom  perf\n14      6   16     T   NaN  conf  perf\n15      6   16     T  0.67  acog  asom\n16      6   16     T   NaN  acog  conf\n17      6   16     T   NaN  asom  conf\n18     10   14     I -0.39  acog  perf\n19     10   14     I -0.17  asom  perf\n20     10   14     I  0.19  conf  perf\n21     10   14     I  0.21  acog  asom\n22     10   14     I -0.54  acog  conf\n23     10   14     I -0.43  asom  conf\n24     17   45     I  0.10  acog  perf\n25     17   45     I  0.31  asom  perf\n26     17   45     I -0.17  conf  perf\n27     17   45     I   NaN  acog  asom\n28     17   45     I   NaN  acog  conf\n29     17   45     I   NaN  asom  conf\n30     22  100     I  0.23  acog  perf\n31     22  100     I  0.08  asom  perf\n32     22  100     I  0.51  conf  perf\n33     22  100     I  0.45  acog  asom\n34     22  100     I -0.29  acog  conf\n35     22  100     I -0.44  asom  conf\n36     26   51     T -0.52  acog  perf\n37     26   51     T -0.43  asom  perf\n38     26   51     T  0.16  conf  perf\n39     26   51     T  0.57  acog  asom\n40     26   51     T -0.18  acog  conf\n41     26   51     T -0.26  asom  conf\n42     28  128     T  0.14  acog  perf\n43     28  128     T  0.02  asom  perf\n44     28  128     T  0.13  conf  perf\n45     28  128     T  0.56  acog  asom\n46     28  128     T -0.53  acog  conf\n47     28  128     T -0.27  asom  conf\n48     36   70     T -0.01  acog  perf\n49     36   70     T -0.16  asom  perf\n50     36   70     T  0.42  conf  perf\n51     36   70     T  0.62  acog  asom\n52     36   70     T -0.46  acog  conf\n53     36   70     T -0.54  asom  conf\n54     38   30     I -0.27  acog  perf\n55     38   30     I -0.13  asom  perf\n56     38   30     I  0.15  conf  perf\n57     38   30     I  0.63  acog  asom\n58     38   30     I -0.68  acog  conf\n59     38   30     I -0.71  asom  conf\n"
+  },
+  {
+   "src": "low = [(i, j) for j in range(4) for i in range(j + 1, 4)]",
+   "out": ""
+  },
+  {
+   "src": "def cormat(vals):\n    R = np.eye(4)\n    for (i, j), v in zip(low, vals):\n        R[i, j] = v; R[j, i] = v\n    return R",
+   "out": ""
+  },
+  {
+   "src": "R1 = cormat(np.asarray(dat[\"ri\"], dtype=float)[np.asarray(dat[\"study\"]) == 1])",
+   "out": ""
+  },
+  {
+   "src": "print(R1)",
+   "out": "[[ 1.   -0.55 -0.48  0.66]\n [-0.55  1.    0.47 -0.38]\n [-0.48  0.47  1.   -0.46]\n [ 0.66 -0.38 -0.46  1.  ]]\n"
+  },
+  {
+   "src": "R3 = cormat(np.asarray(dat[\"ri\"], dtype=float)[np.asarray(dat[\"study\"]) == 3])",
+   "out": ""
+  },
+  {
+   "src": "print(R3)",
+   "out": "[[ 1.    0.53 -0.12  0.03]\n [ 0.53  1.    0.52 -0.48]\n [-0.12  0.52  1.   -0.4 ]\n [ 0.03 -0.48 -0.4   1.  ]]\n"
+  },
+  {
+   "src": "print(rcalc(R1, ni=142))",
+   "out": "{'dat': RFrame(names=['var1', 'var2', 'var1.var2', 'yi', 'ni'], nrow=6), 'V': RArray([[ 0.0034504 ,  0.00132651, -0.00055458, -0.00139678,  0.0025019 ,\n          0.00093224],\n        [ 0.00132651,  0.0042006 , -0.00095214, -0.00194336,  0.00126486,\n          0.00251608],\n        [-0.00055458, -0.00095214,  0.0022592 ,  0.00057911, -0.0015338 ,\n         -0.00106925],\n        [-0.00139678, -0.00194336,  0.00057911,  0.00430494, -0.00180269,\n         -0.00120506],\n        [ 0.0025019 ,  0.00126486, -0.0015338 , -0.00180269,  0.00519185,\n          0.0018844 ],\n        [ 0.00093224,  0.00251608, -0.00106925, -0.00120506,  0.0018844 ,\n          0.00440833]])}\n"
+  },
+  {
+   "src": "tmp = rcalc({\"1\": R1, \"3\": R3}, ni=[142, 37])",
+   "out": ""
+  },
+  {
+   "src": "V = tmp[\"V\"]",
+   "out": ""
+  },
+  {
+   "src": "dat = tmp[\"dat\"]",
+   "out": ""
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   id var1 var2 var1.var2    yi  ni\n1   1   x1   x2     x1.x2 -0.55 142\n2   1   x1   x3     x1.x3 -0.48 142\n3   1   x1   x4     x1.x4  0.66 142\n4   1   x2   x3     x2.x3  0.47 142\n5   1   x2   x4     x2.x4 -0.38 142\n6   1   x3   x4     x3.x4 -0.46 142\n7   3   x1   x2     x1.x2  0.53  37\n8   3   x1   x3     x1.x3 -0.12  37\n9   3   x1   x4     x1.x4  0.03  37\n10  3   x2   x3     x2.x3  0.52  37\n11  3   x2   x4     x2.x4 -0.48  37\n12  3   x3   x4     x3.x4 -0.40  37\n"
+  },
+  {
+   "src": "print(blsplit(V, dat[\"id\"], np.round, [4])[\"1\"])",
+   "out": "[[ 0.0035  0.0013 -0.0006 -0.0014  0.0025  0.0009]\n [ 0.0013  0.0042 -0.001  -0.0019  0.0013  0.0025]\n [-0.0006 -0.001   0.0023  0.0006 -0.0015 -0.0011]\n [-0.0014 -0.0019  0.0006  0.0043 -0.0018 -0.0012]\n [ 0.0025  0.0013 -0.0015 -0.0018  0.0052  0.0019]\n [ 0.0009  0.0025 -0.0011 -0.0012  0.0019  0.0044]]\n"
+  },
+  {
+   "src": "print(dat.format())",
+   "out": "   id var1 var2 var1.var2    yi  ni\n1   1   x1   x2     x1.x2 -0.55 142\n2   1   x1   x3     x1.x3 -0.48 142\n3   1   x1   x4     x1.x4  0.66 142\n4   1   x2   x3     x2.x3  0.47 142\n5   1   x2   x4     x2.x4 -0.38 142\n6   1   x3   x4     x3.x4 -0.46 142\n7   3   x1   x2     x1.x2  0.53  37\n8   3   x1   x3     x1.x3 -0.12  37\n9   3   x1   x4     x1.x4  0.03  37\n10  3   x2   x3     x2.x3  0.52  37\n11  3   x2   x4     x2.x4 -0.48  37\n12  3   x3   x4     x3.x4 -0.40  37\n"
+  },
+  {
+   "src": "print(blsplit(V, dat[\"id\"], np.round, [4])[\"3\"])",
+   "out": "[[ 0.0144  0.0106 -0.0097 -0.0032  0.0021  0.0034]\n [ 0.0106  0.027  -0.0109  0.0109 -0.002   0.0001]\n [-0.0097 -0.0109  0.0277 -0.0013  0.0114 -0.0027]\n [-0.0032  0.0109 -0.0013  0.0148 -0.0044 -0.0066]\n [ 0.0021 -0.002   0.0114 -0.0044  0.0165  0.0079]\n [ 0.0034  0.0001 -0.0027 -0.0066  0.0079  0.0196]]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.1,
+ "python": "3.13.2"
+}

@@ -73,7 +73,7 @@ mf.forest(fitA["REML"], xlab="Effect size")
 plt.savefig("forest-Python.png", dpi=110)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

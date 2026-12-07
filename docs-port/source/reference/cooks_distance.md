@@ -5,7 +5,7 @@
 # `cooks_distance`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cooks_distance(</span><span class="sig-l">    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1241-L1286">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cooks_distance(</span><span class="sig-l">    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,</span><span class="sig-l">    parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1274-L1320">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -42,8 +42,9 @@ progbar : bool, default False
 
 Returns
 -------
-numpy.ndarray
-    One Cook&#x27;s distance per study (or per cluster level).
+NamedVec
+    One Cook&#x27;s distance per study (or per cluster level), named by the study labels (or cluster levels) as
+    in R. With duplicated labels the plain array is returned.
 
 See Also
 --------
@@ -80,10 +81,14 @@ influence(
 render_infl(x, digits=None, infonly=False)
 # S3 method for class 'rma.uni'
 cooks_distance(
-    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False
+    x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
 )
 # S3 method for class 'rma.uni'
-dfbetas(x, cluster=None, reestimate=True, na_action=None)
+dfbetas(
+    x, cluster=None, reestimate=True, na_action=None, progbar=False,
+    parallel="no", ncpus=1, cl=None
+)
 # S3 method for class 'rma.uni'
 hatvalues(x, type="diagonal", na_action=None)
 ```
@@ -91,7 +96,7 @@ hatvalues(x, type="diagonal", na_action=None)
 ## Arguments
 
 ```{raw} html
-<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>a fitted model from rma_uni (RmaUni).<br><span class="small">Python: R calls this argument model; here it is the first positional argument x.</span></td></tr><tr data-args="" data-r="x"><td><em>not an argument of cooks_distance</em></td><td><code>x</code></td><td><code>n/a</code></td><td>the result of influence() (for render_infl).<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>x</code>, default <code>required</code>), <a href="render_infl.html"><code>render_infl</code></a> (<code>x</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="digits"><td><em>not an argument of cooks_distance</em></td><td><code>digits</code></td><td><code>n/a</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>digits</code>, default <code>None</code>), <a href="render_infl.html"><code>render_infl</code></a> (<code>digits</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> logical to specify whether a progress bar should be shown.<br><span class="small">Python: No progress bar is shown in Python yet, and the exported functions do not accept this argument.</span></td></tr><tr data-args="" data-r="infonly"><td><em>not an argument of cooks_distance</em></td><td><code>infonly</code></td><td><code>n/a</code></td><td>logical to specify whether only the influential cases should be printed.<br><span class="small">Python: taken by <a href="render_infl.html"><code>render_infl</code></a> (<code>infonly</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="type"><td><em>not an argument of cooks_distance</em></td><td><code>type</code></td><td><code>n/a</code></td><td>character string to specify whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned (for hatvalues).<br><span class="small">Python: taken by <a href="hatvalues.html"><code>hatvalues</code></a> (<code>type</code>, default <code>&quot;diagonal&quot;</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: Extra arguments are not accepted in Python.</span></td></tr><tr data-args="cluster" data-r=""><td><code>cluster</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="reestimate" data-r=""><td><code>reestimate</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="btt" data-r=""><td><code>btt</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Which model coefficients are used when computing Cook&#x27;s distance and the covariance ratio (influence and cooks_distance). If not given, all coefficients are used.</td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr><tr data-args="" data-r=""><td><code>measure</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> &quot;all&quot; returns the full result; &quot;rstudent&quot;, &quot;cooks.distance&quot; or &quot;dfbetas&quot; return only that diagnostic (this is how rstudent, cooks_distance and dfbetas call influence).<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>measure</code>, default <code>&quot;all&quot;</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>time</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>time</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>code1</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>code1</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>code2</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>code2</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table>
+<table class="ref args"><thead><tr><th>Argument</th><th>R name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr data-args="x" data-r="model"><td><code>x</code></td><td><code>model</code></td><td><code>required</code></td><td>a fitted model from rma_uni (RmaUni).<br><span class="small">Python: R calls this argument model; here it is the first positional argument x.</span></td></tr><tr data-args="" data-r="x"><td><em>not an argument of cooks_distance</em></td><td><code>x</code></td><td><code>n/a</code></td><td>the result of influence() (for render_infl).<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>x</code>, default <code>required</code>), <a href="render_infl.html"><code>render_infl</code></a> (<code>x</code>, default <code>required</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="digits"><td><em>not an argument of cooks_distance</em></td><td><code>digits</code></td><td><code>n/a</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>digits</code>, default <code>None</code>), <a href="render_infl.html"><code>render_infl</code></a> (<code>digits</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="progbar" data-r="progbar"><td><code>progbar</code></td><td><code>progbar</code></td><td><code>False</code></td><td><strong>Not available yet.</strong> logical to specify whether a progress bar should be shown.<br><span class="small">Python: No progress bar is shown in Python yet, and the exported functions do not accept this argument.</span></td></tr><tr data-args="" data-r="infonly"><td><em>not an argument of cooks_distance</em></td><td><code>infonly</code></td><td><code>n/a</code></td><td>logical to specify whether only the influential cases should be printed.<br><span class="small">Python: taken by <a href="render_infl.html"><code>render_infl</code></a> (<code>infonly</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="type"><td><em>not an argument of cooks_distance</em></td><td><code>type</code></td><td><code>n/a</code></td><td>character string to specify whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned (for hatvalues).<br><span class="small">Python: taken by <a href="hatvalues.html"><code>hatvalues</code></a> (<code>type</code>, default <code>&quot;diagonal&quot;</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r="..."><td><em>not available</em></td><td><code>...</code></td><td><code>n/a</code></td><td><strong>Not available yet.</strong> other arguments.<br><span class="small">Python: Extra arguments are not accepted in Python.</span></td></tr><tr data-args="cluster" data-r=""><td><code>cluster</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="reestimate" data-r=""><td><code>reestimate</code></td><td><em>not in R</em></td><td><code>True</code></td><td><strong>Python only.</strong> Accepted by cooks_distance and dfbetas only (not by influence); used for rma_mv fits (see influence.rma.mv) and ignored for rma_uni fits.</td></tr><tr data-args="btt" data-r=""><td><code>btt</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> Which model coefficients are used when computing Cook&#x27;s distance and the covariance ratio (influence and cooks_distance). If not given, all coefficients are used.</td></tr><tr data-args="na_action" data-r=""><td><code>na_action</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr><tr data-args="parallel" data-r=""><td><code>parallel</code></td><td><em>not in R</em></td><td><code>&quot;no&quot;</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="ncpus" data-r=""><td><code>ncpus</code></td><td><em>not in R</em></td><td><code>1</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="cl" data-r=""><td><code>cl</code></td><td><em>not in R</em></td><td><code>None</code></td><td><strong>Python only.</strong> </td></tr><tr data-args="" data-r=""><td><code>measure</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> &quot;all&quot; returns the full result; &quot;rstudent&quot;, &quot;cooks.distance&quot; or &quot;dfbetas&quot; return only that diagnostic (this is how rstudent, cooks_distance and dfbetas call influence).<br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>measure</code>, default <code>&quot;all&quot;</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>time</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>time</code>, default <code>False</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>code1</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>code1</code>, default <code>None</code>), which this help page also documents.</span></td></tr><tr data-args="" data-r=""><td><code>code2</code><br><em>not an argument of cooks_distance</em></td><td><em>not in R</em></td><td><code>n/a</code></td><td><strong>Python only.</strong> <br><span class="small">Python: taken by <a href="influence.html"><code>influence</code></a> (<code>code2</code>, default <code>None</code>), which this help page also documents.</span></td></tr></tbody></table>
 ```
 
 ## Details
@@ -161,13 +166,7 @@ plot_infl(influence(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-$inf
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (57 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(inf)</code></p><pre class="out">$inf
 
    rstudent  dffits cook.d  cov.r tau2.del  QE.del    hat  weight inf 
 1    0.2978  0.1785 0.0348 1.8003   0.1317 28.3142 0.1725  3.3664     
@@ -199,14 +198,10 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(cooks_distance(res))</code></p><pre class="out">[3.47638699e-02 6.19563707e-02 1.25031923e-02 7.31791407e+00
  3.23697384e-03 7.20524896e-01 4.17263935e-01 1.89852980e-01
  2.37229291e-02 1.46959602e-01 5.23279506e-03 4.69153992e-02
- 4.99370066e-01]
-
-   intrcpt   ablat    year 
+ 4.99370066e-01]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(dfbetas(res))</code></p><pre class="out">   intrcpt   ablat    year 
 1   0.1492 -0.0622 -0.1491 
 2  -0.0949 -0.1001  0.0963 
 3  -0.0280 -0.0403  0.0283 
@@ -219,11 +214,9 @@ $dfbs
 10 -0.1188 -0.0973  0.1194 
 11  0.0631 -0.0343 -0.0631 
 12 -0.0413  0.0465  0.0419 
-13 -0.8276  0.6269  0.8279 
-
-[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
+13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
  0.07657599 0.36274386 0.10304034 0.13102564 0.22140605 0.02353859
- 0.1612458 ]
+ 0.1612458 ]</pre></details>
 ```
 
 ```{raw} html
@@ -233,16 +226,32 @@ $dfbs
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: matched: 409 of 446 recorded R cases; the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;cooks.distance (influence and case-diagnostics comparison)&quot;, matched: 18 of 29 recorded R cases and the record lists gaps (see the gap line); for the group &quot;cooks.distance on all six model classes and edge inputs&quot;, matched: 132 of 132 recorded R cases; for the group &quot;cooks_distance (the progbar, parallel, ncpus and cl arguments; R: cooks.distance)&quot;, matched: 3 of 3 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>influence family: hatvalues, weights, rstandard, rstudent, influence, cooks.distance, dfbetas, leave1out, cumul</dd>
-<dt>R reference cases</dt><dd>446</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>409 of the 446 R cases matched, 37 did not; 61 of the 446 are R errors, which Python also raised with the same text in 57; largest relative gap among passing value cases 7.3e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_mv with reestimate=TRUE (20 cases): each refit is optimised by <code>metafor</code> for Python&#x27;s own optimiser, gaps up to 1.2e-5 absolute and 3.1e-3 relative. rma_uni with the uncentred year moderator (7 cases): differences up to 6.4e-9 absolute, consistent with a badly conditioned X&#x27;WX. rma_mv kon_mods with reestimate=FALSE (6 cases): up to 5.7e-11 absolute. na.fail error text with hatvalues and weights type=matrix (4 cases): R wraps the message, Python does not.</dd>
+<dt>Group</dt><dd>cooks.distance (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>29</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>18 of the 29 R cases matched, 11 did not; 2 of the 29 are R errors, which Python also raised with the same text in 2 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>11 case(s) did not match. REML_mods/na.omit/cooks: rma_uni with the uncentred moderators ablat + year (badly conditioned X&#x27;WX): gaps of 1.4e-10 to 6.8e-8 relative, up to 6.4e-9 absolute, just above the tolerance; kon/na.omit/cooks, kon/na.omit/cooks-cluster, kon_mods/na.omit/cooks, kon_mods/na.omit/cooks-cluster, kon_mods/na.omit/cooks-btt2, berkey/na.omit/cooks, berkey/na.omit/cooks-cluster, berkey/na.omit/cooks-btt2: rma_mv with reestimate=TRUE: each leave-one-out refit is optimised again (R by nlminb, <code>metafor</code> for Python by its own optimiser); gaps of 1.8e-10 to 1.1e-4 relative, up to 1.2e-5 absolute; kon_mods/na.omit/cooks-noreest, kon_mods/na.omit/cooks-cluster-noreest: rma_mv with the uncentred year moderator and reestimate=FALSE: gaps of 1.2e-10 to 2.5e-8 relative, up to 4.7e-11 absolute</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">No per-case tolerance override (the 27 November suites had overrides up to 1e-4). </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#influence">this group on the Verification page</a>.</p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>cooks.distance on all six model classes and edge inputs</dd>
+<dt>R reference cases</dt><dd>132</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>132 of the 132 compared R cases matched, 0 did not; 4 further cases were skipped and are not counted; 51 of the compared cases are R errors, which Python also raised with the same text in 51 (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); each case is counted for the R function its call exercises, and the names ending in _mv are exercised through the generic. Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. The whole comparison compared 2340 cases, 2308 matched and 32 did not. Of the 32: 10 are numbers of weakly identified rma_ls scale models and 17 are printed text, all 27 classed as R numerical noise because R&#x27;s own value or text moves under a change of 1e-12 in one input; the other 5 are classed as differences of the package (one rma_ls fit on a flat likelihood, and printed digits). 382 further cases were skipped and are not counted (models whose R fit stops, and print calls that stop in R). A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked (names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. The set-up fits of the models (124 cases, 3 not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here. Post-fix rerun, 6 December 2026: the first comparison gave 1734 of 2340 (1739 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 2308 of 2340, and no case changed from matched to unmatched. 413 of the matches are cases where R stops with an error and <code>metafor</code> for Python stops with the same message (259 in the first comparison); 562 matches have R names or labels that the Python result lacks. </p>
+<dl class="ev">
+<dt>Group</dt><dd>cooks_distance (the progbar, parallel, ncpus and cl arguments; R: cooks.distance)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; the result equals Python&#x27;s own default call in 3 of 3 (run once on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job), on the package after the change that added these arguments; R&#x27;s behaviour was read from R beforehand, so the comparison is not blind to it)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">20 cases in all, one R call each, all compared numerically at the closed-form tolerance; the result of Python&#x27;s call with the extra arguments equals Python&#x27;s call without them bit for bit in 20 of 20, and R&#x27;s own two results are identical in 20 of 20. In plain words: the arguments are accepted, the models are fitted one after another, and the result equals the default call. No parallel processing and no progress bar is claimed (progbar = TRUE and real parallel work are not measured). The cases use progbar = FALSE and serial settings of parallel on closed-form fits (rma.uni, rma.mh, rma.peto and rma.mv with a fixed or no variance component); an rma.mv fit with estimated variance components is not covered. The warning and error texts for these arguments are checked in the package&#x27;s own tests, not in these 20 cases. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#infl_cooks_distance">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

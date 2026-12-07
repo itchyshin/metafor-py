@@ -127,7 +127,7 @@ plot(permr3, lwd = c(2, 2, 0, 4), legend = TRUE)
 dev.off()</code></pre></div></div>
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started). The scripts that produced the saved results (`plots-permutation-distribution.R`, `plots-permutation-distribution.py`) run these snippets and
+These snippets run on their own from the project folder (see Getting started). The scripts that produced the saved results (`plots-permutation-distribution.R`, `plots-permutation-distribution.py`) run these snippets and
 additionally write the numbers to a results file. In Python the arguments are `mf.permutest(res, exact=True)` and `mf.plot_permutest(perm)` (R's `plot` method is a function of its own there).
 
 ## Figures

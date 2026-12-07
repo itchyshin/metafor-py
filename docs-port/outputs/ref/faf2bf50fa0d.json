@@ -1,0 +1,56 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, transf_ilogit, predict, rma_glmm",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import rma",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "print(rma(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, method=\"ML\"))",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: ML)\n\ntau^2 (estimated amount of total heterogeneity): 0.3025 (SE = 0.1549)\ntau (square root of estimated tau^2 value):      0.5500\nI^2 (total heterogeneity / total variability):   91.23%\nH^2 (total variability / sampling variability):  11.40\n\nTest for Heterogeneity:\nQ(df = 12) = 163.1649, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7420  0.1780  -4.1694  <.0001  -1.0907  -0.3932  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"UM.FS\"))",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: ML)\nModel Type: Unconditional Model with Fixed Study Effects\n\ntau^2 (estimated amount of total heterogeneity): 0.2949\ntau (square root of estimated tau^2 value):      0.5430\nI^2 (total heterogeneity / total variability):   91.02%\nH^2 (total variability / sampling variability):  11.14\n\nTests for Heterogeneity:\nWld(df = 12) = 163.1649, p-val < .0001\nLRT(df = 12) = 176.9544, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"UM.RS\"))",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: ML)\nModel Type: Unconditional Model with Random Study Effects\n\ntau^2 (estimated amount of total heterogeneity): 0.3198\ntau (square root of estimated tau^2 value):      0.5655\nI^2 (total heterogeneity / total variability):   91.67%\nH^2 (total variability / sampling variability):  12.00\n\nsigma^2 (estimated amount of study level variability): 1.8616\nsigma (square root of estimated sigma^2 value):        1.3644\n\nTests for Heterogeneity:\nWld(df = 12) = 161.1955, p-val < .0001\nLRT(df = 12) = 174.1317, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7616  0.1815  -4.1969  <.0001  -1.1172  -0.4059  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"CM.AL\"))",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: ML)\nModel Type: Conditional Model with Approximate Likelihood\n\ntau^2 (estimated amount of total heterogeneity): 0.2887\ntau (square root of estimated tau^2 value):      0.5373\nI^2 (total heterogeneity / total variability):   90.85%\nH^2 (total variability / sampling variability):  10.93\n\nTests for Heterogeneity:\nWld(df = 12) = 147.9061, p-val < .0001\nLRT(df = 12) = 161.8210, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7221  0.1744  -4.1405  <.0001  -1.0639  -0.3803  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "print(rma_glmm(measure=\"OR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg, model=\"CM.EL\"))",
+   "out": "\nRandom-Effects Model (k = 13; tau^2 estimator: ML)\nModel Type: Conditional Model with Exact Likelihood\n\ntau^2 (estimated amount of total heterogeneity): 0.3116 (SE = 0.1612)\ntau (square root of estimated tau^2 value):      0.5582\nI^2 (total heterogeneity / total variability):   91.46%\nH^2 (total variability / sampling variability):  11.72\n\nTests for Heterogeneity:\nWld(df = 12) = 163.0895, p-val < .0001\nLRT(df = 12) = 176.8738, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "dat = load_dataset(\"dat.debruin2009\")",
+   "out": ""
+  },
+  {
+   "src": "res = rma_glmm(measure=\"PLO\", xi=\"xi\", ni=\"ni\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(predict(res, transf=transf_ilogit))",
+   "out": "\n   pred  ci.lb  ci.ub  pi.lb  pi.ub \n 0.4721 0.3822 0.5638 0.2021 0.7594 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.5,
+ "python": "3.13.2"
+}

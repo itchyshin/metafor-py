@@ -47,7 +47,7 @@ r_ya = np.corrcoef(dat["year"], dat["ablat"])[0, 1]
 fit_lat = mf.rma("yi", "vi", mods="~ ablat", data=dat, method="REML")   # latitude on its own
 ```
 
-The data come from the metadat collection (`dat.bangertdrowns2004` and `dat.bcg`); no rows are shown here. These snippets run on their own from a clone of the repository (see Getting started).
+The data come from the metadat collection (`dat.bangertdrowns2004` and `dat.bcg`); no rows are shown here. These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

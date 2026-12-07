@@ -5,7 +5,7 @@
 # `confint`
 
 ```{raw} html
-<p class="rd-title sig-summary">Confidence Intervals for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.confint(</span><span class="sig-l">    x, level=None, fixed=False, random=True, type=None, transf=None,</span><span class="sig-l">    targs=None, control=None, alpha=None, parm=None, digits=None,</span><span class="sig-l">    verbose=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1390-L1437">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Confidence Intervals for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.confint(</span><span class="sig-l">    x, level=None, fixed=False, random=True, type=None, transf=None,</span><span class="sig-l">    targs=None, control=None, alpha=None, parm=None, digits=None,</span><span class="sig-l">    verbose=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1428-L1473">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -183,44 +183,22 @@ print(sav)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-       estimate   ci.lb   ci.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(confint(res))</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.3132  0.1197  1.1115 
 tau      0.5597  0.3460  1.0543 
 I^2(%)  92.2214 81.9177 97.6781 
-H^2     12.8558  5.5303 43.0680 
-
-
-       estimate   ci.lb   ci.ub 
+H^2     12.8558  5.5303 43.0680 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(confint(res))</code></p><pre class="out">       estimate   ci.lb   ci.ub 
 tau^2    0.0764  0.0167  0.7849 
 tau      0.2763  0.1292  0.8859 
 I^2(%)  68.3931 32.1080 95.6976 
-H^2      3.1639  1.4729 23.2428 
-
-
-          estimate  ci.lb  ci.ub 
+H^2      3.1639  1.4729 23.2428 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">          estimate  ci.lb  ci.ub 
 sigma^2.1   0.0651 0.0222 0.2072 
-sigma.1     0.2551 0.1491 0.4552 
-
-
-          estimate  ci.lb  ci.ub 
+sigma.1     0.2551 0.1491 0.4552 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">          estimate  ci.lb  ci.ub 
 sigma^2.2   0.0327 0.0163 0.0628 
-sigma.2     0.1809 0.1276 0.2507 
-
-
-      estimate  ci.lb  ci.ub 
+sigma.2     0.1809 0.1276 0.2507 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">      estimate  ci.lb  ci.ub 
 tau^2   0.0978 0.0528 0.2398 
-tau     0.3127 0.2298 0.4897 
-
-
-    estimate  ci.lb  ci.ub 
-rho   0.6653 0.3282 0.8855
+tau     0.3127 0.2298 0.4897 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">    estimate  ci.lb  ci.ub 
+rho   0.6653 0.3282 0.8855 </pre></details>
 ```
 
 ```{raw} html
@@ -230,45 +208,104 @@ rho   0.6653 0.3282 0.8855
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)&quot;, matched: 1103 of 1144 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint for variance components (rma_uni, rma_mv, rma_ls, selmodel)&quot;, matched: 87 of 90 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)&quot;, matched: 10 of 15 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)&quot;, matched: 10 of 11 recorded R cases and the record lists gaps (see the gap line).</p></div>
-<dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)</dd>
-<dt>R reference cases</dt><dd>1144</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1103 of the 1144 R cases matched, 41 did not; 32 of the 1144 are R errors, which Python also raised with the same text in 32; largest relative gap among passing value cases 3.3e-08 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>sigma() is missing for rma_uni and rma_ls (32 cases). Location-scale fits: se.alpha differs by 8e-7 relative (ML) and 2.5e-5 (REML) (4 cases). vcov(type obs or resid) under na.exclude returns fewer rows than R (2 cases). The na.action argument is accepted although R disregards it (3 cases, a implementation extension).</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Names are compared only where the Python result carries names; 363 of the 1144 cases are not checked for names. </p>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;confint for variance components (rma_uni, rma_mv, rma_ls, selmodel)&quot;, matched: 89 of 90 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint() on rma_ls fits (fits comparison)&quot;, matched: 2 of 3 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint() on selmodel fits (fits comparison)&quot;, matched: 3 of 4 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint (tau^2 / tau / I^2 / H^2 with the uniroot and GENQ types, fixed = TRUE, transf, level; rma.mv sigma2 / tau2 / rho / gamma2 / phi levels; rma.ls alpha; rma.mh and rma.peto; rma.glmm error)&quot;, matched: 293 of 306 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint (every model class and edge inputs; value, printed-text and plot-data cases)&quot;, matched: 255 of 263 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint (one non-default value for each of the 71 formal arguments of R&#x27;s confint.rma.uni, confint.rma.mv, confint.rma.mh, confint.rma.peto, confint.rma.glmm, confint.rma.ls, confint.rma.uni.selmodel; each argument tried once on small data)&quot;, matched: 56 of 71 recorded R cases and the record lists gaps (see the gap line); for the group &quot;confint() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 129 of 129 recorded R cases; for the group &quot;confint() on rma_mv fits (methods comparison)&quot;, matched: 24 of 24 recorded R cases; for the group &quot;confint() on rma_glmm fits (methods comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;confint() on rma_uni fits (fits comparison)&quot;, matched: 58 of 58 recorded R cases; for the group &quot;confint() on rma_mv fits (fits comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;confint() on rma_glmm fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>confint for variance components (rma_uni, rma_mv, rma_ls, selmodel)</dd>
 <dt>R reference cases</dt><dd>90</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>87 of the 90 R cases matched, 3 did not; 5 of the 90 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 3.1e-11 (closed-form cases) (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>rma_mv UN model, profile-likelihood bounds: 8.0e-6 and 4.2e-5 relative (2 cases). One value case labelled as an error case in the harness (2.0e-9 relative, 1 case).</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>89 of the 90 R cases matched, 1 did not; 5 of the 90 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 3.3e-11 (closed-form cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>One value case labelled as an error case in the harness (2.0e-9 relative, 1 case).</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">confint for rma_glmm, rma_mh and rma_peto, and with transf or targs, is not covered. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>confint() on rma_ls fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 3 R cases matched, 1 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. lsconfint/bcg-alpha1: confint(alpha=1): one bound differs by 3.0e-6 relative (1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.0e-06). The record&#x27;s own check of R against R (every non-integer input moved by one unit in the last place) fails the same tolerance for 1 of these 1 case(s): lsconfint/bcg-alpha1</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_ls fits&quot; (10 of 15 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)</dd>
-<dt>R reference cases</dt><dd>15</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 15 R cases matched, 5 did not; 0 of the 15 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match: 5 with numeric difference beyond the tolerance; largest relative gap listed among them 1.4e-04; first ids lsanova/bcg-att, lsconfint/bcg-alpha1, lsvcov/bcg</dd>
+<dt>Group</dt><dd>confint() on selmodel fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 4 R cases matched, 1 did not; 0 of the 4 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. selconfint/bcg-delta1: confint(delta=1) of a beta selection model: the upper bound is 3.7138 where R gives 3.7695 (1.5e-2 relative; a profile-likelihood root on a flat likelihood) (1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.5e-02). The record&#x27;s own check of R against R (every non-integer input moved by one unit in the last place) fails the same tolerance for 1 of these 1 case(s): selconfint/bcg-delta1</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 6 per-function groups that replace the group &quot;result methods of selmodel fits&quot; (10 of 11 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)</dd>
-<dt>R reference cases</dt><dd>11</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 11 R cases matched, 1 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.7e-09 (kind B) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match: 1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.5e-02; first ids selconfint/bcg-delta1</dd>
+<dt>Group</dt><dd>confint (tau^2 / tau / I^2 / H^2 with the uniroot and GENQ types, fixed = TRUE, transf, level; rma.mv sigma2 / tau2 / rho / gamma2 / phi levels; rma.ls alpha; rma.mh and rma.peto; rma.glmm error)</dd>
+<dt>R reference cases</dt><dd>306</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>293 of the 306 R cases matched, 13 did not; 76 of the 306 are R errors, which Python also raised with the same text in 76; of the 13 that did not match, 10 were classed as R numerical noise and 3 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>13 case(s) did not match. 5 case(s) (l_1/confint, l_1/confint/level90, l_t/confint, l_t/confint/level90, l_1/confint/transf_error_or_ok): rma_ls at a degenerate scale fit (Hessian of alpha 5e4 to 3e9, or alpha moving by 2.5e-7): R&#x27;s own value changes or turns NA under a change of 1e-12 in one input, so it is classed as R numerical noise; 2 case(s) (l_3/confint, l_3/confint/level90): rma_ls at a degenerate scale fit (alpha about -24.9, tau2 = 0): R gives numbers (QS, a printed bound of -273.9452 against -273.9451) where Python gives NA; R&#x27;s own values do not move in these three cases when one input changes by 1e-12; 2 case(s) (l_ties/confint, l_ties/confint/level90): printed confint of an rma_ls fit: R&#x27;s own text changes under a change of 1e-12 in one input, so it is classed as R numerical noise; 2 case(s) (m_dvi/confint/rho_1, m_dvi/confint): rma_mv with compound symmetry and a diagonal V near the boundary (rho about -0.867): R moves by more than the gap under a change of 1e-12 in one input, so it is classed as R numerical noise; 1 case(s) (m_g/confint/tau2_1): confint of an rma_mv fit with two inner|outer terms, tau2 = 1: R&#x27;s table has one more row; 1 case(s) (m_g/confint/gamma2_1): confint of an rma_mv fit, gamma2 = 1: R&#x27;s own value flips between a number and NA under a change of 1e-12 in one input, so it is classed as R numerical noise</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#methods">this group on the Verification page</a>.</p>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1 and 2, ties, zero variances); each case is counted for the generic its call exercises, and a case matches only if all its numbers and, where printed text is compared, its text agree, or R and Python both stop with the same message. R has no working confint or anova for rma_glmm and no anova for rma_mh or rma_peto; Python stops with the same text there, and those cases count as matched. Names are compared only where the Python result carries names. Not compared: printed text of logLik, AIC, BIC, coef and vcov (R returns classed objects). Not covered: selection models, robust, permutest, profile, blup; rma_glmm CM.AL and conditional IRR models; confint on rma_mv with UN structure over all components; predict(na_action) and confint(control) on rma_mv. A case is classed as R numerical noise when R&#x27;s own value or text moves under a change of 1e-12 in one input by more than the tolerance; such a case still counts as not matched. A second check re-counted every figure and re-ran failing cases by hand. It notes that 27 of the 150 error cases that match are errors at the fit step, before the function itself is reached, and that 9 matches lie above half of the tolerance. The comparison script had three faults of its own, repaired after the first run (1646 of 1781 matched at first); the first run is kept. Post-fix rerun, 6 December 2026: the first comparison gave 1646 of 1781 (1690 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 1728 of 1781, and no case changed from matched to unmatched. Of the 38 cases that changed to matched, 26 are one change of the wording of an error message and only 12 are changes in numbers or printed output; some matches are on R&#x27;s own incidental error messages. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint (every model class and edge inputs; value, printed-text and plot-data cases)</dd>
+<dt>R reference cases</dt><dd>263</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>255 of the 263 compared R cases matched, 8 did not; 18 of the 263 are R errors, which Python also raised with the same text in 18; first comparison 255 of 263 (first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>8 case(s) did not match. 3 case(s) (cls/bcg-mods-scale/all, cls/hom-scale-x/all, cls/bcg-mods-scale/alpha=1): numeric gap beyond the tolerance that R&#x27;s own movement under a change of 1e-12 in one input does not explain (a difference of the package); 2 case(s) (cls/hom-scale-x/all/print, csel/bcg-beta/all/print): R numerical noise: R&#x27;s own printed text changes under the 1e-12 jitter; 1 case(s) (cls/kon-scale-yearc/all): implementation bug: NA position; 1 case(s) (cls/kon-scale-yearc/all/print): implementation bug: printed text; 1 case(s) (csel/bcg-beta/all): R numerical noise: under a change of 1e-12 in one input R&#x27;s own value moves by more than the gap to Python</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. 1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). 41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R&#x27;s no-method error) and none changed from matched to not matched. The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R&#x27;s own value or text moves under a change of 1e-12 in one input); 12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only &#x27;NA where R has NA&#x27;; this was not recounted. 5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels. Independently verified, with caveats: the verifier&#x27;s own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 &#x27;R noise&#x27; cases were not recounted by the verifier and the first comparison&#x27;s cautions on noise, kind B matches and conv_fivenum still stand; two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy. Post-fix rerun, not blind: the first comparison matched 255 of 263; the post-fix rerun matched 255 of 263. 0 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 2 further cases were skipped and are not counted (printed-text or plot cases whose underlying R call stops). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint (one non-default value for each of the 71 formal arguments of R&#x27;s confint.rma.uni, confint.rma.mv, confint.rma.mh, confint.rma.peto, confint.rma.glmm, confint.rma.ls, confint.rma.uni.selmodel; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>71</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>56 of the 71 argument rows matched, 15 did not; previous run 56 of 71; 7 of the 71 are rows where R also stops, 7 with the same message as Python (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>15 case(s) did not match. 8 case(s) (confint.rma.uni.selmodel parm, confint.rma.uni.selmodel fixed, confint.rma.uni.selmodel digits and 5 more of the same kind): R is unstable and the noise rule is not met, so the case is undecided and counted as not matched: upper bound of delta.1: R 3.7695 in the comparison run, 3.7182 when every yi moves by at most 4.7e-15; implementation 3.7138; 7 case(s) (confint.rma.glmm object, confint.rma.glmm parm, confint.rma.glmm level and 4 more of the same kind): R stops too, with the same message (Method not available for objects of class &quot;rma.glmm&quot;.); counted as not matched here because the record does not count it among the matches</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 56 matches, R&#x27;s own result changes with the argument in 35, and in 16 it does not (the row shows only that Python accepts the argument). </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>129</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>129 of the 129 R cases matched, 0 did not; 16 of the 129 are R errors, which Python also raised with the same text in 16; largest relative gap among passing value cases 3.1e-08 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>24</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>24 of the 24 R cases matched, 0 did not; 0 of the 24 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.0e-06 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 6 of the 6 are R errors, which Python also raised with the same text in 6 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>58</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>58 of the 58 R cases matched, 0 did not; 5 of the 58 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 5.2e-12 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (172 of 175 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>6</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 1 of the 6 are R errors, which Python also raised with the same text in 1 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>confint() on rma_glmm fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 2 of the 2 are R errors, which Python also raised with the same text in 2 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_glmm fits&quot; (16 of 16 cases in all): each case is counted for the function its R call ends in. 2 of the 2 cases are R errors (R itself stops), so 0 compare computed values. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#confint_varcomp">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

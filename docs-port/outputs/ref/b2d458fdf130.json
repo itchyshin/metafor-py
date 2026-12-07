@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import transf_ipft",
+   "out": ""
+  },
+  {
+   "src": "x = np.array([0.35, 0.69, 1.04])",
+   "out": ""
+  },
+  {
+   "src": "n = np.array([20, 40, 80])",
+   "out": ""
+  },
+  {
+   "src": "print(transf_ipft(x, ni=n))",
+   "out": "[0.09955633 0.40283907 0.74676314]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.1,
+ "python": "3.13.2"
+}

@@ -9,7 +9,7 @@ orphan: true
 # `plot.permutest.rma.uni`
 
 ```{raw} html
-<p class="rd-title">Plot Method for &#x27;permutest.rma.uni&#x27; Objects</p><p class="small">R help page <a href="plot.permutest.rma.uni.html"><code>plot.permutest.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.permutest.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_permutest.html"><code>plot_permutest</code></a> <span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></li></ul>
+<p class="rd-title">Plot Method for &#x27;permutest.rma.uni&#x27; Objects</p><p class="small">R help page <a href="plot.permutest.rma.uni.html"><code>plot.permutest.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.permutest.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_permutest.html"><code>plot_permutest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -112,14 +112,7 @@ plot(permres, beta=2, lwd=[2, 3, 3, 4], xlim=[-5, 5])
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Random-Effects Model (k = 13; tau^2 estimator: REML)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (71 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Random-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
 tau (square root of estimated tau^2 value):      0.5597
@@ -127,18 +120,15 @@ I^2 (total heterogeneity / total variability):   92.22%
 H^2 (total variability / sampling variability):  12.86
 
 Test for Heterogeneity:
-Q(df = 12) = 152.2330, p-val < .0001
+Q(df = 12) = 152.2330, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Model Results:
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permres))</code></p><pre class="out">Model Results:
 
 estimate      se     zval    pval¹    ci.lb    ci.ub     
  -0.7145  0.1798  -3.9744  0.0015   -1.0669  -0.3622  ** 
@@ -146,11 +136,7 @@ estimate      se     zval    pval¹    ci.lb    ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-1) p-value based on permutation testing
-
-
-
-Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+1) p-value based on permutation testing</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res)</code></p><pre class="out">Mixed-Effects Model (k = 13; tau^2 estimator: REML)
 
 tau^2 (estimated amount of residual heterogeneity):     0.1108 (SE = 0.0845)
 tau (square root of estimated tau^2 value):             0.3328
@@ -172,11 +158,20 @@ ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  **
 year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
 
 ---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(render_permutest(permres))</code></p><pre class="out">Test of Moderators (coefficients 2:3):¹
+QM(df = 2) = 12.2043, p-val = 0.0247
+
+Model Results:
+
+         estimate       se     zval    pval¹     ci.lb    ci.ub    
+intrcpt   -3.5455  29.0959  -0.1219  0.9178   -60.5724  53.4814    
+ablat     -0.0280   0.0102  -2.7371  0.0191    -0.0481  -0.0080  * 
+year       0.0019   0.0147   0.1299  0.9130    -0.0269   0.0307    
+
+---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-
-Test of Moderators (coefficients 2:3):¹
-QM(df = 2) = 12.2043, p-val = 0.0247
+1) p-values based on permutation testing</pre></details>
 ```
 
 ```{raw} html

@@ -5,7 +5,7 @@
 # `trimfill`
 
 ```{raw} html
-<p class="rd-title sig-summary">Trim and Fill Analysis for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.trimfill(</span><span class="sig-l">    x, side=None, estimator=&quot;L0&quot;, maxiter=100, verbose=False, ilim=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L351-L551">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Trim and Fill Analysis for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.trimfill(</span><span class="sig-l">    x, side=None, estimator=&quot;L0&quot;, maxiter=100, verbose=False, ilim=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L370-L575">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -195,14 +195,7 @@ print(rma("yi", "vi", data=filled))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Estimated number of missing studies on the right side: 4 (SE = 2.3853)
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (86 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 4 (SE = 2.3853)
 
 Equal-Effects Model (k = 17)
 
@@ -210,18 +203,15 @@ I^2 (total heterogeneity / total variability):   93.91%
 H^2 (total variability / sampling variability):  16.42
 
 Test for Heterogeneity:
-Q(df = 16) = 262.7316, p-val < .0001
+Q(df = 16) = 262.7316, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.2910  0.0383  -7.6057  <.0001  -0.3660  -0.2160  *** 
+ -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Estimated number of missing studies on the right side: 4 (SE = 3.1623)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 4 (SE = 3.1623)
 Test of H0: no missing studies on the right side:      p-val = 0.0312
 
 Equal-Effects Model (k = 17)
@@ -230,18 +220,15 @@ I^2 (total heterogeneity / total variability):   93.91%
 H^2 (total variability / sampling variability):  16.42
 
 Test for Heterogeneity:
-Q(df = 16) = 262.7316, p-val < .0001
+Q(df = 16) = 262.7316, p-val &lt; .0001
 
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -0.2910  0.0383  -7.6057  <.0001  -0.3660  -0.2160  *** 
+ -0.2910  0.0383  -7.6057  &lt;.0001  -0.3660  -0.2160  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-
-Estimated number of missing studies on the right side: 1 (SE = 2.4528)
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(taf)</code></p><pre class="out">Estimated number of missing studies on the right side: 1 (SE = 2.4528)
 
 Random-Effects Model (k = 14; tau^2 estimator: REML)
 
@@ -251,7 +238,7 @@ I^2 (total heterogeneity / total variability):   92.14%
 H^2 (total variability / sampling variability):  12.72
 
 Test for Heterogeneity:
-Q(df = 13) = 154.6750, p-val < .0001
+Q(df = 13) = 154.6750, p-val &lt; .0001
 
 Model Results:
 
@@ -259,7 +246,30 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.6571  0.1785  -3.6805  0.0002  -1.0070  -0.3072  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(filled)</code></p><pre class="out">{&#x27;yi&#x27;: array([-0.88931133, -1.58538866, -1.34807315, -1.44155119, -0.21754732,
+       -0.78611559, -1.62089822,  0.01195233, -0.46941765, -1.3713448 ,
+       -0.33935883,  0.4459134 , -0.01731395,  0.78929282,  0.85949921,
+        1.00333667,  1.03884624]), &#x27;vi&#x27;: array([0.32558477, 0.19458112, 0.41536797, 0.02001003, 0.05121017,
+       0.00690562, 0.22301725, 0.00396158, 0.05643421, 0.07302479,
+       0.01241221, 0.53250585, 0.07140466, 0.07302479, 0.02001003,
+       0.19458112, 0.22301725]), &#x27;fill&#x27;: array([False, False, False, False, False, False, False, False, False,
+       False, False, False, False,  True,  True,  True,  True])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(rma(&quot;yi&quot;, &quot;vi&quot;, data=filled))</code></p><pre class="out">Random-Effects Model (k = 17; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.7164 (SE = 0.2944)
+tau (square root of estimated tau^2 value):      0.8464
+I^2 (total heterogeneity / total variability):   96.03%
+H^2 (total variability / sampling variability):  25.19
+
+Test for Heterogeneity:
+Q(df = 16) = 262.7316, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.3422  0.2223  -1.5392  0.1237  -0.7780  0.0936    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
 
 ```{raw} html
@@ -269,24 +279,40 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif&quot;, matched: 591 of 603 recorded R cases and the record lists gaps (see the gap line); for the group &quot;printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)&quot;, matched: 47 of 47 recorded R cases.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;trimfill (every model class and edge inputs; values, draws, printed text and plot outcome)&quot;, matched: 351 of 364 recorded R cases and the record lists gaps (see the gap line); for the group &quot;trimfill (publication-bias and diagnostic-test comparison)&quot;, matched: 103 of 103 recorded R cases; for the group &quot;printed output of trimfill&quot;, matched: 4 of 4 recorded R cases; for the group &quot;trimfill (one non-default value for each of the 7 formal arguments of R&#x27;s trimfill.rma.uni; each argument tried once on small data)&quot;, matched: 7 of 7 recorded R cases.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>publication-bias and diagnostic tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
-<dt>R reference cases</dt><dd>603</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>591 of the 603 R cases matched, 12 did not; 51 of the 603 are R errors, which Python also raised with the same text in 51; largest relative gap among passing value cases 6.1e-11 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>hettest with two studies (1 case): the score statistic is 0.05301153671 where R gives 0.05085059172 (relative 4.3e-2). vif on rma_ls fits (7 cases): relative gaps 7e-7 to 5.8e-6. vif on rma_mv and DL fits (4 cases): relative gaps just above 1e-10, up to 9.8e-10.</dd>
+<dt>Group</dt><dd>trimfill (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
+<dt>R reference cases</dt><dd>364</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>351 of the 364 compared R cases matched, 13 did not; 108 of the 364 are R errors, which Python also raised with the same text in 108; first comparison 345 of 364 (first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, <code>metafor</code> 5.3.4))</dd>
+<dt>Unmatched, measured gap</dt><dd>13 case(s) did not match. 4 case(s) (uzy_FE/trimfill/side=left, uzy_FE/trimfill/side=left/print, uzy_REML/trimfill/side=left, uzy_REML/trimfill/side=left/print): R numerical noise: all yi equal: the answer is decided by the sign of a rounding error in beta - yi (R with jitter gives <code>metafor</code> for Python&#x27;s k0 = 0); 2 case(s) (uzy_FE/trimfill/default, uzy_REML/trimfill/default): implementation bug: all yi equal: <code>metafor</code> for Python stops (Trim and fill algorithm did not converge.) where R returns a result; 2 case(s) (uzy_FE/trimfill/default/print, uzy_REML/trimfill/default/print): implementation bug: follows the call case: all yi equal: <code>metafor</code> for Python stops (Trim and fill algorithm did not converge.) where R returns a result; 2 case(s) (uzy_FE/trimfill/side=right,estimator=R0, uzy_REML/trimfill/side=right,estimator=R0): implementation bug: all yi equal: <code>metafor</code> for Python stops (argument must be coercible to non-negative integer) where R returns a result; 2 case(s) (uzy_FE/trimfill/side=right,estimator=R0/print, uzy_REML/trimfill/side=right,estimator=R0/print): implementation bug: follows the call case: all yi equal: <code>metafor</code> for Python stops (argument must be coercible to non-negative integer) where R returns a result; 1 case(s) (uk2_DL/trimfill/side=right,estimator=R0/print): R numerical noise: printed last digit: the value sits on a decimal rounding tie and R and <code>metafor</code> for Python differ in the last bits (value case passes)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">vif(sim) is not covered. No per-case tolerance override. </p>
+<p class="note">The publication-bias and diagnostic functions called on every model class and on edge inputs: values, seeded draws, printed text and plot outcome. 7204 cases were fixed before the first run; 1887 were skipped by rule (R&#x27;s own fit or call stops, so the case that depends on it has nothing to compare), leaving 5317 compared. Post-fix rerun, not blind: the first comparison matched 5105 of 5317; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 5125 of 5317 matched (192 did not). 23 cases changed from not matched to matched (regtest 7, trimfill 6, hettest 6 with its printed text, ranktest 2, hc 1, vif 1) and 3 cases changed from matched to not matched: these are regressions of the fixes, stated for the name hettest below. Net, failures fell from 212 to 192. Of the 192, 108 are differences of the package, 69 R numerical noise and 15 faults of R (in the first comparison, 126, 66 and 20); the record&#x27;s counts of the remaining classes were not recounted by the independent check. Of the first comparison&#x27;s noise cases, 32 were a printed last digit on a decimal rounding tie, a rule written after the results were seen; this page sets aside only numeric cases and never printed ones. In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. The test amended its tolerance once before the first run, after looking at the package&#x27;s output on 8 models (a slab type difference was counted, not failed). clubSandwich was not run; permutation and simulation sizes are small. Independently verified, with caveats: the verifier&#x27;s own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); some matches sit at about 1e-15, where the absolute floor of 1e-12 decides (for example regtest on uzy_FE: R 4.9e-15, Python -4.5e-16); the remaining 192 are not fully fixed, and the split into 108, 69 and 15 was not recounted by the verifier; the review of the source changes was limited (821 changed files in the working copy). From the first comparison: 7204 is not the number tested, 5317 were compared, and 1887 ids were skipped because R itself stopped upstream; about 3,500 of the matches carry compared numbers or printed text, the rest are agreed refusals (1090) or outcome-only plot cases (511); rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; 134 cumul matches depend on a slab type amendment made after a smoke run on 8 models. Post-fix rerun, not blind: the first comparison matched 345 of 364; the post-fix rerun matched 351 of 364. 6 cases changed from not matched to matched; no case changed from matched to not matched (regressions: none). 130 further cases were skipped and are not counted (R&#x27;s own fit or call stops, so the printed or drawn case that depends on it has nothing to compare). In 124 of the matched cases R&#x27;s result carries names that <code>metafor</code> for Python&#x27;s lacks (counted, not failed). State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). The comparison is therefore not blind to fixes made before the run. </p>
 <dl class="ev">
-<dt>Group</dt><dd>printed output of the influence and bias results (leave1out, cumul, influence, rstandard, rstudent, dfbetas, trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif)</dd>
-<dt>R reference cases</dt><dd>47</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>47 of the 47 R cases matched, 0 did not; 1 of the 47 are R errors, which Python also raised with the same text in 1 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Group</dt><dd>trimfill (publication-bias and diagnostic-test comparison)</dd>
+<dt>R reference cases</dt><dd>103</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>103 of the 103 R cases matched, 0 did not; 10 of the 103 are R errors, which Python also raised with the same text in 10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">3 to 5 cases per function on three data sets (bcg, hackshaw1998, egger2001). Counted apart from the influence and bias groups. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#bias">this group on the Verification page</a>.</p>
+<p class="note">One of the 8 per-function groups that replace the group &quot;publication-bias and diagnostic tests&quot; (592 of 603 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>printed output of trimfill</dd>
+<dt>R reference cases</dt><dd>4</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 0 of the 4 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 14 per-function groups that replace the group &quot;printed output of the influence and bias results&quot; (47 of 47 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>trimfill (one non-default value for each of the 7 formal arguments of R&#x27;s trimfill.rma.uni; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>7</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 7 argument rows matched, 0 did not; previous run 7 of 7 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 7 matches, R&#x27;s own result changes with the argument in 2, and in 5 it does not (the row shows only that Python accepts the argument). </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#biasall_trimfill">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

@@ -66,7 +66,7 @@ lm_ols = sm.OLS(dat["yi"], X).fit()
 print(lm_ols.params.values, lm_ols.bse.values)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started) (`statsmodels` for the Python regression).
+These snippets run on their own from the project folder (see Getting started) (`statsmodels` for the Python regression).
 
 ## Output
 

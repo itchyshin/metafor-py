@@ -9,7 +9,7 @@ orphan: true
 # `weights.rma`
 
 ```{raw} html
-<p class="rd-title">Compute Weights for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="weights.rma.html"><code>weights.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>weights.rma.uni</code>, <code>weights.rma.mh</code>, <code>weights.rma.peto</code>, <code>weights.rma.glmm</code>, <code>weights.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../weights.html"><code>weights</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../weights_mv.html"><code>weights_mv</code></a> <span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></li></ul>
+<p class="rd-title">Compute Weights for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="weights.rma.html"><code>weights.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>weights.rma.uni</code>, <code>weights.rma.mh</code>, <code>weights.rma.peto</code>, <code>weights.rma.glmm</code>, <code>weights.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../weights.html"><code>weights</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../weights_mv.html"><code>weights_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -94,16 +94,9 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(weights(res))</code></p><pre class="out">[ 3.36642046  4.81062111  2.79197411 11.23120343  9.06811406 12.48173125
   4.40081421 12.80196696  8.78482418  7.99192034 11.92384093  2.28358084
-  8.06298812]
-[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
+  8.06298812]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.round(np.asarray(weights(res, type=&quot;matrix&quot;), dtype=float), 4))</code></p><pre class="out">[[2.2916 0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
  [0.     3.2747 0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     0.    ]
@@ -128,7 +121,7 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     1.5545 0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
-  0.     0.     5.4887]]
+  0.     0.     5.4887]]</pre></details>
 ```
 
 ```{raw} html

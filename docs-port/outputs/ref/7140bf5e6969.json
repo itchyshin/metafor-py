@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, rstudent, as_matrix_list_rma",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "out = rstudent(res)",
+   "out": ""
+  },
+  {
+   "src": "mat = as_matrix_list_rma(out)",
+   "out": ""
+  },
+  {
+   "src": "print(mat.shape)",
+   "out": "(13, 3)\n"
+  },
+  {
+   "src": "print(mat[:3])",
+   "out": "[[-0.18222755  0.83536022 -0.21814247]\n [-0.93135746  0.72098199 -1.29179018]\n [-0.66251873  0.87783417 -0.75471969]]\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.8,
+ "python": "3.13.2"
+}

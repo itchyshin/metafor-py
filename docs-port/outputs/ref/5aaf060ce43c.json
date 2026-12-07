@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, escalc, rma, rstudent, tail_list_rma",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=load_dataset(\"dat.bcg\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "out = rstudent(res)",
+   "out": ""
+  },
+  {
+   "src": "print(tail_list_rma(out, 3))",
+   "out": "\n    resid     se      z \n11 0.4185 0.6255 0.6691 \n12 1.2057 0.9348 1.2898 \n13 0.7602 0.6400 1.1879 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.6,
+ "python": "3.13.2"
+}

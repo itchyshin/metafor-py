@@ -5,7 +5,7 @@
 # `predict`
 
 ```{raw} html
-<p class="rd-title sig-summary">Predicted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.predict(</span><span class="sig-l">    x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=None,</span><span class="sig-l">    hetvar=None, prob=None, addx=False, level=None, adjust=False, digits=None,</span><span class="sig-l">    transf=None, targs=None, vcov=False, newscale=None, addz=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L864-L1028">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Predicted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.predict(</span><span class="sig-l">    x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=None,</span><span class="sig-l">    hetvar=None, prob=None, addx=False, level=None, adjust=False, digits=None,</span><span class="sig-l">    transf=None, targs=None, vcov=False, newscale=None, addz=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L891-L1056">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -21,7 +21,7 @@
 predict.matreg().
 
 For rma, rma_mh, rma_peto and rma_glmm fits ``na_action`` plays R&#x27;s ``options(na.action)``; by default the
-value the model was fitted with (&quot;na.omit&quot; unless given).  Without ``newmods`` and with moderators in the
+value of ``get_na_action()`` when predict() is called.  Without ``newmods`` and with moderators in the
 model: &quot;na.omit&quot; gives one row per study of the fit, &quot;na.exclude&quot; one row per study of the data with NaN for
 the studies left out, &quot;na.pass&quot; one row per study of the data (a prediction wherever the moderators are
 known).  &quot;na.fail&quot; stops when the fit left out studies.</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>In Python, row names can be given as a dict of named rows or a pandas DataFrame index, and a dict of named values can replace a named vector.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A ListRma result object (R class c(&quot;predict.rma&quot;,&quot;list.rma&quot;)); fields are attributes (x.ci_lb) and can also be read with R&#x27;s names (x[&quot;ci.lb&quot;]). It prints like R; use as_data_frame to turn it into a data frame. If vcov=True, the result is a pair: the object described here and the variance-covariance matrix of the predicted values.</p><h4 class="py-notes-h">Examples</h4><p>The R examples of this help page, translated line by line.</p></div>
@@ -176,34 +176,12 @@ print(predict(res, newmods={"sys": 1, "ran": 0, "abl": 30}))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
- -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 
-
-
-   pred  ci.lb  ci.ub  pi.lb  pi.ub 
- 0.4894 0.3441 0.6962 0.1546 1.5490 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142 
-
-
-   pred  ci.lb  ci.ub 
- 0.5724 0.4024 0.8142 
-
-
-    pred     se   ci.lb   ci.ub   pi.lb  pi.ub   prob 
- -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 0.8879 
-
-
-     pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (134 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, digits=2))</code></p><pre class="out">    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp, digits=2))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4894 0.3441 0.6962 0.1546 1.5490 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int, targs=res.tau2, digits=2))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int, digits=2))</code></p><pre class="out">   pred  ci.lb  ci.ub 
+ 0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, digits=2, prob=&quot;&lt;0&quot;))</code></p><pre class="out">    pred     se   ci.lb   ci.ub   pi.lb  pi.ub   prob 
+ -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 0.8879 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=np.exp, addx=True))</code></p><pre class="out">     pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
 1  0.3574 0.2714 0.4705 0.1947 0.6560         1      44 
 2  0.2595 0.1749 0.3848 0.1328 0.5070         1      55 
 3  0.3788 0.2927 0.4901 0.2079 0.6900         1      42 
@@ -216,32 +194,70 @@ print(predict(res, newmods={"sys": 1, "ran": 0, "abl": 30}))
 10 0.3788 0.2927 0.4901 0.2079 0.6900         1      42 
 11 0.7616 0.5752 1.0083 0.4138 1.4016         1      18 
 12 0.4922 0.3989 0.6073 0.2753 0.8799         1      33 
-13 0.4922 0.3989 0.6073 0.2753 0.8799         1      33 
-
-
-    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+13 0.4922 0.3989 0.6073 0.2753 0.8799         1      33 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[10, 20, 30, 40, 50, 60], transf=np.exp, addx=True))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
 1 0.9612 0.6668 1.3857 0.5000 1.8478         1      10 
 2 0.7185 0.5526 0.9343 0.3936 1.3117         1      20 
 3 0.5371 0.4355 0.6623 0.3005 0.9600         1      30 
 4 0.4015 0.3151 0.5115 0.2218 0.7266         1      40 
 5 0.3001 0.2144 0.4201 0.1586 0.5678         1      50 
-6 0.2243 0.1423 0.3538 0.1105 0.4552         1      60 
-
-
-    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+6 0.2243 0.1423 0.3538 0.1105 0.4552         1      60 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=nm, transf=np.exp, addx=True))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
 1 0.9612 0.6668 1.3857 0.5000 1.8478         1      10 
 2 0.7185 0.5526 0.9343 0.3936 1.3117         1      20 
 3 0.5371 0.4355 0.6623 0.3005 0.9600         1      30 
 4 0.4015 0.3151 0.5115 0.2218 0.7266         1      40 
 5 0.3001 0.2144 0.4201 0.1586 0.5678         1      50 
-6 0.2243 0.1423 0.3538 0.1105 0.4552         1      60 
-
-
-    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
+6 0.2243 0.1423 0.3538 0.1105 0.4552         1      60 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=nm, transf=np.exp, addx=True, adjust=True))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat 
 1 0.9612 0.5875 1.5727 0.3988 2.3167         1      10 
 2 0.7185 0.5046 1.0232 0.3196 1.6155         1      20 
 3 0.5371 0.4051 0.7121 0.2458 1.1736         1      30 
 4 0.4015 0.2898 0.5562 0.1806 0.8922         1      40 
+5 0.3001 0.1908 0.4720 0.1272 0.7079         1      50 
+6 0.2243 0.1215 0.4142 0.0865 0.5815         1      60 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.column_stack([[10, 60, 10, 60], [1950, 1950, 1980, 1980]]), transf=np.exp, addx=True))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub X.intrcpt X.ablat X.year 
+1 0.8995 0.3689 2.1933 0.2981 2.7146         1      10   1950 
+2 0.2217 0.1278 0.3847 0.0944 0.5208         1      60   1950 
+3 0.9525 0.6199 1.4637 0.4361 2.0802         1      10   1980 
+4 0.2348 0.1005 0.5481 0.0805 0.6843         1      60   1980 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=np.array([[10, 1970], [60, 1970]]), transf=np.exp))</code></p><pre class="out">    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.9345 0.5833 1.4973 0.4179 2.0899 
+2 0.2303 0.1209 0.4386 0.0921 0.5761 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, addx=True))</code></p><pre class="out">      pred     se   ci.lb   ci.ub   pi.lb   pi.ub X.intrcpt X.ablat 
+1  -1.1744 0.2137 -1.5932 -0.7557 -2.0293 -0.3196         1      44 
+2  -1.4745 0.2742 -2.0119 -0.9370 -2.3933 -0.5556         1      55 
+3  -1.1199 0.2061 -1.5238 -0.7159 -1.9676 -0.2722         1      42 
+4  -1.3926 0.2552 -1.8928 -0.8925 -2.2902 -0.4951         1      52 
+5  -0.0614 0.3336 -0.7152  0.5924 -1.0528  0.9300         1      13 
+6  -0.9069 0.3176 -1.5295 -0.2844 -1.8780  0.0642         1      44 
+7  -0.4925 0.2338 -0.9508 -0.0343 -1.3674  0.3823         1      19 
+8  -0.3289 0.2694 -0.8568  0.1991 -1.2422  0.5845         1      13 
+9  -0.7107 0.2007 -1.1040 -0.3175 -1.5534  0.1320         1      27 
+10 -0.7939 0.2667 -1.3166 -0.2712 -1.7042  0.1164         1      42 
+11 -0.1393 0.2654 -0.6594  0.3808 -1.0481  0.7695         1      18 
+12 -0.5484 0.2438 -1.0263 -0.0706 -1.4337  0.3369         1      33 
+13 -0.5484 0.2438 -1.0263 -0.0706 -1.4337  0.3369         1      33 
+   X.factor(alloc)random X.factor(alloc)systematic 
+1                      1                         0 
+2                      1                         0 
+3                      1                         0 
+4                      1                         0 
+5                      0                         0 
+6                      0                         0 
+7                      1                         0 
+8                      1                         0 
+9                      1                         0 
+10                     0                         1 
+11                     0                         1 
+12                     0                         1 
+13                     0                         1 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[30, 0, 0], addx=True))</code></p><pre class="out">    pred     se   ci.lb  ci.ub   pi.lb  pi.ub X.intrcpt X.ablat 
+ -0.5251 0.2923 -1.0980 0.0478 -1.4651 0.4149         1      30 
+ X.factor(alloc)random X.factor(alloc)systematic 
+                     0                         0 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[30, 1, 0], addx=True))</code></p><pre class="out">    pred     se   ci.lb   ci.ub   pi.lb  pi.ub X.intrcpt X.ablat 
+ -0.7926 0.1941 -1.1729 -0.4122 -1.6293 0.0442         1      30 
+ X.factor(alloc)random X.factor(alloc)systematic 
+                     1                         0 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods=[30, 0, 1], addx=True))</code></p><pre class="out">    pred     se   ci.lb  ci.ub   pi.lb  pi.ub X.intrcpt X.ablat 
+ -0.4666 0.2420 -0.9410 0.0078 -1.3501 0.4168         1      30 
+ X.factor(alloc)random X.factor(alloc)systematic 
+                     0                         1 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods={&quot;sys&quot;: 0, &quot;ran&quot;: 0, &quot;abl&quot;: 30}))</code></p><pre class="out">    pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+ -0.5251 0.2923 -1.0980 0.0478 -1.4651 0.4149 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods={&quot;sys&quot;: 0, &quot;ran&quot;: 1, &quot;abl&quot;: 30}))</code></p><pre class="out">    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.7926 0.1941 -1.1729 -0.4122 -1.6293 0.0442 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods={&quot;sys&quot;: 1, &quot;ran&quot;: 0, &quot;abl&quot;: 30}))</code></p><pre class="out">    pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+ -0.4666 0.2420 -0.9410 0.0078 -1.3501 0.4168 </pre></details>
 ```
 
 ```{raw} html
@@ -251,37 +267,88 @@ print(predict(res, newmods={"sys": 1, "ran": 0, "abl": 30}))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)&quot;, matched: 1103 of 1144 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)&quot;, matched: 169 of 175 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)&quot;, matched: 10 of 15 recorded R cases and the record lists gaps (see the gap line); for the group &quot;result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)&quot;, matched: 10 of 11 recorded R cases and the record lists gaps (see the gap line).</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;predict() on rma_mv fits (methods comparison)&quot;, matched: 24 of 25 recorded R cases and the record lists gaps (see the gap line); for the group &quot;predict() on rma_uni fits (fits comparison)&quot;, matched: 21 of 22 recorded R cases and the record lists gaps (see the gap line); for the group &quot;predict (newmods, transf, level, vcov = TRUE, targs, addx, adjust, intercept, digits, tau2.levels, newscale/addz for rma.ls) on all model classes and edge inputs&quot;, matched: 479 of 498 recorded R cases and the record lists gaps (see the gap line); for the group &quot;predict() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 117 of 117 recorded R cases; for the group &quot;predict() on rma_glmm fits (methods comparison)&quot;, matched: 19 of 19 recorded R cases; for the group &quot;predict() on rma_ls fits (fits comparison)&quot;, matched: 3 of 3 recorded R cases; for the group &quot;predict() on selmodel fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;predict() on rma_mv fits (fits comparison)&quot;, matched: 7 of 7 recorded R cases; for the group &quot;predict() on rma_glmm fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;predict (one non-default value for each of the 29 formal arguments of R&#x27;s predict.rma, predict.rma.ls; each argument tried once on small data)&quot;, matched: 27 of 29 recorded R cases; 2 further cases set aside as R numerical noise (listed on this page).</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni and rma_ls (fit, predict, confint, anova, coef, vcov, fitted, residuals, weights, ranef, blup, sigma and others)</dd>
-<dt>R reference cases</dt><dd>1144</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1103 of the 1144 R cases matched, 41 did not; 32 of the 1144 are R errors, which Python also raised with the same text in 32; largest relative gap among passing value cases 3.3e-08 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>sigma() is missing for rma_uni and rma_ls (32 cases). Location-scale fits: se.alpha differs by 8e-7 relative (ML) and 2.5e-5 (REML) (4 cases). vcov(type obs or resid) under na.exclude returns fewer rows than R (2 cases). The na.action argument is accepted although R disregards it (3 cases, a implementation extension).</dd>
+<dt>Group</dt><dd>predict() on rma_mv fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>25</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>24 of the 25 R cases matched, 1 did not; 0 of the 25 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 7.0e-06 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. m-konst-mods|predict: predict on the rma_mv model with a moderator: one interval bound is 5.0e-8 from R in absolute terms where 1.9e-8 is allowed (the fit is by an optimiser on both sides)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Names are compared only where the Python result carries names; 363 of the 1144 cases are not checked for names. </p>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_mv fits and methods&quot; (227 of 229 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 3 of the 25 cases are not checked for names. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_uni fits (predict, anova, confint, regtest, blup, residuals, rstandard, rstudent, hatvalues, fitted, vcov, weights, logLik, AIC, BIC, fitstats)</dd>
-<dt>R reference cases</dt><dd>175</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 175 R cases matched, 6 did not; 17 of the 175 are R errors, which Python also raised with the same text in 17; largest relative gap among passing value cases 6.1e-11 (kind A) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>6 case(s) did not match: 5 with type, length or names of a returned item differ; 1 with numeric difference beyond the tolerance; largest relative gap listed among them 3.6e-05; first ids predict/vcov, anova/X-contrast, anova/att-ls</dd>
+<dt>Group</dt><dd>predict() on rma_uni fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>22</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>21 of the 22 R cases matched, 1 did not; 3 of the 22 are R errors, which Python also raised with the same text in 3; largest relative gap among passing value cases 6.0e-11 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. predict/vcov: predict(vcov=TRUE): the returned columns are named ci_lb, ci_ub, pi_lb, pi_ub where R has ci.lb, ci.ub, pi.lb, pi.ub, and one item R returns is not returned; the values agree (shape of the returned object) (1 with type, length or names of a returned item differ)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni fits&quot; (172 of 175 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of rma_ls fits (predict, anova, confint, vcov, residuals, rstandard, blup, profile)</dd>
-<dt>R reference cases</dt><dd>15</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 15 R cases matched, 5 did not; 0 of the 15 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>5 case(s) did not match: 5 with numeric difference beyond the tolerance; largest relative gap listed among them 1.4e-04; first ids lsanova/bcg-att, lsconfint/bcg-alpha1, lsvcov/bcg</dd>
+<dt>Group</dt><dd>predict (newmods, transf, level, vcov = TRUE, targs, addx, adjust, intercept, digits, tau2.levels, newscale/addz for rma.ls) on all model classes and edge inputs</dd>
+<dt>R reference cases</dt><dd>498</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>479 of the 498 R cases matched, 19 did not; 31 of the 498 are R errors, which Python also raised with the same text in 31; of the 19 that did not match, 9 were classed as R numerical noise and 10 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Unmatched, measured gap</dt><dd>19 case(s) did not match. 10 case(s) (g_umfs/predict/plain, g_umfs/predict/level90, g_cmel/predict/plain and 7 more of the same kind): rma_glmm optimum differs by more than the kind B tolerance (UM.FS ci.lb by 1.2e-7, IRR beta by 1e-6 and logLik by 4.7e-5, CM.EL se by 2.6e-5 and vcov by 1.1e-5); 5 case(s) (m_dvi/predict/plain, m_dvi/predict/level90, m_dvi/predict/tau2levels, m_dvi/predict/tau2levels_vcov, m_dvi/predict/newmods_noL): rma_mv with compound symmetry and a diagonal V near the boundary (rho about -0.867): R moves by more than the gap under a change of 1e-12 in one input, so it is classed as R numerical noise; 2 case(s) (u_k2m/predict/newmods, u_k2m/predict/newmods_addx): printed predict at a rounding tie (0.35625 prints as 0.3562 or 0.3563): R&#x27;s own text changes under a change of 1e-12 in one input, so it is classed as R numerical noise; 2 case(s) (l_1/predict/newscale_only_error, l_3/predict/newscale_only_error): rma_ls at a degenerate scale fit (Hessian of alpha 5e4 to 3e9, or alpha moving by 2.5e-7): R&#x27;s own value changes or turns NA under a change of 1e-12 in one input, so it is classed as R numerical noise</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1 and 2, ties, zero variances); each case is counted for the generic its call exercises, and a case matches only if all its numbers and, where printed text is compared, its text agree, or R and Python both stop with the same message. R has no working confint or anova for rma_glmm and no anova for rma_mh or rma_peto; Python stops with the same text there, and those cases count as matched. Names are compared only where the Python result carries names. Not compared: printed text of logLik, AIC, BIC, coef and vcov (R returns classed objects). Not covered: selection models, robust, permutest, profile, blup; rma_glmm CM.AL and conditional IRR models; confint on rma_mv with UN structure over all components; predict(na_action) and confint(control) on rma_mv. A case is classed as R numerical noise when R&#x27;s own value or text moves under a change of 1e-12 in one input by more than the tolerance; such a case still counts as not matched. A second check re-counted every figure and re-ran failing cases by hand. It notes that 27 of the 150 error cases that match are errors at the fit step, before the function itself is reached, and that 9 matches lie above half of the tolerance. The comparison script had three faults of its own, repaired after the first run (1646 of 1781 matched at first); the first run is kept. Post-fix rerun, 6 December 2026: the first comparison gave 1646 of 1781 (1690 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 1728 of 1781, and no case changed from matched to unmatched. Of the 38 cases that changed to matched, 26 are one change of the wording of an error message and only 12 are changes in numbers or printed output; some matches are on R&#x27;s own incidental error messages. </p>
 <dl class="ev">
-<dt>Group</dt><dd>result methods of selmodel fits (predict, anova, confint, vcov, residuals, profile)</dd>
-<dt>R reference cases</dt><dd>11</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>10 of the 11 R cases matched, 1 did not; 0 of the 11 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.7e-09 (kind B) (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match: 1 with numeric difference beyond the tolerance; largest relative gap listed among them 1.5e-02; first ids selconfint/bcg-delta1</dd>
+<dt>Group</dt><dd>predict() on rma_uni and rma_ls fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>117</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>117 of the 117 R cases matched, 0 did not; 2 of the 117 are R errors, which Python also raised with the same text in 2; largest relative gap among passing value cases 1.6e-08 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#methods">this group on the Verification page</a>.</p>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 12 of the 117 cases are not checked for names. </p>
+<dl class="ev">
+<dt>Group</dt><dd>predict() on rma_glmm fits (methods comparison)</dd>
+<dt>R reference cases</dt><dd>19</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>19 of the 19 R cases matched, 0 did not; 0 of the 19 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 2.7e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
+<dl class="ev">
+<dt>Group</dt><dd>predict() on rma_ls fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>3</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_ls fits&quot; (10 of 15 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>predict() on selmodel fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 6 per-function groups that replace the group &quot;result methods of selmodel fits&quot; (10 of 11 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>predict() on rma_mv fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>7</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>7 of the 7 R cases matched, 0 did not; 0 of the 7 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 12 per-function groups that replace the group &quot;result methods of rma_mv fits&quot; (42 of 44 cases in all): each case is counted for the function its R call ends in. </p>
+<dl class="ev">
+<dt>Group</dt><dd>predict() on rma_glmm fits (fits comparison)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 1 of the 2 are R errors, which Python also raised with the same text in 1 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 8 per-function groups that replace the group &quot;result methods of rma_glmm fits&quot; (16 of 16 cases in all): each case is counted for the function its R call ends in. 1 of the 2 cases are R errors (R itself stops), so 1 compare computed values. </p>
+<dl class="ev">
+<dt>Group</dt><dd>predict (one non-default value for each of the 29 formal arguments of R&#x27;s predict.rma, predict.rma.ls; each argument tried once on small data)</dd>
+<dt>R reference cases</dt><dd>29</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>27 of the 29 argument rows matched, 2 did not; previous run 27 of 29 (second run of this design on 6 December 2026 (R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, but their author had seen the first run&#x27;s results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. 2 case(s) (predict.rma.ls newscale, predict.rma.ls addz): R numerical noise by the rule fixed before the run: under a change of 1e-12 in one input R&#x27;s own value moves by at least the gap to Python. Set aside as R numerical noise (2): predict.rma.ls newscale, predict.rma.ls addz</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. What a match shows: in 572 of the 701 matches R&#x27;s own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R reference) were named after the comparison, from rules written before it for four of them; none of those rows is counted as a match. Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. 5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. Independent check, with caveats: the verifier&#x27;s own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. Of the 27 matches, R&#x27;s own result changes with the argument in 23, and in 2 it does not (the row shows only that Python accepts the argument). </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_mv_predict">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

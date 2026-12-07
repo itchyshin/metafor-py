@@ -1,0 +1,48 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma, predict, transf_exp_int",
+   "out": ""
+  },
+  {
+   "src": "dat_bcg = load_dataset(\"dat.bcg\")",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=dat_bcg)",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(predict(res, transf=np.exp))",
+   "out": "\n   pred  ci.lb  ci.ub  pi.lb  pi.ub \n 0.4894 0.3441 0.6962 0.1546 1.5490 \n\n"
+  },
+  {
+   "src": "print(predict(res, transf=transf_exp_int, targs={\"tau2\": res.tau2, \"lower\": -4, \"upper\": 4}))",
+   "out": "\n   pred  ci.lb  ci.ub \n 0.5724 0.4024 0.8142 \n\n"
+  },
+  {
+   "src": "print(predict(res, transf=transf_exp_int, targs={\"tau2\": res.tau2}))",
+   "out": "\n   pred  ci.lb  ci.ub \n 0.5724 0.4024 0.8142 \n\n"
+  },
+  {
+   "src": "print(predict(res, transf=transf_exp_int))",
+   "out": "\n   pred  ci.lb  ci.ub \n 0.5724 0.4024 0.8142 \n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 1.7,
+ "python": "3.13.2"
+}

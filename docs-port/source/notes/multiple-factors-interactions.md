@@ -66,7 +66,7 @@ res_wt = mf.rma(dat["yi"], dat["vi"], mods="~ weeks * tester", data=dat, method=
 print(res_wt)
 ```
 
-These snippets run on their own from a clone of the repository (see Getting started).
+These snippets run on their own from the project folder (see Getting started).
 
 ## Output
 

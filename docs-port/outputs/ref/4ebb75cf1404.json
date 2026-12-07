@@ -1,0 +1,36 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset, gosh, plot",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "from metafor import escalc, rma",
+   "out": ""
+  },
+  {
+   "src": "dat = escalc(measure=\"OR\", ai=\"ai\", n1i=\"n1i\", ci=\"ci\", n2i=\"n2i\", data=load_dataset(\"dat.egger2001\"))",
+   "out": ""
+  },
+  {
+   "src": "res = rma(\"yi\", \"vi\", data=dat, method=\"EE\")",
+   "out": ""
+  },
+  {
+   "src": "sav = gosh(res, progbar=False)",
+   "out": ""
+  },
+  {
+   "src": "plot(sav, out=16, breaks=100)",
+   "out": ""
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 14.6,
+ "python": "3.13.2"
+}

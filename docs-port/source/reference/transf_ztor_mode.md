@@ -5,7 +5,7 @@
 # `transf_ztor_mode`
 
 ```{raw} html
-<p class="rd-title sig-summary">Transformation Functions</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.transf_ztor_mode(xi, targs=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/transf.py#L356-L406">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Transformation Functions</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.transf_ztor_mode(xi, targs=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/transf.py#L357-L407">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -79,13 +79,7 @@ print(transf_ztor_mode(z, targs={"tau2": 0.1}))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-[0.24374393 0.58270833 0.85398868]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (1 line)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(transf_ztor_mode(z, targs={&quot;tau2&quot;: 0.1}))</code></p><pre class="out">[0.24374393 0.58270833 0.85398868]</pre></details>
 ```
 
 ## Compared with R
@@ -95,7 +89,7 @@ print(transf_ztor_mode(z, targs={"tau2": 0.1}))
 <dl class="ev">
 <dt>Group</dt><dd>the 58 transf_* functions</dd>
 <dt>R reference cases</dt><dd>849</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>849 of the 849 R cases matched, 0 did not; 135 of the 849 are R errors, which Python also raised with the same text in 135; largest relative gap among passing value cases 8.5e-13 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>849 of the 849 R cases matched, 0 did not; 135 of the 849 are R errors, which Python also raised with the same text in 135; largest relative gap among passing value cases 8.5e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

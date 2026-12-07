@@ -5,7 +5,7 @@
 # `render_selmodel`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_selmodel(</span><span class="sig-l">    x, digits=None, showfit=False, signif_stars=True, signif_legend=None,</span><span class="sig-l">    num=False, legend=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L307-L430">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_selmodel(</span><span class="sig-l">    x, digits=None, showfit=False, signif_stars=True, signif_legend=None,</span><span class="sig-l">    num=False, legend=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L361-L485">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -96,7 +96,17 @@ render_summary_rma_mv(
 ## Compared with R
 
 ```{raw} html
-<div class="status-tr"><p><strong>Checked against R (translation test, 1 of 1).</strong> This name&#x27;s group (5 exported names) passed a translation test: 1 tests, each comparing the Python result with a stored R <code>metafor</code> 5.3-4 output file on simulated data; 1 passed. The tests were run once for this documentation build (the test record gives the command); the site generator itself runs no test. One test can compare many values, so these are test counts, not R case counts. None of the project&#x27;s recorded comparison reports covers this name, so there is no R case count or recorded tolerance, and the label is weaker than Partly matches R.</p></div>
+<div class="status-ok"><p><strong>Measured, 1 case set aside.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. 1 unmatched case is set aside as R numerical noise (the record&#x27;s own R-against-R check, with one input moved by 1e-12, moves R by more than the tolerance); every other recorded case matched and no other unmatched case is recorded for any group of this name.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>print.rma.uni of rma.uni.selmodel fits (printed text; types beta, halfnorm, negexp, logistic, power, stepfun)</dd>
+<dt>R reference cases</dt><dd>33</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 33 R cases matched, 1 did not; 1 of the 33 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. sel/FE: R noise: under a change of 1e-12 in an input R moves 0.0032 to 0.007 in the differing tokens, the gaps to Python are 0.0004 to 0.001, so the case is not reproducible in R itself. Set aside as R numerical noise (1): sel/FE</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun, second: the first comparison gave 191 of 210 (printers); <code>metafor</code> for Python was then fixed (class-check texts, number formatting in format_real) and only the Python side was rerun, which gave 200 of 210; after further fixes elsewhere in the package it was rerun once more on 6 December 2026 and gave 200 of 210, with no case changed in either direction. Each rerun used the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 200 matches in this comparison, 11 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
+<p><strong>Cases set aside as R numerical noise (1).</strong> <code>sel/FE</code> (group "print.rma.uni of rma.uni.selmodel fits (printed text; types beta, halfnorm, negexp, logistic, power, stepfun)"). In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#printers_selperm_render_selmodel_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

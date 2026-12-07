@@ -5,7 +5,7 @@
 # `head_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.head_escalc(x, n=6)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1584-L1616">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.head_escalc(x, n=6)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1672-L1704">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -112,31 +112,21 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, np.asarray(dat[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, lambda c: np.asarray(c[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre></details>
 ```
 
 ```{raw} html
@@ -150,10 +140,18 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 <dl class="ev">
 <dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
 <dt>R reference cases</dt><dd>46</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<dl class="ev">
+<dt>Group</dt><dd>head_escalc (the head of the escalc data sets)</dd>
+<dt>R reference cases</dt><dd>22</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 compared cases matched, 0 did not; first comparison 22 of 22; previous rerun 22 of 22 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Post-fix rerun, not blind: the first comparison matched 256 of 283 cases (27 did not); a first rerun after two fixes (the width rule of the printed layout, and a copy of the data frame so that its attributes reach a column taken from it) matched 258 of 283 (the two printed-output cases that were known to fail); a second rerun, after two more fixes in the fit functions (the measure and the sample sizes are now read from the attributes of a pandas column, and the measure of the second to fourth outcome column of an escalc object is read from that column&#x27;s own attribute), matched 283 of 283. Each rerun was of the Python side alone, against the same stored R results and the same tolerances. 25 cases changed from not matched to matched in the second rerun (27 against the first comparison) and no case changed from matched to not matched, against either earlier run (regressions: none). The two fixes of the second rerun are the changes that the first comparison itself proposed, so a match after them is not independent evidence of agreement. R and Python numbers are compared from 15-digit text, so agreement is shown to about 1e-13 relative at best. Independent check, with caveats: the verifier&#x27;s own comparator gives 283 of 283 (258 and 256 for the earlier runs) and found no loosening. It could not confirm that the package source stayed unchanged while these runs were made: the runs ended about 05:59 on 6 December 2026, and the source files of rma_uni, rma_mv and rma_glmm had a later modification time (06:00) and checksums that differ from those recorded before the runs, so the result holds for the source as it stood at about 05:58 and cannot be reproduced byte for byte now (the working copy is shared and uncommitted, and was being edited by others). The fixes themselves read correctly against R, but the same two files carry unrelated edits of others, so the change cannot be attributed to these fixes alone; one possible side effect was not tested: in rma_mv a measure read from a pandas column&#x27;s attributes may override a measure the user passed. State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version; many source files differed from the last saved state), so the counts are not tied to a release. </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#escalc_methods">this group on the Verification page</a>.</p>
 ```
 

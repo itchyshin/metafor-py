@@ -1,0 +1,108 @@
+{
+ "segments": [
+  {
+   "src": "from metafor import load_dataset",
+   "out": ""
+  },
+  {
+   "src": "import numpy as np",
+   "out": ""
+  },
+  {
+   "src": "import metafor as mf",
+   "out": ""
+  },
+  {
+   "src": "from metafor import *",
+   "out": ""
+  },
+  {
+   "src": "from metafor import vec2mat",
+   "out": ""
+  },
+  {
+   "src": "from metafor import deltamethod",
+   "out": ""
+  },
+  {
+   "src": "from metafor import Factor",
+   "out": ""
+  },
+  {
+   "src": "def _cols(df):  # Python: rcalc/to_long/to_table/to_wide do not accept a DataFrame yet, so pass its columns\n    return {c: df[c].to_numpy() for c in df.columns} if hasattr(df, \"columns\") else df",
+   "out": ""
+  },
+  {
+   "src": "LV = [\"acog.perf\", \"asom.perf\", \"conf.perf\", \"acog.asom\", \"acog.conf\", \"asom.conf\"]",
+   "out": ""
+  },
+  {
+   "src": "tmp = rcalc(\"ri ~ var1 + var2 | study\", ni=\"ni\", data=_cols(load_dataset(\"dat.craft2003\")))",
+   "out": ""
+  },
+  {
+   "src": "V = tmp[\"V\"]",
+   "out": ""
+  },
+  {
+   "src": "dat = {k: tmp[\"dat\"][k] for k in tmp[\"dat\"].keys()}",
+   "out": ""
+  },
+  {
+   "src": "dat[\"var1.var2\"] = Factor(dat[\"var1.var2\"], levels=LV)",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", V, mods=\"~ 0 + var1.var2\", random=\"~ var1.var2 | study\", struct=\"UN\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMultivariate Meta-Analysis Model (k = 51; method: REML)\n\nVariance Components:\n\nouter factor: study     (nlvls = 9)\ninner factor: var1.var2 (nlvls = 6)\n\n            estim    sqrt  k.lvl  fixed      level \ntau^2.1    0.1611  0.4014      9     no  acog.perf \ntau^2.2    0.0604  0.2459      9     no  asom.perf \ntau^2.3    0.0468  0.2163      8     no  conf.perf \ntau^2.4    0.0047  0.0683      9     no  acog.asom \ntau^2.5    0.0125  0.1119      8     no  acog.conf \ntau^2.6    0.0111  0.1052      8     no  asom.conf \n\n           rho.acg.p  rho.asm.p  rho.cnf.  rho.acg.s  rho.acg.c  rho.asm.c   \nacog.perf          1                                                         \nasom.perf     0.9497          1                                              \nconf.perf    -0.6178    -0.5969         1                                    \nacog.asom     0.5491     0.4604   -0.9345          1                         \nacog.conf     0.0432    -0.0495    0.7023    -0.6961          1              \nasom.conf     0.3532     0.2688   -0.1311    -0.0891     0.4193          1   \n           acg.p  asm.p  cnf.  acg.s  acg.c  asm.c \nacog.perf      -      9     8      9      8      8 \nasom.perf     no      -     8      9      8      8 \nconf.perf     no     no     -      8      8      8 \nacog.asom     no     no    no      -      8      8 \nacog.conf     no     no    no     no      -      8 \nasom.conf     no     no    no     no     no      - \n\nTest for Residual Heterogeneity:\nQE(df = 45) = 334.8358, p-val < .0001\n\nTest of Moderators (coefficients 1:6):\nQM(df = 6) = 596.7709, p-val < .0001\n\nModel Results:\n\n                    estimate      se     zval    pval    ci.lb    ci.ub      \nvar1.var2acog.perf   -0.0600  0.1408  -0.4264  0.6698  -0.3359   0.2159      \nvar1.var2asom.perf   -0.1423  0.0917  -1.5527  0.1205  -0.3220   0.0373      \nvar1.var2conf.perf    0.3167  0.0847   3.7393  0.0002   0.1507   0.4827  *** \nvar1.var2acog.asom    0.5671  0.0367  15.4640  <.0001   0.4953   0.6390  *** \nvar1.var2acog.conf   -0.4888  0.0509  -9.6048  <.0001  -0.5886  -0.3891  *** \nvar1.var2asom.conf   -0.4750  0.0506  -9.3900  <.0001  -0.5741  -0.3758  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "R = vec2mat(np.ravel(res.beta))",
+   "out": ""
+  },
+  {
+   "src": "print(np.round(R, 3))",
+   "out": "[[ 1.    -0.06  -0.142  0.317]\n [-0.06   1.     0.567 -0.489]\n [-0.142  0.567  1.    -0.475]\n [ 0.317 -0.489 -0.475  1.   ]]\n"
+  },
+  {
+   "src": "print(np.round(res.vb, 4))",
+   "out": "[[ 0.0198  0.0115 -0.0069  0.0017  0.0004  0.0018]\n [ 0.0115  0.0084 -0.0043  0.0009 -0.0002  0.001 ]\n [-0.0069 -0.0043  0.0072 -0.0017  0.0023 -0.0004]\n [ 0.0017  0.0009 -0.0017  0.0013 -0.0009 -0.0004]\n [ 0.0004 -0.0002  0.0023 -0.0009  0.0026  0.0011]\n [ 0.0018  0.001  -0.0004 -0.0004  0.0011  0.0026]]\n"
+  },
+  {
+   "src": "print(matreg(1, [2, 3, 4], R=(R, [\"perf\", \"acog\", \"asom\", \"conf\"]), V=res.vb))",
+   "out": "\n      estimate      se     zval    pval    ci.lb   ci.ub      \nacog    0.1482  0.1566   0.9465  0.3439  -0.1587  0.4550      \nasom   -0.0536  0.0768  -0.6979  0.4852  -0.2043  0.0970      \nconf    0.3637  0.0910   3.9985  <.0001   0.1854  0.5419  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  },
+  {
+   "src": "tmp = rcalc(\"ri ~ var1 + var2 | study\", ni=\"ni\", data=_cols(load_dataset(\"dat.craft2003\")), rtoz=True)",
+   "out": ""
+  },
+  {
+   "src": "V = tmp[\"V\"]",
+   "out": ""
+  },
+  {
+   "src": "dat = {k: tmp[\"dat\"][k] for k in tmp[\"dat\"].keys()}",
+   "out": ""
+  },
+  {
+   "src": "dat[\"var1.var2\"] = Factor(dat[\"var1.var2\"], levels=LV)",
+   "out": ""
+  },
+  {
+   "src": "res = rma_mv(\"yi\", V, mods=\"~ 0 + var1.var2\", random=\"~ var1.var2 | study\", struct=\"UN\", data=dat)",
+   "out": ""
+  },
+  {
+   "src": "print(res)",
+   "out": "\nMultivariate Meta-Analysis Model (k = 51; method: REML)\n\nVariance Components:\n\nouter factor: study     (nlvls = 9)\ninner factor: var1.var2 (nlvls = 6)\n\n            estim    sqrt  k.lvl  fixed      level \ntau^2.1    0.1747  0.4180      9     no  acog.perf \ntau^2.2    0.0581  0.2410      9     no  asom.perf \ntau^2.3    0.0594  0.2438      8     no  conf.perf \ntau^2.4    0.0095  0.0974      9     no  acog.asom \ntau^2.5    0.0166  0.1290      8     no  acog.conf \ntau^2.6    0.0110  0.1048      8     no  asom.conf \n\n           rho.acg.p  rho.asm.p  rho.cnf.  rho.acg.s  rho.acg.c  rho.asm.c   \nacog.perf          1                                                         \nasom.perf     0.9426          1                                              \nconf.perf    -0.5875    -0.5611         1                                    \nacog.asom     0.6497     0.4954   -0.9122          1                         \nacog.conf    -0.0622    -0.1297    0.8080    -0.6220          1              \nasom.conf     0.2732     0.2499   -0.1899     0.1025     0.1724          1   \n           acg.p  asm.p  cnf.  acg.s  acg.c  asm.c \nacog.perf      -      9     8      9      8      8 \nasom.perf     no      -     8      9      8      8 \nconf.perf     no     no     -      8      8      8 \nacog.asom     no     no    no      -      8      8 \nacog.conf     no     no    no     no      -      8 \nasom.conf     no     no    no     no     no      - \n\nTest for Residual Heterogeneity:\nQE(df = 45) = 272.3337, p-val < .0001\n\nTest of Moderators (coefficients 1:6):\nQM(df = 6) = 400.3526, p-val < .0001\n\nModel Results:\n\n                    estimate      se     zval    pval    ci.lb    ci.ub      \nvar1.var2acog.perf   -0.0746  0.1493  -0.4995  0.6174  -0.3672   0.2180      \nvar1.var2asom.perf   -0.1597  0.0927  -1.7226  0.0850  -0.3414   0.0220    . \nvar1.var2conf.perf    0.3460  0.0965   3.5839  0.0003   0.1568   0.5352  *** \nvar1.var2acog.asom    0.6203  0.0526  11.7875  <.0001   0.5172   0.7234  *** \nvar1.var2acog.conf   -0.5135  0.0623  -8.2369  <.0001  -0.6356  -0.3913  *** \nvar1.var2asom.conf   -0.4872  0.0580  -8.3964  <.0001  -0.6010  -0.3735  *** \n\n---\nSignif. codes:  0 \u2018***\u2019 0.001 \u2018**\u2019 0.01 \u2018*\u2019 0.05 \u2018.\u2019 0.1 \u2018 \u2019 1\n\n"
+  }
+ ],
+ "error": null,
+ "returncode": 0,
+ "seconds": 2.7,
+ "python": "3.13.2"
+}

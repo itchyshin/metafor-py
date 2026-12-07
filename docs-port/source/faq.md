@@ -78,7 +78,7 @@ se_wls_lm = se_wls_fixed * np.sqrt(np.sum(res_w**2 / vi) / (len(yi) - 2))       
 fit_fe_mod = mf.rma_uni(yi, vi, mods=ablat, method="FE")
 ```
 
-The Python snippet runs from a clone of the repository (see Getting started); the data set is read with `load_dataset`, which returns a pandas data frame, so pandas must be installed. Two of the calls warn that some tables have no events in either arm (the double-zero table of the Mantel-Haenszel example); that is expected and is explained below.
+The Python snippet runs from the project folder (see Getting started); the data set is read with `load_dataset`, which returns a pandas data frame, so pandas must be installed. Two of the calls warn that some tables have no events in either arm (the double-zero table of the Mantel-Haenszel example); that is expected and is explained below.
 
 ## Output
 

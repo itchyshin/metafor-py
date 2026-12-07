@@ -5,7 +5,7 @@
 # `bldiag`
 
 ```{raw} html
-<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1690-L1781">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1702-L1793">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -138,19 +138,12 @@ print(Vb)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-{'1': array([[0.0075, 0.003 ],
-       [0.003 , 0.0077]]), '2': array([[0.0057, 0.0009],
-       [0.0009, 0.0008]]), '3': array([[0.0021, 0.0007],
-       [0.0007, 0.0014]]), '4': array([[0.0029, 0.0009],
-       [0.0009, 0.0015]]), '5': array([[0.0148, 0.0072],
-       [0.0072, 0.0304]])}
-[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (32 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(V)</code></p><pre class="out">{&#x27;1&#x27;: array([[0.0075, 0.003 ],
+       [0.003 , 0.0077]]), &#x27;2&#x27;: array([[0.0057, 0.0009],
+       [0.0009, 0.0008]]), &#x27;3&#x27;: array([[0.0021, 0.0007],
+       [0.0007, 0.0014]]), &#x27;4&#x27;: array([[0.0029, 0.0009],
+       [0.0009, 0.0015]]), &#x27;5&#x27;: array([[0.0148, 0.0072],
+       [0.0072, 0.0304]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(Vb)</code></p><pre class="out">[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]
@@ -159,14 +152,12 @@ print(Vb)
  [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
- [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]
-{'Becker et al.': array([[0.0148, 0.0072],
-       [0.0072, 0.0304]]), 'Knowles et al.': array([[0.0021, 0.0007],
-       [0.0007, 0.0014]]), 'Lindhe et al.': array([[0.0057, 0.0009],
-       [0.0009, 0.0008]]), 'Pihlstrom et al.': array([[0.0075, 0.003 ],
-       [0.003 , 0.0077]]), 'Ramfjord et al.': array([[0.0029, 0.0009],
-       [0.0009, 0.0015]])}
-[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(V)</code></p><pre class="out">{&#x27;Becker et al.&#x27;: array([[0.0148, 0.0072],
+       [0.0072, 0.0304]]), &#x27;Knowles et al.&#x27;: array([[0.0021, 0.0007],
+       [0.0007, 0.0014]]), &#x27;Lindhe et al.&#x27;: array([[0.0057, 0.0009],
+       [0.0009, 0.0008]]), &#x27;Pihlstrom et al.&#x27;: array([[0.0075, 0.003 ],
+       [0.003 , 0.0077]]), &#x27;Ramfjord et al.&#x27;: array([[0.0029, 0.0009],
+       [0.0009, 0.0015]])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(Vb)</code></p><pre class="out">[[0.0075 0.003  0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.003  0.0077 0.     0.     0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0057 0.0009 0.     0.     0.     0.     0.     0.    ]
  [0.     0.     0.0009 0.0008 0.     0.     0.     0.     0.     0.    ]
@@ -175,7 +166,7 @@ print(Vb)
  [0.     0.     0.     0.     0.     0.     0.0029 0.0009 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.0009 0.0015 0.     0.    ]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
- [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]
+ [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]</pre></details>
 ```
 
 ```{raw} html
@@ -189,14 +180,14 @@ print(Vb)
 <dl class="ev">
 <dt>Group</dt><dd>blsplit, bldiag</dd>
 <dt>R reference cases</dt><dd>107</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 107 R cases matched, 0 did not; 8 of the 107 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 1.6e-15 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>107 of the 107 R cases matched, 0 did not; 8 of the 107 are R errors, which Python also raised with the same text in 8; largest relative gap among passing value cases 1.6e-15 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <dl class="ev">
 <dt>Group</dt><dd>bldiag, blsplit, vec2mat</dd>
 <dt>R reference cases</dt><dd>36</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

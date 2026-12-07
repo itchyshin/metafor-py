@@ -9,7 +9,7 @@ orphan: true
 # `rma.peto`
 
 ```{raw} html
-<p class="rd-title">Meta-Analysis via Peto&#x27;s Method</p><p class="small">R help page <a href="rma.peto.html"><code>rma.peto</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_peto.html"><code>rma_peto</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Meta-Analysis via Peto&#x27;s Method</p><p class="small">R help page <a href="rma.peto.html"><code>rma.peto</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../rma_peto.html"><code>rma_peto</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -97,30 +97,23 @@ print(rma_peto(ai="tpos", bi="tneg", ci="cpos", di="cneg", data=dat_bcg))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-Equal-Effects Model (k = 13)
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (18 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(rma_peto(ai=&quot;tpos&quot;, bi=&quot;tneg&quot;, ci=&quot;cpos&quot;, di=&quot;cneg&quot;, data=dat_bcg))</code></p><pre class="out">Equal-Effects Model (k = 13)
 
 I^2 (total heterogeneity / total variability):  92.85%
 H^2 (total variability / sampling variability): 13.98
 
 Test for Heterogeneity: 
-Q(df = 12) = 167.7302, p-val < .0001
+Q(df = 12) = 167.7302, p-val &lt; .0001
 
 Model Results (log scale):
 
 estimate      se      zval    pval    ci.lb    ci.ub 
- -0.4744  0.0407  -11.6689  <.0001  -0.5541  -0.3948 
+ -0.4744  0.0407  -11.6689  &lt;.0001  -0.5541  -0.3948 
 
 Model Results (OR scale):
 
 estimate   ci.lb   ci.ub 
-  0.6222  0.5746  0.6738
+  0.6222  0.5746  0.6738 </pre></details>
 ```
 
 ```{raw} html

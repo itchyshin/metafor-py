@@ -5,7 +5,7 @@
 # `rbind_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rbind_escalc(*args, deparse_level=1)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1067-L1169">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rbind_escalc(*args, deparse_level=1)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1153-L1255">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -117,26 +117,19 @@ print(dat)
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   trial               author year tpos  tneg cpos  cneg ablat      alloc 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (29 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(dat)</code></p><pre class="out">   trial               author year tpos  tneg cpos  cneg ablat      alloc 
 1      1              Aronson 1948    4   119   11   128    44     random 
-2      2     Ferguson & Simes 1949    6   300   29   274    55     random 
+2      2     Ferguson &amp; Simes 1949    6   300   29   274    55     random 
 3      3      Rosenthal et al 1960    3   228   11   209    42     random 
-4      4    Hart & Sutherland 1977   62 13536  248 12619    52     random 
+4      4    Hart &amp; Sutherland 1977   62 13536  248 12619    52     random 
 5      5 Frimodt-Moller et al 1973   33  5036   47  5761    13  alternate 
-6      6      Stein & Aronson 1953  180  1361  372  1079    44  alternate 
+6      6      Stein &amp; Aronson 1953  180  1361  372  1079    44  alternate 
 7      7     Vandiviere et al 1973    8  2537   10   619    19     random 
 8      8           TPT Madras 1980  505 87886  499 87892    13     random 
-9      9     Coetzee & Berjak 1968   29  7470   45  7232    27     random 
+9      9     Coetzee &amp; Berjak 1968   29  7470   45  7232    27     random 
 10    10      Rosenthal et al 1961   17  1699   65  1600    42 systematic 
 11    11       Comstock et al 1974  186 50448  141 27197    18 systematic 
-12    12   Comstock & Webster 1969    5  2493    3  2338    33 systematic 
+12    12   Comstock &amp; Webster 1969    5  2493    3  2338    33 systematic 
 13    13       Comstock et al 1976   27 16886   29 17825    33 systematic 
         yi     vi 
 1  -0.8893 0.3256 
@@ -151,7 +144,7 @@ print(dat)
 10 -1.3713 0.0730 
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
-13 -0.0173 0.0714
+13 -0.0173 0.0714 </pre></details>
 ```
 
 ```{raw} html
@@ -181,31 +174,21 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (19 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, np.asarray(dat[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 
-
-
-  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getitem_escalc(dat, lambda c: np.asarray(c[&quot;alloc&quot;]) == &quot;random&quot;))</code></p><pre class="out">  trial            author year tpos  tneg cpos  cneg ablat  alloc      yi     vi 
 1     1           Aronson 1948    4   119   11   128    44 random -0.8893 0.3256 
-2     2  Ferguson & Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
+2     2  Ferguson &amp; Simes 1949    6   300   29   274    55 random -1.5854 0.1946 
 3     3   Rosenthal et al 1960    3   228   11   209    42 random -1.3481 0.4154 
-4     4 Hart & Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
+4     4 Hart &amp; Sutherland 1977   62 13536  248 12619    52 random -1.4416 0.0200 
 7     7  Vandiviere et al 1973    8  2537   10   619    19 random -1.6209 0.2230 
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
-9     9  Coetzee & Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564
+9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre></details>
 ```
 
 ```{raw} html
@@ -219,7 +202,7 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 <dl class="ev">
 <dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
 <dt>R reference cases</dt><dd>46</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (re-run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

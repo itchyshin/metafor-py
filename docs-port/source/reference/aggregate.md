@@ -5,7 +5,7 @@
 # `aggregate`
 
 ```{raw} html
-<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L304-L308">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L360-L364">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -145,14 +145,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python (the first 60 lines):</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-   district school study   year      yi     vi ki 
+<details class="ex-output"><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (80 lines, click to show)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   district school study   year      yi     vi ki 
 1        11    2.5   2.5 1976.0 -0.1257 0.0324  4 
 2        12    2.5   6.5 1989.0  0.0665 0.0040  4 
 3        18    2.0  10.0 1994.0  0.3503 0.0067  3 
@@ -163,10 +156,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 8        86    4.5  37.5 1997.0 -0.0288 0.0001  8 
 9        91    3.5  44.5 2000.0  0.2505 0.0018  6 
 10      108    3.0  50.0 2000.0  0.0150 0.0061  5 
-11      644    2.5  54.5 1994.5  0.1619 0.0187  4 
-
-
-   study esid   id      yi     vi pubstatus  year deltype 
+11      644    2.5  54.5 1994.5  0.1619 0.0187  4 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   study esid   id      yi     vi pubstatus  year deltype 
 1      1  3.5  3.5  0.1629 0.0197         1   4.5 general 
 2      2  2.0  8.0  0.4060 0.0056         1   1.5 general 
 3      3  5.5 14.5  1.0790 0.0832         1  -7.7 general 
@@ -183,10 +173,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 14    14  3.5 72.5  0.0356 0.0014         1  -1.5 general 
 15    15  2.0 77.0  0.0908 0.1269         1 -13.5 general 
 16    16  8.5 86.5  0.0181 0.0169         1   2.5  covert 
-17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general 
-
-
-   study esid   id      yi     vi pubstatus  year deltype 
+17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   study esid   id      yi     vi pubstatus  year deltype 
 1      1  3.5  3.5  0.1629 0.0197         1   4.5 general 
 2      2  2.0  8.0  0.4060 0.0056         1   1.5 general 
 3      3  5.5 14.5  1.0790 0.0832         1  -7.7 general 
@@ -203,14 +190,28 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 14    14  3.5 72.5  0.0356 0.0014         1  -1.5 general 
 15    15  2.0 77.0  0.0908 0.1269         1 -13.5 general 
 16    16  8.5 86.5  0.0181 0.0169         1   2.5  covert 
-17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general 
-
-
-   study esid   id      yi     vi pubstatus  year deltype 
+17    17  3.5 97.5 -0.0552 0.0072         1   5.5 general </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(agg)</code></p><pre class="out">   study esid   id      yi     vi pubstatus  year deltype 
 1      1  3.5  3.5  0.1275 0.0190         1   4.5 general 
 2      2  2.0  8.0  0.3922 0.0059         1   1.5 general 
 3      3  5.5 14.5  0.9909 0.0783         1  -7.7 general 
 4      4  1.0 20.0 -0.0447 0.0331         1  -7.5 general 
+5      5  1.0 21.0  1.5490 0.1384         1 -11.5 general 
+6      6  3.0 24.0 -0.0838 0.0193         1   5.5 general 
+7      7  3.5 29.5  1.0821 0.0573         1   3.5 general 
+8      8  1.0 33.0  0.3695 0.0199         1   1.5 general 
+9      9  1.5 34.5  0.1372 0.0287         1   5.5 general 
+10    10  3.0 38.0  0.1025 0.0102         1   4.5 general 
+11    11 11.5 51.5  0.4522 0.0093         0  -6.5 general 
+12    12  3.0 65.0  0.2840 0.0028         0   4.5   overt 
+13    13  1.5 68.5  0.3016 0.0117         1  -3.5 general 
+14    14  3.5 72.5  0.0334 0.0012         1  -1.5 general 
+15    15  2.0 77.0  0.0827 0.1359         1 -13.5 general 
+16    16  8.5 86.5 -0.2268 0.0176         1   2.5  covert 
+17    17  3.5 97.5 -0.0914 0.0071         1   5.5 general </pre><p class="small ex-call">Printed by <code class="ex-call-src">print({k: v[:8] for k, v in long.items()})</code></p><pre class="out">{&#x27;study&#x27;: array([&#x27;Alegret (2001)&#x27;, &#x27;Barichella (2003)&#x27;, &#x27;Barichella (2003)&#x27;,
+       &#x27;Berney (2002)&#x27;, &#x27;Burchiel (1999)&#x27;, &#x27;Burchiel (1999)&#x27;,
+       &#x27;Burchiel (1999)&#x27;, &#x27;Chen (2003)&#x27;], dtype=object), &#x27;mdur&#x27;: array([16.1, 13.5, 13.5, 13.6, 13.6, 13.6, 13.6, 12.1]), &#x27;mbase&#x27;: array([53.6, 45.3, 45.3, 45.6, 48. , 48. , 48. , 65.7]), &#x27;time&#x27;: array([1., 1., 3., 1., 1., 2., 3., 2.]), &#x27;yi&#x27;: array([-33.4, -20. , -30. , -21.1, -20. , -20. , -18. , -32.9]), &#x27;vi&#x27;: array([ 14.3,   7.3,   5.7,   7.3,   8. ,   8. ,   5. , 125. ])}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print({k: np.asarray(agg[k])[:5] for k in (&quot;mdur&quot;, &quot;mbase&quot;, &quot;time&quot;, &quot;yi&quot;, &quot;vi&quot;)})</code></p><pre class="out">{&#x27;mdur&#x27;: array([16.1, 13.5, 13.6, 13.6, 12.1]), &#x27;mbase&#x27;: array([53.6, 45.3, 45.6, 48. , 65.7]), &#x27;time&#x27;: array([1., 2., 1., 2., 2.]), &#x27;yi&#x27;: array([-33.4       , -28.13718332, -21.1       , -17.22907957,
+       -32.9       ]), &#x27;vi&#x27;: array([ 14.3       ,   5.61151079,   7.3       ,   4.56237127,
+       125.        ])}</pre></details>
 ```
 
 ```{raw} html
@@ -220,7 +221,24 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 ## Compared with R
 
 ```{raw} html
-<div class="status-nv"><p><strong>NOT VERIFIED against R.</strong> No comparison with R is on record for this name yet, so treat its results as unchecked (not as wrong).</p><p>The name appears in project notes (overall summary of the recorded R comparison): 9 line(s); project notes (fresh comparison with R 5.3-4, 3 December 2026): 1 line(s), but no row of those reports compares it with R.</p></div>
+<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;aggregate() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;aggregate() on escalc objects (struct CS, CAR, CS+CAR, ID, V; weighted; rho variants; edges)&quot;, matched: 28 of 28 recorded R cases.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>aggregate() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 2 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/aggregate/df, base/aggregate/list: the generic given a plain data frame or list: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<dl class="ev">
+<dt>Group</dt><dd>aggregate() on escalc objects (struct CS, CAR, CS+CAR, ID, V; weighted; rho variants; edges)</dd>
+<dt>R reference cases</dt><dd>28</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>28 of the 28 R cases matched, 0 did not; 8 of the 28 are R errors, which Python also raised with the same text in 8 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_aggregate_generic_base_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

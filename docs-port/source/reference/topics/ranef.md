@@ -9,7 +9,7 @@ orphan: true
 # `ranef`
 
 ```{raw} html
-<p class="rd-title">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="ranef.html"><code>ranef</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranef.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranef</code>, <code>ranef.rma.uni</code>, <code>ranef.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranef.html"><code>ranef</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../ranef_mv.html"><code>ranef_mv</code></a> <span class="badge tr" title="Checked against R (translation test, 5 of 5)">Checked against R (translation test, 5 of 5)</span></li></ul>
+<p class="rd-title">Best Linear Unbiased Predictions for &#x27;rma.uni&#x27; and &#x27;rma.mv&#x27; Objects</p><p class="small">R help page <a href="ranef.html"><code>ranef</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/ranef.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>ranef</code>, <code>ranef.rma.uni</code>, <code>ranef.rma.mv</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../ranef.html"><code>ranef</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../ranef_mv.html"><code>ranef_mv</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -28,7 +28,7 @@ orphan: true
 :class: rd-verbatim
 
 # S3 method for class 'rma.uni'
-ranef(x, level=None, transf=None, targs=None, **ddd)
+ranef(x, level=None, digits=None, transf=None, targs=None, **ddd)
 # S3 method for class 'rma.mv'
 ranef_mv(
     x, level=None, digits=None, transf=None, targs=None, verbose=False,
@@ -94,14 +94,7 @@ print(ranef(res))
 ```
 
 ```{raw} html
-<p class="small ex-out">What this prints with <code>metafor</code> for Python:</p>
-```
-
-```{code-block} text
-:class: rd-verbatim
-
-
-      pred     se   pi.lb   pi.ub 
+<details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (15 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(ranef(res))</code></p><pre class="out">      pred     se   pi.lb   pi.ub 
 1  -0.0857 0.4092 -0.8877  0.7163 
 2  -0.5372 0.3638 -1.2501  0.1758 
 3  -0.2724 0.4296 -1.1144  0.5696 
@@ -114,7 +107,7 @@ print(ranef(res))
 10 -0.5326 0.2837 -1.0886  0.0234 
 11  0.3609 0.2046 -0.0401  0.7618 
 12  0.4298 0.4491 -0.4504  1.3100 
-13  0.5678 0.2821  0.0149  1.1207
+13  0.5678 0.2821  0.0149  1.1207 </pre></details>
 ```
 
 ```{raw} html
