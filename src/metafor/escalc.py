@@ -559,6 +559,12 @@ class Escalc:
     def keys(self):
         return list(self._cols)
 
+    def head(self, n=6):
+        """First ``n`` rows. R has no ``head.escalc``: ``head()`` comes from ``data.frame``, so this method
+        belongs to the class and is not one of those that ``register_escalc_methods`` adds."""
+        from .escalc_methods import head_escalc
+        return head_escalc(self, n)
+
     @property
     def columns(self):
         return self.keys()

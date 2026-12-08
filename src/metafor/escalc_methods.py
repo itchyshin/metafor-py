@@ -88,6 +88,33 @@ class AttrArray(np.ndarray):
             out.attrs = {}
         return out
 
+    def __array_wrap__(self, arr, context=None, return_scalar=False):
+        out = super().__array_wrap__(arr, context, return_scalar)
+        if isinstance(out, AttrArray):
+            if out.ndim == 0:           # R: sum(x), mean(x), max(x) are plain numbers
+                return out.view(np.ndarray)[()]
+            if out.dtype == bool:       # R: x > 0 and is.na(x) drop the attributes
+                out.attrs = {}
+        return out
+
+    def round(self, decimals=0, out=None):
+        """R: round() keeps the attributes (``np.round(x)`` comes here too)."""
+        if out is not None:
+            return self.view(np.ndarray).round(decimals, out=out)
+        res = np.asarray(self).round(decimals).view(AttrArray)
+        res.attrs, res.kind = _copy.deepcopy(self.attrs), self.kind
+        return res
+
+    def sort(self, *args, **kwargs):       # also np.sort(x); R: sort(x) drops the attributes
+        super().sort(*args, **kwargs)
+        self.attrs = {}
+
+    def cumsum(self, *args, **kwargs):     # also np.cumsum(x); R: cumsum(x) drops the attributes
+        return np.asarray(self).cumsum(*args, **kwargs).view(AttrArray)
+
+    def cumprod(self, *args, **kwargs):
+        return np.asarray(self).cumprod(*args, **kwargs).view(AttrArray)
+
 
 # ---------------------------------------------------------------------------------------------
 # small R helpers
@@ -856,7 +883,7 @@ def getitem_escalc(x, i=_MISSING, j=_MISSING, drop=_MISSING, list_style=False):
     names = [t.names[k] for k in cols]
     if drop and len(cols) == 1:
         k = cols[0]
-        if rows is None:
+        if rows is None or (isinstance(i, slice) and i == slice(None)):   # R: x[, "yi"]
             return AttrArray(t.cols[k].copy(), _copy.deepcopy(t.cattrs[k]), t.kinds[k])
         return AttrArray(_take(t.cols[k], t.kinds[k], rows), None, t.kinds[k])
     if drop and rows is not None and len(rows) == 1 and len(cols) > 1:
@@ -2195,7 +2222,7 @@ def register_escalc_methods(cls=Escalc):
 
     After this call an ``Escalc`` object supports ``x[...]`` indexing and item assignment
     (:func:`getitem_escalc`, :func:`dollar_assign_escalc`), ``len(x)``, ``str(x)`` and ``repr(x)``,
-    and the methods ``x.summary()``, ``x.aggregate()``, ``x.print()``, ``x.format()``, ``x.head()``
+    and the methods ``x.summary()``, ``x.aggregate()``, ``x.print()``, ``x.format()``
     and the static ``Escalc.cbind`` and ``Escalc.rbind``. The package calls this function on import,
     so it is only needed after :func:`unregister_escalc_methods`.
 
@@ -2224,7 +2251,7 @@ def register_escalc_methods(cls=Escalc):
     table = {
         "__getitem__": _esc_getitem, "__setitem__": _esc_setitem, "__len__": _esc_len, "__str__": _esc_str,
         "__repr__": _esc_str, "summary": summary_escalc, "aggregate": aggregate_escalc, "print": _esc_print,
-        "format": _esc_format, "head": head_escalc, "cbind": staticmethod(cbind_escalc),
+        "format": _esc_format, "cbind": staticmethod(cbind_escalc),
         "rbind": staticmethod(rbind_escalc),
     }
     for name, fn in table.items():

@@ -1159,6 +1159,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             vb = stXAX @ X.T @ A @ M @ A @ X @ stXAX
             RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
         if test in ("knha", "adhoc"):
+            if np.isnan(RSS_knha):
+                raise ValueError("missing value where TRUE/FALSE needed")   # R stops here too
             s2w = 0.0 if RSS_knha <= _EPS else RSS_knha / (k - p)
     else:
         stXX = _invcalc(X, np.eye(k), k)
@@ -1172,6 +1174,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             stXWX = _invcalc(X, W, k)
             beta_knha = stXWX @ (X.T @ W) @ Y
             RSS_knha = float(np.sum(wi * (yi - X @ beta_knha) ** 2))
+            if np.isnan(RSS_knha):
+                raise ValueError("missing value where TRUE/FALSE needed")   # R stops here too
             s2w = 0.0 if RSS_knha <= _EPS else RSS_knha / (k - p)
     if test == "adhoc" and s2w < 1:
         s2w = 1.0
@@ -1280,9 +1284,12 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     if model == "rma.uni" and not int_only and _is_nested_int_only(X) and not ddd.get("skipr2"):
         _vmsg(verbose, "Computing R^2 ...")
         if inf_lm_stop:
-            raise ValueError("error in evaluating the argument 'object' in selecting a method for function 'summary': "
-                             "NA/NaN/Inf in 'y'")
-        R2 = _pseudo_r2(meth, r2def, yi, vi, X, beta, tau2_v, weights, weighted, test, con, wi, k, ll_ML, ll_REML,
+            # R: lm() leaves out rows of weight 0 before it looks for infinite values; R^2 is then NaN
+            lmw = np.ones(k) if not weighted else np.asarray(wi if weights is None else weights, dtype=float)
+            if np.any(lmw[np.isinf(yi)] != 0):
+                raise ValueError("error in evaluating the argument 'object' in selecting a method for function "
+                                 "'summary': NA/NaN/Inf in 'y'")
+        R2 = np.nan if inf_lm_stop else _pseudo_r2(meth, r2def, yi, vi, X, beta, tau2_v, weights, weighted, test, con, wi, k, ll_ML, ll_REML,
                         dev_ML, dev_REML, methods)
     if ddd.get("pleasedonotreportI2thankyouverymuch"):
         I2 = H2 = np.nan
