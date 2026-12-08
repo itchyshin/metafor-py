@@ -84,7 +84,7 @@ _R_RESERVED = ("if", "else", "repeat", "while", "function", "for", "next", "brea
                "NaN", "NA", "NA_integer_", "NA_real_", "NA_character_", "in")
 
 
-class RanefList(dict):
+class _RanefList(dict):
     """The result of ``ranef()`` for an :func:`rma_mv` fit: a dict of tables keyed like R's list of data frames.
     ``str()`` / ``format()`` give what R's print() writes."""
 
@@ -176,7 +176,7 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
     Hmat = x.X @ stXWX @ x.X.T @ W
     ei = np.asarray(x.yi, dtype=float) - x.X @ np.asarray(x.beta, dtype=float).ravel()
     I = np.eye(x.k)
-    out, vc = RanefList(), {}
+    out, vc = _RanefList(), {}
     if x.withS:
         for j in range(x.sigma2s):
             nl = int(x.s_nlevels[j])
@@ -236,8 +236,8 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
             vc[nm] = vp
     if callable(transf):
         for nm, fr in out.items():
-            if fr is None:
-                continue
+            if fr is None:     # R: the transformation is applied to NULL
+                raise TypeError("non-numeric argument to mathematical function")
             vals = [fr.intrcpt, fr.pi_lb, fr.pi_ub]
             if targs is None:
                 vals = [np.asarray(transf(v), dtype=float) for v in vals]

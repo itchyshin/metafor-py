@@ -335,13 +335,13 @@ class RFrame:
                       _make_unique([self.row_names[i] for i in idx], "."))
 
     def select(self, positions):
-        return RFrame([self._names[i] for i in positions], [self._cols[i] for i in positions], self.row_names)
+        return RFrame(_make_unique([self._names[i] for i in positions], "."), [self._cols[i] for i in positions], self.row_names)
 
     def set_col(self, name, col):
         if name in self._names:
             self._cols[self._names.index(name)] = col
         else:
-            self._names.append(name)
+            self._names = _make_unique(self._names, ".") + [name]
             self._cols.append(col)
 
     def copy(self):

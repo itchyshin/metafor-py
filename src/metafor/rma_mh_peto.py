@@ -12,7 +12,7 @@ import math
 import sys
 import warnings
 from ._print import set_digits as _set_digits
-from ._chksum import ChksumMixin
+from ._chksum import Rma
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -24,8 +24,8 @@ from .rma_uni import FitStats, NotImplementedInPort, _level
 from .rma_util import r_make_unique, slab_has_na, slab_as_list, na_action_arg
 
 
-class RmaMh(ChksumMixin):
-    """Result of rma_mh() (class c("rma.mh", "rma")); attribute names follow R ('.' -> '_')."""
+class _MhPeto(Rma):
+    """What the rma.mh and rma.peto results share."""
     _chk = ("yi", "vi")
 
     def __getitem__(self, key):
@@ -52,9 +52,17 @@ class RmaMh(ChksumMixin):
         return SummaryRma(self, digits)
 
 
-class RmaPeto(RmaMh):
+class RmaMh(_MhPeto):
+    """Result of rma_mh() (class c("rma.mh", "rma")); attribute names follow R ('.' -> '_')."""
+
+
+class RmaPeto(_MhPeto):
     """Result of rma_peto() (class c("rma.peto", "rma"))."""
 
+
+# R's rma.peto does not inherit from rma.mh, so RmaMh is not in RmaPeto's base classes.  The package's own
+# isinstance(x, RmaMh) tests mean "either of the two", which this registration keeps.
+RmaMh.register(RmaPeto)
 
 
 _NA = float("nan")
@@ -482,6 +490,8 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
     _finish(res, beta, se, level, QE, QEp, I2, H2, yi, vi, k_yi, fstats, tab, measure)
     res.CO, res.COp, res.MH, res.MHp, res.BD, res.BDp, res.TA, res.TAp = CO, COp, MH, MHp, BD, BDp, TA, TAp
     res.k_pos = k_pos
+    # R: rma.mh() lists all eight cell types in outdat, NA for the ones this measure does not use (rma.peto() does not)
+    res.outdat = {nm: res.outdat.get(nm, np.nan) for nm in ("ai", "bi", "ci", "di", "x1i", "x2i", "t1i", "t2i")}
     res.add, res.to, res.drop00, res.correct = add, to, drop00, correct
     res.na_action = na_action
     res.digits = _set_digits(digits)   # R: .set.digits(): the full named vector, kept with the fit

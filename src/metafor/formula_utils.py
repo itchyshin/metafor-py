@@ -242,6 +242,11 @@ def _factor_levels(v, known=None):
     return arr, miss, levels
 
 
+def _is_logical(v):
+    vals = [z for z in np.atleast_1d(np.asarray(v, dtype=object)) if not (z is None or type(z).__name__ == "NAType" or (isinstance(z, float) and math.isnan(z)))]
+    return bool(vals) and all(isinstance(z, (bool, np.bool_)) for z in vals)
+
+
 def _level_label(v):
     if isinstance(v, (bool, np.bool_)):
         return "TRUE" if v else "FALSE"
@@ -279,8 +284,9 @@ def _atom(token, data, k):
         raise FormulaError("Unsupported term '%s' in formula." % t)
     v = _colvals(data, t)
     known, ordered = factor_info(data, t, v)
-    if known is not None or _is_char(v):
-        arr, miss, levels = _factor_levels(v, known)
+    logical = known is None and _is_logical(v)
+    if known is not None or logical or _is_char(v):
+        arr, miss, levels = _factor_levels(v, [False, True] if logical else known)
         return ("fac", arr, miss, levels, t, ordered)
     return ("num", _numeric(v, k, t)[:, None], [t])
 

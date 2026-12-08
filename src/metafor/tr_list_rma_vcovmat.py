@@ -17,7 +17,7 @@ import numpy as np
 
 from ._print import spaced as _spaced
 from .reshape import RFrame, RArray, _wrap
-from .uni_methods import ListRma, NamedVec
+from .uni_methods import ListRma, NamedVec, PredictRma, _CumulList
 
 __all__ = ["subset_list_rma", "set_list_rma", "head_list_rma", "tail_list_rma", "as_data_frame_list_rma",
            "as_matrix_list_rma", "as_vcovmat", "vcov_mat", "subset_vcovmat", "format_vcovmat", "as_data_frame_anova",
@@ -94,7 +94,9 @@ def subset_list_rma(x, i=None):
         out["slab"] = slab[idx]
     if cols and len(np.atleast_1d(out[cols[0]])) == 0:
         return None
-    return type(x)(**out)   # R: the subset keeps the class (e.g. c("predict.matreg", "list.rma"))
+    # R: the subset of a predict.rma or cumul.rma object is just "list.rma"
+    cls = ListRma if type(x) in (PredictRma, _CumulList) else type(x)
+    return cls(**out)
 
 
 def set_list_rma(x, name, value):
@@ -103,13 +105,13 @@ def set_list_rma(x, name, value):
     key = _pkey(name)
     if key in d:
         d[key] = value
-        return ListRma(**d)
+        return type(x)(**d)
     keys = list(d)
     pos = keys.index("slab")
     new = {k: d[k] for k in keys[:pos]}
     new[key] = value
     new.update({k: d[k] for k in keys[pos:]})
-    return ListRma(**new)
+    return type(x)(**new)
 
 
 def _nrows(x):

@@ -300,7 +300,7 @@ def test_rma_derives_bi_and_di():
 
 
 def test_rma_from_yi_vi_keeps_no_counts():
-    assert all(v is None for v in fit("rhD").outdat_f.values())
+    assert all(np.isnan(v) for v in fit("rhD").outdat_f.values())   # R: every element is NA
 
 
 # ---------------------------------------------------------------- 3. profile: stored title and label

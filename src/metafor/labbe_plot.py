@@ -106,7 +106,7 @@ def labbe(x, xlim=None, ylim=None, lim=None, xlab=None, ylab=None, flip=False, c
 
     def f(name):
         v = outdat.get(name)
-        return None if v is None else np.array(v, float)
+        return None if v is None or np.ndim(v) == 0 else np.array(v, float)
 
     dat_ai, dat_bi, dat_ci, dat_di = f("ai"), f("bi"), f("ci"), f("di")
     dat_x1i, dat_x2i, dat_y1i, dat_y2i = f("x1i"), f("x2i"), f("t1i"), f("t2i")

@@ -33,7 +33,7 @@ import math
 import re
 import warnings
 from ._warn import MetaforWarning
-from ._chksum import ChksumMixin
+from ._chksum import Rma
 
 import numpy as np
 from ._rhelp import quantile7 as _q7
@@ -315,7 +315,7 @@ def _bldiag(mats):
 # result class
 # ---------------------------------------------------------------------------
 
-class RmaMv(ChksumMixin):
+class RmaMv(Rma):
     """Fitted model of class c("rma.mv", "rma"); attribute names follow R ('.' -> '_')."""
     _chk = ("yi", "V", "X")
 

@@ -198,6 +198,19 @@ class ListRma:
             return repr(self)
 
 
+class PredictRma(ListRma):
+    """The result of predict() (R: class "predict.rma")."""
+
+
+class CumulRma:
+    """Marker of a cumul() result (R: class "cumul.rma")."""
+
+
+class _CumulList(ListRma, CumulRma):
+    def __repr__(self):
+        return "<ListRma %s>" % ", ".join(self.__dict__)
+
+
 def _frame_text(d):
     """R: print.data.frame() of a result that R returns as a data frame (dfbetas.rma.mv and the tables of
     ranef.rma.mv; the port keeps the columns and the row names in a ListRma)."""
@@ -1062,7 +1075,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
         not_na = x_not_na if per_study else ~np.isnan(pred)
     if na == "na.fail" and not x_not_na.all():
         raise ValueError("Missing values in results.")
-    out = ListRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
+    out = PredictRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
                   pi_lb=pi_lb[not_na], pi_ub=pi_ub[not_na], cr_lb=pi_lb[not_na], cr_ub=pi_ub[not_na])
     if prob is not None:
         out.prob = probval[not_na]
@@ -1156,7 +1169,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
     vslab = slab
     if k_new == 1:
         slab = np.array([""], dtype=object)
-    out = ListRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
+    out = PredictRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
                   pi_lb=pi_lb[not_na], pi_ub=pi_ub[not_na], cr_lb=pi_lb[not_na], cr_ub=pi_ub[not_na])
     if prob is not None:
         out.prob = probval[not_na]
@@ -1412,7 +1425,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
             not_na = x_not_na if newscale is None else ~np.isnan(pred)
     if na == "na.fail" and not x_not_na.all():
         raise ValueError("Missing values in results.")
-    out = ListRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
+    out = PredictRma(pred=pred[not_na], se=se[not_na], ci_lb=ci_lb[not_na], ci_ub=ci_ub[not_na],
                   pi_lb=pi_lb[not_na], pi_ub=pi_ub[not_na], cr_lb=pi_lb[not_na], cr_ub=pi_ub[not_na])
     if prob is not None:
         out.prob = probval[not_na]

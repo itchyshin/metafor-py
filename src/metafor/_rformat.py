@@ -131,6 +131,9 @@ def frame_lines(names, cols, row_names):
         if hasattr(c, "levels"):  # Factor (reshape) or RFactor (_rhelp)
             vals = c.as_list() if hasattr(c, "as_list") else list(c.values)
             strs.append(["<NA>" if v is None else str(v) for v in vals])
+        elif np.asarray(c).dtype.kind == "f":
+            from .tr_print_permutest_gosh_profile_selmodel import format_real
+            strs.append([s.strip() for s in format_real(np.asarray(c))])
         else:
             strs.append(atomic_strings(np.asarray(c).tolist(), quote=False)[0])
     return df_lines(list(row_names), list(names), strs, gap=1)

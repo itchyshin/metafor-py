@@ -8,10 +8,11 @@ computed on first access, so a fit pays nothing for them.
 """
 import hashlib
 import struct
+from abc import ABCMeta
 
 import numpy as np
 
-__all__ = ["ChksumMixin", "METAFOR_VERSION", "digest_vector", "digest_matrix"]
+__all__ = ["Rma", "METAFOR_VERSION", "digest_vector", "digest_matrix"]
 
 METAFOR_VERSION = "5.3.4"   # R: packageVersion("metafor"), the version of metafor this port follows
 
@@ -72,7 +73,7 @@ def _x_rownames(obj):
     return out if len(out) == np.shape(X)[0] else None
 
 
-class ChksumMixin:
+class _ChksumMixin:
     """Adds R's ``chksum*`` and ``version`` elements to a fitted-model class (``_chk`` lists the ones R has there)."""
     _chk = ("yi", "vi", "X")
 
@@ -106,3 +107,7 @@ class ChksumMixin:
         if "V" not in self._chk:
             raise AttributeError("chksumV")
         return digest_matrix(self.V)
+
+
+class Rma(_ChksumMixin, metaclass=ABCMeta):
+    """Common base of the fitted-model classes (R's class "rma")."""

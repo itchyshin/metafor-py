@@ -552,6 +552,7 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
     call = _getcall(x)
     if call is None:
         raise ValueError("Need an object with call component.")
+    call.args = _call_order(call.fn, call.args)                   # R: the stored call is in match.call() order
     if formula_ is not None:
         if "rma.uni" in cls or "rma.mv" in cls:
             yi = call.args.get("yi")
@@ -570,7 +571,6 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
             if not _is_formula(mods):
                 raise ValueError("'old' must be a formula")      # R: update.formula(NULL, ...) via formula(NULL)
             call.args["mods"] = update_formula(mods, formula_)
-    call.args = _call_order(call.fn, call.args)                   # R: the stored call is in match.call() order
     for k, v in extras.items():                                   # existing arguments replaced, new ones appended
         call.args[k] = v
     if evaluate:

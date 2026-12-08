@@ -41,6 +41,7 @@ Conventions
 import copy as _copy
 import math
 import re
+import sys
 import warnings
 from ._print import spaced as _spaced
 from ._warn import MetaforWarning
@@ -2170,16 +2171,23 @@ def _esc_len(self):
     return _table(self).n
 
 
-def _esc_str(self):
-    return format_escalc(self)[:-1]
-
-
 def _esc_format(self, digits=None, **kw):
-    return format_escalc(self, digits, **kw)
+    t = _table(self)
+    if list(t.cls) != ["data.frame"]:
+        return format_escalc(self, digits, **kw)
+    # R: print() of an object that is only a data frame uses print.data.frame (print.escalc() itself rejects it)
+    cols = [_plain_strings(c, k) for c, k in zip(t.cols, t.kinds)]
+    lines = _layout(list(t.rn), list(t.names), cols, kw.get("width", 80), right=kw.get("right", True),
+                    show_rn=kw.get("row_names", True))
+    return "".join(line.rstrip() + "\n" for line in lines)
+
+
+def _esc_str(self):
+    return _esc_format(self)[:-1]
 
 
 def _esc_print(self, digits=None, file=None, **kw):
-    print_escalc(self, digits, file=file, **kw)
+    (file or sys.stdout).write(_esc_format(self, digits, **kw))
 
 
 def register_escalc_methods(cls=Escalc):

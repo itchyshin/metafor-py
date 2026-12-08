@@ -39,7 +39,7 @@ as arrays (subset: as in R, 1-based study numbers, negative numbers drop studies
 import math
 import warnings
 from ._warn import MetaforWarning
-from ._chksum import ChksumMixin
+from ._chksum import Rma
 
 import numpy as np
 from scipy import stats
@@ -55,7 +55,7 @@ from .rma_util import r_make_unique
 _DIGIT_NAMES = ("est", "se", "test", "pval", "ci", "var", "sevar", "fit", "het")
 
 
-class RmaGlmm(ChksumMixin):
+class RmaGlmm(Rma):
     """Result of rma_glmm() (class c("rma.glmm", "rma")); attribute names follow R ('.' -> '_')."""
 
     def __getitem__(self, key):

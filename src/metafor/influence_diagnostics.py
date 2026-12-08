@@ -31,7 +31,7 @@ from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
 from ._print import _DIGIT_NAMES, get_digits as _get_digits
 from ._rhelp import r_round as _r_round
 from .rma_mv import RmaMv, rma_mv
-from .uni_methods import ListRma, NamedVec, _named, _with_dimnames
+from .uni_methods import ListRma, NamedVec, _CumulList, _named, _with_dimnames
 
 _EPS = np.finfo(float).eps
 
@@ -206,7 +206,7 @@ def rma_peto_stored(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data
 def _mh_refit(x, cells, keep, na="na.omit"):
     """Refit an rma.mh / rma.peto model on cells[keep] (R: subset=keep; subsetting comes first in R).
     Under na.fail R's refit stops on NA tables or NA yi/vi, so the refit counts as failed."""
-    a = {kk: np.asarray(v)[keep] for kk, v in cells.items()}
+    a = {kk: np.asarray(v)[keep] for kk, v in cells.items() if np.ndim(v)}     # scalar NA: a cell type not used
     r = _mh_refit0(x, a)
     if na == "na.fail" and (r.k != r.k_f or r.k_yi != r.k_f):
         raise ValueError("Missing values in tables or yi/vi.")
@@ -648,7 +648,7 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
         out["measure"] = x.measure
     if time:
         _print_time(_time.perf_counter() - t_start)
-    return ListRma(**out)
+    return _CumulList(**out)
 
 
 # ---------------------------------------------------------------------------

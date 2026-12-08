@@ -22,7 +22,7 @@ import re
 import sys
 import warnings
 from ._print import set_digits as _set_digits
-from ._chksum import ChksumMixin
+from ._chksum import Rma
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -340,7 +340,7 @@ class SummaryRma:
     __repr__ = __str__
 
 
-class RmaUni(ChksumMixin):
+class RmaUni(Rma):
     """Fitted model of class c("rma.uni", "rma"); attribute names follow R ('.' -> '_')."""
 
     def __getitem__(self, key):
@@ -1307,7 +1307,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     res.add, res.to, res.drop00 = add, to, drop00
     res.fit_stats = fit_stats
     res.formula_yi, res.formula_mods = formula_yi, formula_mods
-    res.outdat_f = outdat_f
+    res.outdat_f = {nm: np.nan if v is None else v for nm, v in outdat_f.items()}   # R: NA when not given
     res.data = data  # R: the data frame given (R falls back to the calling frame; here None)
     res.X_names = xn
     res.beta_names = xn
