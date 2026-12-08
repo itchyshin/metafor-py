@@ -25,7 +25,7 @@ __all__ = ["subset_list_rma", "set_list_rma", "head_list_rma", "tail_list_rma", 
            "as_data_frame_list_confint", "as_data_frame_vif", "as_data_frame", "as_matrix"]
 
 # Python-only companions of a matrix column (its column names); they are not row-indexed
-_NAME_KEYS = ("X_names", "Z_names")
+_NAME_KEYS = ("X_names", "X_colnames", "Z_names")
 
 
 def _rname(key):
@@ -94,7 +94,7 @@ def subset_list_rma(x, i=None):
         out["slab"] = slab[idx]
     if cols and len(np.atleast_1d(out[cols[0]])) == 0:
         return None
-    return ListRma(**out)
+    return type(x)(**out)   # R: the subset keeps the class (e.g. c("predict.matreg", "list.rma"))
 
 
 def set_list_rma(x, name, value):
@@ -136,7 +136,7 @@ def _is_transf(d):
 
 
 def _matrix_colnames(d, k, m):
-    nm = d.get(k + "_names")
+    nm = d.get(k + "_names", d.get(k + "_colnames"))
     if nm is None:
         nm = getattr(m, "colnames", None)
     return [str(c) for c in nm] if nm is not None else None
@@ -199,6 +199,8 @@ _VCOVMAT = ("vcovmat", "matrix", "array")
 def as_vcovmat(m, rownames=None, colnames=None):
     """A matrix of class 'vcovmat' (what vcov(type='obs'/'fitted'/'resid') returns in R)."""
     m = np.asarray(m, dtype=float)
+    if m.ndim == 0:   # R: a 1 x 1 result is dropped to a bare number of class c("vcovmat", "numeric")
+        return _wrap(m, None, ("vcovmat", "numeric"))
     if colnames is None:
         colnames = rownames
     return _wrap(m, [None if rownames is None else [str(s) for s in rownames],
@@ -215,8 +217,8 @@ def vcov_mat(x, type="fixed", **ddd):
                          % ("rma.mh" if x.__class__.__name__ == "RmaMh" else "rma.peto"))
     out = vcov(x, type=type, **ddd)
     if t in ("obs", "marginal", "fitted", "resid"):
-        if np.ndim(out) == 0:   # R: a 1 x 1 result is dropped to a bare number of class vcovmat
-            return _wrap(np.asarray(out, dtype=float), None, _VCOVMAT)
+        if np.ndim(out) == 0:
+            return as_vcovmat(out)
         nn = np.asarray(x.not_na, dtype=bool)
         slab = np.asarray(x.slab)
         slab = slab[nn] if len(slab) == len(nn) else slab
@@ -553,6 +555,8 @@ def as_matrix(x):
     as.matrix.default does."""
     if isinstance(x, ListRma):
         return as_matrix_list_rma(x)
+    if isinstance(x, np.ndarray) and x.ndim == 0:   # R: as.matrix() of a bare number gives a 1 x 1 matrix
+        return np.array(x, dtype=float).reshape(1, 1)
     if isinstance(x, RArray) or (isinstance(x, np.ndarray) and x.ndim == 2):
         return x
     return as_matrix_list_rma(x)

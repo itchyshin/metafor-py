@@ -20,6 +20,7 @@ from scipy import stats
 
 from ._print import _LEGEND, df_lines, fmtp, fmtp1, fmtt, fmtx, fmtx1, get_digits, rformat_num, rnum, symnum, table_text
 from .matreg_fit import Matreg
+from .uni_methods import ListRma
 
 
 def _level(level):
@@ -59,11 +60,36 @@ class ConfintMatreg(_Res):
         return format_confint_matreg(self)[:-1]
 
 
-class PredictMatreg(_Res):
-    """R: class c('predict.matreg', 'list.rma'): pred, se, ci_lb, ci_ub, [X, X_colnames], slab, digits, transf, [ddf]."""
+class PredictMatreg(ListRma):
+    """R: class c('predict.matreg', 'list.rma'): pred, se, ci_lb, ci_ub, [X, X_colnames], slab, digits, transf, [ddf].
+
+    Elements are read as ``x.ci_lb``, ``x["ci.lb"]`` or ``x["ci_lb"]``; ``x[[0, 2]]`` selects rows."""
+
+    def __setitem__(self, key, value):
+        self.__dict__[key] = value
+
+    def __iter__(self):
+        return iter(self.keys())
+
+    def get(self, key, default=None):
+        return self[key] if key in self else default
+
+    def __len__(self):
+        return len(self.__dict__)
+
+    def values(self):
+        return [self[k] for k in self.keys()]
+
+    def items(self):
+        return [(k, self[k]) for k in self.keys()]
+
+    def format(self, digits=None):
+        return format_predict_matreg(self, digits)
 
     def __str__(self):
         return format_predict_matreg(self)[:-1]
+
+    __repr__ = __str__
 
 
 # ---------------------------------------------------------------------------- summary / print

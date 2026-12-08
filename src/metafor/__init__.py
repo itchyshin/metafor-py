@@ -157,6 +157,7 @@ register_escalc_methods()
 # residuals, ranef, blup, anova, confint, predict, logLik, AIC, BIC, fitstats, nobs and df_residual dispatch inside
 # uni_methods; the wrappers below cover the generics whose methods live in several modules.
 import functools as _functools
+import numpy as _np
 import inspect as _inspect
 from . import glmm_methods as _glmm_mod
 from . import _warn as _warn_mod
@@ -313,6 +314,37 @@ def summary(object, *args, **kw):
     raise TypeError("no applicable method for 'summary' applied to an object of class \"%s\"" % type(object).__name__)
 
 
+def _base_columns(x):
+    """The columns of a plain data frame (RFrame, pandas DataFrame) or R list (dict, RList), else None."""
+    from .reshape import RFrame, RList
+    if isinstance(x, RFrame):
+        return list(x.names), list(x._cols)
+    if hasattr(x, "iloc") and hasattr(x, "columns"):
+        return [str(c) for c in x.columns], [x.iloc[:, j].to_numpy() for j in range(x.shape[1])]
+    if type(x) is dict:
+        return list(x), list(x.values())
+    if type(x) is RList:
+        return list(x.names or []), list(x)
+    return None
+
+
+def _is_frame(x):
+    from .reshape import RFrame
+    return isinstance(x, RFrame) or (hasattr(x, "iloc") and hasattr(x, "columns"))
+
+
+def _xy_coords(x):
+    """R: xy.coords() of a data frame (first two columns) or of a list with components 'x' and 'y'."""
+    names, cols = _base_columns(x)
+    if _is_frame(x):
+        if len(cols) > 1:
+            return cols[0], cols[1], names[0], names[1]
+        return range(1, len(cols[0]) + 1), cols[0], "Index", names[0]
+    if "x" in names and "y" in names:
+        return x["x"], x["y"], "x", "y"
+    raise TypeError("'x' is a list, but does not have components 'x' and 'y'")
+
+
 def plot(x, *args, **kw):
     """R: plot() for fitted models and for the results of influence, cumul, gosh, profile, permutest, vif and
     selmodel: dispatches to plot_rma / plot_rma_mv / plot_rma_glmm / plot_infl / plot_cumul / plot_gosh /
@@ -342,6 +374,25 @@ def plot(x, *args, **kw):
         return plot_cumul(x, *args, **kw)
     if isinstance(x, dict) and ("comps" in x or "maxll" in x):
         return plot_profile(x, *args, **kw)
+    if _base_columns(x) is not None:   # R: plot.data.frame() / plot.default() on a plain data frame or list
+        import matplotlib.pyplot as plt
+        if _is_frame(x) and len(_base_columns(x)[1]) > 2:   # R: pairs()
+            names, cols = _base_columns(x)
+            n = len(cols)
+            axes = plt.subplots(n, n)[1]
+            for i in range(n):
+                for j in range(n):
+                    if i == j:
+                        axes[i][j].text(0.5, 0.5, names[i], ha="center", va="center")
+                    else:
+                        axes[i][j].plot(cols[j], cols[i], "o", mfc="none", color="black")
+            return None
+        xv, yv, xlab, ylab = _xy_coords(x)
+        ax = plt.subplots()[1]
+        ax.plot(xv, yv, "o", mfc="none", color="black")
+        ax.set_xlabel(xlab)
+        ax.set_ylabel(ylab)
+        return None
     raise TypeError("No plot method for an object of class \"%s\"." % type(x).__name__)
 
 
@@ -365,6 +416,8 @@ def aggregate(x, *args, **kw):
     """R: aggregate() for escalc objects (aggregate.escalc)."""
     if isinstance(x, Escalc):
         return aggregate_escalc(x, *args, **kw)
+    if _base_columns(x) is not None and len(args) < 2 and "FUN" not in kw:   # R: aggregate.data.frame(x, by, FUN)
+        raise TypeError('argument "FUN" is missing, with no default')
     raise TypeError("no applicable method for 'aggregate' applied to an object of class \"%s\"" % type(x).__name__)
 
 
@@ -373,13 +426,57 @@ def cbind(*args, **kw):
     return cbind_escalc(*args, **kw)
 
 
+def _rbind_row_names(frames):
+    """R: rbind.data.frame(): as long as every argument has the row names 1..n the result is numbered 1..N; after any
+    other row names, each argument keeps its own, with repeats made unique (a, b, 1, a1, b1, 11)."""
+    from ._rhelp import is_default_index
+    from .escalc_methods import _make_unique
+    labels, auto = [], True
+    for x in frames:
+        if not hasattr(x, "iloc"):
+            own = [str(r) for r in x.row_names]
+        elif is_default_index(x.index):
+            own = [str(i + 1) for i in range(len(x.index))]
+        else:
+            own = [str(r) for r in x.index]
+        seq = own == [str(i + 1) for i in range(len(own))]
+        if auto and labels and seq:
+            own = [str(len(labels) + i + 1) for i in range(len(own))]
+        elif auto and (labels or not seq):
+            auto = False
+        labels += own
+    return labels if auto else _make_unique(labels, sep="")
+
+
 def rbind(*args, **kw):
-    """R: rbind() for escalc objects (rbind.escalc)."""
+    """R: rbind() for escalc objects (rbind.escalc); plain data frames, or lists of single values, are stacked
+    into an ``RFrame``.  Row names of the data frames are kept as R keeps them."""
+    from .reshape import RFrame, _concat_cols
+    frames = bool(args) and all(_is_frame(a) for a in args)
+    lists = bool(args) and all(type(a) is dict and a and all(_np.ndim(v) == 0 for v in a.values()) for a in args)
+    if (frames or lists) and not kw:
+        tabs = [_base_columns(a) for a in args]
+        names = tabs[0][0]
+        if any(len(t[0]) != len(names) for t in tabs):
+            raise ValueError("numbers of columns of arguments do not match")
+        if any(sorted(t[0]) != sorted(names) for t in tabs):
+            raise ValueError("names do not match previous names")
+        parts = [dict(zip(*t)) for t in tabs]
+        if lists:
+            return RFrame(names, [_np.array([d[n] for d in parts]) for n in names])
+        return RFrame(names, [_concat_cols([d[n] for d in parts]) for n in names], _rbind_row_names(args))
     return rbind_escalc(*args, **kw)
 
 
 def points(x, *args, **kw):
-    """R: points() for the result of regplot() (points.regplot)."""
+    """R: points() for the result of regplot() (points.regplot); a plain data frame or list with 'x' and 'y' is
+    added to the current axes (points.default)."""
+    from ._plot_utils import PlotData
+    if not isinstance(x, PlotData) and _base_columns(x) is not None:
+        import matplotlib.pyplot as plt
+        xv, yv = _xy_coords(x)[:2]
+        plt.gca().plot(xv, yv, "o", mfc="none", color="black")
+        return None
     return points_regplot(x, *args, **kw)
 
 

@@ -108,6 +108,8 @@ def _is_na(v):
 
 def _is_logical_vector(v):
     """R is.logical(): a bool, the logical NA, or a vector (list, tuple, array) of those."""
+    if isinstance(v, (list, tuple)) and len(v) == 0:
+        return False    # R: list() is not logical
     if isinstance(v, (list, tuple, np.ndarray)):
         return all(isinstance(e, (bool, np.bool_)) or _is_na(e) for e in np.ravel(np.asarray(v, dtype=object)))
     return isinstance(v, (bool, np.bool_)) or _is_na(v)

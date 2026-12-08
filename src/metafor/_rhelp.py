@@ -61,6 +61,7 @@ class NamedVector:
     def __init__(self, values, names):
         self.values = np.atleast_1d(np.asarray(values))
         self.names = [str(n) for n in names]
+        self.names += [None] * (len(self.values) - len(self.names))   # R: names<- pads short names with NA
         if len(self.names) != len(self.values):
             raise ValueError("'names' attribute must be the same length as the vector.")
 
@@ -76,9 +77,11 @@ class RFactor:
 
     def __init__(self, values, levels=None):
         vals = [None if (v is None or (isinstance(v, float) and v != v)) else v for v in values]
+        from .reshape import _chkdup, _sort_unique
         if levels is None:
-            levels = sorted({v for v in vals if v is not None})
+            levels = _sort_unique([v for v in vals if v is not None])   # R: locale collation, not code points
         levels = list(levels)
+        _chkdup(levels)
         if all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_))
                for v in levels + [v for v in vals if v is not None]):
             # R: the levels of a numeric factor are character strings, as.character() of the sorted values
@@ -358,6 +361,12 @@ def pandas_measure(obj, name):
         return None
 
 
+def is_default_index(index):
+    """True for pandas' default index (a RangeIndex 0, 1, ...), which stands for R's automatic row names 1..n.  Any
+    other index holds the user's own row labels, which are kept as they are."""
+    return type(index).__name__ == "RangeIndex" and index.start == 0 and index.step == 1
+
+
 def as_frame(data):
     """R: ``data.frame(data)`` for the inputs the helper functions accept."""
     if isinstance(data, RDataFrame):
@@ -382,9 +391,7 @@ def as_frame(data):
         return as_frame(RMatrix(data))
     if hasattr(data, "columns") and hasattr(data, "to_dict") and hasattr(data, "index"):  # pandas
         cols = {str(c): np.asarray(data[c]) for c in data.columns}
-        idx = list(data.index)
-        auto = idx == list(range(len(idx)))
-        fr = RDataFrame(cols, row_names=None if auto else idx)
+        fr = RDataFrame(cols, row_names=None if is_default_index(data.index) else list(data.index))
         for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni")
             ni = pandas_ni(data, c)
             if ni is not None:

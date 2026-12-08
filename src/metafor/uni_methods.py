@@ -89,6 +89,8 @@ class NamedVec(dict):
     def format(self):
         """What R's print() of this named numeric vector writes."""
         from ._rformat import named_lines, atomic_strings
+        if not len(self):
+            return "numeric(0)"
         cells, right = atomic_strings(list(self.values()))
         return "\n".join(named_lines([str(k) for k in self.keys()], cells, right))
 

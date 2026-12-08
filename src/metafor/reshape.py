@@ -131,6 +131,13 @@ def _sort_unique(values):
     return sorted(vals, key=lambda z: float(z))
 
 
+def _chkdup(levels):
+    """R: factor() stops on duplicated levels."""
+    for i, l in enumerate(levels):
+        if l in levels[:i]:
+            raise ValueError("factor level [%d] is duplicated" % (i + 1))
+
+
 def _kind(arr):
     arr = np.asarray(arr)
     return arr.dtype.kind
@@ -153,6 +160,7 @@ class Factor:
             lv = [_as_str(v) for v in _sort_unique(raw)]
         else:
             lv = [_as_str(v) for v in levels]
+            _chkdup(lv)
         vals = [_as_str(v) for v in raw]
         lvset = set(lv)
         self.levels = lv

@@ -52,7 +52,7 @@ _MEAN = {"MN", "POMPMN", "SMN", "MNLN", "SDLN", "CVLN"}
 _CHG = {"MC", "POMPMC", "SMCC", "SMCR", "SMCRH", "SMCRP", "SMCRPH", "CLESCN", "AUCCN", "ROMC", "VRC", "CVRC"}
 _ALPHA = {"ARAW", "AHW", "ABT"}
 IMPLEMENTED = (_BIN | _INC2 | _CONT | _CLES | _CLESN | _COR | _PCOR | _R2 | _PROP | _RATE | _MEAN | _CHG
-               | _ALPHA | {"REH", "GEN"})
+               | _ALPHA | {"REH", "GEN", "HR", "HD"})
 
 # R's NA_real_: a NaN whose low word is 1954 (R_IsNA)
 NA = np.array([0x7FF00000000007A2], dtype=np.uint64).view(np.float64)[0]
@@ -101,7 +101,8 @@ def _ndtri(x):
 class _Frame:
     """Normalised data frame: ordered columns (numpy arrays), row names, object and column attributes."""
 
-    def __init__(self, cols, row_names=None, attrs=None, col_attrs=None):
+    def __init__(self, cols, row_names=None, attrs=None, col_attrs=None, levels=None):
+        self.levels = dict(levels or {})   # column name -> factor levels
         self.cols = dict(cols)
         n = len(next(iter(self.cols.values()))) if self.cols else 0
         self.row_names = list(row_names) if row_names is not None else [str(i + 1) for i in range(n)]
@@ -120,11 +121,11 @@ class _Frame:
         for n, d in self.col_attrs.items():
             cattrs[n] = {a: (np.asarray(x)[idx] if hasattr(x, "__len__") and not isinstance(x, str) and len(x) == k else x)
                          for a, x in d.items()}
-        return _Frame(cols, [self.row_names[i] for i in idx], self.attrs, cattrs)
+        return _Frame(cols, [self.row_names[i] for i in idx], self.attrs, cattrs, self.levels)
 
     def copy(self):
         return _Frame({n: np.array(v, copy=True) for n, v in self.cols.items()}, self.row_names, self.attrs,
-                      self.col_attrs)
+                      self.col_attrs, self.levels)
 
 
 def _is_num_scalar(x):
@@ -162,19 +163,35 @@ def _make_frame(data):
     if isinstance(data, _Frame):
         return data
     if isinstance(data, Escalc):
-        return _Frame({n: data[n] for n in data.keys()}, data.row_names, data.attrs, data.col_attrs)
+        meta = getattr(data, "_meta", None)
+        lv = dict(getattr(data, "_factor_levels", {}))
+        if meta is not None:
+            lv.update({n: l for n, l in zip(meta.names, meta.levels) if l is not None})
+        return _Frame({n: data[n] for n in data.keys()}, data.row_names, data.attrs, data.col_attrs, lv)
     if isinstance(data, np.ndarray) and data.ndim == 2:
         return _Frame({"X%d" % (j + 1): data[:, j] for j in range(data.shape[1])})
     if isinstance(data, dict) or hasattr(data, "columns") or hasattr(data, "keys"):
         names = list(data.columns) if hasattr(data, "columns") else list(data.keys())
-        cols = {str(n): _to_array(data[n]) for n in names}
+        cols, levels = {}, {}
+        for n in names:
+            v = data[n]
+            lv = getattr(v, "levels", None)
+            if lv is not None and hasattr(v, "codes"):   # the port's Factor / RFactor
+                levels[str(n)] = list(lv)
+                v = np.array([None if c < 0 else lv[c] for c in v.codes], dtype=object)
+            else:
+                cats = getattr(getattr(v, "dtype", None), "categories", None)   # pandas categorical
+                if cats is not None and all(isinstance(c, str) for c in cats):
+                    levels[str(n)] = list(cats)
+            cols[str(n)] = _to_array(v)
         rn = None
-        if hasattr(data, "index"):
+        from ._rhelp import is_default_index
+        if hasattr(data, "index") and not is_default_index(data.index):
             try:
                 rn = [str(r) for r in data.index]
             except TypeError:
                 rn = None
-        return _Frame(cols, rn)
+        return _Frame(cols, rn, levels=levels)
     raise ValueError("Cannot interpret the 'data' argument.")
 
 
@@ -1229,8 +1246,11 @@ def escalc(measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,
     attrs["yi.names"] = [n for n in yin if n in cols]
     attrs["vi.names"] = [n for n in vin if n in cols]
 
-    return Escalc(cols, yi_name=var_names[0], vi_name=var_names[1], row_names=row_names, attrs=attrs,
-                  col_attrs={n: v for n, v in col_attrs.items() if v})
+    res = Escalc(cols, yi_name=var_names[0], vi_name=var_names[1], row_names=row_names, attrs=attrs,
+                 col_attrs={n: v for n, v in col_attrs.items() if v})
+    if has_data and append and frame.levels:
+        res._factor_levels = {n: l for n, l in frame.levels.items() if n in cols and n not in var_names}
+    return res
 
 
 # ---------------------------------------------------------------------------

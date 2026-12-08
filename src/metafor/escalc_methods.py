@@ -50,6 +50,7 @@ from scipy import linalg, stats
 
 from ._print import fmtp, fmtx, get_digits, rformat_num, table_text
 from .escalc import Escalc
+from .reshape import _sort_unique
 
 _MISSING = object()
 _VAR_ATTRS = ("yi.names", "vi.names", "sei.names", "zi.names", "pval.names", "ci.lb.names", "ci.ub.names")
@@ -514,8 +515,10 @@ def _table(x):
     # synthesise from the public Escalc fields
     d = x.to_dict()
     names = list(d)
-    kinds = [_infer_kind(v) for v in d.values()]
+    flv = getattr(x, "_factor_levels", {})
+    kinds = ["factor" if n in flv else _infer_kind(v) for n, v in d.items()]
     cols = [_norm(v, k) for v, k in zip(d.values(), kinds)]
+    levels = [list(flv[n]) if n in flv else None for n in names]
     yi_name = getattr(x, "yi_name", "yi")
     vi_name = getattr(x, "vi_name", "vi")
     cattrs = [None] * len(names)
@@ -535,7 +538,12 @@ def _table(x):
              "yi.names": [yi_name] if yi_name in names else [], "vi.names": [vi_name] if vi_name in names else []}
     attrs = {k: v for k, v in attrs.items() if v != []}
     n = len(cols[0]) if cols else 0
-    t = Table(names, cols, kinds, cattrs, rn=[str(i + 1) for i in range(n)], rn_int=True, auto=True, attrs=attrs)
+    auto_rn = [str(i + 1) for i in range(n)]
+    rn = [str(r) for r in getattr(x, "row_names", auto_rn)]
+    if len(rn) != n:
+        rn = auto_rn
+    t = Table(names, cols, kinds, cattrs, levels, rn=rn, rn_int=all(re.fullmatch(r"[0-9]+", r) for r in rn),
+              auto=rn == auto_rn, attrs=attrs)
     x._meta = t
     _sync_cols(x, t)
     return t
@@ -618,7 +626,7 @@ def new_escalc(columns, *, kinds=None, colattrs=None, attrs=None, row_names=None
     for n, c, k in zip(names, cols, ks):
         if k == "factor":
             given = (levels or {}).get(n)
-            lv.append(list(given) if given is not None else sorted({v for v in c if v is not None}))
+            lv.append(list(given) if given is not None else _sort_unique([v for v in c if v is not None]))
         else:
             lv.append(None)
     nrow = len(cols[0]) if cols else 0
@@ -1621,7 +1629,9 @@ def format_escalc(x, digits=None, row_names=True, right=True, max=None, width=80
             out.append(lab + "".join(" " + nm.ljust(w) for nm in names[s:s + per]))
         lines += out + ["<0 rows> (or 0-length row.names)"]
     else:
-        lines += _layout([t.rn[i] for i in idx], names, cols, width, right=right, show_rn=row_names)
+        # R prints a repeated column name as name.1, name.2, ...
+        shown = [n if n not in names[:j] else "%s.%d" % (n, names[:j].count(n)) for j, n in enumerate(names)]
+        lines += _layout([t.rn[i] for i in idx], shown, cols, width, right=right, show_rn=row_names)
         if omit:
             lines.append(" [ reached 'max' / getOption(\"max.print\") -- omitted %d rows ]" % (n - n0))
     return "\n" + table_text(lines[1:]) + "\n"
