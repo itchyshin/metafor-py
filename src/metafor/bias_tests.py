@@ -622,6 +622,11 @@ def _lm_rank_deficient(X, y):
     return bool(np.any(np.abs(np.diag(r)) < 1e-7 * np.max(np.abs(np.diag(r))) if X.shape[1] else False))
 
 
+def _stored_digits(x, digits):
+    from .tr_r_style_printing_of_bias_heterogeneity_influence_results import stored_digits
+    return stored_digits(x, digits, _is_rma(x))
+
+
 def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit=False, digits=None, data=None,
             subset=None, **ddd):
     """Regression test for funnel plot asymmetry (Egger-type tests).
@@ -702,6 +707,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
     ranktest, trimfill, funnel
     
     """
+    dstore = _stored_digits(x, digits)
     _chkdots(ddd.keys(), ("level", "method", "test"))
     vi_arg = vi
     # R (default method): if (is.null(ni)) ni <- attr(yi, "ni"), here for a column of a bundled escalc data set
@@ -847,7 +853,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
             ci_lb = float(fit.ci_lb[0])
             ci_ub = float(fit.ci_ub[0])
     return BiasResult("regtest", model=model, predictor=predictor, zval=zval, pval=pval, dfs=ddf, ddf=ddf,
-                    method=getattr(fit, "method", None) if model == "rma" else None, digits=digits,
+                    method=getattr(fit, "method", None) if model == "rma" else None, digits=dstore,
                     ret_fit=ret_fit, fit=fit, est=est, ci_lb=ci_lb, ci_ub=ci_ub)
 
 
@@ -979,6 +985,7 @@ def ranktest(x, vi=None, sei=None, digits=None, data=None, subset=None, **ddd):
     regtest, trimfill
     
     """
+    dstore = _stored_digits(x, digits)
     _chkdots(ddd.keys(), ("exact",))
     vi_arg = vi
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, None)
@@ -1010,7 +1017,7 @@ def ranktest(x, vi=None, sei=None, digits=None, data=None, subset=None, **ddd):
     tau, pval = _kendall_test(yi_star, vi_, exact=exact)
     if math.isnan(pval):
         tau, pval = _kendall_test(yi_star, vi_, exact=False)
-    return BiasResult("ranktest", tau=tau, pval=pval, digits=digits)
+    return BiasResult("ranktest", tau=tau, pval=pval, digits=dstore)
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -1175,6 +1182,7 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
     trimfill, regtest, tes
     
     """
+    dstore = _stored_digits(x, digits)
     _chkdots(ddd.keys(), ("pool", "mumiss", "interval", "maxint", "tol", "maxiter", "tau2", "test", "weighted"))
     vi_arg = vi
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, None)
@@ -1372,7 +1380,7 @@ def fsn(x, vi=None, sei=None, type=None, alpha=0.05, target=None, method=None, e
             ub_sign = ">"
     return BiasResult("fsn", type=type, fsnum=fsnum, est=est, tau2=tau2, meanes=est, pval=pval, alpha=alpha, target=target,
                     method=method if type == "General" else None, est_fsn=est_fsn, tau2_fsn=tau2_fsn, pval_fsn=pval_fsn,
-                    ub_sign=ub_sign, digits=digits)
+                    ub_sign=ub_sign, digits=dstore)
 
 
 def _fsn_fisher_c(fsnum, pi, alpha):
@@ -1538,6 +1546,7 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
     fsn, regtest, trimfill
     
     """
+    dstore = _stored_digits(x, digits)
     vi_arg = vi
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, None)
     def match(v, choices):
@@ -1558,7 +1567,7 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
         t2 = None if getattr(x, "tau2", None) is None else float(np.ravel(x.tau2)[0])
         return tes(np.array(x.yi, dtype=float), vi=np.array(x.vi, dtype=float), H0=H0, alternative=alternative, alpha=alpha,
                    theta=th, tau2=t2, test=test, tes_alternative=tes_alternative, progbar=progbar, tes_alpha=tes_alpha,
-                   digits=digits, **ddd)
+                   digits=dstore, **ddd)
     yi, vi_ = _raw_inputs(x, vi, sei)
     if vi_ is None:
         raise ValueError("Must specify the 'vi' or 'sei' argument.")
@@ -1699,7 +1708,7 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
             theta_lim = [lb, ub]
     theta_out = theta_1 if single_theta else theta_v
     return BiasResult("tes", k=k, O=O, E=E, OEratio=O / E, test=test, X2=X2, pval=pval, power=pw, sig=sig, theta=theta_out,
-                    theta_lim=theta_lim, tes_alternative=tes_alternative, tes_alpha=tes_alpha, digits=digits)
+                    theta_lim=theta_lim, tes_alternative=tes_alternative, tes_alpha=tes_alpha, digits=dstore)
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -1762,6 +1771,7 @@ def hc(object, digits=None, transf=False, targs=None, control=None, **ddd):
     rma, trimfill
     
     """
+    dstore = _stored_digits(object, digits)
     x = object
     _nomethod(x, "hc")
     _chkclass(x, must="rma.uni", notav=("rma.ls", "rma.gen", "rma.uni.selmodel"))
@@ -1853,7 +1863,7 @@ def hc(object, digits=None, transf=False, targs=None, control=None, **ddd):
     ci_lb_rma, ci_ub_rma = min(ci_lb_rma, ci_ub_rma), max(ci_lb_rma, ci_ub_rma)
     return BiasResult("hc.rma.uni", beta=beta, se=se, ci_lb=ci_lb, ci_ub=ci_ub, beta_rma=beta_rma, se_rma=se_rma,
                     ci_lb_rma=ci_lb_rma, ci_ub_rma=ci_ub_rma, method="DL", method_rma=x.method, tau2=tau2,
-                    tau2_rma=float(np.ravel(x.tau2)[0]), digits=digits)
+                    tau2_rma=float(np.ravel(x.tau2)[0]), digits=dstore)
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -2123,6 +2133,7 @@ def hettest(x, vi=None, sei=None, method="REML", test="score", boot=True, progba
     rma, residuals
     
     """
+    dstore = _stored_digits(x, digits)
     vi_arg = vi
     x, vi, sei, ni_d = _data_cols(data, x, vi, sei, None)
     tests = [test.lower()] if isinstance(test, str) else [t.lower() for t in test]
@@ -2151,9 +2162,9 @@ def hettest(x, vi=None, sei=None, method="REML", test="score", boot=True, progba
         if x.method in ("ML", "REML"):
             kw = dict(ddd)
             kw["model"] = x
-            return hettest(yi, vi=vi_, method=x.method, test=test, boot=boot, progbar=progbar, digits=digits, control=control, **kw)
+            return hettest(yi, vi=vi_, method=x.method, test=test, boot=boot, progbar=progbar, digits=dstore, control=control, **kw)
         warnings.warn("Model was not fitted with ML or REML estimation, but the test will be based on %s estimation." % method, MetaforWarning)
-        return hettest(yi, vi=vi_, method=method, test=test, boot=boot, progbar=progbar, digits=digits, control=control,
+        return hettest(yi, vi=vi_, method=method, test=test, boot=boot, progbar=progbar, digits=dstore, control=control,
                        **{kk: vv for kk, vv in ddd.items() if kk != "model"})
     yi, vi_ = _raw_inputs(x, vi, sei)
     if vi_ is None:
@@ -2286,7 +2297,7 @@ def hettest(x, vi=None, sei=None, method="REML", test="score", boot=True, progba
                 col = col[~np.isnan(col)]
                 pval[j] = float(np.mean(col > statistic[j])) if len(col) else float("nan")
     res = BiasResult("hettest", statistic=statistic, df=df, pval=pval, method=method, test=tests, boot=bootv, iter=iter_,
-                   digits=digits, tau2i=tau2i)
+                   digits=dstore, tau2i=tau2i)
     if "wald" in tests:
         res.se_tau2i = se_tau2i
     if bootv.any():
@@ -2871,6 +2882,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
     rma, vcov
     
     """
+    dstore = _stored_digits(x, digits)
     _nomethod_vec(x, "vif")
     if not _is_rma(x):
         raise ValueError("Argument 'x' must be an object of class \"rma\".")
@@ -2959,7 +2971,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         items = block(btt, bttmiss, x.p, x.int_incl, names, x.intercept, np.array(x.vb, dtype=float), "beta")
         res_loc = BiasResult("vif.rma", vif=items, vifs=np.array([i["vif"] for i in items]),
                            names=[i["coefname"] for i in items] if bttmiss else [i["coefs"] for i in items],
-                           bttspec=not bttmiss, digits=digits)
+                           bttspec=not bttmiss, digits=dstore)
         if table and bttmiss:
             res_loc.table = _vif_coef_table(x, "", names)
             res_loc.test = x.test
@@ -2980,7 +2992,7 @@ def vif(x, btt=None, att=None, table=False, reestimate=False, sim=False, progbar
         items = block(att, attmiss, x.q, x.Z_int_incl, names, x.Z_intercept, np.array(x.va, dtype=float), "alpha")
         res_s = BiasResult("vif.rma", vif=items, vifs=np.array([i["vif"] for i in items]),
                          names=[i["coefname"] for i in items] if attmiss else [i["coefs"] for i in items],
-                         attspec=not attmiss, digits=digits)
+                         attspec=not attmiss, digits=dstore)
         if table and attmiss:
             res_s.table = _vif_coef_table(x, "_alpha", names)
             res_s.test = x.test

@@ -29,7 +29,8 @@ from ._warn import MetaforWarning
 import numpy as np
 from ._rhelp import quantile7 as _q7
 
-from ._print import df_lines, rformat_num, table_text, vector_lines
+from ._print import df_lines, rformat_num, spaced, table_text, vector_lines
+from .mf_options import space_on
 from ._rhelp import r_as_character_num, r_round
 from .fmt import fmtp as _fmtp
 from .fmt import fmtt as _fmtt
@@ -68,6 +69,24 @@ def get_digits(xdigits=None, digits=None):
     res = {n: 4 for n in _DIGIT_NAMES}
     _apply_digits(res, xdigits)
     _apply_digits(res, mfopt_digits())
+    _apply_digits(res, digits)
+    if res["pval"] <= 1:
+        res["pval"] = 2
+    return res
+
+
+def print_digits(xdigits, digits):
+    """R's print methods of these results have ``digits = x$digits`` and pass ``dmiss = FALSE``: the digits stored with
+    the object win over the ``digits`` package option."""
+    return get_digits(xdigits, xdigits if digits is None else digits)
+
+
+def stored_digits(x, digits, model):
+    """``x$digits`` as R's functions store it in a result: from a fitted model its digits and the package option
+    (.get.digits()), else 4 (.set.digits()); an explicit ``digits`` wins in both cases."""
+    if model:
+        return get_digits(getattr(x, "digits", None), digits)
+    res = {n: 4 for n in _DIGIT_NAMES}
     _apply_digits(res, digits)
     if res["pval"] <= 1:
         res["pval"] = 2
@@ -156,10 +175,11 @@ def _chkclass(x, cls):
     raise TypeError("Argument 'x' must be an object of class \"%s\"." % cls)
 
 
+@spaced
 def render_fsn(x, digits=None):
     """R: print.fsn()."""
     _chkclass(x, "fsn")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
     typ = _g(x, "type")
     est, pval, alpha, target = _g(x, "est"), _g(x, "pval"), _g(x, "alpha"), _g(x, "target")
     o = ["\n", "Fail-safe N Calculation Using the %s Approach" % typ, "\n\n"]
@@ -211,10 +231,11 @@ _LIMIT_TEXT = {"sei": "Limit Estimate (as sei -> 0):   ", "vi": "Limit Estimate 
                "ninv": "Limit Estimate (as ni -> inf):  ", "sqrtninv": "Limit Estimate (as ni -> inf):  "}
 
 
+@spaced
 def render_regtest(x, digits=None, ret_fit=None):
     """R: print.regtest()."""
     _chkclass(x, "regtest")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
     if ret_fit is None:
         ret_fit = bool(_g(x, "ret.fit", False))
     model, pred = _g(x, "model"), _g(x, "predictor")
@@ -232,7 +253,8 @@ def render_regtest(x, digits=None, ret_fit=None):
         if model == "lm":
             raise NotImplementedError("print(summary(<lm>)) is not implemented; use ret_fit=False for model='lm'.")
         from . import print_rma
-        o.append(print_rma.render_rma(_g(x, "fit"), digits=digits))
+        gap = "" if space_on() else "\n"          # R: .space(FALSE) around print(x$fit)
+        o += [gap, print_rma.render_rma(_g(x, "fit"), digits=digits), gap]
     else:
         o.append("\n")
     o.append("Test for Funnel Plot Asymmetry: ")
@@ -261,10 +283,11 @@ def _digit_vector(d):
 # print.ranktest
 # ---------------------------------------------------------------------------------------------------------
 
+@spaced
 def render_ranktest(x, digits=None):
     """R: print.ranktest()."""
     _chkclass(x, "ranktest")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
     return "".join(["\n", "Rank Correlation Test for Funnel Plot Asymmetry", "\n\n",
                     "Kendall's tau = %s, p %s" % (_fx(_g(x, "tau"), d["est"]),
                                                   _fp(_g(x, "pval"), d["pval"], equal=True, sep=True)),
@@ -275,10 +298,11 @@ def render_ranktest(x, digits=None):
 # print.tes
 # ---------------------------------------------------------------------------------------------------------
 
+@spaced
 def render_tes(x, digits=None):
     """R: print.tes()."""
     _chkclass(x, "tes")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
     k = int(_g(x, "k"))
     theta = np.atleast_1d(np.asarray(_g(x, "theta"), dtype=float))
     o = ["\n", "Test of Excess Significance", "\n\n",
@@ -328,10 +352,11 @@ def render_tes(x, digits=None):
 # print.hc.rma.uni
 # ---------------------------------------------------------------------------------------------------------
 
+@spaced
 def render_hc(x, digits=None):
     """R: print.hc.rma.uni()."""
     _chkclass(x, "hc.rma.uni")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
 
     def two(a, b, dg):
         return [_fx(_g(x, a), dg), _fx(_g(x, b), dg)]
@@ -358,7 +383,7 @@ _HET_TYPES = {"lrt": "Likelihood ratio test", "wald": "Wald-type test", "score":
 def render_hettest(x, digits=None):
     """R: print.hettest()."""
     _chkclass(x, "hettest")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
     tests = [_g(x, "test")] if isinstance(_g(x, "test"), str) else list(_g(x, "test"))
     boot = np.atleast_1d(_g(x, "boot"))
     stat = np.atleast_1d(np.asarray(_g(x, "statistic"), dtype=float))
@@ -366,8 +391,9 @@ def render_hettest(x, digits=None):
     pval = np.atleast_1d(np.asarray(_g(x, "pval"), dtype=float))
     sboot = _g(x, "statistic.boot")
     o = []
+    sp = "\n" if space_on() else ""
     for j, t in enumerate(tests):
-        o += ["\n", "Test for Heteroscedastic Heterogeneity", "\n\n",
+        o += [sp, "Test for Heteroscedastic Heterogeneity", "\n\n",
               "Estimation method: " + ("Maximum likelihood" if _g(x, "method") == "ML"
                                        else "Restricted maximum likelihood"), "\n",
               "Test type:         " + _HET_TYPES[t], "\n"]
@@ -382,7 +408,7 @@ def render_hettest(x, digits=None):
             o.append("X^2(df = %s) = %s, p %s" % (_paste_num(df[j]), _fx(stat[j], d["test"]), p))
         else:
             o.append("statistic = %s, p %s" % (_fx(stat[j], d["test"]), p))
-        o += ["\n", "\n"]
+        o += ["\n", sp]
     return "".join(o)
 
 
@@ -394,13 +420,18 @@ def _vif_items(x):
     return [dict(v) for v in _g(x, "vif")]
 
 
+@spaced
 def render_vif(x, digits=None, num=False):
     """R: print.vif.rma()."""
     _chkclass(x, "vif.rma")
-    d = get_digits(_g(x, "digits"), digits)
     if _g(x, "alpha") is not None and not isinstance(_g(x, "alpha"), (int, float)):
-        return ("\n" + "Location Coefficients:\n" + render_vif(_g(x, "beta"), digits=d, num=num)
-                + "Scale Coefficients:\n" + render_vif(_g(x, "alpha"), digits=d, num=num))
+        # R: the outer object stores no digits, so without print(digits=) both parts are shown with 4
+        d = stored_digits(None, digits, False)
+        gap = "" if space_on() else "\n"           # R: .space(FALSE) between the two parts
+        end = "" if space_on() else "\n"           # (kept: @spaced drops one newline at the end)
+        return ("\n" + "Location Coefficients:\n" + render_vif(_g(x, "beta"), digits=d, num=num) + gap
+                + "Scale Coefficients:\n" + render_vif(_g(x, "alpha"), digits=d, num=num) + end)
+    d = print_digits(_g(x, "digits"), digits)
     items = _vif_items(x)
     prop = _g(x, "prop")
     has_sim = _g(x, "sim") is not None
@@ -517,10 +548,11 @@ def _list_rma_text(names, cols, slab, d, select=None, rmspace=False):
     return txt if rmspace else txt + "\n"
 
 
+@spaced
 def render_infl(x, digits=None, infonly=False):
     """R: print.infl.rma.uni()."""
     _chkclass(x, "infl.rma.uni")
-    d = get_digits(_g(x, "digits"), digits)
+    d = print_digits(_g(x, "digits"), digits)
     inf, dfbs = _g(x, "inf"), _g(x, "dfbs")
     inf_d = inf.to_dict() if hasattr(inf, "to_dict") else dict(inf)
     dfbs_d = dfbs.to_dict() if hasattr(dfbs, "to_dict") else dict(dfbs)

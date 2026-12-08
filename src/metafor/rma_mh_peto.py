@@ -367,9 +367,8 @@ def rma_mh(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x2i
 
     ``options(na.action)`` is :func:`set_na_action` ("na.omit", "na.exclude", "na.pass": studies with
     missing values are left out of the fit; "na.fail": they are an error); as in R, an ``na_action`` argument is
-    disregarded with a warning.  The value is kept and is the default
-    ``na_action`` of residuals(), rstandard(), rstudent(), weights(), leave1out(), cumul() and the other
-    diagnostics."""
+    disregarded with a warning.  residuals(), rstandard(), leave1out(), cumul() and the other
+    diagnostics read the option again at the time of their own call, as in R."""
     if measure not in ("OR", "RR", "RD", "IRR", "IRD"):
         raise ValueError("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD.")
     add, to, drop00 = _args(add, to, drop00, "rma.mh")

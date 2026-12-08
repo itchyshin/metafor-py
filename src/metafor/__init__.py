@@ -181,6 +181,9 @@ def _guard(fn, rname, notav=(), nomethod=()):
     return g
 
 
+from ._print import r_formals as _r_formals
+
+
 def _progpar(fn, mv=False, dots=True):
     """Give ``fn`` R's ``progbar``, ``parallel``, ``ncpus`` and ``cl`` arguments.
 
@@ -230,8 +233,9 @@ cooks_distance = _guard(_progpar(cooks_distance, mv=True), "cooks.distance", not
                         nomethod=("glmm", "mhpeto"))
 dfbetas = _guard(_progpar(dfbetas, mv=True), "dfbetas", notav=("robust", "sel", "ls"), nomethod=("glmm", "mhpeto"))
 influence = _guard(influence, "influence", notav=("robust", "sel", "ls"), nomethod=("glmm", "mv", "mhpeto"))
-leave1out = _guard(_progpar(leave1out), "leave1out", notav=("robust", "sel"), nomethod=("glmm", "mv"))
-cumul = _progpar(cumul)
+leave1out = _guard(_r_formals("x cluster digits transf targs progbar")(_progpar(leave1out)), "leave1out",
+                   notav=("robust", "sel"), nomethod=("glmm", "mv"))
+cumul = _r_formals("x order digits transf targs collapse progbar")(_progpar(cumul))
 
 _profile_uni_mv = profile
 

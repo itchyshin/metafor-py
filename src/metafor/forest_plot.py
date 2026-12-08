@@ -7,7 +7,7 @@
 
 import math
 import warnings
-from ._print import warn_extra_args as _warn_extra_args
+from ._print import r_formals as _r_formals, warn_graphics_args as _warn_graphics_args
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -113,6 +113,7 @@ def _isna(c):
     return c is NA or c is None or (isinstance(c, float) and np.isnan(c))
 
 
+@_r_formals("x annotate addfit addpred predstyle preddist showweights header xlim alim olim ylim predlim at steps level refline digits width xlab slab mlab ilab ilab_lab ilab_xpos ilab_pos order transf atransf targs rows efac pch psize plim colout colci col border shade colshade lty fonts cex cex_lab cex_axis")
 def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", showweights=False, header=True,
                xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=None, refline=0, digits=DEFAULT_DIGITS,
                width=None, xlab=None, slab=None, mlab=None, ilab=None, ilab_lab=None, ilab_xpos=None,
@@ -168,7 +169,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     tabfig = ddd.pop("tabfig", None)
     ddd.pop("addcred", None)
     if ddd:
-        _warn_extra_args(ddd)
+        _warn_graphics_args(ddd)
     if rowadj is None:
         rowadj = [0.0, 0.0, 0.0]
     else:
@@ -878,6 +879,7 @@ def _getsub(v, subset):
     return None if v is None else v[subset]
 
 
+@_r_formals("x vi sei ci_lb ci_ub annotate showweights header xlim alim olim ylim at steps level refline digits width xlab slab ilab ilab_lab ilab_xpos ilab_pos order subset transf atransf targs rows efac pch psize plim col colci shade colshade lty fonts cex cex_lab cex_axis")
 def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, showweights=False, header=True,
                    xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5, level=95, refline=0, digits=DEFAULT_DIGITS,
                    width=None, xlab=None, slab=None, ilab=None, ilab_lab=None, ilab_xpos=None, ilab_pos=None,
@@ -911,7 +913,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
             warnings.warn("The forest.default() function does not have %s '%s' argument." %
                           ("an" if _a[0] in "aeiou" else "a", _a), MetaforWarning, stacklevel=2)
     if ddd:
-        _warn_extra_args(ddd)
+        _warn_graphics_args(ddd)
     yi = np.asarray(x, float).copy()
     lvl = _level(level)
     digits = digits_as_r(digits)
@@ -1387,6 +1389,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     return _store(sav, tr, res, draw, ax)
 
 
+@_r_formals("x annotate header xlim alim olim ylim at steps refline digits width xlab ilab ilab_lab ilab_xpos ilab_pos transf atransf targs rows efac pch psize col colci shade colshade lty fonts cex cex_lab cex_axis")
 def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None, ylim=None, at=None, steps=5,
                  refline=0, digits=DEFAULT_DIGITS, width=None, xlab=None, ilab=None, ilab_lab=None, ilab_xpos=None,
                  ilab_pos=None, transf=None, atransf=None, targs=None, rows=None, efac=1, pch=15, psize=1,
@@ -1410,7 +1413,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
         olim = ddd.pop("clim")
     tabfig = ddd.pop("tabfig", None)
     if ddd:
-        _warn_extra_args(ddd)
+        _warn_graphics_args(ddd)
     se = np.asarray(x["se"], float)
     if x["transf"]:
         se = np.zeros(len(x["estimate"]))

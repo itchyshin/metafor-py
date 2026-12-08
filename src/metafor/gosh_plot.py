@@ -8,7 +8,9 @@
 """Graphical display of study influence on heterogeneity statistics (GOSH plot)."""
 
 import sys
+import time as _time
 import warnings
+from ._print import r_formals as _r_formals
 from ._warn import MetaforWarning
 from math import comb
 
@@ -152,6 +154,7 @@ def random_subsets(k, p, n, seed=None, _prob=None):
     return incl
 
 
+@_r_formals("x subsets progbar parallel ncpus cl")
 def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=None, fast=True, _prob=None, **ddd):
     """R: gosh() for rma.uni, rma.mh and rma.peto objects: the model fitted to all (or to random) subsets.
 
@@ -190,7 +193,9 @@ def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=No
         ``measure``, ``digits``.
     """
     from ._print import warn_extra_args
-    warn_extra_args(ddd)
+    # R: .chkdots(ddd, c("seed", "time", "LB", "code1", "code2")); none of the last four changes the fits here
+    t_start = _time.perf_counter()
+    warn_extra_args({k: v for k, v in ddd.items() if k not in ("time", "LB", "code1", "code2")})
     if parallel not in ("no", "snow", "multicore"):
         raise ValueError("'arg' should be one of 'no', 'snow', 'multicore'")
     ncpus = int(ncpus)
@@ -282,6 +287,9 @@ def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=No
     out["method"] = x.method
     out["measure"] = x.measure
     out["digits"] = getattr(x, "digits", None)
+    if ddd.get("time") is True:     # R: if (isTRUE(ddd$time)) .print.time(...)
+        from .influence_diagnostics import _print_time
+        _print_time(_time.perf_counter() - t_start)
     return out
 
 

@@ -11,16 +11,17 @@ from .rma_uni import _level
 from .plot_common import (NotImplementedInPort, chkclass, cls, finish, ids_of, not_na_of, not_na_yivi_of, scalar, slab_of,
                         apply_transf)
 from .plot_trace import NA, Trace, coladj, fmtx, rseq
+from ._print import r_formals, warn_graphics_args
 
 _PAR_MAR = np.array([5.1, 4.1, 4.1, 2.1])   # par("mar") of the default device
 
 
+@r_formals("x center xlim zlim xlab zlab atz aty steps level digits transf targs pch col bg back arc_res cex cex_lab cex_axis")
 def radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None, aty=None, steps=7, level=None,
            digits=2, transf=None, targs=None, pch=21, col=None, bg=None, back=None, arc_res=100, cex=None,
            cex_lab=None, cex_axis=None, draw=True, ax=None, _trace=None, par_cex=1.0, **ddd):
     """R: radial() / radial.rma().  Returns a PlotData (x, y, ids, slab, trace, fig, ax, usr)."""
-    from ._print import warn_extra_args
-    warn_extra_args(ddd)
+    warn_graphics_args(ddd)
     chkclass(x, must="rma", notav=("robust.rma", "rma.mv", "rma.ls", "rma.gen", "rma.uni.selmodel"))
     if getattr(x, "yi", None) is None or getattr(x, "vi", None) is None:
         raise ValueError("Information needed to construct the plot is not available in the model object.")

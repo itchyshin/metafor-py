@@ -11,6 +11,7 @@ stat="test", R compares with ``x$zval.alpha.[j]`` (a typo; NULL), so pval.alpha 
 """
 
 import warnings
+from ._print import get_digits as _get_digits
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -267,7 +268,7 @@ def permutest_ls(x, exact=False, iter=1000, btt=None, att=None, progbar=False, d
     out.k, out.p, out.btt, out.m, out.test, out.dfs, out.ddf = k, p, x.btt, x.m, x.test, x.dfs, x.ddf
     out.q, out.att = q, x.att
     out.int_only, out.int_incl, out.Z_int_only, out.Z_int_incl = x.int_only, x.int_incl, x.Z_int_only, x.Z_int_incl
-    out.digits, out.exact_iter, out.Z_exact_iter = digits, X_exact_iter, Z_exact_iter
+    out.digits, out.exact_iter, out.Z_exact_iter = _get_digits(x.digits, digits), X_exact_iter, Z_exact_iter
     out.beta_names, out.alpha_names = beta_names or None, alpha_names or None
     out.permci, out.alternative, out.p2defn, out.stat = False, con["alternative"], con["p2defn"], con["stat"]
     out.skip_beta, out.QM_perm, out.zval_perm, out.beta_perm = skip_beta, QM_perm, zval_perm, beta_perm

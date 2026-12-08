@@ -480,8 +480,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     (``subset=[-1]``), or a boolean mask of length k.
 
     ``options(na.action)`` is :func:`set_na_action`; an ``na_action`` argument is disregarded with a warning, as in R ("na.omit", "na.exclude", "na.pass": rows with
-    missing values are dropped with a warning; "na.fail": stop).  The value is kept with the fit and is the
-    default ``na_action`` of residuals(), hatvalues(), weights(), rstandard() and the other diagnostics."""
+    missing values are dropped with a warning; "na.fail": stop).  residuals(), rstandard() and the other
+    diagnostics read the option again at the time of their own call, as in R."""
     from .rma_util import na_action_arg
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules
     if na_action not in ("na.omit", "na.exclude", "na.fail", "na.pass"):

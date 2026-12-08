@@ -668,7 +668,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     out.ll_marginal = fit.get("ll_marginal", ll_ML)
     out.optim = fit.get("optim")
     out.package = package
-    out.na_action = na_action   # default na_action of the methods computed from the fit
+    out.na_action = na_action
     out._call = _orig_args   # as given by the caller (update() refits with changed arguments)
     return out
 

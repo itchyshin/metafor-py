@@ -7,7 +7,7 @@
 vectors (funnel.default)."""
 
 import warnings
-from ._print import warn_extra_args as _warn_extra_args
+from ._print import r_formals as _r_formals, warn_graphics_args as _warn_graphics_args
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -240,6 +240,7 @@ def _setup_shade(shade, level_in):
     return shade
 
 
+@_r_formals("x yaxis xlim ylim xlab ylab slab steps at atransf targs digits level addtau2 type back shade hlines refline lty pch pch_fill col bg label offset legend")
 def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=None, steps=5, at=None,
                atransf=None, targs=None, digits=None, level=None, addtau2=False, type="rstandard", back=None,
                shade=None, hlines=None, refline=None, lty=3, pch=None, pch_fill=None, col=None, bg=None, label=False,
@@ -375,6 +376,7 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
                         trace, draw, ax, fill=fill, pch_fill=pch_fill)
 
 
+@_r_formals("x vi sei ni subset yaxis xlim ylim xlab ylab slab steps at atransf targs digits level back shade hlines refline lty pch col bg label offset legend")
 def funnel_default(x, vi=None, sei=None, ni=None, subset=None, yaxis="sei", xlim=None, ylim=None, xlab=None,
                    ylab=None, slab=None, steps=5, at=None, atransf=None, targs=None, digits=None, level=95,
                    back=None, shade=None, hlines=None, refline=0, lty=3, pch=None, col=None, bg=None, label=False,
@@ -481,7 +483,7 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     # points and of the study labels)
     cexkw = {"cex": ddd.pop("cex")} if "cex" in ddd else {}
     if ddd:
-        _warn_extra_args(ddd)
+        _warn_graphics_args(ddd)
     if digits is None:
         digits = _DIGITS.get(yaxis, (2, 3))
     else:

@@ -18,8 +18,8 @@ import math
 import numpy as np
 from ._rhelp import quantile7 as _q7
 
-from ._print import _LEGEND, _isna, fmtt, fmtx, fmtx1, format_btt, named_vector_lines, symnum, table_text, vector_lines
-from .print_rma import _dfcol, _fmtp_list, df_lines, dg
+from ._print import _LEGEND, _isna, fmtt, fmtx, fmtx1, format_btt, named_vector_lines, spaced, symnum, table_text, vector_lines
+from .print_rma import _dfcol, _fmtp_list, df_lines, dg, dg_stored
 
 _FOOTSYM = ("¹", "1)", "²", "2)", "³", "3)")    # R: .get.footsym() default
 _TTESTS = ("knha", "adhoc", "t")
@@ -175,6 +175,7 @@ def _chk(ok, arg, cls):
 
 # ---------------------------------------------------------------------------------------------- permutest
 
+@spaced
 def render_permutest(x, digits=None, signif_stars=True, signif_legend=None, num=False, legend=None,
                      beta_names=None, alpha_names=None):
     """R: print.permutest.rma.uni() (objects of class "permutest.rma.uni" and c("permutest.rma.ls", ...)).
@@ -184,7 +185,7 @@ def render_permutest(x, digits=None, signif_stars=True, signif_legend=None, num=
     _chk(all(hasattr(x, a) for a in ("QMp", "btt", "skip_beta")), "x", "permutest.rma.uni")
     if signif_legend is None:
         signif_legend = signif_stars
-    d = dg(_get(x, "digits"), digits)
+    d = dg_stored(_get(x, "digits"), digits)
     is_ls = type(x).__name__ == "PermutestRmaLs" or _get(x, "alpha") is not None
     legend, _ = _legend_arg(legend, True)
     footsym = _FOOTSYM          # R re-reads .get.footsym() after the legend = NA branch, so NA keeps the symbols
@@ -281,10 +282,11 @@ def _r_mean(v):
     return s + t / n
 
 
+@spaced
 def render_gosh(x, digits=None):
     """R: print.gosh.rma()."""
     _chk(_get(x, "res") is not None and _get(x, "fit") is not None, "x", "gosh.rma")
-    d = dg(_get(x, "digits"), digits)
+    d = dg_stored(_get(x, "digits"), digits)
     res = _get(x, "res")
     cn = list(res.keys())
     fit = np.asarray(_get(x, "fit"), dtype=bool)

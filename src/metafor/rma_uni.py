@@ -310,8 +310,9 @@ class SummaryRma:
     """R: class 'summary.rma' -- the fitted model plus a print method that shows the fit statistics."""
 
     def __init__(self, obj, digits=None):
+        from ._print import get_digits
         self.__dict__["_obj"] = obj
-        self.__dict__["_digits"] = digits
+        self.__dict__["_digits"] = get_digits(obj.digits, digits)
 
     def __getattr__(self, name):
         return getattr(self.__dict__["_obj"], name)
@@ -319,8 +320,7 @@ class SummaryRma:
     @property
     def digits(self):
         """R: summary.rma() stores the full named digits vector (.get.digits(digits, object$digits))."""
-        from ._print import get_digits
-        return get_digits(self.__dict__["_obj"].digits, self.__dict__["_digits"])
+        return dict(self.__dict__["_digits"])
 
     def __getitem__(self, key):
         return self._obj[key]
@@ -662,9 +662,8 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     optbeta, alpha, beta, randhet, skiphes, vtype, plus the escalc data arguments
     (ai, bi, ci, di, n1i, n2i, x1i, ... ) used when ``yi`` is not given.
     ``options(na.action)`` is :func:`set_na_action` (an ``na_action`` argument is disregarded with a warning, as in R): "na.omit", "na.exclude" and "na.pass"
-    drop studies with missing values (with a warning); "na.fail" stops.  The value is kept with the fit and is
-    the default ``na_action`` of residuals(), fitted(), blup(), hatvalues(), rstandard(), influence() and the
-    other diagnostics, as R's option holds for the fit and for what is computed from it.
+    drop studies with missing values (with a warning); "na.fail" stops.  residuals(), fitted(), blup(), hatvalues(),
+    rstandard(), influence() and the other diagnostics read the option again at the time of their own call, as in R.
     """
     from .rma_util import na_action_arg
     na_action = na_action_arg(na_action)   # R: an na.action argument is disregarded (warning); options("na.action") rules

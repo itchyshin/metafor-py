@@ -10,6 +10,7 @@
 
 import math
 import warnings
+from ._print import r_formals as _r_formals
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -153,6 +154,9 @@ class ListRma:
         """Text that R's print() would write for list.rma / predict.rma / confint.rma / anova.rma objects."""
         from . import print_rma
         d = self.__dict__
+        if d and all(isinstance(v, ListRma) and v.__dict__.get("type") in ("Wald.btt", "Wald.att") for v in d.values()):
+            from .tr_list_rma_vcovmat import format_list_anova
+            return format_list_anova(self, digits)
         if d.get("type") in ("Wald.btt", "Wald.Xb", "Wald.att", "Wald.Za", "LRT"):
             return print_rma.render_anova(self, digits)
         if "parts" in d or "random_cols" in d or "fixed_cols" in d:
@@ -546,18 +550,22 @@ def _blup_common(x, kind, level=None, digits=None, transf=None, targs=None, na_a
                    digits=_digits(x, digits), transf=callable(transf))
 
 
-def blup(x, level=None, digits=None, transf=None, targs=None, na_action=None):
-    """R: blup.rma.uni().  ``na_action`` plays R's ``options(na.action)``; by default the value the model was
-    fitted with ("na.omit" unless given).  ``digits`` sets the decimal places of the printed result (stored in the
+@_r_formals("x level digits transf targs")
+def blup(x, level=None, digits=None, transf=None, targs=None, na_action=None, **ddd):
+    """R: blup.rma.uni().  ``na_action`` plays R's ``options(na.action)``; by default the value set with
+    set_na_action() at the time of the call.  ``digits`` sets the decimal places of the printed result (stored in the
     result as in R; by default those of the model)."""
     klass = _klass(x)
     if klass in ("mv", "glmm") or isinstance(x, (RmaMh, RmaPeto)):   # R: no blup() method for these classes
         _no_method("blup", x)
     if klass == "sel":
         _not_avail(x)
+    from ._print import warn_extra_args
+    warn_extra_args({k: v for k, v in ddd.items() if k not in ("code1", "code2")})
     return _blup_common(x, "blup", level, digits, transf, targs, na_action)
 
 
+@_r_formals("x level digits transf targs")
 def ranef(x, level=None, digits=None, transf=None, targs=None, **ddd):
     """R: ranef.rma.uni() and ranef.rma.mv() (extra keywords of the latter: verbose, expand, vcov)."""
     klass = _klass(x)
@@ -1734,7 +1742,7 @@ def anova(x, object2=None, btt=None, X=None, att=None, Z=None, rhs=None, adjust=
                 raise ValueError("Can only specify either 'X' or 'Z', but not both.")
             return _anova_lincomb(x, Z, rhs, adjust, dg, ddd, scale=True, digits=digits)
         return _anova_lincomb(x, X, rhs, adjust, dg, ddd, scale=False, digits=digits)
-    return _anova_models(x, object2, ddd, refit, dg)
+    return _anova_models(x, object2, ddd, refit, dg, digits)
 
 
 def _expand_rhs(rhs, m, what):
@@ -1920,7 +1928,7 @@ def _is_nested(Xf, Xr):
         return True
 
 
-def _anova_models(x, object2, ddd, refit, dg):
+def _anova_models(x, object2, ddd, refit, dg, digits=None):
     if not _is_rma_any(object2):
         raise TypeError("Argument 'object2' must be an object of class \"rma\".")
     if isinstance(object2, RmaMh):
@@ -2004,7 +2012,7 @@ def _anova_models(x, object2, ddd, refit, dg):
         return ListRma(fit_stats_f=NamedVec((n, model_f.fit_stats[col][n]) for n in names),
                        fit_stats_r=NamedVec((n, model_r.fit_stats[col][n]) for n in names), parms_f=parms_f,
                        parms_r=parms_r, LRT=LRT, pval=pval, QE_f=model_f.QE, QE_r=model_r.QE, tau2_f=tau2_f,
-                       tau2_r=tau2_r, R2=R2, method=model_f.method, class_f=_class_vec(model_f), digits=_digits_of(x, None),
+                       tau2_r=tau2_r, R2=R2, method=model_f.method, class_f=_class_vec(model_f), digits=_digits_of(x, digits),
                        type="LRT")
     btt_names = [n for n in model_f.X_names if n not in model_r.X_names]
     if not btt_names:
@@ -2265,7 +2273,7 @@ def _na_vec(out, nn, na):
 
 def residuals(x, type="response", **ddd):
     """R: residuals.rma() (all rma classes; rma.mv via residuals_mv, rma.glmm via glmm_methods).  ``na_action``
-    plays R's ``options(na.action)``; by default the value the model was fitted with ("na.omit" unless given)."""
+    plays R's ``options(na.action)``; by default the value set with set_na_action() at the time of the call."""
     klass = _klass(x)
     if klass == "mv":
         from .tr_other_rma_mv_extractor_diagnostic_methods import residuals_mv

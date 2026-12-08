@@ -211,7 +211,9 @@ def test_irr_se_with_one_person_time_missing():
     # study 6 has no t1i: R gives its standard error (from the two counts), residual and z are NA
     ref = O["same"]["mh_irr"]["na.exclude"]
     assert ref["rstandard_se"][5] is not None and ref["rstandard_z"][5] is None
-    got = _quiet(mf.rstandard, _fit("mh_irr", "na.exclude"))
+    r = _fit("mh_irr", "na.exclude")
+    with _option("na.exclude"):
+        got = _quiet(mf.rstandard, r)
     np.testing.assert_allclose(_vals(got["se"])[5], np.sqrt(1 / RAT["x1"][5] + 1 / RAT["x2"][5]), rtol=1e-12)
     assert np.isnan(_vals(got["z"])[5]) and np.isnan(_vals(got["resid"])[5])
 
@@ -229,11 +231,12 @@ def test_cumul_order_first_study_without_events(fit, na):
     order = O["ordr"] if fit in ("mh_irr", "mh_ird", "mh_ird_s") else O["ord"]
     r = _fit(fit, na)
     if "error" in ref:
-        with pytest.raises(Exception) as err:
+        with pytest.raises(Exception) as err, _option(na):
             _quiet(mf.cumul, r, order=order)
         assert str(err.value) == ref["error"]
         return
-    cu = _quiet(mf.cumul, r, order=order)
+    with _option(na):
+        cu = _quiet(mf.cumul, r, order=order)
     for q in CUQ:
         _same(cu[q], ref[q], 1e-9, (fit, na, q))
 

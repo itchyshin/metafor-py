@@ -14,6 +14,7 @@ and so converges to the same p-value only up to Monte Carlo error.  This is a do
 
 import math
 import warnings
+from ._print import get_digits as _get_digits
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -271,7 +272,7 @@ def permutest(x, exact=False, iter=1000, btt=None, permci=False, progbar=False, 
     out.pval, out.QMdf, out.QMp, out.beta, out.se, out.zval = pval, x.QMdf, QMp, x.beta, x.se, x.zval
     out.ci_lb, out.ci_ub, out.QM = ci_lb, ci_ub, x.QM
     out.k, out.p, out.btt, out.m, out.test, out.dfs, out.ddf = x.k, x.p, x.btt, x.m, x.test, x.dfs, x.ddf
-    out.int_only, out.int_incl, out.digits, out.exact_iter = x.int_only, x.int_incl, digits, X_exact_iter
+    out.int_only, out.int_incl, out.digits, out.exact_iter = x.int_only, x.int_incl, _get_digits(x.digits, digits), X_exact_iter
     out.permci, out.alternative, out.p2defn, out.stat = permci, alt_out, con["p2defn"], con["stat"]
     out.skip_beta = False
     out.beta_names = beta_names

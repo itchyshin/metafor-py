@@ -15,6 +15,7 @@ returned as :class:`metafor.reshape.RFrame` and matrices as :class:`metafor.resh
 print.list.confint.rma is already translated (``print_rma.render_confint``); it is not repeated here."""
 import numpy as np
 
+from ._print import spaced as _spaced
 from .reshape import RFrame, RArray, _wrap
 from .uni_methods import ListRma, NamedVec
 
@@ -419,13 +420,14 @@ def as_data_frame_list_anova(x):
     return RFrame(names, cols)
 
 
+@_spaced
 def format_list_anova(x, digits=None):
     """R: print.list.anova.rma(): the text that print() writes."""
-    from .print_rma import dg, df_lines, table_text, _stars
+    from .print_rma import dg_stored, df_lines, table_text, _stars
     from ._print import fmtx, fmtp, rformat_num
     _chkclass(_looks_like_list_anova(x), "list.anova.rma")
     _, items = _list_items(x)
-    d = dg(getattr(items[0], "digits", None), digits)
+    d = dg_stored(getattr(items[0], "digits", None), digits)
     tab = as_data_frame_list_anova(x)
     names, cols = [], []
     for nm in tab.names:

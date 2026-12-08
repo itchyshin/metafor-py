@@ -528,6 +528,50 @@ def render_anova(x, digits=None):
     return "".join(out)
 
 
+def r_formals(formals):
+    """R's argument matching for the formals that come before '...': a unique prefix of one of ``formals`` (R's names
+    with '.' written '_', separated by blanks) is that argument, unless it is also given in full; a prefix of several
+    is an error.  What matches none stays where it is (the function's ``**ddd``)."""
+    import functools
+    import inspect
+    names = formals.split()
+
+    def deco(f):
+        params = inspect.signature(f).parameters
+
+        @functools.wraps(f)
+        def g(*args, **kwargs):
+            ren = {}
+            for i, k in enumerate(kwargs):
+                if k in names or k in params:
+                    continue
+                hit = [n for n in names if n.startswith(k) and n not in kwargs]
+                if len(hit) > 1:
+                    raise TypeError("argument %d matches multiple formal arguments" % (len(args) + i + 1))
+                if hit:
+                    if hit[0] in ren.values():
+                        raise TypeError('formal argument "%s" matched by multiple actual arguments'
+                                        % hit[0].replace("_", "."))
+                    ren[k] = hit[0]
+            if ren:
+                kwargs = {ren.get(k, k): v for k, v in kwargs.items()}
+            return f(*args, **kwargs)
+        return g
+    return deco
+
+
+def warn_graphics_args(ddd):
+    """forest(), funnel() and radial() pass '...' on to R's graphics functions.  This version draws with matplotlib and
+    does not, so say that the arguments have no effect here."""
+    if ddd:
+        import warnings
+        from ._rhelp import MetaforWarning
+        warnings.warn("Extra argument%s(%s) not applied: R passes '...' on to its graphics functions, this Python "
+                      "version (which draws with matplotlib) does not." % ("s " if len(ddd) > 1 else " ",
+                                                                         ", ".join("'%s'" % k for k in ddd)),
+                      MetaforWarning, stacklevel=3)
+
+
 def warn_extra_args(ddd):
     """R's .chkdots(): arguments a function does not know are disregarded with a warning, not refused."""
     if ddd:

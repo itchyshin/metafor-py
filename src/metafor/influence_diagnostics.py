@@ -13,8 +13,8 @@
 Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 
 The ``na_action`` keyword takes the values "na.omit", "na.exclude", "na.pass" and "na.fail"
-(R: ``options(na.action=...)``). When it is not given, the value the model was fitted with is used ("na.omit"
-unless ``na_action`` was given to the fitting function), as R's option holds for the fit and its diagnostics. ``transf`` is a Python callable such as ``np.exp``.
+(R: ``options(na.action=...)``). When it is not given, the value set with
+set_na_action() at the time of the call is used ("na.omit" unless changed), as R reads the option then. ``transf`` is a Python callable such as ``np.exp``.
 """
 
 import math
@@ -41,10 +41,11 @@ _EPS = np.finfo(float).eps
 # ---------------------------------------------------------------------------
 
 def _na(na_action, x=None):
-    """The na.action in force: the value given in the call, else the one the model was fitted with (R reads
-    ``options(na.action)``, which holds for the fit and for everything computed from it), else "na.omit"."""
+    """The na.action in force: the value given in the call, else R's ``getOption("na.action")`` at the time of the call
+    (set_na_action()); R reads the option in the diagnostic function, not when the model is fitted."""
     if na_action is None:
-        na_action = getattr(x, "na_action", None)
+        from .rma_util import get_na_action
+        na_action = get_na_action()
     a = "na.omit" if na_action is None else str(na_action)
     if not a.startswith("na."):
         a = "na." + a
@@ -289,7 +290,7 @@ def leave1out(x, cluster=None, digits=None, transf=None, targs=None, na_action=N
         Extra arguments for ``transf``.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
     time : bool, default False
         Whether the elapsed time is printed when the function finishes, in R's format.
     code1, code2 : str, optional
@@ -481,7 +482,7 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
         If True, sort ``order`` in decreasing instead of increasing order.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
     time : bool, default False
         Whether the elapsed time is printed when the function finishes, in R's format.
     code1, code2 : str, optional
@@ -713,7 +714,7 @@ def hatvalues(x, type="diagonal", na_action=None):
         Return only the diagonal of the hat matrix or the whole matrix.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
 
     Returns
     -------
@@ -771,7 +772,7 @@ def weights(x, type="diagonal", na_action=None):
         Return only the diagonal of the weight matrix or the whole matrix.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
 
     Returns
     -------
@@ -850,7 +851,7 @@ def rstandard(x, type="marginal", cluster=None, digits=None, na_action=None):
         Number of decimal places for printing. If None, the value stored in ``x`` is used.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
 
     Returns
     -------
@@ -1011,7 +1012,7 @@ def influence(x, btt=None, digits=None, measure="all", na_action=None, progbar=F
         (this is how :func:`rstudent`, :func:`cooks_distance` and :func:`dfbetas` call it).
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
     progbar : bool, default False
         Whether a text progress bar is shown on standard output while the k leave-one-out models are fitted.
     time : bool, default False
@@ -1239,7 +1240,7 @@ def rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None):
         Number of decimal places for printing. If None, the value stored in ``x`` is used.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
 
     Returns
     -------
@@ -1295,7 +1296,7 @@ def cooks_distance(x, cluster=None, reestimate=True, btt=None, na_action=None, p
         Which model coefficients are used in the distance. If None, all coefficients are used.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
     progbar : bool, default False
         Whether a text progress bar is shown while the leave-one-out models are fitted.
 
@@ -1342,7 +1343,7 @@ def dfbetas(x, cluster=None, reestimate=True, na_action=None):
         deletion. False is faster but only approximate.
     na_action : str, optional
         How to handle studies with missing values: "na.omit", "na.exclude", "na.pass" or "na.fail". By default
-        the value the model was fitted with (``na_action`` of the fitting function, "na.omit" unless given).
+        the value set with set_na_action() at the time of the call ("na.omit" unless changed).
 
     Returns
     -------
