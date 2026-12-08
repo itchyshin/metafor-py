@@ -5,7 +5,7 @@
 # `hettest`
 
 ```{raw} html
-<p class="rd-title sig-summary">Test for Heteroscedastic Heterogeneity</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.hettest(</span><span class="sig-l">    x, vi=None, sei=None, method=&quot;REML&quot;, test=&quot;score&quot;, boot=True, progbar=True,</span><span class="sig-l">    digits=None, control=None, data=None, subset=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L2050-L2294">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Test for Heteroscedastic Heterogeneity</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.hettest(</span><span class="sig-l">    x, vi=None, sei=None, method=&quot;REML&quot;, test=&quot;score&quot;, boot=True, progbar=True,</span><span class="sig-l">    digits=None, control=None, data=None, subset=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L2061-L2306">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -207,7 +207,7 @@ X^2(df = 47) = 73.2355, p = 0.0650</pre></details>
 <dl class="ev">
 <dt>Group</dt><dd>hettest (publication-bias and diagnostic-test comparison)</dd>
 <dt>R reference cases</dt><dd>52</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>52 of the 52 R cases matched, 0 did not; 5 of the 52 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 3.4e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>52 of the 52 R cases matched, 0 did not; 5 of the 52 are R errors, which Python also raised with the same text in 5; largest relative gap among passing value cases 3.4e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -215,7 +215,7 @@ X^2(df = 47) = 73.2355, p = 0.0650</pre></details>
 <dl class="ev">
 <dt>Group</dt><dd>printed output of hettest</dd>
 <dt>R reference cases</dt><dd>3</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

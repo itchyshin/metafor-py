@@ -5,7 +5,7 @@
 # `rcalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Calculate the Variance-Covariance of Dependent Correlation Coefficients</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rcalc(</span><span class="sig-l">    x, ni=None, data=None, rtoz=False, nfun=&quot;min&quot;, sparse=False, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L2015-L2276">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Calculate the Variance-Covariance of Dependent Correlation Coefficients</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rcalc(</span><span class="sig-l">    x, ni=None, data=None, rtoz=False, nfun=&quot;min&quot;, sparse=False, **kwargs</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L2041-L2302">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

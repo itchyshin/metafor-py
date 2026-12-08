@@ -5,7 +5,7 @@
 # `summary_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary_escalc(</span><span class="sig-l">    object, out_names=(&#x27;sei&#x27;, &#x27;zi&#x27;, &#x27;pval&#x27;, &#x27;ci.lb&#x27;, &#x27;ci.ub&#x27;), var_names=None,</span><span class="sig-l">    H0=0, append=True, replace=True, level=95, olim=None, digits, transf=None,</span><span class="sig-l">    **transf_args</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1290-L1490">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary_escalc(</span><span class="sig-l">    object, out_names=(&#x27;sei&#x27;, &#x27;zi&#x27;, &#x27;pval&#x27;, &#x27;ci.lb&#x27;, &#x27;ci.ub&#x27;), var_names=None,</span><span class="sig-l">    H0=0, append=True, replace=True, level=95, olim=None, digits, transf=None,</span><span class="sig-l">    **transf_args</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1294-L1494">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

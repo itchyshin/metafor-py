@@ -5,7 +5,7 @@
 # `coef`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract the Model Coefficients and Coefficient Table from &#x27;rma&#x27; and &#x27;summary.rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.coef(x, type=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2045-L2076">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract the Model Coefficients and Coefficient Table from &#x27;rma&#x27; and &#x27;summary.rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.coef(x, type=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2096-L2127">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

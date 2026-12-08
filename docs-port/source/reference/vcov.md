@@ -5,7 +5,7 @@
 # `vcov`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vcov(x, type=&quot;fixed&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2108-L2171">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vcov(x, type=&quot;fixed&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2159-L2222">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

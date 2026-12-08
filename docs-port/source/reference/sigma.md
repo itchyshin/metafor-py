@@ -5,7 +5,7 @@
 # `sigma`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extractor Functions for Matreg Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.sigma(x, REML=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1520-L1541">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extractor Functions for Matreg Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.sigma(x, REML=None, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1560-L1581">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

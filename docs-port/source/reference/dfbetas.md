@@ -5,7 +5,7 @@
 # `dfbetas`
 
 ```{raw} html
-<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.dfbetas(</span><span class="sig-l">    x, cluster=None, reestimate=True, na_action=None, progbar=False,</span><span class="sig-l">    parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1323-L1365">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.dfbetas(</span><span class="sig-l">    x, cluster=None, reestimate=True, na_action=None, progbar=False,</span><span class="sig-l">    parallel=&quot;no&quot;, ncpus=1, cl=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L1328-L1370">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -34,7 +34,7 @@ reestimate : bool, default True
     deletion. False is faster but only approximate.
 na_action : str, optional
     How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot;. By default
-    the value the model was fitted with (``na_action`` of the fitting function, &quot;na.omit&quot; unless given).
+    the value set with set_na_action() at the time of the call (&quot;na.omit&quot; unless changed).
 
 Returns
 -------
@@ -226,11 +226,11 @@ $dfbs
 <dl class="ev">
 <dt>Group</dt><dd>dfbetas (influence and case-diagnostics comparison)</dd>
 <dt>R reference cases</dt><dd>27</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>18 of the 27 R cases matched, 9 did not; 2 of the 27 are R errors, which Python also raised with the same text in 2 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>18 of the 27 R cases matched, 9 did not; 2 of the 27 are R errors, which Python also raised with the same text in 2 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>9 case(s) did not match. REML_mods/na.omit/dfbetas: rma_uni with the uncentred moderators ablat + year (badly conditioned X&#x27;WX): gaps of 1.4e-10 to 6.8e-8 relative, up to 6.4e-9 absolute, just above the tolerance; kon/na.omit/dfbetas, kon/na.omit/dfbetas-cluster, kon_mods/na.omit/dfbetas, kon_mods/na.omit/dfbetas-cluster, berkey/na.omit/dfbetas, berkey/na.omit/dfbetas-cluster: rma_mv with reestimate=TRUE: each leave-one-out refit is optimised again (R by nlminb, <code>metafor</code> for Python by its own optimiser); gaps of 1.8e-10 to 1.1e-4 relative, up to 1.2e-5 absolute; kon_mods/na.omit/dfbetas-noreest, kon_mods/na.omit/dfbetas-cluster-noreest: rma_mv with the uncentred year moderator and reestimate=FALSE: gaps of 1.2e-10 to 2.5e-8 relative, up to 4.7e-11 absolute</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (413 of 446 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
 <dt>Group</dt><dd>dfbetas on all six model classes and edge inputs</dd>
 <dt>R reference cases</dt><dd>213</dd>
@@ -242,7 +242,7 @@ $dfbs
 <dl class="ev">
 <dt>Group</dt><dd>printed output of dfbetas</dd>
 <dt>R reference cases</dt><dd>1</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

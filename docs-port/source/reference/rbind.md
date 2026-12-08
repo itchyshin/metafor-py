@@ -5,7 +5,7 @@
 # `rbind`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rbind(*args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L372-L374">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rbind(*args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L447-L464">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -13,7 +13,8 @@
 ```
 
 ```{raw} html
-<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: rbind() for escalc objects (rbind.escalc).</pre></details><h4 class="py-notes-h">Return value</h4><p>Each function returns an Escalc object (getitem_escalc can also return a single column as a vector, as in R). dollar_assign_escalc changes x in place and returns it.</p><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li><li><a href="summary_escalc.html"><code>summary_escalc</code></a>: add standard errors, test statistics and confidence limits to the effect sizes</li></ul><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: rbind() for escalc objects (rbind.escalc); plain data frames, or lists of single values, are stacked
+into an ``RFrame``.  Row names of the data frames are kept as R keeps them.</pre></details><h4 class="py-notes-h">Return value</h4><p>Each function returns an Escalc object (getitem_escalc can also return a single column as a vector, as in R). dollar_assign_escalc changes x in place and returns it.</p><h4 class="py-notes-h">See also</h4><ul class="see-also"><li><a href="escalc.html"><code>escalc</code></a>: compute effect sizes and their sampling variances</li><li><a href="summary_escalc.html"><code>summary_escalc</code></a>: add standard errors, test statistics and confidence limits to the effect sizes</li></ul><h4 class="py-notes-h">Examples</h4><p>The examples of the R help page, translated line by line.</p></div>
 ```
 
 ## Description
@@ -110,24 +111,24 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;rbind() of plain data frames and lists (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;rbind() on escalc objects (with and without matching columns)&quot;, matched: 6 of 6 recorded R cases.</p></div>
-<dl class="ev">
-<dt>Group</dt><dd>rbind() of plain data frames and lists (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
-<dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/rbind/df-df, base/rbind/list-list: rbind of plain data frames or lists: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rbind() on escalc objects (with and without matching columns)</dd>
 <dt>R reference cases</dt><dd>6</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 2 of the 6 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 2 of the 6 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_rbind_generic_base_fresh">this group on the Verification page</a>.</p>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects; later, plot, points, aggregate and rbind on plain data frames and lists) and only the Python side was rerun against the same stored R results and the same tolerances. The latest rerun, 7 December 2026, gave 462 of 465: post-fix rerun, not blind. The comparison is not blind to these results. Of the 462 matches in this comparison, 86 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<dl class="ev">
+<dt>Group</dt><dd>rbind() of plain data frames and lists (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects; later, plot, points, aggregate and rbind on plain data frames and lists) and only the Python side was rerun against the same stored R results and the same tolerances. The latest rerun, 7 December 2026, gave 462 of 465: post-fix rerun, not blind. The comparison is not blind to these results. Of the 462 matches in this comparison, 86 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_rbind_generic_escalc_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

@@ -5,7 +5,7 @@
 # `print_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.print_escalc(x, digits=None, file=None, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1631-L1669">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.print_escalc(x, digits=None, file=None, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1638-L1676">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

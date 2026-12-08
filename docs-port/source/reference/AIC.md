@@ -5,7 +5,7 @@
 # `AIC`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.AIC(x, *others, k=2, correct=False, names=None, REML=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1587-L1592">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.AIC(x, *others, k=2, correct=False, names=None, REML=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1627-L1632">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

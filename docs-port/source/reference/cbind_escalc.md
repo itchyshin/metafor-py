@@ -5,7 +5,7 @@
 # `cbind_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cbind_escalc(*args, **named)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1028-L1117">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.cbind_escalc(*args, **named)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1031-L1120">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

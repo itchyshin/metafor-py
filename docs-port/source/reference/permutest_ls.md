@@ -5,7 +5,7 @@
 # `permutest_ls`
 
 ```{raw} html
-<p class="rd-title sig-summary">Permutation Tests for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.permutest_ls(</span><span class="sig-l">    x, exact=False, iter=1000, btt=None, att=None, progbar=False, digits=None,</span><span class="sig-l">    control=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/permutest_location_scale.py#L86-L275">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Permutation Tests for &#x27;rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.permutest_ls(</span><span class="sig-l">    x, exact=False, iter=1000, btt=None, att=None, progbar=False, digits=None,</span><span class="sig-l">    control=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/permutest_location_scale.py#L87-L276">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

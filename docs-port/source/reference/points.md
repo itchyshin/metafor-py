@@ -5,7 +5,7 @@
 # `points`
 
 ```{raw} html
-<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.points(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L377-L379">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Scatter Plots / Bubble Plots</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.points(x, *args, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/__init__.py#L467-L476">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -13,7 +13,8 @@
 ```
 
 ```{raw} html
-<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: points() for the result of regplot() (points.regplot).</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>This is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A dictionary of plot data (dict-like) with the components listed below, plus trace (the recorded graphics calls), fig and ax (the matplotlib figure and axes when draw=True), usr, order (1-based drawing order, as in R), pred (fitted values at the points), offset and labsize. In R the object is returned invisibly. Using points_regplot(), one can redraw the points (and labels) in case one wants to superimpose the points on top of any elements that were added manually to the plot (see &#x27;Examples&#x27;).</p><h4 class="py-notes-h">Examples</h4><p>Translation of the examples of the R help page.</p></div>
+<div class="py-notes"><p class="py-notes-title"><strong>Notes for Python users</strong> <span class="small">(added by this site; not part of R's help page)</span></p><details class="pydoc"><summary>Python docstring</summary><pre class="docstring">R: points() for the result of regplot() (points.regplot); a plain data frame or list with &#x27;x&#x27; and &#x27;y&#x27; is
+added to the current axes (points.default).</pre></details><h4 class="py-notes-h">Details: the Python version</h4><ul><li>This is not available in Python yet.</li></ul><h4 class="py-notes-h">Value: the Python result</h4><p>A dictionary of plot data (dict-like) with the components listed below, plus trace (the recorded graphics calls), fig and ax (the matplotlib figure and axes when draw=True), usr, order (1-based drawing order, as in R), pred (fitted values at the points), offset and labsize. In R the object is returned invisibly. Using points_regplot(), one can redraw the points (and labels) in case one wants to superimpose the points on top of any elements that were added manually to the plot (see &#x27;Examples&#x27;).</p><h4 class="py-notes-h">Examples</h4><p>Translation of the examples of the R help page.</p></div>
 ```
 
 ## Description
@@ -391,24 +392,24 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;points() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)&quot;, matched: 0 of 2 recorded R cases and the record lists gaps (see the gap line); for the group &quot;points() on regplot results (dispatch; outcome and error)&quot;, matched: 4 of 4 recorded R cases.</p></div>
-<dl class="ev">
-<dt>Group</dt><dd>points() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
-<dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>0 of the 2 R cases matched, 2 did not; 1 of the 2 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. base/points/df, base/points/list: the generic given a plain data frame or list: <code>metafor</code> for Python&#x27;s generic does not follow base R&#x27;s behaviour (a implementation gap; compared with base R, not with a <code>metafor</code> function)</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<div class="status-ok"><p><strong>Measured.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>points() on regplot results (dispatch; outcome and error)</dd>
 <dt>R reference cases</dt><dd>4</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 1 of the 4 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>4 of the 4 R cases matched, 0 did not; 1 of the 4 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_points_generic_base_fresh">this group on the Verification page</a>.</p>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects; later, plot, points, aggregate and rbind on plain data frames and lists) and only the Python side was rerun against the same stored R results and the same tolerances. The latest rerun, 7 December 2026, gave 462 of 465: post-fix rerun, not blind. The comparison is not blind to these results. Of the 462 matches in this comparison, 86 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<dl class="ev">
+<dt>Group</dt><dd>points() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
+<dt>R reference cases</dt><dd>2</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 1 of the 2 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects; later, plot, points, aggregate and rbind on plain data frames and lists) and only the Python side was rerun against the same stored R results and the same tolerances. The latest rerun, 7 December 2026, gave 462 of 465: post-fix rerun, not blind. The comparison is not blind to these results. Of the 462 matches in this comparison, 86 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. These counts include 2 cases that compare R&#x27;s base behaviour (data frames and lists), not only <code>metafor</code>&#x27;s own methods. </p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#prd_points_generic_regplot_fresh">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere

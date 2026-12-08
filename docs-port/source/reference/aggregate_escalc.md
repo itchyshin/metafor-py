@@ -5,7 +5,7 @@
 # `aggregate_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1764-L2130">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1771-L2137">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

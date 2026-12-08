@@ -5,7 +5,7 @@
 # `rstandard`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstandard(</span><span class="sig-l">    x, type=&quot;marginal&quot;, cluster=None, digits=None, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L827-L921">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rstandard(</span><span class="sig-l">    x, type=&quot;marginal&quot;, cluster=None, digits=None, na_action=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/influence_diagnostics.py#L832-L926">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -34,7 +34,7 @@ digits : int, optional
     Number of decimal places for printing. If None, the value stored in ``x`` is used.
 na_action : str, optional
     How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot;. By default
-    the value the model was fitted with (``na_action`` of the fitting function, &quot;na.omit&quot; unless given).
+    the value set with set_na_action() at the time of the call (&quot;na.omit&quot; unless changed).
 
 Returns
 -------
@@ -332,11 +332,11 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>rstandard (influence and case-diagnostics comparison)</dd>
 <dt>R reference cases</dt><dd>56</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>54 of the 56 R cases matched, 2 did not; 10 of the 56 are R errors, which Python also raised with the same text in 10; largest relative gap among passing value cases 7.3e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>54 of the 56 R cases matched, 2 did not; 10 of the 56 are R errors, which Python also raised with the same text in 10; largest relative gap among passing value cases 7.3e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. REML_mods/na.omit/rstandard-marg, REML_mods/na.omit/rstandard-cond: rma_uni with the uncentred moderators ablat + year (badly conditioned X&#x27;WX): gaps of 1.4e-10 to 6.8e-8 relative, up to 6.4e-9 absolute, just above the tolerance</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (413 of 446 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
 <dt>Group</dt><dd>rstandard on all six model classes and edge inputs</dd>
 <dt>R reference cases</dt><dd>257</dd>
@@ -348,7 +348,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>printed output of rstandard</dd>
 <dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

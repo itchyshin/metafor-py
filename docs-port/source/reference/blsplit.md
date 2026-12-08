@@ -5,7 +5,7 @@
 # `blsplit`
 
 ```{raw} html
-<p class="rd-title sig-summary">Split Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.blsplit(x, cluster=None, fun=None, args=None, sort=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1838-L1954">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Split Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.blsplit(x, cluster=None, fun=None, args=None, sort=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1864-L1980">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

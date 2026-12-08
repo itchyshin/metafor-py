@@ -5,7 +5,7 @@
 # `render_selmodel`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_selmodel(</span><span class="sig-l">    x, digits=None, showfit=False, signif_stars=True, signif_legend=None,</span><span class="sig-l">    num=False, legend=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L361-L485">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_selmodel(</span><span class="sig-l">    x, digits=None, showfit=False, signif_stars=True, signif_legend=None,</span><span class="sig-l">    num=False, legend=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L363-L487">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

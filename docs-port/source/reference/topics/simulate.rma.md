@@ -9,7 +9,7 @@ orphan: true
 # `simulate.rma`
 
 ```{raw} html
-<p class="rd-title">Simulate Method for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="simulate.rma.html"><code>simulate.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>simulate</code>, <code>simulate.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../simulate_rma.html"><code>simulate_rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../simulate.html"><code>simulate</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Simulate Method for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="simulate.rma.html"><code>simulate.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>simulate</code>, <code>simulate.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../simulate_rma.html"><code>simulate_rma</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../simulate.html"><code>simulate</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html

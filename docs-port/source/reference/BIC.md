@@ -5,7 +5,7 @@
 # `BIC`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.BIC(x, *others, names=None, REML=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1595-L1608">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.BIC(x, *others, names=None, REML=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1635-L1648">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

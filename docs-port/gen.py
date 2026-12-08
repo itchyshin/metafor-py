@@ -3644,7 +3644,9 @@ def verification() -> str:
         wd = final_labels()["why"][k]
         _parts = (["the pass count and the R case count do not agree, so the counts are not a match count (see the Python result column)"] if unreconciled(k) else []) + ([why] if why else []) + ([f"the label is the weaker one of a group or entry that shares an exported name with this group ({'; '.join(wd)})"] if wd else [])
         _own_k = len(FRESH.get(k, {}).get("set_aside") or []) if fk == "measured" else 0
-        stat = (f'<span class="badge {SP.CSS[fk]}">{esc(SP.mk_label(_own_k) if _own_k else SP.DISPLAY[fk])}</span><br><span class="small tol">Tolerance: {esc(tol_show(k))}</span>'
+        _all_k = len(final_labels()["set_aside"][k]) if fk == "measured" else 0     # the label of the names of this group: the same on every page
+        stat = (f'<span class="badge {SP.CSS[fk]}">{esc(SP.mk_label(_all_k) if _all_k else SP.DISPLAY[fk])}</span><br><span class="small tol">Tolerance: {esc(tol_show(k))}</span>'
+                + (f'<br><span class="small">Of the cases set aside, {_all_k - _own_k} belong{"s" if _all_k - _own_k == 1 else ""} to another group of the same name.</span>' if _all_k > _own_k else "")
                 + (f'<br><span class="small">{esc(_cap_first("; ".join(_parts)))}.</span>' if fk != "measured" and _parts else ""))
         h.append(f'<tr id="{esc(k)}" data-label="{fk}"><td><strong>{esc(r["label"])}</strong><br><span class="small">{esc(shown)}</span></td><td>{stat}</td><td>{esc(r["rc"])}</td>'
                  f'<td>{esc(py_display(k))}' + (f'<br><strong>{esc(unreconciled(k))}</strong>' if unreconciled(k) else '') + (f'<br><span class="small">{esc(FRESH[k]["postfix"])}</span>' if FRESH.get(k, {}).get("postfix") else '') + f'</td><td>{esc(r["gap"]) if r["gap"] else "none recorded"}</td><td><span class="small">{esc(file_tags(r))}</span></td></tr>')

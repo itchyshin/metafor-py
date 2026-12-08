@@ -411,7 +411,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <dt>Group</dt><dd>matreg (fit, confint, predict, errors)</dd>
 <dt>R reference cases</dt><dd>65</dd>
 <dt>Matched by <code>metafor</code> for Python</dt><dd>62 of the 65 R cases matched, 3 did not; 23 of the 65 are R errors, which Python also raised with the same text in 23; largest relative gap among passing value cases 1.0e-10 (closed-form cases) (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>nearpd on a badly conditioned matrix: first coefficient 47206195.2009487 where R gives 47206194.9433061, relative gaps 5.5e-9 to 2.2e-8 (2 cases: matreg|ok/R-V-nearpd, matreg|ok/R-n-nearpd). One value case labelled as an error case in the harness, so it carries the closed-form tolerance: 1.2e-10 relative (1 case: matreg|err/cov-with-R-and-ztor-no-means).</dd>
+<dt>Unmatched, measured gap</dt><dd>nearpd on a badly conditioned matrix: first coefficient 47206195.2009487 where R gives 47206194.9433061, relative gaps 5.5e-9 to 2.2e-8 (2 cases: matreg|ok/R-V-nearpd, matreg|ok/R-n-nearpd). One case that was written as an error case returns a value in R; matreg is closed form, so the closed-form tolerance applies to it either way: 1.2e-10 relative (1 case: matreg|err/cov-with-R-and-ztor-no-means).</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">matreg with a formula or a data frame is not covered. </p>

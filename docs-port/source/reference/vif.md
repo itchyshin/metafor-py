@@ -5,7 +5,7 @@
 # `vif`
 
 ```{raw} html
-<p class="rd-title sig-summary">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vif(</span><span class="sig-l">    x, btt=None, att=None, table=False, reestimate=False, sim=False,</span><span class="sig-l">    progbar=True, seed=None, parallel=&quot;no&quot;, ncpus=1, cl=None, digits=None,</span><span class="sig-l">    **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L2776-L2999">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Variance Inflation Factors for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.vif(</span><span class="sig-l">    x, btt=None, att=None, table=False, reestimate=False, sim=False,</span><span class="sig-l">    progbar=True, seed=None, parallel=&quot;no&quot;, ncpus=1, cl=None, digits=None,</span><span class="sig-l">    **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/bias_tests.py#L2788-L3012">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -405,7 +405,7 @@ GVIF = 1.2339, GSIF = 1.0540
 <dl class="ev">
 <dt>Group</dt><dd>vif (publication-bias and diagnostic-test comparison)</dd>
 <dt>R reference cases</dt><dd>56</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>45 of the 56 R cases matched, 11 did not; 7 of the 56 are R errors, which Python also raised with the same text in 7; largest relative gap among passing value cases 1.7e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>45 of the 56 R cases matched, 11 did not; 7 of the 56 are R errors, which Python also raised with the same text in 7; largest relative gap among passing value cases 1.7e-11 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>11 case(s) did not match. vif-bcg2DL-table: vif table on a DL fit with the uncentred moderators ablat + year (badly conditioned X&#x27;WX): relative gap 2.9e-10; vif-mv2-table=TRUE, vif-mv2-reestimate=TRUE, vif-mv2ml-reestimate=TRUE: vif on rma_mv fits (table and reestimate=TRUE): relative gaps 3.2e-10 to 9.8e-10, just above the tolerance; vif-ls1-, vif-ls1-table=TRUE, vif-ls1-reestimate=TRUE, vif-ls2-, vif-ls2-table=TRUE, vif-ls2-reestimate=TRUE, vif-ls2-att=L2: vif on rma_ls fits: relative gaps 2.5e-10 to 8.8e-6 (the location-scale fit is by an optimiser and its standard errors come from a numerical Hessian)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -421,7 +421,7 @@ GVIF = 1.2339, GSIF = 1.0540
 <dl class="ev">
 <dt>Group</dt><dd>printed output of vif</dd>
 <dt>R reference cases</dt><dd>3</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

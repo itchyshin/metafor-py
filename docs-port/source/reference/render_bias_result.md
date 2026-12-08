@@ -5,7 +5,7 @@
 # `render_bias_result`
 
 ```{raw} html
-<p class="rd-title sig-summary">Text that R&#x27;s print() writes for an fsn / regtest / ranktest / tes / hc / hettest / vif / influence result.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_bias_result(x, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L556-L563">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Text that R&#x27;s print() writes for an fsn / regtest / ranktest / tes / hc / hettest / vif / influence result.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_bias_result(x, **kw)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py#L588-L595">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

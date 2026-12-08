@@ -41,6 +41,12 @@ Python reads a dot as member access, so a dot in a function name or an argument 
 | Set how missing values are handled (a module option, not an argument of `rma`) | `metafor.set_na_action("na.exclude")` before fitting; read it with `metafor.get_na_action()` |
 | Digits of plot axis labels: a plain int keeps trailing zeros, a NumPy integer drops them | `forest(res, digits=1)` gives -1.0, -0.5; `forest(res, digits=numpy.int32(1))` gives -1, -0.5 |
 
+## pandas tables
+
+A pandas `Categorical` column is treated like an R factor: its categories are the levels, in their order. An unordered one gives one coefficient for each level after the first. An ordered one, including the output of `pandas.cut`, gets R's polynomial contrasts, so its coefficients are named `.L`, `.Q`, `.C` and so on, not after the levels. For one coefficient per level, remove the intercept (`- 1`) when it is the first factor of the formula, or make the column unordered (`.cat.as_unordered()`).
+
+Row labels: only the default index of a DataFrame (a `RangeIndex` starting at 0 in steps of 1) is shown as 1, 2, ..., n in the tables the package returns, as R numbers rows. Every other index is kept as it is, including the 0-based numbers left over after filtering or slicing; call `reset_index(drop=True)` first if you want 1, 2, ..., n. The study labels of a fitted model are set with `slab`, not by the index.
+
 ## Code
 
 ```python
@@ -81,7 +87,7 @@ The parameters of ten commonly used functions, as Python names them. `forest` an
 | `rma_mv` | `yi`, `V`, `W`, `mods`, `data`, `slab`, `subset`, `random`, `struct`, `intercept`, `method`, `test`, `dfs`, `level`, and 15 more |
 | `trimfill` | `x`, `side`, `estimator`, `maxiter`, `verbose`, `ilim`, `ddd` |
 | `regtest` | `x`, `vi`, `sei`, `ni`, `model`, `predictor`, `ret_fit`, `digits`, `data`, `subset`, `ddd` |
-| `leave1out` | `x`, `cluster`, `digits`, `transf`, `targs`, `na_action`, `time`, `code1`, `code2`, `progbar` |
+| `leave1out` | `x`, `cluster`, `digits`, `transf`, `targs`, `na_action`, `time`, `code1`, `code2`, `progbar`, `ddd` |
 | `robust` | `x`, `cluster`, `adjust`, `clubSandwich`, `digits`, `kw` |
 | `permutest` | `x`, `exact`, `iter`, `btt`, `permci`, `progbar`, `digits`, `control`, `rng`, `ddd` |
 

@@ -5,7 +5,7 @@
 # `render_permutest`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print Method for &#x27;permutest.rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_permutest(</span><span class="sig-l">    x, digits=None, signif_stars=True, signif_legend=None, num=False,</span><span class="sig-l">    legend=None, beta_names=None, alpha_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L178-L260">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print Method for &#x27;permutest.rma.uni&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.render_permutest(</span><span class="sig-l">    x, digits=None, signif_stars=True, signif_legend=None, num=False,</span><span class="sig-l">    legend=None, beta_names=None, alpha_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_print_permutest_gosh_profile_selmodel.py#L178-L261">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

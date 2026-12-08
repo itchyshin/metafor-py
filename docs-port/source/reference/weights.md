@@ -26,7 +26,7 @@ type : {&quot;diagonal&quot;, &quot;matrix&quot;}, default &quot;diagonal&quot;
     Return only the diagonal of the weight matrix or the whole matrix.
 na_action : str, optional
     How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot;. By default
-    the value the model was fitted with (``na_action`` of the fitting function, &quot;na.omit&quot; unless given).
+    the value set with set_na_action() at the time of the call (&quot;na.omit&quot; unless changed).
 
 Returns
 -------
@@ -175,15 +175,7 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
 ## Compared with R
 
 ```{raw} html
-<div class="notice"><p><strong>Partly matches R.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. Why the label is not Measured: for the group &quot;weights (influence and case-diagnostics comparison)&quot;, matched: 28 of 30 recorded R cases and the record lists gaps (see the gap line); for the group &quot;weights() on rma_uni and rma_ls fits (methods comparison)&quot;, matched: 64 of 64 recorded R cases; for the group &quot;weights() on rma_mv fits (methods comparison)&quot;, matched: 24 of 24 recorded R cases; for the group &quot;weights() on rma_glmm fits (methods comparison)&quot;, matched: 6 of 6 recorded R cases; for the group &quot;weights() on rma_uni fits (fits comparison)&quot;, matched: 3 of 3 recorded R cases; for the group &quot;weights() on rma_mv fits (fits comparison)&quot;, matched: 2 of 2 recorded R cases; for the group &quot;weights on all six model classes and edge inputs&quot;, matched: 135 of 136 recorded R cases; 1 further case set aside as R numerical noise (listed on this page).</p></div>
-<dl class="ev">
-<dt>Group</dt><dd>weights (influence and case-diagnostics comparison)</dd>
-<dt>R reference cases</dt><dd>30</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>28 of the 30 R cases matched, 2 did not; 4 of the 30 are R errors, which Python also raised with the same text in 2; largest relative gap among passing value cases 2.6e-12 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
-<dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. NA_REML/na.fail/weights-matrix, NA_mods/na.fail/weights-matrix: under na.fail both sides stop with &#x27;Missing values in results.&#x27;; the R side of the harness wraps the call in as.matrix(), so R&#x27;s text carries the prefix &quot;error in evaluating the argument &#x27;x&#x27; in selecting a method for function &#x27;as.matrix&#x27;&quot; and the texts are not equal (a harness artefact; not a difference of the function)</dd>
-<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
-</dl>
-<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (409 of 446 cases in all): each case is counted for the function its R call ends in. </p>
+<div class="status-ok"><p><strong>Measured, 1 case set aside.</strong> The function&#x27;s group has a recorded comparison against R <code>metafor</code> 5.3-4, run on stored test cases; the counts and the gap line below say how many matched and what was found. 1 unmatched case is set aside as R numerical noise (the record&#x27;s own R-against-R check, with one input moved by 1e-12, moves R by more than the tolerance); every other recorded case matched and no other unmatched case is recorded for any group of this name.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>weights() on rma_uni and rma_ls fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>64</dd>
@@ -209,6 +201,14 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
 </dl>
 <p class="note">One of the 19 per-function groups that replace the group &quot;rma_glmm fits and methods (UM.FS, CM.AL, CM.EL)&quot; (135 of 136 cases in all): each case is counted for the function its R call ends in. Not covered: UM.RS, CM with moderators, control options. </p>
 <dl class="ev">
+<dt>Group</dt><dd>weights (influence and case-diagnostics comparison)</dd>
+<dt>R reference cases</dt><dd>30</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>30 of the 30 R cases matched, 0 did not; 4 of the 30 are R errors, which Python also raised with the same text in 4; largest relative gap among passing value cases 2.6e-12 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; run again on 8 December 2026 after the comparison script was repaired with the results already seen (not blind))</dd>
+<dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
+<dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
+</dl>
+<p class="note">One of the 9 per-function groups that replace the group &quot;influence family&quot; (413 of 446 cases in all): each case is counted for the function its R call ends in. On 8 December 2026 the comparison script was repaired after the results were seen (not blind): the R side wrapped two error cases so that R&#x27;s message was changed (those two cases were run again in R), and the Python side did not read a named result vector. The R script drops the names of the result vectors, so this comparison checks their values only, not their names. </p>
+<dl class="ev">
 <dt>Group</dt><dd>weights() on rma_uni fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>3</dd>
 <dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
@@ -232,7 +232,8 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
 <p class="note">All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); each case is counted for the R function its call exercises. Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. The whole comparison compared 2340 cases, 2308 matched and 32 did not. Of the 32: 10 are numbers of weakly identified rma_ls scale models and 17 are printed text, all 27 classed as R numerical noise because R&#x27;s own value or text moves under a change of 1e-12 in one input; the other 5 are classed as differences of the package (one rma_ls fit on a flat likelihood, and printed digits). 382 further cases were skipped and are not counted (models whose R fit stops, and print calls that stop in R). A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked (names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. The set-up fits of the models (124 cases, 3 not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here. Post-fix rerun, 6 December 2026: the first comparison gave 1734 of 2340 (1739 after the repair of the comparison script); <code>metafor</code> for Python was then fixed and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to those results: the fixes were made knowing which cases failed. The rerun gave 2308 of 2340, and no case changed from matched to unmatched. 413 of the matches are cases where R stops with an error and <code>metafor</code> for Python stops with the same message (259 in the first comparison); 562 matches have R names or labels that the Python result lacks. </p>
-<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#infl_weights">this group on the Verification page</a>.</p>
+<p><strong>Cases set aside as R numerical noise (1).</strong> <code>ls16_c/weights/default</code> (group "weights on all six model classes and edge inputs"). In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>
+<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#meth_weights">this group on the Verification page</a>.</p>
 ```
 
 ## Same function elsewhere
