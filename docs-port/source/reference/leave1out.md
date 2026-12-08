@@ -416,7 +416,7 @@ print(leave1out(res, transf=np.exp))
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.leave1out(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html"><code>leave1out</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/leave1out.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/leave1out.html"><code>leave1out</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> leave1out(transf=&lt;not a function&gt;): the result cannot be printed</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.leave1out(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html"><code>leave1out</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/leave1out.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> leave1out(transf=&lt;not a function&gt;): the result cannot be printed</p></div>
 ```
 
 ```{raw} html

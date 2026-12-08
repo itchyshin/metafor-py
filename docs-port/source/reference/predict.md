@@ -5,7 +5,7 @@
 # `predict`
 
 ```{raw} html
-<p class="rd-title sig-summary">Predicted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.predict(</span><span class="sig-l">    x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=None,</span><span class="sig-l">    hetvar=None, prob=None, addx=False, level=None, adjust=False, digits=None,</span><span class="sig-l">    transf=None, targs=None, vcov=False, newscale=None, addz=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L931-L1096">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Predicted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.predict(</span><span class="sig-l">    x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=None,</span><span class="sig-l">    hetvar=None, prob=None, addx=False, level=None, adjust=False, digits=None,</span><span class="sig-l">    transf=None, targs=None, vcov=False, newscale=None, addz=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L944-L1109">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -354,7 +354,7 @@ print(predict(res, newmods={"sys": 1, "ran": 0, "abl": 30}))
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.predict(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html"><code>predict.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/predict.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/predict.html"><code>predict</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.predict(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html"><code>predict.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/predict.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

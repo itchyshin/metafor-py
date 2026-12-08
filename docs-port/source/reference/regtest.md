@@ -388,7 +388,7 @@ Test for Funnel Plot Asymmetry: z = -2.3198, p = 0.0204</pre></details>
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.regtest(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/regtest.html"><code>regtest</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/regtest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/regtest.html"><code>regtest</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> regtest() on rma.mh and rma.peto fits: &quot;Argument &#x27;tau2&#x27; must be a scalar.&quot;</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.regtest(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/regtest.html"><code>regtest</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/regtest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> regtest() on rma.mh and rma.peto fits: &quot;Argument &#x27;tau2&#x27; must be a scalar.&quot;</p></div>
 ```
 
 ```{raw} html

@@ -663,7 +663,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_delta(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html"><code>conv.delta</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.delta.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/conv_delta.html"><code>conv_delta</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_delta(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.delta.html"><code>conv.delta</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.delta.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

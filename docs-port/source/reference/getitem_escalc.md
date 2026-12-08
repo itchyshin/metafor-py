@@ -5,7 +5,7 @@
 # `getitem_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.getitem_escalc(x, i, j, drop, list_style=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L797-L915">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.getitem_escalc(x, i, j, drop, list_style=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L798-L916">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -170,7 +170,7 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.getitem_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html"><code>methods.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/rsubset.html"><code>rsubset</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.getitem_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html"><code>methods.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

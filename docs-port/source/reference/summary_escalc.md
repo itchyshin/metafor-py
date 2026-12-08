@@ -5,7 +5,7 @@
 # `summary_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary_escalc(</span><span class="sig-l">    object, out_names=(&#x27;sei&#x27;, &#x27;zi&#x27;, &#x27;pval&#x27;, &#x27;ci.lb&#x27;, &#x27;ci.ub&#x27;), var_names=None,</span><span class="sig-l">    H0=0, append=True, replace=True, level=95, olim=None, digits, transf=None,</span><span class="sig-l">    **transf_args</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1294-L1494">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.summary_escalc(</span><span class="sig-l">    object, out_names=(&#x27;sei&#x27;, &#x27;zi&#x27;, &#x27;pval&#x27;, &#x27;ci.lb&#x27;, &#x27;ci.ub&#x27;), var_names=None,</span><span class="sig-l">    H0=0, append=True, replace=True, level=95, olim=None, digits, transf=None,</span><span class="sig-l">    **transf_args</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1295-L1495">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -278,7 +278,7 @@ print(summary_escalc(dat, transf=np.exp))
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.summary_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html"><code>print.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/Escalc.html"><code>Escalc</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.summary_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html"><code>print.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

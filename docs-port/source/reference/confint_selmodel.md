@@ -226,7 +226,7 @@ rho   0.6653 0.3282 0.8855 </pre></details>
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.confint_selmodel(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html"><code>confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/confint.html"><code>confint</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.confint_selmodel(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html"><code>confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

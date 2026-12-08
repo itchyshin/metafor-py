@@ -5,7 +5,7 @@
 # `residuals`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.residuals(x, type=&quot;response&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2301-L2351">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.residuals(x, type=&quot;response&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2314-L2364">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -277,7 +277,7 @@ print(rstudent(res))
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.residuals(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html"><code>residuals.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/residuals.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/residuals.html"><code>residuals</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.residuals(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html"><code>residuals.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/residuals.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

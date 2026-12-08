@@ -161,7 +161,7 @@ plot(sav, out=16, breaks=100)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.plot_gosh(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/plot.gosh.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/plot_gosh.html"><code>plot_gosh</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> plot.gosh.rma(trim=) keeps the subsets with a missing value</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.plot_gosh(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html"><code>plot.gosh.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/plot.gosh.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> plot.gosh.rma(trim=) keeps the subsets with a missing value</p></div>
 ```
 
 ```{raw} html

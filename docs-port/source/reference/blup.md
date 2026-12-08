@@ -5,7 +5,7 @@
 # `blup`
 
 ```{raw} html
-<p class="rd-title sig-summary">Best Linear Unbiased Predictions for RmaUni Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.blup(</span><span class="sig-l">    x, level=None, digits=None, transf=None, targs=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L569-L581">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Best Linear Unbiased Predictions for RmaUni Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.blup(</span><span class="sig-l">    x, level=None, digits=None, transf=None, targs=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L582-L594">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -202,7 +202,7 @@ blups = np.asarray(blup(res)["pred"], float)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.blup(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/blup.html"><code>blup</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/blup.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/blup.html"><code>blup</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.blup(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/blup.html"><code>blup</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/blup.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

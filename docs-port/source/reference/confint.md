@@ -5,7 +5,7 @@
 # `confint`
 
 ```{raw} html
-<p class="rd-title sig-summary">Confidence Intervals for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.confint(</span><span class="sig-l">    x, level=None, fixed=False, random=True, type=None, transf=None,</span><span class="sig-l">    targs=None, control=None, alpha=None, parm=None, digits=None,</span><span class="sig-l">    verbose=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1468-L1513">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Confidence Intervals for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.confint(</span><span class="sig-l">    x, level=None, fixed=False, random=True, type=None, transf=None,</span><span class="sig-l">    targs=None, control=None, alpha=None, parm=None, digits=None,</span><span class="sig-l">    verbose=False, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1481-L1526">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -311,7 +311,7 @@ rho   0.6653 0.3282 0.8855 </pre></details>
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.confint(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html"><code>confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/confint.html"><code>confint</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.confint(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html"><code>confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

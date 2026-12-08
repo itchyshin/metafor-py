@@ -5,7 +5,7 @@
 # `default_digits`
 
 ```{raw} html
-<p class="rd-title sig-summary">Default ``digits`` setting stored in an ``Escalc`` object.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.default_digits(v=4)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L185-L215">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Default ``digits`` setting stored in an ``Escalc`` object.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.default_digits(v=4)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L186-L216">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

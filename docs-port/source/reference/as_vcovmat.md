@@ -5,7 +5,7 @@
 # `as_vcovmat`
 
 ```{raw} html
-<p class="rd-title sig-summary">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.as_vcovmat(m, rownames=None, colnames=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_list_rma_vcovmat.py#L199-L207">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Extract Various Types of Variance-Covariance Matrices from &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.as_vcovmat(m, rownames=None, colnames=None)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_list_rma_vcovmat.py#L201-L209">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

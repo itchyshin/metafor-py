@@ -192,7 +192,7 @@ sav["trace"].text(x[keep], y[keep], np.asarray(sav["slab"], dtype=object)[keep],
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.baujat(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/baujat.html"><code>baujat</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/baujat.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/baujat.html"><code>baujat</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.baujat(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/baujat.html"><code>baujat</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/baujat.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

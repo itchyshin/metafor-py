@@ -119,7 +119,7 @@ llplot(measure="GEN", yi="yi", vi="vi", data=dat, lwd=1, refline=float("nan"), x
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.llplot(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/llplot.html"><code>llplot</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/llplot.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/llplot.html"><code>llplot</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> llplot(): BiasedUrn values depend on floating-point contraction</p><p class="note-on-r"><strong>Note on R:</strong> llplot(measure=&quot;GEN&quot;, subset=...): &quot;object &#x27;id0&#x27; not found&quot;</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.llplot(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/llplot.html"><code>llplot</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/llplot.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> llplot(): BiasedUrn values depend on floating-point contraction</p><p class="note-on-r"><strong>Note on R:</strong> llplot(measure=&quot;GEN&quot;, subset=...): &quot;object &#x27;id0&#x27; not found&quot;</p></div>
 ```
 
 ```{raw} html

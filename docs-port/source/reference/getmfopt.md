@@ -154,7 +154,7 @@ print(getmfopt())
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.getmfopt(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html"><code>mfopt</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/mfopt.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/getmfopt.html"><code>getmfopt</code></a></li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.getmfopt(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html"><code>mfopt</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/mfopt.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
 ```
 
 ```{raw} html

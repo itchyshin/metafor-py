@@ -432,7 +432,7 @@ GVIF = 1.2339, GSIF = 1.0540
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.vif(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/vif.html"><code>vif</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/vif.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/vif.html"><code>vif</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> vif(sim=, reestimate=TRUE) for the scale part of a location-scale model uses the location coefficients</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.vif(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/vif.html"><code>vif</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/vif.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> vif(sim=, reestimate=TRUE) for the scale part of a location-scale model uses the location coefficients</p></div>
 ```
 
 ```{raw} html

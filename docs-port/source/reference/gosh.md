@@ -202,7 +202,7 @@ estimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231 </pre></details>
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.gosh(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/gosh.html"><code>gosh</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/gosh.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/gosh.html"><code>gosh</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> gosh(): random subset sizes depend on last-bit ties of dbinom()</p><p class="note-on-r"><strong>Note on R:</strong> gosh(): the random subsets for a given seed differ between arm64 and x86-64 builds of R</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.gosh(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/gosh.html"><code>gosh</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/gosh.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> gosh(): random subset sizes depend on last-bit ties of dbinom()</p><p class="note-on-r"><strong>Note on R:</strong> gosh(): the random subsets for a given seed differ between arm64 and x86-64 builds of R</p></div>
 ```
 
 ```{raw} html
