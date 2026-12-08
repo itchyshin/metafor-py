@@ -527,11 +527,11 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <dl class="ev">
 <dt>Group</dt><dd>plot.permutest.rma.uni (outcome of the call, invisible NULL; errors)</dd>
 <dt>R reference cases</dt><dd>41</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>40 of the 41 R cases matched, 1 did not; 12 of the 41 are R errors, which Python also raised with the same text in 11 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>40 of the 41 R cases matched, 1 did not; 12 of the 41 are R errors, which Python also raised with the same text in 11 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
 <dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. perm/err/zval-perm-missing: a fault of R, which stops with an internal message, where Python stops with an IndexError; not copied</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects) and only the Python side was rerun against the same stored R results and the same tolerances. The comparison is not blind to these results. Of the 454 matches in this comparison, 82 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
+<p class="note">Typed inputs (no data set); each case is counted for the R function its call ends in. Post-fix rerun: the first comparison gave 445 of 465 (plots, dispatch); <code>metafor</code> for Python was then fixed (class-check texts, plot_permutest panel names, curly quotes in a message, cbind on escalc objects; later, plot, points, aggregate and rbind on plain data frames and lists) and only the Python side was rerun against the same stored R results and the same tolerances. The latest rerun, 7 December 2026, gave 462 of 465: post-fix rerun, not blind. The comparison is not blind to these results. Of the 462 matches in this comparison, 86 are cases where R stops with an error and <code>metafor</code> for Python stops with the same message. </p>
 <dl class="ev">
 <dt>Group</dt><dd>plot_permutest (every model class and edge inputs; values, draws, printed text and plot outcome)</dd>
 <dt>R reference cases</dt><dd>315</dd>
