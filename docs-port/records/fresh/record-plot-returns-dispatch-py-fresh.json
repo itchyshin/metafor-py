@@ -1,5 +1,5 @@
 {
- "lane": "py-plot-returns-dispatch-r3 (plot methods that return a list or NULL, the not-available stubs, and the generic dispatchers)",
+ "lane": "py-plot-returns-dispatch-r4: post-fix rerun, not blind; py-plot-returns-dispatch-r3 (plot methods that return a list or NULL, the not-available stubs, and the generic dispatchers)",
  "port": "python",
  "date": "2026-12-05",
  "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), graphics device pdf(NULL), run 2026-12-05 09:35:04",
@@ -168,10 +168,10 @@
   },
   "base": {
    "cases": 10,
-   "passed": 2,
-   "failed": 8,
+   "passed": 10,
+   "failed": 0,
    "r_errors": 4,
-   "r_errors_same_text": 0,
+   "r_errors_same_text": 4,
    "kindA": 4,
    "kindB": 0,
    "kindS": 6,
@@ -179,15 +179,15 @@
    "maxrel_B": 0.0,
    "maxabs_A": 0.0,
    "maxabs_B": 0.0,
-   "values": 28
+   "values": 50
   }
  },
  "total": {
   "cases": 465,
-  "passed": 454,
-  "failed": 11,
+  "passed": 462,
+  "failed": 3,
   "r_errors": 87,
-  "r_errors_same_text": 82
+  "r_errors_same_text": 86
  },
  "failures": [
   {
@@ -222,94 +222,6 @@
    ],
    "cause_class": "E",
    "cause": "R fault not copied: with x$zval.perm removed R stops with the internal message 'argument must be coercible to non-negative integer'; the port stops with an IndexError text"
-  },
-  {
-   "id": "base/plot/df",
-   "group": "base",
-   "fn": "plot [generic on a base object]",
-   "kind": "S",
-   "reason": [
-    "Python stopped, R did not: No plot method for an object of class \"RFrame\"."
-   ],
-   "cause_class": "X",
-   "cause": "R draws the data frame with plot.data.frame; the port's plot() has no method for an RFrame"
-  },
-  {
-   "id": "base/plot/list",
-   "group": "base",
-   "fn": "plot [generic on a base object]",
-   "kind": "S",
-   "reason": [
-    "error text differs. R: 'x' is a list, but does not have components 'x' and 'y' | Python: No plot method for an object of class \"dict\"."
-   ],
-   "cause_class": "X",
-   "cause": "R's xy.coords error; the port's plot() says 'No plot method for an object of class \"dict\".'"
-  },
-  {
-   "id": "base/points/df",
-   "group": "base",
-   "fn": "points [generic on a base object]",
-   "kind": "S",
-   "reason": [
-    "Python stopped, R did not: Argument 'x' must be an object of class \"regplot\"."
-   ],
-   "cause_class": "X",
-   "cause": "R draws with points.default; the port's points() always calls points_regplot"
-  },
-  {
-   "id": "base/points/list",
-   "group": "base",
-   "fn": "points [generic on a base object]",
-   "kind": "S",
-   "reason": [
-    "error text differs. R: 'x' is a list, but does not have components 'x' and 'y' | Python: Argument 'x' must be an object of class \"regplot\"."
-   ],
-   "cause_class": "X",
-   "cause": "R's xy.coords error; the port's points() gives the regplot class error"
-  },
-  {
-   "id": "base/aggregate/df",
-   "group": "base",
-   "fn": "aggregate [generic on a base object]",
-   "kind": "S",
-   "reason": [
-    "error text differs. R: argument \"FUN\" is missing, with no default | Python: no applicable method for 'aggregate' applied to an object of class \"RFrame\""
-   ],
-   "cause_class": "X",
-   "cause": "R's aggregate.data.frame stops for the missing FUN; the port's aggregate() gives 'no applicable method'"
-  },
-  {
-   "id": "base/aggregate/list",
-   "group": "base",
-   "fn": "aggregate [generic on a base object]",
-   "kind": "S",
-   "reason": [
-    "error text differs. R: argument \"FUN\" is missing, with no default | Python: no applicable method for 'aggregate' applied to an object of class \"dict\""
-   ],
-   "cause_class": "X",
-   "cause": "as base/aggregate/df"
-  },
-  {
-   "id": "base/rbind/df-df",
-   "group": "base",
-   "fn": "rbind [generic on a base object]",
-   "kind": "A",
-   "reason": [
-    "Python stopped, R did not: unsupported argument for cbind/rbind: <class 'metafor.reshape.RFrame'>"
-   ],
-   "cause_class": "X",
-   "cause": "base rbind of two data frames: the port's rbind_escalc does not accept RFrame"
-  },
-  {
-   "id": "base/rbind/list-list",
-   "group": "base",
-   "fn": "rbind [generic on a base object]",
-   "kind": "A",
-   "reason": [
-    "Python stopped, R did not: object of type 'float' has no len()"
-   ],
-   "cause_class": "X",
-   "cause": "base rbind of two lists of scalars (R returns a list matrix): the port's rbind_escalc needs array columns"
   }
  ],
  "by_function": {
@@ -1235,10 +1147,10 @@
   },
   "plot [generic on a base object]": {
    "cases": 2,
-   "passed": 0,
-   "failed": 2,
+   "passed": 2,
+   "failed": 0,
    "r_errors": 1,
-   "r_errors_same_text": 0,
+   "r_errors_same_text": 1,
    "kindA": 0,
    "kindB": 0,
    "kindS": 2,
@@ -1246,7 +1158,7 @@
    "maxrel_B": 0.0,
    "maxabs_A": 0.0,
    "maxabs_B": 0.0,
-   "values": 0,
+   "values": 1,
    "key": "prd_plot_generic_base_fresh",
    "label": "plot() on a plain data frame and a list (compared with the base R behaviour, not a metafor function)",
    "export": [
@@ -1256,17 +1168,14 @@
     "base/plot/df",
     "base/plot/list"
    ],
-   "failing_ids": [
-    "base/plot/df",
-    "base/plot/list"
-   ]
+   "failing_ids": []
   },
   "points [generic on a base object]": {
    "cases": 2,
-   "passed": 0,
-   "failed": 2,
+   "passed": 2,
+   "failed": 0,
    "r_errors": 1,
-   "r_errors_same_text": 0,
+   "r_errors_same_text": 1,
    "kindA": 0,
    "kindB": 0,
    "kindS": 2,
@@ -1274,7 +1183,7 @@
    "maxrel_B": 0.0,
    "maxabs_A": 0.0,
    "maxabs_B": 0.0,
-   "values": 0,
+   "values": 1,
    "key": "prd_points_generic_base_fresh",
    "label": "points() on a plain data frame and a list (compared with the base R behaviour, not a metafor function)",
    "export": [
@@ -1284,17 +1193,14 @@
     "base/points/df",
     "base/points/list"
    ],
-   "failing_ids": [
-    "base/points/df",
-    "base/points/list"
-   ]
+   "failing_ids": []
   },
   "aggregate [generic on a base object]": {
    "cases": 2,
-   "passed": 0,
-   "failed": 2,
+   "passed": 2,
+   "failed": 0,
    "r_errors": 2,
-   "r_errors_same_text": 0,
+   "r_errors_same_text": 2,
    "kindA": 0,
    "kindB": 0,
    "kindS": 2,
@@ -1312,10 +1218,7 @@
     "base/aggregate/df",
     "base/aggregate/list"
    ],
-   "failing_ids": [
-    "base/aggregate/df",
-    "base/aggregate/list"
-   ]
+   "failing_ids": []
   },
   "cbind [generic on a base object]": {
    "cases": 2,
@@ -1344,8 +1247,8 @@
   },
   "rbind [generic on a base object]": {
    "cases": 2,
-   "passed": 0,
-   "failed": 2,
+   "passed": 2,
+   "failed": 0,
    "r_errors": 0,
    "r_errors_same_text": 0,
    "kindA": 2,
@@ -1355,7 +1258,7 @@
    "maxrel_B": 0.0,
    "maxabs_A": 0.0,
    "maxabs_B": 0.0,
-   "values": 0,
+   "values": 20,
    "key": "prd_rbind_generic_base_fresh",
    "label": "rbind() of plain data frames and lists (compared with the base R behaviour, not a metafor function)",
    "export": [
@@ -1365,10 +1268,7 @@
     "base/rbind/df-df",
     "base/rbind/list-list"
    ],
-   "failing_ids": [
-    "base/rbind/df-df",
-    "base/rbind/list-list"
-   ]
+   "failing_ids": []
   }
  },
  "by_name": {
@@ -1531,10 +1431,10 @@
   },
   "plot": {
    "cases": 18,
-   "passed": 16,
-   "failed": 2,
+   "passed": 18,
+   "failed": 0,
    "r_errors": 5,
-   "r_errors_same_text": 4,
+   "r_errors_same_text": 5,
    "kindA": 0,
    "kindB": 4,
    "kindS": 14,
@@ -1542,7 +1442,7 @@
    "maxrel_B": 5.783706744922836e-08,
    "maxabs_A": 0.0,
    "maxabs_B": 1.62527187264061e-08,
-   "values": 4636,
+   "values": 4637,
    "record_ids": [
     "prd_plot_generic_rma_uni_fresh",
     "prd_plot_generic_rma_mh_fresh",
@@ -1554,17 +1454,14 @@
     "prd_plot_generic_rma_glmm_fresh",
     "prd_plot_generic_base_fresh"
    ],
-   "failing_ids": [
-    "base/plot/df",
-    "base/plot/list"
-   ]
+   "failing_ids": []
   },
   "points": {
    "cases": 6,
-   "passed": 4,
-   "failed": 2,
+   "passed": 6,
+   "failed": 0,
    "r_errors": 2,
-   "r_errors_same_text": 1,
+   "r_errors_same_text": 2,
    "kindA": 0,
    "kindB": 0,
    "kindS": 6,
@@ -1572,22 +1469,19 @@
    "maxrel_B": 0.0,
    "maxabs_A": 0.0,
    "maxabs_B": 0.0,
-   "values": 3,
+   "values": 4,
    "record_ids": [
     "prd_points_generic_regplot_fresh",
     "prd_points_generic_base_fresh"
    ],
-   "failing_ids": [
-    "base/points/df",
-    "base/points/list"
-   ]
+   "failing_ids": []
   },
   "aggregate": {
    "cases": 30,
-   "passed": 28,
-   "failed": 2,
+   "passed": 30,
+   "failed": 0,
    "r_errors": 10,
-   "r_errors_same_text": 8,
+   "r_errors_same_text": 10,
    "kindA": 23,
    "kindB": 0,
    "kindS": 7,
@@ -1600,10 +1494,7 @@
     "prd_aggregate_generic_escalc_fresh",
     "prd_aggregate_generic_base_fresh"
    ],
-   "failing_ids": [
-    "base/aggregate/df",
-    "base/aggregate/list"
-   ]
+   "failing_ids": []
   },
   "cbind": {
    "cases": 8,
@@ -1627,8 +1518,8 @@
   },
   "rbind": {
    "cases": 8,
-   "passed": 6,
-   "failed": 2,
+   "passed": 8,
+   "failed": 0,
    "r_errors": 2,
    "r_errors_same_text": 2,
    "kindA": 6,
@@ -1638,15 +1529,12 @@
    "maxrel_B": 0.0,
    "maxabs_A": 4.6629367034256575e-15,
    "maxabs_B": 0.0,
-   "values": 819,
+   "values": 839,
    "record_ids": [
     "prd_rbind_generic_escalc_fresh",
     "prd_rbind_generic_base_fresh"
    ],
-   "failing_ids": [
-    "base/rbind/df-df",
-    "base/rbind/list-list"
-   ]
+   "failing_ids": []
   }
  },
  "r_faults_not_copied": [
