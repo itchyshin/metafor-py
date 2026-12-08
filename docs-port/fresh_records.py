@@ -46,14 +46,14 @@ _F = {
     "pf": "record-w2-profile-matreg-fivenum-r3-py-fresh.json",         # profile, variance-component confint, matreg, conv_fivenum, rcalc, vec2mat; 6 December post-fix rerun, supersedes the first comparison (planning/w5/py-w2-profile-matreg-fivenum-r3)
     "pl": "record-w2-plot-data-legacy-r2-py-fresh.json",               # returned plot data: addpoly, gosh, plot_gosh, llplot, forest, funnel, radial, labbe, baujat, qqnorm, regplot, plot_cumul; post-fix rerun of the first comparison (planning/w5/py-w2-plot-data-legacy-r2)
     "bt": "record-w2-bias-tests-allclasses-r2-py-fresh.json",          # trimfill, regtest, ranktest, fsn, tes, hc, hettest, robust, permutest, vif, cumul, leave1out, printed text and plots; 6 December post-fix rerun, supersedes the first comparison (planning/w5/py-w2-bias-tests-allclasses-r2)
-    "oe": "record-w2-options-emm-reporter-r3-py-fresh.json",           # getmfopt, setmfopt, option effects on printed output, emmprep, reporter; 6 December second post-fix rerun (600 of 730), supersedes the first comparison (545) and the first rerun (592) (planning/w5/py-w2-options-emm-reporter-r3)
+    "oe": "record-w2-options-emm-reporter-r5-py-fresh.json",           # getmfopt, setmfopt, option effects on printed output, emmprep, reporter; 7 December post-fix rerun, not blind (planning/w5/py-w2-options-emm-reporter-r5)
     "rc": "record-w2-r-containers-r2-py-fresh.json",                   # the port's R-style containers and escalc helpers against base R and Matrix; 6 December post-fix rerun, supersedes the first comparison (planning/w5/py-w2-r-containers-r2)
     # round 11 (6 December 2026): comparisons of the bundled data attributes, the progbar and parallel arguments, the new rma_glmm links and one non-default value per formal argument (each verified independently with caveats);
     # the two optimum diagnoses give a note only (no group, no label)
     "ma": "record-measure-attr-py-fresh-r3.json",                      # R attributes of the bundled data sets, measure taken by fits, size warning, summary, print, aggregate of escalc data sets; first comparison 256 of 283, first rerun 258 of 283, second post-fix rerun 283 of 283 (planning/w5/py-measure-attr-r3)
     "pb": "record-progbar-py-fresh.json",                              # progbar, parallel, ncpus, cl arguments of cumul, leave1out, rstudent, rstandard, dfbetas, cooks_distance (planning/w5/py-progbar)
     "gl": "record-glmm-links-py-fresh-r2.json",                        # rma_glmm with the measures RR, RD, PR, PLN (log and identity links); 6 December post-fix rerun, unchanged counts (planning/w5/py-glmm-links-r2)
-    "aw": "record-argsweep-py-fresh-r3.json",                          # one non-default value for each formal argument of 48 R functions and methods; 6 December post-fix rerun of py-argsweep-r2 (planning/w5/py-argsweep-r3; the first run py-argsweep is superseded and not used)
+    "aw": "record-argsweep-py-fresh-r5.json",                          # one non-default value for each formal argument of 48 R functions and methods; 7 December post-fix rerun, not blind (planning/w5/py-argsweep-r5)
     "go": "record-glmm-optimum-py-fresh.json",                         # rma_glmm optimiser end points: note only (planning/w5/glmm-optimum)
     "lo": "record-ls-optimum-py-fresh.json",                           # rma.ls scale-model end points: note only (planning/w5/ls-optimum)
 }
@@ -65,8 +65,8 @@ LANE_DIR = {"escalc": "py-escalc", "helpers": "py-helpers-reshape", "mh": "py-mh
             "ps": "py-printers-selperm-r4", "pd": "py-plot-returns-dispatch-r3",
             "ri": "py-resid-influence-allclasses-r2", "pc": "py-predict-confint-allclasses-r2", "us": "py-update-simulate-allclasses-r2", "ln": "py-lastnames-r2-r3",
             "rt": "py-w2-result-types-r2", "as": "py-w2-asdf-se-listrma-r3", "pf": "py-w2-profile-matreg-fivenum-r3", "pl": "py-w2-plot-data-legacy-r2",
-            "bt": "py-w2-bias-tests-allclasses-r2", "oe": "py-w2-options-emm-reporter-r3", "rc": "py-w2-r-containers-r2",
-            "ma": "py-measure-attr-r3", "pb": "py-progbar", "gl": "py-glmm-links-r2", "aw": "py-argsweep-r3", "go": "glmm-optimum", "lo": "ls-optimum"}
+            "bt": "py-w2-bias-tests-allclasses-r2", "oe": "py-w2-options-emm-reporter-r5", "rc": "py-w2-r-containers-r2",
+            "ma": "py-measure-attr-r3", "pb": "py-progbar", "gl": "py-glmm-links-r2", "aw": "py-argsweep-r5", "go": "glmm-optimum", "lo": "ls-optimum"}
 # Earlier records of the comparisons that were rerun after fixes on 6 December 2026 (round 12): fid -> [(what it was, record file, comparison folder)], oldest first.  They give the
 # "first comparison" and "previous rerun" counts of each group; the counts of the label come from the post-fix record in _F, as for every group.
 _PRIOR = {
@@ -74,11 +74,12 @@ _PRIOR = {
     "as": [("first comparison", "record-w2-asdf-se-listrma-r2-py-fresh.json", "py-w2-asdf-se-listrma-r2")],
     "pf": [("first comparison", "record-w2-profile-matreg-fivenum-r2-py-fresh.json", "py-w2-profile-matreg-fivenum-r2")],
     "bt": [("first comparison", "record-w2-bias-tests-allclasses-py-fresh.json", "py-w2-bias-tests-allclasses")],
-    "oe": [("first comparison", "record-w2-options-emm-reporter-py-fresh.json", "py-w2-options-emm-reporter"), ("previous rerun", "record-w2-options-emm-reporter-r2-py-fresh.json", "py-w2-options-emm-reporter-r2")],
+    "oe": [("first comparison", "record-w2-options-emm-reporter-py-fresh.json", "py-w2-options-emm-reporter"), ("first rerun", "record-w2-options-emm-reporter-r2-py-fresh.json", "py-w2-options-emm-reporter-r2"),
+           ("previous rerun", "record-w2-options-emm-reporter-r3-py-fresh.json", "py-w2-options-emm-reporter-r3")],
     "rc": [("first comparison", "record-w2-r-containers-py-fresh.json", "py-w2-r-containers")],
     "ma": [("first comparison", "record-measure-attr-py-fresh.json", "py-measure-attr"), ("previous rerun", "record-measure-attr-py-fresh-r2.json", "py-measure-attr-r2")],
     "gl": [("first comparison", "record-glmm-links-py-fresh.json", "py-glmm-links")],
-    "aw": [("previous run", "record-argsweep-py-fresh-r2.json", "py-argsweep-r2")],
+    "aw": [("previous run", "record-argsweep-py-fresh-r3.json", "py-argsweep-r3")],
 }
 REPORTS = ["REPORT-python-escalc-fixes.md", "REPORT-py-helpers-reshape.md", "REPORT-py-mh-methods.md", "REPORT-py-influence-bias.md",
            "REPORT-py-robust-profile.md", "REPORT-py-plots.md", "REPORT-py-fits.md"]
@@ -431,13 +432,13 @@ _PLOT_SECOND = {
     # 4 December 2026, after the plot fixes of that day (planning/w5/DAY2-python-wp4.md): the lines for funnel(legend='oops'), radial(pch of length 3), plot_infl(slab_style=7),
     # the plot_cumul colour and forest_cumul(tabfig=) are gone, because those tests now pass (tests/port/test_cov_plots.py, test_cov_plots2.py and test_cov_forest.py were run:
     # no failure left but the four KNOWN_BUG cases of test_cov_plots2.py).  What is listed here is what the KNOWN_BUG lists of the coverage tests still hold.
-    "plots_forest": ("forest_default(zzz=1): R ignores an unknown argument, Python raises TypeError; forest_default(na_action='na.fail'): Python does not take the argument, R takes na.action "
-                     "(tests/port/test_cov_forest2.py)"),
-    "plots_radial": "radial(level=99, digits=2, arc_res=50): the arc has 12 points in Python, 13 in R; radial(lcol=...): Python has no lcol argument",
+    "plots_forest": ("forest_default(zzz=1) and forest_default(na_action='na.fail'): Python plots do not forward graphics arguments; the argument is accepted with a warning and has no effect, "
+                     "where R hands zzz to its drawing calls and takes na.action"),
+    "plots_radial": "radial(level=99, digits=2, arc_res=50): the arc has 12 points in Python, 13 in R; radial(lcol=...): Python plots do not forward graphics arguments, so lcol is accepted with a warning and has no effect",
     "plots_labbe": ("labbe(pi=True, ci=True, legend=True): R's legend has 5 entries, Python's 4; the fifth entry in R is NA and comes from a fault in R's own selection of the legend entries, "
                     "which the port does not copy"),
     "plots_qqnorm": "qqnorm(fit with moderators, label='out', pos=2): the plotted residuals differ from R's by up to 0.04 (cause not found)",
-    "plots_cumul": "forest_cumul(zzz=1): R ignores an unknown argument, Python raises TypeError (tests/port/test_cov_forest2.py)",
+    "plots_cumul": "forest_cumul(zzz=1): Python plots do not forward graphics arguments; the argument is accepted with a warning and has no effect, where R hands it to its drawing calls",
 }
 
 
@@ -1195,14 +1196,32 @@ def _build_lane(fid: str) -> dict:
 _W2_STATE = ("State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 6 December 2026 (not a released version: several dozen source files "
              "differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change during the run). "
              "The comparison is therefore not blind to fixes made before the run.")
+_OE_STATE = ("State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 7 December 2026 (not a released version). Post-fix rerun, not blind.")
 _W2_WHO = ("run on 6 December 2026 (R 4.6.0 and metafor 5.3.4 run in the same job); the first comparison is the final comparison, nothing was changed after it; not blind to fixes made before the run")
+def _oe_n() -> dict:
+    """Counts of the options comparison, all read from its records: the three earlier runs and the post-fix rerun of 7 December."""
+    runs = [d for _w, d in _PJ["oe"]] + [_J["oe"]]
+    ids = [{f["id"] for f in d["failures"]} for d in runs]
+    first, now = ids[0], ids[-1]
+    prev = ids[-2]
+    t = _J["oe"]["total"]
+    return dict(p=[d["total"]["passed"] for d in runs], cases=t["cases"], failed=t["failed"], cls=t["by_class"], eff=_J["oe"]["groups"]["eff"],
+                fixed_prev=len(prev - now), regr_prev=len(now - prev), fixed_first=len(first - now), regr_first=len(now - first))
+
+
+def _oe_who() -> str:
+    n = _oe_n()
+    return (f"first comparison on 6 December 2026 ({n['p'][0]} of {n['cases']}); post-fix reruns of the Python side only on 6 December ({n['p'][1]}, then {n['p'][2]}) and on 7 December 2026 "
+            f"({n['p'][3]} of {n['cases']}) against the same stored R results, tolerances and comparison script; post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
+
+
 # round 12: the post-fix reruns of the same day (Python side only, against the stored R results; not blind to the fixes or to the cases that failed before)
 _W2_WHO_RERUN = {
     "rt": "first comparison on 6 December 2026 (3054 of 3349); post-fix rerun the same day of the Python side only (3166 of 3349) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
     "as": "first comparison on 6 December 2026 (3489 of 3742 counted); post-fix rerun the same day of the Python side only (3610 of 3742) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
     "pf": "first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
     "bt": "first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
-    "oe": "first comparison on 6 December 2026 (545 of 730); two post-fix reruns the same day of the Python side only (592, then 600 of 730) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
+    "oe": _oe_who(),
     "rc": "first comparison on 6 December 2026 (982 of 1088); post-fix rerun the same day of the Python side only (1006 of 1088) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
 }
 
@@ -1398,6 +1417,10 @@ def _w2_rows(fid: str, d: dict) -> list:
                         f"{b['passed']} of {b['cases']} matched. Of the {oe_['failed']} unmatched printed cases, {cz.get('space', 0)} (and {cz.get('space+escalc-digits', 0)} more with the escalc cause) are the printers ignoring space = FALSE, {cz.get('one-named', 0)} a length-one named digits ignored by the printers, "
                         f"{cz.get('timing', 0)} the option applied at the wrong time (predict, confint, anova store the digits in the object; rma_mv applies the option when printing), and {cz.get('escalc-digits', 0)} the escalc print, which in R ignores the digits option. "
                         "The attachment follows the record's listing and is a wiring choice: removing the name from that group's name list restores the label of the name's own cases.")
+                if not oe_["failed"]:
+                    oe_x = (f"Attached to this name as well: the record lists {oe_['cases']} printed-output cases under it, all matched, shown as the further group 'printed output of 20 kinds of object under 14 option settings' "
+                            f"(ids beginning eff/). They are not added to this name's own {b['cases']} cases ({b['passed']} of {b['cases']} matched). "
+                            "The attachment follows the record's listing and is a wiring choice.")
             rows.append(dict(key=_w2key("optemm", b["record_id"], "w2_"), names=[n], label=f"{n} (R: {b['r_function']})", cases=b["cases"], passes=b["passed"], ids=b.get("failing_ids", []), extra=oe_x,
                              r_err=bf.get("r_errors"), r_same=bf.get("r_errors_same_text"), kinds={k: bf.get("kind" + k, 0) for k in "ABSTN"} if bf else None,
                              maxrel=(bf.get("maxrel_A"), bf.get("maxrel_B")), harness=0, kk="cls", ck="cause"))
@@ -1474,20 +1497,7 @@ _W2_NOTE = {
            "In the first comparison, 1090 of the matches were both sides stopping with the same text, and 511 plot cases test only that both sides finish or both stop; warnings are not compared. "
            "The test amended its tolerance once before the first run, after looking at the package's output on 8 models (a slab type difference was counted, not failed). "
            "clubSandwich was not run; permutation and simulation sizes are small."),
-    "oe": ("getmfopt and setmfopt sequences, the digits, space and style options and their effect on printed output, emmprep and the emmeans functions, and the text of reporter. "
-           "Nothing is rendered: html, pdf and Word output of reporter are not compared. "
-           "Post-fix rerun, not blind: the first comparison matched 545 of 730 cases; after fixes to the package the Python side alone was run again twice against the same stored R results and tolerances, "
-           "first 592 of 730 and then, after a second round of fixes, 600 of 730 (130 did not). The failing cases of the earlier runs were known before each rerun. "
-           "Since the first rerun 8 cases changed from not matched to matched (printed output of a fit made under one digits setting and printed under another, for rma_uni, rma_mh and the multi-model case, and the printed escalc table, which now uses the digits stored when it was made) and none changed from matched to not matched. "
-           "Against the first comparison 56 cases changed to matched and 1 to not matched: setmfopt(space = an empty list), which R refuses and the package now accepts. "
-           "That case is a limit of the comparison script, not a decision of the package: the script writes an R list and an R logical vector the same way, so the package cannot tell them apart; "
-           "two other setmfopt cases (digits given as a list and as NA) fail for the same reason. "
-           "Of the 130 that still differ, 49 are differences of the package (one of them the case just described), 73 are features the package lacks (the grid of emmprep cannot be inspected; pairs, contrast, joint_tests, test and regrid do not exist; at and cov.reduce are ignored), "
-           "6 are faults of R, and 2 are faults of the comparison script (the same kind: an R list and a named vector both written as a dict); they are counted as unmatched. "
-           "Printed output still differs in 6 cases: a multi-model fit made under digits 2 and printed with the option unset (R applies the option when printing, the package keeps the fit-time value); "
-           "the printed anova, predict and confint results made with the option unset and printed under digits 2 (R stores the digits in the object, the package prints with 2); "
-           "and two escalc tables printed with space = FALSE, which the package ignores. "
-           "The fixes were made while the comparison was being prepared, so it is not blind to them."),
+    "oe": None,       # filled below from the records (_oe_note)
     "rc": ("The package's R-style containers and escalc helpers against the base R or Matrix behaviour they emulate (factor, data.frame, list, matrix, character vector, named vector, NA, Matrix sparse matrices, and the attributes of an escalc object). "
            "Every R counterpart here is base R or Matrix, not a metafor function; whether a comparison with base R may change the label of a Python name is for the project to decide. Here the label follows the recorded counts, as for the other names without a metafor function. "
            "Names, dimension names and attributes are compared (a result that drops names R keeps is a failure), and the message text of an error is not compared. "
@@ -1496,6 +1506,25 @@ _W2_NOTE = {
            "The 82 that still differ are 73 differences of the package (37 of them by construction, because numpy or pandas behaviour shows through), 6 of one cause (blsplit stops on the ddiMatrix that vcalc(sparse = TRUE) returns for a diagonal V, which the record calls an R fault and the independent check reads as a deliberate argument check, not an R bug) and 3 faults of the comparison; all stay counted as unmatched. "
            "Several matches are thin by construction (RMatrix and NamedVector are storage round trips; 4 RDataFrame length matches are a coincidence of equal row and column counts). The R side is one locale (en_AU) on one machine (arm64)."),
 }
+
+
+def _oe_note() -> str:
+    n = _oe_n()
+    c = n["cls"]
+    return ("getmfopt and setmfopt sequences, the digits, space and style options and their effect on printed output, emmprep and the emmeans functions, and the text of reporter. "
+            "Nothing is rendered: html, pdf and Word output of reporter are not compared. "
+            f"Post-fix rerun, not blind: the first comparison matched {n['p'][0]} of {n['cases']} cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, "
+            f"on 6 December ({n['p'][1]}, then {n['p'][2]}) and on 7 December 2026 ({n['p'][3]} of {n['cases']}; {n['failed']} do not match). The failing cases of the earlier runs were known before each rerun. "
+            f"Since the last rerun of 6 December, {n['fixed_prev']} cases changed from not matched to matched and {n['regr_prev']} from matched to not matched; against the first comparison {n['fixed_first']} changed to matched and {n['regr_first']} to not matched: "
+            "setmfopt(space = an empty list), which R refuses and the package accepts. "
+            "That case is a limit of the comparison script, not a decision of the package: the script writes an R list and an R logical vector the same way, so the package cannot tell them apart. "
+            f"Of the {n['failed']} that still differ, {c['port bug']} are differences of the package (one of them the case just described), {c['port gap']} are features the package lacks "
+            "(the grid of emmprep cannot be inspected; pairs, contrast, joint_tests, test and regrid do not exist; at and cov.reduce are ignored), "
+            f"{c['R fault']} are faults of R, and {c['harness fault']} are faults of the comparison script (an R list and a named vector both written as a dict); they are counted as unmatched. "
+            f"Printed output under the option settings: {n['eff']['passed']} of {n['eff']['cases']} cases match.")
+
+
+_W2_NOTE["oe"] = _oe_note()
 
 
 _W2_VERIF = {
@@ -1515,7 +1544,7 @@ _W2_VERIF = {
     "pl": ("Independently verified, with caveats: the verifier checked the first comparison (984 of 1241, recounted exactly); the rerun (1051 of 1241) was not checked separately. Caveats: 984 is not 984 plots matching: "
            "of the 970 cases in which R completes, 740 matched in the first comparison, and in 244 of the 271 cases where R stops the port stops with the same message; the plot data are the package's own record of its drawing calls "
            "against a trace of R's graphics calls, with no pixels compared; qqnorm on rma_glmm and rma_mv, and the 43 text matches of regplot, mean 'stops like R', not verified output; 12 labbe matches reproduce an internal R error text; "
-           "of the 117 differences of the package, 51 are a strict-argument design difference (an unknown argument and a na.action argument, which R ignores) and 11 are curly against straight quotes in a message; "
+           "of the 117 differences of the package, 51 are a strict-argument design difference (an unknown argument and a na.action argument, which R ignores) and 11 are curly against straight quotes in a message (these are counts of that run; the package has since been changed to accept an unknown argument with a warning, and this comparison was not run again); "
            "the rma_glmm numeric gaps are up to 3e-5 relative, so do not read these plots as agreeing within tolerance; the comparison is not blind: its code was written after R values for 104 of the 1241 cases already existed."),
     "bt": ("Independently verified, with caveats: the verifier's own recount agrees with every count (5105 before, 5125 after; 23 cases changed to matched and 3 to not matched; 1887 skipped, unchanged) and found no loosening; "
            "the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). Caveats: 3 regressions of the fixes (stated below); "
@@ -1525,10 +1554,9 @@ _W2_VERIF = {
            "rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); "
            "of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; "
            "134 cumul matches depend on a slab type amendment made after a smoke run on 8 models."),
-    "oe": ("Independently verified (first comparison, first rerun and second rerun), with caveats: the verifier's own recount agrees with every count (545, 592 and 600 of 730; 8 cases changed to matched since the first rerun and none the other way; 56 changed to matched and 1 to not matched since the first comparison) and found no loosening of a tolerance, no change of the stored R results and no change of the comparison script. "
+    "oe": ("Independently verified for the runs of 6 December only (first comparison, first rerun and second rerun); the reruns of 7 December have not been independently verified. Caveats: the verifier's own recount agrees with every count (545, 592 and 600 of 730; 8 cases changed to matched since the first rerun and none the other way; 56 changed to matched and 1 to not matched since the first comparison) and found no loosening of a tolerance, no change of the stored R results and no change of the comparison script. "
            "Caveats: the state of the package during the second rerun is known only from the times its source files were last changed (six files were changed before the run began, one of them one second before), not from a saved copy, so it is inferred and not recorded; the package's own unit tests were not run; "
-           "the record's class of the one regression (space = an empty list) is 'difference of the package', which this page reads as a limit of the comparison script; "
-           "the record's reference to the file that describes the state of the package points to a file that does not exist. "
+           "the record's class of the one regression (space = an empty list) is 'difference of the package', which this page reads as a limit of the comparison script. "
            "From the first comparison: do not call setmfopt, emmprep or the option-aware printers verified; the clean counts of getmfopt, get_digits, space_on, default_digits and fmtx are for stored and returned values only; "
            "of the 5 unmatched setmfopt cases of the first comparison 2 or 3 were real divergences and 2 or 3 had no faithful Python twin; "
            "emmprep matches only the slots, the verbose text, 4 error texts and 7 summaries with finite df; reporter and reporter_rmd cover the text of the .rmd only, and 52 of the 219 matches are both sides stopping; "
@@ -1619,7 +1647,7 @@ def _build_w2(fid: str) -> dict:
         if hsent:
             py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the first comparison, not matched now)" if regr else "")
             extra.insert(0, hsent)
-        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _W2_STATE] if x)
+        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _OE_STATE if fid == "oe" else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO if fid != "pl" else _W2_WHO.replace("the first comparison is the final comparison, nothing was changed after it", "post-fix rerun of an earlier comparison of the same cases (984 of 1241 first, 1051 of 1241 after)"),
                           r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa)
@@ -1641,8 +1669,8 @@ _MA_WHO = ("first comparison on 6 December 2026 (256 of 283), blind as to the to
 _PB_WHO = ("run once on 6 December 2026 (R 4.6.0 and metafor 5.3.4 run in the same job), on the package after the change that added these arguments; R's behaviour was read from R beforehand, so the comparison is not blind to it")
 _GL_WHO = ("first comparison on 6 December 2026 (R 4.6.0, metafor 5.3.4 and lme4 2.0.1 run in the same job; dat.bcg was used while the new code was written, dat.hine1989 and dat.li2007 were not); "
            "post-fix rerun the same day of the Python side only against the same stored R results and tolerances: the counts are unchanged, because no fix was made for these cases")
-_AW_WHO = ("second run of this design on 6 December 2026 (R 4.6.0 and metafor 5.3.4 run in the same job); the first run is not used (its comparison script had a recording fault and was changed); the rules for this run were written before it, "
-           "but their author had seen the first run's results, so this run is not blind to them; post-fix rerun the same day of the Python side only against the same stored R results, tolerances and comparison script, not blind to the fixes")
+_AW_WHO = ("first used run of this design on 6 December 2026 (R 4.6.0 and metafor 5.3.4 run in the same job; its rules were written after an earlier, unused run had been seen); post-fix reruns of the Python side only on 6 and 7 December 2026 "
+           "against the same stored R results and tolerances; post-fix rerun, not blind")
 _MA_NAMES = {"load_dataset": ["load_dataset"], "escalc_info": ["escalc_info"], "copy_escalc": ["copy_escalc"], "rma": ["rma", "rma_uni"], "rma_mv": ["rma_mv"],
              "summary_escalc": ["summary_escalc"], "print_escalc": ["print_escalc"], "head_escalc": ["head_escalc"], "aggregate_escalc": ["aggregate_escalc"]}
 _MA_WHAT = {"load_dataset": "the attributes of every bundled data frame: class, yi.names, vi.names, digits, measure, ni, names and row names",
@@ -1815,6 +1843,8 @@ def _aw_reading(x: dict) -> str:
         return "an optimiser end point where R moves by slightly less than the gap under a change of 1e-12 in one input, so the noise rule is not met: " + sub
     if k == "no R oracle":
         return "R stops because the package clubSandwich is not installed in the R library used, and Python runs; there is no R result to compare (counted as not matched)"
+    if k == "port bug" and sub.startswith("plot: argument of a primitive differs"):
+        return "Python plots do not forward graphics arguments: R hands the unknown argument (zzz) on to its drawing calls, Python accepts it with a warning and does not"
     return f"{k}: {sub}"
 
 
@@ -1837,21 +1867,34 @@ def _aw_label(n: str, b: dict) -> str:
     return f"{n} (one non-default value for each of the {b['formals']} formal arguments of R's {', '.join(b['r_functions'])}; each argument tried once on small data)"
 
 
-_AW_NOTE = ("One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, 789 arguments in all. "
+def _aw_note() -> str:
+    d, p = _J["aw"], _PJ["aw"][0][1]
+    t, pt = d["total"], p["total"]
+    was = {(x["fn"], x["arg"]): x["outcome"] for x in p["rows"]}
+    to_match = [x for x in d["rows"] if x["outcome"] == "matches" and was[(x["fn"], x["arg"])] != "matches"]
+    to_differ = [x for x in d["rows"] if x["outcome"] == "differs" and was[(x["fn"], x["arg"])] == "rejected by the port"]
+    lost = [x for x in d["rows"] if x["outcome"] != "matches" and was[(x["fn"], x["arg"])] == "matches"]
+    noise = [x for x in d["rows"] if x.get("klass") == "R numerical noise"]
+    own = sum(1 for x in noise if x.get("auto_noise") is True)
+    plots = [x for x in d["rows"] if x.get("klass") == "port bug"]
+    dc = d["default_call_rows"]
+    return (f"One row for each formal argument, with one non-default value, run in R and in Python on small data sets (bcg, normand1999, hart1999, mcdaniel1994, konstantopoulos2011, berkey1998); 48 R functions and methods, {t['formals']} arguments in all. "
             "A row matches when the result agrees at the tolerance of its kind (numbers at relative 1e-10 or 1e-6; printed text line by line; plot calls as recorded drawing calls). "
-            "Post-fix rerun, not blind: the previous run of the same design matched 694 of the 789 argument rows (68 differed, 13 were rejected by the package, 9 where R also stops, 5 not run); after fixes to the package the Python side alone was run again against the same stored R results, tolerances and comparison script, "
-            "and 701 matched (61 differed, 13 rejected, 9 where R also stops, 5 not run). 11 rows changed from differs to matches (7 argument rows: radial arc.res, three anova.rma rows, cumul.rma.peto x, and the digits of permutest.rma.uni and permutest.rma.ls; and 4 default-call rows of anova.rma) "
-            "and no row changed in the other direction (regressions: none). No row is classed as a difference of the package any more (7 in the previous run), but the classes of the 74 rows that still differ or are rejected were made by the comparison itself, are not agreement with R, and the unchanged rows keep the previous classification. "
-            "What a match shows: in 572 of the 701 matches R's own result changes with the argument; in 96 it does not (so the row shows only that Python accepts the argument), and in 33 print rows this is not measured. "
-            "Each argument was tried with one value, and a value that matches is not shown to match for all values. The classes of the differing rows (R noise, R unstable, rounding-size, optimiser end point, owner decision, no R oracle) were named after the comparison, "
-            "from rules written before it for four of them; none of those rows is counted as a match. "
-            "Of the 45 rows classed as R numerical noise, 40 meet the noise rule themselves and 5 (rma.glmm) inherit the class from the default call; only the 40 count as noise here. "
-            "R also stops in 9 rows (7 are confint for a model class for which R has no method, and both sides stop with the same message); they are counted as not matched here and are not differences from R. "
-            "5 rows were not run (the cl argument needs a cluster object) and are listed as a gap. The 103 calls with default arguments are counted apart: 89 match, 12 differ and 2 are rows where R also stops. "
+            f"Post-fix rerun, not blind: the previous run matched {pt['matches']} argument rows ({pt['differs']} differed, {pt['rejected by the port']} were rejected by the package, {pt['R also stops']} where R also stops, {pt['not run']} not run); "
+            f"after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and {t['matches']} matched ({t['differs']} differed, {t['rejected by the port']} rejected, {t['R also stops']} where R also stops, {t['not run']} not run). "
+            f"The package now accepts an unknown extra argument with a warning, where it raised an error before: {len(to_match)} such rows now match and {len(to_differ)} plot rows now differ; {len(lost)} rows changed from matched to not matched. "
+            f"{len(plots)} rows are classed as differences of the package, all of one kind: Python plots do not forward graphics arguments to the drawing calls, as R does. "
+            f"What a match shows: in {t['matches_with_r_effect']} of the {t['matches']} matches R's own result changes with the argument; in {t['matches_without_r_effect']} it does not (so the row shows only that Python accepts the argument), "
+            f"and in {t['matches_r_effect_unknown']} print rows this is not measured. Each argument was tried with one value, and a value that matches is not shown to match for all values. "
+            "The classes of the differing rows were named by the comparison itself; none of those rows is counted as a match. "
+            f"Of the {len(noise)} rows classed as R numerical noise, {own} meet the noise rule themselves and {len(noise) - own} inherit the class from the default call; only the {own} count as noise here. "
+            f"R also stops in {t['R also stops']} rows; they are counted as not matched here and are not differences from R. {t['not run']} rows were not run (the cl argument needs a cluster object) and are listed as a gap. "
+            f"The {dc['n']} calls with default arguments are counted apart: {dc['outcomes']['matches']} match, {dc['outcomes']['differs']} differ and {dc['outcomes']['R also stops']} are rows where R also stops. "
             "The two robust(clubSandwich = TRUE) rows have no R result because the package is missing from the R library used. "
-            "Independent check, with caveats: the verifier's own comparator reproduces every row, old and new (887 rows run), found no loosening, and found the package source unchanged during the run; "
-            "the review of the source changes was partial (about 70 changed source files from several sessions). The 789 arguments include the 5 rows not run; the 887 rows run are the 784 argument rows run and the 103 default-call rows. "
-            + _R11_STATE)
+            "The reruns of 7 December have not been independently verified (an independent check covered the run of 6 December). "
+            "State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy as it stood on 7 December 2026 (not a released version).")
+
+
 _AW_E3 = ("A call with an unknown extra argument (an argument named zzz) is rejected by Python with an error, where R ignores it with a warning or hands it on to its graphics. "
           "{k} rows of this kind belong to this name: {rows}. They are counted in neither direction in this group's label, which is read on the other {c} rows. "
           "Left out, the group reads {p} of {c}; counted as not matched, it would read {p} of {c2}. Other functions accept an unknown argument, and their rows match, so Python is not consistent here.")
@@ -1901,7 +1944,7 @@ def _build_argsweep() -> dict:
             py += f"; the {len(e3)} unknown-argument rows of the open decision are left out of this count (counted as not matched: {passes} of {cases + len(e3)})"
         wr = b.get("matches_with_r_effect")
         extra = [f"Of the {b['matches']} matches, R's own result changes with the argument in {wr}, and in {b.get('matches_without_r_effect')} it does not (the row shows only that Python accepts the argument)."]
-        note = " ".join([_AW_NOTE] + extra)
+        note = " ".join([_aw_note()] + extra)
         e = _entry(key, "aw", cases, passes, tol, _aw_label(n, b), py, gap, note, _AW_WHO, r_err, r_same, None, ci, tol_issue, bool(miss or notrun) and not sa, sa)
         e["open_decision"] = [(x["fn"], x["py_msg"]) for x in e3]
         e["open_text"] = _AW_E3.format(k=len(e3), rows=", ".join(f"{x['fn']} ({x['py_msg']})" for x in e3), c=cases, c2=cases + len(e3), p=passes) if e3 else ""
@@ -1943,6 +1986,8 @@ def open_decision_html() -> str:
     rows = d["rows"]
     n_run = sum(1 for x in rows if x["outcome"] != "not run")
     e3 = [x for x in rows if x.get("klass") == "owner decision"]
+    if not e3:          # the decision on unknown arguments is taken and applied: no open block
+        return ""
     matches = sum(1 for x in rows if x["outcome"] == "matches")
     byname: dict = {}
     for n, fn, msg in open_decision_rows(d):
