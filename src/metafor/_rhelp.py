@@ -76,7 +76,8 @@ class RFactor:
     """Minimal R factor: integer codes (0-based, -1 = NA) and levels."""
 
     def __init__(self, values, levels=None):
-        vals = [None if (v is None or (isinstance(v, float) and v != v)) else v for v in values]
+        vals = [None if (v is None or (isinstance(v, float) and v != v) or type(v).__name__ == "NaTType") else v
+                for v in values]
         from .reshape import _chkdup, _sort_unique
         if levels is None:
             levels = _sort_unique([v for v in vals if v is not None])   # R: locale collation, not code points
@@ -367,6 +368,13 @@ def is_default_index(index):
     return type(index).__name__ == "RangeIndex" and index.start == 0 and index.step == 1
 
 
+def pandas_row_names(df):
+    """R row names for the index of a pandas DataFrame: 1..n for the default index, else its labels as they are."""
+    if is_default_index(df.index):
+        return [str(i + 1) for i in range(len(df.index))]
+    return [str(v) for v in df.index]
+
+
 def as_frame(data):
     """R: ``data.frame(data)`` for the inputs the helper functions accept."""
     if isinstance(data, RDataFrame):
@@ -391,7 +399,7 @@ def as_frame(data):
         return as_frame(RMatrix(data))
     if hasattr(data, "columns") and hasattr(data, "to_dict") and hasattr(data, "index"):  # pandas
         cols = {str(c): np.asarray(data[c]) for c in data.columns}
-        fr = RDataFrame(cols, row_names=None if is_default_index(data.index) else list(data.index))
+        fr = RDataFrame(cols, row_names=None if is_default_index(data.index) else pandas_row_names(data))
         for c in cols:     # R: the yi column of a bundled escalc data set keeps attr(yi, "ni")
             ni = pandas_ni(data, c)
             if ni is not None:

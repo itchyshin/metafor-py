@@ -33,6 +33,8 @@ class NamedVec(dict):
 
     # R indexes a named vector by name or by position: a number, slice, mask or index array selects by position.
     def __getitem__(self, key):
+        if isinstance(key, (list, np.ndarray)) and len(key) and all(isinstance(k, str) for k in key):
+            return np.array([dict.__getitem__(self, k) for k in key])
         if isinstance(key, (int, np.integer, slice, list, tuple, np.ndarray)) and not (
                 isinstance(key, (int, np.integer)) and dict.__contains__(self, key)):
             return np.asarray(self)[key]
@@ -113,6 +115,18 @@ for _n, _f in (("add", _op.add), ("sub", _op.sub), ("mul", _op.mul), ("truediv",
     setattr(NamedVec, "__r%s__" % _n, _nv_binop(_f, rev=True))
 for _n, _f in (("lt", _op.lt), ("le", _op.le), ("gt", _op.gt), ("ge", _op.ge)):
     setattr(NamedVec, "__%s__" % _n, _nv_binop(_f))
+
+# == and != with a number are elementwise, as in R; with a dict (or another NamedVec) they compare whole dicts
+def _nv_eq(dict_op, op):
+    def f(self, other):
+        if isinstance(other, (int, float, np.number, np.bool_)):
+            return op(np.asarray(self), other)
+        return dict_op(self, other)
+    return f
+
+
+NamedVec.__eq__ = _nv_eq(dict.__eq__, _op.eq)
+NamedVec.__ne__ = _nv_eq(dict.__ne__, _op.ne)
 NamedVec.__neg__ = lambda self: NamedVec(zip(self.keys(), -np.asarray(self)))
 NamedVec.__abs__ = lambda self: NamedVec(zip(self.keys(), np.abs(np.asarray(self))))
 
@@ -1762,6 +1776,7 @@ def _anova_btt(x, btt, rhs, adjust, dg, fixed, digits):
     if btt is None:
         btt_ = x.btt
     else:
+        btt = _named_list(btt)
         if isinstance(btt, (list, tuple)) and len(btt) > 0 and isinstance(btt[0], str) or \
                 (isinstance(btt, (list, tuple)) and len(btt) > 0 and isinstance(btt[0], (list, tuple, np.ndarray))):
             if rhs is not None:
@@ -1800,9 +1815,19 @@ def _format_btt_key(b):
     return format_btt(list(np.atleast_1d(b)))
 
 
+def _named_list(b):
+    """The tests of a 'btt' / 'att' given as an R list: a dict (a named list) or an RList; else ``b`` as it is."""
+    if isinstance(b, dict):
+        return [[v] if isinstance(v, (int, float, np.integer, np.floating)) else v for v in b.values()]
+    if type(b).__name__ == "RList":
+        return [[v] if isinstance(v, (int, float, np.integer, np.floating)) else v for v in b]
+    return b
+
+
 def _anova_att(x, btt, att, rhs, adjust, dg, fixed, digits):
     if btt is not None:
         raise ValueError("Can only specify either 'btt' or 'att', but not both.")
+    att = _named_list(att)
     if isinstance(att, (list, tuple)) and len(att) > 0 and (isinstance(att[0], str) or isinstance(att[0], (list, tuple, np.ndarray))):
         if rhs is not None:
             raise ValueError("Cannot use 'rhs' argument when specifying a list for 'att'.")
@@ -2105,9 +2130,9 @@ def coef(x, type=None, **ddd):
 def _vcov_na(x, mat, kind, na):
     """R: the na.action handling of vcov.rma() for type "obs"/"marginal" (mat is k x k, padded to k.f x k.f),
     "fitted" (mat is k.f x k.f) and "resid" (mat is k x k).  na.omit keeps the rows of the studies used,
-    na.exclude/na.pass pad with NA, na.fail stops for "obs" when a study has missing values (R computes "fitted"
-    for all k.f rows, and stops with "object 'out' not found" for "resid", a fault in R not copied here: the k x k
-    matrix is returned)."""
+    na.exclude/na.pass pad with NA, na.fail stops for "obs" and "resid" when a study has missing values (R computes
+    "fitted" for all k.f rows; for "resid" R always stops with "object 'out' not found", a fault in R not copied here:
+    without missing values the k x k matrix is returned)."""
     nn = _nn(x)
     slab = np.asarray(x.slab)
     mat = np.asarray(mat, dtype=float)
@@ -2116,7 +2141,7 @@ def _vcov_na(x, mat, kind, na):
         full[np.ix_(nn, nn)] = mat
     else:
         full = np.array(mat, dtype=float)
-    if kind == "obs" and na == "na.fail" and not nn.all():
+    if kind in ("obs", "resid") and na == "na.fail" and not nn.all():
         raise ValueError("Missing values in data.")
     if na == "na.omit" and kind in ("obs", "fitted") and int(nn.sum()) == 1:
         # R: out[not.na, not.na] drops a 1 x 1 matrix to a bare number (no dim, no dimnames)

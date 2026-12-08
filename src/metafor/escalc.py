@@ -177,18 +177,19 @@ def _make_frame(data):
             v = data[n]
             lv = getattr(v, "levels", None)
             if lv is not None and hasattr(v, "codes"):   # the port's Factor / RFactor
-                levels[str(n)] = list(lv)
+                from .formula_utils import _OrderedLevels
+                levels[str(n)] = _OrderedLevels(lv) if getattr(v, "ordered", False) else list(lv)
                 v = np.array([None if c < 0 else lv[c] for c in v.codes], dtype=object)
             else:
-                cats = getattr(getattr(v, "dtype", None), "categories", None)   # pandas categorical
-                if cats is not None and all(isinstance(c, str) for c in cats):
-                    levels[str(n)] = list(cats)
+                if getattr(getattr(v, "dtype", None), "categories", None) is not None:   # pandas categorical
+                    from .formula_utils import categorical_column
+                    v, levels[str(n)] = categorical_column(v)
             cols[str(n)] = _to_array(v)
         rn = None
-        from ._rhelp import is_default_index
+        from ._rhelp import is_default_index, pandas_row_names
         if hasattr(data, "index") and not is_default_index(data.index):
             try:
-                rn = [str(r) for r in data.index]
+                rn = pandas_row_names(data)
             except TypeError:
                 rn = None
         return _Frame(cols, rn, levels=levels)
@@ -617,8 +618,15 @@ class Escalc:
         k = len(self)
         cattrs = {c: {a: (np.asarray(x)[:n] if hasattr(x, "__len__") and not isinstance(x, str) and len(x) == k else x)
                       for a, x in d.items()} for c, d in self.col_attrs.items()}
-        return Escalc({c: v[:n] for c, v in self._cols.items()}, yi_name=self.yi_name, vi_name=self.vi_name,
-                      row_names=self.row_names[:n], attrs=self.attrs, col_attrs=cattrs)
+        out = Escalc({c: v[:n] for c, v in self._cols.items()}, yi_name=self.yi_name, vi_name=self.vi_name,
+                     row_names=self.row_names[:n], attrs=self.attrs, col_attrs=cattrs)
+        levels = dict(getattr(self, "_factor_levels", {}))
+        meta = getattr(self, "_meta", None)
+        if meta is not None:
+            levels.update({c: l for c, l in zip(meta.names, meta.levels) if l is not None})
+        if levels:
+            out._factor_levels = levels
+        return out
 
     __repr__ = __str__
 

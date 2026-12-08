@@ -180,11 +180,59 @@ def _poly_term(inner, data, k):
     return ("num", np.column_stack(cols), [lab + ".".join(str(v) for v in z) for z in grid])
 
 
-def _factor_levels(v):
-    arr = list(np.atleast_1d(np.asarray(v, dtype=object)))
-    miss = np.array([(z is None) or (isinstance(z, float) and math.isnan(z)) for z in arr])
+class _OrderedLevels(list):
+    """The levels of an ordered factor."""
+    ordered = True
+
+
+def categorical_column(v):
+    """A pandas categorical (Series or Categorical) as R holds a factor: (values, levels), both character strings
+    (None = NA); the levels of an ordered one are marked as such."""
+    levels = [_level_label(c) for c in v.dtype.categories]
+    values = np.array([None if c < 0 else levels[c] for c in getattr(v, "cat", v).codes], dtype=object)
+    return values, _OrderedLevels(levels) if v.dtype.ordered else levels
+
+
+def factor_info(data, name, v=None):
+    """-> (levels, ordered) of the factor column ``name`` of ``data``; (None, False) when it is not a factor.
+
+    Covers the port's Factor / RFactor, pandas categoricals and the factor columns of an escalc object."""
+    if v is None:
+        v = data[name]
     if hasattr(v, "levels"):
-        levels = list(v.levels)
+        return list(v.levels), bool(getattr(v, "ordered", False))
+    dtype = getattr(v, "dtype", None)
+    cats = getattr(dtype, "categories", None)
+    if cats is not None:
+        return list(cats), bool(dtype.ordered)
+    lv = dict(getattr(data, "_factor_levels", None) or {}).get(name)
+    meta = getattr(data, "_meta", None)
+    if meta is not None:
+        lv = dict(zip(meta.names, meta.levels)).get(name)
+    # levels left over from before the column was replaced do not count
+    if lv is not None and all(z in lv for z in v if isinstance(z, str)):
+        return lv, bool(getattr(lv, "ordered", False))
+    return None, False
+
+
+def keep_factor(data, name, values):
+    """``values`` (rows taken from the column ``name`` of ``data``), as a Factor when that column is one."""
+    levels, ordered = factor_info(data, name)
+    if levels is None:
+        return values
+    from .reshape import Factor
+    return Factor(values, levels, ordered)
+
+
+def _factor_levels(v, known=None):
+    if hasattr(v, "as_list"):                    # RFactor
+        v_ = v.as_list()
+    else:
+        v_ = v
+    arr = list(np.atleast_1d(np.asarray(v_, dtype=object)))
+    miss = np.array([(z is None) or (isinstance(z, float) and math.isnan(z)) for z in arr])
+    if known is not None:
+        levels = list(known)
     else:
         vals = [z for z, m in zip(arr, miss) if not m]
         try:
@@ -194,14 +242,26 @@ def _factor_levels(v):
     return arr, miss, levels
 
 
+def _level_label(v):
+    if isinstance(v, (bool, np.bool_)):
+        return "TRUE" if v else "FALSE"
+    if isinstance(v, (float, np.floating)) and float(v).is_integer():
+        return str(int(v))
+    return str(v)
+
+
 def _atom(token, data, k):
-    """-> ('num', matrix (k x m), [names]) or ('fac', arr, miss, levels, label)."""
+    """-> ('num', matrix (k x m), [names]) or ('fac', arr, miss, levels, label, ordered)."""
     t = token.strip()
     m = re.fullmatch(r"(factor|as\.factor)\((.*)\)", t)
     if m:
-        v = _colvals(data, m.group(2).strip())
-        arr, miss, levels = _factor_levels(v)
-        return ("fac", arr, miss, levels, "factor(%s)" % m.group(2).strip())
+        name = m.group(2).strip()
+        v = _colvals(data, name)
+        known, ordered = factor_info(data, name, v)
+        arr, miss, levels = _factor_levels(v, known)
+        if known is not None and m.group(1) == "factor":      # R: factor(<factor>) drops the unused levels
+            levels = [lv for lv in levels if any(not mm and z == lv for z, mm in zip(arr, miss))]
+        return ("fac", arr, miss, levels, "factor(%s)" % name, ordered)
     m = re.fullmatch(r"poly\((.*)\)", t)
     if m:
         return _poly_term(m.group(1), data, k)
@@ -218,9 +278,10 @@ def _atom(token, data, k):
     if not re.fullmatch(r"[A-Za-z_.][A-Za-z0-9_.]*", t):
         raise FormulaError("Unsupported term '%s' in formula." % t)
     v = _colvals(data, t)
-    if _is_char(v):
-        arr, miss, levels = _factor_levels(v)
-        return ("fac", arr, miss, levels, t)
+    known, ordered = factor_info(data, t, v)
+    if known is not None or _is_char(v):
+        arr, miss, levels = _factor_levels(v, known)
+        return ("fac", arr, miss, levels, t, ordered)
     return ("num", _numeric(v, k, t)[:, None], [t])
 
 
@@ -396,7 +457,7 @@ def model_matrix_rhs(rhs, data, k):
             if a[0] == "num":
                 pieces.append((a[1], a[2]))
             else:
-                _, arr, miss, levels, lab = a
+                _, arr, miss, levels, lab, ordered = a
                 # R's coding rule: a factor gets contrasts when the term with that factor removed (its margin)
                 # is in the model (the empty margin is the intercept); otherwise it gets one column per level
                 margin = [x for i_, x in enumerate(term) if i_ != j]
@@ -409,7 +470,14 @@ def model_matrix_rhs(rhs, data, k):
                 mat = np.column_stack([np.where(miss, np.nan, np.array([1.0 if (not mm and z == lv) else 0.0
                                                                          for z, mm in zip(arr, miss)]))
                                        for lv in use]) if use else np.zeros((k, 0))
-                pieces.append((mat, ["%s%s" % (lab, lv) for lv in use]))
+                suffix = [_level_label(lv) for lv in use]
+                if ordered and contrasts and use:   # R: contr.poly() for an ordered factor
+                    P = _poly(np.arange(1.0, len(levels) + 1), len(levels) - 1)
+                    pos = [next((i for i, lv in enumerate(levels) if not mm and z == lv), 0)
+                           for z, mm in zip(arr, miss)]
+                    mat = np.where(miss[:, None], np.nan, P[pos])
+                    suffix = [".L", ".Q", ".C"][:len(use)] + ["^%d" % j for j in range(4, len(levels))]
+                pieces.append((mat, ["%s%s" % (lab, s) for s in suffix]))
         M, nm = pieces[0]
         for P, pn in pieces[1:]:
             newM = [M[:, i] * P[:, j] for j in range(P.shape[1]) for i in range(M.shape[1])]

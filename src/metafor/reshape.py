@@ -25,6 +25,7 @@ Data representation
 """
 
 import copy
+import datetime
 import math
 import re
 import unicodedata
@@ -114,6 +115,9 @@ def _ckey(s):
     return (prim, ter)
 
 
+_TIMES = (datetime.date, datetime.timedelta, np.datetime64, np.timedelta64)
+
+
 def _sort_unique(values):
     """R: sort(unique(x)) for a list of python scalars (NA dropped); numeric or character."""
     vals = []
@@ -121,13 +125,15 @@ def _sort_unique(values):
     for v in values:
         if _isna(v):
             continue
-        k = v if isinstance(v, str) else float(v) if not isinstance(v, (bool, np.bool_)) else bool(v)
+        k = v if isinstance(v, (str,) + _TIMES) else float(v) if not isinstance(v, (bool, np.bool_)) else bool(v)
         if k in seen:
             continue
         seen.add(k)
         vals.append(v)
     if all(isinstance(v, str) for v in vals):
         return sorted(vals, key=_ckey)
+    if all(isinstance(v, _TIMES) for v in vals):      # dates and times: in time order
+        return sorted(vals)
     return sorted(vals, key=lambda z: float(z))
 
 
@@ -299,6 +305,18 @@ class RFrame:
     def __getitem__(self, key):
         if isinstance(key, (int, np.integer)) and not isinstance(key, bool):
             return self._cols[int(key)]
+        # as for an escalc object: a slice, row positions or a logical vector take rows, names take columns
+        if isinstance(key, slice):
+            return self.take(np.arange(self.nrow)[key])
+        if isinstance(key, (list, np.ndarray)):
+            k = np.asarray(key)
+            if k.dtype.kind in "US":
+                return self.select([self._names.index(n) for n in key])
+            if k.dtype == bool:
+                if len(k) != self.nrow:
+                    raise IndexError("The logical index must have one value per row.")
+                return self.take(np.flatnonzero(k))
+            return self.take(np.arange(self.nrow)[k.astype(int)])
         return self._cols[self._names.index(key)]
 
     def get_col(self, i):
@@ -342,7 +360,7 @@ class RFrame:
         return "\n".join(frame_lines(self._names, self._cols, self.row_names))
 
     def __repr__(self):
-        return "RFrame(names=%r, nrow=%d)" % (self._names, self.nrow)
+        return self.format()
 
 
 def _take(col, idx):
@@ -2285,10 +2303,14 @@ def rcalc(x, ni=None, data=None, rtoz=False, nfun="min", sparse=False, **kwargs)
 
 
 def _concat_cols(cols):
-    if isinstance(cols[0], Factor):
+    if isinstance(cols[0], Factor):     # R: the result takes the class of the first, new values become new levels
+        from .formula_utils import _level_label
+        cols = [c if isinstance(c, Factor) else
+                Factor([None if _isna(v) else _level_label(v) for v in c],
+                       list(dict.fromkeys(_level_label(v) for v in c if not _isna(v)))) for c in cols]
         levels = list(dict.fromkeys(l for c in cols for l in c.levels))
-        return Factor([v for c in cols for v in c.values], levels=levels)
-    return np.concatenate([np.asarray(c) for c in cols])
+        return Factor([v for c in cols for v in c.values], levels, cols[0].ordered)
+    return np.concatenate([c.values if isinstance(c, Factor) else np.asarray(c) for c in cols])
 
 
 def _rcalc_formula(x, ni, data, rtoz, nfun, sparse, simplify):

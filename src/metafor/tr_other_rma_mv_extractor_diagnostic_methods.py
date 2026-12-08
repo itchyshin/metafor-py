@@ -92,7 +92,7 @@ class RanefList(dict):
         out = []
         for name, table in self.items():
             syntactic = re.fullmatch(r"([A-Za-z]|\.(?![0-9]))[A-Za-z0-9._]*", name) and name not in _R_RESERVED
-            out += ["$" + (name if syntactic else "`%s`" % name), table.format()]    # the table ends with a newline
+            out += ["$" + (name if syntactic else "`%s`" % name), "NULL\n" if table is None else table.format()]    # ends with a newline
         return "\n".join(out) + "\n"
 
     def __str__(self):
@@ -194,6 +194,8 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
             se = np.sqrt(np.diag(vpred))
             fr = _re_frame(pred, se, pred - cj * se, pred + cj * se, x.s_levels[j])
             name = x.s_names[j]
+            if na == "na.fail":     # R: out[[j]] is never assigned, so the list holds NULL
+                out[name] = vc[name] = None
             if na == "na.omit":
                 out[name] = fr
                 if vcov:
@@ -234,6 +236,8 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
             vc[nm] = vp
     if callable(transf):
         for nm, fr in out.items():
+            if fr is None:
+                continue
             vals = [fr.intrcpt, fr.pi_lb, fr.pi_ub]
             if targs is None:
                 vals = [np.asarray(transf(v), dtype=float) for v in vals]
@@ -372,6 +376,8 @@ def _anova_btt_mv(x, btt, rhs, adjust, digits, fixed):
     else:
         # R: a character vector of length > 1 or a list gives one test per element. Python: a list/tuple whose
         # elements are strings or sequences (e.g. [[1], [2]] for R's list(1, 2)); a list of numbers is one vector.
+        from .uni_methods import _named_list
+        btt = _named_list(btt)
         islist = isinstance(btt, (list, tuple)) and len(btt) > 0 and \
             any(isinstance(b, (str, list, tuple, np.ndarray)) for b in btt)
         if islist:

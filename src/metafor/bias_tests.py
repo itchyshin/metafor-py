@@ -26,6 +26,7 @@ from scipy import stats as _sp_stats
 
 from ._optim import zeroin2
 from .rma_uni import RmaLs, RmaUni, _level, _set_btt, rma_uni
+from .formula_utils import keep_factor as _keep_factor
 from ._warn import chkviarg as _chkviarg
 from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, pandas_ni
 
@@ -2640,7 +2641,7 @@ def _vif_sim_beta(x, btt, intercept, reestimate, nsim, seed):
             # R: data[x$subset, ][x$not.na, ] (rma.mv keeps the subsetted study numbers in x$ids)
             from .influence_diagnostics import _mv_data
             mvd = _mv_data(x)
-            cols = {nm: np.asarray(mvd[nm]) for nm in names}
+            cols = {nm: _keep_factor(data, nm, np.asarray(mvd[nm])) for nm in names}
         else:
             sub = getattr(x, "subset", None)
             not_na = np.asarray(x.not_na, dtype=bool)
@@ -2649,7 +2650,7 @@ def _vif_sim_beta(x, btt, intercept, reestimate, nsim, seed):
                 v = np.asarray(data[nm])
                 if sub is not None:
                     v = v[np.asarray(sub)]
-                cols[nm] = v[not_na]
+                cols[nm] = _keep_factor(data, nm, v[not_na])
     is_ls = isinstance(x, RmaLs)
     if is_mv:
         # R: rma.mv(yi, V, W, mods = Xperm, random, struct, intercept = FALSE, data = x$mf.r, method, test, dfs,
@@ -2717,7 +2718,7 @@ def _vif_sim_alpha(x, att, intercept, reestimate, nsim, seed):
             v = np.asarray(data[nm])
             if sub is not None:
                 v = v[np.asarray(sub)]
-            cols[nm] = v[not_na]
+            cols[nm] = _keep_factor(data, nm, v[not_na])
     alpha_fix = np.asarray(getattr(x, "alpha_fix", np.zeros(int(x.q), dtype=bool)), dtype=bool)
     kw = dict(weights=x.weights, mods=np.asarray(x.X, dtype=float), intercept=False, link=x.link, method=x.method,
               weighted=x.weighted, test=x.test, level=x.level, control=x.control, skiphes=False)

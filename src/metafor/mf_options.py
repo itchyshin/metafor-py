@@ -8,7 +8,8 @@ Adapted from the R package metafor (Viechtbauer), GPL-2.0-or-later.
 
 R keeps package options in ``options(metafor = list(...))``; here they live in one module-level state. The state is
 None (the initial state), a dict, or any other object (which makes :func:`setmfopt` fail with an "out of bounds"
-error, as in R). A named numeric vector of digits is a dict; an unnamed vector a list or tuple.
+error, as in R). A named numeric vector of digits is a dict; an unnamed vector a list or tuple; an R ``list()``
+is an ``RList``.
 """
 
 import math
@@ -19,6 +20,7 @@ import shutil
 
 import numpy as np
 from ._rhelp import quantile7 as _q7
+from .formula_utils import keep_factor as _keep_factor
 from scipy import stats
 
 # R sets these four options when the package is attached (.onAttach), so getmfopt() of a fresh session returns them
@@ -106,6 +108,17 @@ def _is_na(v):
     return isinstance(v, (float, np.floating)) and bool(np.isnan(v))
 
 
+def _all_na(v):
+    """True for NA, or a vector of NAs only: in R these are logical, not numeric."""
+    e = list(v.values()) if isinstance(v, dict) else list(np.ravel(np.asarray(v, dtype=object)))
+    return len(e) > 0 and all(_is_na(z) for z in e)
+
+
+def _is_r_list(v):
+    """metafor.RList stands for an R list(), which is neither a logical nor a numeric vector."""
+    return type(v).__name__ == "RList"
+
+
 def _is_logical_vector(v):
     """R is.logical(): a bool, the logical NA, or a vector (list, tuple, array) of those."""
     if isinstance(v, (list, tuple)) and len(v) == 0:
@@ -185,9 +198,9 @@ def setmfopt(*unnamed, **newopts):
         _STATE["value"] = {"space": True}
     mfopts = dict(_STATE["value"])
     for opt, val in newopts.items():
-        if opt == "space" and val is not None and not _is_logical_vector(val):
+        if opt == "space" and val is not None and (_is_r_list(val) or not _is_logical_vector(val)):
             raise ValueError("'space' must be a logical.")
-        if opt == "digits" and val is not None and not _is_numeric_vector(val):
+        if opt == "digits" and val is not None and (_is_r_list(val) or not _is_numeric_vector(val) or _all_na(val)):
             raise ValueError("'digits' must be a numeric vector.")
         if opt == "style" and val is not None and not (_is_logical_vector(val) or isinstance(val, (list, dict, tuple))):
             raise ValueError("'style' must be a list.")
@@ -396,21 +409,29 @@ class EmmGrid:
         import itertools
         from scipy import stats
         from .formula_utils import model_matrix
+        from .reshape import Factor
         data = self.data
         rhs = self.formula
         vars_ = []
         for tok in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", rhs.replace("~", " ")):
             if tok in data and tok not in vars_:
                 vars_.append(tok)
-        fac = [v for v in vars_ if np.asarray(data[v]).dtype.kind in "OUS"]
+        fac = [v for v in vars_ if hasattr(data[v], "levels") or np.asarray(data[v]).dtype.kind in "OUS"]
         num = [v for v in vars_ if v not in fac]
-        levels = {v: sorted(set(np.asarray(data[v], dtype=object).tolist())) for v in fac}
+        levels = {}
+        for v in fac:
+            present = set(np.asarray(data[v], dtype=object).tolist())
+            levels[v] = ([z for z in data[v].levels if z in present] if hasattr(data[v], "levels")
+                         else sorted(present))
         combos = list(itertools.product(*[levels[v] for v in fac])) if fac else [()]
         k = len(combos)
         grid = {v: np.array([c[i] for c in combos], dtype=object) for i, v in enumerate(fac)}
         means = {v: float(np.nanmean(np.asarray(data[v], dtype=float))) for v in num}
         for v in num:
             grid[v] = np.full(k, means[v])
+        for v in fac:
+            if hasattr(data[v], "levels"):
+                grid[v] = Factor(grid[v], data[v].levels, data[v].ordered)
         X, nm = model_matrix(rhs.replace("~", "").strip() if False else rhs, grid, k)
         spec_vars = [t for t in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", spec)] if spec.strip() not in ("1", "") else []
         sfac = [v for v in spec_vars if v in fac]
@@ -553,6 +574,7 @@ def emmprep(x, verbose=False, file=None, **ddd):
         dat = getattr(x, "data", None)
         if dat is None:
             raise ValueError("Cannot use function when the model object does not contain the original data.")
+        orig = dat
         sub = getattr(x, "subset", None)
         if sub is not None:
             sub = np.asarray(sub)
@@ -561,6 +583,9 @@ def emmprep(x, verbose=False, file=None, **ddd):
         if nn is not None:
             nn = np.asarray(nn, bool)
             dat = {k: np.asarray(v)[nn] for k, v in dat.items()}
+        dat = {k: _keep_factor(orig, k, np.asarray(v)) for k, v in dat.items()}
+    else:
+        dat = {k: _keep_factor(dat, k, np.asarray(dat[k])) for k in dat.keys()}
     df = ddd.pop("df", None)
     if df is None:
         ddf = np.atleast_1d(np.asarray(x.ddf, float))

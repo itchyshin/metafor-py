@@ -68,6 +68,19 @@ class PredictMatreg(ListRma):
     def __setitem__(self, key, value):
         self.__dict__[key] = value
 
+    def __delitem__(self, key):
+        del self.__dict__[key if key in self.__dict__ else key.replace(".", "_")]
+
+    def update(self, *args, **kw):
+        self.__dict__.update(*args, **kw)
+
+    def copy(self):
+        return type(self)(**self.__dict__)
+
+    def __array__(self, dtype=None, copy=None):
+        # without this, pandas.DataFrame(x) would silently make a column of the element names
+        raise TypeError("Use pandas.DataFrame(metafor.as_data_frame_list_rma(x).to_dict()) to get the table.")
+
     def __iter__(self):
         return iter(self.keys())
 

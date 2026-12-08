@@ -367,7 +367,7 @@ class Table:
     def copy(self):
         t = Table(self.names, [c.copy() for c in self.cols], self.kinds,
                   [(_copy.deepcopy(a) if a else None) for a in self.cattrs],
-                  [(list(l) if l is not None else None) for l in self.levels], self.rn, self.rn_int, self.auto,
+                  [(_copy.copy(l) if l is not None else None) for l in self.levels], self.rn, self.rn_int, self.auto,
                   _copy.deepcopy(self.attrs), self.cls)
         return t
 
@@ -424,7 +424,7 @@ def _table_pandas(df):
     object attributes ``yi.names``, ``vi.names``, ``digits``, and ``measure`` / ``ni`` on the yi columns.  A column's
     ``measure`` and ``ni`` are used only while ``_rhelp.pandas_measure`` / ``pandas_ni`` still recognise the column.
     A DataFrame without the stored class is a plain data.frame (class "data.frame")."""
-    from ._rhelp import pandas_measure, pandas_ni
+    from ._rhelp import pandas_measure, pandas_ni, pandas_row_names
     meta = df.attrs.get(PANDAS_ESCALC_KEY) if isinstance(df.attrs, dict) else None
     meta = meta if isinstance(meta, dict) else {}
     rkinds = meta.get("kinds") if isinstance(meta.get("kinds"), dict) else {}
@@ -433,10 +433,9 @@ def _table_pandas(df):
         s = df[nm]
         if getattr(s, "ndim", 1) != 1:
             raise ValueError("Column name '%s' is not unique." % nm)
-        cats = getattr(s.dtype, "categories", None)
-        if cats is not None:
-            kind, lv = "factor", [str(v) for v in cats]
-            vals = np.array([None if (v is None or v != v) else str(v) for v in s.tolist()], dtype=object)
+        if getattr(s.dtype, "categories", None) is not None:
+            from .formula_utils import categorical_column
+            kind, (vals, lv) = "factor", categorical_column(s)
         else:
             vals, lv = s.to_numpy(), None
             kind = _infer_kind(vals)
@@ -457,16 +456,11 @@ def _table_pandas(df):
         if m:
             a["measure"] = [str(m)]
         cattrs.append(a or None)
-    labels = df.index.tolist()
-    n = len(labels)
-    if all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in labels) \
-            and not meta.get("row_names_given"):
-        # integer labels are 0-based positions (pandas' default index); R's automatic row names are 1, 2, ...
-        rn, rn_int = [str(int(v) + 1) for v in labels], True
-        auto = rn == [str(i + 1) for i in range(n)]
-    else:
-        rn = [str(v) for v in labels]
-        rn_int, auto = all(re.fullmatch(r"-?[0-9]+", r) is not None for r in rn), False
+    rn = pandas_row_names(df)
+    n = len(rn)
+    rn_int = all(re.fullmatch(r"-?[0-9]+", r) is not None for r in rn)
+    auto = df.index.name is None and not meta.get("row_names_given") and rn == [str(i + 1) for i in range(n)] \
+        and all(isinstance(v, (int, np.integer)) for v in df.index.tolist())
     attrs = {}
     if meta.get("digits") is not None:
         dg = meta["digits"]
@@ -518,7 +512,7 @@ def _table(x):
     flv = getattr(x, "_factor_levels", {})
     kinds = ["factor" if n in flv else _infer_kind(v) for n, v in d.items()]
     cols = [_norm(v, k) for v, k in zip(d.values(), kinds)]
-    levels = [list(flv[n]) if n in flv else None for n in names]
+    levels = [_copy.copy(flv[n]) if n in flv else None for n in names]
     yi_name = getattr(x, "yi_name", "yi")
     vi_name = getattr(x, "vi_name", "vi")
     cattrs = [None] * len(names)
@@ -1159,6 +1153,17 @@ def _concat(parts, kinds):
     raise TypeError("cannot combine columns")
 
 
+def _rbind_labels(parts):
+    """R: the row names of rbind.data.frame() from (row names, are they 1..n) of each argument -> (names, automatic).
+    While every argument is numbered 1..n the result is numbered 1..N; after any other row names each argument keeps
+    its own, with repeats made unique (a, b, 1, a1, b1, 11)."""
+    labels, auto = [], True
+    for own, seq in parts:
+        auto = auto and seq
+        labels += [str(len(labels) + i + 1) for i in range(len(own))] if auto else list(own)
+    return (labels if auto else _make_unique(labels, sep="")), auto
+
+
 def rbind_escalc(*args, deparse_level=1):
     """Stack ``Escalc`` objects row-wise.
 
@@ -1218,22 +1223,12 @@ def rbind_escalc(*args, deparse_level=1):
                 for s in (t.levels[o[jj]] or []):
                     if s not in lv:
                         lv.append(s)
-            new_levels.append(lv)
+            # R: the result is ordered when the first argument's factor is
+            new_levels.append(type(first.levels[jj])(lv) if first.levels[jj] is not None else lv)
         else:
             new_levels.append(None)
-    # row names (R: positions for automatic-looking names, own names otherwise)
-    labels, all_seq, nrow = [], True, 0
-    for t in tabs:
-        if t.isseq():
-            labels += [str(nrow + i + 1) for i in range(t.n)]
-        else:
-            labels += list(t.rn)
-            all_seq = False
-        nrow += t.n
-    if all_seq:
-        rn, rn_int, auto = [str(i + 1) for i in range(nrow)], True, True
-    else:
-        rn, rn_int, auto = _make_unique(labels, sep=""), False, False
+    rn, auto = _rbind_labels([(t.rn, t.isseq()) for t in tabs])
+    rn_int = auto
     attrs = _copy.deepcopy(first.attrs)
     cattrs = [_copy.deepcopy(first.cattrs[k]) for k in range(len(first.names))]
     names = list(first.names)

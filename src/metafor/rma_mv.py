@@ -51,6 +51,7 @@ from .rma_uni import (FitStats, NotImplementedInPort, _chkpd, _expand1, _getsubs
                       _col, _lm_coef_na, _make_unique, _model_matrix, _set_btt, _to_matrix)
 
 from .rma_util import slab_has_na
+from .formula_utils import factor_info
 
 _EPS = np.finfo(float).eps
 _KNHA_MV_WARN = True
@@ -180,10 +181,11 @@ def _var_levels(token, data):
         return [".".join(reversed(c)) for c in itertools.product(*[[_lab(x) for x in lv_a] for lv_a in reversed(per)])]
     m = re.fullmatch(r"factor\(([A-Za-z_.][A-Za-z0-9_.]*)\)", token.strip())
     try:
-        lv = getattr(_getdata(m.group(1) if m else token.strip(), data), "levels", None)
+        name = m.group(1) if m else token.strip()
+        lv = factor_info(data, name, _getdata(name, data))[0]
     except ValueError:
         return None
-    return list(lv) if isinstance(lv, (list, tuple, np.ndarray)) else None
+    return lv
 
 
 def _parse_random(random, data, k, structs):

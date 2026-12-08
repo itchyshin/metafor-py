@@ -314,13 +314,23 @@ def summary(object, *args, **kw):
     raise TypeError("no applicable method for 'summary' applied to an object of class \"%s\"" % type(object).__name__)
 
 
+def _pandas_column(s):
+    """A pandas column as the port holds it: a categorical becomes a Factor, anything else a numpy array."""
+    if getattr(s.dtype, "categories", None) is None:
+        return s.to_numpy()
+    from .formula_utils import categorical_column
+    from .reshape import Factor
+    values, levels = categorical_column(s)
+    return Factor(values, levels, s.dtype.ordered)
+
+
 def _base_columns(x):
     """The columns of a plain data frame (RFrame, pandas DataFrame) or R list (dict, RList), else None."""
     from .reshape import RFrame, RList
     if isinstance(x, RFrame):
         return list(x.names), list(x._cols)
     if hasattr(x, "iloc") and hasattr(x, "columns"):
-        return [str(c) for c in x.columns], [x.iloc[:, j].to_numpy() for j in range(x.shape[1])]
+        return [str(c) for c in x.columns], [_pandas_column(x.iloc[:, j]) for j in range(x.shape[1])]
     if type(x) is dict:
         return list(x), list(x.values())
     if type(x) is RList:
@@ -427,25 +437,11 @@ def cbind(*args, **kw):
 
 
 def _rbind_row_names(frames):
-    """R: rbind.data.frame(): as long as every argument has the row names 1..n the result is numbered 1..N; after any
-    other row names, each argument keeps its own, with repeats made unique (a, b, 1, a1, b1, 11)."""
-    from ._rhelp import is_default_index
-    from .escalc_methods import _make_unique
-    labels, auto = [], True
-    for x in frames:
-        if not hasattr(x, "iloc"):
-            own = [str(r) for r in x.row_names]
-        elif is_default_index(x.index):
-            own = [str(i + 1) for i in range(len(x.index))]
-        else:
-            own = [str(r) for r in x.index]
-        seq = own == [str(i + 1) for i in range(len(own))]
-        if auto and labels and seq:
-            own = [str(len(labels) + i + 1) for i in range(len(own))]
-        elif auto and (labels or not seq):
-            auto = False
-        labels += own
-    return labels if auto else _make_unique(labels, sep="")
+    """The row names rbind() gives plain data frames (RFrame, pandas DataFrame)."""
+    from ._rhelp import pandas_row_names
+    from .escalc_methods import _rbind_labels
+    names = [pandas_row_names(x) if hasattr(x, "iloc") else [str(r) for r in x.row_names] for x in frames]
+    return _rbind_labels([(n, n == [str(i + 1) for i in range(len(n))]) for n in names])[0]
 
 
 def rbind(*args, **kw):
