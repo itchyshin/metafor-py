@@ -91,7 +91,7 @@ print_matreg(x, digits=None, signif_stars=True, signif_legend=None, file=None)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.summary_matreg(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.matreg.html"><code>print.matreg</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.matreg.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.summary_matreg(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.matreg.html"><code>print.matreg</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.matreg.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/matreg_summary.html"><code>matreg_summary</code></a></li></ul></div>
 ```
 
 ```{raw} html

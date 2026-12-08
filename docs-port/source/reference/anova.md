@@ -446,7 +446,7 @@ Reduced  2 528.5630 533.7532 528.6880 -262.2815 379.0295 &lt;.0001 745.4385 </pr
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.anova(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/anova.rma.html"><code>anova.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/anova.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.anova(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/anova.rma.html"><code>anova.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/anova.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/anova.html"><code>anova</code></a></li></ul></div>
 ```
 
 ```{raw} html

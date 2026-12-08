@@ -5,7 +5,7 @@
 # `Escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Result of escalc(): an ordered set of named numpy columns including the &#x27;yi&#x27; and &#x27;vi&#x27; columns.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.Escalc(</span><span class="sig-l">    columns, measure=None, ni=None, yi_name=&#x27;yi&#x27;, vi_name=&#x27;vi&#x27;, row_names=None,</span><span class="sig-l">    attrs=None, col_attrs=None, slab=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc.py#L492-L637">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Result of escalc(): an ordered set of named numpy columns including the &#x27;yi&#x27; and &#x27;vi&#x27; columns.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.Escalc(</span><span class="sig-l">    columns, measure=None, ni=None, yi_name=&#x27;yi&#x27;, vi_name=&#x27;vi&#x27;, row_names=None,</span><span class="sig-l">    attrs=None, col_attrs=None, slab=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc.py#L492-L643">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

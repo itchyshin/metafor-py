@@ -283,7 +283,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.permutest_ls(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/permutest.html"><code>permutest</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/permutest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> permutest.rma.ls(): refits that fail are dropped without a message, so an &quot;exact&quot; p-value depends on the platform</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.permutest_ls(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/permutest.html"><code>permutest</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/permutest.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/permutest_ls.html"><code>permutest_ls</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> permutest.rma.ls(): refits that fail are dropped without a message, so an &quot;exact&quot; p-value depends on the platform</p></div>
 ```
 
 ```{raw} html

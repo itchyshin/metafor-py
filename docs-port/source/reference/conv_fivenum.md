@@ -393,7 +393,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_fivenum(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html"><code>conv.fivenum</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.fivenum.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> stepcon LRT refit decided by rounding; conv.fivenum qe carry-over</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_fivenum(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html"><code>conv.fivenum</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.fivenum.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/conv_fivenum.html"><code>conv_fivenum</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> stepcon LRT refit decided by rounding; conv.fivenum qe carry-over</p></div>
 ```
 
 ```{raw} html

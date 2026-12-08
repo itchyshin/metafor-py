@@ -5,7 +5,7 @@
 # `print_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.print_escalc(x, digits=None, file=None, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1639-L1677">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Print and Summary Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.print_escalc(x, digits=None, file=None, **kwargs)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1666-L1704">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -242,7 +242,7 @@ print(summary_escalc(dat, transf=np.exp))
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.print_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html"><code>print.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.print_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html"><code>print.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/print_escalc.html"><code>print_escalc</code></a></li></ul></div>
 ```
 
 ```{raw} html

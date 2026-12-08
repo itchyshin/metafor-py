@@ -320,7 +320,7 @@ Fail-safe N: 138</pre></details>
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.fsn(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/fsn.html"><code>fsn</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/fsn.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> fsn(type=&quot;General&quot;) draws random numbers, so it moves the random stream and its result changes in the last digits from call to call</p><p class="note-on-r"><strong>Note on R:</strong> fsn() on rma.mh and rma.peto fits stops in `&amp;&amp;`</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.fsn(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/fsn.html"><code>fsn</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/fsn.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/fsn.html"><code>fsn</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> fsn(type=&quot;General&quot;) draws random numbers, so it moves the random stream and its result changes in the last digits from call to call</p><p class="note-on-r"><strong>Note on R:</strong> fsn() on rma.mh and rma.peto fits stops in `&amp;&amp;`</p></div>
 ```
 
 ```{raw} html

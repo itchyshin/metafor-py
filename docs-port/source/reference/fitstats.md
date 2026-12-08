@@ -178,7 +178,7 @@ AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code clas
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.fitstats(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/fitstats.html"><code>fitstats</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/fitstats.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.fitstats(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/fitstats.html"><code>fitstats</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/fitstats.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/fitstats.html"><code>fitstats</code></a></li></ul></div>
 ```
 
 ```{raw} html

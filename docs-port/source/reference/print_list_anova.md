@@ -95,7 +95,7 @@ print_list_anova(x, digits=None, file=None)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.print_list_anova(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.anova.rma.html"><code>print.anova.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.anova.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.print_list_anova(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.anova.rma.html"><code>print.anova.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.anova.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/ListAnovaRma-class.html"><code>ListAnovaRma-class</code></a></li></ul></div>
 ```
 
 ```{raw} html

@@ -5,7 +5,7 @@
 # `aggregate_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1772-L2138">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1799-L2165">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -329,7 +329,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.aggregate_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html"><code>aggregate.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/aggregate.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul><p class="note-on-r"><strong>Note on R:</strong> aggregate.escalc(na.rm=FALSE) stops with &quot;Cannot take inverse of &#x27;V&#x27;&quot; when a sampling variance is missing, but only with weighted=TRUE</p></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.aggregate_escalc(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html"><code>aggregate.escalc</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/aggregate.escalc.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/aggregate.html"><code>aggregate</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> aggregate.escalc(na.rm=FALSE) stops with &quot;Cannot take inverse of &#x27;V&#x27;&quot; when a sampling variance is missing, but only with weighted=TRUE</p></div>
 ```
 
 ```{raw} html

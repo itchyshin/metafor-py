@@ -181,7 +181,7 @@ rho   0.6088 -0.5996 1.0000 </pre><p class="small ex-call">Printed by <code clas
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.as_data_frame_confint(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html"><code>methods.confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.as_data_frame_confint(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html"><code>methods.confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li></ul></div>
 ```
 
 ```{raw} html

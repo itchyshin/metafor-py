@@ -95,7 +95,7 @@ subset_vcovmat(x, i=None, j=None, drop=True)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.format_vcovmat(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html"><code>methods.vcovmat</code></a> (<a href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.format_vcovmat(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html"><code>methods.vcovmat</code></a> (<a href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/format_vcovmat.html"><code>format_vcovmat</code></a></li></ul></div>
 ```
 
 ```{raw} html

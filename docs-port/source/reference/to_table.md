@@ -249,7 +249,7 @@ print(dat)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.to_table(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/to.table.html"><code>to.table</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/to.table.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.to_table(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/to.table.html"><code>to.table</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/to.table.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/to_table.html"><code>to_table</code></a></li></ul></div>
 ```
 
 ```{raw} html

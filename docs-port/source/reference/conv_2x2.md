@@ -377,7 +377,7 @@ print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_2x2(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.2x2.html"><code>conv.2x2</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.2x2.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.conv_2x2(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.2x2.html"><code>conv.2x2</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.2x2.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/conv_2x2.html"><code>conv_2x2</code></a></li></ul></div>
 ```
 
 ```{raw} html

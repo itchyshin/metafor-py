@@ -93,7 +93,7 @@ render_fsn(x, digits=None)
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.render_fsn(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.fsn.html"><code>print.fsn</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.fsn.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.render_fsn(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.fsn.html"><code>print.fsn</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.fsn.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/rtext_fsn.html"><code>rtext_fsn</code></a></li></ul></div>
 ```
 
 ```{raw} html

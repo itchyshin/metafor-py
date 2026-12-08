@@ -183,7 +183,7 @@ Reduced 0.28002817 89.49674</pre></details>
 ## Same function elsewhere
 
 ```{raw} html
-<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.as_data_frame_anova(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html"><code>methods.anova.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.anova.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li></ul></div>
+<p class="small">On this site: <code>import metafor</code>, then call <code>metafor.as_data_frame_anova(...)</code>.</p><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html"><code>methods.anova.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.anova.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Julia: <a href="http://127.0.0.1:8766/reference/as_data_frame_anova.html"><code>as_data_frame_anova</code></a></li></ul></div>
 ```
 
 ```{raw} html
