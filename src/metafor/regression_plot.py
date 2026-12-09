@@ -214,7 +214,7 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
     if psize is not None:
         if isinstance(psize, str):
             if psize not in ("seinv", "vinv"):
-                raise ValueError("'arg' should be one of 'seinv', 'vinv'")
+                raise ValueError("'arg' should be one of “seinv”, “vinv”")
             psize = 1 / np.sqrt(vi) if psize == "seinv" else 1 / vi
             psize_char = True
         else:
@@ -225,7 +225,7 @@ def regplot(x, mod=None, pred=True, ci=True, pi=False, shade=True, xlim=None, yl
     if label is not None:
         if isinstance(label, str):
             if label not in ("all", "ciout", "piout"):
-                raise ValueError("'arg' should be one of 'all', 'ciout', 'piout'")
+                raise ValueError("'arg' should be one of “all”, “ciout”, “piout”")
             if label == "all":
                 label = _getsub(np.ones(k_all, bool), x.subset)
         elif isinstance(label, (bool, np.bool_)) or (np.ndim(label) > 0 and np.asarray(label).dtype == bool):

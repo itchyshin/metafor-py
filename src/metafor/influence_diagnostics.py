@@ -750,7 +750,7 @@ def hatvalues(x, type="diagonal", na_action=None):
     """
     na = _na(na_action, x)
     if type not in ("diagonal", "matrix"):
-        raise ValueError("'arg' should be one of 'diagonal', 'matrix'")
+        raise ValueError("'arg' should be one of “diagonal”, “matrix”")
     H = _hat_mv(x) if isinstance(x, RmaMv) else _hat_uni(x)
     nn = np.asarray(x.not_na)
     if type == "diagonal":
@@ -812,7 +812,7 @@ def weights(x, type="diagonal", na_action=None):
     """
     na = _na(na_action, x)
     if type not in ("diagonal", "matrix"):
-        raise ValueError("'arg' should be one of 'diagonal', 'matrix'")
+        raise ValueError("'arg' should be one of “diagonal”, “matrix”")
     if x.weighted:
         W = np.diag(1 / (x.vi + x.tau2)) if x.weights is None else np.diag(x.weights)
     else:
@@ -909,7 +909,7 @@ def rstandard(x, type="marginal", cluster=None, digits=None, na_action=None):
         out["digits"] = dig
         return ListRma(**out)
     if type not in ("marginal", "conditional"):
-        raise ValueError("'arg' should be one of 'marginal', 'conditional'")
+        raise ValueError("'arg' should be one of “marginal”, “conditional”")
     if type == "conditional" and (x.weights is not None or not x.weighted):
         raise ValueError("Extraction of conditional residuals not available for models with non-standard weights.")
     H = _hat_uni(x)

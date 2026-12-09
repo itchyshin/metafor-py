@@ -358,7 +358,7 @@ def _het(yi, vi, beta, k_yi):
         if k_yi > 1:
             QE = _rmax0(_rsum(wi * (yi - beta) ** 2))
             QEp = stats.chi2.sf(QE, k_yi - 1)
-            I2 = _rmax0(100 * (QE - (k_yi - 1)) / QE)
+            I2 = _rmax0(100 * (QE - (k_yi - 1)) / np.float64(QE))   # np.float64: QE = 0 gives -Inf (R: pmax(0, -Inf) = 0), not ZeroDivisionError
             H2 = QE / (k_yi - 1)
         else:
             QE, QEp, I2, H2 = 0.0, 1.0, 0.0, 1.0
@@ -542,7 +542,7 @@ def rma_peto(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, data=None, 
         QE = _rmax0(_rsum_na((ai - Ei) ** 2 / Vi) - _rsum(ai - Ei) ** 2 / _rsum_na(Vi))
         if k_pos > 1:
             QEp = stats.chi2.sf(QE, k_yi - 1)
-            I2 = _rmax0(100 * (QE - (k_yi - 1)) / QE)
+            I2 = _rmax0(100 * (QE - (k_yi - 1)) / np.float64(QE))   # np.float64: QE = 0 gives -Inf (R: pmax(0, -Inf) = 0), not ZeroDivisionError
             H2 = QE / (k_yi - 1)
         else:
             QEp, I2, H2 = 1.0, 0.0, 1.0

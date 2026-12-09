@@ -183,7 +183,19 @@ def llplot(measure=None, yi=None, vi=None, sei=None, ai=None, bi=None, ci=None, 
     zc = float(stats.norm.isf(level / 2))
     ci_lb = yi - zc * np.sqrt(vi)
     ci_ub = yi + zc * np.sqrt(vi)
-    xlim = [ci_lb.min(), ci_ub.max()] if xlim is None else sorted(float(v) for v in xlim)
+    if xlim is None:
+        xlim = [ci_lb.min(), ci_ub.max()]
+    else:
+        xl = [float(v) for v in np.atleast_1d(np.asarray(xlim, dtype=float)).ravel()] if len(np.atleast_1d(xlim)) else []
+        if not xl:
+            raise ValueError("'from' must be of length 1")    # R: sort(NULL)[1] is NULL
+        xlim = sorted(v for v in xl if not math.isnan(v))     # R: sort() drops NA
+        if not xlim:
+            raise ValueError("'from' must be a finite number")
+    if len(xlim) == 1:
+        raise ValueError("'to' must be a finite number")     # R: seq(xlim[1], xlim[2], length.out = xvals) with xlim[2] = NA
+    if len(xlim) != 2:
+        raise ValueError("invalid 'xlim' value")             # R: plot.window() accepts a length-2 xlim only
     xs = rseq(xlim[0], xlim[1], xvals)
 
     out = np.ones((k, int(xvals)), bool)

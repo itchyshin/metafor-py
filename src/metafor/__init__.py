@@ -165,12 +165,16 @@ from .tr_other_rma_mv_extractor_diagnostic_methods import chk_par_mv as _chk_par
 from .uni_methods import sigma
 
 
+from .bias_tests import _nomethod_vec
+
+
 def _guard(fn, rname, notav=(), nomethod=()):
     """Wrap ``fn`` with R's class checks: classes in ``notav`` get "Method not available ...", classes in
     ``nomethod`` get "no applicable method ..." (tags as in uni_methods._klass, plus 'robust', 'mhpeto' for
     rma.mh / rma.peto fits and 'ls' for rma.ls fits)."""
     @_functools.wraps(fn)
     def g(x, *a, **kw):
+        _nomethod_vec(x, rname)    # R: a plain numeric vector has no method of any of these generics
         tag = _uni_methods_mod._klass(x)
         tags = {tag, "robust" if _uni_methods_mod._is_robust(x) else None,
                 "mhpeto" if isinstance(x, (RmaMh, RmaPeto)) else None, "ls" if isinstance(x, RmaLs) else None}
@@ -236,7 +240,7 @@ dfbetas = _guard(_progpar(dfbetas, mv=True), "dfbetas", notav=("robust", "sel", 
 influence = _guard(influence, "influence", notav=("robust", "sel", "ls"), nomethod=("glmm", "mv", "mhpeto"))
 leave1out = _guard(_r_formals("x cluster digits transf targs progbar")(_progpar(leave1out)), "leave1out",
                    notav=("robust", "sel"), nomethod=("glmm", "mv"))
-cumul = _r_formals("x order digits transf targs collapse progbar")(_progpar(cumul))
+cumul = _guard(_r_formals("x order digits transf targs collapse progbar")(_progpar(cumul)), "cumul", nomethod=("mv",))   # glmm: refused inside cumul()
 
 _profile_uni_mv = profile
 
@@ -261,8 +265,9 @@ _permutest_uni = permutest
 def permutest(x, *args, **kw):
     """R: permutest() for rma.uni and rma.ls (permutest_ls) fits; R refuses it for robust and selection-model fits
     and has no method for rma.mv or rma.glmm."""
+    _nomethod_vec(x, "permutest")
     tag = _uni_methods_mod._klass(x)
-    if tag in ("mv", "glmm"):
+    if tag in ("mv", "glmm") or isinstance(x, (RmaMh, RmaPeto)):   # R: permutest() has methods for rma.uni only
         _uni_methods_mod._no_method("permutest", x)
     if tag == "sel" or _uni_methods_mod._is_robust(x):
         _uni_methods_mod._not_avail(x)

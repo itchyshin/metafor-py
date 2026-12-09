@@ -29,17 +29,32 @@ _NAMED = {"black": (0, 0, 0), "white": (255, 255, 255), "red": (255, 0, 0), "gre
           "darkblue": (0, 0, 139), "darkred": (139, 0, 0), "steelblue": (70, 130, 180)}
 
 
+_PALETTE = [(0, 0, 0), (223, 83, 107), (97, 208, 79), (34, 151, 230), (40, 226, 229), (205, 11, 188), (245, 199, 16), (158, 158, 158)]
+
+
 def col2rgb(c):
     """R: col2rgb(c) for one colour (name, '#RRGGBB' or '#RRGGBBAA'): integer triple 0..255."""
+    if isinstance(c, (int, float, np.integer, np.floating)) or (isinstance(c, str) and re.fullmatch(r"\s*\d+(\.\d*)?\s*", c)):
+        n = int(float(c))        # R: a number indexes palette() (R >= 4.0 default), recycled; 0 is an error
+        if n < 0 or float(c) < 0:
+            raise ValueError("numerical color values must be positive")
+        if n == 0:
+            raise ValueError("numerical color values must be positive")
+        return _PALETTE[(n - 1) % 8]
     c = str(c)
     if c.startswith("#"):
         return (int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16))
+    if not c.startswith("#"):
+        c = c.replace(" ", "").lower()       # R: colour names are case- and space-insensitive
     m = re.fullmatch(r"gr[ae]y(\d+)", c)
     if m:
         g = int(int(m.group(1)) * 2.55 + 0.5)     # R's colour table: gray50 is 127 and gray90 is 229
         return (g, g, g)
     if c in _NAMED:
         return _NAMED[c]
+    from ._rcolors import R_COLORS   # every name of R's colors()
+    if c in R_COLORS:
+        return R_COLORS[c]
     raise ValueError("unsupported colour %r" % c)
 
 
@@ -173,7 +188,7 @@ def r_hist(x, breaks="Sturges", right=True, include_lowest=True, fuzz=1e-7):
             key = breaks.lower()   # R: match.arg(tolower(breaks), c("sturges", "fd", "freedman-diaconis", "scott"))
             hit = [c for c in _HIST_BREAKS if c == key] or [c for c in _HIST_BREAKS if c.startswith(key)]
             if len(hit) != 1 or not key:
-                raise ValueError("'arg' should be one of %s" % ", ".join("'%s'" % c for c in _HIST_BREAKS))
+                raise ValueError("'arg' should be one of %s" % ", ".join("“%s”" % c for c in _HIST_BREAKS))
             breaks = {"sturges": nclass_sturges, "fd": nclass_fd, "freedman-diaconis": nclass_fd,
                       "scott": nclass_scott}[hit[0]](x)
         elif callable(breaks):

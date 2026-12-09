@@ -220,7 +220,7 @@ def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=Non
         yaxis = "tau2" if has_tau2 else "I2"
     else:
         if yaxis not in ("tau2", "tau", "I2", "H2"):
-            raise ValueError("'arg' should be one of 'tau2', 'tau', 'I2', 'H2'")
+            raise ValueError("'arg' should be one of “tau2”, “tau”, “I2”, “H2”")
         if not has_tau2:
             raise ValueError("Cannot use yaxis=\"%s\" for equal/fixed-effects models." % yaxis)
     transf_char, atransf_char = _fname(transf), _fname(atransf)

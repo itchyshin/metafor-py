@@ -163,7 +163,7 @@ def _breaks_value(x, breaks):
         choices = ("sturges", "fd", "freedman-diaconis", "scott")
         hits = [c for c in choices if c == key] or [c for c in choices if key != "" and c.startswith(key)]
         if len(hits) != 1:
-            raise ValueError("'arg' should be one of 'sturges', 'fd', 'freedman-diaconis', 'scott'")
+            raise ValueError("'arg' should be one of “sturges”, “fd”, “freedman-diaconis”, “scott”")
         key = hits[0]
         xf = x[np.isfinite(x)]
         if key == "scott":

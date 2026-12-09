@@ -632,7 +632,7 @@ def rstandard(x, type="marginal"):
     """R: rstandard.rma.uni(); returns dict-like with resid, se, z, slab."""
     _need_uni(x, notav=())
     if type not in ("marginal", "conditional"):
-        raise ValueError("'arg' should be one of 'marginal', 'conditional'")
+        raise ValueError("'arg' should be one of “marginal”, “conditional”")
     if type == "conditional" and (x.weights is not None or not x.weighted):
         raise ValueError("Extraction of conditional residuals not available for models with non-standard weights.")
     H = hatvalues(x, type="matrix")
@@ -2429,7 +2429,7 @@ def _digits_of(x, digits):
 
 def _rstandard_uni(x, type, digits):
     if type not in ("marginal", "conditional"):
-        raise ValueError("'arg' should be one of \"marginal\", \"conditional\"")
+        raise ValueError("'arg' should be one of “marginal”, “conditional”")
     if type == "conditional" and (x.weights is not None or not x.weighted):
         raise ValueError("Extraction of conditional residuals not available for models with non-standard weights.")
     H = hatvalues(x, type="matrix")

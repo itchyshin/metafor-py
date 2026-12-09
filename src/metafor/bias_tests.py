@@ -1405,6 +1405,8 @@ def _binom_test(x, n, p, alternative="two.sided"):
     """
     if float(x) != int(x) or x < 0:
         raise ValueError("'x' must be nonnegative and integer")
+    if not (isinstance(p, (int, float, np.floating)) and 0 <= p <= 1):   # R: binom.test(): p = NaN (vi = 0) is not in [0, 1]
+        raise ValueError("'p' must be a single number between 0 and 1")
     return float(_sp_stats.binomtest(int(x), int(n), p, alternative=alternative.replace(".", "-")).pvalue)
 
 

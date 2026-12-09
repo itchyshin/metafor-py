@@ -30,6 +30,8 @@ def robust(x, cluster=None, adjust=True, clubSandwich=False, digits=None, **kw):
     from .robust_methods import robust_rma
     from .rma_mh_peto import RmaMh
     from .uni_methods import _klass, _no_method
+    from .bias_tests import _nomethod_vec
+    _nomethod_vec(x, "robust")
     if isinstance(x, RmaMh) or _klass(x) == "glmm":   # R: robust() has methods for rma.uni and rma.mv only
         _no_method("robust", x)
     return robust_rma(x, cluster, adjust=adjust, clubSandwich=clubSandwich, digits=digits, **kw)

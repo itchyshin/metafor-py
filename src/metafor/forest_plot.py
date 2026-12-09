@@ -157,7 +157,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
         raise ValueError("Use either 'transf' or 'atransf' to specify a transformation (not both).")
     transf_char, atransf_char = _fname(transf), _fname(atransf)
     if predstyle not in ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"):
-        raise ValueError("'arg' should be one of 'line', 'line2', 'polygon', 'diamond', 'bar', 'shade', 'dist'")
+        raise ValueError("'arg' should be one of “line”, “line2”, “polygon”, “diamond”, “bar”, “shade”, “dist”")
     if predstyle != "line" and addpred is False:
         addpred = True
     ddd = dict(ddd)
@@ -299,7 +299,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     if isinstance(showweights, str):
         cand = [w for w in ("diagonal", "rowsum") if showweights and w.startswith(showweights)]
         if len(cand) != 1:
-            raise ValueError("'arg' should be one of 'diagonal', 'rowsum'")
+            raise ValueError("'arg' should be one of “diagonal”, “rowsum”")
         weighttype = cand[0]
         if weighttype == "rowsum" and not is_mv:
             weighttype = "diagonal"
@@ -398,8 +398,8 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
         if isinstance(order, str):
             if order not in ("rev", "est", "obs", "yi", "fit", "prec", "vi", "resid", "rstandard", "abs.resid",
                              "abs.rstandard"):
-                raise ValueError("'arg' should be one of 'rev', 'est', 'obs', 'yi', 'fit', 'prec', 'vi', 'resid', "
-                                 "'rstandard', 'abs.resid', 'abs.rstandard'")
+                raise ValueError("'arg' should be one of “rev”, “est”, “obs”, “yi”, “fit”, “prec”, “vi”, “resid”, "
+                                 "“rstandard”, “abs.resid”, “abs.rstandard”")
             if order == "rev":
                 sv = np.arange(k - 1, -1, -1)
             elif order in ("est", "obs", "yi"):
@@ -1072,7 +1072,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     if order is not None:
         if isinstance(order, str):
             if order not in ("rev", "est", "obs", "yi", "prec", "vi"):
-                raise ValueError("'arg' should be one of 'rev', 'est', 'obs', 'yi', 'prec', 'vi'")
+                raise ValueError("'arg' should be one of “rev”, “est”, “obs”, “yi”, “prec”, “vi”")
             if order == "rev":
                 sv = np.arange(k - 1, -1, -1)
             elif order in ("est", "obs", "yi"):

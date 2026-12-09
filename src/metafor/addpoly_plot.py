@@ -116,7 +116,7 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
     if targs is None:
         targs = getfromenv("targs")
     if predstyle not in ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"):
-        raise ValueError("'arg' should be one of 'line', 'line2', 'polygon', 'diamond', 'bar', 'shade', 'dist'")
+        raise ValueError("'arg' should be one of “line”, “line2”, “polygon”, “diamond”, “bar”, “shade”, “dist”")
     yi = np.atleast_1d(np.asarray(x, float)).copy()
     k = len(yi)
     pdo = None
@@ -443,7 +443,11 @@ def addpoly_rma(x, row=-2, level=None, annotate=None, addpred=False, predstyle=N
     pr = predict_any(x, lvl, "default" if ptype is None else ptype)
     ci_lb, ci_ub = np.ravel(pr["ci_lb"]), np.ravel(pr["ci_ub"])
     extra = {}
-    if addpred:
+    if addpred and (_g(pr, "pi_lb") is None or _g(pr, "pi_ub") is None):
+        # R: rma.mh / rma.peto have no prediction interval; warning("Could not extract prediction interval bounds.") and no PI drawn
+        warnings.warn("Could not extract prediction interval bounds.", MetaforWarning)
+        pi_lb = pi_ub = None      # R: NULL, so addpoly.default() stops for predstyle 'shade' / 'dist' and draws no PI for 'line'
+    elif addpred:
         pi_lb, pi_ub = np.ravel(pr["pi_lb"]), np.ravel(pr["pi_ub"])
         extra = dict(pi_se=_g(pr, "pi_se"), pi_dist=_g(pr, "pi_dist", "norm"),
                      pi_ddf=_g(pr, "pi_ddf", np.inf), pi_level=lvl)
@@ -471,7 +475,10 @@ def addpoly_predict_rma(x, rows=-2, annotate=None, addpred=False, predstyle=None
     else:
         addpred = True
     extra = {}
-    if addpred:
+    if addpred and (_g(x, "pi_lb") is None or _g(x, "pi_ub") is None):
+        warnings.warn("Could not extract prediction interval bounds.", MetaforWarning)   # R: no pi.lb / pi.ub (rma.mh, rma.peto, FE): NULL
+        pi_lb = pi_ub = None
+    elif addpred:
         pi_lb, pi_ub = np.ravel(x["pi_lb"]), np.ravel(x["pi_ub"])
         extra = dict(pi_se=_g(x, "pi_se"), pi_dist=_g(x, "pi_dist", "norm"), pi_ddf=_g(x, "pi_ddf", np.inf))
         if _g(x, "level") is not None:

@@ -197,7 +197,7 @@ def gosh(x, subsets=None, progbar=True, parallel="no", ncpus=1, cl=None, seed=No
     t_start = _time.perf_counter()
     warn_extra_args({k: v for k, v in ddd.items() if k not in ("time", "LB", "code1", "code2")})
     if parallel not in ("no", "snow", "multicore"):
-        raise ValueError("'arg' should be one of 'no', 'snow', 'multicore'")
+        raise ValueError("'arg' should be one of “no”, “snow”, “multicore”")
     ncpus = int(ncpus)
     if parallel == "no" and ncpus > 1:
         parallel = "snow"
@@ -402,7 +402,7 @@ def plot_gosh(x, het="I2", pch=16, cex=None, out=None, col=None, alpha=None, bor
         by one ``pairs`` record (the plotted matrix, symbols, colors and labels).
     """
     if het not in ("QE", "I2", "I^2", "H2", "H^2", "tau2", "tau^2", "tau"):
-        raise ValueError("'arg' should be one of 'QE', 'I2', 'I^2', 'H2', 'H^2', 'tau2', 'tau^2', 'tau'")
+        raise ValueError("'arg' should be one of “QE”, “I2”, “I^2”, “H2”, “H^2”, “tau2”, “tau^2”, “tau”")
     het = het.replace("^", "")
     if het in ("tau2", "tau") and x["method"] in ("FE", "EE", "CE"):
         raise ValueError("Cannot plot 'tau2' for equal/fixed-effects models.")

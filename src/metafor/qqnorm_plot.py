@@ -69,7 +69,7 @@ def qqnorm(y, type="rstandard", pch=21, col=None, bg=None, grid=False, envelope=
     chkclass(y, must="rma", notav=("rma.mv", "rma.glmm", "robust.rma", "rma.gen", "rma.uni.selmodel"), argname="y")
     is_uni = cls(y) in ("RmaUni", "RmaLs", "RmaUniTrimfill")
     if type not in ("rstandard", "rstudent"):
-        raise ValueError("'arg' should be one of 'rstandard', 'rstudent'")
+        raise ValueError("'arg' should be one of “rstandard”, “rstudent”")
     if y.k == 1:
         raise ValueError("Stopped because k = 1.")
     if np.ndim(label) != 0 and len(label) != 1:

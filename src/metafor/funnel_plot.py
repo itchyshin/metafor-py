@@ -27,7 +27,7 @@ _YLAB = {"sei": "Standard Error", "vi": "Variance", "seinv": "Inverse Standard E
          "lni": "Log Sample Size", "wi": "Weight (in %)"}
 _DIGITS = {"ni": (2, 0), "wi": (2, 2)}
 _FUNNEL_CLASSES = ("RmaUni", "RmaUniTrimfill", "RmaUniSelmodel", "RmaMh", "RmaPeto", "RmaMv", "RmaGlmm", "RmaLs")
-_YAXES = "'sei', 'vi', 'seinv', 'vinv', 'ni', 'ninv', 'sqrtni', 'sqrtninv', 'lni', 'wi'"
+_YAXES = "“sei”, “vi”, “seinv”, “vinv”, “ni”, “ninv”, “sqrtni”, “sqrtninv”, “lni”, “wi”"
 
 
 # ---------------------------------------------------------------------------
@@ -253,7 +253,7 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
     if yaxis not in _YLAB:
         raise ValueError("'arg' should be one of " + _YAXES)
     if type not in ("rstandard", "rstudent"):
-        raise ValueError("'arg' should be one of 'rstandard', 'rstudent'")
+        raise ValueError("'arg' should be one of “rstandard”, “rstudent”")
     atransf_char = _fname(atransf)
     lvl_in = x.level if level is None else level
     if lvl_in is None or np.any(np.isnan(np.atleast_1d(lvl_in).astype(float))):
