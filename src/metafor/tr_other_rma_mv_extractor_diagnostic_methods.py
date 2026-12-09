@@ -14,6 +14,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from .rma_mv import RmaMv, rma_mv
@@ -121,7 +122,7 @@ def _gh_term(x, which, ei, W, I, Hmat, crit_z, level):
     vpred = G - (GW @ (I - Hmat) @ G)
     crit = crit_z
     if x.test in _T_TESTS:
-        crit = stats.t.isf(level / 2, _ddf_re(x.dfs, x.k, x.p, mf["outer"]))
+        crit = _qt_exact(level / 2, _ddf_re(x.dfs, x.k, x.p, mf["outer"]), lower_tail=False)
     se = np.sqrt(np.diag(vpred))
     lb, ub = pred - crit * se, pred + crit * se
     inner = _labels(mf["inner"], lev[0])
@@ -190,7 +191,7 @@ def ranef_mv(x, level=None, digits=None, transf=None, targs=None, verbose=False,
             vpred = D - (DZtW @ (I - Hmat) @ Z @ D)
             cj = crit
             if x.test in _T_TESTS:
-                cj = stats.t.isf(level / 2, _ddf_re(x.dfs, x.k, x.p, x.mf_s[j]))
+                cj = _qt_exact(level / 2, _ddf_re(x.dfs, x.k, x.p, x.mf_s[j]), lower_tail=False)
             se = np.sqrt(np.diag(vpred))
             fr = _re_frame(pred, se, pred - cj * se, pred + cj * se, x.s_levels[j])
             name = x.s_names[j]

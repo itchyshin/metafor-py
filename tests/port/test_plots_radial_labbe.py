@@ -194,3 +194,19 @@ def test_qqnorm_envelope_drawn():
     # the simulated envelope is now ported (compared with R in distribution in test_plots_user_path.py)
     fns = [r["fn"] for r in qqnorm(resD, seed=1, draw=False)["trace"].records]
     assert fns[:6] == ["qqnorm", "qqnorm", "qqnorm", "polygon", "lines", "lines"], fns
+
+
+def test_unknown_dots_reach_every_drawing_call():
+    # R hands '...' to every drawing call of forest() and radial() (radial: all but the polygon); the recorded trace
+    # shows the extra argument on those calls (checked against R in planning/w5/py-w2-plot-data-legacy-r11)
+    import metafor as mf
+    res = rma(yi=[0.1, 0.4, -0.2, 0.3], vi=[0.04, 0.05, 0.03, 0.06], method="DL")
+    for fn, skip in ((mf.forest, ()), (mf.radial, ("polygon",))):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            recs = fn(res, foo="a", draw=False)["trace"].records
+        for r in recs:
+            if r["fn"] in skip:
+                assert "foo" not in r["args"], (fn.__name__, r["fn"])
+            elif r["fn"] in ("plot", "segments", "text", "points", "axis", "abline", "mtext", "lines"):
+                assert r["args"].get("foo") == "a", (fn.__name__, r["fn"])

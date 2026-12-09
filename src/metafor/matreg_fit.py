@@ -91,6 +91,7 @@ def _dimnames_of(R):
 
 def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=False, nearpd=False, level=95, digits=None):
     from .rma_uni import _level
+    from .robust_methods import _qt_newton
     level = _level(level)   # R: .level(level), the first check: tail probability (alpha) of a level in percent
     if R is None:
         raise ValueError("Must specify the 'R' argument.")
@@ -262,7 +263,7 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
         bb = b.ravel()
         tval = bb / se
         pval = 2 * stats.t.sf(np.abs(tval), df)
-        crit = stats.t.isf(level / 2, df)
+        crit = _qt_newton(level / 2, df, True)   # scipy t.isf can be off by ~1e-11 (df = 97, scipy 1.16); R's qt is exact
         ci_lb, ci_ub = bb - crit * se, bb + crit * se
         pe = int(np.sum(~np.isnan(bb)))
         parms = pe + 1

@@ -42,6 +42,7 @@ from ._warn import MetaforWarning
 from ._chksum import Rma
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from . import _glmm, _glmm_lme4
@@ -620,7 +621,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
         QMdf = np.array([m, k - p], dtype=float)
         QMp = float(stats.f.sf(QM, QMdf[0], QMdf[1])) if QMdf[1] > 0 else np.nan
         pval = 2 * stats.t.sf(np.abs(zval), ddf) if ddf > 0 else np.full(p, np.nan)
-        crit = stats.t.isf(level_ / 2, ddf) if ddf > 0 else np.full(p, np.nan)
+        crit = _qt_exact(level_ / 2, ddf, lower_tail=False) if ddf > 0 else np.full(p, np.nan)
     else:
         QMdf = np.array([m, np.nan], dtype=float)
         QMp = float(stats.chi2.sf(QM, m))

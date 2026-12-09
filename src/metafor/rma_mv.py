@@ -36,6 +36,7 @@ from ._warn import MetaforWarning
 from ._chksum import Rma
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from ._rhelp import quantile7 as _q7
 from scipy import linalg as _sla
 from scipy import stats
@@ -1435,7 +1436,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         QMdf = (m, float(np.min(ddf[bi])))
         QMp = float(stats.f.sf(QM, QMdf[0], QMdf[1])) if QMdf[1] > 0 else np.nan
         pval = np.array([2 * stats.t.sf(abs(zval[j]), ddf[j]) if ddf[j] > 0 else np.nan for j in range(p)])
-        crit = np.array([stats.t.isf(lvl / 2, ddf[j]) if ddf[j] > 0 else np.nan for j in range(p)])
+        crit = np.array([_qt_exact(lvl / 2, ddf[j], lower_tail=False) if ddf[j] > 0 else np.nan for j in range(p)])
     else:
         QMdf = (m, np.nan)
         QMp = float(stats.chi2.sf(QM, QMdf[0]))
@@ -1784,7 +1785,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
     vpred = np.einsum("ij,jk,ik->i", X_new, x.vb, X_new)
     div = 2 * k_new if adjust else 2
     if x.test in ("knha", "adhoc", "t"):
-        crit = np.array([stats.t.isf(lvl / div, ddf[j]) if ddf[j] > 0 else np.nan for j in range(k_new)])
+        crit = np.array([_qt_exact(lvl / div, ddf[j], lower_tail=False) if ddf[j] > 0 else np.nan for j in range(k_new)])
         pi_dist = "t"
     else:
         crit = np.full(k_new, stats.norm.isf(lvl / div))
@@ -1807,7 +1808,7 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
         else:
             pi_ddf = np.full(k_new, spec_pi_ddf)
         pi_ddf = np.where(pi_ddf < 1, 1.0, pi_ddf)
-        crit = np.array([stats.t.isf(lvl / div, pi_ddf[j]) if pi_ddf[j] > 0 else np.nan for j in range(k_new)])
+        crit = np.array([_qt_exact(lvl / div, pi_ddf[j], lower_tail=False) if pi_ddf[j] > 0 else np.nan for j in range(k_new)])
         pi_dist = "t"
     newvi_ = np.zeros(k_new) if newvi is None else _expand1(newvi, k_new)
     if len(newvi_) != k_new:

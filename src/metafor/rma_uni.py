@@ -26,6 +26,7 @@ from ._chksum import Rma
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from . import _numderiv as numderiv
@@ -1199,7 +1200,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
         QMdf = (m, ddf)
         QMp = stats.f.sf(QM, QMdf[0], QMdf[1]) if QMdf[1] > 0 else np.nan
         pval = 2 * stats.t.sf(np.abs(zval), ddf) if ddf > 0 else np.full(p, np.nan)
-        crit = stats.t.isf(level / 2, ddf) if ddf > 0 else np.nan
+        crit = _qt_exact(level / 2, ddf, lower_tail=False) if ddf > 0 else np.nan
     else:
         QMdf = (m, ddf)
         QMp = stats.chi2.sf(QM, QMdf[0])
@@ -2243,7 +2244,7 @@ def _fit_ls(yi, vi, X, Z, znames, reml, con, link, test, level, att, ddd, optbet
         QSdf = (m_alpha, ddf_alpha)
         QSp = stats.f.sf(QS, QSdf[0], QSdf[1]) if QSdf[1] > 0 else np.nan
         pval_alpha = 2 * stats.t.sf(np.abs(zval_alpha), ddf_alpha) if ddf_alpha > 0 else np.full(q, np.nan)
-        crit_alpha = stats.t.isf(level / 2, ddf_alpha) if ddf_alpha > 0 else np.nan
+        crit_alpha = _qt_exact(level / 2, ddf_alpha, lower_tail=False) if ddf_alpha > 0 else np.nan
     else:
         QSdf = (m_alpha, ddf_alpha)
         QSp = stats.chi2.sf(QS, QSdf[0])

@@ -22,6 +22,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import special, stats
 
 from ._rtet import rtet as _rtet
@@ -305,7 +306,7 @@ def _convp2t(pval, df):
         return None
     df = np.where(df < 1, NA, df)
     pval = np.where(np.abs(pval) > 1, NA, pval)
-    return _keepna(np.sign(pval) * stats.t.isf(np.abs(pval) / 2, df), pval, df)
+    return _keepna(np.sign(pval) * _qt_exact(np.abs(pval) / 2, df, lower_tail=False), pval, df)
 
 
 def _convp2f(pval, df1, df2):

@@ -10,6 +10,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from ._optim import uniroot
@@ -307,7 +308,7 @@ def confint_rma_mv(object, parm=None, level=None, fixed=False, sigma2=None, tau2
     if fixed:
         if x.test in ("knha", "adhoc", "t"):
             ddf = np.atleast_1d(np.asarray(x.ddf, dtype=float))
-            crit = np.array([stats.t.isf(level / 2, d) if d > 0 else np.nan for d in ddf])
+            crit = np.array([_qt_exact(level / 2, d, lower_tail=False) if d > 0 else np.nan for d in ddf])
         else:
             crit = stats.norm.isf(level / 2)
         beta = np.asarray(x.beta, dtype=float).ravel()

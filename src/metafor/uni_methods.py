@@ -14,6 +14,7 @@ from ._print import r_formals as _r_formals
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from ._optim import uniroot
@@ -500,7 +501,7 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
         res.ci_null, res.lb_sign, res.ub_sign, res.tau2_min = ci_null, lb_sign, ub_sign, con["tau2_min"]
     if fixed:
         if x.test in ("knha", "adhoc", "t"):
-            crit = stats.t.isf(lvl / 2, x.ddf)
+            crit = _qt_exact(lvl / 2, x.ddf, lower_tail=False)
         else:
             crit = stats.norm.isf(lvl / 2)
         beta = x.beta
@@ -545,7 +546,7 @@ def _blup_common(x, kind, level=None, digits=None, transf=None, targs=None, na_a
     from .influence_diagnostics import _na, _digits
     na = _na(na_action, x)
     lvl = _level(x.level if level is None else level)
-    crit = stats.t.isf(lvl / 2, x.ddf) if x.test in ("knha", "adhoc", "t") else stats.norm.isf(lvl / 2)
+    crit = _qt_exact(lvl / 2, x.ddf, lower_tail=False) if x.test in ("knha", "adhoc", "t") else stats.norm.isf(lvl / 2)
     if x.weights is not None or not x.weighted:
         raise ValueError("Extraction of random effects not available for models with non-standard weights.")
     pred = np.full(x.k_f, np.nan)
@@ -894,7 +895,7 @@ def _ci_crit(lvl, adjust, k_new, ddf, t_dist):
     div = 2 * k_new if adjust else 2
     if t_dist:
         ddf = np.atleast_1d(np.asarray(ddf, dtype=float))
-        return np.array([stats.t.isf(lvl / div, d) if d > 0 else np.nan for d in ddf])
+        return np.array([_qt_exact(lvl / div, d, lower_tail=False) if d > 0 else np.nan for d in ddf])
     return stats.norm.isf(lvl / div)
 
 
@@ -1371,7 +1372,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
             if predtype == "tdf":
                 pi_ddf = np.repeat(spec_pi_ddf, k_new)
             pi_ddf = np.maximum(np.atleast_1d(np.asarray(pi_ddf, dtype=float)), 1)
-            crit = stats.t.isf(lvl / (2 * k_new if adjust else 2), pi_ddf)
+            crit = _qt_exact(lvl / (2 * k_new if adjust else 2), pi_ddf, lower_tail=False)
             pi_dist = "t"
         newvi = ddd2.get("newvi")
         if newvi is None:
@@ -1470,7 +1471,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
 def _scalar_crit(lvl, adjust, k_new, ddf, t_dist):
     div = 2 * k_new if adjust else 2
     if t_dist:
-        return stats.t.isf(lvl / div, ddf) if ddf > 0 else np.nan
+        return _qt_exact(lvl / div, ddf, lower_tail=False) if ddf > 0 else np.nan
     return stats.norm.isf(lvl / div)
 
 

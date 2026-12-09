@@ -35,6 +35,7 @@ def radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None
         bg = coladj(-0.35)
 
     tr = Trace() if _trace is None else _trace
+    tr.dots, tr.dots_skip = dict(ddd), ("polygon",)      # R: '...' reaches every drawing call but the polygon
     if bool(x.int_only):
         yi = np.asarray(x.yi, float)
         yi_c = yi
@@ -197,4 +198,5 @@ def radial(x, center=False, xlim=None, zlim=None, xlab=None, zlab=None, atz=None
 
     sel = not_na_yivi_of(x) if getattr(x, "not_na_yivi", None) is not None else not_na_of(x)
     ret = dict(x=xi, y=zi, ids=ids_of(x)[sel], slab=slab_of(x)[sel])
+    tr.dots, tr.dots_skip = None, ()
     return finish(tr, ret, draw, ax)

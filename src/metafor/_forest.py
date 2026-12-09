@@ -14,6 +14,7 @@ returns R's invisible list plus ``trace``.  The last forest plot stays open for 
 """
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 
 
 def _fname(f):
@@ -259,7 +260,7 @@ def draw_pred_distribution(tr, predstyle, rowy, drow, pred0, pse, pdist, pddf, p
             if pdist == "norm":
                 c1, c2 = stats.norm.ppf([q_lo, q_hi], loc=pred0, scale=pse)
             else:
-                c1, c2 = stats.t.ppf([q_lo, q_hi], df=pddf) * pse + pred0
+                c1, c2 = _qt_exact([q_lo, q_hi], pddf) * pse + pred0
             xs = rseq(c1, c2, x_len)
             ys = dens(xs)
         else:

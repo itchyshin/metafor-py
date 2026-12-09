@@ -1353,3 +1353,51 @@ def formatC_f(x, digits=None, width=None, flag="", drop0trailing=False):
 
 def noquote_from(values, names=None, right=False):
     return RStrVec(values, names=names, noquote=True, right=right)
+
+
+def _qt_upper_half(p, d):
+    """Upper-tail t quantile for 0 < p <= 0.5 and finite df > 0: scipy's isf, then Newton steps on the (accurate) sf."""
+    from scipy import stats as _st
+    x = float(_st.t.isf(p, d))
+    if not math.isfinite(x):
+        return x
+    for _ in range(3):
+        dens = float(_st.t.pdf(x, d))
+        if not dens > 0:
+            break
+        x += (float(_st.t.sf(x, d)) - p) / dens
+    return x
+
+
+def _qt_one(p, d, lower_tail):
+    from scipy import stats as _st
+    if math.isnan(p) or math.isnan(d) or d <= 0 or p < 0 or p > 1:
+        return math.nan
+    if math.isinf(d):
+        return float(_st.norm.ppf(p) if lower_tail else _st.norm.isf(p))
+    if p == 0:
+        return -math.inf if lower_tail else math.inf
+    if p == 1:
+        return math.inf if lower_tail else -math.inf
+    if p == 0.5:
+        return 0.0
+    # the upper quantile of the smaller tail, mirrored by symmetry
+    small = p < 0.5
+    q = _qt_upper_half(p if small else 1 - p, d)
+    return (-q if lower_tail else q) if small else (q if lower_tail else -q)
+
+
+def qt_exact(p, df, lower_tail=True):
+    """R: ``qt(p, df, lower.tail = lower_tail)``, equal to R to about 1e-15 relative.
+
+    scipy's ``t.isf``/``t.ppf`` are inexact (scipy 1.16: relative error up to 4.7e-11, worst near df = 100), which moves
+    confidence limits and prediction bounds by more than the comparison tolerance; Newton steps on the accurate
+    distribution function remove the error.  Scalar in, ``float`` out; otherwise broadcast arrays.  NaN for NaN
+    arguments, ``df <= 0`` and ``p`` outside [0, 1]; ``df = inf`` is the normal quantile; p = 0/1 give +-inf."""
+    pa, da = np.broadcast_arrays(np.asarray(p, dtype=float), np.asarray(df, dtype=float))
+    if pa.ndim == 0:
+        return _qt_one(float(pa), float(da), lower_tail)
+    out = np.empty(pa.shape)
+    for i, (pp, dd) in enumerate(zip(pa.ravel(), da.ravel())):
+        out.flat[i] = _qt_one(float(pp), float(dd), lower_tail)
+    return out

@@ -939,20 +939,9 @@ def _progbar_step(i, n, width=50):
 
 
 def _qt_upper_exact(p, df):
-    """Upper-tail t quantile, equal to R's qt(p, df, lower.tail=FALSE) to about 1e-16 relative.
-
-    scipy's quantile is off by 1e-12 to 4e-11 relative for df of 1 to 3 (for example 4.30265272969614 instead of
-    4.30265272974946 for df = 2, p = 0.025), which moves confidence limits that lie near zero by more than 1e-11.
-    Newton steps on the (accurate) t distribution function remove the error."""
-    x = float(stats.t.isf(p, df))
-    if not math.isfinite(x) or df > 50:
-        return x
-    for _ in range(3):
-        d = stats.t.pdf(x, df)
-        if not d > 0:
-            break
-        x += (stats.t.sf(x, df) - p) / d
-    return x
+    """Upper-tail t quantile, equal to R's qt(p, df, lower.tail=FALSE) (scipy's quantile is inexact, see qt_exact)."""
+    from ._rhelp import qt_exact
+    return qt_exact(p, df, lower_tail=False)
 
 
 def _exact_ci(r):

@@ -296,6 +296,9 @@ def _norm_key(k):
     return k.replace("_", ".")
 
 
+_DOTS_FNS = ("plot", "abline", "segments", "polygon", "text", "axis", "mtext", "points", "lines", "rect", "arrows")
+
+
 class Trace:
     """Ordered list of recorded graphics-primitive calls (see the module docstring)."""
 
@@ -305,6 +308,8 @@ class Trace:
         self.xpd = False   # R: par(xpd=TRUE) (draw outside the plot region); marked on the records, not compared
         self.family = ""   # R: par("family") and par("font"); text-like records carry them when not the default
         self.font = 1
+        self.dots = None   # R: the '...' that a function hands to every drawing call (forest, radial); set by the caller
+        self.dots_skip = ()
 
     # list-like access ------------------------------------------------------
     def __len__(self):
@@ -327,6 +332,9 @@ class Trace:
         for i, v in enumerate(pos):
             args[free[i]] = v
         args.update(kw)
+        if self.dots and fn not in self.dots_skip and fn in _DOTS_FNS:
+            for k, v in self.dots.items():
+                args.setdefault(_norm_key(k), v)
         rec = {"fn": fn, "args": args}
         if self.xpd:
             rec["xpd"] = True

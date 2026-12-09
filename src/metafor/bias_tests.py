@@ -20,6 +20,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import integrate as _sp_integrate
 from scipy import special as _sp_special
 from scipy import stats as _sp_stats
@@ -846,7 +847,7 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
     if predictor in ("sei", "vi", "ninv", "sqrtninv") and p == 1 and int_col:
         if model == "lm":
             est = float(fit["coef"][0])
-            q = _sp_stats.t.isf(level / 2, df=ddf)
+            q = _qt_exact(level / 2, ddf, lower_tail=False)
             ci_lb = est - q * float(fit["se"][0])
             ci_ub = est + q * float(fit["se"][0])
         else:

@@ -16,6 +16,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from ._print import _LEGEND, df_lines, fmtp, fmtp1, fmtt, fmtx, fmtx1, get_digits, rformat_num, rnum, symnum, table_text
@@ -186,7 +187,7 @@ def confint_matreg(object, parm=None, level=None, digits=None):
     dg = get_digits(x.get("digits"), digits)
     level = _level(level)
     if x["test"] == "t":
-        crit = stats.t.isf(level / 2, x["df.residual"])
+        crit = _qt_exact(level / 2, x["df.residual"], lower_tail=False)
     else:
         crit = stats.norm.isf(level / 2)
     beta = np.asarray(x["tab"]["beta"], dtype=float)
@@ -336,7 +337,7 @@ def predict_matreg(object, newmods=None, intercept=None, addx=False, level=None,
         vb[:, z] = 0.0
         vpred[i] = xi @ vb @ xi
     tail = level / (2 * k_new if adjust else 2)
-    crit = stats.t.isf(tail, x["df.residual"]) if x["test"] == "t" else stats.norm.isf(tail)
+    crit = _qt_exact(tail, x["df.residual"], lower_tail=False) if x["test"] == "t" else stats.norm.isf(tail)
     vpred[vpred < 0] = np.nan
     se = np.sqrt(vpred)
     ci_lb = pred - crit * se

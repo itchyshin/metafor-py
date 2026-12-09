@@ -21,6 +21,7 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from ._rhelp import quantile7 as _q7
 from scipy import stats
 
@@ -263,7 +264,7 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
     res = {}
     if fixed:
         if x.test in ("knha", "adhoc", "t"):
-            crit = stats.t.isf(level / 2, x.ddf)
+            crit = _qt_exact(level / 2, x.ddf, lower_tail=False)
         else:
             crit = stats.norm.isf(level / 2)
         beta = np.asarray(x.beta, float).ravel()

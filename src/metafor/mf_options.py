@@ -19,6 +19,7 @@ import re
 import shutil
 
 import numpy as np
+from ._rhelp import qt_exact as _qt_exact
 from ._rhelp import quantile7 as _q7
 from .formula_utils import keep_factor as _keep_factor
 from scipy import stats
@@ -452,7 +453,7 @@ class EmmGrid:
         est = L @ b
         se = np.sqrt(np.einsum("ij,jk,ik->i", L, self.V, L))
         dfv = self.df
-        crit = stats.norm.isf((1 - level) / 2) if not np.isfinite(dfv) else stats.t.isf((1 - level) / 2, dfv)
+        crit = stats.norm.isf((1 - level) / 2) if not np.isfinite(dfv) else _qt_exact((1 - level) / 2, dfv, lower_tail=False)
         lo, hi = est - crit * se, est + crit * se
         label = "emmean"
         if type == "response" and self.tran in ("log", "logit"):

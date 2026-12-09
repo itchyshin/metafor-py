@@ -41,6 +41,7 @@ def _store(sav, tr, res, draw, ax):
     """Keep what R keeps for the open forest plot: the settings addpoly() reads (R's .metafor$forest) and, as the
     "current device", the trace and the drawn figure that a later addpoly() call adds to."""
     _METAFOR["forest"] = sav
+    tr.dots = None
     out = finish(tr, res, draw, ax)
     _METAFOR["current"] = out
     return out
@@ -581,6 +582,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
 
     # ---- the drawing (recorded) ----
     tr = Trace() if trace is None else trace
+    tr.dots = dict(ddd)
     fnt = process_fonts(fonts, 3, tr.family)     # R: par(family=names(fonts)[1], font=fonts[1])
     tr.set_font(*fnt[0])
     tr.plot(np.nan, np.nan, xlim=xlim, ylim=ylim, xlab="", ylab="", yaxt="n", xaxt="n", xaxs="i", yaxs="i",
@@ -1241,6 +1243,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
     ylim = [float(v) for v in ylim]
 
     tr = Trace() if trace is None else trace
+    tr.dots = dict(ddd)
     fnt = process_fonts(fonts, 3, tr.family)     # R: par(family=names(fonts)[1], font=fonts[1])
     tr.set_font(*fnt[0])
     tr.plot(np.nan, np.nan, xlim=xlim, ylim=ylim, xlab="", ylab="", yaxt="n", xaxt="n", xaxs="i", yaxs="i",
@@ -1628,6 +1631,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
         ylim = sorted(float(v) for v in ylim)
 
     tr = Trace() if trace is None else trace
+    tr.dots = dict(ddd)
     fnt = process_fonts(fonts, 3, tr.family)     # R: par(family=names(fonts)[1], font=fonts[1])
     tr.set_font(*fnt[0])
     tr.plot(np.nan, np.nan, xlim=xlim, ylim=ylim, xlab="", ylab="", yaxt="n", xaxt="n", xaxs="i", yaxs="i",
