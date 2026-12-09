@@ -1,0 +1,4856 @@
+{
+ "lane": "py-w2-profile-matreg-fivenum-r2 (clean redo of the profile, variance-component confint, matreg and conv.fivenum groups of py-robust-profile and py-escalc: profile for rma.uni / rma.mv / rma.ls / selmodel with printed text and plot.profile.rma data, confint of variance components, matreg with its methods, rcalc, vec2mat, conv.fivenum)",
+ "port": "python",
+ "date": "2026-12-09",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4; estmeansd 1.0.1, metaBLUE 1.0.0), run 2026-12-06 02:24 (241.9 s); jitter run 2026-12-09 07:23 (222 s)",
+ "python": "Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src:addons/estmeansd/src), run 2026-12-09 09:46 (453.1 s)",
+ "port_source_state": "port-source-state.txt (git status -s, mtimes and sha256 of the src files at run time); another team was editing src/ during the run: the comparison is not blind to fixes",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "tolerance_file": "TOLERANCE.md (fixed before the run; byte-identical timestamped copy beside it)",
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80)",
+ "tolerance_kind_rule": "A / B / S / T / N per case, typed in build_spec.py before the first run; T and N cases carry a numeric rule `num` (A or B)",
+ "jitter": "1e-12 added to the first non-NA yi (ri) of each data set, to [1,2] and [2,1] of each matrix given as R, to the first median of each conv.fivenum call, to the first element of each vec2mat vector",
+ "noise_rule": "a failing case is R numerical noise when every failing element moves in R under the jitter by at least the R-port gap (or R's own NA status / text / stop status changes under the jitter)",
+ "skip_rule": "printed-text and plot cases whose underlying R call stops are skipped and not counted",
+ "set_aside_rule": "cases of class R numerical noise stay in the R case count and in the failing ids; they are reported as failed_set_aside_R_noise, never as passed",
+ "total": {
+  "cases": 1238,
+  "passed": 1148,
+  "failed": 90,
+  "skipped": 8,
+  "failed_set_aside_R_noise": 57,
+  "failed_port_bug": 33,
+  "failed_R_fault": 0,
+  "failed_harness_fault": 0,
+  "r_errors": 82,
+  "r_errors_same_text": 82,
+  "kindA": 239,
+  "kindB": 555,
+  "kindS": 313,
+  "kindT": 88,
+  "kindN": 43,
+  "value_cases": 665,
+  "print_cases": 313,
+  "plot_cases": 260
+ },
+ "failure_classes": {
+  "port bug": 33,
+  "R numerical noise": 57
+ },
+ "t_cases_where_R_returned_a_value": [
+  "puni/err/DL",
+  "puni/err/k1-REML",
+  "puni/err/xlim-negative",
+  "cuni/err/parm",
+  "cmh/err/parm",
+  "matreg/err/R-with-NA",
+  "matreg/err/R-with-NA-nearpd",
+  "matreg/err/R-not-PD-3x3",
+  "matreg/err/x-missing",
+  "rcalc/err/not-symmetric",
+  "fivenum/err/n-missing",
+  "fivenum/err/median-missing"
+ ],
+ "set_aside_by_rule_but_value_case_is_a_port_difference": [
+  "pls/hom-scale-x/alpha=1/print",
+  "psel/bcg-negexp/tau2=1/print",
+  "psel/bcg-negexp/tau2=1/plot-default",
+  "psel/bcg-negexp/tau2=1/plot-cline",
+  "psel/bcg-logistic/tau2=1/print",
+  "psel/bcg-logistic/delta=1/print",
+  "psel/tie-halfnorm/delta=1/print",
+  "cls/hom-scale-x/all/print"
+ ],
+ "by_function": {
+  "profile.rma.uni": {
+   "cases": 57,
+   "passed": 57,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 0,
+   "kindB": 45,
+   "kindS": 0,
+   "kindT": 8,
+   "kindN": 4,
+   "value_cases": 57,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0008717907128837951,
+   "matched": 57
+  },
+  "print.profile.rma": {
+   "cases": 136,
+   "passed": 109,
+   "failed": 27,
+   "skipped": 1,
+   "failed_set_aside_R_noise": 23,
+   "failed_port_bug": 4,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 136,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 0,
+   "print_cases": 136,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pmv/SPEXP-dSP/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/phi=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/k2/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/tie/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/flat/sigma2=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pmv/tie/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/nested-kon/sigma2-one-fixed/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-1/alpha=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/kon-scale-yearc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc-ML/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "psel/hom-halfnorm/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 23,
+    "port bug / printed text": 4
+   },
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 109
+  },
+  "plot.profile.rma": {
+   "cases": 260,
+   "passed": 239,
+   "failed": 21,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 13,
+   "failed_port_bug": 8,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 260,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 0,
+   "print_cases": 0,
+   "plot_cases": 260,
+   "failing_ids": [
+    {
+     "id": "puni/bcgREML/sqrt/plot-default",
+     "klass": "port bug",
+     "sub": "plot argument"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-default",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-cline",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 3 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / plot argument": 1,
+    "R numerical noise / numeric gap": 13,
+    "port bug / NA position, numeric gap": 2,
+    "port bug / numeric gap": 5
+   },
+   "max_gapA_ratio_among_passing_B": 4116.366885114555,
+   "matched": 239
+  },
+  "profile.rma.mv": {
+   "cases": 55,
+   "passed": 54,
+   "failed": 1,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 1,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 7,
+   "r_errors_same_text": 7,
+   "kindA": 0,
+   "kindB": 47,
+   "kindS": 0,
+   "kindT": 7,
+   "kindN": 1,
+   "value_cases": 55,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pmv/UN-berkey/tau2=2-steps6",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.01e-07, gap R-port up to 4.19e-07; 0 of 1 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 1
+   },
+   "max_gapA_ratio_among_passing_B": 1046.164360583582,
+   "matched": 54
+  },
+  "profile.rma.ls": {
+   "cases": 21,
+   "passed": 15,
+   "failed": 6,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 5,
+   "failed_port_bug": 1,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 18,
+   "kindS": 0,
+   "kindT": 2,
+   "kindN": 1,
+   "value_cases": 21,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000448, gap R-port up to 0.000248"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000427, gap R-port up to 0.000236"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 5,
+    "port bug / NA position, numeric gap": 1
+   },
+   "max_gapA_ratio_among_passing_B": 2302.9075433240096,
+   "matched": 15
+  },
+  "profile.rma.uni.selmodel": {
+   "cases": 24,
+   "passed": 13,
+   "failed": 11,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 9,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 0,
+   "kindB": 20,
+   "kindS": 0,
+   "kindT": 3,
+   "kindN": 1,
+   "value_cases": 24,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "psel/bcg-beta/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 6.82e-05, gap R-port up to 8.37e-05; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00062, gap R-port up to 0.000267; 4 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.0066, gap R-port up to 0.00231; 10 of 13 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.29e-05, gap R-port up to 5e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00456, gap R-port up to 0.00233; 2 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.48e-05, gap R-port up to 0.000196; 0 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-power/tau2=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00518, gap R-port up to 0.00288"
+    },
+    {
+     "id": "psel/bcg-halfnorm/all-steps4",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.01e-08, gap R-port up to 2.45e-07; 0 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 9,
+    "R numerical noise / numeric gap": 2
+   },
+   "max_gapA_ratio_among_passing_B": 3310.00802849345,
+   "matched": 13
+  },
+  "profile (no method)": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 3,
+   "kindN": 0,
+   "value_cases": 3,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 3
+  },
+  "confint.rma.uni": {
+   "cases": 106,
+   "passed": 106,
+   "failed": 0,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 4,
+   "kindB": 53,
+   "kindS": 42,
+   "kindT": 4,
+   "kindN": 3,
+   "value_cases": 64,
+   "print_cases": 42,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0005515697255392984,
+   "matched": 106
+  },
+  "confint.rma.mv": {
+   "cases": 76,
+   "passed": 76,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 1,
+   "kindB": 40,
+   "kindS": 29,
+   "kindT": 5,
+   "kindN": 1,
+   "value_cases": 47,
+   "print_cases": 29,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 871.8942137290572,
+   "matched": 76
+  },
+  "confint.rma.ls": {
+   "cases": 31,
+   "passed": 25,
+   "failed": 6,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 1,
+   "failed_port_bug": 5,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 15,
+   "kindS": 14,
+   "kindT": 1,
+   "kindN": 1,
+   "value_cases": 17,
+   "print_cases": 14,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "cls/bcg-mods-scale/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all",
+     "klass": "port bug",
+     "sub": "NA position"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "cls/hom-scale-x/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00069, gap R-port up to 0.0524; 0 of 6 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/hom-scale-x/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "cls/bcg-mods-scale/alpha=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 3,
+    "port bug / NA position": 1,
+    "port bug / printed text": 1,
+    "R numerical noise / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 102.0187226693745,
+   "matched": 25
+  },
+  "confint.rma.uni.selmodel": {
+   "cases": 26,
+   "passed": 24,
+   "failed": 2,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 12,
+   "kindS": 12,
+   "kindT": 2,
+   "kindN": 0,
+   "value_cases": 14,
+   "print_cases": 12,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "csel/bcg-beta/all",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0, gap R-port up to 0.0557"
+    },
+    {
+     "id": "csel/bcg-beta/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 1,
+    "R numerical noise / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 3056.3649579886805,
+   "matched": 24
+  },
+  "confint.rma.mh": {
+   "cases": 14,
+   "passed": 14,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 6,
+   "kindB": 0,
+   "kindS": 6,
+   "kindT": 2,
+   "kindN": 0,
+   "value_cases": 8,
+   "print_cases": 6,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 14
+  },
+  "confint.rma.peto": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 3,
+   "kindB": 0,
+   "kindS": 3,
+   "kindT": 1,
+   "kindN": 0,
+   "value_cases": 4,
+   "print_cases": 3,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 7
+  },
+  "confint.rma.glmm": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 3,
+   "kindN": 0,
+   "value_cases": 3,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 3
+  },
+  "matreg": {
+   "cases": 114,
+   "passed": 108,
+   "failed": 6,
+   "skipped": 1,
+   "failed_set_aside_R_noise": 6,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 23,
+   "r_errors_same_text": 23,
+   "kindA": 36,
+   "kindB": 9,
+   "kindS": 43,
+   "kindT": 26,
+   "kindN": 0,
+   "value_cases": 71,
+   "print_cases": 43,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/ok/R-n-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 5e-07, gap R-port up to 1.73e-09"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00506, gap R-port up to 8.41e-08"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-V-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd-level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 2,
+    "R numerical noise / printed text": 4,
+    "port bug / numeric gap": 3,
+    "port bug / printed text": 2
+   },
+   "max_gapA_ratio_among_passing_B": 218.31267301533893,
+   "matched": 108
+  },
+  "confint.matreg": {
+   "cases": 26,
+   "passed": 24,
+   "failed": 2,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 11,
+   "kindB": 2,
+   "kindS": 12,
+   "kindT": 1,
+   "kindN": 0,
+   "value_cases": 14,
+   "print_cases": 12,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/confint/R-n-nearpd/default/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/confint/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 2,
+    "port bug / printed text": 2
+   },
+   "max_gapA_ratio_among_passing_B": 54.57821005681557,
+   "matched": 24
+  },
+  "summary.matreg": {
+   "cases": 9,
+   "passed": 8,
+   "failed": 1,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 1,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 4,
+   "kindB": 1,
+   "kindS": 4,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 5,
+   "print_cases": 4,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/summary/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 109.15637145259204,
+   "matched": 8
+  },
+  "predict.matreg": {
+   "cases": 31,
+   "passed": 29,
+   "failed": 2,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 15,
+   "kindB": 2,
+   "kindS": 12,
+   "kindT": 2,
+   "kindN": 0,
+   "value_cases": 19,
+   "print_cases": 12,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/predict/R-n-nearpd/newmods/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/predict/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 2,
+    "port bug / printed text": 2
+   },
+   "max_gapA_ratio_among_passing_B": 54.578044777167385,
+   "matched": 29
+  },
+  "rcalc": {
+   "cases": 38,
+   "passed": 38,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 30,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 6,
+   "kindN": 2,
+   "value_cases": 38,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 38
+  },
+  "vec2mat": {
+   "cases": 26,
+   "passed": 26,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 6,
+   "kindA": 18,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 6,
+   "kindN": 2,
+   "value_cases": 26,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 26
+  },
+  "conv.fivenum": {
+   "cases": 175,
+   "passed": 170,
+   "failed": 5,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 5,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 111,
+   "kindB": 31,
+   "kindS": 0,
+   "kindT": 6,
+   "kindN": 27,
+   "value_cases": 175,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "fivenum/qe/S3skew/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S3skew/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/dist-norm",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 5
+   },
+   "max_gapA_ratio_among_passing_B": 714.3656271994504,
+   "matched": 170
+  }
+ },
+ "by_name": {
+  "profile": {
+   "cases": 160,
+   "passed": 142,
+   "failed": 18,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 7,
+   "failed_port_bug": 11,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 21,
+   "r_errors_same_text": 21,
+   "kindA": 0,
+   "kindB": 130,
+   "kindS": 0,
+   "kindT": 23,
+   "kindN": 7,
+   "value_cases": 160,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pmv/UN-berkey/tau2=2-steps6",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.01e-07, gap R-port up to 4.19e-07; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000448, gap R-port up to 0.000248"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000427, gap R-port up to 0.000236"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "psel/bcg-beta/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 6.82e-05, gap R-port up to 8.37e-05; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00062, gap R-port up to 0.000267; 4 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.0066, gap R-port up to 0.00231; 10 of 13 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.29e-05, gap R-port up to 5e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00456, gap R-port up to 0.00233; 2 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.48e-05, gap R-port up to 0.000196; 0 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-power/tau2=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00518, gap R-port up to 0.00288"
+    },
+    {
+     "id": "psel/bcg-halfnorm/all-steps4",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.01e-08, gap R-port up to 2.45e-07; 0 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 10,
+    "R numerical noise / numeric gap": 7,
+    "port bug / NA position, numeric gap": 1
+   },
+   "max_gapA_ratio_among_passing_B": 3310.00802849345,
+   "matched": 142
+  },
+  "render_profile": {
+   "cases": 136,
+   "passed": 109,
+   "failed": 27,
+   "skipped": 1,
+   "failed_set_aside_R_noise": 23,
+   "failed_port_bug": 4,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 136,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 0,
+   "print_cases": 136,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pmv/SPEXP-dSP/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/phi=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/k2/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/tie/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/flat/sigma2=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pmv/tie/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/nested-kon/sigma2-one-fixed/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-1/alpha=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/kon-scale-yearc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc-ML/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "psel/hom-halfnorm/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 23,
+    "port bug / printed text": 4
+   },
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 109
+  },
+  "plot_profile": {
+   "cases": 260,
+   "passed": 239,
+   "failed": 21,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 13,
+   "failed_port_bug": 8,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 260,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 0,
+   "print_cases": 0,
+   "plot_cases": 260,
+   "failing_ids": [
+    {
+     "id": "puni/bcgREML/sqrt/plot-default",
+     "klass": "port bug",
+     "sub": "plot argument"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-default",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-cline",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 3 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / plot argument": 1,
+    "R numerical noise / numeric gap": 13,
+    "port bug / NA position, numeric gap": 2,
+    "port bug / numeric gap": 5
+   },
+   "max_gapA_ratio_among_passing_B": 4116.366885114555,
+   "matched": 239
+  },
+  "profile_rma_ls": {
+   "cases": 21,
+   "passed": 15,
+   "failed": 6,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 5,
+   "failed_port_bug": 1,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 18,
+   "kindS": 0,
+   "kindT": 2,
+   "kindN": 1,
+   "value_cases": 21,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000448, gap R-port up to 0.000248"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000427, gap R-port up to 0.000236"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 5,
+    "port bug / NA position, numeric gap": 1
+   },
+   "max_gapA_ratio_among_passing_B": 2302.9075433240096,
+   "matched": 15
+  },
+  "profile_selmodel": {
+   "cases": 24,
+   "passed": 13,
+   "failed": 11,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 9,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 0,
+   "kindB": 20,
+   "kindS": 0,
+   "kindT": 3,
+   "kindN": 1,
+   "value_cases": 24,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "psel/bcg-beta/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 6.82e-05, gap R-port up to 8.37e-05; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00062, gap R-port up to 0.000267; 4 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.0066, gap R-port up to 0.00231; 10 of 13 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.29e-05, gap R-port up to 5e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00456, gap R-port up to 0.00233; 2 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.48e-05, gap R-port up to 0.000196; 0 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-power/tau2=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00518, gap R-port up to 0.00288"
+    },
+    {
+     "id": "psel/bcg-halfnorm/all-steps4",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.01e-08, gap R-port up to 2.45e-07; 0 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 9,
+    "R numerical noise / numeric gap": 2
+   },
+   "max_gapA_ratio_among_passing_B": 3310.00802849345,
+   "matched": 13
+  },
+  "confint": {
+   "cases": 263,
+   "passed": 255,
+   "failed": 8,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 3,
+   "failed_port_bug": 5,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 18,
+   "r_errors_same_text": 18,
+   "kindA": 14,
+   "kindB": 120,
+   "kindS": 106,
+   "kindT": 18,
+   "kindN": 5,
+   "value_cases": 157,
+   "print_cases": 106,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "cls/bcg-mods-scale/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all",
+     "klass": "port bug",
+     "sub": "NA position"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "cls/hom-scale-x/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00069, gap R-port up to 0.0524; 0 of 6 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/hom-scale-x/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "cls/bcg-mods-scale/alpha=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "csel/bcg-beta/all",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0, gap R-port up to 0.0557"
+    },
+    {
+     "id": "csel/bcg-beta/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 3,
+    "port bug / NA position": 1,
+    "port bug / printed text": 1,
+    "R numerical noise / printed text": 2,
+    "R numerical noise / numeric gap": 1
+   },
+   "max_gapA_ratio_among_passing_B": 3056.3649579886805,
+   "matched": 255
+  },
+  "confint_rma_mv": {
+   "cases": 76,
+   "passed": 76,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 1,
+   "kindB": 40,
+   "kindS": 29,
+   "kindT": 5,
+   "kindN": 1,
+   "value_cases": 47,
+   "print_cases": 29,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 871.8942137290572,
+   "matched": 76
+  },
+  "confint_selmodel": {
+   "cases": 26,
+   "passed": 24,
+   "failed": 2,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 12,
+   "kindS": 12,
+   "kindT": 2,
+   "kindN": 0,
+   "value_cases": 14,
+   "print_cases": 12,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "csel/bcg-beta/all",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0, gap R-port up to 0.0557"
+    },
+    {
+     "id": "csel/bcg-beta/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 1,
+    "R numerical noise / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 3056.3649579886805,
+   "matched": 24
+  },
+  "matreg": {
+   "cases": 114,
+   "passed": 108,
+   "failed": 6,
+   "skipped": 1,
+   "failed_set_aside_R_noise": 6,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 23,
+   "r_errors_same_text": 23,
+   "kindA": 36,
+   "kindB": 9,
+   "kindS": 43,
+   "kindT": 26,
+   "kindN": 0,
+   "value_cases": 71,
+   "print_cases": 43,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/ok/R-n-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 5e-07, gap R-port up to 1.73e-09"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00506, gap R-port up to 8.41e-08"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-V-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd-level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 2,
+    "R numerical noise / printed text": 4,
+    "port bug / numeric gap": 3,
+    "port bug / printed text": 2
+   },
+   "max_gapA_ratio_among_passing_B": 218.31267301533893,
+   "matched": 108
+  },
+  "confint_matreg": {
+   "cases": 26,
+   "passed": 24,
+   "failed": 2,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 11,
+   "kindB": 2,
+   "kindS": 12,
+   "kindT": 1,
+   "kindN": 0,
+   "value_cases": 14,
+   "print_cases": 12,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/confint/R-n-nearpd/default/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/confint/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 2,
+    "port bug / printed text": 2
+   },
+   "max_gapA_ratio_among_passing_B": 54.57821005681557,
+   "matched": 24
+  },
+  "summary_matreg": {
+   "cases": 9,
+   "passed": 8,
+   "failed": 1,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 1,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 4,
+   "kindB": 1,
+   "kindS": 4,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 5,
+   "print_cases": 4,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/summary/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 109.15637145259204,
+   "matched": 8
+  },
+  "predict_matreg": {
+   "cases": 31,
+   "passed": 29,
+   "failed": 2,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 15,
+   "kindB": 2,
+   "kindS": 12,
+   "kindT": 2,
+   "kindN": 0,
+   "value_cases": 19,
+   "print_cases": 12,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/predict/R-n-nearpd/newmods/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/predict/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 2,
+    "port bug / printed text": 2
+   },
+   "max_gapA_ratio_among_passing_B": 54.578044777167385,
+   "matched": 29
+  },
+  "rcalc": {
+   "cases": 38,
+   "passed": 38,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 30,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 6,
+   "kindN": 2,
+   "value_cases": 38,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 38
+  },
+  "vec2mat": {
+   "cases": 26,
+   "passed": 26,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 6,
+   "r_errors_same_text": 6,
+   "kindA": 18,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 6,
+   "kindN": 2,
+   "value_cases": 26,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 26
+  },
+  "conv_fivenum": {
+   "cases": 175,
+   "passed": 170,
+   "failed": 5,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 5,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 111,
+   "kindB": 31,
+   "kindS": 0,
+   "kindT": 6,
+   "kindN": 27,
+   "value_cases": 175,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "fivenum/qe/S3skew/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S3skew/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/dist-norm",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / numeric gap": 5
+   },
+   "max_gapA_ratio_among_passing_B": 714.3656271994504,
+   "matched": 170
+  }
+ },
+ "by_edge": {
+  "none": {
+   "cases": 906,
+   "passed": 843,
+   "failed": 63,
+   "skipped": 8,
+   "failed_set_aside_R_noise": 37,
+   "failed_port_bug": 26,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 80,
+   "r_errors_same_text": 80,
+   "kindA": 194,
+   "kindB": 403,
+   "kindS": 224,
+   "kindT": 85,
+   "kindN": 0,
+   "value_cases": 500,
+   "print_cases": 224,
+   "plot_cases": 182,
+   "failing_ids": [
+    {
+     "id": "puni/bcgREML/sqrt/plot-default",
+     "klass": "port bug",
+     "sub": "plot argument"
+    },
+    {
+     "id": "pmv/SPEXP-dSP/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/phi=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/UN-berkey/tau2=2-steps6",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.01e-07, gap R-port up to 4.19e-07; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "pmv/nested-kon/sigma2-one-fixed/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000448, gap R-port up to 0.000248"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000427, gap R-port up to 0.000236"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/bcg-scale-1/alpha=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/kon-scale-yearc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc-ML/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "psel/bcg-beta/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 6.82e-05, gap R-port up to 8.37e-05; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00062, gap R-port up to 0.000267; 4 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.0066, gap R-port up to 0.00231; 10 of 13 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.29e-05, gap R-port up to 5e-05"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00456, gap R-port up to 0.00233; 2 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.48e-05, gap R-port up to 0.000196; 0 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-power/tau2=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00518, gap R-port up to 0.00288"
+    },
+    {
+     "id": "psel/bcg-halfnorm/all-steps4",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.01e-08, gap R-port up to 2.45e-07; 0 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "cls/bcg-mods-scale/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all",
+     "klass": "port bug",
+     "sub": "NA position"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "cls/bcg-mods-scale/alpha=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "csel/bcg-beta/all",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0, gap R-port up to 0.0557"
+    },
+    {
+     "id": "csel/bcg-beta/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "fivenum/qe/S3skew/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S3skew/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/dist-norm",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / plot argument": 1,
+    "R numerical noise / printed text": 16,
+    "port bug / numeric gap": 20,
+    "port bug / printed text": 4,
+    "R numerical noise / numeric gap": 21,
+    "port bug / NA position": 1
+   },
+   "max_gapA_ratio_among_passing_B": 4116.366885114555,
+   "matched": 843
+  },
+  "NA": {
+   "cases": 68,
+   "passed": 68,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 13,
+   "kindS": 12,
+   "kindT": 0,
+   "kindN": 43,
+   "value_cases": 43,
+   "print_cases": 12,
+   "plot_cases": 13,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 198.36934873518848,
+   "matched": 68
+  },
+  "k2": {
+   "cases": 24,
+   "passed": 23,
+   "failed": 1,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 1,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 7,
+   "kindB": 11,
+   "kindS": 6,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 12,
+   "print_cases": 6,
+   "plot_cases": 6,
+   "failing_ids": [
+    {
+     "id": "pmv/k2/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 833.1867349419075,
+   "matched": 23
+  },
+  "k3": {
+   "cases": 54,
+   "passed": 54,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 16,
+   "kindB": 25,
+   "kindS": 13,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 29,
+   "print_cases": 13,
+   "plot_cases": 12,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 29.466370980202015,
+   "matched": 54
+  },
+  "ties": {
+   "cases": 67,
+   "passed": 60,
+   "failed": 7,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 5,
+   "failed_port_bug": 2,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 14,
+   "kindB": 36,
+   "kindS": 17,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 30,
+   "print_cases": 17,
+   "plot_cases": 20,
+   "failing_ids": [
+    {
+     "id": "pmv/tie/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/tie/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 3 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 5,
+    "port bug / numeric gap": 2
+   },
+   "max_gapA_ratio_among_passing_B": 1737.7635290012163,
+   "matched": 60
+  },
+  "tau2zero": {
+   "cases": 47,
+   "passed": 40,
+   "failed": 7,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 3,
+   "failed_port_bug": 4,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 31,
+   "kindS": 16,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 16,
+   "print_cases": 16,
+   "plot_cases": 15,
+   "failing_ids": [
+    {
+     "id": "pls/hom-scale-x/alpha=1",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-default",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-cline",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "psel/hom-halfnorm/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "cls/hom-scale-x/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00069, gap R-port up to 0.0524; 0 of 6 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/hom-scale-x/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "port bug / NA position, numeric gap": 3,
+    "R numerical noise / printed text": 3,
+    "port bug / numeric gap": 1
+   },
+   "max_gapA_ratio_among_passing_B": 277.2187203843303,
+   "matched": 40
+  },
+  "flat": {
+   "cases": 34,
+   "passed": 33,
+   "failed": 1,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 1,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 23,
+   "kindS": 11,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 11,
+   "print_cases": 11,
+   "plot_cases": 12,
+   "failing_ids": [
+    {
+     "id": "pmv/flat/sigma2=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    }
+   ],
+   "causes": {
+    "port bug / printed text": 1
+   },
+   "max_gapA_ratio_among_passing_B": 131.37118582224198,
+   "matched": 33
+  },
+  "k1": {
+   "cases": 3,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 3,
+   "kindN": 0,
+   "value_cases": 3,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 3.2857962424851335e-05,
+   "matched": 3
+  },
+  "illcond": {
+   "cases": 28,
+   "passed": 17,
+   "failed": 11,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 11,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 2,
+   "kindB": 12,
+   "kindS": 14,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 14,
+   "print_cases": 14,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/ok/R-n-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 5e-07, gap R-port up to 1.73e-09"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00506, gap R-port up to 8.41e-08"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-V-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd-level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/confint/R-n-nearpd/default/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/confint/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/summary/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/predict/R-n-nearpd/newmods/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/predict/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 2,
+    "R numerical noise / printed text": 9,
+    "port bug / numeric gap": 2,
+    "port bug / printed text": 6
+   },
+   "max_gapA_ratio_among_passing_B": 218.31267301533893,
+   "matched": 17
+  },
+  "zero": {
+   "cases": 7,
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 6,
+   "kindB": 1,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 7,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 0.0006151801593479809,
+   "matched": 7
+  }
+ },
+ "by_kind": {
+  "B": {
+   "cases": 555,
+   "passed": 506,
+   "failed": 49,
+   "skipped": 2,
+   "failed_set_aside_R_noise": 21,
+   "failed_port_bug": 28,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 555,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 295,
+   "print_cases": 0,
+   "plot_cases": 260,
+   "failing_ids": [
+    {
+     "id": "puni/bcgREML/sqrt/plot-default",
+     "klass": "port bug",
+     "sub": "plot argument"
+    },
+    {
+     "id": "pmv/UN-berkey/tau2=2-steps6",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.01e-07, gap R-port up to 4.19e-07; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000448, gap R-port up to 0.000248"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000427, gap R-port up to 0.000236"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-default",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/plot-cline",
+     "klass": "port bug",
+     "sub": "NA position, numeric gap"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155"
+    },
+    {
+     "id": "psel/bcg-beta/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 6.82e-05, gap R-port up to 8.37e-05; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00062, gap R-port up to 0.000267; 4 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.0066, gap R-port up to 0.00231; 10 of 13 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.29e-05, gap R-port up to 5e-05"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-default",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/plot-cline",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00456, gap R-port up to 0.00233; 2 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.48e-05, gap R-port up to 0.000196; 0 of 12 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/plot-cline",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-power/tau2=1",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00518, gap R-port up to 0.00288"
+    },
+    {
+     "id": "psel/bcg-halfnorm/all-steps4",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 3.01e-08, gap R-port up to 2.45e-07; 0 of 5 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/plot-default",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 3 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/bcg-mods-scale/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all",
+     "klass": "port bug",
+     "sub": "NA position"
+    },
+    {
+     "id": "cls/hom-scale-x/all",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0.00069, gap R-port up to 0.0524; 0 of 6 failing elements are noise elements)"
+    },
+    {
+     "id": "cls/bcg-mods-scale/alpha=1",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)"
+    },
+    {
+     "id": "csel/bcg-beta/all",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0, gap R-port up to 0.0557"
+    },
+    {
+     "id": "fivenum/qe/S3skew/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S3skew/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfTrue-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/S2/transfFalse-testTrue",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)"
+    },
+    {
+     "id": "fivenum/qe/dist-norm",
+     "klass": "port bug",
+     "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)"
+    }
+   ],
+   "causes": {
+    "port bug / plot argument": 1,
+    "port bug / numeric gap": 23,
+    "R numerical noise / numeric gap": 21,
+    "port bug / NA position, numeric gap": 3,
+    "port bug / NA position": 1
+   },
+   "max_gapA_ratio_among_passing_B": 4116.366885114555,
+   "matched": 506
+  },
+  "S": {
+   "cases": 313,
+   "passed": 274,
+   "failed": 39,
+   "skipped": 6,
+   "failed_set_aside_R_noise": 34,
+   "failed_port_bug": 5,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 313,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 0,
+   "print_cases": 313,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "pmv/SPEXP-dSP/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/rho=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/CSCS-dGH/phi=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/k2/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/tie/sigma2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/flat/sigma2=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pmv/tie/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pmv/nested-kon/sigma2-one-fixed/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-mods-scale/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-1/alpha=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "pls/kon-scale-yearc/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc-ML/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/tie-scale-x/alpha=2/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/hom-scale-x/alpha=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/all-steps5/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "pls/bcg-scale-ablatc/direct-call/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-negexp/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/bcg-logistic/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/hack-negexp/delta=1/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "psel/hom-halfnorm/tau2=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "psel/tie-halfnorm/delta=1/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "cls/kon-scale-yearc/all/print",
+     "klass": "port bug",
+     "sub": "printed text"
+    },
+    {
+     "id": "cls/hom-scale-x/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "csel/bcg-beta/all/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-V-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/ok/R-n-nearpd-level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/confint/R-n-nearpd/default/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/confint/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/summary/R-n-nearpd/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/predict/R-n-nearpd/newmods/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    },
+    {
+     "id": "matreg/predict/R-n-nearpd/level90/print",
+     "klass": "R numerical noise",
+     "sub": "R's own printed text changes under the 1e-12 jitter"
+    }
+   ],
+   "causes": {
+    "R numerical noise / printed text": 34,
+    "port bug / printed text": 5
+   },
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 274
+  },
+  "N": {
+   "cases": 43,
+   "passed": 43,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 43,
+   "value_cases": 43,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 175.02271009358606,
+   "matched": 43
+  },
+  "T": {
+   "cases": 88,
+   "passed": 88,
+   "failed": 0,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 0,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 76,
+   "r_errors_same_text": 76,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 88,
+   "kindN": 0,
+   "value_cases": 88,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [],
+   "causes": {},
+   "max_gapA_ratio_among_passing_B": 3.959722916228972e-05,
+   "matched": 88
+  },
+  "A": {
+   "cases": 239,
+   "passed": 237,
+   "failed": 2,
+   "skipped": 0,
+   "failed_set_aside_R_noise": 2,
+   "failed_port_bug": 0,
+   "failed_R_fault": 0,
+   "failed_harness_fault": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 239,
+   "kindB": 0,
+   "kindS": 0,
+   "kindT": 0,
+   "kindN": 0,
+   "value_cases": 239,
+   "print_cases": 0,
+   "plot_cases": 0,
+   "failing_ids": [
+    {
+     "id": "matreg/ok/R-n-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 5e-07, gap R-port up to 1.73e-09"
+    },
+    {
+     "id": "matreg/ok/R-V-ill-conditioned",
+     "klass": "R numerical noise",
+     "sub": "numeric: R jitter moves R by up to 0.00506, gap R-port up to 8.41e-08"
+    }
+   ],
+   "causes": {
+    "R numerical noise / numeric gap": 2,
+    "port bug / numeric gap": 3
+   },
+   "max_gapA_ratio_among_passing_B": 0.0,
+   "matched": 237
+  }
+ },
+ "failures": [
+  {
+   "id": "puni/bcgREML/sqrt/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "plot argument",
+   "reason": [
+    "trace[0] plot(main)[0]: R 'expression(paste(\"Profile Plot for \", tau))' vs Python 'expression(paste(\"Profile Plot for \", tau^2))'",
+    "trace[0] plot(xlab)[0]: R 'expression(paste(tau, \" Value\"))' vs Python 'expression(paste(tau^2, \" Value\"))'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/SPEXP-dSP/rho=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 4 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  0.01000780 -8.281723' | Python '1  0.01000779 -8.281723'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/CSCS-dGH/rho=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 11 lines differ (R 11 lines, Python 11); first at line 8: R '7  -0.112703902 -4.242084' | Python '7  -0.112703903 -4.242084'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/CSCS-dGH/phi=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 3 of 11 lines differ (R 11 lines, Python 11); first at line 5: R '4  -0.116297570 -4.188287' | Python '4  -0.116297569 -4.188287'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/k2/sigma2=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "k2",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  1.068874e-12  0.29389932' | Python '1  1.068012e-12  0.29389932'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/tie/sigma2=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "ties",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  1.059842e-11 1.6375406' | Python '1  1.059848e-11 1.6375406'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/flat/sigma2=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "flat",
+   "klass": "port bug",
+   "sub": "printed text",
+   "reason": [
+    "text: 1 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  4.907869e-10 -5.210627' | Python '1  4.907840e-10 -5.210627'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/UN-berkey/tau2=2-steps6",
+   "fn": "profile.rma.mv",
+   "names": [
+    "profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 1.01e-07, gap R-port up to 4.19e-07; 0 of 1 failing elements are noise elements)",
+   "reason": [
+    "@p:ci.ub[0][2]: R -0.133555527078415 vs Python -0.1335559465455887 (abs 4.19e-07, rel 3.14e-06; R jitter moves R by 1.01e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/tie/all-steps5/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "ties",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 15 lines differ (R 15 lines, Python 15); first at line 3: R '1 1.059842e-11 1.6375406' | Python '1 1.059848e-11 1.6375406'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pmv/nested-kon/sigma2-one-fixed/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "printed text",
+   "reason": [
+    "text: 1 of 6 lines differ (R 6 lines, Python 6); first at line 6: R '5 0.130940427 -16.811034' | Python '5 0.130940428 -16.811034'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/alpha=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -2.54102578 -15.58185' | Python '1  -2.54102577 -15.58185'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/alpha=2",
+   "fn": "profile.rma.ls",
+   "names": [
+    "profile",
+    "profile_rma_ls"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149",
+   "reason": [
+    "@p:1[0][0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "@p:1[0][1]: R -0.140735910065261 vs Python -0.140733353125036 (abs 2.56e-06, rel 1.82e-05; R jitter moves R by 3.33e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/alpha=2/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 10 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -0.18088377 -16.46747' | Python '1  -0.18088048 -16.46732'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/alpha=2/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155",
+   "reason": [
+    "trace[0] plot(x)[0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "trace[0] plot(x)[1]: R -0.140735910065261 vs Python -0.140733353125036 (abs 2.56e-06, rel 1.82e-05; R jitter moves R by 3.33e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/alpha=2/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155",
+   "reason": [
+    "trace[0] plot(x)[0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "trace[0] plot(x)[1]: R -0.140735910065261 vs Python -0.140733353125036 (abs 2.56e-06, rel 1.82e-05; R jitter moves R by 3.33e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=1",
+   "fn": "profile.rma.ls",
+   "names": [
+    "profile",
+    "profile_rma_ls"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.000448, gap R-port up to 0.000248",
+   "reason": [
+    "@p:1[0][0]: R -5.67011254465856 vs Python -5.670053895988493 (abs 5.86e-05, rel 1.03e-05; R jitter moves R by 0.000106)",
+    "@p:1[0][1]: R -4.98044214989748 vs Python -4.980396534199784 (abs 4.56e-05, rel 9.16e-06; R jitter moves R by 8.25e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 10 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -5.6701125  -9.610071' | Python '1  -5.6700539  -9.610052'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257",
+   "reason": [
+    "trace[0] plot(x)[0]: R -5.67011254465856 vs Python -5.670053895988493 (abs 5.86e-05, rel 1.03e-05; R jitter moves R by 0.000106)",
+    "trace[0] plot(x)[1]: R -4.98044214989748 vs Python -4.980396534199784 (abs 4.56e-05, rel 9.16e-06; R jitter moves R by 8.25e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=1/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.000466, gap R-port up to 0.000257",
+   "reason": [
+    "trace[0] plot(x)[0]: R -5.67011254465856 vs Python -5.670053895988493 (abs 5.86e-05, rel 1.03e-05; R jitter moves R by 0.000106)",
+    "trace[0] plot(x)[1]: R -4.98044214989748 vs Python -4.980396534199784 (abs 4.56e-05, rel 9.16e-06; R jitter moves R by 8.25e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=2",
+   "fn": "profile.rma.ls",
+   "names": [
+    "profile",
+    "profile_rma_ls"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.000427, gap R-port up to 0.000236",
+   "reason": [
+    "@p:1[0][0]: R -0.205712019064027 vs Python -0.20569827087479384 (abs 1.37e-05, rel 6.68e-05; R jitter moves R by 2.49e-05)",
+    "@p:1[0][1]: R -0.160160491604702 vs Python -0.16014979857234796 (abs 1.07e-05, rel 6.68e-05; R jitter moves R by 1.94e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=2/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 10 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -0.20571202 -10.724755' | Python '1  -0.20569827 -10.724519'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=2/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245",
+   "reason": [
+    "trace[0] plot(x)[0]: R -0.205712019064027 vs Python -0.20569827087479384 (abs 1.37e-05, rel 6.68e-05; R jitter moves R by 2.49e-05)",
+    "trace[0] plot(x)[1]: R -0.160160491604702 vs Python -0.16014979857234796 (abs 1.07e-05, rel 6.68e-05; R jitter moves R by 1.94e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-mods-scale/alpha=2/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.000444, gap R-port up to 0.000245",
+   "reason": [
+    "trace[0] plot(x)[0]: R -0.205712019064027 vs Python -0.20569827087479384 (abs 1.37e-05, rel 6.68e-05; R jitter moves R by 2.49e-05)",
+    "trace[0] plot(x)[1]: R -0.160160491604702 vs Python -0.16014979857234796 (abs 1.07e-05, rel 6.68e-05; R jitter moves R by 1.94e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-1/alpha=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "printed text",
+   "reason": [
+    "text: 1 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -2.54084444 -15.97904' | Python '1  -2.54084443 -15.97904'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/kon-scale-yearc/alpha=2/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 2 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -0.032692400 -19.31218' | Python '1  -0.032692399 -19.31218'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc-ML/alpha=2/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 9 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -0.23612265 -19.12223' | Python '1  -0.23612262 -19.12223'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/tie-scale-x/alpha=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "ties",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -64.907125 1.427291' | Python '1  -64.907126 1.427291'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/tie-scale-x/alpha=2/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "ties",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 8 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -16.2672216 1.427291' | Python '1  -16.2672218 1.427291'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/hom-scale-x/alpha=1",
+   "fn": "profile.rma.ls",
+   "names": [
+    "profile",
+    "profile_rma_ls"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "port bug",
+   "sub": "NA position, numeric gap",
+   "reason": [
+    "@p:1[0][0]: R -255.856526633814 vs Python -436961.93964082527 (abs 4.37e+05, rel 1.71e+03; R jitter moves R by 0.000314)",
+    "@p:1[0][1]: R -210.370921898913 vs Python -339870.65884715365 (abs 3.4e+05, rel 1.61e+03; R jitter moves R by 0.000258)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/hom-scale-x/alpha=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 10 of 11 lines differ (R 11 lines, Python 11); first at line 2: R '1  -255.85653 5.283187' | Python '1  -436961.94 5.283187'"
+   ],
+   "post_hoc_note": "set aside by the text rule, but its value case fails as a port difference (grid -436961 against R's -255): not noise in substance."
+  },
+  {
+   "id": "pls/hom-scale-x/alpha=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "port bug",
+   "sub": "NA position, numeric gap",
+   "reason": [
+    "trace[0] plot(x)[0]: R -255.856526633814 vs Python -436961.93964082527 (abs 4.37e+05, rel 1.71e+03; R jitter moves R by 0.000314)",
+    "trace[0] plot(x)[1]: R -210.370921898913 vs Python -339870.65884715365 (abs 3.4e+05, rel 1.61e+03; R jitter moves R by 0.000258)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/hom-scale-x/alpha=1/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "port bug",
+   "sub": "NA position, numeric gap",
+   "reason": [
+    "trace[0] plot(x)[0]: R -255.856526633814 vs Python -436961.93964082527 (abs 4.37e+05, rel 1.71e+03; R jitter moves R by 0.000314)",
+    "trace[0] plot(x)[1]: R -210.370921898913 vs Python -339870.65884715365 (abs 3.4e+05, rel 1.61e+03; R jitter moves R by 0.000258)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/all-steps5",
+   "fn": "profile.rma.ls",
+   "names": [
+    "profile",
+    "profile_rma_ls"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149",
+   "reason": [
+    "@p:1[1][0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "@p:1[1][1]: R -0.0905510887181637 vs Python -0.09054944496970152 (abs 1.64e-06, rel 1.82e-05; R jitter moves R by 2.14e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/all-steps5/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 15 lines differ (R 15 lines, Python 15); first at line 6: R '4 -0.4706776 -12.96709' | Python '4 -0.4706777 -12.96709'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/all-steps5/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155",
+   "reason": [
+    "trace[4] plot(x)[0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "trace[4] plot(x)[1]: R -0.0905510887181637 vs Python -0.09054944496970152 (abs 1.64e-06, rel 1.82e-05; R jitter moves R by 2.14e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/all-steps5/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155",
+   "reason": [
+    "trace[5] plot(x)[0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "trace[5] plot(x)[1]: R -0.0905510887181637 vs Python -0.09054944496970152 (abs 1.64e-06, rel 1.82e-05; R jitter moves R by 2.14e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/direct-call",
+   "fn": "profile.rma.ls",
+   "names": [
+    "profile",
+    "profile_rma_ls"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00194, gap R-port up to 0.000149",
+   "reason": [
+    "@p:1[0][0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "@p:1[0][1]: R -0.0604401959099052 vs Python -0.06043910007650084 (abs 1.1e-06, rel 1.81e-05; R jitter moves R by 1.43e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/direct-call/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 4 of 5 lines differ (R 5 lines, Python 5); first at line 2: R '1 -0.18088377 -16.46747' | Python '1 -0.18088048 -16.46732'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "pls/bcg-scale-ablatc/direct-call/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00201, gap R-port up to 0.000155",
+   "reason": [
+    "trace[0] plot(x)[0]: R -0.180883767142939 vs Python -0.18088047964930354 (abs 3.29e-06, rel 1.82e-05; R jitter moves R by 4.28e-05)",
+    "trace[0] plot(x)[1]: R -0.0604401959099052 vs Python -0.06043910007650084 (abs 1.1e-06, rel 1.81e-05; R jitter moves R by 1.43e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-beta/tau2=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 6.82e-05, gap R-port up to 8.37e-05; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "@p:ci.lb[0][4]: R -1.84330265788218 vs Python -1.8432189252918547 (abs 8.37e-05, rel 4.54e-05; R jitter moves R by 6.82e-05)",
+    "@p:ci.ub[0][4]: R 1.84022746979559 vs Python 1.840143737354462 (abs 8.37e-05, rel 4.55e-05; R jitter moves R by 6.82e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-halfnorm/tau2=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0.00062, gap R-port up to 0.000267; 4 of 5 failing elements are noise elements)",
+   "reason": [
+    "@p:ci.lb[0][3]: R -1.35331955256195 vs Python -1.353490110724894 (abs 0.000171, rel 0.000126; R jitter moves R by 0.000379)",
+    "@p:ci.lb[0][4]: R -1.46438544723489 vs Python -1.4641186894657587 (abs 0.000267, rel 0.000182; R jitter moves R by 0.00062)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/tau2=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0.0066, gap R-port up to 0.00231; 10 of 13 failing elements are noise elements)",
+   "reason": [
+    "@p:1[0][1]: R 0.154175749637473 vs Python 0.15417595958401523 (abs 2.1e-07, rel 1.36e-06; R jitter moves R by 3.48e-07)",
+    "@p:1[0][2]: R 0.308351499274946 vs Python 0.30835191916803045 (abs 4.2e-07, rel 1.36e-06; R jitter moves R by 6.96e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/tau2=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 7 lines differ (R 7 lines, Python 7); first at line 3: R '2 0.1541757 -13.15764' | Python '2 0.1541760 -13.15764'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/tau2=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06",
+   "reason": [
+    "trace[0] plot(x)[1]: R 0.154175749637473 vs Python 0.15417595958401523 (abs 2.1e-07, rel 1.36e-06; R jitter moves R by 3.48e-07)",
+    "trace[0] plot(x)[3]: R 0.308351499274946 vs Python 0.30835191916803045 (abs 4.2e-07, rel 1.36e-06; R jitter moves R by 6.96e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/tau2=1/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 1.81e-06, gap R-port up to 1.09e-06",
+   "reason": [
+    "trace[0] plot(x)[1]: R 0.154175749637473 vs Python 0.15417595958401523 (abs 2.1e-07, rel 1.36e-06; R jitter moves R by 3.48e-07)",
+    "trace[0] plot(x)[3]: R 0.308351499274946 vs Python 0.30835191916803045 (abs 4.2e-07, rel 1.36e-06; R jitter moves R by 6.96e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/delta=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 8.29e-05, gap R-port up to 5e-05",
+   "reason": [
+    "@p:1[0][1]: R 1.05668237734622 vs Python 1.0566877241577695 (abs 5.35e-06, rel 5.06e-06; R jitter moves R by 8.86e-06)",
+    "@p:1[0][2]: R 2.11336475469243 vs Python 2.113375448315539 (abs 1.07e-05, rel 5.06e-06; R jitter moves R by 1.77e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/delta=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 7 lines differ (R 7 lines, Python 7); first at line 3: R '2 1.056682 -12.82067' | Python '2 1.056688 -12.82068'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/delta=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05",
+   "reason": [
+    "trace[0] plot(x)[2]: R 1.05668237734622 vs Python 1.0566877241577695 (abs 5.35e-06, rel 5.06e-06; R jitter moves R by 8.86e-06)",
+    "trace[0] plot(x)[3]: R 2.11336475469243 vs Python 2.113375448315539 (abs 1.07e-05, rel 5.06e-06; R jitter moves R by 1.77e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-negexp/delta=1/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 8.62e-05, gap R-port up to 5.2e-05",
+   "reason": [
+    "trace[0] plot(x)[2]: R 1.05668237734622 vs Python 1.0566877241577695 (abs 5.35e-06, rel 5.06e-06; R jitter moves R by 8.86e-06)",
+    "trace[0] plot(x)[3]: R 2.11336475469243 vs Python 2.113375448315539 (abs 1.07e-05, rel 5.06e-06; R jitter moves R by 1.77e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/tau2=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0.00456, gap R-port up to 0.00233; 2 of 12 failing elements are noise elements)",
+   "reason": [
+    "@p:1[0][2]: R 0.357089845040715 vs Python 0.3570902123035399 (abs 3.67e-07, rel 1.03e-06; R jitter moves R by 1.39e-07)",
+    "@p:1[0][3]: R 0.535634767561072 vs Python 0.5356353184553098 (abs 5.51e-07, rel 1.03e-06; R jitter moves R by 2.08e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/tau2=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 7 lines differ (R 7 lines, Python 7); first at line 3: R '2 0.1785449 -12.91017' | Python '2 0.1785451 -12.91017'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/tau2=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)",
+   "reason": [
+    "trace[0] plot(x)[3]: R 0.357089845040715 vs Python 0.3570902123035399 (abs 3.67e-07, rel 1.03e-06; R jitter moves R by 1.39e-07)",
+    "trace[0] plot(x)[4]: R 0.535634767561072 vs Python 0.5356353184553098 (abs 5.51e-07, rel 1.03e-06; R jitter moves R by 2.08e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/tau2=1/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 3.6e-07, gap R-port up to 9.55e-07; 0 of 10 failing elements are noise elements)",
+   "reason": [
+    "trace[0] plot(x)[3]: R 0.357089845040715 vs Python 0.3570902123035399 (abs 3.67e-07, rel 1.03e-06; R jitter moves R by 1.39e-07)",
+    "trace[0] plot(x)[4]: R 0.535634767561072 vs Python 0.5356353184553098 (abs 5.51e-07, rel 1.03e-06; R jitter moves R by 2.08e-07)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/delta=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 7.48e-05, gap R-port up to 0.000196; 0 of 12 failing elements are noise elements)",
+   "reason": [
+    "@p:1[0][1]: R 3.16797672117128 vs Python 3.167984313287465 (abs 7.59e-06, rel 2.4e-06; R jitter moves R by 2.89e-06)",
+    "@p:1[0][2]: R 6.33595344234256 vs Python 6.33596862657493 (abs 1.52e-05, rel 2.4e-06; R jitter moves R by 5.79e-06)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/delta=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 5 of 7 lines differ (R 7 lines, Python 7); first at line 3: R '2  3.167977 -13.54991' | Python '2  3.167984 -13.54992'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/delta=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)",
+   "reason": [
+    "trace[0] plot(x)[2]: R 3.16797672117128 vs Python 3.167984313287465 (abs 7.59e-06, rel 2.4e-06; R jitter moves R by 2.89e-06)",
+    "trace[0] plot(x)[3]: R 6.33595344234256 vs Python 6.33596862657493 (abs 1.52e-05, rel 2.4e-06; R jitter moves R by 5.79e-06)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-logistic/delta=1/plot-cline",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 7.78e-05, gap R-port up to 0.000204; 0 of 23 failing elements are noise elements)",
+   "reason": [
+    "trace[0] plot(x)[2]: R 3.16797672117128 vs Python 3.167984313287465 (abs 7.59e-06, rel 2.4e-06; R jitter moves R by 2.89e-06)",
+    "trace[0] plot(x)[3]: R 6.33595344234256 vs Python 6.33596862657493 (abs 1.52e-05, rel 2.4e-06; R jitter moves R by 5.79e-06)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-power/tau2=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00518, gap R-port up to 0.00288",
+   "reason": [
+    "@p:ci.lb[0][0]: R -0.529195617754288 vs Python -0.5263127305557262 (abs 0.00288, rel 0.00545; R jitter moves R by 0.00518)",
+    "@p:ci.ub[0][0]: R -0.331380636582005 vs Python -0.33426352378005075 (abs 0.00288, rel 0.0087; R jitter moves R by 0.00518)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-halfnorm/all-steps4",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)",
+   "reason": [
+    "@p:ci.lb[0][2]: R -1.39024672603893 vs Python -1.3900269651741723 (abs 0.00022, rel 0.000158; R jitter moves R by 8.56e-05)",
+    "@p:ci.ub[0][2]: R -0.056127207437806 vs Python -0.05634696828896579 (abs 0.00022, rel 0.00392; R jitter moves R by 8.56e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 8.56e-05, gap R-port up to 0.00022; 0 of 3 failing elements are noise elements)",
+   "reason": [
+    "@p:ci.lb[0][2]: R -1.39024672603893 vs Python -1.3900269651741723 (abs 0.00022, rel 0.000158; R jitter moves R by 8.56e-05)",
+    "@p:ci.ub[0][2]: R -0.056127207437806 vs Python -0.05634696828896579 (abs 0.00022, rel 0.00392; R jitter moves R by 8.56e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/hack-negexp/delta=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 3.01e-08, gap R-port up to 2.45e-07; 0 of 5 failing elements are noise elements)",
+   "reason": [
+    "@p:beta[0][2]: R -0.0510317230558317 vs Python -0.05103158674395179 (abs 1.36e-07, rel 2.67e-06; R jitter moves R by 1.67e-08)",
+    "@p:beta[0][3]: R -0.234959129025411 vs Python -0.2349588838614586 (abs 2.45e-07, rel 1.04e-06; R jitter moves R by 3.01e-08)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/hack-negexp/delta=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "printed text",
+   "reason": [
+    "text: 4 of 6 lines differ (R 6 lines, Python 6); first at line 3: R '2 1.686933  -8.359838' | Python '2 1.686932  -8.359838'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/hom-halfnorm/tau2=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 5 lines differ (R 5 lines, Python 5); first at line 2: R '1 8.215857e-07 9.104088' | Python '1 8.215858e-07 9.104088'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/tie-halfnorm/delta=1",
+   "fn": "profile.rma.uni.selmodel",
+   "names": [
+    "profile",
+    "profile_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "ties",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "@p:ll[0][3]: R 0.0455376836284884 vs Python 0.04553751770658465 (abs 1.66e-07, rel 3.64e-06; R jitter moves R by 2.17e-08)",
+    "@p:ylim[0][0]: R -0.0544623163715116 vs Python -0.054462482293415354 (abs 1.66e-07, rel 3.05e-06; R jitter moves R by 2.17e-08)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/tie-halfnorm/delta=1/print",
+   "fn": "print.profile.rma",
+   "names": [
+    "render_profile"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "ties",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 3 of 5 lines differ (R 5 lines, Python 5); first at line 3: R '2 15.37067 2.87420189' | Python '2 15.37067 2.87420188'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "psel/tie-halfnorm/delta=1/plot-default",
+   "fn": "plot.profile.rma",
+   "names": [
+    "plot_profile"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "ties",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 2.17e-08, gap R-port up to 1.66e-07; 0 of 3 failing elements are noise elements)",
+   "reason": [
+    "trace[0] plot(y)[4]: R 0.0455376836284884 vs Python 0.04553751770658465 (abs 1.66e-07, rel 3.64e-06; R jitter moves R by 2.17e-08)",
+    "trace[0] plot(ylim)[0]: R -0.0544623163715116 vs Python -0.054462482293415354 (abs 1.66e-07, rel 3.05e-06; R jitter moves R by 2.17e-08)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "cls/bcg-mods-scale/all",
+   "fn": "confint.rma.ls",
+   "names": [
+    "confint"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)",
+   "reason": [
+    "@c:random[0][1]: R -6.6656989015772 vs Python -6.665718724377457 (abs 1.98e-05, rel 2.97e-06; R jitter moves R by 1.35e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "cls/kon-scale-yearc/all",
+   "fn": "confint.rma.ls",
+   "names": [
+    "confint"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "NA position",
+   "reason": [
+    "@c:random[0][1]: R -3.53698312606984 vs Python None (NA position; R jitter -3.53698312607015)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "cls/kon-scale-yearc/all/print",
+   "fn": "confint.rma.ls",
+   "names": [
+    "confint"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "printed text",
+   "reason": [
+    "text: 2 of 6 lines differ (R 6 lines, Python 6); first at line 2: R '        estimate   ci.lb   ci.ub' | Python '        estimate ci.lb   ci.ub'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "cls/hom-scale-x/all",
+   "fn": "confint.rma.ls",
+   "names": [
+    "confint"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0.00069, gap R-port up to 0.0524; 0 of 6 failing elements are noise elements)",
+   "reason": [
+    "@c:random[0][0]: R -51.1713053267627 vs Python -51.17606930293833 (abs 0.00476, rel 9.31e-05; R jitter moves R by 6.27e-05)",
+    "@c:random[0][1]: R -562.88435859439 vs Python -562.9367623323217 (abs 0.0524, rel 9.31e-05; R jitter moves R by 0.00069)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "cls/hom-scale-x/all/print",
+   "fn": "confint.rma.ls",
+   "names": [
+    "confint"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "tau2zero",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 2 of 6 lines differ (R 6 lines, Python 6); first at line 3: R 'alpha.1 -51.1713 <-562.8844 >460.5417' | Python 'alpha.1 -51.1761 <-562.9368 >460.5846'"
+   ],
+   "post_hoc_note": "set aside by the text rule, but its value case fails as a port difference (relative gap 9.3e-5, R moves by 1.2e-6): not noise in substance."
+  },
+  {
+   "id": "cls/bcg-mods-scale/alpha=1",
+   "fn": "confint.rma.ls",
+   "names": [
+    "confint"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 1.35e-05, gap R-port up to 1.98e-05; 0 of 1 failing elements are noise elements)",
+   "reason": [
+    "@c:random[0][1]: R -6.6656989015772 vs Python -6.665718724377457 (abs 1.98e-05, rel 2.97e-06; R jitter moves R by 1.35e-05)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "csel/bcg-beta/all",
+   "fn": "confint.rma.uni.selmodel",
+   "names": [
+    "confint",
+    "confint_selmodel"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0, gap R-port up to 0.0557",
+   "reason": [
+    "@c:random[1][2]: R 3.76946757330024 vs Python 3.713784130260004 (abs 0.0557, rel 0.0148; R jitter moves R by inf)"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "csel/bcg-beta/all/print",
+   "fn": "confint.rma.uni.selmodel",
+   "names": [
+    "confint",
+    "confint_selmodel"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "none",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 10 lines differ (R 10 lines, Python 10); first at line 7: R 'delta.1   1.4925 0.6114 3.7695' | Python 'delta.1   1.4925 0.6114 3.7138'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/ok/R-n-ill-conditioned",
+   "fn": "matreg",
+   "names": [
+    "matreg"
+   ],
+   "kind": "A",
+   "num": "A",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 5e-07, gap R-port up to 1.73e-09",
+   "reason": [
+    "tab[0]: R 0.226190610812425 vs Python 0.22619061084231903 (abs 2.99e-11, rel 1.32e-10; R jitter moves R by 5e-07)",
+    "tab[1]: R 0.226190610814005 vs Python 0.22619061084231906 (abs 2.83e-11, rel 1.25e-10; R jitter moves R by 5e-07)"
+   ],
+   "post_hoc_note": "post hoc: the pre-fixed jitter is on R[1,2]; the badly conditioned pair is R[2,3] = 0.999999 (condition number of R[x,x] 2.3e6). With 1e-12 added to R[2,3] R's coefficients move by 1.5e-10 relative and R2 by 2.9e-11, which is the R-port gap (1.3e-10 relative; R2 2.9e-11)."
+  },
+  {
+   "id": "matreg/ok/R-V-ill-conditioned",
+   "fn": "matreg",
+   "names": [
+    "matreg"
+   ],
+   "kind": "A",
+   "num": "A",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "numeric: R jitter moves R by up to 0.00506, gap R-port up to 8.41e-08",
+   "reason": [
+    "tab[0]: R 0.226190610812425 vs Python 0.22619061084231903 (abs 2.99e-11, rel 1.32e-10; R jitter moves R by 5e-07)",
+    "tab[1]: R 0.226190610814005 vs Python 0.22619061084231906 (abs 2.83e-11, rel 1.25e-10; R jitter moves R by 5e-07)"
+   ],
+   "post_hoc_note": "post hoc: as matreg/ok/R-n-ill-conditioned (jitter on R[2,3] moves R by the size of the gap)."
+  },
+  {
+   "id": "matreg/ok/R-V-ill-conditioned/print",
+   "fn": "matreg",
+   "names": [
+    "matreg"
+   ],
+   "kind": "S",
+   "num": "A",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 8 lines differ (R 8 lines, Python 8); first at line 4: R 'x2    0.2262  89689.7835  0.0000  1.0000  -175788.5192  175788.9716' | Python 'x2    0.2262  89689.7835  0.0000  1.0000  -175788.5193  175788.9716'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/ok/R-V-nearpd/print",
+   "fn": "matreg",
+   "names": [
+    "matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 8 of 12 lines differ (R 12 lines, Python 12); first at line 2: R '          estimate                    se     zval    pval' | Python '          estimate                    se     zval    pval                  ci.lb'"
+   ],
+   "post_hoc_note": "set aside by the text rule (R's own text changes under the jitter), but the visible difference is also where the table is wrapped at width 80 (R: ci.lb and ci.ub in the second block; port: only ci.ub): a port difference in substance."
+  },
+  {
+   "id": "matreg/ok/R-n-nearpd/print",
+   "fn": "matreg",
+   "names": [
+    "matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 3 of 8 lines differ (R 8 lines, Python 8); first at line 3: R 'x1   47206194.9433  NA    NA  97    NA     NA     NA' | Python 'x1   47206195.2009  NA    NA  97    NA     NA     NA'"
+   ],
+   "post_hoc_note": "the value case passes at B (largest relative gap 5.5e-9, 109 times the A bound). R moves by 9.8e-13 relative under the pre-fixed jitter (R[1,2]); post hoc, with the jitter on R[3,4], R moves by 5.5e-9 relative, the size of the gap."
+  },
+  {
+   "id": "matreg/ok/R-n-nearpd-level90/print",
+   "fn": "matreg",
+   "names": [
+    "matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 3 of 8 lines differ (R 8 lines, Python 8); first at line 3: R 'x1   47206194.9433  NA    NA  97    NA     NA     NA' | Python 'x1   47206195.2009  NA    NA  97    NA     NA     NA'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/confint/R-n-nearpd/default/print",
+   "fn": "confint.matreg",
+   "names": [
+    "confint_matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 3 of 5 lines differ (R 5 lines, Python 5); first at line 3: R 'x1  47206194.9433    NA    NA' | Python 'x1  47206195.2009    NA    NA'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/confint/R-n-nearpd/level90/print",
+   "fn": "confint.matreg",
+   "names": [
+    "confint_matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 3 of 5 lines differ (R 5 lines, Python 5); first at line 3: R 'x1  47206194.9433    NA    NA' | Python 'x1  47206195.2009    NA    NA'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/summary/R-n-nearpd/print",
+   "fn": "summary.matreg",
+   "names": [
+    "summary_matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 4 of 12 lines differ (R 12 lines, Python 12); first at line 3: R 'x1   47206194.9433  NA    NA  97    NA     NA     NA' | Python 'x1   47206195.2009  NA    NA  97    NA     NA     NA'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/predict/R-n-nearpd/newmods/print",
+   "fn": "predict.matreg",
+   "names": [
+    "predict_matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 3 lines differ (R 3 lines, Python 3); first at line 3: R ' -2158265.3371 NA    NA    NA' | Python ' -2158265.3489 NA    NA    NA'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "matreg/predict/R-n-nearpd/level90/print",
+   "fn": "predict.matreg",
+   "names": [
+    "predict_matreg"
+   ],
+   "kind": "S",
+   "num": "B",
+   "edge": "illcond",
+   "klass": "R numerical noise",
+   "sub": "R's own printed text changes under the 1e-12 jitter",
+   "reason": [
+    "text: 1 of 3 lines differ (R 3 lines, Python 3); first at line 3: R ' -2158265.3371 NA    NA    NA' | Python ' -2158265.3489 NA    NA    NA'"
+   ],
+   "post_hoc_note": null
+  },
+  {
+   "id": "fivenum/qe/S3skew/transfTrue-testTrue",
+   "fn": "conv.fivenum",
+   "names": [
+    "conv_fivenum"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "mean[2]: R 6.36856686982718 vs Python 6.370566944546793 (abs 0.002, rel 0.000314; R jitter moves R by 0)",
+    "sd[2]: R 9.48783053267985 vs Python 9.489851083774985 (abs 0.00202, rel 0.000213; R jitter moves R by 0)"
+   ],
+   "post_hoc_note": "post hoc (hand repro, not the lane's pre-fixed jitter): the failing row is row 3, which the pre-fixed jitter (first median only) does not touch. R with 1e-12 added to min or q1 of that row returns mean 6.3705669445472, sd 9.4898510837745, i.e. the port's value to 13 digits (R moves by 2.0e-3, the size of the gap); with the median, q3 or max jittered R moves by 1e-12. R's L-BFGS-B end point is input-fragile in two of five directions."
+  },
+  {
+   "id": "fivenum/qe/S3skew/transfFalse-testTrue",
+   "fn": "conv.fivenum",
+   "names": [
+    "conv_fivenum"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "mean[2]: R 6.36856686982718 vs Python 6.370566944546793 (abs 0.002, rel 0.000314; R jitter moves R by 0)",
+    "sd[2]: R 9.48783053267985 vs Python 9.489851083774985 (abs 0.00202, rel 0.000213; R jitter moves R by 0)"
+   ],
+   "post_hoc_note": "post hoc (hand repro, not the lane's pre-fixed jitter): the failing row is row 3, which the pre-fixed jitter (first median only) does not touch. R with 1e-12 added to min or q1 of that row returns mean 6.3705669445472, sd 9.4898510837745, i.e. the port's value to 13 digits (R moves by 2.0e-3, the size of the gap); with the median, q3 or max jittered R moves by 1e-12. R's L-BFGS-B end point is input-fragile in two of five directions."
+  },
+  {
+   "id": "fivenum/qe/S2/transfTrue-testTrue",
+   "fn": "conv.fivenum",
+   "names": [
+    "conv_fivenum"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "mean[0]: R 5.95383454015118 vs Python 5.953840698524285 (abs 6.16e-06, rel 1.03e-06; R jitter moves R by 2.19e-13)",
+    "sd[0]: R 4.07296655478817 vs Python 4.072970665392115 (abs 4.11e-06, rel 1.01e-06; R jitter moves R by 5.5e-13)"
+   ],
+   "post_hoc_note": "post hoc (hand repro, not the lane's pre-fixed jitter): R with 1e-12 added to q1 returns mean 5.9538406985243, sd 4.0729706653909, i.e. the port's value to 13 digits (R moves by 6.2e-6, the size of the gap), and its gamma objective drops from 0.0050382826583948 to 0.0050382810594864; with the median or q3 jittered R moves by 1e-12."
+  },
+  {
+   "id": "fivenum/qe/S2/transfFalse-testTrue",
+   "fn": "conv.fivenum",
+   "names": [
+    "conv_fivenum"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 5.5e-13, gap R-port up to 6.16e-06; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "mean[0]: R 5.95383454015118 vs Python 5.953840698524285 (abs 6.16e-06, rel 1.03e-06; R jitter moves R by 2.19e-13)",
+    "sd[0]: R 4.07296655478817 vs Python 4.072970665392115 (abs 4.11e-06, rel 1.01e-06; R jitter moves R by 5.5e-13)"
+   ],
+   "post_hoc_note": "post hoc (hand repro, not the lane's pre-fixed jitter): R with 1e-12 added to q1 returns mean 5.9538406985243, sd 4.0729706653909, i.e. the port's value to 13 digits (R moves by 6.2e-6, the size of the gap), and its gamma objective drops from 0.0050382826583948 to 0.0050382810594864; with the median or q3 jittered R moves by 1e-12."
+  },
+  {
+   "id": "fivenum/qe/dist-norm",
+   "fn": "conv.fivenum",
+   "names": [
+    "conv_fivenum"
+   ],
+   "kind": "B",
+   "num": "B",
+   "edge": "none",
+   "klass": "port bug",
+   "sub": "numeric gap (R jitter moves R by up to 0, gap R-port up to 0.00202; 0 of 2 failing elements are noise elements)",
+   "reason": [
+    "mean[2]: R 6.36856686982718 vs Python 6.370566944546793 (abs 0.002, rel 0.000314; R jitter moves R by 0)",
+    "sd[2]: R 9.48783053267985 vs Python 9.489851083774985 (abs 0.00202, rel 0.000213; R jitter moves R by 0)"
+   ],
+   "post_hoc_note": "post hoc (hand repro, not the lane's pre-fixed jitter): the failing row is row 3, which the pre-fixed jitter (first median only) does not touch. R with 1e-12 added to min or q1 of that row returns mean 6.3705669445472, sd 9.4898510837745, i.e. the port's value to 13 digits (R moves by 2.0e-3, the size of the gap); with the median, q3 or max jittered R moves by 1e-12. R's L-BFGS-B end point is input-fragile in two of five directions."
+  }
+ ]
+}

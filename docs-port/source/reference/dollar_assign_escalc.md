@@ -5,7 +5,7 @@
 # `dollar_assign_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.dollar_assign_escalc(x, name, value)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L950-L1031">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.dollar_assign_escalc(x, name, value)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L963-L1044">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

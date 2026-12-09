@@ -70,7 +70,7 @@ print_deltamethod(
 <dl class="ev">
 <dt>Group</dt><dd>print.deltamethod (printed text; render_deltamethod returns it, print_deltamethod writes it)</dd>
 <dt>R reference cases</dt><dd>45</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>45 of the 45 R cases matched, 0 did not; 1 of the 45 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>45 of the 45 R cases matched, 0 did not; 1 of the 45 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-deltamethod-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

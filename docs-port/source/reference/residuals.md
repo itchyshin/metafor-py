@@ -5,7 +5,7 @@
 # `residuals`
 
 ```{raw} html
-<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.residuals(x, type=&quot;response&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2314-L2364">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Residual Values based on &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.residuals(x, type=&quot;response&quot;, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2315-L2365">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -202,15 +202,15 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_uni and rma_ls fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>97</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>97 of the 97 R cases matched, 0 did not; 0 of the 97 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 8.0e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>97 of the 97 R cases matched, 0 did not; 0 of the 97 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 8.0e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. Names are compared only where the Python result carries names; 32 of the 97 cases are not checked for names. </p>
+<p class="note">One of the 20 per-function groups that replace the group &quot;result methods of rma_uni and rma_ls&quot; (1140 of 1144 cases in all): each case is counted for the function its R call ends in. </p>
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_mv fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>24</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>24 of the 24 R cases matched, 0 did not; 0 of the 24 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.9e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>24 of the 24 R cases matched, 0 did not; 0 of the 24 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.9e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -218,7 +218,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_glmm fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>12</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>12 of the 12 R cases matched, 0 did not; 6 of the 12 are R errors, which Python also raised with the same text in 6; largest relative gap among passing value cases 5.1e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>12 of the 12 R cases matched, 0 did not; 6 of the 12 are R errors, which Python also raised with the same text in 6; largest relative gap among passing value cases 5.1e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -226,7 +226,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_uni fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>3</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -234,7 +234,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_ls fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>1</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -242,7 +242,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on selmodel fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>1</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>1 of the 1 R cases matched, 0 did not; 0 of the 1 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -250,7 +250,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_mv fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -258,7 +258,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals() on rma_glmm fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 1 of the 2 are R errors, which Python also raised with the same text in 1 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 1 of the 2 are R errors, which Python also raised with the same text in 1 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -266,7 +266,7 @@ print(rstudent(res))
 <dl class="ev">
 <dt>Group</dt><dd>residuals on all six model classes and edge inputs</dd>
 <dt>R reference cases</dt><dd>169</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 169 compared R cases matched, 0 did not; 4 further cases were skipped and are not counted; 2 of the compared cases are R errors, which Python also raised with the same text in 2 (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>169 of the 169 compared R cases matched, 0 did not; 4 further cases were skipped and are not counted; 2 of the compared cases are R errors, which Python also raised with the same text in 2 (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-resid-influence-allclasses-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

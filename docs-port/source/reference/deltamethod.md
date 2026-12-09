@@ -298,7 +298,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <dl class="ev">
 <dt>Group</dt><dd>deltamethod (coefficient vectors p = 1, 2, 3 with vcov, and rma FE/EE/DL fits; order 1 and 2; level 90/95/99; H0 0/1; edge cases and errors)</dd>
 <dt>R reference cases</dt><dd>272</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>272 of the 272 R cases matched, 0 did not; 21 of the 272 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 1.4e-15 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>272 of the 272 R cases matched, 0 did not; 21 of the 272 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 1.4e-15 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-deltamethod-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

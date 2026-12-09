@@ -5,7 +5,7 @@
 # `fitted`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fitted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fitted(x, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2238-L2246">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fitted Values for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.fitted(x, **ddd)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L2239-L2247">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -107,7 +107,7 @@ print(fitted(res))
 <dl class="ev">
 <dt>Group</dt><dd>fitted on all six model classes and edge inputs</dd>
 <dt>R reference cases</dt><dd>120</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>117 of the 120 compared R cases matched, 3 did not; 4 further cases were skipped and are not counted; 0 of the compared cases are R errors, which Python also raised with the same text in 0; of the 3 that did not match, 2 were classed as R numerical noise and 1 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>117 of the 120 compared R cases matched, 3 did not; 4 further cases were skipped and are not counted; 0 of the compared cases are R errors, which Python also raised with the same text in 0; of the 3 that did not match, 2 were classed as R numerical noise and 1 as differences of the package (first run on 5 December 2026 on the package as it stood at about 10:48 that morning (after the fixes made up to then, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-resid-influence-allclasses-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>3 case(s) did not match. 2 case(s) (ls16_c/fitted/default, ls3_a/fitted/default): weakly identified rma_ls scale model: R&#x27;s own value moves under a change of 1e-12 in one input by at least as much as the gap to Python, so it is classed as R numerical noise; 1 case(s) (ls16_ML/fitted/default): rma_ls fit by maximum likelihood with a flat likelihood: alpha is -27.58 in R and -23.33 in Python; R&#x27;s own value moves by 3.1 under a change of 1e-12 in one input and the gap is 4.2, so it is not shown to be noise and is counted as a difference of the package</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -115,7 +115,7 @@ print(fitted(res))
 <dl class="ev">
 <dt>Group</dt><dd>fitted() on rma_uni and rma_ls fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>33</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>33 of the 33 R cases matched, 0 did not; 0 of the 33 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.6e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>33 of the 33 R cases matched, 0 did not; 0 of the 33 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.6e-10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -123,7 +123,7 @@ print(fitted(res))
 <dl class="ev">
 <dt>Group</dt><dd>fitted() on rma_mv fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>8</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 5.1e-08 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 5.1e-08 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -131,7 +131,7 @@ print(fitted(res))
 <dl class="ev">
 <dt>Group</dt><dd>fitted() on rma_glmm fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>6</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 1.3e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 1.3e-05 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -139,7 +139,7 @@ print(fitted(res))
 <dl class="ev">
 <dt>Group</dt><dd>fitted() on rma_uni fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>3</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -147,7 +147,7 @@ print(fitted(res))
 <dl class="ev">
 <dt>Group</dt><dd>fitted() on rma_mv fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 0 of the 2 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

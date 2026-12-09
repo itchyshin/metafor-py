@@ -5,7 +5,7 @@
 # `BIC`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.BIC(x, *others, names=None, REML=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1648-L1661">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fit Statistics and Information Criteria for &#x27;rma&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.BIC(x, *others, names=None, REML=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/uni_methods.py#L1649-L1662">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -132,7 +132,7 @@ AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code clas
 <dl class="ev">
 <dt>Group</dt><dd>BIC() on rma_uni and rma_ls fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>33</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>33 of the 33 R cases matched, 0 did not; 0 of the 33 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.0e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>33 of the 33 R cases matched, 0 did not; 0 of the 33 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 4.0e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -140,7 +140,7 @@ AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code clas
 <dl class="ev">
 <dt>Group</dt><dd>BIC() on rma_mv fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>8</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.6e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>8 of the 8 R cases matched, 0 did not; 0 of the 8 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 3.6e-13 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -148,7 +148,7 @@ AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code clas
 <dl class="ev">
 <dt>Group</dt><dd>BIC() on rma_glmm fits (methods comparison)</dd>
 <dt>R reference cases</dt><dd>6</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 6.1e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0; largest relative gap among passing value cases 6.1e-07 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-mh-methods-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -156,7 +156,7 @@ AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code clas
 <dl class="ev">
 <dt>Group</dt><dd>BIC() on rma_uni fits (fits comparison)</dd>
 <dt>R reference cases</dt><dd>3</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 R cases matched, 0 did not; 0 of the 3 are R errors, which Python also raised with the same text in 0 (run on 3 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-fits-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -164,7 +164,7 @@ AICc      30.53015 28.292231</pre><p class="small ex-call">Printed by <code clas
 <dl class="ev">
 <dt>Group</dt><dd>BIC (one and two models)</dd>
 <dt>R reference cases</dt><dd>109</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>109 of the 109 R cases matched, 0 did not; 2 of the 109 are R errors, which Python also raised with the same text in 2 (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>109 of the 109 R cases matched, 0 did not; 2 of the 109 are R errors, which Python also raised with the same text in 2 (first run on 5 December 2026 on the package as it stood at about 10:51 that morning (after the fixes made earlier that morning, not blind to them); rerun on 6 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind to the fixes), with R 4.6.0 and <code>metafor</code> 5.3.4; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-predict-confint-allclasses-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

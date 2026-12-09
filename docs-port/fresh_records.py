@@ -57,6 +57,11 @@ _F = {
     "go": "record-glmm-optimum-py-fresh.json",                         # rma_glmm optimiser end points: note only (planning/w5/glmm-optimum)
     "lo": "record-ls-optimum-py-fresh.json",                           # rma.ls scale-model end points: note only (planning/w5/ls-optimum)
 }
+# 9 December 2026 (round 12): post-fix reruns, Python side only, of every comparison below except the 16 names with no R function ("ln") and the two optimum notes.  The record of each is a copy
+# of the record in the lane's "-r12" folder (planning/w5/py-*-r12), with the keys it does not carry (older rerun blocks) filled from the record it supersedes, so the wording of the rerun notes still has its counts.
+# `--sync` does not refresh these copies (their file names differ from the lane files); copy them again by hand if a lane re-runs.
+_F.update({'escalc': 'record-r12-escalc.json', 'helpers': 'record-r12-helpers.json', 'mh': 'record-r12-mh.json', 'infl': 'record-r12-infl.json', 'rp': 'record-r12-rp.json', 'plots': 'record-r12-plots.json', 'fits': 'record-r12-fits.json', 'wp5': 'record-r12-wp5.json', 'dm': 'record-r12-dm.json', 'ps': 'record-r12-ps.json', 'pd': 'record-r12-pd.json', 'ri': 'record-r12-ri.json', 'pc': 'record-r12-pc.json', 'us': 'record-r12-us.json', 'rt': 'record-r12-rt.json', 'as': 'record-r12-as.json', 'pf': 'record-r12-pf.json', 'pl': 'record-r12-pl.json', 'bt': 'record-r12-bt.json', 'oe': 'record-r12-oe.json', 'rc': 'record-r12-rc.json', 'ma': 'record-r12-ma.json', 'pb': 'record-r12-pb.json', 'gl': 'record-r12-gl.json', 'aw': 'record-r12-aw.json'})
+_R12_LANE = {'escalc': 'py-escalc-r12', 'helpers': 'py-helpers-reshape-r12', 'mh': 'py-mh-methods-r12', 'infl': 'py-influence-bias-r12', 'rp': 'py-robust-profile-r12', 'plots': 'py-plots-r12', 'fits': 'py-fits-r12', 'wp5': 'py-wp5-r12', 'dm': 'py-deltamethod-r12', 'ps': 'py-printers-selperm-r12', 'pd': 'py-plot-returns-dispatch-r12', 'ri': 'py-resid-influence-allclasses-r12', 'pc': 'py-predict-confint-allclasses-r12', 'us': 'py-update-simulate-allclasses-r12', 'rt': 'py-w2-result-types-r12', 'as': 'py-w2-asdf-se-listrma-r12', 'pf': 'py-w2-profile-matreg-fivenum-r12', 'pl': 'py-w2-plot-data-legacy-r12', 'bt': 'py-w2-bias-tests-allclasses-r12', 'oe': 'py-w2-options-emm-reporter-r12', 'rc': 'py-w2-r-containers-r12', 'ma': 'py-measure-attr-r12', 'pb': 'py-progbar-r12', 'gl': 'py-glmm-links-r12', 'aw': 'py-argsweep-r12'}
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -430,12 +435,36 @@ def _base_issues(cases, passes, r_err, r_same) -> list:
     return iss
 
 
+_R12_WHO = "; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder {lane})"
+_R12_LN = ("; a rerun of 9 December 2026 exists but is not used here, because the stored R output of this comparison names an old working folder that no longer exists, "
+           "so the post-fix rerun of 6 December 2026 stays the basis")
+_R12_REPAIR = {
+    "infl": "Script repairs of 8 December 2026, made after the results were seen (not blind) and carried in this rerun: the R wrapper had changed the text of an R error, and a named result vector was read as a single value; cases and tolerances unchanged.",
+    "rp": "Script repair of 8 December 2026, made after the results were seen (not blind): two value cases of rma.mv with one variance fixed had been written as error cases and so carried the closed-form tolerance; no tolerance value was changed.",
+    "us": "Script repair of 8 December 2026, made after the results were seen (not blind): the R and Python inputs of one simulate error case now have the same type (an integer vector).",
+    "bt": "Port fix of 9 December 2026: tes() with a zero sampling variance now stops with R's own message; the comparison was not changed. A knife-edge case of hettest with few studies was looked at and left as it is.",
+    "oe": "Script repair of 8 December 2026, made after the results were seen (not blind): arguments that R builds as lists are now passed to Python as R lists; cases and tolerances unchanged.",
+    "pl": "Port fix of 9 December 2026: forest and radial now record the graphics arguments they do not name on every drawing call, as R does; the comparison was not changed. Such arguments now appear in the recorded trace.",
+    "pf": "Script repair of 9 December 2026, made after the results were seen (not blind): the jitter check in R now also perturbs the block that the nearest-positive-definite step works on, and only the jitter result was regenerated; outcomes did not change, and printed-text differences stay failures.",
+    "rc": "Port fix of 9 December 2026: Factor and RFactor keep NaN as a level sorted last, and only None means missing, as in R; the comparison was not changed. Behaviour change: a float NaN passed as missing is now a level.",
+    "rt": "Script repair of 8 December 2026, made after the results were seen (not blind): the table that translates class names now reads three new result classes under R's names; R's class vector must still equal the Python class chain.",
+    "wp5": "Script repair of 8 December 2026, made after the results were seen (not blind): the adapter no longer stops on a result vector that gained a to_dict method; the package did not stop.",
+    "aw": "Port fix of 9 December 2026: forest and radial record the graphics arguments they do not name; the sweep itself was not changed.",
+}
+
+
 def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_same, max_gap, count_issues, tol_issue, gaps, set_aside=()):
     """set_aside: ids of the unmatched cases that the record classes as R numerical noise, given ONLY when every unmatched case of the group is one of them
     (then gaps is False unless something else is listed); status_policy.policy() reads Measured for such a group and the name-level label is 'Measured, K cases set aside'."""
     set_aside = list(set_aside)
     if set_aside:
         gap = (gap + ". " if gap and gap != "none among the cases run" else "") + f"Set aside as R numerical noise ({len(set_aside)}): " + ", ".join(set_aside)
+    if fid in _R12_LANE:
+        who = (who or "") + _R12_WHO.format(lane=_R12_LANE[fid])
+        if fid in _R12_REPAIR:
+            note = (note + " " if note else "") + _R12_REPAIR[fid]
+    elif fid == "ln":
+        who = (who or "") + _R12_LN
     e = dict(file_id=fid, cases=cases, passes=passes, tol=tol, gaps=gaps, label=label, rc=f"{cases}", py=py, gap=gap, note=note, who=who,
              r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside)
     e["line"] = quote_row(key, e)

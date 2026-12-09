@@ -5,7 +5,7 @@
 # `plot_selmodel`
 
 ```{raw} html
-<p class="rd-title sig-summary">Plot Method for Selection Model Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_selmodel(</span><span class="sig-l">    x, xlim=None, ylim=None, n=1000, prec=&quot;max&quot;, scale=False, ci=False,</span><span class="sig-l">    reps=1000, shade=True, rug=True, add=False, lty=(&#x27;solid&#x27;, &#x27;dotted&#x27;),</span><span class="sig-l">    lwd=(2, 1), draw=True, ax=None, seed=None, _dsim=None, **kw</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_selmodel_confint_plot.py#L379-L508">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Plot Method for Selection Model Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.plot_selmodel(</span><span class="sig-l">    x, xlim=None, ylim=None, n=1000, prec=&quot;max&quot;, scale=False, ci=False,</span><span class="sig-l">    reps=1000, shade=True, rug=True, add=False, lty=(&#x27;solid&#x27;, &#x27;dotted&#x27;),</span><span class="sig-l">    lwd=(2, 1), draw=True, ax=None, seed=None, _dsim=None, **kw</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_selmodel_confint_plot.py#L380-L509">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -136,7 +136,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <dl class="ev">
 <dt>Group</dt><dd>plot.rma.uni.selmodel (returned xs, ys, ys.lb, ys.ub for 16 selection types; errors)</dd>
 <dt>R reference cases</dt><dd>302</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>300 of the 302 R cases matched, 2 did not; 21 of the 302 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 4.0e-07 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>300 of the 302 R cases matched, 2 did not; 21 of the 302 are R errors, which Python also raised with the same text in 21; largest relative gap among passing value cases 4.0e-07 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-plot-returns-dispatch-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>2 case(s) did not match. sel/negexp/wald-scale, sel/negexp1/wald-scale: R noise: the gap at ys.ub[23] is 1.95e-8, while R&#x27;s own value moves by 1.21e-7 under a change of 1e-12 in one input (column maximum 2.30e-7). Set aside as R numerical noise (2): sel/negexp/wald-scale, sel/negexp1/wald-scale</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

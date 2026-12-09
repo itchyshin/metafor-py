@@ -39,7 +39,7 @@ with a common number of decimals unless scientific notation is narrower; NA as &
 <dl class="ev">
 <dt>Group</dt><dd>format(x, digits =) (compared with the base R function, not a <code>metafor</code> function)</dd>
 <dt>R reference cases</dt><dd>67</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>61 of the 67 R cases matched, 6 did not; 0 of the 67 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>61 of the 67 R cases matched, 6 did not; 0 of the 67 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-printers-selperm-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>6 case(s) did not match. fmt/tiny300, fmt/huge300, fmt/exp3-mixed, fmt/avogadro-d8: a fault of R&#x27;s parser on arm64, which reads the typed constant a few units in the last place off; on R&#x27;s own doubles <code>metafor</code> for Python&#x27;s strings equal R&#x27;s (diag-format-rdoubles.json in the suite). Counted as not matched by the declared input rule; not a recorded difference of the function; fmt/nan, fmt/nan-mid: NaN: <code>metafor</code> for Python keeps one missing-value code, so NaN prints as &#x27;NA&#x27; where R prints &#x27;NaN&#x27; (a design choice of <code>metafor</code> for Python, not changed)</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

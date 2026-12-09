@@ -225,7 +225,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 <dl class="ev">
 <dt>Group</dt><dd>aggregate() on escalc objects (struct CS, CAR, CS+CAR, ID, V; weighted; rho variants; edges)</dd>
 <dt>R reference cases</dt><dd>28</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>28 of the 28 R cases matched, 0 did not; 8 of the 28 are R errors, which Python also raised with the same text in 8 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>28 of the 28 R cases matched, 0 did not; 8 of the 28 are R errors, which Python also raised with the same text in 8 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-plot-returns-dispatch-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
@@ -233,7 +233,7 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 <dl class="ev">
 <dt>Group</dt><dd>aggregate() on a plain data frame and a list (compared with the base R behaviour, not a <code>metafor</code> function)</dd>
 <dt>R reference cases</dt><dd>2</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 2 of the 2 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>2 of the 2 R cases matched, 0 did not; 2 of the 2 are R errors, which Python also raised with the same text in 2 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of the Python side only on 7 December 2026, not blind; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-plot-returns-dispatch-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

@@ -5,7 +5,7 @@
 # `to_long`
 
 ```{raw} html
-<p class="rd-title sig-summary">Convert Data from Vector to Long Format</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.to_long(</span><span class="sig-l">    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,</span><span class="sig-l">    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,</span><span class="sig-l">    sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None,</span><span class="sig-l">    data=None, slab=None, subset=None, add=0.5, to=&quot;none&quot;, drop00=False,</span><span class="sig-l">    vlong=False, append=True, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L901-L1137">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Convert Data from Vector to Long Format</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.to_long(</span><span class="sig-l">    measure=None, ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None,</span><span class="sig-l">    x1i=None, x2i=None, t1i=None, t2i=None, m1i=None, m2i=None, sd1i=None,</span><span class="sig-l">    sd2i=None, xi=None, mi=None, ri=None, ti=None, sdi=None, ni=None,</span><span class="sig-l">    data=None, slab=None, subset=None, add=0.5, to=&quot;none&quot;, drop00=False,</span><span class="sig-l">    vlong=False, append=True, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L919-L1155">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

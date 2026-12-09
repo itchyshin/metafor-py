@@ -5,7 +5,7 @@
 # `head_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.head_escalc(x, n=6)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1707-L1739">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Methods for &#x27;escalc&#x27; Objects</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.head_escalc(x, n=6)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1720-L1752">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -147,7 +147,7 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 <dl class="ev">
 <dt>Group</dt><dd>head_escalc (the head of the escalc data sets)</dd>
 <dt>R reference cases</dt><dd>22</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 compared cases matched, 0 did not; first comparison 22 of 22; previous rerun 22 of 22 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>22 of the 22 compared cases matched, 0 did not; first comparison 22 of 22; previous rerun 22 of 22 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0); post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-measure-attr-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

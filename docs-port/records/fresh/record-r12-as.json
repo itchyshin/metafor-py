@@ -1,0 +1,7993 @@
+{
+ "lane": "py-w2-asdf-se-listrma-r4: post-fix rerun, not blind; py-w2-asdf-se-listrma-r2 (clean redo of the py-wp5 list.rma / as.data.frame / se groups on every model class and on edge inputs; R's as.data.frame.confint.rma read as a matrix)",
+ "port": "python",
+ "date": "2026-12-06",
+ "r": "R version 4.6.0 (2026-04-24) + metafor 5.3.4 (Rlib-5.3-4), run 2026-12-06 02:20:21; jitter oracle (1e-12 on one input) run 2026-12-06 02:22:42",
+ "python": "Python 3.13.2, NumPy 2.3.3, worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src), run 2026-12-09 09:57:01 to 2026-12-09 10:00:49 (227.4 s)",
+ "port_source_state": {
+  "note": "another team was editing the port source while this lane ran: the comparison is NOT blind to fixes made before the run",
+  "at_start": {
+   "head": "7ecfb37f3d9624892a9710f3314a7588fa3b7bc7",
+   "git_status_src": [
+    ""
+   ],
+   "newest_src_files": [
+    [
+     "2026-12-09 08:29:21",
+     "influence_diagnostics.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "_forest.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "rma_uni.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "mf_options.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "bias_tests.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_confint_rma_mv.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "confint_ls_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "rma_glmm.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_matreg_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "uni_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_other_rma_mv_extractor_diagnostic_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_selmodel_confint_plot.py"
+    ]
+   ],
+   "module_file": "/Users/z3437171/metafor-work/metafor-py-m2/src/metafor/__init__.py"
+  },
+  "at_end": {
+   "head": "7ecfb37f3d9624892a9710f3314a7588fa3b7bc7",
+   "git_status_src": [
+    ""
+   ],
+   "newest_src_files": [
+    [
+     "2026-12-09 08:29:21",
+     "influence_diagnostics.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "_forest.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "rma_uni.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "mf_options.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "bias_tests.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_confint_rma_mv.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "confint_ls_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "rma_glmm.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_matreg_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "uni_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_other_rma_mv_extractor_diagnostic_methods.py"
+    ],
+    [
+     "2026-12-09 08:29:15",
+     "tr_selmodel_confint_plot.py"
+    ]
+   ],
+   "module_file": "/Users/z3437171/metafor-work/metafor-py-m2/src/metafor/__init__.py"
+  }
+ },
+ "tolerance": {
+  "A": {
+   "atol": 1e-12,
+   "rtol": 1e-10
+  },
+  "B": {
+   "atol": 1e-08,
+   "rtol": 1e-06
+  }
+ },
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines (R printed at width 80)",
+ "tolerance_T": "R stops: the port must stop with the same message after whitespace normalisation",
+ "tolerance_N": "NA positions and row counts must agree",
+ "tolerance_kind_rule": "A or B per case, typed in spec.json before the first run",
+ "names_rule": "names compared whenever the port result carries names; R names with no port names are counted in cases_with_unnamed_result_where_R_names, not failed",
+ "skip_rule": "not counted: cases of a model whose R fit stops (except its fit case), cases needing a list.rma whose R producer stops or does not return a list.rma",
+ "first_compare": "frozen in first-compare/ (SHA256SUMS); this record is computed from it; nothing was rerun or changed after it",
+ "groups": {
+  "rma.uni": {
+   "cases": 1960,
+   "passed": 1730,
+   "failed": 20,
+   "skipped": 210,
+   "r_errors": 52,
+   "r_errors_same_text": 34,
+   "kindA": 1155,
+   "kindB": 509,
+   "kindS": 86
+  },
+  "rma.ls": {
+   "cases": 549,
+   "passed": 403,
+   "failed": 54,
+   "skipped": 92,
+   "r_errors": 15,
+   "r_errors_same_text": 15,
+   "kindA": 0,
+   "kindB": 435,
+   "kindS": 22
+  },
+  "selmodel": {
+   "cases": 246,
+   "passed": 132,
+   "failed": 37,
+   "skipped": 77,
+   "r_errors": 26,
+   "r_errors_same_text": 26,
+   "kindA": 0,
+   "kindB": 163,
+   "kindS": 6
+  },
+  "rma.mh": {
+   "cases": 437,
+   "passed": 395,
+   "failed": 2,
+   "skipped": 40,
+   "r_errors": 121,
+   "r_errors_same_text": 119,
+   "kindA": 373,
+   "kindB": 0,
+   "kindS": 24
+  },
+  "rma.peto": {
+   "cases": 350,
+   "passed": 318,
+   "failed": 2,
+   "skipped": 30,
+   "r_errors": 104,
+   "r_errors_same_text": 102,
+   "kindA": 296,
+   "kindB": 0,
+   "kindS": 24
+  },
+  "rma.glmm": {
+   "cases": 248,
+   "passed": 176,
+   "failed": 0,
+   "skipped": 72,
+   "r_errors": 80,
+   "r_errors_same_text": 80,
+   "kindA": 0,
+   "kindB": 164,
+   "kindS": 12
+  },
+  "rma.mv": {
+   "cases": 621,
+   "passed": 450,
+   "failed": 8,
+   "skipped": 163,
+   "r_errors": 23,
+   "r_errors_same_text": 19,
+   "kindA": 166,
+   "kindB": 262,
+   "kindS": 30
+  },
+  "matreg": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 4,
+   "kindB": 0,
+   "kindS": 0
+  },
+  "other": {
+   "cases": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 11,
+   "r_errors_same_text": 11,
+   "kindA": 10,
+   "kindB": 0,
+   "kindS": 1
+  }
+ },
+ "edges": {
+  "none": {
+   "cases": 1848,
+   "passed": 1540,
+   "failed": 45,
+   "skipped": 263,
+   "r_errors": 172,
+   "r_errors_same_text": 170,
+   "kindA": 729,
+   "kindB": 785,
+   "kindS": 71
+  },
+  "NA": {
+   "cases": 933,
+   "passed": 761,
+   "failed": 20,
+   "skipped": 152,
+   "r_errors": 41,
+   "r_errors_same_text": 39,
+   "kindA": 500,
+   "kindB": 257,
+   "kindS": 24
+  },
+  "k1": {
+   "cases": 274,
+   "passed": 175,
+   "failed": 22,
+   "skipped": 77,
+   "r_errors": 71,
+   "r_errors_same_text": 49,
+   "kindA": 169,
+   "kindB": 4,
+   "kindS": 24
+  },
+  "k2": {
+   "cases": 283,
+   "passed": 281,
+   "failed": 2,
+   "skipped": 0,
+   "r_errors": 62,
+   "r_errors_same_text": 62,
+   "kindA": 190,
+   "kindB": 57,
+   "kindS": 36
+  },
+  "k3": {
+   "cases": 292,
+   "passed": 283,
+   "failed": 9,
+   "skipped": 0,
+   "r_errors": 43,
+   "r_errors_same_text": 43,
+   "kindA": 77,
+   "kindB": 179,
+   "kindS": 36
+  },
+  "ties": {
+   "cases": 232,
+   "passed": 217,
+   "failed": 0,
+   "skipped": 15,
+   "r_errors": 12,
+   "r_errors_same_text": 12,
+   "kindA": 151,
+   "kindB": 58,
+   "kindS": 8
+  },
+  "tau2zero": {
+   "cases": 277,
+   "passed": 221,
+   "failed": 25,
+   "skipped": 31,
+   "r_errors": 6,
+   "r_errors_same_text": 6,
+   "kindA": 60,
+   "kindB": 180,
+   "kindS": 6
+  },
+  "vi0": {
+   "cases": 143,
+   "passed": 17,
+   "failed": 0,
+   "skipped": 126,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 15,
+   "kindB": 2,
+   "kindS": 0
+  },
+  "zerocell": {
+   "cases": 144,
+   "passed": 124,
+   "failed": 0,
+   "skipped": 20,
+   "r_errors": 23,
+   "r_errors_same_text": 23,
+   "kindA": 113,
+   "kindB": 11,
+   "kindS": 0
+  }
+ },
+ "total": {
+  "cases": 4426,
+  "passed": 3619,
+  "failed": 123,
+  "skipped": 684,
+  "r_errors": 433,
+  "r_errors_same_text": 407,
+  "kindA": 2004,
+  "kindB": 1533,
+  "kindS": 205
+ },
+ "counted": 3742,
+ "failure_classes": {
+  "3 R fault": 22,
+  "1 port bug": 10,
+  "2 R numerical noise": 34,
+  "U undecided (R not reproducible under jitter; automatic rule not met)": 57
+ },
+ "failure_class_note": "class U (undecided) is a deviation from TOLERANCE.md's four classes: R is not reproducible under the 1e-12 jitter but the automatic noise rule is not met; not counted as matched, not as port bugs",
+ "failures": [
+  {
+   "id": "uk1_FE/vsub/obs/block12",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_FE/vsub/obs/row1",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_FE/vsub/obs/col1-nodrop",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_FE/vsub/obs/cell11",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_FE/vsub/obs/minus1",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_FE/vprint/obs/default",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "uk1_FE/vprint/fitted/default",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "uk1_FE/vprint/fitted/digits=2",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "uk1_FE/vprint/obs/block12",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_DL/vsub/obs/block12",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_DL/vsub/obs/row1",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_DL/vsub/obs/col1-nodrop",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_DL/vsub/obs/cell11",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_DL/vsub/obs/minus1",
+   "fn": "[.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk1_DL/vprint/obs/default",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "uk1_DL/vprint/fitted/default",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "uk1_DL/vprint/fitted/digits=2",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "uk1_DL/vprint/obs/block12",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: incorrect number of dimensions | Python: tuple index out of range"
+   ]
+  },
+  {
+   "id": "uk2_REML/vprint/obs/default",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "1 port bug",
+   "sub": "print differs at a rounding tie: tau2 differs from R in the last bit (R 0.09995000000000001 prints 0.100, port 0.09994999999999999 prints 0.0999)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "TEXT: text: 3 of 4 lines differ (R 4 lines, Python 4); first at line 2: R '      1     2' | Python '       1      2'"
+   ]
+  },
+  {
+   "id": "uk2_REML/vprint/obs/block12",
+   "fn": "print.vcovmat",
+   "group": "rma.uni",
+   "edge": "k2",
+   "klass": "1 port bug",
+   "sub": "print differs at a rounding tie: tau2 differs from R in the last bit (R 0.09995000000000001 prints 0.100, port 0.09994999999999999 prints 0.0999)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "TEXT: text: 3 of 4 lines differ (R 4 lines, Python 4); first at line 2: R '      1     2' | Python '       1      2'"
+   ]
+  },
+  {
+   "id": "ls10_wp5/fit",
+   "fn": "fit",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 8.67e-05 under 1e-12 jitter, gap to the port 2.34e-05)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: alpha[1]: R -3.75621467429034 vs Python -3.756238060027079 (abs 2.34e-05, rel 6.23e-06)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/se/default",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.alpha[0]: R 41725.3238036115 vs Python 41991.513813716396 (abs 266, rel 0.00638)",
+    "NUM: result.alpha[1]: R 38841.2857575857 vs Python 43137.985984316656 (abs 4.3e+03, rel 0.111)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/se/type=alpha",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 41725.3238036115 vs Python 41991.513813716396 (abs 266, rel 0.00638)",
+    "NUM: result[1]: R 38841.2857575857 vs Python 43137.985984316656 (abs 4.3e+03, rel 0.111)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.alpha[0]: R 1741002646.51623 vs Python 1763287232.367535 (abs 2.23e+07, rel 0.0128)",
+    "NUM: values.alpha[1]: R -26095818.0706316 vs Python 99891848.27789737 (abs 1.26e+08, rel 4.83)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/vcov/alpha",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 1741002646.51623 vs Python 1763287232.367535 (abs 2.23e+07, rel 0.0128)",
+    "NUM: values[1]: R -26095818.0706316 vs Python 99891848.27789737 (abs 1.26e+08, rel 4.83)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000954 under 1e-12 jitter, gap to the port 0.000257)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R -3.75621467429034 vs Python -3.756238060027079 (abs 2.34e-05, rel 6.23e-06)",
+    "NUM: result[3]: R -41.3183614171938 vs Python -41.31861866029787 (abs 0.000257, rel 6.23e-06)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/anova/att=2/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$pval[0]: R 0.999922839174024 vs Python 0.9999305242402347 (abs 7.69e-06, rel 7.69e-06)",
+    "NUM: result$pval[0]: R 0.999922839174024 vs Python 0.9999305242402347 (abs 7.69e-06, rel 7.69e-06)"
+   ]
+  },
+  {
+   "id": "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$estimate[0]: R -3.75621467429034 vs Python -3.756238060027079 (abs 2.34e-05, rel 6.23e-06)",
+    "NUM: result$se[0]: R 38841.2857575857 vs Python 43137.985984316656 (abs 4.3e+03, rel 0.111)"
+   ]
+  },
+  {
+   "id": "ls10_slab/fit",
+   "fn": "fit",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 8.67e-05 under 1e-12 jitter, gap to the port 2.34e-05)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: alpha[1]: R -3.75621467429034 vs Python -3.756238060027079 (abs 2.34e-05, rel 6.23e-06)"
+   ]
+  },
+  {
+   "id": "ls10_slab/se/default",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.alpha[0]: R 41725.3238036115 vs Python 41991.513813716396 (abs 266, rel 0.00638)",
+    "NUM: result.alpha[1]: R 38841.2857575857 vs Python 43137.985984316656 (abs 4.3e+03, rel 0.111)"
+   ]
+  },
+  {
+   "id": "ls10_slab/se/type=alpha",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 41725.3238036115 vs Python 41991.513813716396 (abs 266, rel 0.00638)",
+    "NUM: result[1]: R 38841.2857575857 vs Python 43137.985984316656 (abs 4.3e+03, rel 0.111)"
+   ]
+  },
+  {
+   "id": "ls10_slab/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.alpha[0]: R 1741002646.51623 vs Python 1763287232.367535 (abs 2.23e+07, rel 0.0128)",
+    "NUM: values.alpha[1]: R -26095818.0706316 vs Python 99891848.27789737 (abs 1.26e+08, rel 4.83)"
+   ]
+  },
+  {
+   "id": "ls10_slab/vcov/alpha",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 1741002646.51623 vs Python 1763287232.367535 (abs 2.23e+07, rel 0.0128)",
+    "NUM: values[1]: R -26095818.0706316 vs Python 99891848.27789737 (abs 1.26e+08, rel 4.83)"
+   ]
+  },
+  {
+   "id": "ls10_slab/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000954 under 1e-12 jitter, gap to the port 0.000257)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R -3.75621467429034 vs Python -3.756238060027079 (abs 2.34e-05, rel 6.23e-06)",
+    "NUM: result[3]: R -41.3183614171938 vs Python -41.31861866029787 (abs 0.000257, rel 6.23e-06)"
+   ]
+  },
+  {
+   "id": "ls10_slab/anova/att=2/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$pval[0]: R 0.999922839174024 vs Python 0.9999305242402347 (abs 7.69e-06, rel 7.69e-06)",
+    "NUM: result$pval[0]: R 0.999922839174024 vs Python 0.9999305242402347 (abs 7.69e-06, rel 7.69e-06)"
+   ]
+  },
+  {
+   "id": "ls10_slab/anova/Z=(0_1)/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$estimate[0]: R -3.75621467429034 vs Python -3.756238060027079 (abs 2.34e-05, rel 6.23e-06)",
+    "NUM: result$se[0]: R 38841.2857575857 vs Python 43137.985984316656 (abs 4.3e+03, rel 0.111)"
+   ]
+  },
+  {
+   "id": "ls16_a/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[2]: R -17.4105575633929 vs Python -16.34350623433599 (abs 1.07, rel 0.0613)",
+    "NUM: result[2]: R -17.4105575633929 vs Python -16.34350623433599 (abs 1.07, rel 0.0613)"
+   ]
+  },
+  {
+   "id": "ls16_a/confint/alpha=1/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R -17.4105575633929 vs Python -16.34350623433599 (abs 1.07, rel 0.0613)",
+    "NUM: result[1]: R -17.4105575633929 vs Python -16.34350623433599 (abs 1.07, rel 0.0613)"
+   ]
+  },
+  {
+   "id": "ls16_b/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 2.71e-06 under 1e-12 jitter, gap to the port 1.38e-06)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.alpha[2]: R -0.0729489631411692 vs Python -0.07294869525316369 (abs 2.68e-07, rel 3.67e-06)",
+    "NUM: values.alpha[5]: R 0.0164212580238433 vs Python 0.01642111933005858 (abs 1.39e-07, rel 8.45e-06)"
+   ]
+  },
+  {
+   "id": "ls16_b/vcov/alpha",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 2.71e-06 under 1e-12 jitter, gap to the port 1.38e-06)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[2]: R -0.0729489631411692 vs Python -0.07294869525316369 (abs 2.68e-07, rel 3.67e-06)",
+    "NUM: values[5]: R 0.0164212580238433 vs Python 0.01642111933005858 (abs 1.39e-07, rel 8.45e-06)"
+   ]
+  },
+  {
+   "id": "ls16_ML/fit",
+   "fn": "fit",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.453 under 1e-12 jitter (tolerance exceeded), gap to the port 0.985",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: alpha[0]: R -25.3549715457342 vs Python -24.370054281622057 (abs 0.985, rel 0.0388)",
+    "NUM: alpha[1]: R 22.0925383440964 vs Python 21.1076206023883 (abs 0.985, rel 0.0446)"
+   ]
+  },
+  {
+   "id": "ls16_ML/se/default",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.alpha[0]: R 474329.780775963 vs Python 70750.87967812578 (abs 4.04e+05, rel 0.851)",
+    "NUM: result.alpha[1]: R 474329.780784136 vs Python 70750.87968222702 (abs 4.04e+05, rel 0.851)"
+   ]
+  },
+  {
+   "id": "ls16_ML/se/type=alpha",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 474329.780775963 vs Python 70750.87967812578 (abs 4.04e+05, rel 0.851)",
+    "NUM: result[1]: R 474329.780784136 vs Python 70750.87968222702 (abs 4.04e+05, rel 0.851)"
+   ]
+  },
+  {
+   "id": "ls16_ML/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 2.15e+11 under 1e-12 jitter (tolerance exceeded), gap to the port 2.2e+11",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.alpha[0]: R 224988740930.973 vs Python 5005686975.228632 (abs 2.2e+11, rel 0.978)",
+    "NUM: values.alpha[1]: R -224988740934.388 vs Python -5005686975.05651 (abs 2.2e+11, rel 0.978)"
+   ]
+  },
+  {
+   "id": "ls16_ML/vcov/alpha",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 2.15e+11 under 1e-12 jitter (tolerance exceeded), gap to the port 2.2e+11",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 224988740930.973 vs Python 5005686975.228632 (abs 2.2e+11, rel 0.978)",
+    "NUM: values[1]: R -224988740934.388 vs Python -5005686975.05651 (abs 2.2e+11, rel 0.978)"
+   ]
+  },
+  {
+   "id": "ls16_ML/predict/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: result.pi_lb[0]: R -0.03471137363615 vs Python -0.03471128501514703 (abs 8.86e-08, rel 2.55e-06)",
+    "NUM: result.pi_lb[1]: R -0.00020221100088702 vs Python -0.00020212087825138836 (abs 9.01e-08, rel 0.000446)"
+   ]
+  },
+  {
+   "id": "ls16_ML/predict/default/as.data.frame",
+   "fn": "as.data.frame.list.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$pi.lb[0]: R -0.03471137363615 vs Python -0.03471128501514703 (abs 8.86e-08, rel 2.55e-06)",
+    "NUM: result$pi.lb[1]: R -0.00020221100088702 vs Python -0.00020212087825138836 (abs 9.01e-08, rel 0.000446)"
+   ]
+  },
+  {
+   "id": "ls16_ML/predict/default/as.matrix",
+   "fn": "as.matrix.list.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[64]: R -0.03471137363615 vs Python -0.03471128501514703 (abs 8.86e-08, rel 2.55e-06)",
+    "NUM: result[65]: R -0.00020221100088702 vs Python -0.00020212087825138836 (abs 9.01e-08, rel 0.000446)"
+   ]
+  },
+  {
+   "id": "ls16_ML/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 4.99 under 1e-12 jitter (tolerance exceeded), gap to the port 10.8",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R -25.3549715457342 vs Python -24.370054281622057 (abs 0.985, rel 0.0388)",
+    "NUM: result[1]: R 22.0925383440964 vs Python 21.1076206023883 (abs 0.985, rel 0.0446)"
+   ]
+  },
+  {
+   "id": "ls16_ML/confint/alpha=1/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 4.99 under 1e-12 jitter (tolerance exceeded), gap to the port 10.8",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R -25.3549715457342 vs Python -24.370054281622057 (abs 0.985, rel 0.0388)",
+    "NUM: result[1]: R -278.904687003076 vs Python -268.0705970978426 (abs 10.8, rel 0.0388)"
+   ]
+  },
+  {
+   "id": "ls16_ML/anova/att=2/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.000134 under 1e-12 jitter (tolerance exceeded), gap to the port 0.000201",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$QS[0]: R 2.16935411278333e-09 vs Python 8.900509553383832e-08 (abs 8.68e-08, rel 40)",
+    "NUM: result$pval[0]: R 0.999962837468864 vs Python 0.9997619613435234 (abs 0.000201, rel 0.000201)"
+   ]
+  },
+  {
+   "id": "ls16_ML/anova/Z=(0_1)/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "none",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$estimate[0]: R 22.0925383440964 vs Python 21.1076206023883 (abs 0.985, rel 0.0446)",
+    "NUM: result$se[0]: R 474329.780784136 vs Python 70750.87968222702 (abs 4.04e+05, rel 0.851)"
+   ]
+  },
+  {
+   "id": "ls16NA/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 1.12e-08; port returns NA where R returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NA: result[2]: R -17.402238390378 vs Python None",
+    "NA: result[2]: R -17.402238390378 vs Python None"
+   ]
+  },
+  {
+   "id": "ls16NA/confint/alpha=1/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 3.14e-09; port returns NA where R returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NA: result[1]: R -17.402238390378 vs Python None",
+    "NA: result[1]: R -17.402238390378 vs Python None"
+   ]
+  },
+  {
+   "id": "ls16NA_excl/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 1.12e-08; port returns NA where R returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NA: result[2]: R -17.402238390378 vs Python None",
+    "NA: result[2]: R -17.402238390378 vs Python None"
+   ]
+  },
+  {
+   "id": "ls16NA_excl/confint/alpha=1/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "rma.ls",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 3.14e-09; port returns NA where R returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NA: result[1]: R -17.402238390378 vs Python None",
+    "NA: result[1]: R -17.402238390378 vs Python None"
+   ]
+  },
+  {
+   "id": "lsk3/fit",
+   "fn": "fit",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.888 under 1e-12 jitter (tolerance exceeded), gap to the port 1.1",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: alpha[0]: R 10.122756431555 vs Python 10.563088299952817 (abs 0.44, rel 0.0435)",
+    "NUM: alpha[1]: R -28.6096187311915 vs Python -29.710448402275613 (abs 1.1, rel 0.0385)"
+   ]
+  },
+  {
+   "id": "lsk3/se/default",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.alpha[0]: R 51445.6226648542 vs Python 80817.41283370242 (abs 2.94e+04, rel 0.571)",
+    "NUM: result.alpha[1]: R 128614.056581396 vs Python 202043.53203209545 (abs 7.34e+04, rel 0.571)"
+   ]
+  },
+  {
+   "id": "lsk3/se/type=alpha",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 51445.6226648542 vs Python 80817.41283370242 (abs 2.94e+04, rel 0.571)",
+    "NUM: result[1]: R 128614.056581396 vs Python 202043.53203209545 (abs 7.34e+04, rel 0.571)"
+   ]
+  },
+  {
+   "id": "lsk3/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 1.63e+10 under 1e-12 jitter (tolerance exceeded), gap to the port 2.43e+10",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.alpha[0]: R 2646652091.37456 vs Python 6531454217.133087 (abs 3.88e+09, rel 1.47)",
+    "NUM: values.alpha[1]: R -6616630220.78024 vs Python -16328635535.114796 (abs 9.71e+09, rel 1.47)"
+   ]
+  },
+  {
+   "id": "lsk3/vcov/alpha",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 1.63e+10 under 1e-12 jitter (tolerance exceeded), gap to the port 2.43e+10",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 2646652091.37456 vs Python 6531454217.133087 (abs 3.88e+09, rel 1.47)",
+    "NUM: values[1]: R -6616630220.78024 vs Python -16328635535.114796 (abs 9.71e+09, rel 1.47)"
+   ]
+  },
+  {
+   "id": "lsk3/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 9.76 under 1e-12 jitter (tolerance exceeded), gap to the port 12.1",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 10.122756431555 vs Python 10.563088299952817 (abs 0.44, rel 0.0435)",
+    "NUM: result[1]: R -28.6096187311915 vs Python -29.710448402275613 (abs 1.1, rel 0.0385)"
+   ]
+  },
+  {
+   "id": "lsk3/confint/alpha=1/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 3.91 under 1e-12 jitter (tolerance exceeded), gap to the port 4.84",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 10.122756431555 vs Python 10.563088299952817 (abs 0.44, rel 0.0435)",
+    "NUM: result[1]: R -91.1048078839951 vs Python -95.06779469957536 (abs 3.96, rel 0.0435)"
+   ]
+  },
+  {
+   "id": "lsk3/anova/att=2/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 4.77e-05 under 1e-12 jitter (tolerance exceeded), gap to the port 6.02e-05",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$QS[0]: R 4.94820025730976e-08 vs Python 2.1623625376524692e-08 (abs 2.79e-08, rel 0.563)",
+    "NUM: result$pval[0]: R 0.999822514167622 vs Python 0.9998826712849906 (abs 6.02e-05, rel 6.02e-05)"
+   ]
+  },
+  {
+   "id": "lsk3/anova/Z=(0_1)/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "k3",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$estimate[0]: R -28.6096187311915 vs Python -29.710448402275613 (abs 1.1, rel 0.0385)",
+    "NUM: result$se[0]: R 128614.056581396 vs Python 202043.53203209545 (abs 7.34e+04, rel 0.571)"
+   ]
+  },
+  {
+   "id": "lszh/fit",
+   "fn": "fit",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000197 under 1e-12 jitter, gap to the port 4.17e-05)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: alpha[0]: R -24.7521519246968 vs Python -24.75211025306563 (abs 4.17e-05, rel 1.68e-06)",
+    "NUM: alpha[1]: R -9.57962419372553 vs Python -9.579600696886557 (abs 2.35e-05, rel 2.45e-06)"
+   ]
+  },
+  {
+   "id": "lszh/se/default",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.alpha[0]: R 34582.8383627599 vs Python 34058.187214340534 (abs 525, rel 0.0152)",
+    "NUM: result.alpha[1]: R 326451.050911095 vs Python 105072.23458870259 (abs 2.21e+05, rel 0.678)"
+   ]
+  },
+  {
+   "id": "lszh/se/type=alpha",
+   "fn": "se.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 34582.8383627599 vs Python 34058.187214340534 (abs 525, rel 0.0152)",
+    "NUM: result[1]: R 326451.050911095 vs Python 105072.23458870259 (abs 2.21e+05, rel 0.678)"
+   ]
+  },
+  {
+   "id": "lszh/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.alpha[0]: R 1195972709.22478 vs Python 1159960116.3270688 (abs 3.6e+07, rel 0.0301)",
+    "NUM: values.alpha[1]: R -2011948550.80367 vs Python 467471603.08298 (abs 2.48e+09, rel 1.23)"
+   ]
+  },
+  {
+   "id": "lszh/vcov/alpha",
+   "fn": "vcov.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 1195972709.22478 vs Python 1159960116.3270688 (abs 3.6e+07, rel 0.0301)",
+    "NUM: values[1]: R -2011948550.80367 vs Python 467471603.08298 (abs 2.48e+09, rel 1.23)"
+   ]
+  },
+  {
+   "id": "lszh/confint/default/as.data.frame",
+   "fn": "as.data.frame.list.confint.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00217 under 1e-12 jitter, gap to the port 0.000458)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R -24.7521519246968 vs Python -24.75211025306563 (abs 4.17e-05, rel 1.68e-06)",
+    "NUM: result[1]: R -9.57962419372553 vs Python -9.579600696886557 (abs 2.35e-05, rel 2.45e-06)"
+   ]
+  },
+  {
+   "id": "lszh/confint/alpha=1/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00217 under 1e-12 jitter, gap to the port 0.000458)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R -24.7521519246968 vs Python -24.75211025306563 (abs 4.17e-05, rel 1.68e-06)",
+    "NUM: result[1]: R -272.273671171664 vs Python -272.27321278372193 (abs 0.000458, rel 1.68e-06)"
+   ]
+  },
+  {
+   "id": "lszh/anova/att=2/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$pval[0]: R 0.999976586277728 vs Python 0.9999272556112085 (abs 4.93e-05, rel 4.93e-05)",
+    "NUM: result$pval[0]: R 0.999976586277728 vs Python 0.9999272556112085 (abs 4.93e-05, rel 4.93e-05)"
+   ]
+  },
+  {
+   "id": "lszh/anova/Z=(0_1)/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "rma.ls",
+   "edge": "tau2zero",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R's value turns NA under the 1e-12 jitter; the port returns a number",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$estimate[0]: R -9.57962419372553 vs Python -9.579600696886557 (abs 2.35e-05, rel 2.45e-06)",
+    "NUM: result$se[0]: R 326451.050911095 vs Python 105072.23458870259 (abs 2.21e+05, rel 0.678)"
+   ]
+  },
+  {
+   "id": "sel_beta/fit",
+   "fn": "fit",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 1.37e-05 under 1e-12 jitter, gap to the port 5.47e-06)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: se[0]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/se/default",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000681 under 1e-12 jitter, gap to the port 0.000272)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.beta[0]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)",
+    "NUM: result.delta[0]: R 0.358913460317667 vs Python 0.35893037032931446 (abs 1.69e-05, rel 4.71e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/se/type=beta",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 1.37e-05 under 1e-12 jitter, gap to the port 5.47e-06)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)",
+    "NUM: result[0]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/se/type=delta",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000681 under 1e-12 jitter, gap to the port 0.000272)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 0.358913460317667 vs Python 0.35893037032931446 (abs 1.69e-05, rel 4.71e-05)",
+    "NUM: result[1]: R 1.27586327445943 vs Python 1.2761357714059645 (abs 0.000272, rel 0.000214)"
+   ]
+  },
+  {
+   "id": "sel_beta/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00174 under 1e-12 jitter, gap to the port 0.000695)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.beta[0]: R 0.022571715889744 vs Python 0.022573360566938136 (abs 1.64e-06, rel 7.29e-05)",
+    "NUM: values.delta[0]: R 0.128818871997202 vs Python 0.12883101074473882 (abs 1.21e-05, rel 9.42e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/vcov/fitted",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 4.11e-06 under 1e-12 jitter, gap to the port 1.64e-06)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 0.022571715889744 vs Python 0.022573360566938136 (abs 1.64e-06, rel 7.29e-05)",
+    "NUM: values[1]: R 0.022571715889744 vs Python 0.022573360566938136 (abs 1.64e-06, rel 7.29e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/vcov/delta",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00174 under 1e-12 jitter, gap to the port 0.000695)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 0.128818871997202 vs Python 0.12883101074473882 (abs 1.21e-05, rel 9.42e-05)",
+    "NUM: values[1]: R -0.215053647396211 vs Python -0.215145523990931 (abs 9.19e-05, rel 0.000427)"
+   ]
+  },
+  {
+   "id": "sel_beta/predict/default/obj",
+   "fn": "producer (set-up)",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: result.se[0]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)",
+    "NUM: result.ci_lb[0]: R 0.446522412569376 vs Python 0.44651168511821615 (abs 1.07e-05, rel 2.4e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/predict/default/as.data.frame",
+   "fn": "as.data.frame.list.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$se[0]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)",
+    "NUM: result$ci.lb[0]: R 0.446522412569376 vs Python 0.44651168511821615 (abs 1.07e-05, rel 2.4e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/predict/default/as.matrix",
+   "fn": "as.matrix.list.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R 0.150238862781053 vs Python 0.15024433622249506 (abs 5.47e-06, rel 3.64e-05)",
+    "NUM: result[2]: R 0.446522412569376 vs Python 0.44651168511821615 (abs 1.07e-05, rel 2.4e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/confint/fixed=True/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R 0.446522412569376 vs Python 0.44651168511821615 (abs 1.07e-05, rel 2.4e-05)",
+    "NUM: result[2]: R 1.03544793282761 vs Python 1.0354586608726501 (abs 1.07e-05, rel 1.04e-05)"
+   ]
+  },
+  {
+   "id": "sel_beta/anova/default/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00443 under 1e-12 jitter, gap to the port 0.00177)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$QM[0]: R 24.3250902519332 vs Python 24.32331796459435 (abs 0.00177, rel 7.29e-05)",
+    "NUM: result$QM[0]: R 24.3250902519332 vs Python 24.32331796459435 (abs 0.00177, rel 7.29e-05)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/fit",
+   "fn": "fit",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00016 under 1e-12 jitter, gap to the port 0.00014)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: se[0]: R 0.204403403484566 vs Python 0.2042638291133677 (abs 0.00014, rel 0.000683)",
+    "NUM: se[1]: R 0.0763861747632362 vs Python 0.07637348814648093 (abs 1.27e-05, rel 0.000166)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/se/default",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.0025 under 1e-12 jitter, gap to the port 0.00219)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.beta[0]: R 0.204403403484566 vs Python 0.2042638291133677 (abs 0.00014, rel 0.000683)",
+    "NUM: result.beta[1]: R 0.0763861747632362 vs Python 0.07637348814648093 (abs 1.27e-05, rel 0.000166)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/se/type=beta",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00016 under 1e-12 jitter, gap to the port 0.00014)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 0.204403403484566 vs Python 0.2042638291133677 (abs 0.00014, rel 0.000683)",
+    "NUM: result[1]: R 0.0763861747632362 vs Python 0.07637348814648093 (abs 1.27e-05, rel 0.000166)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/se/type=delta",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.0025 under 1e-12 jitter, gap to the port 0.00219)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 1.82634057182324 vs Python 1.8241503720678836 (abs 0.00219, rel 0.0012)",
+    "NUM: result[0]: R 1.82634057182324 vs Python 1.8241503720678836 (abs 0.00219, rel 0.0012)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00915 under 1e-12 jitter, gap to the port 0.008)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.beta[0]: R 0.0417807513560743 vs Python 0.04172371188405509 (abs 5.7e-05, rel 0.00137)",
+    "NUM: values.beta[1]: R -0.0126427728680969 vs Python -0.01263225896337562 (abs 1.05e-05, rel 0.000832)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/vcov/fitted",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 5.99e-05 under 1e-12 jitter, gap to the port 5.24e-05)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 0.0293944549456209 vs Python 0.02934863984335013 (abs 4.58e-05, rel 0.00156)",
+    "NUM: values[1]: R 0.0265403400927913 vs Python 0.02649739894722408 (abs 4.29e-05, rel 0.00162)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/vcov/delta",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00915 under 1e-12 jitter, gap to the port 0.008)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 3.33551988428764 vs Python 3.327524579915398 (abs 0.008, rel 0.0024)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/predict/default/obj",
+   "fn": "producer (set-up)",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: result.se[0]: R 0.171448111525385 vs Python 0.1713144472697797 (abs 0.000134, rel 0.00078)",
+    "NUM: result.se[1]: R 0.155656711859095 vs Python 0.15552737532397556 (abs 0.000129, rel 0.000831)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/predict/default/as.data.frame",
+   "fn": "as.data.frame.list.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$se[0]: R 0.171448111525385 vs Python 0.1713144472697797 (abs 0.000134, rel 0.00078)",
+    "NUM: result$se[1]: R 0.155656711859095 vs Python 0.15552737532397556 (abs 0.000129, rel 0.000831)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/predict/default/as.matrix",
+   "fn": "as.matrix.list.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[16]: R 0.171448111525385 vs Python 0.1713144472697797 (abs 0.000134, rel 0.00078)",
+    "NUM: result[17]: R 0.155656711859095 vs Python 0.15552737532397556 (abs 0.000129, rel 0.000831)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/confint/fixed=True/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.000313 under 1e-12 jitter, gap to the port 0.000274)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[2]: R -0.0462073304626465 vs Python -0.04593377034503249 (abs 0.000274, rel 0.00592)",
+    "NUM: result[3]: R -0.0774308178871433 vs Python -0.0774059509968395 (abs 2.49e-05, rel 0.000321)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/anova/default/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00034 under 1e-12 jitter, gap to the port 0.000298)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$QM[0]: R 0.895461301563472 vs Python 0.8957588606256085 (abs 0.000298, rel 0.000332)",
+    "NUM: result$pval[0]: R 0.344001625331964 vs Python 0.3439214677689628 (abs 8.02e-05, rel 0.000233)"
+   ]
+  },
+  {
+   "id": "sel_power_m1/anova/btt=2/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "selmodel",
+   "edge": "none",
+   "klass": "2 R numerical noise",
+   "sub": "automatic jitter rule met (R moves by 0.00034 under 1e-12 jitter, gap to the port 0.000298)",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$QM[0]: R 0.895461301563472 vs Python 0.8957588606256085 (abs 0.000298, rel 0.000332)",
+    "NUM: result$pval[0]: R 0.344001625331964 vs Python 0.3439214677689628 (abs 8.02e-05, rel 0.000233)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/fit",
+   "fn": "fit",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.00277 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00312",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: se[0]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/se/default",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.19 under 1e-12 jitter (tolerance exceeded), gap to the port 0.209",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result.beta[0]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)",
+    "NUM: result.delta[0]: R 4.17214738417392 vs Python 4.381034745285775 (abs 0.209, rel 0.0501)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/se/type=beta",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.00277 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00312",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)",
+    "NUM: result[0]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/se/type=delta",
+   "fn": "se.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.19 under 1e-12 jitter (tolerance exceeded), gap to the port 0.209",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[0]: R 4.17214738417392 vs Python 4.381034745285775 (abs 0.209, rel 0.0501)",
+    "NUM: result[0]: R 4.17214738417392 vs Python 4.381034745285775 (abs 0.209, rel 0.0501)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/vcov/fixed",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 1.55 under 1e-12 jitter (tolerance exceeded), gap to the port 1.79",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values.beta[0]: R 0.0121505588432529 vs Python 0.012847053790052639 (abs 0.000696, rel 0.0573)",
+    "NUM: values.delta[0]: R 17.4068137952693 vs Python 19.193465439401194 (abs 1.79, rel 0.103)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/vcov/fitted",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.000604 under 1e-12 jitter (tolerance exceeded), gap to the port 0.000696",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 0.0121505588432529 vs Python 0.012847053790052639 (abs 0.000696, rel 0.0573)",
+    "NUM: values[1]: R 0.0121505588432529 vs Python 0.012847053790052639 (abs 0.000696, rel 0.0573)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/vcov/delta",
+   "fn": "vcov.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 1.55 under 1e-12 jitter (tolerance exceeded), gap to the port 1.79",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: values[0]: R 17.4068137952693 vs Python 19.193465439401194 (abs 1.79, rel 0.103)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/predict/default/obj",
+   "fn": "producer (set-up)",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "NUM: result.se[0]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)",
+    "NUM: result.ci_lb[0]: R 0.261975522531488 vs Python 0.2558697031570051 (abs 0.00611, rel 0.0233)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/predict/default/as.data.frame",
+   "fn": "as.data.frame.list.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$se[0]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)",
+    "NUM: result$ci.lb[0]: R 0.261975522531488 vs Python 0.2558697031570051 (abs 0.00611, rel 0.0233)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/predict/default/as.matrix",
+   "fn": "as.matrix.list.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R 0.110229573360568 vs Python 0.11334484456759662 (abs 0.00312, rel 0.0283)",
+    "NUM: result[2]: R 0.261975522531488 vs Python 0.2558697031570051 (abs 0.00611, rel 0.0233)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/confint/fixed=True/as.data.frame",
+   "fn": "as.data.frame.confint.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result[1]: R 0.261975522531488 vs Python 0.2558697031570051 (abs 0.00611, rel 0.0233)",
+    "NUM: result[2]: R 0.694067510167348 vs Python 0.7001733295285647 (abs 0.00611, rel 0.0088)"
+   ]
+  },
+  {
+   "id": "selNA_logistic/anova/default/as.data.frame",
+   "fn": "as.data.frame.anova.rma",
+   "group": "selmodel",
+   "edge": "NA",
+   "klass": "U undecided (R not reproducible under jitter; automatic rule not met)",
+   "sub": "R moves by 0.984 under 1e-12 jitter (tolerance exceeded), gap to the port 1.02",
+   "spec_ok": false,
+   "gen_ok": false,
+   "reason": [
+    "NUM: result$QM[0]: R 18.8060955089225 vs Python 17.786534860123684 (abs 1.02, rel 0.0542)",
+    "NUM: result$pval[0]: R 1.44703916877958e-05 vs Python 2.471259934505404e-05 (abs 1.02e-05, rel 0.708)"
+   ]
+  },
+  {
+   "id": "mhk1_OR/vprint/fitted/default",
+   "fn": "print.vcovmat",
+   "group": "rma.mh",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "mhk1_OR/vprint/fitted/digits=2",
+   "fn": "print.vcovmat",
+   "group": "rma.mh",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "ptk1/vprint/fitted/default",
+   "fn": "print.vcovmat",
+   "group": "rma.peto",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "ptk1/vprint/fitted/digits=2",
+   "fn": "print.vcovmat",
+   "group": "rma.peto",
+   "edge": "k1",
+   "klass": "3 R fault",
+   "sub": "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with another text",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: argument of length 0 | Python: iteration over a 0-d array"
+   ]
+  },
+  {
+   "id": "mv_nest/ranef/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "1 port bug",
+   "sub": "ranef(rma.mv): R returns a list of data frames, the port a list of lists (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "STRUCT: result.g: container R data.frame vs Python list",
+    "STRUCT: result.g/e: container R data.frame vs Python list"
+   ]
+  },
+  {
+   "id": "mv_nest/cumul/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "1 port bug",
+   "sub": "cumul on a class without a method: error text differs (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mv_g_fixed/ranef/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "1 port bug",
+   "sub": "ranef(rma.mv): R returns a list of data frames, the port a list of lists (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "STRUCT: result.g: container R data.frame vs Python list"
+   ]
+  },
+  {
+   "id": "mv_g_fixed/cumul/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "none",
+   "klass": "1 port bug",
+   "sub": "cumul on a class without a method: error text differs (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mvNA/ranef/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "NA",
+   "klass": "1 port bug",
+   "sub": "ranef(rma.mv): R returns a list of data frames, the port a list of lists (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "STRUCT: result.g: container R data.frame vs Python list"
+   ]
+  },
+  {
+   "id": "mvNA/cumul/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "NA",
+   "klass": "1 port bug",
+   "sub": "cumul on a class without a method: error text differs (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  },
+  {
+   "id": "mvNA_excl/ranef/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "NA",
+   "klass": "1 port bug",
+   "sub": "ranef(rma.mv): R returns a list of data frames, the port a list of lists (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "STRUCT: result.g: container R data.frame vs Python list"
+   ]
+  },
+  {
+   "id": "mvNA_excl/cumul/default/obj",
+   "fn": "producer (set-up)",
+   "group": "rma.mv",
+   "edge": "NA",
+   "klass": "1 port bug",
+   "sub": "cumul on a class without a method: error text differs (set-up function, outside this lane's names)",
+   "spec_ok": false,
+   "gen_ok": null,
+   "reason": [
+    "ERR: error text differs. R: no applicable method for 'cumul' applied to an object of class \"c('rma.mv', 'rma')\" | Python: Method not available for objects of this class."
+   ]
+  }
+ ],
+ "by_function": {
+  "fit": {
+   "cases": 100,
+   "passed": 92,
+   "failed": 8,
+   "skipped": 0,
+   "r_errors": 4,
+   "r_errors_same_text": 4,
+   "kindA": 49,
+   "kindB": 51,
+   "kindS": 0,
+   "failing_ids": [
+    "ls10_wp5/fit",
+    "ls10_slab/fit",
+    "ls16_ML/fit",
+    "lsk3/fit",
+    "lszh/fit",
+    "sel_beta/fit",
+    "sel_power_m1/fit",
+    "selNA_logistic/fit"
+   ],
+   "failure_classes": {
+    "2 R numerical noise": 5,
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 3
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 33,
+     "passed": 33,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 20,
+     "kindB": 13,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 11,
+     "passed": 6,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 11,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 8,
+     "passed": 5,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 7,
+     "kindB": 9,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 46,
+     "passed": 43,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 16,
+     "kindB": 30,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 14,
+     "passed": 13,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 8,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 5,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 6,
+     "passed": 5,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 4,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 7,
+     "passed": 4,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 5,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 8,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 8
+  },
+  "se.rma": {
+   "cases": 156,
+   "passed": 129,
+   "failed": 19,
+   "skipped": 8,
+   "r_errors": 2,
+   "r_errors_same_text": 2,
+   "kindA": 60,
+   "kindB": 88,
+   "kindS": 0,
+   "failing_ids": [
+    "ls10_wp5/se/default",
+    "ls10_wp5/se/type=alpha",
+    "ls10_slab/se/default",
+    "ls10_slab/se/type=alpha",
+    "ls16_ML/se/default",
+    "ls16_ML/se/type=alpha",
+    "lsk3/se/default",
+    "lsk3/se/type=alpha",
+    "lszh/se/default",
+    "lszh/se/type=alpha",
+    "sel_beta/se/default",
+    "sel_beta/se/type=beta",
+    "sel_beta/se/type=delta",
+    "sel_power_m1/se/default",
+    "sel_power_m1/se/type=beta",
+    "sel_power_m1/se/type=delta",
+    "selNA_logistic/se/default",
+    "selNA_logistic/se/type=beta",
+    "selNA_logistic/se/type=delta"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 13,
+    "2 R numerical noise": 6
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 41,
+     "passed": 41,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 27,
+     "kindB": 14,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 33,
+     "passed": 23,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 33,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 21,
+     "passed": 12,
+     "failed": 9,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 21,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 14,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 7,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "matreg": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 72,
+     "passed": 64,
+     "failed": 8,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 23,
+     "kindB": 49,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 23,
+     "passed": 20,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 12,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 5,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 5,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 9,
+     "passed": 7,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 5,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 15,
+     "passed": 9,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 13,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 5,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 19,
+   "gen_cases": 146,
+   "gen_failed": 19,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 19
+  },
+  "vcov.rma": {
+   "cases": 421,
+   "passed": 383,
+   "failed": 21,
+   "skipped": 17,
+   "r_errors": 71,
+   "r_errors_same_text": 71,
+   "kindA": 190,
+   "kindB": 214,
+   "kindS": 0,
+   "failing_ids": [
+    "ls10_wp5/vcov/fixed",
+    "ls10_wp5/vcov/alpha",
+    "ls10_slab/vcov/fixed",
+    "ls10_slab/vcov/alpha",
+    "ls16_b/vcov/fixed",
+    "ls16_b/vcov/alpha",
+    "ls16_ML/vcov/fixed",
+    "ls16_ML/vcov/alpha",
+    "lsk3/vcov/fixed",
+    "lsk3/vcov/alpha",
+    "lszh/vcov/fixed",
+    "lszh/vcov/alpha",
+    "sel_beta/vcov/fixed",
+    "sel_beta/vcov/fitted",
+    "sel_beta/vcov/delta",
+    "sel_power_m1/vcov/fixed",
+    "sel_power_m1/vcov/fitted",
+    "sel_power_m1/vcov/delta",
+    "selNA_logistic/vcov/fixed",
+    "selNA_logistic/vcov/fitted",
+    "selNA_logistic/vcov/delta"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 13,
+    "2 R numerical noise": 8
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 129,
+     "passed": 129,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 77,
+     "kindB": 52,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 55,
+     "passed": 43,
+     "failed": 12,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 55,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 35,
+     "passed": 26,
+     "failed": 9,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 0,
+     "kindB": 35,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 53,
+     "passed": 53,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 27,
+     "r_errors_same_text": 27,
+     "kindA": 53,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 36,
+     "passed": 36,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 18,
+     "r_errors_same_text": 18,
+     "kindA": 36,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 36,
+     "passed": 36,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 18,
+     "r_errors_same_text": 18,
+     "kindA": 0,
+     "kindB": 36,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 60,
+     "passed": 60,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 24,
+     "kindB": 36,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 191,
+     "passed": 181,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 27,
+     "r_errors_same_text": 27,
+     "kindA": 66,
+     "kindB": 125,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 59,
+     "passed": 56,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 11,
+     "r_errors_same_text": 11,
+     "kindA": 32,
+     "kindB": 27,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 4,
+     "r_errors_same_text": 4,
+     "kindA": 16,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 16,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 25,
+     "passed": 23,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 4,
+     "r_errors_same_text": 4,
+     "kindA": 12,
+     "kindB": 13,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 29,
+     "passed": 29,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 16,
+     "kindB": 13,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 32,
+     "passed": 26,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 8,
+     "kindB": 24,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 12,
+     "kindA": 20,
+     "kindB": 4,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 21,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 107,
+   "r_unstable_under_jitter": 21
+  },
+  "producer (set-up)": {
+   "cases": 351,
+   "passed": 325,
+   "failed": 12,
+   "skipped": 14,
+   "r_errors": 61,
+   "r_errors_same_text": 57,
+   "kindA": 198,
+   "kindB": 139,
+   "kindS": 0,
+   "failing_ids": [
+    "ls16_ML/predict/default/obj",
+    "sel_beta/predict/default/obj",
+    "sel_power_m1/predict/default/obj",
+    "selNA_logistic/predict/default/obj",
+    "mv_nest/ranef/default/obj",
+    "mv_nest/cumul/default/obj",
+    "mv_g_fixed/ranef/default/obj",
+    "mv_g_fixed/cumul/default/obj",
+    "mvNA/ranef/default/obj",
+    "mvNA/cumul/default/obj",
+    "mvNA_excl/ranef/default/obj",
+    "mvNA_excl/cumul/default/obj"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 2,
+    "2 R numerical noise": 2,
+    "1 port bug": 8
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 154,
+     "passed": 154,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 11,
+     "r_errors_same_text": 11,
+     "kindA": 110,
+     "kindB": 44,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 40,
+     "passed": 39,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 12,
+     "kindA": 0,
+     "kindB": 40,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 15,
+     "passed": 12,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 0,
+     "kindB": 15,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 39,
+     "passed": 39,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 39,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 29,
+     "passed": 29,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 29,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 6,
+     "r_errors_same_text": 6,
+     "kindA": 0,
+     "kindB": 17,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 43,
+     "passed": 35,
+     "failed": 8,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 8,
+     "kindA": 20,
+     "kindB": 23,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 145,
+     "passed": 138,
+     "failed": 7,
+     "skipped": 0,
+     "r_errors": 30,
+     "r_errors_same_text": 28,
+     "kindA": 73,
+     "kindB": 72,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 90,
+     "passed": 85,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 22,
+     "r_errors_same_text": 20,
+     "kindA": 57,
+     "kindB": 33,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 13,
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 13,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 12,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 11,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 12,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 23,
+     "passed": 23,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 3,
+     "r_errors_same_text": 3,
+     "kindA": 8,
+     "kindB": 15,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 18,
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 4,
+     "r_errors_same_text": 4,
+     "kindA": 17,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 12,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 8
+  },
+  "as.data.frame.list.rma": {
+   "cases": 333,
+   "passed": 252,
+   "failed": 4,
+   "skipped": 77,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 157,
+   "kindB": 99,
+   "kindS": 0,
+   "failing_ids": [
+    "ls16_ML/predict/default/as.data.frame",
+    "sel_beta/predict/default/as.data.frame",
+    "sel_power_m1/predict/default/as.data.frame",
+    "selNA_logistic/predict/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 2,
+    "2 R numerical noise": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 135,
+     "passed": 135,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 94,
+     "kindB": 41,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 26,
+     "passed": 25,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 26,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 8,
+     "passed": 5,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 30,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 22,
+     "passed": 22,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 22,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 14,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 106,
+     "passed": 103,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 56,
+     "kindB": 50,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 62,
+     "passed": 61,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 42,
+     "kindB": 20,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 19,
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 8,
+     "kindB": 11,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 13,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 4,
+   "gen_cases": 256,
+   "gen_failed": 4,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 8
+  },
+  "as.matrix.list.rma": {
+   "cases": 333,
+   "passed": 252,
+   "failed": 4,
+   "skipped": 77,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 157,
+   "kindB": 99,
+   "kindS": 0,
+   "failing_ids": [
+    "ls16_ML/predict/default/as.matrix",
+    "sel_beta/predict/default/as.matrix",
+    "sel_power_m1/predict/default/as.matrix",
+    "selNA_logistic/predict/default/as.matrix"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 2,
+    "2 R numerical noise": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 135,
+     "passed": 135,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 94,
+     "kindB": 41,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 26,
+     "passed": 25,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 26,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 8,
+     "passed": 5,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 30,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 22,
+     "passed": 22,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 22,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 14,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 106,
+     "passed": 103,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 56,
+     "kindB": 50,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 62,
+     "passed": 61,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 42,
+     "kindB": 20,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 11,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 19,
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 8,
+     "kindB": 11,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 13,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 4,
+   "gen_cases": 256,
+   "gen_failed": 4,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 8
+  },
+  "head.list.rma": {
+   "cases": 454,
+   "passed": 326,
+   "failed": 0,
+   "skipped": 128,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 231,
+   "kindB": 95,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 188,
+     "passed": 188,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 155,
+     "kindB": 33,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 35,
+     "passed": 35,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 35,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 33,
+     "passed": 33,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 33,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 28,
+     "passed": 28,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 28,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 15,
+     "kindB": 15,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 122,
+     "passed": 122,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 87,
+     "kindB": 35,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 99,
+     "passed": 99,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 73,
+     "kindB": 26,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 14,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 20,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 20,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 20,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 21,
+     "passed": 21,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 7,
+     "kindB": 14,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 326,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 4
+  },
+  "tail.list.rma": {
+   "cases": 402,
+   "passed": 288,
+   "failed": 0,
+   "skipped": 114,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 204,
+   "kindB": 84,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 166,
+     "passed": 166,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 136,
+     "kindB": 30,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 31,
+     "passed": 31,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 31,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 30,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 25,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 26,
+     "passed": 26,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 13,
+     "kindB": 13,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 107,
+     "passed": 107,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 76,
+     "kindB": 31,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 89,
+     "passed": 89,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 65,
+     "kindB": 24,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 12,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 17,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 17,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 17,
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 17,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 19,
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 7,
+     "kindB": 12,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 288,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "[.list.rma": {
+   "cases": 558,
+   "passed": 402,
+   "failed": 0,
+   "skipped": 156,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 285,
+   "kindB": 117,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 232,
+     "passed": 232,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 193,
+     "kindB": 39,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 43,
+     "passed": 43,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 43,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 39,
+     "passed": 39,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 39,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 34,
+     "passed": 34,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 34,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 38,
+     "passed": 38,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 19,
+     "kindB": 19,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 152,
+     "passed": 152,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 109,
+     "kindB": 43,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 119,
+     "passed": 119,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 89,
+     "kindB": 30,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 18,
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 18,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 26,
+     "passed": 26,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 26,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 26,
+     "passed": 26,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 26,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 26,
+     "passed": 26,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 26,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 7,
+     "kindB": 18,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 402,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 4
+  },
+  "object set-up (R stops)": {
+   "cases": 260,
+   "passed": 260,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 260,
+   "r_errors_same_text": 260,
+   "kindA": 133,
+   "kindB": 85,
+   "kindS": 42,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 19,
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 19,
+     "r_errors_same_text": 19,
+     "kindA": 3,
+     "kindB": 16,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 12,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 2
+    },
+    "rma.mh": {
+     "cases": 84,
+     "passed": 84,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 84,
+     "r_errors_same_text": 84,
+     "kindA": 68,
+     "kindB": 0,
+     "kindS": 16
+    },
+    "rma.peto": {
+     "cases": 78,
+     "passed": 78,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 78,
+     "r_errors_same_text": 78,
+     "kindA": 62,
+     "kindB": 0,
+     "kindS": 16
+    },
+    "rma.glmm": {
+     "cases": 55,
+     "passed": 55,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 55,
+     "r_errors_same_text": 55,
+     "kindA": 0,
+     "kindB": 47,
+     "kindS": 8
+    },
+    "rma.mv": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 10,
+     "r_errors_same_text": 10,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 102,
+     "passed": 102,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 102,
+     "r_errors_same_text": 102,
+     "kindA": 37,
+     "kindB": 51,
+     "kindS": 14
+    },
+    "k1": {
+     "cases": 40,
+     "passed": 40,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 40,
+     "r_errors_same_text": 40,
+     "kindA": 28,
+     "kindB": 4,
+     "kindS": 8
+    },
+    "k3": {
+     "cases": 39,
+     "passed": 39,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 39,
+     "r_errors_same_text": 39,
+     "kindA": 28,
+     "kindB": 3,
+     "kindS": 8
+    },
+    "vi0": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 2,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 7,
+     "r_errors_same_text": 7,
+     "kindA": 5,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 8,
+     "kindA": 5,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 5,
+     "r_errors_same_text": 5,
+     "kindA": 2,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 56,
+     "passed": 56,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 56,
+     "r_errors_same_text": 56,
+     "kindA": 28,
+     "kindB": 16,
+     "kindS": 12
+    },
+    "tau2zero": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "as.data.frame.confint.rma": {
+   "cases": 207,
+   "passed": 198,
+   "failed": 9,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 44,
+   "kindB": 163,
+   "kindS": 0,
+   "failing_ids": [
+    "ls16_a/confint/alpha=1/as.data.frame",
+    "ls16_ML/confint/alpha=1/as.data.frame",
+    "ls16NA/confint/alpha=1/as.data.frame",
+    "ls16NA_excl/confint/alpha=1/as.data.frame",
+    "lsk3/confint/alpha=1/as.data.frame",
+    "lszh/confint/alpha=1/as.data.frame",
+    "sel_beta/confint/fixed=True/as.data.frame",
+    "sel_power_m1/confint/fixed=True/as.data.frame",
+    "selNA_logistic/confint/fixed=True/as.data.frame"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 6,
+    "2 R numerical noise": 3
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 116,
+     "passed": 116,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 19,
+     "kindB": 97,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 23,
+     "passed": 17,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 23,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 13,
+     "passed": 10,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 13,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 14,
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 14,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 30,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 120,
+     "passed": 116,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 17,
+     "kindB": 103,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 30,
+     "passed": 27,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 7,
+     "kindB": 23,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 9,
+     "passed": 8,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 18,
+     "passed": 17,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 17,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "zerocell": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 5,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 9,
+   "gen_cases": 206,
+   "gen_failed": 9,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 9
+  },
+  "as.data.frame.anova.rma": {
+   "cases": 145,
+   "passed": 127,
+   "failed": 14,
+   "skipped": 4,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 44,
+   "kindB": 97,
+   "kindS": 0,
+   "failing_ids": [
+    "ls10_wp5/anova/att=2/as.data.frame",
+    "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+    "ls10_slab/anova/att=2/as.data.frame",
+    "ls10_slab/anova/Z=(0_1)/as.data.frame",
+    "ls16_ML/anova/att=2/as.data.frame",
+    "ls16_ML/anova/Z=(0_1)/as.data.frame",
+    "lsk3/anova/att=2/as.data.frame",
+    "lsk3/anova/Z=(0_1)/as.data.frame",
+    "lszh/anova/att=2/as.data.frame",
+    "lszh/anova/Z=(0_1)/as.data.frame",
+    "sel_beta/anova/default/as.data.frame",
+    "sel_power_m1/anova/default/as.data.frame",
+    "sel_power_m1/anova/btt=2/as.data.frame",
+    "selNA_logistic/anova/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 11,
+    "2 R numerical noise": 3
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 69,
+     "passed": 69,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 37,
+     "kindB": 32,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 38,
+     "passed": 28,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 38,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 8,
+     "passed": 4,
+     "failed": 4,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 25,
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 6,
+     "kindB": 19,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 86,
+     "passed": 81,
+     "failed": 5,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 26,
+     "kindB": 60,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 17,
+     "passed": 16,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 6,
+     "kindB": 11,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 8,
+     "passed": 6,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 7,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 15,
+     "passed": 9,
+     "failed": 6,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 13,
+     "kindS": 0
+    },
+    "vi0": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 14,
+   "gen_cases": 140,
+   "gen_failed": 14,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 14
+  },
+  "[.vcovmat": {
+   "cases": 205,
+   "passed": 175,
+   "failed": 10,
+   "skipped": 20,
+   "r_errors": 12,
+   "r_errors_same_text": 2,
+   "kindA": 110,
+   "kindB": 75,
+   "kindS": 0,
+   "failing_ids": [
+    "uk1_FE/vsub/obs/block12",
+    "uk1_FE/vsub/obs/row1",
+    "uk1_FE/vsub/obs/col1-nodrop",
+    "uk1_FE/vsub/obs/cell11",
+    "uk1_FE/vsub/obs/minus1",
+    "uk1_DL/vsub/obs/block12",
+    "uk1_DL/vsub/obs/row1",
+    "uk1_DL/vsub/obs/col1-nodrop",
+    "uk1_DL/vsub/obs/cell11",
+    "uk1_DL/vsub/obs/minus1"
+   ],
+   "failure_classes": {
+    "3 R fault": 10
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 110,
+     "passed": 100,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 2,
+     "kindA": 90,
+     "kindB": 20,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 30,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 40,
+     "passed": 40,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 20,
+     "kindB": 20,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 35,
+     "passed": 35,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 20,
+     "kindB": 15,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 40,
+     "passed": 40,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 30,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 20,
+     "passed": 10,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 2,
+     "kindA": 20,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 20,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 40,
+     "passed": 40,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 30,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 10,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "print.vcovmat": {
+   "cases": 144,
+   "passed": 118,
+   "failed": 14,
+   "skipped": 12,
+   "r_errors": 12,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 132,
+   "failing_ids": [
+    "uk1_FE/vprint/obs/default",
+    "uk1_FE/vprint/fitted/default",
+    "uk1_FE/vprint/fitted/digits=2",
+    "uk1_FE/vprint/obs/block12",
+    "uk1_DL/vprint/obs/default",
+    "uk1_DL/vprint/fitted/default",
+    "uk1_DL/vprint/fitted/digits=2",
+    "uk1_DL/vprint/obs/block12",
+    "uk2_REML/vprint/obs/default",
+    "uk2_REML/vprint/obs/block12",
+    "mhk1_OR/vprint/fitted/default",
+    "mhk1_OR/vprint/fitted/digits=2",
+    "ptk1/vprint/fitted/default",
+    "ptk1/vprint/fitted/digits=2"
+   ],
+   "failure_classes": {
+    "3 R fault": 12,
+    "1 port bug": 2
+   },
+   "by_class": {
+    "rma.uni": {
+     "cases": 66,
+     "passed": 56,
+     "failed": 10,
+     "skipped": 0,
+     "r_errors": 8,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 66
+    },
+    "rma.ls": {
+     "cases": 18,
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 18
+    },
+    "selmodel": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 4
+    },
+    "rma.mh": {
+     "cases": 8,
+     "passed": 6,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 8
+    },
+    "rma.peto": {
+     "cases": 8,
+     "passed": 6,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 2,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 8
+    },
+    "rma.glmm": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 4
+    },
+    "rma.mv": {
+     "cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 24
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 28,
+     "passed": 28,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 28
+    },
+    "NA": {
+     "cases": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 24
+    },
+    "k1": {
+     "cases": 16,
+     "passed": 4,
+     "failed": 12,
+     "skipped": 0,
+     "r_errors": 12,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 16
+    },
+    "k2": {
+     "cases": 24,
+     "passed": 22,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 24
+    },
+    "k3": {
+     "cases": 28,
+     "passed": 28,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 28
+    },
+    "ties": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 6
+    },
+    "tau2zero": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 6
+    }
+   },
+   "spec_failed": 14,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "vcovmat (class constructor)": {
+   "cases": 41,
+   "passed": 37,
+   "failed": 0,
+   "skipped": 4,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 22,
+   "kindB": 15,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 22,
+     "passed": 22,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 18,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 4,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 7,
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 6,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "as.matrix(vcovmat) [base R]": {
+   "cases": 21,
+   "passed": 19,
+   "failed": 0,
+   "skipped": 2,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 11,
+   "kindB": 8,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 2,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "$<-.list.rma": {
+   "cases": 156,
+   "passed": 114,
+   "failed": 0,
+   "skipped": 42,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 81,
+   "kindB": 33,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 66,
+     "passed": 66,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 57,
+     "kindB": 9,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 12,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.peto": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 6,
+     "kindB": 6,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 45,
+     "passed": 45,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 33,
+     "kindB": 12,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 30,
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 24,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "k1": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 6,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k2": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 9,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 9,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "as.data.frame.list.anova.rma": {
+   "cases": 16,
+   "passed": 16,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 5,
+   "kindB": 11,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 4,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 15,
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 5,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 15,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "print.list.anova.rma": {
+   "cases": 31,
+   "passed": 31,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 31,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 20
+    },
+    "rma.ls": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 4
+    },
+    "rma.mv": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 6
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 29,
+     "passed": 29,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 29
+    },
+    "ties": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 0,
+     "kindS": 2
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 30,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "as.data.frame.vif.rma": {
+   "cases": 49,
+   "passed": 49,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 11,
+   "kindB": 38,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "rma.uni": {
+     "cases": 26,
+     "passed": 26,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 10,
+     "kindB": 16,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 8,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "rma.glmm": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 43,
+     "passed": 43,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 11,
+     "kindB": 32,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 2,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 48,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "as.data.frame(confint)": {
+   "cases": 9,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 9,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {},
+   "by_edge": {},
+   "spec_failed": 0,
+   "gen_cases": 0,
+   "gen_failed": 0,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 0
+  },
+  "as.data.frame.list.confint.rma": {
+   "cases": 22,
+   "passed": 14,
+   "failed": 8,
+   "skipped": 0,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 1,
+   "kindB": 21,
+   "kindS": 0,
+   "failing_ids": [
+    "ls10_wp5/confint/default/as.data.frame",
+    "ls10_slab/confint/default/as.data.frame",
+    "ls16_a/confint/default/as.data.frame",
+    "ls16_ML/confint/default/as.data.frame",
+    "ls16NA/confint/default/as.data.frame",
+    "ls16NA_excl/confint/default/as.data.frame",
+    "lsk3/confint/default/as.data.frame",
+    "lszh/confint/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "2 R numerical noise": 3,
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 5
+   },
+   "by_class": {
+    "rma.ls": {
+     "cases": 10,
+     "passed": 2,
+     "failed": 8,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 10,
+     "kindS": 0
+    },
+    "selmodel": {
+     "cases": 6,
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 6,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 5,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "tau2zero": {
+     "cases": 4,
+     "passed": 1,
+     "failed": 3,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 4,
+     "kindS": 0
+    },
+    "none": {
+     "cases": 13,
+     "passed": 11,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 1,
+     "kindB": 12,
+     "kindS": 0
+    },
+    "NA": {
+     "cases": 3,
+     "passed": 1,
+     "failed": 2,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 3,
+     "kindS": 0
+    },
+    "k3": {
+     "cases": 1,
+     "passed": 0,
+     "failed": 1,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "ties": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 8,
+   "gen_cases": 21,
+   "gen_failed": 8,
+   "unnamed": 0,
+   "r_unstable_under_jitter": 8
+  },
+  "se.default": {
+   "cases": 12,
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 11,
+   "kindB": 1,
+   "kindS": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "by_class": {
+    "matreg": {
+     "cases": 3,
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 3,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "other": {
+     "cases": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 4,
+     "r_errors_same_text": 4,
+     "kindA": 4,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.uni": {
+     "cases": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 2,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.ls": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    },
+    "rma.mh": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "rma.mv": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 0,
+     "r_errors_same_text": 0,
+     "kindA": 1,
+     "kindB": 0,
+     "kindS": 0
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 4,
+     "r_errors_same_text": 4,
+     "kindA": 11,
+     "kindB": 0,
+     "kindS": 0
+    },
+    "tau2zero": {
+     "cases": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "r_errors": 1,
+     "r_errors_same_text": 1,
+     "kindA": 0,
+     "kindB": 1,
+     "kindS": 0
+    }
+   },
+   "spec_failed": 0,
+   "gen_cases": 7,
+   "gen_failed": 0,
+   "unnamed": 7,
+   "r_unstable_under_jitter": 0
+  }
+ },
+ "by_name": {
+  "as_data_frame": {
+   "r_functions": [
+    "as.data.frame.confint.rma",
+    "as.data.frame.list.confint.rma",
+    "as.data.frame.anova.rma",
+    "as.data.frame.list.anova.rma",
+    "as.data.frame.list.rma",
+    "as.data.frame.vif.rma"
+   ],
+   "component": "gen",
+   "cases": 686,
+   "matched": 651,
+   "failed": 35,
+   "failing_ids": [
+    "ls10_wp5/confint/default/as.data.frame",
+    "ls10_wp5/anova/att=2/as.data.frame",
+    "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+    "ls10_slab/confint/default/as.data.frame",
+    "ls10_slab/anova/att=2/as.data.frame",
+    "ls10_slab/anova/Z=(0_1)/as.data.frame",
+    "ls16_a/confint/default/as.data.frame",
+    "ls16_a/confint/alpha=1/as.data.frame",
+    "ls16_ML/predict/default/as.data.frame",
+    "ls16_ML/confint/default/as.data.frame",
+    "ls16_ML/confint/alpha=1/as.data.frame",
+    "ls16_ML/anova/att=2/as.data.frame",
+    "ls16_ML/anova/Z=(0_1)/as.data.frame",
+    "ls16NA/confint/default/as.data.frame",
+    "ls16NA/confint/alpha=1/as.data.frame",
+    "ls16NA_excl/confint/default/as.data.frame",
+    "ls16NA_excl/confint/alpha=1/as.data.frame",
+    "lsk3/confint/default/as.data.frame",
+    "lsk3/confint/alpha=1/as.data.frame",
+    "lsk3/anova/att=2/as.data.frame",
+    "lsk3/anova/Z=(0_1)/as.data.frame",
+    "lszh/confint/default/as.data.frame",
+    "lszh/confint/alpha=1/as.data.frame",
+    "lszh/anova/att=2/as.data.frame",
+    "lszh/anova/Z=(0_1)/as.data.frame",
+    "sel_beta/predict/default/as.data.frame",
+    "sel_beta/confint/fixed=True/as.data.frame",
+    "sel_beta/anova/default/as.data.frame",
+    "sel_power_m1/predict/default/as.data.frame",
+    "sel_power_m1/confint/fixed=True/as.data.frame",
+    "sel_power_m1/anova/default/as.data.frame",
+    "sel_power_m1/anova/btt=2/as.data.frame",
+    "selNA_logistic/predict/default/as.data.frame",
+    "selNA_logistic/confint/fixed=True/as.data.frame",
+    "selNA_logistic/anova/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "2 R numerical noise": 11,
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 24
+   },
+   "failure_causes": {
+    "automatic jitter rule met (R moves by 0.000954 under 1e-12 jitter, gap to the port 0.000257)": 2,
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 8,
+    "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08": 1,
+    "R moves by 4.99 under 1e-12 jitter (tolerance exceeded), gap to the port 10.8": 2,
+    "R moves by 0.000134 under 1e-12 jitter (tolerance exceeded), gap to the port 0.000201": 1,
+    "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05": 1,
+    "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 1.12e-08; port returns NA where R returns a number": 2,
+    "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 3.14e-09; port returns NA where R returns a number": 2,
+    "R moves by 9.76 under 1e-12 jitter (tolerance exceeded), gap to the port 12.1": 1,
+    "R moves by 3.91 under 1e-12 jitter (tolerance exceeded), gap to the port 4.84": 1,
+    "R moves by 4.77e-05 under 1e-12 jitter (tolerance exceeded), gap to the port 6.02e-05": 1,
+    "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04": 1,
+    "automatic jitter rule met (R moves by 0.00217 under 1e-12 jitter, gap to the port 0.000458)": 2,
+    "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)": 2,
+    "automatic jitter rule met (R moves by 0.00443 under 1e-12 jitter, gap to the port 0.00177)": 1,
+    "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)": 1,
+    "automatic jitter rule met (R moves by 0.000313 under 1e-12 jitter, gap to the port 0.000274)": 1,
+    "automatic jitter rule met (R moves by 0.00034 under 1e-12 jitter, gap to the port 0.000298)": 2,
+    "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611": 2,
+    "R moves by 0.984 under 1e-12 jitter (tolerance exceeded), gap to the port 1.02": 1
+   },
+   "matched_or_R_noise_auto": 662,
+   "by_class": {
+    "rma.uni": {
+     "cases": 356,
+     "matched": 356
+    },
+    "rma.ls": {
+     "cases": 107,
+     "matched": 82
+    },
+    "selmodel": {
+     "cases": 37,
+     "matched": 27
+    },
+    "rma.mh": {
+     "cases": 44,
+     "matched": 44
+    },
+    "rma.peto": {
+     "cases": 32,
+     "matched": 32
+    },
+    "rma.glmm": {
+     "cases": 12,
+     "matched": 12
+    },
+    "rma.mv": {
+     "cases": 98,
+     "matched": 98
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 378,
+     "matched": 364
+    },
+    "NA": {
+     "cases": 112,
+     "matched": 105
+    },
+    "k1": {
+     "cases": 16,
+     "matched": 16
+    },
+    "k2": {
+     "cases": 26,
+     "matched": 26
+    },
+    "k3": {
+     "cases": 32,
+     "matched": 28
+    },
+    "ties": {
+     "cases": 41,
+     "matched": 41
+    },
+    "tau2zero": {
+     "cases": 58,
+     "matched": 48
+    },
+    "vi0": {
+     "cases": 4,
+     "matched": 4
+    },
+    "zerocell": {
+     "cases": 19,
+     "matched": 19
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": "the generic, on every as.data.frame.* case that has a generic call (the wrong-class cases call the specific function only)"
+  },
+  "as_data_frame_confint": {
+   "r_functions": [
+    "as.data.frame.confint.rma"
+   ],
+   "component": "spec",
+   "cases": 207,
+   "matched": 198,
+   "failed": 9,
+   "failing_ids": [
+    "ls16_a/confint/alpha=1/as.data.frame",
+    "ls16_ML/confint/alpha=1/as.data.frame",
+    "ls16NA/confint/alpha=1/as.data.frame",
+    "ls16NA_excl/confint/alpha=1/as.data.frame",
+    "lsk3/confint/alpha=1/as.data.frame",
+    "lszh/confint/alpha=1/as.data.frame",
+    "sel_beta/confint/fixed=True/as.data.frame",
+    "sel_power_m1/confint/fixed=True/as.data.frame",
+    "selNA_logistic/confint/fixed=True/as.data.frame"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 6,
+    "2 R numerical noise": 3
+   },
+   "failure_causes": {
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 1,
+    "R moves by 4.99 under 1e-12 jitter (tolerance exceeded), gap to the port 10.8": 1,
+    "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 3.14e-09; port returns NA where R returns a number": 2,
+    "R moves by 3.91 under 1e-12 jitter (tolerance exceeded), gap to the port 4.84": 1,
+    "automatic jitter rule met (R moves by 0.00217 under 1e-12 jitter, gap to the port 0.000458)": 1,
+    "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)": 1,
+    "automatic jitter rule met (R moves by 0.000313 under 1e-12 jitter, gap to the port 0.000274)": 1,
+    "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611": 1
+   },
+   "matched_or_R_noise_auto": 201,
+   "by_class": {
+    "rma.uni": {
+     "cases": 116,
+     "matched": 116
+    },
+    "rma.ls": {
+     "cases": 23,
+     "matched": 17
+    },
+    "selmodel": {
+     "cases": 13,
+     "matched": 10
+    },
+    "rma.mh": {
+     "cases": 14,
+     "matched": 14
+    },
+    "rma.peto": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.mv": {
+     "cases": 30,
+     "matched": 30
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 120,
+     "matched": 116
+    },
+    "NA": {
+     "cases": 30,
+     "matched": 27
+    },
+    "k1": {
+     "cases": 4,
+     "matched": 4
+    },
+    "k2": {
+     "cases": 9,
+     "matched": 9
+    },
+    "k3": {
+     "cases": 9,
+     "matched": 8
+    },
+    "ties": {
+     "cases": 11,
+     "matched": 11
+    },
+    "tau2zero": {
+     "cases": 18,
+     "matched": 17
+    },
+    "vi0": {
+     "cases": 1,
+     "matched": 1
+    },
+    "zerocell": {
+     "cases": 5,
+     "matched": 5
+    }
+   },
+   "r_error_cases": 1,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "as_data_frame_list_confint": {
+   "r_functions": [
+    "as.data.frame.list.confint.rma"
+   ],
+   "component": "spec",
+   "cases": 22,
+   "matched": 14,
+   "failed": 8,
+   "failing_ids": [
+    "ls10_wp5/confint/default/as.data.frame",
+    "ls10_slab/confint/default/as.data.frame",
+    "ls16_a/confint/default/as.data.frame",
+    "ls16_ML/confint/default/as.data.frame",
+    "ls16NA/confint/default/as.data.frame",
+    "ls16NA_excl/confint/default/as.data.frame",
+    "lsk3/confint/default/as.data.frame",
+    "lszh/confint/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "2 R numerical noise": 3,
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 5
+   },
+   "failure_causes": {
+    "automatic jitter rule met (R moves by 0.000954 under 1e-12 jitter, gap to the port 0.000257)": 2,
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 1,
+    "R moves by 4.99 under 1e-12 jitter (tolerance exceeded), gap to the port 10.8": 1,
+    "R moves by 0.0307 under 1e-12 jitter (tolerance exceeded), gap to the port 1.12e-08; port returns NA where R returns a number": 2,
+    "R moves by 9.76 under 1e-12 jitter (tolerance exceeded), gap to the port 12.1": 1,
+    "automatic jitter rule met (R moves by 0.00217 under 1e-12 jitter, gap to the port 0.000458)": 1
+   },
+   "matched_or_R_noise_auto": 17,
+   "by_class": {
+    "rma.ls": {
+     "cases": 10,
+     "matched": 2
+    },
+    "selmodel": {
+     "cases": 6,
+     "matched": 6
+    },
+    "rma.mv": {
+     "cases": 5,
+     "matched": 5
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 13,
+     "matched": 11
+    },
+    "NA": {
+     "cases": 3,
+     "matched": 1
+    },
+    "k3": {
+     "cases": 1,
+     "matched": 0
+    },
+    "ties": {
+     "cases": 1,
+     "matched": 1
+    },
+    "tau2zero": {
+     "cases": 4,
+     "matched": 1
+    }
+   },
+   "r_error_cases": 1,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "as_data_frame_anova": {
+   "r_functions": [
+    "as.data.frame.anova.rma"
+   ],
+   "component": "spec",
+   "cases": 141,
+   "matched": 127,
+   "failed": 14,
+   "failing_ids": [
+    "ls10_wp5/anova/att=2/as.data.frame",
+    "ls10_wp5/anova/Z=(0_1)/as.data.frame",
+    "ls10_slab/anova/att=2/as.data.frame",
+    "ls10_slab/anova/Z=(0_1)/as.data.frame",
+    "ls16_ML/anova/att=2/as.data.frame",
+    "ls16_ML/anova/Z=(0_1)/as.data.frame",
+    "lsk3/anova/att=2/as.data.frame",
+    "lsk3/anova/Z=(0_1)/as.data.frame",
+    "lszh/anova/att=2/as.data.frame",
+    "lszh/anova/Z=(0_1)/as.data.frame",
+    "sel_beta/anova/default/as.data.frame",
+    "sel_power_m1/anova/default/as.data.frame",
+    "sel_power_m1/anova/btt=2/as.data.frame",
+    "selNA_logistic/anova/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 11,
+    "2 R numerical noise": 3
+   },
+   "failure_causes": {
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 6,
+    "R moves by 0.000134 under 1e-12 jitter (tolerance exceeded), gap to the port 0.000201": 1,
+    "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05": 1,
+    "R moves by 4.77e-05 under 1e-12 jitter (tolerance exceeded), gap to the port 6.02e-05": 1,
+    "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04": 1,
+    "automatic jitter rule met (R moves by 0.00443 under 1e-12 jitter, gap to the port 0.00177)": 1,
+    "automatic jitter rule met (R moves by 0.00034 under 1e-12 jitter, gap to the port 0.000298)": 2,
+    "R moves by 0.984 under 1e-12 jitter (tolerance exceeded), gap to the port 1.02": 1
+   },
+   "matched_or_R_noise_auto": 130,
+   "by_class": {
+    "rma.uni": {
+     "cases": 69,
+     "matched": 69
+    },
+    "rma.ls": {
+     "cases": 38,
+     "matched": 28
+    },
+    "selmodel": {
+     "cases": 8,
+     "matched": 4
+    },
+    "rma.mv": {
+     "cases": 25,
+     "matched": 25
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 86,
+     "matched": 81
+    },
+    "NA": {
+     "cases": 17,
+     "matched": 16
+    },
+    "k1": {
+     "cases": 2,
+     "matched": 2
+    },
+    "k2": {
+     "cases": 3,
+     "matched": 3
+    },
+    "k3": {
+     "cases": 8,
+     "matched": 6
+    },
+    "ties": {
+     "cases": 9,
+     "matched": 9
+    },
+    "tau2zero": {
+     "cases": 15,
+     "matched": 9
+    },
+    "vi0": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "r_error_cases": 1,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "as_data_frame_list_anova": {
+   "r_functions": [
+    "as.data.frame.list.anova.rma"
+   ],
+   "component": "spec",
+   "cases": 16,
+   "matched": 16,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 16,
+   "by_class": {
+    "rma.uni": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.ls": {
+     "cases": 2,
+     "matched": 2
+    },
+    "rma.mv": {
+     "cases": 3,
+     "matched": 3
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 15,
+     "matched": 15
+    },
+    "ties": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "r_error_cases": 1,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "as_data_frame_list_rma": {
+   "r_functions": [
+    "as.data.frame.list.rma"
+   ],
+   "component": "spec",
+   "cases": 256,
+   "matched": 252,
+   "failed": 4,
+   "failing_ids": [
+    "ls16_ML/predict/default/as.data.frame",
+    "sel_beta/predict/default/as.data.frame",
+    "sel_power_m1/predict/default/as.data.frame",
+    "selNA_logistic/predict/default/as.data.frame"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 2,
+    "2 R numerical noise": 2
+   },
+   "failure_causes": {
+    "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08": 1,
+    "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)": 1,
+    "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)": 1,
+    "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611": 1
+   },
+   "matched_or_R_noise_auto": 254,
+   "by_class": {
+    "rma.uni": {
+     "cases": 135,
+     "matched": 135
+    },
+    "rma.ls": {
+     "cases": 26,
+     "matched": 25
+    },
+    "selmodel": {
+     "cases": 8,
+     "matched": 5
+    },
+    "rma.mh": {
+     "cases": 30,
+     "matched": 30
+    },
+    "rma.peto": {
+     "cases": 22,
+     "matched": 22
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.mv": {
+     "cases": 25,
+     "matched": 25
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 106,
+     "matched": 103
+    },
+    "NA": {
+     "cases": 62,
+     "matched": 61
+    },
+    "k1": {
+     "cases": 10,
+     "matched": 10
+    },
+    "k2": {
+     "cases": 14,
+     "matched": 14
+    },
+    "k3": {
+     "cases": 14,
+     "matched": 14
+    },
+    "ties": {
+     "cases": 15,
+     "matched": 15
+    },
+    "tau2zero": {
+     "cases": 19,
+     "matched": 19
+    },
+    "vi0": {
+     "cases": 2,
+     "matched": 2
+    },
+    "zerocell": {
+     "cases": 14,
+     "matched": 14
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "as_data_frame_vif": {
+   "r_functions": [
+    "as.data.frame.vif.rma"
+   ],
+   "component": "spec",
+   "cases": 49,
+   "matched": 49,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 49,
+   "by_class": {
+    "rma.uni": {
+     "cases": 26,
+     "matched": 26
+    },
+    "rma.ls": {
+     "cases": 8,
+     "matched": 8
+    },
+    "selmodel": {
+     "cases": 2,
+     "matched": 2
+    },
+    "rma.glmm": {
+     "cases": 2,
+     "matched": 2
+    },
+    "rma.mv": {
+     "cases": 10,
+     "matched": 10
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 43,
+     "matched": 43
+    },
+    "ties": {
+     "cases": 4,
+     "matched": 4
+    },
+    "tau2zero": {
+     "cases": 2,
+     "matched": 2
+    }
+   },
+   "r_error_cases": 1,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "se": {
+   "r_functions": [
+    "se.rma",
+    "se.default"
+   ],
+   "component": "gen",
+   "cases": 153,
+   "matched": 134,
+   "failed": 19,
+   "failing_ids": [
+    "ls10_wp5/se/default",
+    "ls10_wp5/se/type=alpha",
+    "ls10_slab/se/default",
+    "ls10_slab/se/type=alpha",
+    "ls16_ML/se/default",
+    "ls16_ML/se/type=alpha",
+    "lsk3/se/default",
+    "lsk3/se/type=alpha",
+    "lszh/se/default",
+    "lszh/se/type=alpha",
+    "sel_beta/se/default",
+    "sel_beta/se/type=beta",
+    "sel_beta/se/type=delta",
+    "sel_power_m1/se/default",
+    "sel_power_m1/se/type=beta",
+    "sel_power_m1/se/type=delta",
+    "selNA_logistic/se/default",
+    "selNA_logistic/se/type=beta",
+    "selNA_logistic/se/type=delta"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 13,
+    "2 R numerical noise": 6
+   },
+   "failure_causes": {
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 6,
+    "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05": 2,
+    "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04": 2,
+    "automatic jitter rule met (R moves by 0.000681 under 1e-12 jitter, gap to the port 0.000272)": 2,
+    "automatic jitter rule met (R moves by 1.37e-05 under 1e-12 jitter, gap to the port 5.47e-06)": 1,
+    "automatic jitter rule met (R moves by 0.0025 under 1e-12 jitter, gap to the port 0.00219)": 2,
+    "automatic jitter rule met (R moves by 0.00016 under 1e-12 jitter, gap to the port 0.00014)": 1,
+    "R moves by 0.19 under 1e-12 jitter (tolerance exceeded), gap to the port 0.209": 2,
+    "R moves by 0.00277 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00312": 1
+   },
+   "matched_or_R_noise_auto": 140,
+   "by_class": {
+    "rma.uni": {
+     "cases": 41,
+     "matched": 41
+    },
+    "rma.ls": {
+     "cases": 33,
+     "matched": 23
+    },
+    "selmodel": {
+     "cases": 21,
+     "matched": 12
+    },
+    "rma.mh": {
+     "cases": 14,
+     "matched": 14
+    },
+    "rma.peto": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.mv": {
+     "cases": 17,
+     "matched": 17
+    },
+    "matreg": {
+     "cases": 3,
+     "matched": 3
+    },
+    "other": {
+     "cases": 4,
+     "matched": 4
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 77,
+     "matched": 69
+    },
+    "NA": {
+     "cases": 23,
+     "matched": 20
+    },
+    "k1": {
+     "cases": 5,
+     "matched": 5
+    },
+    "k2": {
+     "cases": 7,
+     "matched": 7
+    },
+    "k3": {
+     "cases": 9,
+     "matched": 7
+    },
+    "ties": {
+     "cases": 10,
+     "matched": 10
+    },
+    "tau2zero": {
+     "cases": 15,
+     "matched": 9
+    },
+    "vi0": {
+     "cases": 1,
+     "matched": 1
+    },
+    "zerocell": {
+     "cases": 6,
+     "matched": 6
+    }
+   },
+   "r_error_cases": 4,
+   "cases_with_unnamed_result_where_R_names": 3,
+   "note": "the generic, on every se case that has a generic call (ops se, se_default)"
+  },
+  "se_rma": {
+   "r_functions": [
+    "se.rma"
+   ],
+   "component": "spec",
+   "cases": 148,
+   "matched": 129,
+   "failed": 19,
+   "failing_ids": [
+    "ls10_wp5/se/default",
+    "ls10_wp5/se/type=alpha",
+    "ls10_slab/se/default",
+    "ls10_slab/se/type=alpha",
+    "ls16_ML/se/default",
+    "ls16_ML/se/type=alpha",
+    "lsk3/se/default",
+    "lsk3/se/type=alpha",
+    "lszh/se/default",
+    "lszh/se/type=alpha",
+    "sel_beta/se/default",
+    "sel_beta/se/type=beta",
+    "sel_beta/se/type=delta",
+    "sel_power_m1/se/default",
+    "sel_power_m1/se/type=beta",
+    "sel_power_m1/se/type=delta",
+    "selNA_logistic/se/default",
+    "selNA_logistic/se/type=beta",
+    "selNA_logistic/se/type=delta"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 13,
+    "2 R numerical noise": 6
+   },
+   "failure_causes": {
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 6,
+    "R moves by 3.73e+05 under 1e-12 jitter (tolerance exceeded), gap to the port 4.04e+05": 2,
+    "R moves by 5.27e+04 under 1e-12 jitter (tolerance exceeded), gap to the port 7.34e+04": 2,
+    "automatic jitter rule met (R moves by 0.000681 under 1e-12 jitter, gap to the port 0.000272)": 2,
+    "automatic jitter rule met (R moves by 1.37e-05 under 1e-12 jitter, gap to the port 5.47e-06)": 1,
+    "automatic jitter rule met (R moves by 0.0025 under 1e-12 jitter, gap to the port 0.00219)": 2,
+    "automatic jitter rule met (R moves by 0.00016 under 1e-12 jitter, gap to the port 0.00014)": 1,
+    "R moves by 0.19 under 1e-12 jitter (tolerance exceeded), gap to the port 0.209": 2,
+    "R moves by 0.00277 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00312": 1
+   },
+   "matched_or_R_noise_auto": 135,
+   "by_class": {
+    "rma.uni": {
+     "cases": 41,
+     "matched": 41
+    },
+    "rma.ls": {
+     "cases": 33,
+     "matched": 23
+    },
+    "selmodel": {
+     "cases": 21,
+     "matched": 12
+    },
+    "rma.mh": {
+     "cases": 14,
+     "matched": 14
+    },
+    "rma.peto": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.mv": {
+     "cases": 17,
+     "matched": 17
+    },
+    "matreg": {
+     "cases": 1,
+     "matched": 1
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 72,
+     "matched": 64
+    },
+    "NA": {
+     "cases": 23,
+     "matched": 20
+    },
+    "k1": {
+     "cases": 5,
+     "matched": 5
+    },
+    "k2": {
+     "cases": 7,
+     "matched": 7
+    },
+    "k3": {
+     "cases": 9,
+     "matched": 7
+    },
+    "ties": {
+     "cases": 10,
+     "matched": 10
+    },
+    "tau2zero": {
+     "cases": 15,
+     "matched": 9
+    },
+    "vi0": {
+     "cases": 1,
+     "matched": 1
+    },
+    "zerocell": {
+     "cases": 6,
+     "matched": 6
+    }
+   },
+   "r_error_cases": 2,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "se_default": {
+   "r_functions": [
+    "se.default"
+   ],
+   "component": "spec",
+   "cases": 12,
+   "matched": 12,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 12,
+   "by_class": {
+    "rma.uni": {
+     "cases": 2,
+     "matched": 2
+    },
+    "rma.ls": {
+     "cases": 1,
+     "matched": 1
+    },
+    "rma.mh": {
+     "cases": 1,
+     "matched": 1
+    },
+    "rma.mv": {
+     "cases": 1,
+     "matched": 1
+    },
+    "matreg": {
+     "cases": 3,
+     "matched": 3
+    },
+    "other": {
+     "cases": 4,
+     "matched": 4
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 11,
+     "matched": 11
+    },
+    "tau2zero": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "r_error_cases": 5,
+   "cases_with_unnamed_result_where_R_names": 7,
+   "note": null
+  },
+  "vcov_mat": {
+   "r_functions": [
+    "vcov.rma"
+   ],
+   "component": "spec",
+   "cases": 404,
+   "matched": 383,
+   "failed": 21,
+   "failing_ids": [
+    "ls10_wp5/vcov/fixed",
+    "ls10_wp5/vcov/alpha",
+    "ls10_slab/vcov/fixed",
+    "ls10_slab/vcov/alpha",
+    "ls16_b/vcov/fixed",
+    "ls16_b/vcov/alpha",
+    "ls16_ML/vcov/fixed",
+    "ls16_ML/vcov/alpha",
+    "lsk3/vcov/fixed",
+    "lsk3/vcov/alpha",
+    "lszh/vcov/fixed",
+    "lszh/vcov/alpha",
+    "sel_beta/vcov/fixed",
+    "sel_beta/vcov/fitted",
+    "sel_beta/vcov/delta",
+    "sel_power_m1/vcov/fixed",
+    "sel_power_m1/vcov/fitted",
+    "sel_power_m1/vcov/delta",
+    "selNA_logistic/vcov/fixed",
+    "selNA_logistic/vcov/fitted",
+    "selNA_logistic/vcov/delta"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 13,
+    "2 R numerical noise": 8
+   },
+   "failure_causes": {
+    "R's value turns NA under the 1e-12 jitter; the port returns a number": 6,
+    "automatic jitter rule met (R moves by 2.71e-06 under 1e-12 jitter, gap to the port 1.38e-06)": 2,
+    "R moves by 2.15e+11 under 1e-12 jitter (tolerance exceeded), gap to the port 2.2e+11": 2,
+    "R moves by 1.63e+10 under 1e-12 jitter (tolerance exceeded), gap to the port 2.43e+10": 2,
+    "automatic jitter rule met (R moves by 0.00174 under 1e-12 jitter, gap to the port 0.000695)": 2,
+    "automatic jitter rule met (R moves by 4.11e-06 under 1e-12 jitter, gap to the port 1.64e-06)": 1,
+    "automatic jitter rule met (R moves by 0.00915 under 1e-12 jitter, gap to the port 0.008)": 2,
+    "automatic jitter rule met (R moves by 5.99e-05 under 1e-12 jitter, gap to the port 5.24e-05)": 1,
+    "R moves by 1.55 under 1e-12 jitter (tolerance exceeded), gap to the port 1.79": 2,
+    "R moves by 0.000604 under 1e-12 jitter (tolerance exceeded), gap to the port 0.000696": 1
+   },
+   "matched_or_R_noise_auto": 391,
+   "by_class": {
+    "rma.uni": {
+     "cases": 129,
+     "matched": 129
+    },
+    "rma.ls": {
+     "cases": 55,
+     "matched": 43
+    },
+    "selmodel": {
+     "cases": 35,
+     "matched": 26
+    },
+    "rma.mh": {
+     "cases": 53,
+     "matched": 53
+    },
+    "rma.peto": {
+     "cases": 36,
+     "matched": 36
+    },
+    "rma.glmm": {
+     "cases": 36,
+     "matched": 36
+    },
+    "rma.mv": {
+     "cases": 60,
+     "matched": 60
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 191,
+     "matched": 181
+    },
+    "NA": {
+     "cases": 59,
+     "matched": 56
+    },
+    "k1": {
+     "cases": 16,
+     "matched": 16
+    },
+    "k2": {
+     "cases": 24,
+     "matched": 24
+    },
+    "k3": {
+     "cases": 25,
+     "matched": 23
+    },
+    "ties": {
+     "cases": 29,
+     "matched": 29
+    },
+    "tau2zero": {
+     "cases": 32,
+     "matched": 26
+    },
+    "vi0": {
+     "cases": 4,
+     "matched": 4
+    },
+    "zerocell": {
+     "cases": 24,
+     "matched": 24
+    }
+   },
+   "r_error_cases": 71,
+   "cases_with_unnamed_result_where_R_names": 107,
+   "note": null
+  },
+  "as_vcovmat": {
+   "r_functions": [
+    "vcovmat (class constructor)"
+   ],
+   "component": "spec",
+   "cases": 37,
+   "matched": 37,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 37,
+   "by_class": {
+    "rma.uni": {
+     "cases": 22,
+     "matched": 22
+    },
+    "rma.ls": {
+     "cases": 6,
+     "matched": 6
+    },
+    "selmodel": {
+     "cases": 1,
+     "matched": 1
+    },
+    "rma.mv": {
+     "cases": 8,
+     "matched": 8
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 7,
+     "matched": 7
+    },
+    "NA": {
+     "cases": 8,
+     "matched": 8
+    },
+    "k1": {
+     "cases": 4,
+     "matched": 4
+    },
+    "k2": {
+     "cases": 6,
+     "matched": 6
+    },
+    "k3": {
+     "cases": 8,
+     "matched": 8
+    },
+    "ties": {
+     "cases": 2,
+     "matched": 2
+    },
+    "tau2zero": {
+     "cases": 2,
+     "matched": 2
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": "Python-only constructor; compared with class, values and dimnames of R's vcov() result"
+  },
+  "subset_vcovmat": {
+   "r_functions": [
+    "[.vcovmat"
+   ],
+   "component": "spec",
+   "cases": 185,
+   "matched": 175,
+   "failed": 10,
+   "failing_ids": [
+    "uk1_FE/vsub/obs/block12",
+    "uk1_FE/vsub/obs/row1",
+    "uk1_FE/vsub/obs/col1-nodrop",
+    "uk1_FE/vsub/obs/cell11",
+    "uk1_FE/vsub/obs/minus1",
+    "uk1_DL/vsub/obs/block12",
+    "uk1_DL/vsub/obs/row1",
+    "uk1_DL/vsub/obs/col1-nodrop",
+    "uk1_DL/vsub/obs/cell11",
+    "uk1_DL/vsub/obs/minus1"
+   ],
+   "failure_classes": {
+    "3 R fault": 10
+   },
+   "failure_causes": {
+    "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, w": 10
+   },
+   "matched_or_R_noise_auto": 175,
+   "by_class": {
+    "rma.uni": {
+     "cases": 110,
+     "matched": 100
+    },
+    "rma.ls": {
+     "cases": 30,
+     "matched": 30
+    },
+    "selmodel": {
+     "cases": 5,
+     "matched": 5
+    },
+    "rma.mv": {
+     "cases": 40,
+     "matched": 40
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 35,
+     "matched": 35
+    },
+    "NA": {
+     "cases": 40,
+     "matched": 40
+    },
+    "k1": {
+     "cases": 20,
+     "matched": 10
+    },
+    "k2": {
+     "cases": 30,
+     "matched": 30
+    },
+    "k3": {
+     "cases": 40,
+     "matched": 40
+    },
+    "ties": {
+     "cases": 10,
+     "matched": 10
+    },
+    "tau2zero": {
+     "cases": 10,
+     "matched": 10
+    }
+   },
+   "r_error_cases": 12,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "format_vcovmat": {
+   "r_functions": [
+    "print.vcovmat"
+   ],
+   "component": "spec",
+   "cases": 132,
+   "matched": 118,
+   "failed": 14,
+   "failing_ids": [
+    "uk1_FE/vprint/obs/default",
+    "uk1_FE/vprint/fitted/default",
+    "uk1_FE/vprint/fitted/digits=2",
+    "uk1_FE/vprint/obs/block12",
+    "uk1_DL/vprint/obs/default",
+    "uk1_DL/vprint/fitted/default",
+    "uk1_DL/vprint/fitted/digits=2",
+    "uk1_DL/vprint/obs/block12",
+    "uk2_REML/vprint/obs/default",
+    "uk2_REML/vprint/obs/block12",
+    "mhk1_OR/vprint/fitted/default",
+    "mhk1_OR/vprint/fitted/digits=2",
+    "ptk1/vprint/fitted/default",
+    "ptk1/vprint/fitted/digits=2"
+   ],
+   "failure_classes": {
+    "3 R fault": 12,
+    "1 port bug": 2
+   },
+   "failure_causes": {
+    "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (argument of length 0); the port stops too, with anothe": 10,
+    "k = 1: R's vcov(type obs/fitted) is a bare number, and `[` / print.vcovmat stop with an internal R error (incorrect number of dimensions); the port stops too, w": 2,
+    "print differs at a rounding tie: tau2 differs from R in the last bit (R 0.09995000000000001 prints 0.100, port 0.09994999999999999 prints 0.0999)": 2
+   },
+   "matched_or_R_noise_auto": 118,
+   "by_class": {
+    "rma.uni": {
+     "cases": 66,
+     "matched": 56
+    },
+    "rma.ls": {
+     "cases": 18,
+     "matched": 18
+    },
+    "selmodel": {
+     "cases": 4,
+     "matched": 4
+    },
+    "rma.mh": {
+     "cases": 8,
+     "matched": 6
+    },
+    "rma.peto": {
+     "cases": 8,
+     "matched": 6
+    },
+    "rma.glmm": {
+     "cases": 4,
+     "matched": 4
+    },
+    "rma.mv": {
+     "cases": 24,
+     "matched": 24
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 28,
+     "matched": 28
+    },
+    "NA": {
+     "cases": 24,
+     "matched": 24
+    },
+    "k1": {
+     "cases": 16,
+     "matched": 4
+    },
+    "k2": {
+     "cases": 24,
+     "matched": 22
+    },
+    "k3": {
+     "cases": 28,
+     "matched": 28
+    },
+    "ties": {
+     "cases": 6,
+     "matched": 6
+    },
+    "tau2zero": {
+     "cases": 6,
+     "matched": 6
+    }
+   },
+   "r_error_cases": 12,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "as_matrix": {
+   "r_functions": [
+    "as.matrix.list.rma"
+   ],
+   "component": "gen",
+   "cases": 256,
+   "matched": 252,
+   "failed": 4,
+   "failing_ids": [
+    "ls16_ML/predict/default/as.matrix",
+    "sel_beta/predict/default/as.matrix",
+    "sel_power_m1/predict/default/as.matrix",
+    "selNA_logistic/predict/default/as.matrix"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 2,
+    "2 R numerical noise": 2
+   },
+   "failure_causes": {
+    "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08": 1,
+    "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)": 1,
+    "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)": 1,
+    "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611": 1
+   },
+   "matched_or_R_noise_auto": 254,
+   "by_class": {
+    "rma.uni": {
+     "cases": 135,
+     "matched": 135
+    },
+    "rma.ls": {
+     "cases": 26,
+     "matched": 25
+    },
+    "selmodel": {
+     "cases": 8,
+     "matched": 5
+    },
+    "rma.mh": {
+     "cases": 30,
+     "matched": 30
+    },
+    "rma.peto": {
+     "cases": 22,
+     "matched": 22
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.mv": {
+     "cases": 25,
+     "matched": 25
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 106,
+     "matched": 103
+    },
+    "NA": {
+     "cases": 62,
+     "matched": 61
+    },
+    "k1": {
+     "cases": 10,
+     "matched": 10
+    },
+    "k2": {
+     "cases": 14,
+     "matched": 14
+    },
+    "k3": {
+     "cases": 14,
+     "matched": 14
+    },
+    "ties": {
+     "cases": 15,
+     "matched": 15
+    },
+    "tau2zero": {
+     "cases": 19,
+     "matched": 19
+    },
+    "vi0": {
+     "cases": 2,
+     "matched": 2
+    },
+    "zerocell": {
+     "cases": 14,
+     "matched": 14
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": "the generic on list.rma objects; as.matrix on a vcovmat matrix is counted apart (as_matrix [vcovmat input])"
+  },
+  "as_matrix [vcovmat input]": {
+   "r_functions": [
+    "as.matrix(vcovmat) [base R]"
+   ],
+   "component": "spec",
+   "cases": 19,
+   "matched": 19,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 19,
+   "by_class": {
+    "rma.uni": {
+     "cases": 11,
+     "matched": 11
+    },
+    "rma.ls": {
+     "cases": 3,
+     "matched": 3
+    },
+    "selmodel": {
+     "cases": 1,
+     "matched": 1
+    },
+    "rma.mv": {
+     "cases": 4,
+     "matched": 4
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 4,
+     "matched": 4
+    },
+    "NA": {
+     "cases": 4,
+     "matched": 4
+    },
+    "k1": {
+     "cases": 2,
+     "matched": 2
+    },
+    "k2": {
+     "cases": 3,
+     "matched": 3
+    },
+    "k3": {
+     "cases": 4,
+     "matched": 4
+    },
+    "ties": {
+     "cases": 1,
+     "matched": 1
+    },
+    "tau2zero": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": "base R as.matrix.default on vcov(type='obs'); not part of the as_matrix count"
+  },
+  "as_matrix_list_rma": {
+   "r_functions": [
+    "as.matrix.list.rma"
+   ],
+   "component": "spec",
+   "cases": 256,
+   "matched": 252,
+   "failed": 4,
+   "failing_ids": [
+    "ls16_ML/predict/default/as.matrix",
+    "sel_beta/predict/default/as.matrix",
+    "sel_power_m1/predict/default/as.matrix",
+    "selNA_logistic/predict/default/as.matrix"
+   ],
+   "failure_classes": {
+    "U undecided (R not reproducible under jitter; automatic rule not met)": 2,
+    "2 R numerical noise": 2
+   },
+   "failure_causes": {
+    "R moves by 5.8e-08 under 1e-12 jitter (tolerance exceeded), gap to the port 9.32e-08": 1,
+    "automatic jitter rule met (R moves by 2.68e-05 under 1e-12 jitter, gap to the port 1.07e-05)": 1,
+    "automatic jitter rule met (R moves by 0.000308 under 1e-12 jitter, gap to the port 0.000269)": 1,
+    "R moves by 0.00544 under 1e-12 jitter (tolerance exceeded), gap to the port 0.00611": 1
+   },
+   "matched_or_R_noise_auto": 254,
+   "by_class": {
+    "rma.uni": {
+     "cases": 135,
+     "matched": 135
+    },
+    "rma.ls": {
+     "cases": 26,
+     "matched": 25
+    },
+    "selmodel": {
+     "cases": 8,
+     "matched": 5
+    },
+    "rma.mh": {
+     "cases": 30,
+     "matched": 30
+    },
+    "rma.peto": {
+     "cases": 22,
+     "matched": 22
+    },
+    "rma.glmm": {
+     "cases": 10,
+     "matched": 10
+    },
+    "rma.mv": {
+     "cases": 25,
+     "matched": 25
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 106,
+     "matched": 103
+    },
+    "NA": {
+     "cases": 62,
+     "matched": 61
+    },
+    "k1": {
+     "cases": 10,
+     "matched": 10
+    },
+    "k2": {
+     "cases": 14,
+     "matched": 14
+    },
+    "k3": {
+     "cases": 14,
+     "matched": 14
+    },
+    "ties": {
+     "cases": 15,
+     "matched": 15
+    },
+    "tau2zero": {
+     "cases": 19,
+     "matched": 19
+    },
+    "vi0": {
+     "cases": 2,
+     "matched": 2
+    },
+    "zerocell": {
+     "cases": 14,
+     "matched": 14
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "head": {
+   "r_functions": [
+    "head.list.rma"
+   ],
+   "component": "gen",
+   "cases": 326,
+   "matched": 326,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 326,
+   "by_class": {
+    "rma.uni": {
+     "cases": 188,
+     "matched": 188
+    },
+    "rma.ls": {
+     "cases": 35,
+     "matched": 35
+    },
+    "selmodel": {
+     "cases": 6,
+     "matched": 6
+    },
+    "rma.mh": {
+     "cases": 33,
+     "matched": 33
+    },
+    "rma.peto": {
+     "cases": 28,
+     "matched": 28
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "matched": 6
+    },
+    "rma.mv": {
+     "cases": 30,
+     "matched": 30
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 122,
+     "matched": 122
+    },
+    "NA": {
+     "cases": 99,
+     "matched": 99
+    },
+    "k1": {
+     "cases": 14,
+     "matched": 14
+    },
+    "k2": {
+     "cases": 20,
+     "matched": 20
+    },
+    "k3": {
+     "cases": 20,
+     "matched": 20
+    },
+    "ties": {
+     "cases": 20,
+     "matched": 20
+    },
+    "tau2zero": {
+     "cases": 21,
+     "matched": 21
+    },
+    "zerocell": {
+     "cases": 10,
+     "matched": 10
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "head_list_rma": {
+   "r_functions": [
+    "head.list.rma"
+   ],
+   "component": "spec",
+   "cases": 326,
+   "matched": 326,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 326,
+   "by_class": {
+    "rma.uni": {
+     "cases": 188,
+     "matched": 188
+    },
+    "rma.ls": {
+     "cases": 35,
+     "matched": 35
+    },
+    "selmodel": {
+     "cases": 6,
+     "matched": 6
+    },
+    "rma.mh": {
+     "cases": 33,
+     "matched": 33
+    },
+    "rma.peto": {
+     "cases": 28,
+     "matched": 28
+    },
+    "rma.glmm": {
+     "cases": 6,
+     "matched": 6
+    },
+    "rma.mv": {
+     "cases": 30,
+     "matched": 30
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 122,
+     "matched": 122
+    },
+    "NA": {
+     "cases": 99,
+     "matched": 99
+    },
+    "k1": {
+     "cases": 14,
+     "matched": 14
+    },
+    "k2": {
+     "cases": 20,
+     "matched": 20
+    },
+    "k3": {
+     "cases": 20,
+     "matched": 20
+    },
+    "ties": {
+     "cases": 20,
+     "matched": 20
+    },
+    "tau2zero": {
+     "cases": 21,
+     "matched": 21
+    },
+    "zerocell": {
+     "cases": 10,
+     "matched": 10
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "tail": {
+   "r_functions": [
+    "tail.list.rma"
+   ],
+   "component": "gen",
+   "cases": 288,
+   "matched": 288,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 288,
+   "by_class": {
+    "rma.uni": {
+     "cases": 166,
+     "matched": 166
+    },
+    "rma.ls": {
+     "cases": 31,
+     "matched": 31
+    },
+    "selmodel": {
+     "cases": 5,
+     "matched": 5
+    },
+    "rma.mh": {
+     "cases": 30,
+     "matched": 30
+    },
+    "rma.peto": {
+     "cases": 25,
+     "matched": 25
+    },
+    "rma.glmm": {
+     "cases": 5,
+     "matched": 5
+    },
+    "rma.mv": {
+     "cases": 26,
+     "matched": 26
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 107,
+     "matched": 107
+    },
+    "NA": {
+     "cases": 89,
+     "matched": 89
+    },
+    "k1": {
+     "cases": 12,
+     "matched": 12
+    },
+    "k2": {
+     "cases": 17,
+     "matched": 17
+    },
+    "k3": {
+     "cases": 17,
+     "matched": 17
+    },
+    "ties": {
+     "cases": 17,
+     "matched": 17
+    },
+    "tau2zero": {
+     "cases": 19,
+     "matched": 19
+    },
+    "zerocell": {
+     "cases": 10,
+     "matched": 10
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "tail_list_rma": {
+   "r_functions": [
+    "tail.list.rma"
+   ],
+   "component": "spec",
+   "cases": 288,
+   "matched": 288,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 288,
+   "by_class": {
+    "rma.uni": {
+     "cases": 166,
+     "matched": 166
+    },
+    "rma.ls": {
+     "cases": 31,
+     "matched": 31
+    },
+    "selmodel": {
+     "cases": 5,
+     "matched": 5
+    },
+    "rma.mh": {
+     "cases": 30,
+     "matched": 30
+    },
+    "rma.peto": {
+     "cases": 25,
+     "matched": 25
+    },
+    "rma.glmm": {
+     "cases": 5,
+     "matched": 5
+    },
+    "rma.mv": {
+     "cases": 26,
+     "matched": 26
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 107,
+     "matched": 107
+    },
+    "NA": {
+     "cases": 89,
+     "matched": 89
+    },
+    "k1": {
+     "cases": 12,
+     "matched": 12
+    },
+    "k2": {
+     "cases": 17,
+     "matched": 17
+    },
+    "k3": {
+     "cases": 17,
+     "matched": 17
+    },
+    "ties": {
+     "cases": 17,
+     "matched": 17
+    },
+    "tau2zero": {
+     "cases": 19,
+     "matched": 19
+    },
+    "zerocell": {
+     "cases": 10,
+     "matched": 10
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "subset_list_rma": {
+   "r_functions": [
+    "[.list.rma"
+   ],
+   "component": "spec",
+   "cases": 402,
+   "matched": 402,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 402,
+   "by_class": {
+    "rma.uni": {
+     "cases": 232,
+     "matched": 232
+    },
+    "rma.ls": {
+     "cases": 43,
+     "matched": 43
+    },
+    "selmodel": {
+     "cases": 8,
+     "matched": 8
+    },
+    "rma.mh": {
+     "cases": 39,
+     "matched": 39
+    },
+    "rma.peto": {
+     "cases": 34,
+     "matched": 34
+    },
+    "rma.glmm": {
+     "cases": 8,
+     "matched": 8
+    },
+    "rma.mv": {
+     "cases": 38,
+     "matched": 38
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 152,
+     "matched": 152
+    },
+    "NA": {
+     "cases": 119,
+     "matched": 119
+    },
+    "k1": {
+     "cases": 18,
+     "matched": 18
+    },
+    "k2": {
+     "cases": 26,
+     "matched": 26
+    },
+    "k3": {
+     "cases": 26,
+     "matched": 26
+    },
+    "ties": {
+     "cases": 26,
+     "matched": 26
+    },
+    "tau2zero": {
+     "cases": 25,
+     "matched": 25
+    },
+    "zerocell": {
+     "cases": 10,
+     "matched": 10
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": "the generic slot of these cases is ListRma.__getitem__ (x[i]); counted in by_function, not as a name"
+  },
+  "set_list_rma": {
+   "r_functions": [
+    "$<-.list.rma"
+   ],
+   "component": "spec",
+   "cases": 114,
+   "matched": 114,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 114,
+   "by_class": {
+    "rma.uni": {
+     "cases": 66,
+     "matched": 66
+    },
+    "rma.ls": {
+     "cases": 12,
+     "matched": 12
+    },
+    "selmodel": {
+     "cases": 3,
+     "matched": 3
+    },
+    "rma.mh": {
+     "cases": 9,
+     "matched": 9
+    },
+    "rma.peto": {
+     "cases": 9,
+     "matched": 9
+    },
+    "rma.glmm": {
+     "cases": 3,
+     "matched": 3
+    },
+    "rma.mv": {
+     "cases": 12,
+     "matched": 12
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 45,
+     "matched": 45
+    },
+    "NA": {
+     "cases": 30,
+     "matched": 30
+    },
+    "k1": {
+     "cases": 6,
+     "matched": 6
+    },
+    "k2": {
+     "cases": 9,
+     "matched": 9
+    },
+    "k3": {
+     "cases": 9,
+     "matched": 9
+    },
+    "ties": {
+     "cases": 9,
+     "matched": 9
+    },
+    "tau2zero": {
+     "cases": 6,
+     "matched": 6
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "format_list_anova": {
+   "r_functions": [
+    "print.list.anova.rma"
+   ],
+   "component": "spec",
+   "cases": 31,
+   "matched": 31,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 31,
+   "by_class": {
+    "rma.uni": {
+     "cases": 20,
+     "matched": 20
+    },
+    "rma.ls": {
+     "cases": 4,
+     "matched": 4
+    },
+    "rma.mv": {
+     "cases": 6,
+     "matched": 6
+    },
+    "other": {
+     "cases": 1,
+     "matched": 1
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 29,
+     "matched": 29
+    },
+    "ties": {
+     "cases": 2,
+     "matched": 2
+    }
+   },
+   "r_error_cases": 1,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": null
+  },
+  "print_list_anova": {
+   "r_functions": [
+    "print.list.anova.rma"
+   ],
+   "component": "gen",
+   "cases": 30,
+   "matched": 30,
+   "failed": 0,
+   "failing_ids": [],
+   "failure_classes": {},
+   "failure_causes": {},
+   "matched_or_R_noise_auto": 30,
+   "by_class": {
+    "rma.uni": {
+     "cases": 20,
+     "matched": 20
+    },
+    "rma.ls": {
+     "cases": 4,
+     "matched": 4
+    },
+    "rma.mv": {
+     "cases": 6,
+     "matched": 6
+    }
+   },
+   "by_edge": {
+    "none": {
+     "cases": 28,
+     "matched": 28
+    },
+    "ties": {
+     "cases": 2,
+     "matched": 2
+    }
+   },
+   "r_error_cases": 0,
+   "cases_with_unnamed_result_where_R_names": 0,
+   "note": "the text print_list_anova writes; the wrong-class case calls format_list_anova only"
+  }
+ },
+ "r_faults_found": 1,
+ "r_fault_note": "k = 1: vcov(x, type='obs'|'fitted') returns a bare number of class c('vcovmat','numeric'); print() of it stops with 'argument of length 0' and `[` with 'incorrect number of dimensions' (22 cases)",
+ "harness_faults_found": 1,
+ "harness_fault_note": "the automatic noise rule has no clause for 'R turns NA under jitter while the port returns a number' (20 cases left in class U). Not repaired here: a -r3 lane with the rule fixed in advance is needed to settle them. Before the first run a dry run on perturbed inputs found and fixed two R-runner faults (flags not serialised; cs$i partially matching cs$id) and added one skip rule; see REPORT.md"
+}

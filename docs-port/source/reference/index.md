@@ -96,7 +96,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <tr><td><a href="regtest.html"><code>regtest</code></a></td><td>regtest</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="ranktest.html"><code>ranktest</code></a></td><td>ranktest</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="fsn.html"><code>fsn</code></a></td><td>fsn</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="tes.html"><code>tes</code></a></td><td>tes</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="tes.html"><code>tes</code></a></td><td>tes</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="hc.html"><code>hc</code></a></td><td>hc, hc.rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 </tbody></table>
 ```
@@ -328,10 +328,10 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <tr><td><a href="NamedVector.html"><code>NamedVector</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RDataFrame.html"><code>RDataFrame</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="RStrVec.html"><code>RStrVec</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="RFactor.html"><code>RFactor</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="RFactor.html"><code>RFactor</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RMatrix.html"><code>RMatrix</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RFrame.html"><code>RFrame</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="Factor.html"><code>Factor</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="Factor.html"><code>Factor</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RArray.html"><code>RArray</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="RSparse.html"><code>RSparse</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="RList.html"><code>RList</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>

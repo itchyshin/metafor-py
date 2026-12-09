@@ -5,7 +5,7 @@
 # `bldiag`
 
 ```{raw} html
-<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1728-L1819">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1746-L1837">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

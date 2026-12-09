@@ -100,7 +100,7 @@ render_summary_rma_mv(
 <dl class="ev">
 <dt>Group</dt><dd>print.rma.uni of rma.uni.selmodel fits (printed text; types beta, halfnorm, negexp, logistic, power, stepfun)</dd>
 <dt>R reference cases</dt><dd>33</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 33 R cases matched, 1 did not; 1 of the 33 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 33 R cases matched, 1 did not; 1 of the 33 are R errors, which Python also raised with the same text in 1 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-printers-selperm-r12))</dd>
 <dt>Unmatched, measured gap</dt><dd>1 case(s) did not match. sel/FE: R noise: under a change of 1e-12 in an input R moves 0.0032 to 0.007 in the differing tokens, the gaps to Python are 0.0004 to 0.001, so the case is not reproducible in R itself. Set aside as R numerical noise (1): sel/FE</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

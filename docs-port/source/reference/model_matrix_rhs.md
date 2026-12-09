@@ -5,7 +5,7 @@
 # `model_matrix_rhs`
 
 ```{raw} html
-<p class="rd-title sig-summary">Design matrix of a right-hand-side formula string evaluated in ``data`` (``k`` rows): returns (X, names).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.model_matrix_rhs(rhs, data, k)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/formula_utils.py#L446-L498">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Design matrix of a right-hand-side formula string evaluated in ``data`` (``k`` rows): returns (X, names).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.model_matrix_rhs(rhs, data, k)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/formula_utils.py#L447-L499">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -40,7 +40,7 @@ Internal helper used by the fitters; R&#x27;s ``model.matrix()`` of a fitted mod
 <dl class="ev">
 <dt>Group</dt><dd>rma(mods = ~ formula)$X (values and column names; 30 formulas, two errors)</dd>
 <dt>R reference cases</dt><dd>32</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 32 R cases matched, 0 did not; 2 of the 32 are R errors, which Python also raised with the same text in 1 (first run on 5 December 2026 at 11:01, after the fixes made at about 10:51 (not blind to them), with R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0 and ape 5.8.1; post-fix rerun on 6 December 2026 of the Python side only, against the same stored R results and tolerances (not blind to the fixes): this rerun is the basis of the label)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>32 of the 32 R cases matched, 0 did not; 2 of the 32 are R errors, which Python also raised with the same text in 1 (first run on 5 December 2026 at 11:01, after the fixes made at about 10:51 (not blind to them), with R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0 and ape 5.8.1; post-fix rerun on 6 December 2026 of the Python side only, against the same stored R results and tolerances (not blind to the fixes): this rerun is the basis of the label; a rerun of 9 December 2026 exists but is not used here, because the stored R output of this comparison names an old working folder that no longer exists, so the post-fix rerun of 6 December 2026 stays the basis)</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

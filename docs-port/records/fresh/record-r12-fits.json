@@ -1,0 +1,2322 @@
+{
+ "lane": "FITS",
+ "port": "python",
+ "r": "R 4.6.0 + metafor 5.3.4 (Rlib-5.3-4); club group: R 4.5.2-ish library with clubSandwich (see out-r-club.json meta)",
+ "tolerance": {
+  "A": {
+   "rtol": 1e-10,
+   "atol": 1e-12
+  },
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  }
+ },
+ "tolerance_S": "printed text: every line equal after stripping trailing blanks and trailing empty lines",
+ "groups": {
+  "uni": {
+   "cases": 359,
+   "passed": 355,
+   "failed": 4,
+   "r_errors": 45,
+   "r_errors_same_text": 45,
+   "kindA": 359,
+   "kindB": 0,
+   "kindS": 0,
+   "maxrel_A": 1.1095470054668603e-10,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.03125,
+   "maxabs_B": 0.0,
+   "values": 32136
+  },
+  "uni_print": {
+   "cases": 132,
+   "passed": 132,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 132,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 2721
+  },
+  "uni_methods": {
+   "cases": 175,
+   "passed": 172,
+   "failed": 3,
+   "r_errors": 17,
+   "r_errors_same_text": 17,
+   "kindA": 147,
+   "kindB": 28,
+   "kindS": 0,
+   "maxrel_A": 5.224828048823949e-12,
+   "maxrel_B": 0.0,
+   "maxabs_A": 1.447126862785808e-10,
+   "maxabs_B": 4.4433079438022105e-09,
+   "values": 2582
+  },
+  "permutest": {
+   "cases": 37,
+   "passed": 32,
+   "failed": 5,
+   "r_errors": 5,
+   "r_errors_same_text": 5,
+   "kindA": 0,
+   "kindB": 33,
+   "kindS": 4,
+   "maxrel_A": 0.0,
+   "maxrel_B": 2.270670634172266e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 2.7670116110564327e+19,
+   "values": 193655
+  },
+  "mv": {
+   "cases": 164,
+   "passed": 150,
+   "failed": 14,
+   "r_errors": 30,
+   "r_errors_same_text": 26,
+   "kindA": 0,
+   "kindB": 164,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 3.873956340686453e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 4.460617248014387e-06,
+   "values": 10183
+  },
+  "mv_print": {
+   "cases": 13,
+   "passed": 13,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 13,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 662
+  },
+  "mv_methods": {
+   "cases": 44,
+   "passed": 42,
+   "failed": 2,
+   "r_errors": 3,
+   "r_errors_same_text": 3,
+   "kindA": 0,
+   "kindB": 44,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 8.995920453003237e-09,
+   "values": 11084
+  },
+  "glmm": {
+   "cases": 57,
+   "passed": 38,
+   "failed": 19,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "kindA": 0,
+   "kindB": 57,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 6.206171528687671e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 4.309373170485742e-05,
+   "values": 1946
+  },
+  "glmm_print": {
+   "cases": 8,
+   "passed": 5,
+   "failed": 3,
+   "r_errors": 1,
+   "r_errors_same_text": 1,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 8,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 158
+  },
+  "glmm_methods": {
+   "cases": 16,
+   "passed": 16,
+   "failed": 0,
+   "r_errors": 13,
+   "r_errors_same_text": 13,
+   "kindA": 0,
+   "kindB": 16,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 1.1546319456101628e-14,
+   "values": 74
+  },
+  "ls": {
+   "cases": 50,
+   "passed": 31,
+   "failed": 19,
+   "r_errors": 8,
+   "r_errors_same_text": 8,
+   "kindA": 0,
+   "kindB": 50,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 3.400625650712323e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 6.459081089360552e-05,
+   "values": 5001
+  },
+  "ls_print": {
+   "cases": 5,
+   "passed": 2,
+   "failed": 3,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 5,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 126
+  },
+  "ls_methods": {
+   "cases": 15,
+   "passed": 10,
+   "failed": 5,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 15,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 3.844636609073859e-09,
+   "values": 384
+  },
+  "selmodel": {
+   "cases": 106,
+   "passed": 97,
+   "failed": 9,
+   "r_errors": 17,
+   "r_errors_same_text": 17,
+   "kindA": 0,
+   "kindB": 106,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 3.7784885846151103e-07,
+   "maxabs_A": 0.0,
+   "maxabs_B": 5.951902949163923e-06,
+   "values": 5228
+  },
+  "sel_print": {
+   "cases": 11,
+   "passed": 10,
+   "failed": 1,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 0,
+   "kindS": 11,
+   "maxrel_A": 0.0,
+   "maxrel_B": 0.0,
+   "maxabs_A": 0.0,
+   "maxabs_B": 0.0,
+   "values": 275
+  },
+  "sel_methods": {
+   "cases": 11,
+   "passed": 10,
+   "failed": 1,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "kindA": 0,
+   "kindB": 11,
+   "kindS": 0,
+   "maxrel_A": 0.0,
+   "maxrel_B": 4.68578799105707e-09,
+   "maxabs_A": 0.0,
+   "maxabs_B": 1.9609823986854735e-08,
+   "values": 149
+  },
+  "club": {
+   "cases": 115,
+   "passed": 113,
+   "failed": 2,
+   "r_errors": 11,
+   "r_errors_same_text": 11,
+   "kindA": 89,
+   "kindB": 23,
+   "kindS": 3,
+   "maxrel_A": 2.130035950477551e-12,
+   "maxrel_B": 0.0,
+   "maxabs_A": 1.2789769243681803e-11,
+   "maxabs_B": 2.820989664087392e-09,
+   "values": 8459
+  }
+ },
+ "total": {
+  "cases": 1318,
+  "passed": 1228,
+  "failed": 90,
+  "r_errors": 163
+ },
+ "struct_proposal_for_gen_py": {
+  "uni": {
+   "cases": 359,
+   "passes": 355,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 4,
+   "unrec": 0
+  },
+  "uni_print": {
+   "cases": 132,
+   "passes": 132,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 0,
+   "unrec": 0
+  },
+  "uni_methods": {
+   "cases": 175,
+   "passes": 172,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 3,
+   "unrec": 0
+  },
+  "permutest": {
+   "cases": 37,
+   "passes": 32,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 5,
+   "unrec": 0
+  },
+  "mv": {
+   "cases": 164,
+   "passes": 150,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 14,
+   "unrec": 0
+  },
+  "mv_print": {
+   "cases": 13,
+   "passes": 13,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 0,
+   "unrec": 0
+  },
+  "mv_methods": {
+   "cases": 44,
+   "passes": 42,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 2,
+   "unrec": 0
+  },
+  "glmm": {
+   "cases": 57,
+   "passes": 38,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 19,
+   "unrec": 0
+  },
+  "glmm_print": {
+   "cases": 8,
+   "passes": 5,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 3,
+   "unrec": 0
+  },
+  "glmm_methods": {
+   "cases": 16,
+   "passes": 16,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 0,
+   "unrec": 0
+  },
+  "ls": {
+   "cases": 50,
+   "passes": 31,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 19,
+   "unrec": 0
+  },
+  "ls_print": {
+   "cases": 5,
+   "passes": 2,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 3,
+   "unrec": 0
+  },
+  "ls_methods": {
+   "cases": 15,
+   "passes": 10,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 5,
+   "unrec": 0
+  },
+  "selmodel": {
+   "cases": 106,
+   "passes": 97,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 9,
+   "unrec": 0
+  },
+  "sel_print": {
+   "cases": 11,
+   "passes": 10,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 1,
+   "unrec": 0
+  },
+  "sel_methods": {
+   "cases": 11,
+   "passes": 10,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 1,
+   "unrec": 0
+  },
+  "club": {
+   "cases": 115,
+   "passes": 113,
+   "tol": "A 1e-10 rel + 1e-12 abs; B 1e-6 rel + 1e-8 abs; S exact lines",
+   "gaps": 2,
+   "unrec": 0
+  }
+ },
+ "failures": [
+  {
+   "id": "uni/bcg/mods=yearablat/REML",
+   "group": "uni",
+   "reason": [
+    "QEp[0]: R 0.00160097442025342 vs Python 0.0016009744217072488 (abs 1.45e-12, rel 9.08e-10)"
+   ]
+  },
+  {
+   "id": "uni/bcg/mods=yearablat/DL",
+   "group": "uni",
+   "reason": [
+    "beta[0]: R -1.27979143932633 vs Python -1.2797914385834162 (abs 7.43e-10, rel 5.8e-10)",
+    "zval[0]: R -0.0496910490493899 vs Python -0.049691049022394386 (abs 2.7e-11, rel 5.43e-10)"
+   ]
+  },
+  {
+   "id": "uni/bcg/mods=yearablat/ML",
+   "group": "uni",
+   "reason": [
+    "QEp[0]: R 0.00160097442025342 vs Python 0.0016009744217072488 (abs 1.45e-12, rel 9.08e-10)"
+   ]
+  },
+  {
+   "id": "uni/bcg/mods=yearablat/FE",
+   "group": "uni",
+   "reason": [
+    "QEp[0]: R 0.00160097442025342 vs Python 0.0016009744217072488 (abs 1.45e-12, rel 9.08e-10)"
+   ]
+  },
+  {
+   "id": "predict/vcov",
+   "group": "uni_methods",
+   "reason": [
+    "pred: unsupported type R None / Py PredictRma"
+   ]
+  },
+  {
+   "id": "anova/X-contrast",
+   "group": "uni_methods",
+   "reason": [
+    "hyp: type R s vs Python list"
+   ]
+  },
+  {
+   "id": "anova/att-ls",
+   "group": "uni_methods",
+   "reason": [
+    "QS[0]: R 9.69684820548864e-06 vs Python 9.697200821899183e-06 (abs 3.53e-10, rel 3.64e-05)",
+    "QSp[0]: R 0.997515410427503 vs Python 0.9975153652532235 (abs 4.52e-08, rel 4.53e-08)"
+   ]
+  },
+  {
+   "id": "mv/kon/optimizer=nlm",
+   "group": "mv",
+   "reason": [
+    "pval[0]: R 0.0289248169765653 vs Python 0.028924866669373713 (abs 4.97e-08, rel 1.72e-06)",
+    "ci.lb[0]: R 0.0189866625034182 vs Python 0.01898660988229839 (abs 5.26e-08, rel 2.77e-06)"
+   ]
+  },
+  {
+   "id": "mv/kon/optimizer=ucminf",
+   "group": "mv",
+   "reason": [
+    "R stopped, Python did not. R: Optimizer (ucminf::ucminf) did not achieve convergence (convergence = 4)."
+   ]
+  },
+  {
+   "id": "mv/kon/optimizer=nloptr",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R 0.184722443927066 vs Python 0.1847131634725655 (abs 9.28e-06, rel 5.02e-05)",
+    "se[0]: R 0.0845144515890915 vs Python 0.0845559176612462 (abs 4.15e-05, rel 0.000491)"
+   ]
+  },
+  {
+   "id": "mv/kon/optimizer=hjk",
+   "group": "mv",
+   "reason": [
+    "error text differs. R: Please install the 'dfoptim' package to use this optimizer. | Python: optimizer='hjk' is not implemented."
+   ]
+  },
+  {
+   "id": "mv/kon/optimizer=nmk",
+   "group": "mv",
+   "reason": [
+    "error text differs. R: Please install the 'dfoptim' package to use this optimizer. | Python: optimizer='nmk' is not implemented."
+   ]
+  },
+  {
+   "id": "mv/kon/optimizer=mads",
+   "group": "mv",
+   "reason": [
+    "error text differs. R: Please install the 'dfoptim' package to use this optimizer. | Python: optimizer='mads' is not implemented."
+   ]
+  },
+  {
+   "id": "mv/berkey/CS/mod",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R 2.53301628187157 vs Python 2.5330206468247525 (abs 4.36e-06, rel 1.72e-06)",
+    "zval[0]: R 0.0540024570628285 vs Python 0.05400256154713908 (abs 1.04e-07, rel 1.93e-06)"
+   ]
+  },
+  {
+   "id": "mv/berkey/HCS/mod",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R -5.66143873698455 vs Python -5.661350480426336 (abs 8.83e-05, rel 1.56e-05)",
+    "beta[2]: R 0.00268507583627905 vs Python 0.0026850312884860728 (abs 4.45e-08, rel 1.66e-05)"
+   ]
+  },
+  {
+   "id": "mv/berkey/UN/mod",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R -5.66130501728436 vs Python -5.661479236325249 (abs 0.000174, rel 3.08e-05)",
+    "beta[2]: R 0.00268500832630143 vs Python 0.002685096278057131 (abs 8.8e-08, rel 3.28e-05)"
+   ]
+  },
+  {
+   "id": "mv/berkey/DIAG/mod",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R 4.57099497603888 vs Python 4.570945695792034 (abs 4.93e-05, rel 1.08e-05)",
+    "beta[2]: R -0.0024821812928185 vs Python -0.002482156427149107 (abs 2.49e-08, rel 1e-05)"
+   ]
+  },
+  {
+   "id": "mv/berkey/ID/mod",
+   "group": "mv",
+   "reason": [
+    "fs:ML:AIC[0]: R -0.955428983253004 vs Python -0.9554306448526759 (abs 1.66e-06, rel 1.74e-06)",
+    "fs:ML:BIC[0]: R 0.25491138872318 vs Python 0.2549097271235077 (abs 1.66e-06, rel 6.52e-06)"
+   ]
+  },
+  {
+   "id": "mv/berkey/HAR/mod",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R -5.66143873698455 vs Python -5.661350480426336 (abs 8.83e-05, rel 1.56e-05)",
+    "beta[2]: R 0.00268507583627905 vs Python 0.0026850312884860728 (abs 4.45e-08, rel 1.66e-05)"
+   ]
+  },
+  {
+   "id": "mv/berkey/AR/mod",
+   "group": "mv",
+   "reason": [
+    "beta[0]: R 2.53308982321883 vs Python 2.5329896620437466 (abs 0.0001, rel 3.95e-05)",
+    "beta[2]: R -0.00144602445960326 vs Python -0.0014459738033845149 (abs 5.07e-08, rel 3.5e-05)"
+   ]
+  },
+  {
+   "id": "mv/edge/zerovar",
+   "group": "mv",
+   "reason": [
+    "se[0]: R 1.5450243122384e-06 vs Python 1.5870815027545669e-06 (abs 4.21e-08, rel 0.0272)",
+    "zval[0]: R 194171.701775624 vs Python 189026.2090957009 (abs 5.15e+03, rel 0.0265)"
+   ]
+  },
+  {
+   "id": "mvranef/kon",
+   "group": "mv_methods",
+   "reason": [
+    "$[0]: type R n vs Python list",
+    "$[1]: type R n vs Python list"
+   ]
+  },
+  {
+   "id": "mvranef/berkey",
+   "group": "mv_methods",
+   "reason": [
+    "$[0]: type R n vs Python list"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.FS/ML",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.745023325525543 vs Python -0.7450134671120792 (abs 9.86e-06, rel 1.32e-05)",
+    "se[0]: R 0.175565095046383 vs Python 0.17556225984681192 (abs 2.84e-06, rel 1.61e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.FS/level90",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.745023325525543 vs Python -0.7450134671120792 (abs 9.86e-06, rel 1.32e-05)",
+    "se[0]: R 0.175565095046383 vs Python 0.17556225984681192 (abs 2.84e-06, rel 1.61e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.RS/mod",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.713700994714701 vs Python -0.7137000574855531 (abs 9.37e-07, rel 1.31e-06)",
+    "se[0]: R 0.0663993571744835 vs Python 0.06639905921618613 (abs 2.98e-07, rel 4.49e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.RS/FE",
+   "group": "glmm",
+   "reason": [
+    "QE.Wld[0]: R 160.62183648268 vs Python 160.62255850424654 (abs 0.000722, rel 4.5e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.RS/t",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.713700994714701 vs Python -0.7137000574855531 (abs 9.37e-07, rel 1.31e-06)",
+    "se[0]: R 0.0663993571744835 vs Python 0.06639905921618613 (abs 2.98e-07, rel 4.49e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.RS/nomod-noint",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.713700994714701 vs Python -0.7137000574855531 (abs 9.37e-07, rel 1.31e-06)",
+    "se[0]: R 0.0663993571744835 vs Python 0.06639905921618613 (abs 2.98e-07, rel 4.49e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.RS/NA",
+   "group": "glmm",
+   "reason": [
+    "QEp.Wld[0]: R 0.115938018187582 vs Python 0.11593847232404574 (abs 4.54e-07, rel 3.92e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/ML",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.18006603956485 vs Python 0.1800685066785685 (abs 2.47e-06, rel 1.37e-05)",
+    "zval[0]: R -4.18630026471486 vs Python -4.186242908485519 (abs 5.74e-05, rel 1.37e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/FE",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.0412683371324277 vs Python 0.041229014832644455 (abs 3.93e-05, rel 0.000953)",
+    "zval[0]: R -11.5630147924944 vs Python -11.574052241321963 (abs 0.011, rel 0.000955)"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/level90",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.18006603956485 vs Python 0.1800685066785685 (abs 2.47e-06, rel 1.37e-05)",
+    "zval[0]: R -4.18630026471486 vs Python -4.186242908485519 (abs 5.74e-05, rel 1.37e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.FS/coding=1",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.172993607558956 vs Python 0.1729947119003017 (abs 1.1e-06, rel 6.38e-06)",
+    "zval[0]: R -4.41607707670274 vs Python -4.416048895468988 (abs 2.82e-05, rel 6.38e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.FS/cor",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.745023325525543 vs Python -0.7450134671120792 (abs 9.86e-06, rel 1.32e-05)",
+    "se[0]: R 0.175565095046383 vs Python 0.17556225984681192 (abs 2.84e-06, rel 1.61e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.FS/subset",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.196049061873344 vs Python 0.1960476473225893 (abs 1.41e-06, rel 7.22e-06)",
+    "zval[0]: R -4.74526852699608 vs Python -4.745302777576608 (abs 3.43e-05, rel 7.22e-06)"
+   ]
+  },
+  {
+   "id": "glmm/OR/UM.FS/slab",
+   "group": "glmm",
+   "reason": [
+    "beta[0]: R -0.745023325525543 vs Python -0.7450134671120792 (abs 9.86e-06, rel 1.32e-05)",
+    "se[0]: R 0.175565095046383 vs Python 0.17556225984681192 (abs 2.84e-06, rel 1.61e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/drop00",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.18006603956485 vs Python 0.1800685066785685 (abs 2.47e-06, rel 1.37e-05)",
+    "zval[0]: R -4.18630026471486 vs Python -4.186242908485519 (abs 5.74e-05, rel 1.37e-05)"
+   ]
+  },
+  {
+   "id": "glmm/OR/CM.EL/control",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.18006603956485 vs Python 0.1800685066785685 (abs 2.47e-06, rel 1.37e-05)",
+    "zval[0]: R -4.18630026471486 vs Python -4.186242908485519 (abs 5.74e-05, rel 1.37e-05)"
+   ]
+  },
+  {
+   "id": "glmm/RR-error",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.169075993455057 vs Python 0.16908479695627465 (abs 8.8e-06, rel 5.21e-05)",
+    "zval[0]: R -4.22237059296516 vs Python -4.222150759865263 (abs 0.00022, rel 5.21e-05)"
+   ]
+  },
+  {
+   "id": "glmm/PLO/UM.FS",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.33125274492982 vs Python 0.33125760357046563 (abs 4.86e-06, rel 1.47e-05)",
+    "zval[0]: R -14.8984162170311 vs Python -14.89819769814046 (abs 0.000219, rel 1.47e-05)"
+   ]
+  },
+  {
+   "id": "glmm/PLO/UM.FS-mod",
+   "group": "glmm",
+   "reason": [
+    "se[0]: R 0.297612315537847 vs Python 0.29759224513489435 (abs 2.01e-05, rel 6.74e-05)",
+    "se[1]: R 0.0212520786317892 vs Python 0.021251857880039332 (abs 2.21e-07, rel 1.04e-05)"
+   ]
+  },
+  {
+   "id": "glmmprint/UM.RS",
+   "group": "glmm_print",
+   "reason": [
+    "$print: 1 of 27 lines differ (R 27 lines, Python 27); first at line 18: R 'QM(df = 1) = 76.1259, p-val < .0001' | Python 'QM(df = 1) = 76.1263, p-val < .0001'"
+   ]
+  },
+  {
+   "id": "glmmprint/UM.RS-nomod",
+   "group": "glmm_print",
+   "reason": [
+    "$print: 1 of 23 lines differ (R 23 lines, Python 23); first at line 14: R 'Wld(df = 12) = 161.1954, p-val < .0001' | Python 'Wld(df = 12) = 161.1955, p-val < .0001'"
+   ]
+  },
+  {
+   "id": "glmmprint/CM.EL-nomod",
+   "group": "glmm_print",
+   "reason": [
+    "$print: 2 of 20 lines differ (R 20 lines, Python 20); first at line 11: R 'Wld(df = 12) = 268.4537, p-val < .0001' | Python 'Wld(df = 12) = 163.0895, p-val < .0001'"
+   ]
+  },
+  {
+   "id": "ls/bcg/scale=ablatc/REML",
+   "group": "ls",
+   "reason": [
+    "se.alpha[1]: R 0.0701387147823172 vs Python 0.07013743849807642 (abs 1.28e-06, rel 1.82e-05)",
+    "zval.alpha[1]: R -0.00311397626925586 vs Python -0.003114032887093389 (abs 5.66e-08, rel 1.82e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/mods+scale/REML",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20486119641115 vs Python 1.204838427675833 (abs 2.28e-05, rel 1.89e-05)",
+    "se.alpha[1]: R 0.0795789819164434 vs Python 0.07957364452629198 (abs 5.34e-06, rel 6.71e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/scale=ablatc+alloc/REML",
+   "group": "ls",
+   "reason": [
+    "se.alpha[2]: R 39707.6827165225 vs Python 40795.029461523205 (abs 1.09e+03, rel 0.0274)",
+    "zval.alpha[2]: R -0.00054941750127836 vs Python -0.0005347734552523776 (abs 1.46e-05, rel 0.0267)"
+   ]
+  },
+  {
+   "id": "ls/bcg/scale=ablatc+alloc/ML",
+   "group": "ls",
+   "reason": [
+    "alpha[2]: R -22.9513594920582 vs Python -22.951318687029357 (abs 4.08e-05, rel 1.78e-06)",
+    "se.alpha[2]: R 38963.5471413838 vs Python 39183.201615782695 (abs 220, rel 0.00564)"
+   ]
+  },
+  {
+   "id": "ls/bcg/mods+scale/test=t",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20486119641115 vs Python 1.204838427675833 (abs 2.28e-05, rel 1.89e-05)",
+    "se.alpha[1]: R 0.0795789819164434 vs Python 0.07957364452629198 (abs 5.34e-06, rel 6.71e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/scale=ablatc/test=t",
+   "group": "ls",
+   "reason": [
+    "se.alpha[1]: R 0.0701387147823172 vs Python 0.07013743849807642 (abs 1.28e-06, rel 1.82e-05)",
+    "zval.alpha[1]: R -0.00311397626925586 vs Python -0.003114032887093389 (abs 5.66e-08, rel 1.82e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/mods+scale/test=knha",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20486119641115 vs Python 1.204838427675833 (abs 2.28e-05, rel 1.89e-05)",
+    "se.alpha[1]: R 0.0795789819164434 vs Python 0.07957364452629198 (abs 5.34e-06, rel 6.71e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/scale=ablatc/test=knha",
+   "group": "ls",
+   "reason": [
+    "se.alpha[1]: R 0.0701387147823172 vs Python 0.07013743849807642 (abs 1.28e-06, rel 1.82e-05)",
+    "zval.alpha[1]: R -0.00311397626925586 vs Python -0.003114032887093389 (abs 5.66e-08, rel 1.82e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/link=log-explicit",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20486119641115 vs Python 1.204838427675833 (abs 2.28e-05, rel 1.89e-05)",
+    "se.alpha[1]: R 0.0795789819164434 vs Python 0.07957364452629198 (abs 5.34e-06, rel 6.71e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/level90",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20486119641115 vs Python 1.204838427675833 (abs 2.28e-05, rel 1.89e-05)",
+    "se.alpha[1]: R 0.0795789819164434 vs Python 0.07957364452629198 (abs 5.34e-06, rel 6.71e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/alpha-half-fixed",
+   "group": "ls",
+   "reason": [
+    "se.alpha[1]: R 0.0662029863641794 vs Python 0.06613115950042348 (abs 7.18e-05, rel 0.00108)",
+    "zval.alpha[1]: R -0.00133423121766638 vs Python -0.0013356802396761326 (abs 1.45e-06, rel 0.00109)"
+   ]
+  },
+  {
+   "id": "ls/bcg/tau2-fixed-error",
+   "group": "ls",
+   "reason": [
+    "se.alpha[1]: R 0.0701387147823172 vs Python 0.07013743849807642 (abs 1.28e-06, rel 1.82e-05)",
+    "zval.alpha[1]: R -0.00311397626925586 vs Python -0.003114032887093389 (abs 5.66e-08, rel 1.82e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/weights",
+   "group": "ls",
+   "reason": [
+    "se.alpha[1]: R 0.0701387147823172 vs Python 0.07013743849807642 (abs 1.28e-06, rel 1.82e-05)",
+    "zval.alpha[1]: R -0.00311397626925586 vs Python -0.003114032887093389 (abs 5.66e-08, rel 1.82e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/optimizer=nlminb",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20486119641115 vs Python 1.204838427675833 (abs 2.28e-05, rel 1.89e-05)",
+    "se.alpha[1]: R 0.0795789819164434 vs Python 0.07957364452629198 (abs 5.34e-06, rel 6.71e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/optimizer=nlm",
+   "group": "ls",
+   "reason": [
+    "tau2[0]: R 0.076182106634806 vs Python 0.07618220146001112 (abs 9.48e-08, rel 1.24e-06)",
+    "tau2[2]: R 0.0762934335496999 vs Python 0.07629353032335778 (abs 9.68e-08, rel 1.27e-06)"
+   ]
+  },
+  {
+   "id": "ls/bcg/optimizer=Nelder-Mead",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.204770507687 vs Python 1.204800534673658 (abs 3e-05, rel 2.49e-05)",
+    "se.alpha[1]: R 0.079578461975098 vs Python 0.0795855264849752 (abs 7.06e-06, rel 8.88e-05)"
+   ]
+  },
+  {
+   "id": "ls/bcg/optimizer=uobyqa",
+   "group": "ls",
+   "reason": [
+    "se.alpha[0]: R 1.20482663052479 vs Python 1.2048674226232816 (abs 4.08e-05, rel 3.39e-05)",
+    "se.alpha[1]: R 0.0795708604699267 vs Python 0.07958044391014878 (abs 9.58e-06, rel 0.00012)"
+   ]
+  },
+  {
+   "id": "ls/k2",
+   "group": "ls",
+   "reason": [
+    "alpha[0]: R -15.6998508163429 vs Python -15.744998679614538 (abs 0.0451, rel 0.00288)",
+    "alpha[1]: R -9.35131476778195 vs Python -9.406446178943858 (abs 0.0551, rel 0.0059)"
+   ]
+  },
+  {
+   "id": "ls/zerovar",
+   "group": "ls",
+   "reason": [
+    "zval[0]: R 170363.219104793 vs Python 170362.70332789305 (abs 0.516, rel 3.03e-06)",
+    "se.alpha[0]: R None vs Python 118396.11547194711"
+   ]
+  },
+  {
+   "id": "lsprint/bcg",
+   "group": "ls_print",
+   "reason": [
+    "$print: 1 of 26 lines differ (R 26 lines, Python 26); first at line 22: R 'intrcpt   -2.5666  1.2049  -2.1302  0.0332  -4.9281  -0.2051  *' | Python 'intrcpt   -2.5666  1.2048  -2.1302  0.0332  -4.9280  -0.2052  *'"
+   ]
+  },
+  {
+   "id": "lsprint/bcg-t",
+   "group": "ls_print",
+   "reason": [
+    "$print: 1 of 26 lines differ (R 26 lines, Python 26); first at line 22: R 'intrcpt   -2.5666  1.2049  -2.1302  11  0.0566  -5.2185  0.0853  .' | Python 'intrcpt   -2.5666  1.2048  -2.1302  11  0.0566  -5.2184  0.0852  .'"
+   ]
+  },
+  {
+   "id": "lsprint/scale-only",
+   "group": "ls_print",
+   "reason": [
+    "$print: 1 of 22 lines differ (R 22 lines, Python 22); first at line 19: R 'ablatc    -0.0002  0.0701  -0.0031  0.9975  -0.1377   0.1373' | Python 'ablatc    -0.0002  0.0701  -0.0031  0.9975  -0.1377   0.1372'"
+   ]
+  },
+  {
+   "id": "lsanova/bcg-att",
+   "group": "ls_methods",
+   "reason": [
+    "QS[0]: R 8.41825476536519e-05 vs Python 8.41938449524111e-05 (abs 1.13e-08, rel 0.000134)"
+   ]
+  },
+  {
+   "id": "lsconfint/bcg-alpha1",
+   "group": "ls_methods",
+   "reason": [
+    "random[1]: R -6.6656989015772 vs Python -6.665718724377457 (abs 1.98e-05, rel 2.97e-06)"
+   ]
+  },
+  {
+   "id": "lsvcov/bcg",
+   "group": "ls_methods",
+   "reason": [
+    "$[1][0]: R 1.45169050261731 vs Python 1.4516356368043735 (abs 5.49e-05, rel 3.78e-05)",
+    "$[1][1]: R -0.0507284333967611 vs Python -0.050721606578258104 (abs 6.83e-06, rel 0.000135)"
+   ]
+  },
+  {
+   "id": "lsvcov/bcg-alpha",
+   "group": "ls_methods",
+   "reason": [
+    "$[0]: R 1.45169050261731 vs Python 1.4516356368043735 (abs 5.49e-05, rel 3.78e-05)",
+    "$[1]: R -0.0507284333967611 vs Python -0.050721606578258104 (abs 6.83e-06, rel 0.000135)"
+   ]
+  },
+  {
+   "id": "lspermutest/bcg-mod/exact",
+   "group": "permutest",
+   "reason": [
+    "pval[0]: R 0.997405966277562 vs Python 0.9973764757324005 (abs 2.95e-05, rel 2.96e-05)",
+    "pval[1]: R 0.469520103761349 vs Python 0.4634892872759073 (abs 0.00603, rel 0.0128)"
+   ]
+  },
+  {
+   "id": "lspermutest/bcg-mod/random",
+   "group": "permutest",
+   "reason": [
+    "QM.perm[100]: R 0.367451434951981 vs Python 45.82426950394764 (abs 45.5, rel 124)",
+    "QM.perm[101]: R 0.377795016824405 vs Python 0.3674514346428447 (abs 0.0103, rel 0.0274)"
+   ]
+  },
+  {
+   "id": "lspermutest/bcg-mod/permci",
+   "group": "permutest",
+   "reason": [
+    "ci.lb.alpha[0]: R -4.92808031956942 vs Python -4.9280356933738005 (abs 4.46e-05, rel 9.06e-06)",
+    "ci.lb.alpha[1]: R -0.156702083979657 vs Python -0.15669162290391253 (abs 1.05e-05, rel 6.68e-05)"
+   ]
+  },
+  {
+   "id": "lspermutest/bcg-btt-att",
+   "group": "permutest",
+   "reason": [
+    "pval[1]: R 0.25 vs Python 0.26 (abs 0.01, rel 0.04)",
+    "QMp[0]: R 0.25 vs Python 0.26 (abs 0.01, rel 0.04)"
+   ]
+  },
+  {
+   "id": "lspermutest/print",
+   "group": "permutest",
+   "reason": [
+    "$print: 1 of 23 lines differ (R 23 lines, Python 23); first at line 17: R 'intrcpt   -2.5666  1.2049  -2.1302  0.7700   -4.9281  -0.2051' | Python 'intrcpt   -2.5666  1.2048  -2.1302  0.7700   -4.9280  -0.2052'"
+   ]
+  },
+  {
+   "id": "lsprofile/bcg-alpha1",
+   "group": "ls_methods",
+   "reason": [
+    "alpha[0]: R -5.67011254465856 vs Python -5.670053895988493 (abs 5.86e-05, rel 1.03e-05)",
+    "alpha[1]: R -4.42870583408862 vs Python -4.4286706447688164 (abs 3.52e-05, rel 7.95e-06)"
+   ]
+  },
+  {
+   "id": "sel/bcg/negexp/plain",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.292606938403654 vs Python 0.29260790848654067 (abs 9.7e-07, rel 3.32e-06)",
+    "zval[0]: R -2.43755737897444 vs Python -2.437549299412816 (abs 8.08e-06, rel 3.31e-06)"
+   ]
+  },
+  {
+   "id": "sel/bcg/logistic/plain",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.402328933478833 vs Python 0.40232972703550723 (abs 7.94e-07, rel 1.97e-06)",
+    "zval[0]: R -1.77382465942073 vs Python -1.7738211631344947 (abs 3.5e-06, rel 1.97e-06)"
+   ]
+  },
+  {
+   "id": "sel/bcg/logistic/alternative=two.sided",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.186595949311904 vs Python 0.1866270153129755 (abs 3.11e-05, rel 0.000166)",
+    "zval[0]: R -3.81097142904872 vs Python -3.810337053427247 (abs 0.000634, rel 0.000166)"
+   ]
+  },
+  {
+   "id": "sel/hackshaw/negexp/plain",
+   "group": "selmodel",
+   "reason": [
+    "vb[0]: R 0.0242621015387389 vs Python 0.024262058072154345 (abs 4.35e-08, rel 1.79e-06)",
+    "pval.delta[0]: R 0.0716703399937571 vs Python 0.07167014120220785 (abs 1.99e-07, rel 2.77e-06)"
+   ]
+  },
+  {
+   "id": "sel/hackshaw/halfnorm/alternative=less",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.102203927020496 vs Python 0.10487372318659974 (abs 0.00267, rel 0.0261)",
+    "zval[0]: R 2.12437029323053 vs Python 2.0702896760379543 (abs 0.0541, rel 0.0255)"
+   ]
+  },
+  {
+   "id": "sel/hackshaw/negexp/alternative=less",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.0931319305312457 vs Python 0.09044973778153882 (abs 0.00268, rel 0.0288)",
+    "zval[0]: R 2.33134626181272 vs Python 2.400479906624574 (abs 0.0691, rel 0.0297)"
+   ]
+  },
+  {
+   "id": "sel/kon/truncest/alternative=less",
+   "group": "selmodel",
+   "reason": [
+    "beta[0]: R 0.325998093480617 vs Python 0.32390526992667107 (abs 0.00209, rel 0.00642)",
+    "se[0]: R None vs Python 0.07980968757802408"
+   ]
+  },
+  {
+   "id": "sel/molloy/negexp/plain",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.051098956623902 vs Python 0.0510995920616666 (abs 6.35e-07, rel 1.24e-05)",
+    "zval[0]: R 2.90945135894088 vs Python 2.9094151732629516 (abs 3.62e-05, rel 1.24e-05)"
+   ]
+  },
+  {
+   "id": "sel/molloy/logistic/alternative=two.sided",
+   "group": "selmodel",
+   "reason": [
+    "se[0]: R 0.0343165123393466 vs Python 0.03431124729728072 (abs 5.27e-06, rel 0.000153)",
+    "zval[0]: R 4.3340674017378 vs Python 4.334732461993212 (abs 0.000665, rel 0.000153)"
+   ]
+  },
+  {
+   "id": "selprint/bcg/negexp",
+   "group": "sel_print",
+   "reason": [
+    "$print: 1 of 24 lines differ (R 24 lines, Python 24); first at line 13: R ' -0.7132  0.2926  -2.4376  0.0148  -1.2867  -0.1397  *' | Python ' -0.7132  0.2926  -2.4375  0.0148  -1.2867  -0.1397  *'"
+   ]
+  },
+  {
+   "id": "selconfint/bcg-delta1",
+   "group": "sel_methods",
+   "reason": [
+    "random[2]: R 3.76946757330024 vs Python 3.713784130260004 (abs 0.0557, rel 0.0148)"
+   ]
+  },
+  {
+   "id": "club/uni/hack-design/CR2",
+   "group": "club",
+   "reason": [
+    "se[0]: R 3.86278774276607 vs Python 3.862787743603948 (abs 8.38e-10, rel 2.17e-10)",
+    "zval[0]: R 3.31596238996912 vs Python 3.3159623892473404 (abs 7.22e-10, rel 2.18e-10)"
+   ]
+  },
+  {
+   "id": "club/uni/hack-design/adjust-FALSE",
+   "group": "club",
+   "reason": [
+    "se[0]: R 3.86278774276607 vs Python 3.862787743603948 (abs 8.38e-10, rel 2.17e-10)",
+    "zval[0]: R 3.31596238996912 vs Python 3.3159623892473404 (abs 7.22e-10, rel 2.18e-10)"
+   ]
+  }
+ ],
+ "by_function": {
+  "uni_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 22,
+    "passed": 21,
+    "failed": 1,
+    "r_errors": 3,
+    "r_errors_same_text": 3,
+    "kindA": 22,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "predict/plain",
+     "predict/mod-observed",
+     "predict/mod-newmods",
+     "predict/mod-newmods-level90",
+     "predict/mod-newmods-knha",
+     "predict/mod-newmods-t",
+     "predict/mod-newmods-FE",
+     "predict/mod-intercept-FALSE",
+     "predict/transf-exp",
+     "predict/transf-tanh",
+     "predict/digits",
+     "predict/anova-two-mods",
+     "predict/tau2-fixed",
+     "predict/addx",
+     "predict/vcov",
+     "predict/err/newmods-length",
+     "predict/err/newmods-no-mods",
+     "predict/err/level-190",
+     "predict/NA-fit",
+     "predict/NA-fit-exclude",
+     "predict/k1",
+     "predict/k2"
+    ],
+    "failing_ids": [
+     "predict/vcov"
+    ]
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 16,
+    "passed": 14,
+    "failed": 2,
+    "r_errors": 4,
+    "r_errors_same_text": 4,
+    "kindA": 16,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "anova/btt-default",
+     "anova/btt=2",
+     "anova/btt=23",
+     "anova/btt=3",
+     "anova/knha",
+     "anova/t-test",
+     "anova/X-contrast",
+     "anova/att-ls",
+     "anova/two-models-ML",
+     "anova/two-models-REML-same-fixed",
+     "anova/two-models-fixed-vs-random",
+     "anova/two-models-kon",
+     "anova/err/btt-bad",
+     "anova/err/not-nested",
+     "anova/err/different-k",
+     "anova/err/X-length"
+    ],
+    "failing_ids": [
+     "anova/X-contrast",
+     "anova/att-ls"
+    ]
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 58,
+    "passed": 58,
+    "failed": 0,
+    "r_errors": 5,
+    "r_errors_same_text": 5,
+    "kindA": 30,
+    "kindB": 28,
+    "kindS": 0,
+    "maxrel_A": 5.224828048823949e-12,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "confint/bcg-REML/fixed",
+     "confint/bcg-REML/random",
+     "confint/bcg-REML/level90",
+     "confint/bcg-REML/transf",
+     "confint/bcg-mod/fixed",
+     "confint/bcg-mod/random",
+     "confint/bcg-mod/level90",
+     "confint/bcg-mod/transf",
+     "confint/kon-REML/fixed",
+     "confint/kon-REML/random",
+     "confint/kon-REML/level90",
+     "confint/kon-REML/transf",
+     "confint/bcg-DL/fixed",
+     "confint/bcg-DL/random",
+     "confint/bcg-DL/level90",
+     "confint/bcg-DL/transf",
+     "confint/bcg-HE/fixed",
+     "confint/bcg-HE/random",
+     "confint/bcg-HE/level90",
+     "confint/bcg-HE/transf",
+     "confint/bcg-SJ/fixed",
+     "confint/bcg-SJ/random",
+     "confint/bcg-SJ/level90",
+     "confint/bcg-SJ/transf",
+     "confint/bcg-ML/fixed",
+     "confint/bcg-ML/random",
+     "confint/bcg-ML/level90",
+     "confint/bcg-ML/transf",
+     "confint/bcg-EB/fixed",
+     "confint/bcg-EB/random",
+     "confint/bcg-EB/level90",
+     "confint/bcg-EB/transf",
+     "confint/bcg-PM/fixed",
+     "confint/bcg-PM/random",
+     "confint/bcg-PM/level90",
+     "confint/bcg-PM/transf",
+     "confint/bcg-knha/fixed",
+     "confint/bcg-knha/random",
+     "confint/bcg-knha/level90",
+     "confint/bcg-knha/transf",
+     "confint/raud-DL/fixed",
+     "confint/raud-DL/random",
+     "confint/raud-DL/level90",
+     "confint/raud-DL/transf",
+     "confint/bcg-FE/fixed",
+     "confint/bcg-FE/random",
+     "confint/bcg-FE/level90",
+     "confint/bcg-FE/transf",
+     "confint/k2/fixed",
+     "confint/k2/random",
+     "confint/k2/level90",
+     "confint/k2/transf",
+     "confint/hack-ML/fixed",
+     "confint/hack-ML/random",
+     "confint/hack-ML/level90",
+     "confint/hack-ML/transf",
+     "confint/err/parm",
+     "confint/err/k1"
+    ],
+    "failing_ids": []
+   },
+   "regtest": {
+    "export": "regtest",
+    "cases": 31,
+    "passed": 31,
+    "failed": 0,
+    "r_errors": 5,
+    "r_errors_same_text": 5,
+    "kindA": 31,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "regtest/bcg/rma/sei",
+     "regtest/bcg/rma/vi",
+     "regtest/bcg/rma/ni",
+     "regtest/bcg/rma/ninv",
+     "regtest/bcg/rma/sqrtni",
+     "regtest/bcg/rma/sqrtninv",
+     "regtest/kon/rma/sei",
+     "regtest/bcg-mod/rma",
+     "regtest/bcg-knha/rma",
+     "regtest/bcg-DL/rma",
+     "regtest/bcg-FE/rma",
+     "regtest/hack/rma",
+     "regtest/bcgNA/rma",
+     "regtest/bcg/lm/sei",
+     "regtest/bcg/lm/vi",
+     "regtest/bcg/lm/ni",
+     "regtest/bcg/lm/ninv",
+     "regtest/bcg/lm/sqrtni",
+     "regtest/bcg/lm/sqrtninv",
+     "regtest/kon/lm/sei",
+     "regtest/bcg-mod/lm",
+     "regtest/bcg-knha/lm",
+     "regtest/bcg-DL/lm",
+     "regtest/bcg-FE/lm",
+     "regtest/hack/lm",
+     "regtest/bcgNA/lm",
+     "regtest/err/ni-missing",
+     "regtest/err/predictor-bad",
+     "regtest/err/model-bad",
+     "regtest/err/k2",
+     "regtest/err/k1"
+    ],
+    "failing_ids": []
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "blup/bcg",
+     "blup/bcg-mod",
+     "blup/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "residuals/bcg",
+     "residuals/bcg-mod",
+     "residuals/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "rstandard": {
+    "export": "rstandard",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "rstandard/bcg",
+     "rstandard/bcg-mod",
+     "rstandard/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "rstudent": {
+    "export": "rstudent",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "rstudent/bcg",
+     "rstudent/bcg-mod",
+     "rstudent/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "hatvalues": {
+    "export": "hatvalues",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "hatvalues/bcg",
+     "hatvalues/bcg-mod",
+     "hatvalues/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "fitted": {
+    "export": "fitted",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "fitted/bcg",
+     "fitted/bcg-mod",
+     "fitted/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "vcov/bcg",
+     "vcov/bcg-mod",
+     "vcov/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "weights": {
+    "export": "weights",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "weights/bcg",
+     "weights/bcg-mod",
+     "weights/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "logLik": {
+    "export": "logLik",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "logLik/bcg",
+     "logLik/bcg-mod",
+     "logLik/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "AIC": {
+    "export": "AIC",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "AIC/bcg",
+     "AIC/bcg-mod",
+     "AIC/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "BIC": {
+    "export": "BIC",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "BIC/bcg",
+     "BIC/bcg-mod",
+     "BIC/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "deviance": {
+    "export": "deviance",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "deviance/bcg",
+     "deviance/bcg-mod",
+     "deviance/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "nobs": {
+    "export": "nobs",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "nobs/bcg",
+     "nobs/bcg-mod",
+     "nobs/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "coef": {
+    "export": "coef",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "coef/bcg",
+     "coef/bcg-mod",
+     "coef/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "fitstats": {
+    "export": "fitstats",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "fitstats/bcg",
+     "fitstats/bcg-mod",
+     "fitstats/bcgNA"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 3,
+    "kindB": 0,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "profile/bcg-REML/xlim",
+     "profile/bcg-mod/xlim",
+     "profile/kon/xlim"
+    ],
+    "failing_ids": []
+   }
+  },
+  "ls_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 3,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lspredict/bcg",
+     "lspredict/bcg-obs",
+     "lspredict/bcg-level90"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 3,
+    "passed": 2,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 3,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsanova/bcg-btt",
+     "lsanova/bcg-att",
+     "lsanova/two-ML"
+    ],
+    "failing_ids": [
+     "lsanova/bcg-att"
+    ]
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 3,
+    "passed": 2,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 3,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsconfint/bcg",
+     "lsconfint/bcg-alpha1",
+     "lsconfint/bcg-alpha2"
+    ],
+    "failing_ids": [
+     "lsconfint/bcg-alpha1"
+    ]
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 2,
+    "passed": 0,
+    "failed": 2,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsvcov/bcg",
+     "lsvcov/bcg-alpha"
+    ],
+    "failing_ids": [
+     "lsvcov/bcg",
+     "lsvcov/bcg-alpha"
+    ]
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsresiduals/bcg"
+    ],
+    "failing_ids": []
+   },
+   "rstandard": {
+    "export": "rstandard",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsrstandard/bcg"
+    ],
+    "failing_ids": []
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsblup/bcg"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile_rma_ls",
+    "cases": 1,
+    "passed": 0,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "lsprofile/bcg-alpha1"
+    ],
+    "failing_ids": [
+     "lsprofile/bcg-alpha1"
+    ]
+   }
+  },
+  "sel_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selpredict/bcg",
+     "selpredict/bcg-mod"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selanova/bcg-mod"
+    ],
+    "failing_ids": []
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 4,
+    "passed": 3,
+    "failed": 1,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 4,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selconfint/bcg",
+     "selconfint/bcg-tau2",
+     "selconfint/bcg-delta1",
+     "selconfint/bcg-delta2"
+    ],
+    "failing_ids": [
+     "selconfint/bcg-delta1"
+    ]
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selvcov/bcg"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 1,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "selresiduals/bcg"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile_selmodel",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 4.68578799105707e-09,
+    "case_ids": [
+     "selprofile/bcg-tau2",
+     "selprofile/bcg-delta1"
+    ],
+    "failing_ids": []
+   }
+  },
+  "mv_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 7,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvpredict/kon-plain",
+     "mvpredict/kon-mod",
+     "mvpredict/kon-newmods",
+     "mvpredict/kon-newmods-t",
+     "mvpredict/kon-level90",
+     "mvpredict/berkey-UN",
+     "mvpredict/ar-AR"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 7,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvanova/kon",
+     "mvanova/kon-btt",
+     "mvanova/berkey",
+     "mvanova/berkey-btt",
+     "mvanova/two-ML",
+     "mvanova/two-ML-mods",
+     "mvanova/refit"
+    ],
+    "failing_ids": []
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 6,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvconfint/kon-fixed",
+     "mvconfint/berkey-fixed",
+     "mvconfint/kon-random",
+     "mvconfint/kon-sigma2=1",
+     "mvconfint/kon-sigma2=2",
+     "mvconfint/err/two-args"
+    ],
+    "failing_ids": []
+   },
+   "ranef": {
+    "export": "ranef",
+    "cases": 2,
+    "passed": 0,
+    "failed": 2,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvranef/kon",
+     "mvranef/berkey"
+    ],
+    "failing_ids": [
+     "mvranef/kon",
+     "mvranef/berkey"
+    ]
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvblup/kon",
+     "mvblup/berkey"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvresiduals/kon",
+     "mvresiduals/berkey"
+    ],
+    "failing_ids": []
+   },
+   "fitted": {
+    "export": "fitted",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvfitted/kon",
+     "mvfitted/berkey"
+    ],
+    "failing_ids": []
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 8,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvvcov/kon",
+     "mvvcov-obs/kon",
+     "mvvcov-fitted/kon",
+     "mvvcov-resid/kon",
+     "mvvcov/berkey",
+     "mvvcov-obs/berkey",
+     "mvvcov-fitted/berkey",
+     "mvvcov-resid/berkey"
+    ],
+    "failing_ids": []
+   },
+   "rstandard": {
+    "export": "rstandard",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvrstandard/kon",
+     "mvrstandard/berkey"
+    ],
+    "failing_ids": []
+   },
+   "hatvalues": {
+    "export": "hatvalues",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvhatvalues/kon",
+     "mvhatvalues/berkey"
+    ],
+    "failing_ids": []
+   },
+   "weights": {
+    "export": "weights",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvweights/kon",
+     "mvweights/berkey"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 0,
+    "r_errors_same_text": 0,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "mvprofile/kon-sigma2=1",
+     "mvprofile/ar-rho"
+    ],
+    "failing_ids": []
+   }
+  },
+  "glmm_methods": {
+   "predict": {
+    "export": "predict",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmpredict/UM.FS",
+     "glmmpredict/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "anova": {
+    "export": "anova",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmanova/UM.FS",
+     "glmmanova/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "confint": {
+    "export": "confint",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmconfint/UM.FS",
+     "glmmconfint/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "ranef": {
+    "export": "ranef",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmranef/UM.FS",
+     "glmmranef/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "blup": {
+    "export": "blup",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmblup/UM.FS",
+     "glmmblup/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "vcov": {
+    "export": "vcov",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmvcov/UM.FS",
+     "glmmvcov/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "residuals": {
+    "export": "residuals",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 1,
+    "r_errors_same_text": 1,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmresiduals/UM.FS",
+     "glmmresiduals/CM.EL"
+    ],
+    "failing_ids": []
+   },
+   "profile": {
+    "export": "profile",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "r_errors": 2,
+    "r_errors_same_text": 2,
+    "kindA": 0,
+    "kindB": 2,
+    "kindS": 0,
+    "maxrel_A": 0.0,
+    "maxrel_B": 0.0,
+    "case_ids": [
+     "glmmprofile/UM.FS",
+     "glmmprofile/CM.EL"
+    ],
+    "failing_ids": []
+   }
+  }
+ },
+ "r_noise_check": {
+  "method": "every failing case of the 05:22 pass was rerun in R with each non-integer data value moved by one unit in the last place (run_r_jitter.R); R against jittered R compared with the same tolerances (compare-r-vs-rjitter.json)",
+  "failing_cases": 93,
+  "r_not_reproducible_at_tolerance": [
+   "anova/att-ls",
+   "club/uni/hack-design/CR2",
+   "club/uni/hack-design/adjust-FALSE",
+   "ls/bcg/alpha-half-fixed",
+   "ls/bcg/level90",
+   "ls/bcg/link=log-explicit",
+   "ls/bcg/mods+scale/REML",
+   "ls/bcg/mods+scale/test=knha",
+   "ls/bcg/mods+scale/test=t",
+   "ls/bcg/optimizer=Nelder-Mead",
+   "ls/bcg/optimizer=nlm",
+   "ls/bcg/optimizer=nlminb",
+   "ls/bcg/optimizer=uobyqa",
+   "ls/bcg/scale=ablatc+alloc/ML",
+   "ls/bcg/scale=ablatc+alloc/REML",
+   "ls/bcg/scale=ablatc/REML",
+   "ls/bcg/scale=ablatc/test=knha",
+   "ls/bcg/scale=ablatc/test=t",
+   "ls/bcg/tau2-fixed-error",
+   "ls/bcg/weights",
+   "ls/k2",
+   "ls/zerovar",
+   "lsanova/bcg-att",
+   "lsconfint/bcg-alpha1",
+   "lspermutest/bcg-btt-att",
+   "lspermutest/bcg-mod/exact",
+   "lspermutest/bcg-mod/permci",
+   "lspermutest/bcg-mod/random",
+   "lspermutest/print",
+   "lsprint/bcg",
+   "lsprint/bcg-t",
+   "lsprofile/bcg-alpha1",
+   "lsvcov/bcg",
+   "lsvcov/bcg-alpha",
+   "mv/berkey/AR/mod",
+   "mv/berkey/CS/mod",
+   "mv/berkey/DIAG/mod",
+   "mv/berkey/HAR/mod",
+   "mv/berkey/HCS/mod",
+   "mv/berkey/ID/mod",
+   "mv/berkey/UN/mod",
+   "mv/edge/zerovar",
+   "sel/bcg/logistic/alternative=two.sided",
+   "sel/bcg/logistic/plain",
+   "sel/bcg/negexp/plain",
+   "sel/hackshaw/halfnorm/alternative=less",
+   "sel/hackshaw/negexp/alternative=less",
+   "sel/hackshaw/negexp/plain",
+   "sel/kon/truncest/alternative=less",
+   "sel/molloy/logistic/alternative=two.sided",
+   "sel/molloy/negexp/plain",
+   "selconfint/bcg-delta1",
+   "selprint/bcg/negexp",
+   "uni/bcg/mods=yearablat/DL",
+   "uni/bcg/mods=yearablat/FE",
+   "uni/bcg/mods=yearablat/ML",
+   "uni/bcg/mods=yearablat/REML"
+  ],
+  "n_r_not_reproducible": 57
+ },
+ "date": "2026-12-04",
+ "src_state": "Fri Dec  4 05:47:10 CST 2026\n-rw-r--r--@ 1 z3437171  staff   54038 Dec  3 16:10:49 2026 src/metafor/rma_glmm.py\n-rw-r--r--@ 1 z3437171  staff  104384 Dec  3 16:40:38 2026 src/metafor/rma_uni.py\n-rw-r--r--@ 1 z3437171  staff   14738 Dec  4 05:27:41 2026 src/metafor/_display.py\n-rw-r--r--@ 1 z3437171  staff    4834 Dec  4 05:28:24 2026 src/metafor/rma_plot.py\n-rw-r--r--@ 1 z3437171  staff   19053 Dec  4 05:32:24 2026 src/metafor/r_graphics_funs.py\n-rw-r--r--@ 1 z3437171  staff   34749 Dec  4 05:43:44 2026 src/metafor/_mv_optim.py\n",
+ "by_function_rule": "a case belongs to the function its R call ends in: fn of the last step of the case in spec.json (planning/w5/ASSIGNMENT-RULE-python.md); the functions of a group add up to the group"
+}

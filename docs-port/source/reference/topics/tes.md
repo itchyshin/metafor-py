@@ -9,7 +9,7 @@ orphan: true
 # `tes`
 
 ```{raw} html
-<p class="rd-title">Test of Excess Significance</p><p class="small">R help page <a href="tes.html"><code>tes</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/tes.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>tes</code>, <code>print.tes</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../tes.html"><code>tes</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_tes.html"><code>render_tes</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+<p class="rd-title">Test of Excess Significance</p><p class="small">R help page <a href="tes.html"><code>tes</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/tes.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>tes</code>, <code>print.tes</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../tes.html"><code>tes</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_tes.html"><code>render_tes</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
