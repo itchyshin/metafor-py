@@ -244,6 +244,8 @@ def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=Non
         grid = addgrid
     at_lab_arg = ddd.pop("at_lab", None)
     gp = {_norm_key(nm): v for nm, v in ddd.items()}
+    if "side" in gp:                       # R: axis(side=1, ..., ...) gets 'side' twice
+        raise TypeError('formal argument "side" matched by multiple actual arguments')
     for nm in gp:
         if nm not in _R_GRAPHICAL_PARS:
             warnings.warn('"%s" is not a graphical parameter' % nm, MetaforWarning, stacklevel=2)

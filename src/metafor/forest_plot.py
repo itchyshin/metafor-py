@@ -76,6 +76,13 @@ def expand1(v, n):
     return v * n if len(v) == 1 else v
 
 
+def _paste_str(v):
+    """R: paste() of one element: a whole-number double prints without '.0' (1 not 1.0), 15 significant digits."""
+    if isinstance(v, (float, np.floating)) and np.isfinite(v):
+        return "%.15g" % v
+    return str(v)
+
+
 def strheight_cex_adj(k, height, par_cex=1.0, mfrow=(1, 1), mar=(5.1, 1.1, 3.1, 1.1), em=0.718):
     """R: cex.adj <- ifelse(k * lheight > height * 0.8, height/(1.25 * k * lheight), 1) with lheight =
     strheight("O") in user units on the 7 x 7 inch pdf device; ``em`` is the height of the string in em for the
@@ -1491,8 +1498,8 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
         slab[0] = "Study %s" % x["ids"][0]
         slab_null = True
     else:
-        slab = ["+ %s" % s for s in x["slab"]]
-        slab[0] = "%s" % x["slab"][0]
+        slab = ["+ %s" % _paste_str(s) for s in x["slab"]]
+        slab[0] = "%s" % _paste_str(x["slab"][0])
         slab_null = False
     slab = np.array(slab, dtype=object)
 

@@ -553,7 +553,9 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
         orvar = np.arange(1, x.k_all + 1)
         collapse = False
     else:
-        orvar = np.asarray(order)
+        if isinstance(order, str) and getattr(x, "data", None) is not None and order in x.data:
+            order = x.data[order]          # R: 'order' is evaluated within the 'data' the model was fit with
+        orvar = np.atleast_1d(np.asarray(order))
         if len(orvar) != x.k_all:
             raise ValueError("Length of the 'order' argument (%d) does not correspond to the size of the original dataset (%d)."
                              % (len(orvar), x.k_all))
