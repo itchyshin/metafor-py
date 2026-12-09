@@ -166,7 +166,7 @@ def qqnorm(y, type="rstandard", pch=21, col=None, bg=None, grid=False, envelope=
                     tr.text(pos_x[i], pos_y[i], slab[i], pos=1 if pos_x[i] - pos_y[i] >= 0 else 3, offset=offset, **ddd)
                 if pos == 24:
                     tr.text(pos_x[i], pos_y[i], slab[i], pos=2 if pos_x[i] - pos_y[i] <= 0 else 4, offset=offset, **ddd)
-    elif isinstance(label, str):      # R: label = "out": the points outside the envelope
+    elif isinstance(label, str) and is_uni:   # R: label = "out": the points outside the envelope (mh/peto: none)
         if env_lb is None:
             raise ValueError("object 'temp.lb' not found")
         pos_x = sav["x"][ordv]

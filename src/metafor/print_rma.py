@@ -9,6 +9,8 @@ import math
 
 import numpy as np
 
+from ._rhelp import r_as_character_num
+
 from ._print import (_DIGIT_NAMES, _LEGEND, _isna, fmtp1, fmtt, fmtx, fmtx1, format_btt, get_digits, named_vector_lines, spaced,
                      rformat_num, rnum, symnum, table_text, vector_lines, _col_strings, _LIST_FMT)
 
@@ -374,6 +376,15 @@ def render_vcovmat(m, digits=4, tol=None):
     return "\n" + table_text(df_lines(rn, cn, cols, gap=1)) + "\n"
 
 
+def _row_name(s):
+    """R: data.frame(row.names=) takes as.character() of numbers and logicals (1, not 1.0; TRUE, not True)."""
+    if isinstance(s, (bool, np.bool_)):
+        return "TRUE" if s else "FALSE"
+    if isinstance(s, (float, np.floating)):
+        return r_as_character_num(s)
+    return str(s)
+
+
 @spaced
 def render_list(x, digits=None):
     """R: print.list.rma() (and print.default() of list(pred=<predict.rma>, vcov=<vcovmat>))."""
@@ -415,7 +426,7 @@ def render_list(x, digits=None):
             cols.append(fmtx(v, d["est"]))
     from ._rhelp import make_names
     names = make_names(names)   # data.frame(check.names=TRUE)
-    slab = [str(s) for s in np.asarray(raw["slab"])]
+    slab = [_row_name(s) for s in np.asarray(raw["slab"])]
     sel = raw.get("select")
     if sel is not None:
         idx = [i for i, s in enumerate(np.asarray(sel)) if s]

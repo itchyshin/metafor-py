@@ -82,6 +82,19 @@ class AttrArray(np.ndarray):
         self.attrs = _copy.deepcopy(getattr(obj, "attrs", None)) or {}
         self.kind = getattr(obj, "kind", None)
 
+    def __reduce__(self):
+        """numpy pickles the data only; add the attributes and the kind."""
+        func, args, state = super().__reduce__()
+        return func, args, (state, self.attrs, self.kind)
+
+    def __setstate__(self, state):
+        if len(state) == 3:      # (numpy's state, attrs, kind); otherwise an older pickle with numpy's state only
+            state, attrs, kind = state
+            super().__setstate__(state)
+            self.attrs, self.kind = attrs, kind
+        else:
+            super().__setstate__(state)
+
     def __getitem__(self, key):
         out = super().__getitem__(key)
         if isinstance(out, AttrArray):   # R: x[i] drops the attributes (arithmetic keeps them)

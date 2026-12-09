@@ -7,8 +7,12 @@
 # Copyright (C) Wolfgang Viechtbauer; same licence (GPL-2.0-or-later).
 """Cumulative meta-analysis (cumul) and its plot."""
 
+import warnings
+
 import numpy as np
 
+from ._warn import MetaforWarning
+from .addpoly_plot import _R_GRAPHICAL_PARS
 from ._forest import _fname, _psort
 from .rma_mh_peto import rma_mh, rma_peto
 from .rma_uni import rma_uni
@@ -16,7 +20,7 @@ from .plot_common import (NotImplementedInPort, cls, digits_as_r, finish, item a
                           na_action_in_force, scalar)
 from .forest_plot import apply_f
 from .r_graphics_funs import color_ramp_palette
-from .plot_trace import NA, Trace, ax_ticks, coladj, fmtx, r_order, rseq, setlab
+from .plot_trace import NA, Trace, _norm_key, ax_ticks, coladj, fmtx, r_order, rseq, setlab
 
 _N_DIGITS = 9    # R: .get.digits() returns nine named digit settings (est, se, test, pval, ci, var, sevar, fit, het)
 
@@ -203,7 +207,11 @@ def _approx2(a, b, n=50):
 
 def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=None, transf=None, atransf=None,
                targs=None, digits=None, cols=None, grid=True, pch=19, cex=1, lwd=2, draw=True, ax=None, **ddd):
-    """R: plot.cumul.rma().  Returns the data frame R returns (estim, yval, col) plus ``trace``."""
+    """R: plot.cumul.rma().  Returns the data frame R returns (estim, yval, col) plus ``trace``.  Further graphics
+    arguments are passed on to plot(), axis(), segments(), points() and box(), as through R's ``...``."""
+    if cols is None and "col" in ddd:      # R: 'col' is a partial match of 'cols'
+        cols = ddd.pop("col")
+        cols = [cols] if isinstance(cols, str) else cols
     if cols is None:
         cols = [coladj(-0.2), coladj(-0.8)]
     na_act = na_action_in_force()
@@ -235,8 +243,10 @@ def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=Non
     if addgrid is not None:
         grid = addgrid
     at_lab_arg = ddd.pop("at_lab", None)
-    if ddd:
-        raise TypeError("Unknown argument(s): " + ", ".join(ddd))
+    gp = {_norm_key(nm): v for nm, v in ddd.items()}
+    for nm in gp:
+        if nm not in _R_GRAPHICAL_PARS:
+            warnings.warn('"%s" is not a graphical parameter' % nm, MetaforWarning, stacklevel=2)
     gridcol = coladj(-0.2)
     if isinstance(grid, str):
         gridcol, grid = grid, True
@@ -258,7 +268,8 @@ def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=Non
         at = np.asarray(at, float)
         xlim = [min(xlim[0], np.nanmin(at)), max(xlim[1], np.nanmax(at))]
     tr = Trace()
-    tr.plot(np.nan, np.nan, xlim=list(xlim), ylim=list(ylim), xlab=xlab, ylab=ylab, xaxt="n", yaxt="n")
+    tr.plot(np.nan, np.nan, **{**gp, "xlim": list(xlim), "ylim": list(ylim), "xlab": xlab, "ylab": ylab,
+                               "xaxt": "n", "yaxt": "n"})
     usr = tr.usr
     if at is None:
         at = ax_ticks(usr[0], usr[1])
@@ -269,9 +280,9 @@ def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=Non
         at_lab = fmtx(av, digits[0], drop0ifint=True)
     else:
         at_lab = at_lab_arg
-    tr.axis(side=1, at=at, labels=at_lab)
+    tr.axis(**{**gp, "side": 1, "at": at, "labels": at_lab})
     aty = ax_ticks(usr[2], usr[3])
-    tr.axis(side=2, at=aty, labels=fmtx(aty, digits[1], drop0ifint=True))
+    tr.axis(**{**gp, "side": 2, "at": aty, "labels": fmtx(aty, digits[1], drop0ifint=True)})
     if grid is True:
         tr.abline(v=at, lty="dotted", col=gridcol)
         tr.abline(h=aty, lty="dotted", col=gridcol)
@@ -282,8 +293,9 @@ def plot_cumul(x, yaxis=None, xlim=None, ylim=None, xlab=None, ylab=None, at=Non
         estims = _approx2(estim[i], estim[i + 1])
         yvals = _approx2(yval[i], yval[i + 1])
         cols_lines = color_ramp_palette([cols_points[i], cols_points[i + 1]], 50)
-        tr.segments(estims[:-1], yvals[:-1], estims[1:], yvals[1:], col=np.array(cols_lines, dtype=object), lwd=lwd)
-    tr.points(x=estim, y=yval, pch=pch, col=np.array(cols_points, dtype=object), cex=cex)
-    tr.box()
+        tr.segments(estims[:-1], yvals[:-1], estims[1:], yvals[1:],
+                    **{**gp, "col": np.array(cols_lines, dtype=object), "lwd": lwd})
+    tr.points(**{**gp, "x": estim, "y": yval, "pch": pch, "col": np.array(cols_points, dtype=object), "cex": cex})
+    tr.box(**gp)
     ret = dict(estim=estim, yval=yval, col=np.array(cols_points, dtype=object))
     return finish(tr, ret, draw, ax)

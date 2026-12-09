@@ -538,6 +538,9 @@ def cumul(x, order=None, digits=None, transf=None, targs=None, collapse=False, d
         raise TypeError("no applicable method for 'cumul' applied to an object of class \"c('rma.glmm', 'rma')\"")
     if not mhp and not _is_uni(x):
         raise ValueError("Method not available for objects of this class.")
+    if not mhp:   # R: .chkclass(class(x), must="rma.uni", notav=...)
+        from .plot_common import chkclass
+        chkclass(x, must="rma.uni", notav=("robust.rma", "rma.ls", "rma.gen", "rma.uni.selmodel"))
     not_na_f = np.asarray(x.not_na)
     if na == "na.fail" and not not_na_f.all():
         raise ValueError("Missing values in data.")
