@@ -2858,6 +2858,9 @@ NO_RD_FN = "No R help page: this is a Python-only helper"
 NO_RD_TYPE = "No R help page: this is a Python-only type"
 
 
+NOISE_NOTES = json.loads((HERE / "noise_notes.json").read_text(encoding="utf-8"))   # written reasons (R's own noise) shown on the page of a Partly name; no effect on any label or count
+
+
 def status_r_html(name: str, keys: list) -> str:
     """Our status against R (the "Compared with R" block of every reference page)."""
     tr = TIER[name]
@@ -2876,6 +2879,10 @@ def status_r_html(name: str, keys: list) -> str:
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
+        if name in NOISE_NOTES and tr["key"] == "partly":
+            _nn = NOISE_NOTES[name]
+            parts.append('<div class="noise-note" id="noise-note"><p><strong>Differs from R only within R\'s own run-to-run noise.</strong> ' + esc(_nn["text"]) + '</p>'
+                         '<p class="small">' + esc(_nn["record"]) + ' This note is evidence only: it does not change the label above, and the name is still counted as Partly matches R.</p></div>')
         parts.append(f'<p class="note">This is a group result: it covers every function in the group above and is not a per-function count. '
                      f'See <a href="../verification.html#{esc(keys[0])}">this group on the Verification page</a>.</p>')
     elif tr["key"] == "norc":

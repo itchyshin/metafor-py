@@ -7,7 +7,7 @@ In R: [`rma.uni`](https://wviechtb.github.io/metafor/reference/rma.uni.html) is 
 ```
 
 ```{raw} html
-<p>Every block below was run by the generator when this page was built (2026-12-09, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, package commit <code>7ecfb37f</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>
+<p>Every block below was run by the generator when this page was built (2026-12-09, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, package commit <code>faaeed85</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>
 ```
 
 ## Load the module
