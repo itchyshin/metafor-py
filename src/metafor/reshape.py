@@ -137,6 +137,22 @@ def _sort_unique(values):
     return sorted(vals, key=lambda z: float(z))
 
 
+def _nan_prep(values):
+    """R: only NA is missing; a float NaN in numeric input is the value "NaN" (level "NaN", sorted last).
+    -> (values with NaN replaced, flags of the NaN that stay numeric NaN).
+    Among strings, a NaN in a plain list is R's coercion to the string "NaN"; in an array or pandas column it is
+    the missing-value marker, so NA."""
+    raw = list(values)
+    isnan = [isinstance(v, (float, np.floating)) and v != v for v in raw]
+    if not any(isnan):
+        return raw, isnan
+    others = [v for v, n in zip(raw, isnan) if not n and not _isna(v) and type(v).__name__ != "NaTType"]
+    if all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_)) for v in others):
+        return [None if n else v for v, n in zip(raw, isnan)], isnan
+    fill = "NaN" if isinstance(values, (list, tuple)) else None
+    return [fill if n else v for v, n in zip(raw, isnan)], [False] * len(raw)
+
+
 def _chkdup(levels):
     """R: factor() stops on duplicated levels."""
     for i, l in enumerate(levels):
@@ -161,13 +177,15 @@ class Factor:
     """R factor: string labels (None = NA) and an ordered list of levels."""
 
     def __init__(self, values, levels=None, ordered=False):
-        raw = list(values)
+        raw, isnan = _nan_prep(values)
         if levels is None:
             lv = [_as_str(v) for v in _sort_unique(raw)]
+            if any(isnan):
+                lv = lv + ["NaN"]
         else:
             lv = [_as_str(v) for v in levels]
             _chkdup(lv)
-        vals = [_as_str(v) for v in raw]
+        vals = ["NaN" if n else _as_str(v) for v, n in zip(raw, isnan)]
         lvset = set(lv)
         self.levels = lv
         self.values = np.array([v if v in lvset else None for v in vals], dtype=object)

@@ -17,7 +17,6 @@ KNOWN = {      # case name -> reason (the port differs from R; reported, not fix
     "ht.init.neg": "hettest(control = list(tau2i.init = negative)) with the score test: R ignores it, the port raises",
     "ht.method.ml": "hettest(<model>, method = 'ML'): R warns that 'method' is ignored for a model object, the port stays silent",
     "rt.noni": "regtest(<model without ni>, predictor = 'ni'): R runs (returns a result), the port raises 'No sample size information available'",
-    "te.nonpos.vi": "tes() with a zero sampling variance: R stops with 'missing value where TRUE/FALSE needed', the port returns NaN",
 }
 # both raise, only the wording differs
 MSG_OK = {"fs.x.bad", "ht.x.bad", "rk.x.bad", "rt.x.bad", "te.x.bad", "rt.data.badvar", "rt.subset.bad", "vf.nonrma"}

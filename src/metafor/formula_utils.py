@@ -221,6 +221,7 @@ def keep_factor(data, name, values):
     if levels is None:
         return values
     from .reshape import Factor
+    values = [None if isinstance(v, (float, np.floating)) and v != v else v for v in values]   # missing rows are NA
     return Factor(values, levels, ordered)
 
 

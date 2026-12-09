@@ -1408,6 +1408,8 @@ def _binom_test(x, n, p, alternative="two.sided"):
 
 
 def _prop_test(x, n, p, alternative, correct):
+    if math.isnan(p):    # R: if (any((p <= 0) | (p >= 1))) is an if on NA
+        raise ValueError("missing value where TRUE/FALSE needed")
     if not (0 < p < 1):
         raise ValueError("elements of 'p' must be in (0,1)")
     est = x / n
@@ -1686,6 +1688,8 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
                 return float("nan")
         if tes_alternative == "greater":
             d0 = lim(H0)
+            if math.isnan(d0):    # R: 'if (diff.H0 >= 0)' on NA stops
+                raise ValueError("missing value where TRUE/FALSE needed")
             if d0 >= 0:
                 theta_lim = float("nan")
             elif theta_1 >= H0:
@@ -1694,6 +1698,8 @@ def tes(x, vi=None, sei=None, H0=0, alternative="two.sided", alpha=0.05, theta=N
                 theta_lim = solve(theta_1, H0, "downX")
         if tes_alternative == "less":
             d0 = lim(H0)
+            if math.isnan(d0):
+                raise ValueError("missing value where TRUE/FALSE needed")
             if d0 <= 0:
                 theta_lim = float("nan")
             elif theta_1 >= H0:

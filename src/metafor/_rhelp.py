@@ -76,19 +76,26 @@ class RFactor:
     """Minimal R factor: integer codes (0-based, -1 = NA) and levels."""
 
     def __init__(self, values, levels=None):
-        vals = [None if (v is None or (isinstance(v, float) and v != v) or type(v).__name__ == "NaTType") else v
-                for v in values]
+        from .reshape import _nan_prep
+        values, isnan = _nan_prep(values)
+        vals = [None if (v is None or type(v).__name__ == "NaTType") else v for v in values]
+        has_nan = any(isnan)
         from .reshape import _chkdup, _sort_unique
+        explicit = levels
         if levels is None:
             levels = _sort_unique([v for v in vals if v is not None])   # R: locale collation, not code points
         levels = list(levels)
-        _chkdup(levels)
         if all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_))
                for v in levels + [v for v in vals if v is not None]):
             # R: the levels of a numeric factor are character strings, as.character() of the sorted values
             from .reshape import _num2str
             vals = [None if v is None else _num2str(v) for v in vals]
             levels = [_num2str(v) for v in levels]
+        if has_nan:
+            vals = [("NaN" if n else v) for v, n in zip(vals, isnan)]
+            if explicit is None:
+                levels = levels + ["NaN"]
+        _chkdup(levels)
         self.levels = levels
         idx = {lv: i for i, lv in enumerate(self.levels)}
         self.codes = np.array([-1 if v is None else idx.get(v, -1) for v in vals], dtype=int)
