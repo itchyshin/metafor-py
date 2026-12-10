@@ -1027,7 +1027,7 @@ def dollar_assign_escalc(x, name, value):
             t.cattrs.append(attrs)
             t.levels.append(None)
         if kind == "factor":
-            t.levels[t.names.index(name)] = sorted({s for s in v if s is not None})
+            t.levels[t.names.index(name)] = _lsorted_chr({s for s in v if s is not None})
     for an in _VAR_ATTRS:
         if t.attrs.get(an) is not None:
             kept = [v for v in t.attrs[an] if v in t.names]
@@ -1783,11 +1783,17 @@ def _anynav(V):
     return ~not_na
 
 
+def _lsorted_chr(vals):
+    from .reshape import _lsorted
+    return _lsorted(vals)
+
+
 def _mode_chr(vals, na_rm, levels=None):
     """R: tail(names(sort(table(x))), 1) -- ties go to the last name in level order."""
     present = [v for v in vals if v is not None]
     if levels is None:
-        lv = sorted(set(present))
+        from .reshape import _lsorted
+        lv = _lsorted(set(present))
     else:
         lv = list(levels)
     counts = [(l, sum(1 for v in present if v == l)) for l in lv]
@@ -2137,7 +2143,7 @@ def aggregate_escalc(x, cluster=None, time=None, obs=None, V=None, struct="CS", 
         arr, kind = _assemble(res)
         if kd == "factor":
             kind = "factor"
-            out_levels.append(sorted({s for s in arr if s is not None}))
+            out_levels.append(_lsorted_chr({s for s in arr if s is not None}))
         else:
             out_levels.append(None)
         out_cols.append(arr)

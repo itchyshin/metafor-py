@@ -236,10 +236,14 @@ def _factor_levels(v, known=None):
         levels = list(known)
     else:
         vals = [z for z, m in zip(arr, miss) if not m]
-        try:
-            levels = sorted(set(vals))
-        except TypeError:
-            levels = sorted(set(vals), key=str)
+        if vals and all(isinstance(z, str) for z in vals):
+            from .reshape import _ckey                     # R sorts character levels by locale collation, not code point
+            levels = sorted(set(vals), key=_ckey)
+        else:
+            try:
+                levels = sorted(set(vals))
+            except TypeError:
+                levels = sorted(set(vals), key=str)
     return arr, miss, levels
 
 

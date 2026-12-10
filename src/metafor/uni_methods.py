@@ -319,8 +319,14 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
             crit_u = stats.chi2.isf(lvl / 2, k - p)
             crit_l = stats.chi2.ppf(lvl / 2, k - p)
             QE_max = _QE_func(con["tau2_max"], Y, vi, X, k, 0)
-            QE_min = _QE_func(con["tau2_min"], Y, vi, X, k, 0)
-            if QE_min < crit_l:
+            try:
+                QE_min = _QE_func(con["tau2_min"], Y, vi, X, k, 0)
+            except ValueError:
+                QE_min = math.inf                # R: try-error string; "Error ..." < "<number>" is FALSE
+                QE_min_err = True
+            else:
+                QE_min_err = False
+            if not QE_min_err and QE_min < crit_l:
                 tau2_lb = tau2_ub = con["tau2_min"]
                 lb_sign = ub_sign = "<"
                 lb_conv = ub_conv = True
@@ -344,7 +350,7 @@ def _confint_uni(x, level=None, fixed=False, random=True, type=None, transf=None
                 lb_sign = ub_sign = ">"
                 lb_conv = ub_conv = True
             else:
-                if QE_min < crit_u:
+                if not QE_min_err and QE_min < crit_u:
                     tau2_lb = con["tau2_min"]
                     lb_conv = True
                     if con["tau2_min"] > 0:
@@ -899,11 +905,29 @@ def _ci_crit(lvl, adjust, k_new, ddf, t_dist):
     return stats.norm.isf(lvl / div)
 
 
+def _sqrt_nan(v):
+    """R: sqrt() of a negative value gives NaN with the warning "NaNs produced" (numpy would say 'invalid value ...')."""
+    v = np.asarray(v, dtype=float)
+    bad = v < 0
+    if np.any(bad):
+        warnings.warn("NaNs produced", MetaforWarning, stacklevel=3)
+        v = np.where(bad, np.nan, v)
+    return np.sqrt(v)
+
+
+def _tf1(transf, z, targs):
+    """One transformed value; R returns the result of a vector-valued transformation, whose printing then fails
+    (the port raises at once)."""
+    r = np.ravel(transf(z) if targs is None else transf(z, targs))
+    if r.size != 1:
+        raise ValueError("The transformation function must return a single value for each value it is applied to "
+                         "(R: row names contain missing values).")
+    return r[0]
+
+
 def _apply_tf(transf, targs, vals):
     _check_targs(transf, targs)
-    if targs is None:
-        return [np.array([transf(z) for z in np.atleast_1d(v)], dtype=float) for v in vals]
-    return [np.array([transf(z, targs) for z in np.atleast_1d(v)], dtype=float) for v in vals]
+    return [np.array([_tf1(transf, z, targs) for z in np.atleast_1d(v)], dtype=float) for v in vals]
 
 
 def _check_adjust_logical(adjust):
@@ -1039,14 +1063,14 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
             raise ValueError("Length of the 'newvi' argument (%d) does not match the number of predicted values (%d)." % (len(newvi), k_new))
     tau2 = x.tau2
     if hetvar is None:
-        pi_se = np.atleast_1d(np.sqrt(vpred_pi + tau2 + newvi))
+        pi_se = np.atleast_1d(_sqrt_nan(vpred_pi + tau2 + newvi))
     else:
         hv = np.atleast_1d(np.asarray(hetvar, dtype=float))
         if len(hv) == 1:
             hv = np.repeat(hv, k_new)
         if len(hv) != k_new:
             raise ValueError("Length of the 'hetvar' argument (%d) does not match the number of predicted values (%d)." % (len(hv), k_new))
-        pi_se = np.atleast_1d(np.sqrt(vpred_pi + hv + newvi))
+        pi_se = np.atleast_1d(_sqrt_nan(vpred_pi + hv + newvi))
     pi_lb = pred - crit * pi_se
     pi_ub = pred + crit * pi_se
     probval = None
@@ -1383,7 +1407,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
                 newvi = np.repeat(newvi, k_new)
             if len(newvi) != k_new:
                 raise ValueError("Length of the 'newvi' argument (%d) does not match the number of predicted values (%d)." % (len(newvi), k_new))
-        pi_se = np.atleast_1d(np.sqrt(vpred_pi + tau2_f + newvi))
+        pi_se = np.atleast_1d(_sqrt_nan(vpred_pi + tau2_f + newvi))
         pi_lb = pred - crit * pi_se
         pi_ub = pred + crit * pi_se
         if prob is not None:
@@ -1957,8 +1981,10 @@ def _lm_sigma2(mod):
     Xd = np.column_stack([np.ones(mod.k), mod.X])
     b, *_ = np.linalg.lstsq(Xd * sw[:, None], mod.yi * sw, rcond=None)
     rss = np.sum(w * (mod.yi - Xd @ b) ** 2)
-    with np.errstate(divide="ignore", invalid="ignore"):   # R: NaN when there are no residual df
-        return np.float64(rss) / (mod.k - np.linalg.matrix_rank(Xd * sw[:, None]))
+    dfr = mod.k - np.linalg.matrix_rank(Xd * sw[:, None])
+    if dfr <= 0:                                           # R: NaN when there are no residual df
+        return np.float64(np.nan)
+    return np.float64(rss) / dfr
 
 
 def _is_nested(Xf, Xr):
@@ -2588,7 +2614,7 @@ def influence(x, digits=None, progbar=False, **ddd):
     with np.errstate(all="ignore"):
         seresid = np.sqrt(x.vi * s2w_del + vdelpred + tau2_del * s2w_del)
         stresid = resid / seresid
-        is_infl = (np.abs(dffits) > 3 * np.sqrt(p / (k - p))) | (stats.chi2.cdf(cook_d, m) > 0.5) | \
+        is_infl = (np.abs(dffits) > 3 * np.sqrt(np.float64(p) / (k - p))) | (stats.chi2.cdf(cook_d, m) > 0.5) | \
                   (hat > 3 * p / k) | _bool_any_na(dfbs)
     names = r_make_names(x.beta_names)
     inf = ListRma(rstudent=stresid, dffits=dffits, cook_d=cook_d, cov_r=cov_r, tau2_del=tau2_del, QE_del=QE_del,

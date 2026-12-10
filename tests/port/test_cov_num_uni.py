@@ -11,7 +11,7 @@ import numcommon as N  # noqa: E402
 
 CASES, ENV, CODE = N.load("uni")
 KNOWN = {
-    "ci.qp.negmin": "tau2.min = -0.02 (below -min(vi)) for the Q-profile CI: R warns that the iterative search failed and returns NA bounds, the port raises 'Some marginal variances are negative'",
+    # ci.qp.negmin (tau2.min below -min(vi)) matches R since the 10 December 2026 confint fix: no longer a known difference
 }   # case name -> reason (the port differs from R; reported, not fixed)
 MSG_OK = {"ci.genq.notgq", "pr.hetvar.len"}  # R prints a wrong length (1) in its hetvar message   # both raise, wording differs
 

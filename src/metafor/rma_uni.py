@@ -250,7 +250,7 @@ def _model_matrix(rhs, data, k):
     return model_matrix(rhs, data, k)
 
 
-def _to_matrix(m, data, k, what="mods"):
+def _to_matrix(m, data, k, what="mods", intercept=True):
     """Turn a formula string, dict of columns, 2-d array or 1-d vector into (matrix, names, formula)."""
     if m is None:
         return None, None, None
@@ -286,6 +286,10 @@ def _to_matrix(m, data, k, what="mods"):
         a = a[:, None]
         return a, [what], None
     names = [".%d" % (j + 1) for j in range(a.shape[1])]  # R: an unnamed matrix gives .1, .2, ...
+    if a.shape[1] == 1 and what != "scale":
+        names = [""]                                      # R: a one-column unnamed matrix of moderators is named ""
+    if what == "scale" or not intercept:
+        names = ["%d" % (j + 1) for j in range(a.shape[1])]   # R: without an intercept column the names stay NULL (rows print as 1, 2, ...)
     return a, names, None
 
 
@@ -832,7 +836,7 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
     # ---- mods / scale ----
     _vmsg(verbose, "Creating the model matrix ...")
     formula_mods = None
-    modsM, xnames, fm = _to_matrix(mods, data, k, "mods")
+    modsM, xnames, fm = _to_matrix(mods, data, k, "mods", intercept=intercept)
     if fm is not None:
         formula_mods = fm
         intercept = False

@@ -1279,9 +1279,17 @@ def _rep(x, n):
         return x
     if n == 0:
         return x[:0]
-    if n % len(x) != 0:
+    if max(n, len(x)) % min(n, len(x)) != 0:
         warnings.warn("longer object length is not a multiple of shorter object length", MetaforWarning)
     return np.resize(x, n)
+
+
+def _rep_assign(x, n):
+    """R: x[id0] <- x[id0] + add -- _rep(), plus R's warning when the replacement is longer than the n selected cells."""
+    out = _rep(x, n)
+    if n > 0 and np.size(x) > n:
+        warnings.warn("number of items to replace is not a multiple of replacement length", MetaforWarning)
+    return out
 
 
 def _binary(measure, a, o):
@@ -1337,11 +1345,11 @@ def _binary(measure, a, o):
         id0 = (ai == 0) | (ci == 0) | (bi == 0) | (di == 0)
     if to == "only0":
         n0 = int(id0.sum())
-        ai[id0] = ai[id0] + _rep(add, n0)
-        ci[id0] = ci[id0] + _rep(add, n0)
+        ai[id0] = ai[id0] + _rep_assign(add, n0)
+        ci[id0] = ci[id0] + _rep_assign(add, n0)
         if not onlyo1:
-            bi[id0] = bi[id0] + _rep(add, n0)
-            di[id0] = di[id0] + _rep(add, n0)
+            bi[id0] = bi[id0] + _rep_assign(add, n0)
+            di[id0] = di[id0] + _rep_assign(add, n0)
     if to == "if0all" and id0.any():
         ai, ci = ai + _rep(add, k), ci + _rep(add, k)
         if not onlyo1:
@@ -1532,7 +1540,7 @@ def _add_to1(counts, to, add, id0, k):
         n0 = int(id0.sum())
         for c in counts:
             c = c.copy()
-            c[id0] = c[id0] + _rep(add, n0)
+            c[id0] = c[id0] + _rep_assign(add, n0)
             out.append(c)
         return out
     if to == "if0all" and id0.any():

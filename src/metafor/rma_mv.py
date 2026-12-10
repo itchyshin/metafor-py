@@ -95,10 +95,8 @@ def _factor(values, levels=None):
         u, codes = np.unique(a, return_inverse=True)
         return codes.astype(int), [_lab(x) for x in u]
     raw = list(a.ravel())
-    try:
-        lv = sorted(set(raw))
-    except TypeError:
-        lv = sorted(set(raw), key=str)
+    from .reshape import _lsorted
+    lv = _lsorted(set(raw))
     pos = {v: i for i, v in enumerate(lv)}
     return np.array([pos[v] for v in raw], dtype=int), [_lab(v) for v in lv]
 
@@ -389,6 +387,12 @@ def _row_keys(cols):
     return out
 
 
+def _row_key_sorted(keys):
+    """Distinct row keys, with each string component in R's locale order."""
+    from .reshape import _ckey
+    return sorted(set(keys), key=lambda t: [_ckey(z) for z in t])
+
+
 def _dist_matrix(distspec, info, Cmat_cols, names):
     """R: the distance matrix part of .process.G.afterrmna for the SP structures."""
     if isinstance(distspec, tuple) and len(distspec) == 2 and not isinstance(distspec[0], str):
@@ -424,7 +428,8 @@ def _dist_matrix(distspec, info, Cmat_cols, names):
             Cmat.append(c.astype(float))
             continue
         labs = np.array([_lab(v) for v in c])
-        levs = sorted(set(labs))
+        from .reshape import _lsorted
+        levs = _lsorted(set(labs))
         for lv in (levs if first_factor else levs[1:]):
             Cmat.append((labs == lv).astype(float))
         first_factor = False
@@ -885,7 +890,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         else:
             # SP*/GEN/GDIAG: the 'levels' of the inner term are the distinct rows of the inner variables
             keys = _row_keys(info["inner_cols"])
-            uk = sorted(set(keys))
+            uk = _row_key_sorted(keys)
             pos = {t: i for i, t in enumerate(uk)}
             icodes = np.array([pos[t] for t in keys], dtype=int)
             ilabs = [" + ".join(t) for t in uk]

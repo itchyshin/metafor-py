@@ -143,6 +143,10 @@ def _pmv2(lo1, up1, lo2, up2, rho):
 
 def _cell_probs(rho, cut_row, cut_col):
     inf = math.inf
+    if math.isnan(rho) or math.isnan(cut_row) or math.isnan(cut_col):
+        # mvtnorm::pmvnorm() stops with "'upper' not specified or contains NA"
+        # (e.g. qnorm() of a negative proportion); R's try() then gives NA, NA
+        raise ValueError("'upper' not specified or contains NA")
     p_ai = _pmv2(-inf, cut_col, -inf, cut_row, rho)
     p_bi = _pmv2(cut_col, inf, -inf, cut_row, rho)
     p_ci = _pmv2(-inf, cut_col, cut_row, inf, rho)

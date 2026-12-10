@@ -213,21 +213,66 @@ def symnum(pvals):
     return out
 
 
+def _r_scientific(v, digits=7):
+    """R: scientific() in format.c -- (neg, kpower, nsig, roundingwidens) of a finite double at 'digits' significant digits.
+    The decimal expansion comes from the exact binary value (R scales in long double; the two differ only for
+    values within about 1e-16 relative of a rounding boundary)."""
+    if v == 0:
+        return 0, 0, 1, False
+    neg = 1 if v < 0 else 0
+    r = abs(v)
+    m, e = ("%.*e" % (digits - 1, r)).split("e")
+    kp = int(e)
+    mant = m.replace(".", "").rstrip("0")
+    nsig = max(len(mant), 1)
+    # rounding carried into the next power of ten by the scientific form only, not by fixed notation with
+    # rgt decimals (R: r + 0.5 / 10^rgt < 10^kpower)
+    rg = min(max(digits - kp, 0), 22)
+    widens = 0 < kp <= 22 and r + 0.5 / 10.0 ** rg < 10.0 ** kp
+    return neg, kp, nsig, widens
+
+
 def rformat_num(vals):
-    """R's format() of a numeric column: common number of decimals, at most 7 significant digits."""
+    """R's format() of a numeric column (formatReal, digits = 7): the smallest number of significant digits (at most 7)
+    that shows every element to 7 significant digits, in fixed notation when its width is at most that of scientific
+    notation (scipen = 0), otherwise in scientific notation.  Integer-typed input is formatted as integers."""
+    if len(vals) and all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in vals):
+        return [str(int(v)) for v in vals]
     vals = [float(v) for v in vals]
-    dec = 0
+    neg_any, mxsl, rgt, mxns, mxe, mne, mxl = 0, -10 ** 9, -10 ** 9, -10 ** 9, -10 ** 9, 10 ** 9, -10 ** 9
+    anyfin = False
     for v in vals:
-        if math.isnan(v) or math.isinf(v) or v == 0:
+        if math.isnan(v) or math.isinf(v):
             continue
-        s = "%.7g" % v
-        if "e" in s:
-            s = "%.7f" % v
-            s = s.rstrip("0")
-        dec = max(dec, len(s.split(".")[1]) if "." in s else 0)
+        anyfin = True
+        neg, kp, nsig, widens = _r_scientific(v)
+        left = kp + 1 - (1 if widens else 0)
+        sleft = neg + (1 if left <= 0 else left)
+        right = nsig - kp - 1
+        neg_any |= neg
+        rgt, mxl, mxsl, mxns = max(rgt, right), max(mxl, left), max(mxsl, sleft), max(mxns, nsig)
+        mxe, mne = max(mxe, kp), min(mne, kp)
+    fixed, dec, d = True, 0, 0
+    if anyfin:
+        if mxl < 0:
+            mxsl = 1 + neg_any
+        rgt = min(max(rgt, 0), 350)
+        wF = mxsl + rgt + (1 if rgt else 0)
+        e = 2 if (mxe >= 100 or mne <= -100) else 1
+        d = mxns - 1
+        w = neg_any + (1 if d > 0 else 0) + d + 4 + e
+        fixed = wF <= w
+        dec = rgt
     out = []
     for v in vals:
-        out.append("NA" if math.isnan(v) else ("Inf" if v == math.inf else ("-Inf" if v == -math.inf else "%.*f" % (dec, v))))
+        if math.isnan(v):
+            out.append("NA")
+        elif math.isinf(v):
+            out.append("Inf" if v > 0 else "-Inf")
+        elif fixed:
+            out.append("%.*f" % (dec, v + 0.0))      # + 0.0: R prints -0 as 0
+        else:
+            out.append("%.*e" % (d, v + 0.0))
     return out
 
 

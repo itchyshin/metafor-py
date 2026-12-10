@@ -141,13 +141,13 @@ def render_uni(x, digits=None, showfit=False, signif_stars=True, signif_legend=N
                 out.append("tau^2 (%s amount of total heterogeneity): " % spec)
                 out.append(fmtx1(tau2, d["var"], thresh=eps10) + sevar + "\n")
                 out.append("tau (square root of %s tau^2 value):      " % spec)
-                out.append(fmtx1(math.sqrt(tau2), d["var"], thresh=eps10) + "\n")
+                out.append(fmtx1(math.sqrt(tau2) if tau2 >= 0 else float("nan"), d["var"], thresh=eps10) + "\n")
             else:
                 have = not math.isnan(I2) or not math.isnan(H2)
                 out.append("tau^2 (%s amount of residual heterogeneity):%s" % (spec, "     " if have else " "))
                 out.append(fmtx1(tau2, d["var"], thresh=eps10) + sevar + "\n")
                 out.append("tau (square root of %s tau^2 value):%s" % (spec, "             " if have else "         "))
-                out.append(fmtx1(math.sqrt(tau2), d["var"], thresh=eps10) + "\n")
+                out.append(fmtx1(math.sqrt(tau2) if tau2 >= 0 else float("nan"), d["var"], thresh=eps10) + "\n")
         if x.int_only:
             if not math.isnan(I2):
                 out.append("I^2 (total heterogeneity / total variability):   " + fmtx1(I2, 2, "%") + "\n")

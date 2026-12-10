@@ -171,10 +171,8 @@ def _isna(v):
 def _factor_levels(cl):
     """levels(as.factor(cl)) (sorted unique values; numbers numerically, strings as sorted())."""
     vals = list(dict.fromkeys(cl))
-    try:
-        return sorted(vals)
-    except TypeError:
-        return sorted(vals, key=str)
+    from .reshape import _lsorted
+    return _lsorted(vals)
 
 
 def _label(v):

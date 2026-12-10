@@ -96,23 +96,63 @@ def _as_str(v):
 _PUNCT = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$"
 
 
+# secondary (accent) weights as in ICU/en: acute < grave < breve < circumflex < caron < ring < diaeresis < double acute
+# < tilde < dot above < cedilla < ogonek < macron < dot below
+_ACCENT = {"\u0301": 1, "\u0300": 2, "\u0306": 3, "\u0302": 4, "\u030c": 5, "\u030a": 6, "\u0308": 7, "\u030b": 8,
+           "\u0303": 9, "\u0307": 10, "\u0327": 11, "\u0328": 12, "\u0304": 13, "\u0323": 14}
+# letters without a canonical decomposition: (primary letters, secondary weight, extra tertiary weight)
+_SPECIAL = {"\u00e6": ("ae", 0, 2), "\u00f8": ("o", 20, 0), "\u00df": ("ss", 0, 2), "\u0111": ("d", 20, 0),
+            "\u00f0": ("d", 21, 0), "\u0127": ("h", 20, 0), "\u0142": ("l", 20, 0), "\u0153": ("oe", 0, 2),
+            "\u0167": ("t", 20, 0), "\u017f": ("s", 0, 2),
+            "\u0131": ("i\uffff", 0, 0), "\u0138": ("q\uffff", 0, 0), "\u014b": ("n\uffff", 0, 0)}
+
+
 def _ckey(s):
     """Approximation of the collation order R's sort() uses for strings (ICU-like: punctuation
-    < digits < letters; case-insensitive first, lower case before upper case on ties)."""
-    prim, ter = [], []
-    for ch in s:
+    < digits < letters; then accents; then case-insensitive first, lower case before upper case on ties).
+    Combining marks (also in decomposed input) are secondary weights of the preceding letter."""
+    prim, sec, ter = [], [], []
+    for ch in unicodedata.normalize("NFKD", s):
+        if unicodedata.combining(ch):
+            if sec:
+                sec[-1] = sec[-1] + (_ACCENT.get(ch, 30),)
+            continue
         if ch in _PUNCT:
             prim.append((0, _PUNCT.index(ch)))
+            sec.append(())
             ter.append(0)
-        elif ch.isdigit():
-            prim.append((1, ch))
+            continue
+        dg = unicodedata.digit(ch, None)
+        if dg is not None:
+            prim.append((1, str(dg)))
+            sec.append(())
             ter.append(0)
+            continue
+        low = ch.lower()
+        up = 0 if ch == low else 1
+        sp = _SPECIAL.get(low)
+        if sp is not None:
+            letters, sw, tx = sp
+            for i, l in enumerate(letters):
+                prim.append((2, l))
+                sec.append((sw,) if sw and i == 0 else ())
+                ter.append(up + (tx if i == 0 else 0))
         else:
-            base = unicodedata.normalize("NFKD", ch)
-            base0 = base[0] if base else ch
-            prim.append((2, base0.lower()))
-            ter.append(0 if ch == ch.lower() else 1)
-    return (prim, ter)
+            prim.append((2, low))
+            sec.append(())
+            ter.append(up)
+    return (prim, sec, ter)
+
+
+def _lsorted(vals):
+    """sorted(vals): character values in R's locale order, anything else in natural order."""
+    vals = list(vals)
+    if vals and all(isinstance(v, str) for v in vals):
+        return sorted(vals, key=_ckey)
+    try:
+        return sorted(vals)
+    except TypeError:
+        return sorted(vals, key=str)
 
 
 _TIMES = (datetime.date, datetime.timedelta, np.datetime64, np.timedelta64)

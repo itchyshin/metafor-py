@@ -346,14 +346,303 @@ _LOG_MEASURES = ("RR", "OR", "MPORM", "PETO", "MPRR", "MPOR", "MPORC", "MPPETO",
                  "D2ORN", "VR", "CVR", "PLN", "IRLN", "MNLN", "SDLN", "CVLN", "ROMC", "VRC", "CVRC", "REH", "HR")
 
 
+# ---- printed text of emmeans objects (R: print.summary_emm, str.emmGrid) --------------------------------------------
+
+def _r_fmt_real(xs, digits=7, nsmall=0, sci=True):
+    """R's ``format()`` of a numeric vector: one common number of decimals, ``digits`` significant digits at most."""
+    xs = [float(z) for z in np.atleast_1d(np.asarray(xs, dtype=float))]
+    fin = [z for z in xs if np.isfinite(z)]
+    if not fin:
+        return ["NA" if np.isnan(z) else ("Inf" if z > 0 else "-Inf") for z in xs]
+    mxsl, rgt, mxsig, kmax = 1, 0, 1, 0
+    for z in fin:
+        if z == 0:
+            sig, kp = 1, 0
+        else:
+            mant, e = ("%.*e" % (max(digits, 1) - 1, abs(z))).split("e")
+            kp = int(e)
+            sig = len(mant.replace(".", "").rstrip("0")) or 1
+        mxsl = max(mxsl, (1 if z < 0 else 0) + (kp + 1 if kp >= 0 else 1))      # R: the sign counts per element
+        rgt = max(rgt, max(0, sig - kp - 1))
+        mxsig = max(mxsig, sig)
+        kmax = max(kmax, abs(kp))
+    neg = 1 if any(z < 0 for z in fin) else 0
+    rgt = max(rgt, nsmall)
+    wf = mxsl + (rgt + 1 if rgt > 0 else 0)
+    we = neg + (mxsig + 1 if mxsig > 1 else mxsig) + (5 if kmax >= 100 else 4)
+    out = []
+    for z in xs:
+        if np.isnan(z):
+            out.append("NA")
+        elif np.isinf(z):
+            out.append("Inf" if z > 0 else "-Inf")
+        elif wf <= we or not sci:
+            out.append("%.*f" % (rgt, z))
+        else:
+            m, e = ("%.*e" % (mxsig - 1, z)).split("e")
+            out.append("%se%s%02d" % (m, e[0], abs(int(e))) if kmax < 100 else "%se%s%03d" % (m, e[0], abs(int(e))))
+    return out
+
+
+def _r_zapsmall(x, digits=7):
+    x = np.asarray(x, dtype=float)
+    ok = ~np.isnan(x)
+    if not ok.any():
+        return x
+    mx = np.max(np.abs(x[ok]))
+    if not mx > 0:
+        return x
+    # R >= 4.4: round(x, digits - log10(mx)); round() takes floor(digits + 0.5) of a non-integer digits
+    d = max(0, int(np.floor(digits - np.log10(mx) + 0.5))) if np.isfinite(mx) else 0
+    return np.round(x, d)
+
+
+def _r_signif(x, d):
+    x = np.asarray(x, dtype=float)
+    out = x.copy()
+    for i, z in enumerate(x):
+        if np.isfinite(z) and z != 0:
+            out[i] = float("%.*e" % (d - 1, z))
+    return out
+
+
+def _opt_dig(x):
+    x = np.asarray(x, dtype=float)
+    if np.any(np.isnan(x)):
+        return 3
+    with np.errstate(all="ignore"):
+        z = np.array([x.min(), x.max()]) / np.max(np.abs(x))
+        dz = _r_zapsmall(np.array([z[1] - z[0], z[0], z[1]]), 8)[0]
+        zz = np.round(1.51 - np.log10(dz)) if dz > 0 else np.inf
+    if not np.isfinite(zz):
+        zz = 3
+    return int(max(zz, 3))
+
+
+def _r_label(z):
+    return z if isinstance(z, str) else "%.15g" % z
+
+
+def _r_aschar(z):
+    """R's as.character() of a number (15 significant digits, fixed or scientific whichever is shorter)."""
+    return z if isinstance(z, str) else _r_fmt_real([float(z) + 0.0], 15)[0]
+
+
+class EmmTable(dict):
+    """Result of an emmeans, pairs, contrast, test or joint_tests call: a dict of columns (as before) that prints as
+    R prints the summary (table, then the footnotes in :attr:`mesg`)."""
+
+    def __init__(self, data=(), est_name=None, mesg=(), factor_cols=(), by=()):
+        super().__init__(data)
+        self.by = list(by)
+        self.nan_cells = set()
+        self.by_levels = {}
+        self.est_name = est_name
+        self.mesg = list(mesg)
+        self.factor_cols = set(factor_cols)
+
+    def __str__(self):
+        return _emm_print(self)
+
+    __repr__ = __str__
+
+
+def _emm_print(t):
+    cols = list(t)
+    num, text = {}, {}
+    for c in cols:
+        v = np.atleast_1d(np.asarray(t[c]))
+        if v.dtype.kind in "fiu" and c not in t.factor_cols:
+            num[c] = v.astype(float)
+        else:
+            text[c] = [_r_label(z.item() if hasattr(z, "item") else z) for z in v.tolist()]
+    just = {c: "R" if c in num else "L" for c in cols}
+    num0 = {c: num[c].copy() for c in num}
+    for c in num:
+        num[c] = _r_zapsmall(num[c])
+    if "df" in num:
+        num["df"] = np.round(num["df"], 2)
+    cell = dict(text)
+    for nm in ("t.ratio", "z.ratio", "F.ratio", "T.square"):
+        if nm in num:
+            cell[nm] = _r_fmt_real(np.round(num.pop(nm), 3), 7, nsmall=3, sci=False)
+            cell[nm] = ["NaN" if (nm, i) in t.nan_cells else z for i, z in enumerate(cell[nm])]
+    if "p.value" in num:
+        p = num.pop("p.value")
+        f = _r_fmt_real(np.round(p, 4), 7, nsmall=4, sci=False)
+        cell["p.value"] = ["NA" if np.isnan(a) else ("<0.0001" if a < 1e-4 else b) for a, b in zip(p, f)]
+    est_n = t.est_name
+    digits = 7
+    if est_n in num:
+        est = num[est_n]
+        if "SE" in num:
+            num["SE"] = _r_signif(num["SE"], 3)
+            se = num["SE"]
+            digits = max(_opt_dig(np.array([e - 2 * s, e, e + 2 * s])) for e, s in zip(est, se))
+        else:
+            lw = [c for c in num if c.startswith("lower.")]
+            up = [c for c in num if c.startswith("upper.")]
+            if lw and up:
+                digits = max(_opt_dig(np.array([a, b, c_])) for a, b, c_ in zip(num[lw[0]], est, num[up[0]]))
+        if np.any(np.isnan(est)):
+            f = _r_fmt_real(est, digits)
+            cell[est_n] = ["nonEst" if np.isnan(a) else b for a, b in zip(est, f)]
+            del num[est_n]
+    for c in num:
+        cell[c] = _r_fmt_real(num[c], digits)
+    nrow = len(next(iter(cell.values()))) if cell else 0
+    width = {c: max([len(c)] + [len(z) for z in cell[c]]) for c in cols}
+    heads = {c: (c.ljust(width[c]) if just[c] == "L" else c.rjust(width[c])) for c in cols}
+    body = {c: [z.ljust(width[c]) if just[c] == "L" else z.rjust(width[c]) for z in cell[c]] for c in cols}
+    by = [c for c in t.by if c in cols]
+    show = [c for c in cols if c not in by]
+
+    def block(rows, cs):
+        out, i = [], 0
+        while i < len(cs):
+            j, tot = i, 0
+            while j < len(cs) and (j == i or tot + width[cs[j]] + 1 <= 80):
+                tot += width[cs[j]] + 1
+                j += 1
+            blk = cs[i:j]
+            out.append("".join(" " + heads[c] for c in blk))
+            for r in rows:
+                out.append("".join(" " + body[c][r] for c in blk))
+            i = j
+        return out
+
+    lines = []
+    if not by:
+        lines.extend(block(range(nrow), cols))
+    else:
+        keys = []
+        for c in by:
+            if c in num0:
+                keys.append(list(num0[c]))
+            else:
+                seen = {z: i for i, z in enumerate(t.by_levels[c])} if c in t.by_levels else {}
+                keys.append([seen.setdefault(z, len(seen)) for z in text[c]])
+        ordr = sorted(range(nrow), key=lambda r: tuple(k[r] for k in reversed(keys)))
+        def byval(c, r):
+            if c in num0:
+                return cell[c][r].strip().rjust(max(len(z.strip()) for z in cell[c]))
+            return cell[c][r]
+        lab = {r: ", ".join("%s = %s" % (c, byval(c, r)) for c in by) for r in ordr}
+        done = []
+        for r in ordr:
+            if lab[r] not in done:
+                done.append(lab[r])
+        for lb in done:
+            rows = [r for r in ordr if lab[r] == lb]
+            lines.append(lb + ":")
+            lines.extend(block(rows, show))
+            lines.append("")
+        lines.pop()
+    lines.append("")
+    for m in dict.fromkeys(t.mesg):
+        lines.extend((m + " ").split("\n"))
+    return "\n".join(lines)
+
+
+def _adj_pmatch(adjust, table):
+    """R's pmatch(): an exact match, else a unique partial match, else None."""
+    if adjust in table:
+        return adjust
+    hit = [z for z in table if z.startswith(adjust)]
+    return hit[0] if len(hit) == 1 and adjust != "" else None
+
+
+_P_ADJ = ("holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none")
+
+
+def _emm_adjust(adjust):
+    """The p value adjustment as emmeans resolves it (lower case, partial matching), or R's error."""
+    a = str(adjust).lower()
+    if a in ("bh", "by"):
+        a = a.upper()
+    k = _adj_pmatch(a, ("sidak", "tukey", "scheffe", "dunnettx", "mvt") + _P_ADJ)
+    if k is None:
+        raise ValueError("Adjust method '%s' is not recognized or not valid" % a)
+    return k
+
+
+def _emm_type(type):
+    """R's .validate.type(): partial matching, the first type (link) when nothing matches; -> "link" or "response"."""
+    k = _adj_pmatch(str(type), ("link", "lp", "linear", "response", "mu", "unlink")) if type is not None else None
+    return "response" if k in ("response", "mu", "unlink") else "link"
+
+
+def _padj_msg(adjust, fam, n, rank):
+    """The 'P value adjustment' footnote of emmeans:::.adj.p.value (None when R prints none)."""
+    if n == 1 and adjust != "scheffe":
+        adjust = "none"
+    chk = {"none": 1, "tukey": 2, "scheffe": 3}.get(adjust, 99)
+    ragged = adjust in ("mvt",) or adjust in _P_ADJ and adjust != "none"
+    fs = (1 + np.sqrt(1 + 8 * n)) / 2 if ragged else fam
+    if not (chk > 1 and not (fs < 3 and chk < 10)):
+        return None
+    if adjust == "tukey":
+        xtra = "for comparing a family of %s estimates" % ("%.15g" % fs)
+    elif adjust == "scheffe":
+        xtra = "with rank %d" % rank
+    else:
+        xtra = "for %d tests" % n
+    return "P value adjustment: %s method %s" % (adjust, xtra)
+
+
+def _ci_adjust(adjust):
+    """The adjustment that .adj.critval uses for the confidence limits (no match -> bonferroni)."""
+    k = _adj_pmatch(str(adjust).lower(), ("sidak", "tukey", "scheffe", "dunnettx", "mvt", "bonferroni", "none"))
+    return "bonferroni" if k is None else k
+
+
+def _ci_msg(adjust, fam, n, rank):
+    adjust = _ci_adjust(adjust)
+    if n == 1 and adjust != "scheffe":
+        adjust = "none"
+    chk = {"none": 1, "tukey": 2, "scheffe": 3}.get(adjust, 99)
+    if not (chk > 1 and not (fam < 3 and chk < 10)):
+        return None
+    if adjust == "tukey":
+        xtra = "for comparing a family of %d estimates" % fam
+    elif adjust == "scheffe":
+        xtra = "with rank %d" % rank
+    else:
+        xtra = "for %d estimates" % n
+    return "Conf-level adjustment: %s method %s" % (adjust, xtra)
+
+
+def _joint_mesg(notes):
+    m = []
+    if any(z in (" d", " d e") for z in notes):
+        m.append("d: df1 reduced due to linear dependence")
+    if any(z in ("   e", " d e") for z in notes):
+        m.append("e: df1 reduced due to non-estimability")
+    return m
+
+
+_EMMC = ("consec", "del.eff", "dunnett", "eff", "helmert", "identity", "mean_chg", "nrmlz", "opoly", "pairwise", "poly",
+         "revpairwise", "trt.vs.ctrl", "trt.vs.ctrl1", "trt.vs.ctrlk", "tukey", "wtcon")
+
+
+
+class _NewLevels(ValueError):
+    pass
+
+
+_SPEC = object()      # default of the by argument of pairs() and contrast(): the by variables of the spec
+
+
 class EmmGrid:
     """Reference grid for estimated marginal means, as returned by :func:`emmprep`.
 
     It holds the model coefficients, their variance-covariance matrix, the degrees of freedom, the residual
-    standard deviation ``sigma``, the link transformation, the model formula and the data. The method
-    :meth:`emmeans` computes estimated marginal means: equal weights over the levels of the other factors and
-    covariates at their means. The types "link" and "response" (for log and logit transformations) are
-    available. Pairwise contrasts, joint tests, regridding, trend estimation and bias adjustment are not.
+    standard deviation ``sigma``, the link transformation, the model formula and the data. The reference grid
+    itself (all combinations of the factor levels, covariates at their means or at the values in ``at``) is
+    available as :attr:`levels` and :attr:`linfct`. The method :meth:`emmeans` computes estimated marginal means
+    (equal weights over the levels of the other factors); :meth:`pairs`, :meth:`contrast`, :meth:`test`,
+    :meth:`joint_tests` and :meth:`regrid` work on them as in the emmeans package. Specifications with ``|``
+    (by variables), weights other than equal weights, bias adjustment and trend estimation are not available.
 
     Attributes
     ----------
@@ -373,6 +662,10 @@ class EmmGrid:
         Data used for the reference grid.
     names : list of str
         Coefficient names.
+    levels : dict
+        The levels (factors) or values (covariates) of each variable of the reference grid.
+    linfct : numpy.ndarray
+        The linear functions (model matrix rows) of the reference grid, first variable varying fastest.
 
     See Also
     --------
@@ -381,25 +674,227 @@ class EmmGrid:
 
     class_name = "emmGrid"
 
-    def __init__(self, bhat, V, df, sigma, tran, formula, data, names):
+    def __init__(self, bhat, V, df, sigma, tran, formula, data, names, at=None, cov_reduce=None):
         self.bhat, self.V, self.df, self.sigma, self.tran = bhat, V, df, sigma, tran
         self.formula, self.data, self.names = formula, data, names
+        self._at = dict(at) if at else {}
+        self._cov_reduce = cov_reduce
+        self._rg = None
 
     @property
     def dfargs(self):
         return self.df
 
-    def emmeans(self, spec="1", type="link", level=0.95):
+    # ---- the reference grid (R: emmeans::qdrg() / ref_grid) -----------------------------------------------------
+    def _refgrid(self):
+        if self._rg is not None:
+            return self._rg
+        from .reshape import Factor
+        from .formula_utils import model_matrix
+        data, rhs = self.data, self.formula
+        names = []
+        for tok in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", rhs.replace("~", " ")):
+            if tok in data and tok not in names:
+                names.append(tok)
+        levels, kind, full = {}, {}, {}
+        for v in names:
+            col = data[v]
+            wrapped = re.search(r"(?:factor|as\.factor|ordered)\(\s*%s\s*\)" % re.escape(v), rhs) is not None
+            isfac = wrapped or hasattr(col, "levels") or np.asarray(col).dtype.kind in "OUS"
+            if isfac:
+                if hasattr(col, "levels"):
+                    present = set(np.asarray(col.values if hasattr(col, "values") else col, dtype=object).tolist())
+                    lv = [z for z in col.levels if z in present]
+                    full[v] = (list(col.levels), bool(getattr(col, "ordered", False)))
+                elif wrapped and np.asarray(col).dtype.kind in "iuf":
+                    arr = np.asarray(col, dtype=float if np.asarray(col).dtype.kind == "f" else None)
+                    lv = np.unique(arr[~np.isnan(arr)] if arr.dtype.kind == "f" else arr).tolist()
+                else:
+                    from .reshape import _ckey
+                    lv = sorted(set(np.asarray(col, dtype=object).tolist()), key=_ckey)
+                    full[v] = (list(lv), False)        # coding order = the model's (R's locale order)
+                if v in self._at:
+                    lv = list(np.atleast_1d(self._at[v]).tolist())
+                    if v in full:
+                        new = [z for z in lv if z not in full[v][0]]
+                        if new:
+                            raise _NewLevels("factor %s has new levels %s" % (v, ", ".join(_r_label(z) for z in new)))
+                kind[v] = "wrapped" if (wrapped and v not in full) else "factor"
+            else:
+                if v in self._at:
+                    lv = [float(z) for z in np.atleast_1d(self._at[v])]
+                else:
+                    x = np.asarray(col, dtype=float)
+                    x = x[~np.isnan(x)]
+                    red = np.mean if self._cov_reduce is None else self._cov_reduce
+                    lv = [float(z) for z in np.atleast_1d(red(x))]
+                kind[v] = "num"
+            levels[v] = lv
+        sizes = [len(levels[v]) for v in names]
+        n = int(np.prod(sizes)) if sizes else 1
+        idx, stride = {}, 1
+        for v, s in zip(names, sizes):
+            idx[v] = (np.arange(n) // stride) % s
+            stride *= s
+        frame = {}
+        for v in names:
+            vals = [levels[v][j] for j in idx[v]]
+            if kind[v] == "factor":
+                frame[v] = Factor(np.array(vals, dtype=object), full[v][0], full[v][1])
+            else:
+                frame[v] = np.array(vals)
+        X, _ = model_matrix(rhs, frame, n)
+        lev = dict(levels) if names else {"1": [1]}
+        self._rg = {"levels": lev, "idx": idx, "linfct": np.asarray(X, dtype=float), "n": n, "vars": names, "kind": kind}
+        return self._rg
+
+    @property
+    def levels(self):
+        return self._refgrid()["levels"]
+
+    @property
+    def linfct(self):
+        return self._refgrid()["linfct"]
+
+    # ---- printed text ----------------------------------------------------------------------------------------------
+    def _link_name(self):
+        return self.tran
+
+    def _con_link_name(self):
+        """Link name of a contrast of the means (the logit becomes the log odds ratio)."""
+        return {"logit": "log odds ratio"}.get(self.tran, self.tran)
+
+    def __str__(self):
+        """R's ``show()`` of a reference grid: the variables with their levels and the transformation."""
+        def showlevs(x):
+            x = list(x)
+            if len(x) > 9:
+                return ", ".join([_r_label(z) for z in x[:9]] + ["..."] + [_r_label(x[-1])])
+            if x and all(isinstance(z, (int, float, np.integer, np.floating)) for z in x):
+                lab = _r_fmt_real(x, 5)
+                lab = [z.rjust(max(len(q) for q in lab)) for z in lab]
+            else:
+                lab = [_r_label(z) for z in x]
+            return ", ".join(lab)
+        rg = self._refgrid()
+        out = ["'emmGrid' object with variables:"]
+        for v in rg["levels"]:
+            out.append("    %s = %s" % (v, showlevs(rg["levels"][v])))
+        if self.tran is not None:
+            out.append("Transformation: \u201c%s\u201d " % self._link_name())
+        return "\n".join(out)
+
+    __repr__ = __str__
+
+    def summary(self, level=0.95):
+        """Predictions at every row of the reference grid (R: ``summary(grid)``, which is also what ``print(grid)`` shows)."""
+        rg = self._refgrid()
+        L = rg["linfct"]
+        est = L @ self._bvec()
+        se = np.sqrt(np.einsum("ij,jk,ik->i", L, self.V, L))
+        out = {}
+        for v in rg["vars"]:
+            out[v] = [rg["levels"][v][j] for j in rg["idx"][v]]
+        if not rg["vars"]:
+            out["1"] = [1.0]
+        out["prediction"] = est
+        out["SE"] = se
+        out["df"] = np.full(len(est), self.df)
+        mesg = ["Results are given on the %s (not the response) scale." % self._link_name()] if self.tran else []
+        return EmmTable(out, "prediction", mesg, self._fcols(rg["vars"]))
+
+    def _avgd(self, vars_):
+        return [v for v, lv in self._refgrid()["levels"].items() if len(lv) > 1 and v not in vars_ and v != "1"]
+
+    def _avgd_mesg(self, vars_):
+        a = self._avgd(vars_)
+        return ["Results are averaged over the levels of: %s" % ", ".join(a)] if a else []
+
+    def _fcols(self, vars_):
+        kind = self._refgrid()["kind"]
+        return [v for v in vars_ if kind.get(v) == "factor"]
+
+    # ---- marginal means ------------------------------------------------------------------------------------------
+    def _spec(self, spec, by=None, add=True):
+        """-> (all variables in grid order, by variables) of an emmeans spec; ``by`` adds to a ``|`` of the spec."""
+        rg = self._refgrid()
+        s = "1" if spec is None else str(spec).strip().lstrip("~").strip()
+        fby = []
+        if "|" in s:
+            s, bs = s.split("|", 1)
+            fby = re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", bs)
+        pri = [] if s.strip() in ("1", "") else re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", s)
+        extra = [by] if isinstance(by, str) else list(by or [])
+        vars_ = list(dict.fromkeys(pri + fby))
+        by_ = list(dict.fromkeys([v for v in fby if v not in pri] + extra)) if add else None
+        for v in vars_ + (by_ or []):
+            if v not in rg["levels"]:
+                raise ValueError("No variable named %s in the reference grid" % v)
+        if add:
+            vars_ = list(dict.fromkeys(vars_ + by_))
+        return vars_, by_ if add else fby
+
+    def _emm(self, spec, by=None):
+        """-> (variable names, [level tuple per row], L matrix, by variables) for the marginal means over ``spec``."""
+        import itertools
+        rg = self._refgrid()
+        vars_, by_ = self._spec(spec, by)
+        sizes = [len(rg["levels"][v]) for v in vars_]
+        keys, L = [], []
+        for combo in itertools.product(*[range(z) for z in reversed(sizes)]):
+            combo = combo[::-1]
+            m = np.ones(rg["n"], dtype=bool)
+            for v, j in zip(vars_, combo):
+                m &= rg["idx"][v] == j
+            L.append(rg["linfct"][m].mean(axis=0))
+            keys.append(tuple(rg["levels"][v][j] for v, j in zip(vars_, combo)))
+        return vars_, keys, np.array(L), by_
+
+    @staticmethod
+    def _groups(vars_, by_, keys):
+        """Row indices of each by group (in order of first appearance); one group when there are no by variables."""
+        bi = [vars_.index(v) for v in by_]
+        order = {}
+        for r, k in enumerate(keys):
+            order.setdefault(tuple(k[i] for i in bi), []).append(r)
+        return list(order.values())
+
+    def _crit(self, level):
+        from scipy import stats
+        if not np.isfinite(self.df):
+            return stats.norm.isf((1 - level) / 2)
+        return _qt_exact((1 - level) / 2, self.df, lower_tail=False)
+
+    def _bvec(self):
+        return np.array([self.bhat[n] for n in self.names])
+
+    def _link(self):
+        if self.tran == "log":
+            return np.exp, np.exp
+        if self.tran == "logit":
+            f = lambda z: 1 / (1 + np.exp(-z))  # noqa: E731
+            return f, lambda z: f(z) * (1 - f(z))
+        if self.tran == "probit":
+            from scipy import stats
+            return stats.norm.cdf, stats.norm.pdf
+        if self.tran == "sqrt":
+            return (lambda z: np.maximum(z, 0) ** 2), (lambda z: 2 * np.maximum(z, 0))
+        return None
+
+    def emmeans(self, spec="1", type="link", level=0.95, by=None):
         """Estimated marginal means from the reference grid.
 
         Parameters
         ----------
         spec : str, default "1"
-            The factor(s) or covariate(s) to compute means for, e.g. ``"alloc"``; ``"1"`` gives the overall mean.
+            The factor(s) or covariate(s) to compute means for, e.g. ``"alloc"`` or ``"~ g * h"`` (the first variable
+            varies fastest); ``"1"`` gives the overall mean.
         type : {"link", "response"}, default "link"
             "link" gives results on the model scale; "response" back-transforms them (for log or logit).
         level : float, default 0.95
             Confidence level.
+        by : str or list of str, optional
+            By variables (added to those after a ``|`` in ``spec``): the table is printed in one block per by group.
 
         Returns
         -------
@@ -407,73 +902,730 @@ class EmmGrid:
             Column name to values: the grouping variable(s), ``emmean`` (or ``response``), ``SE``, ``df`` and the
             confidence limits (``lower.CL``/``upper.CL``, or ``asymp.LCL``/``asymp.UCL`` for z-tests).
         """
-        import itertools
-        from scipy import stats
-        from .formula_utils import model_matrix
-        from .reshape import Factor
-        data = self.data
-        rhs = self.formula
-        vars_ = []
-        for tok in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", rhs.replace("~", " ")):
-            if tok in data and tok not in vars_:
-                vars_.append(tok)
-        fac = [v for v in vars_ if hasattr(data[v], "levels") or np.asarray(data[v]).dtype.kind in "OUS"]
-        num = [v for v in vars_ if v not in fac]
-        levels = {}
-        for v in fac:
-            present = set(np.asarray(data[v], dtype=object).tolist())
-            levels[v] = ([z for z in data[v].levels if z in present] if hasattr(data[v], "levels")
-                         else sorted(present))
-        combos = list(itertools.product(*[levels[v] for v in fac])) if fac else [()]
-        k = len(combos)
-        grid = {v: np.array([c[i] for c in combos], dtype=object) for i, v in enumerate(fac)}
-        means = {v: float(np.nanmean(np.asarray(data[v], dtype=float))) for v in num}
-        for v in num:
-            grid[v] = np.full(k, means[v])
-        for v in fac:
-            if hasattr(data[v], "levels"):
-                grid[v] = Factor(grid[v], data[v].levels, data[v].ordered)
-        X, nm = model_matrix(rhs.replace("~", "").strip() if False else rhs, grid, k)
-        spec_vars = [t for t in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", spec)] if spec.strip() not in ("1", "") else []
-        sfac = [v for v in spec_vars if v in fac]
-        snum = [v for v in spec_vars if v in num]
-        keys = [tuple(c[fac.index(v)] for v in sfac) for c in combos]
-        order = sorted(set(keys), key=lambda t: tuple(levels[v].index(z) for v, z in zip(sfac, t)))
-        rows, cols = [], {v: [] for v in spec_vars}
-        L = []
-        for key in order:
-            idx = [i for i, kk in enumerate(keys) if kk == key]
-            L.append(X[idx].mean(axis=0))
-            for v, z in zip(sfac, key):
-                cols[v].append(z)
-            for v in snum:
-                cols[v].append(means[v])
-        L = np.array(L)
-        b = np.array([self.bhat[n] for n in self.names])
+        vars_, keys, L, by_ = self._emm(spec, by)
+        type = _emm_type(type)
+        b = self._bvec()
         est = L @ b
         se = np.sqrt(np.einsum("ij,jk,ik->i", L, self.V, L))
         dfv = self.df
-        crit = stats.norm.isf((1 - level) / 2) if not np.isfinite(dfv) else _qt_exact((1 - level) / 2, dfv, lower_tail=False)
+        crit = self._crit(level)
         lo, hi = est - crit * se, est + crit * se
         label = "emmean"
-        if type == "response" and self.tran in ("log", "logit"):
+        lk = self._link()
+        if type == "response" and lk is not None:
             label = "response"
-            if self.tran == "log":
-                e = np.exp(est)
-                se, lo, hi, est = e * se, np.exp(lo), np.exp(hi), e
-            else:
-                f = lambda z: 1 / (1 + np.exp(-z))  # noqa: E731
-                e = f(est)
-                se, lo, hi, est = e * (1 - e) * se, f(lo), f(hi), e
-        out = dict(cols)
-        if not spec_vars:
+            f, d = lk
+            se, lo, hi, est = d(est) * se, f(lo), f(hi), f(est)
+        out = {v: [k[i] for k in keys] for i, v in enumerate(vars_)}
+        if not vars_:
             out["1"] = ["overall"] * len(est)
         out[label] = est
         out["SE"] = se
-        out["df"] = np.full(len(est), dfv if np.isfinite(dfv) else np.nan)
+        out["df"] = np.full(len(est), dfv)
         lo_n, hi_n = ("asymp.LCL", "asymp.UCL") if not np.isfinite(dfv) else ("lower.CL", "upper.CL")
         out[lo_n], out[hi_n] = lo, hi
+        inv = label == "response"
+        mesg = self._avgd_mesg(vars_)
+        if lk is not None and not inv:
+            mesg.append("Results are given on the %s (not the response) scale." % self._link_name())
+        mesg.append("Confidence level used: %s" % ("%.15g" % level))
+        if inv:
+            mesg.append("Intervals are back-transformed from the %s scale" % self._link_name())
+        return EmmTable(out, label, mesg, self._fcols(vars_), by_)
+
+    def _pvalue(self, stat):
+        from scipy import stats
+        stat = np.abs(np.asarray(stat, dtype=float))
+        if np.isfinite(self.df):
+            return 2 * stats.t.sf(stat, self.df)
+        return 2 * stats.norm.sf(stat)
+
+    def test(self, spec="1", null=0, joint=False, pairs=False, by=None, adjust=None, type="link"):
+        """Tests of the marginal means against ``null`` (R: ``test(emmeans(grid, spec), null, adjust, type)``).
+
+        ``null`` is on the model (link) scale; with ``type="response"`` the means are back-transformed (the column
+        ``null`` then shows the back-transformed value) and the tests are still done on the model scale. ``adjust``
+        is the p value adjustment within each by group (default "none"; "tukey" becomes "sidak", as in R).
+        With ``joint=True`` one joint F (or chi-square) test that all the means are equal to ``null`` (0), or, with
+        ``pairs=True``, that all pairwise differences are 0 (R: ``test(pairs(emm), joint = TRUE)``).
+        """
+        vars_, keys, L, by_ = self._emm(spec, by)
+        if joint:
+            return self._joint_by(vars_, keys, L, by_, pairs)
+        type = _emm_type(type)
+        adjust = "none" if adjust is None else _emm_adjust(adjust)
+        if adjust == "mvt":
+            raise NotImplementedError("p value adjustment 'mvt' is not implemented (R's values are random).")
+        if adjust == "tukey":                  # R: "tukey" is only appropriate for one set of pairwise comparisons
+            adjust = "sidak"
+        b = self._bvec()
+        est = L @ b
+        se = np.sqrt(np.einsum("ij,jk,ik->i", L, self.V, L))
+        with np.errstate(all="ignore"):
+            stat = (est - null) / se
+        p = np.empty(len(est))
+        fam = rank = 1
+        for g in self._groups(vars_, by_, keys):
+            rank = int(np.linalg.matrix_rank(L[g]))
+            fam = len(g)
+            p[g] = _padjust(self._pvalue(stat[g]), adjust, stat[g], self.df, fam, rank)
+        label, nullv = "emmean", float(null)
+        lk = self._link()
+        if type == "response" and lk is not None:
+            f, d = lk
+            label = "response"
+            se, est = d(est) * se, f(est)
+            nullv = float(f(np.float64(null)))
+        out = {v: [k[i] for k in keys] for i, v in enumerate(vars_)}
+        if not vars_:
+            out["1"] = ["overall"] * len(est)
+        out[label] = est
+        out["SE"] = se
+        out["df"] = np.full(len(est), self.df)
+        if nullv != 0:
+            out["null"] = np.full(len(est), nullv)
+        out["z.ratio" if not np.isfinite(self.df) else "t.ratio"] = stat
+        out["p.value"] = p
+        mesg = self._avgd_mesg(vars_)
+        if self.tran is not None and label == "emmean":
+            mesg.append("Results are given on the %s (not the response) scale." % self._link_name())
+        m = _padj_msg(adjust, fam, fam, rank)
+        if m:
+            mesg.append(m)
+        if label == "response":
+            mesg.append("Tests are performed on the %s scale" % self._link_name())
+        return EmmTable(out, label, mesg, self._fcols(vars_), by_)
+
+    def _joint_by(self, vars_, keys, L, by_, pairs):
+        """Joint test(s) that all means (or all pairwise differences) are 0, one row per by group."""
+        if not by_:
+            return self._joint(_emm_pairwise(len(keys))[0] @ L if pairs else L)
+        rows = []
+        for g in self._groups(vars_, by_, keys):
+            Lg = L[g]
+            if pairs:
+                Lg = _emm_pairwise(len(g))[0] @ Lg
+            rows.append((g[0], self._joint_core(Lg)))
+        bi = [vars_.index(v) for v in by_]
+        out = {v: [keys[r][vars_.index(v)] for r, _ in rows] for v in by_}
+        out["df1"] = [float(c[0]) for _, c in rows]
+        out["df2"] = [c[1] for _, c in rows]
+        out["F.ratio"] = [round(c[2], 3) for _, c in rows]
+        if not np.isfinite(self.df) and any(c[0] > 0 for _, c in rows):     # R: no Chisq when every test has df1 = 0
+            out["Chisq"] = [round(c[2] * c[0], 3) for _, c in rows]
+        out["p.value"] = [c[3] for _, c in rows]
+        notes = [c[4] for _, c in rows]
+        if any(z != "" for z in notes):
+            out["note"] = notes
+        return EmmTable(out, "F.ratio", _joint_mesg(notes))
+
+    def regrid(self, spec="1", by=None):
+        """Marginal means back-transformed to the response scale, as a new grid (R: ``regrid(emmeans(grid, spec))``).
+
+        The result is a grid on the response scale (no transformation left) whose cells are the marginal means of
+        ``spec`` (by variables included). It prints, and works as a dict, like ``summary()`` of it in R (``emmean``,
+        ``SE``, ``df``, limits est +- crit * SE), and it supports :meth:`pairs`, :meth:`contrast`, :meth:`test`,
+        :meth:`emmeans` and :meth:`regrid` as any grid does; their default ``spec`` is the spec of the regrid."""
+        return _RegridGrid(self, spec, by)
+
+    # ---- contrasts -----------------------------------------------------------------------------------------------
+    def _ci_crit(self, adjust, n, rank, level):
+        """Critical value of the confidence limits of ``n`` contrasts (emmeans: the 'conf-level adjustment')."""
+        from scipy import stats
+        df = self.df
+        alpha = 1 - level
+        adjust = _ci_adjust(adjust)
+        if n == 1 and adjust != "scheffe":
+            adjust = "none"
+        if adjust == "bonferroni":
+            alpha = alpha / n
+        elif adjust == "sidak":
+            alpha = 1 - (1 - alpha) ** (1.0 / n)
+        elif adjust == "tukey":
+            return stats.studentized_range.ppf(level, (1 + np.sqrt(1 + 8 * n)) / 2, df) / np.sqrt(2)
+        elif adjust == "scheffe":
+            q = stats.chi2.ppf(level, rank) / rank if not np.isfinite(df) else stats.f.ppf(level, rank, df)
+            return float(np.sqrt(rank * q))
+        elif adjust != "none":
+            raise NotImplementedError("Confidence limits with adjust = '%s' are not implemented." % adjust)
+        return self._crit(1 - alpha)
+
+    def _contrast(self, vars_, keys, L, by_, make, adjust, type="link", level=0.95, infer=(False, True)):
+        """Contrasts within each by group. ``make(labels)`` -> dict(C, names, rnames, adj, pairwise) for one group."""
+        type = _emm_type(type)
+        b = self._bvec()
+        pri = [v for v in vars_ if v not in by_]
+        pi = [vars_.index(v) for v in pri]
+        groups = self._groups(vars_, by_, keys)
+
+        def labels(g):
+            if not vars_:                       # spec "1": the single mean is labelled "overall"
+                return ["overall"] * len(g)
+            return [_emm_label(tuple(keys[r][i] for i in pi), pri) for r in g]
+
+        def make_g(g):
+            # R: with by variables and no other variable the labels are empty, so every method is "eff" with no
+            # contrasts; a method with no contrasts (one level) gives the single row "(nothing)"
+            return make(labels(g)) if (pri or not by_) else dict(C=np.zeros((0, 1)), names=["(nothing)"], rnames=["(nothing)"],
+                                                    adj="none", pairwise=True)
+        spec0 = make_g(groups[0])
+        every_nothing = spec0["C"].shape[0] == 0
+        if adjust is None:
+            adjust = spec0["adj"]
+        if every_nothing:                       # R sets adjust = "none" whatever was asked
+            adjust = "none"
+        adjust_raw = adjust
+        if infer[1] or adjust not in ("none",):
+            try:
+                adjust = _emm_adjust(adjust)
+            except ValueError:
+                if infer[1]:
+                    raise
+        pairwise = spec0["pairwise"]
+        if adjust == "tukey" and not pairwise:       # R: "tukey" is only appropriate for one set of pairwise comparisons
+            adjust = "sidak"
+        if adjust == "mvt" and infer[1]:
+            raise NotImplementedError("p value adjustment 'mvt' is not implemented (R's values are random).")
+        ci_adj = _ci_adjust(adjust_raw)
+        if ci_adj == "tukey" and not pairwise:
+            ci_adj = "sidak"
+        if ci_adj == "mvt" and infer[0]:
+            raise NotImplementedError("Confidence limits with adjust = 'mvt' are not implemented.")
+        cols = {k_: [] for k_ in ("names", "est", "se", "stat", "p", "lo", "hi", "byv", "ratio")}
+        nothing = False
+        last = None
+        for g in groups:
+            sp = make_g(g)
+            if sp["C"].shape[0] == 0:
+                nothing = True
+                for k_ in ("est", "se", "stat", "p", "lo", "hi"):
+                    cols[k_].append(np.array([np.nan]))
+                cols["names"].append(["(nothing)"])
+                cols["ratio"].append(["(nothing)"])
+                cols["byv"].append(g[:1])
+                continue
+            C = sp["C"]
+            L2 = C @ L[g]
+            est = L2 @ b
+            se = np.sqrt(np.einsum("ij,jk,ik->i", L2, self.V, L2))
+            n = len(est)
+            fin = np.all(np.isfinite(L2), axis=1)
+            rank = int(np.linalg.matrix_rank(L2[fin])) if fin.any() else 0
+            with np.errstate(all="ignore"):
+                stat = est / se
+            cols["est"].append(est)
+            cols["se"].append(se)
+            cols["stat"].append(stat)
+            cols["names"].append(sp["names"])
+            cols["ratio"].append(sp.get("rnames") or sp["names"])
+            cols["byv"].append(g[:1] * n)
+            cols["p"].append(_padjust(self._pvalue(stat), adjust, stat, self.df, n, rank) if infer[1] else np.full(n, np.nan))
+            if infer[0]:
+                crit = self._ci_crit(ci_adj, n, rank, level)
+                cols["lo"].append(est - crit * se)
+                cols["hi"].append(est + crit * se)
+            last = (len(g), n, rank)
+        k, n, rank = last if last else (1, 1, 1)
+        est = np.concatenate(cols["est"])
+        se = np.concatenate(cols["se"])
+        stat = np.concatenate(cols["stat"])
+        N = len(est)
+        C0 = spec0["C"]
+        with np.errstate(all="ignore"):
+            true_con = bool(np.all(np.abs(C0.sum(axis=1) / (1e-6 + np.max(np.abs(C0), axis=1))) < 1e-6))
+        keep = self.tran in ("log", "logit") and true_con and not nothing
+        resp = type == "response" and keep
+        mesg = self._avgd_mesg(vars_)
+        if self.tran is not None and not keep:
+            mesg.append("Note: contrasts are still on the %s scale. Consider using\n      regrid() if you want contrasts "
+                        "of back-transformed estimates." % self._link_name())
+        elif keep and not resp:
+            mesg.append("Results are given on the %s (not the response) scale." % self._con_link_name())
+        names = [z for zz in cols["ratio" if resp else "names"] for z in zz]
+        out = {"contrast": [z.replace(" - ", " / ") for z in names] if (resp and not nothing) else names}
+        zdf = nothing or not np.isfinite(self.df) or bool(np.all(np.isnan(est)))          # all df NA (no contrasts): R labels z.ratio / asymp
+        zname = "z.ratio" if zdf else "t.ratio"
+        lo_n, hi_n = ("asymp.LCL", "asymp.UCL") if zdf else ("lower.CL", "upper.CL")
+        if infer[0]:
+            mesg.append("Confidence level used: %s" % ("%.15g" % level))
+            if not nothing:
+                m = _ci_msg(ci_adj, k, n, rank)
+                if m:
+                    mesg.append(m)
+            if resp:
+                mesg.append("Intervals are back-transformed from the %s scale" % self._con_link_name())
+        if infer[1] and not nothing:
+            m = _padj_msg(adjust, k, n, rank)
+            if m:
+                mesg.append(m)
+            if resp:
+                mesg.append("Tests are performed on the %s scale" % self._con_link_name())
+        dfv = np.full(N, np.nan) if nothing else np.where(np.isnan(est), np.nan, self.df)
+        lo = np.concatenate(cols["lo"]) if infer[0] and cols["lo"] else np.full(N, np.nan)
+        hi = np.concatenate(cols["hi"]) if infer[0] and cols["hi"] else np.full(N, np.nan)
+        if resp:
+            est_n = "ratio" if self.tran == "log" else "odds.ratio"
+            out[est_n] = np.exp(est)
+            out["SE"] = np.exp(est) * se
+            out["df"] = dfv
+            if infer[0]:
+                out[lo_n], out[hi_n] = np.exp(lo), np.exp(hi)
+            out["null"] = np.ones(N)
+        else:
+            est_n = "estimate"
+            out["estimate"] = est
+            out["SE"] = se
+            out["df"] = dfv
+            if infer[0]:
+                out[lo_n], out[hi_n] = lo, hi
+        if infer[1]:
+            out[zname] = stat
+            out["p.value"] = np.concatenate(cols["p"])
+        bcols, by_levels = {}, {}
+        kind = self._refgrid()["kind"]
+        for v in by_:
+            j = vars_.index(v)
+            bcols[v] = [keys[r][j] for rr in cols["byv"] for r in rr]
+            if resp and kind.get(v) == "num":
+                # back-transformed contrasts: R's by column is then a factor made with as.character(), levels sorted
+                lab = {z: _r_aschar(z) for z in bcols[v]}
+                bcols[v] = [lab[z] for z in bcols[v]]
+                by_levels[v] = [lab[z] for z in sorted(lab)]
+        out = {"contrast": out.pop("contrast"), **bcols, **out}
+        t = EmmTable(out, est_n, mesg, self._fcols(by_) + list(by_levels), by_)
+        t.by_levels = by_levels
+        if infer[1]:                        # 0/0 is NaN in R (printed NaN), an inestimable contrast NA
+            t.nan_cells = {(zname, i) for i in range(N)
+                           if np.isnan(stat[i]) and np.isfinite(est[i]) and np.isfinite(se[i])}
+        return t
+
+    def _by_arg(self, vars_, fby, by):
+        if by is _SPEC:
+            return list(fby)
+        by_ = [] if by is None else ([by] if isinstance(by, str) else list(by))
+        if any(v not in vars_ for v in by_):
+            raise ValueError("'by' variables are not all in the grid")
+        return by_
+
+    def pairs(self, spec="1", adjust="tukey", reverse=False, type="link", level=0.95, infer=(False, True), by=_SPEC):
+        """Pairwise differences of the marginal means (R: ``pairs(emmeans(grid, spec))``).
+
+        ``reverse=True`` gives "b - a", "c - a", "c - b", ... ``infer=(True, True)`` adds confidence limits
+        (``level``); ``infer=(True, False)`` gives only the limits (R: ``confint()``). With one mean only, R gives
+        a single "(nothing)" row (estimate NA, printed as nonEst). ``by`` (R: ``pairs(..., by = )``) compares within
+        the groups of the by variables; the default is the ``|`` part of ``spec`` and ``None`` removes it."""
+        vars_, fby = self._spec(spec, None, add=False)
+        vars_, keys, L, _ = self._emm(spec)
+        by_ = self._by_arg(vars_, fby, by)
+
+        def make(labs):
+            k = len(labs)
+            if reverse:
+                idx = [(j, i) for j in range(1, k) for i in range(j)]
+                C = np.zeros((len(idx), k))
+                for r, (i, j) in enumerate(idx):
+                    C[r, i], C[r, j] = 1.0, -1.0
+            else:
+                C, idx = _emm_pairwise(k)
+            return dict(C=C, names=["%s - %s" % (labs[i], labs[j]) for i, j in idx],
+                        rnames=["%s / %s" % (labs[i], labs[j]) for i, j in idx], adj=adjust, pairwise=True)
+        return self._contrast(vars_, keys, L, by_, make, adjust, type, level, infer)
+
+    def contrast(self, spec="1", method="pairwise", adjust=None, type="link", level=0.95, infer=(False, True),
+                 by=_SPEC):
+        """Contrasts of the marginal means (R: ``contrast(emmeans(grid, spec), method)``).
+
+        ``method`` is one of "pairwise", "revpairwise", "tukey", "eff", "del.eff", "consec", "mean_chg", "helmert",
+        "identity", "trt.vs.ctrl", "trt.vs.ctrl1", "trt.vs.ctrlk", "dunnett", "poly", or a dict that maps contrast
+        names to coefficient vectors. The default ``adjust`` is that of the method ("tukey", "fdr", "dunnettx", "none";
+        "none" for a dict). The methods "consec" and "mean_chg" default to "mvt", which is not implemented (random
+        in R): give ``adjust``. ``by`` as in :meth:`pairs`."""
+        vars_, fby = self._spec(spec, None, add=False)
+        vars_, keys, L, _ = self._emm(spec)
+        by_ = self._by_arg(vars_, fby, by)
+        if isinstance(method, str) and method in ("pairwise", "revpairwise", "tukey"):
+            return self.pairs(spec, adjust="tukey" if adjust is None else adjust, reverse=method == "revpairwise",
+                              type=type, level=level, infer=infer, by=by)
+        if isinstance(method, str) and method not in _EMMC:
+            raise ValueError("Contrast function '%s.emmc' not found" % method)
+        if not isinstance(method, dict) and method not in _EMMC_DONE:
+            raise NotImplementedError("Contrast method '%s' is not implemented." % (method,))
+
+        def make(labs):
+            k = len(labs)
+            if isinstance(method, dict):
+                C = np.array([np.asarray(v, dtype=float) for v in method.values()])
+                if C.shape[1] != k:
+                    raise ValueError("Nonconforming number of contrast coefficients")
+                return dict(C=C, names=[str(z) for z in method], adj="none", pairwise=False)
+            return _emmc(method, labs)
+        return self._contrast(vars_, keys, L, by_, make, adjust, type, level, infer)
+
+    # ---- joint tests ---------------------------------------------------------------------------------------------
+    def _joint_core(self, LL):
+        """-> (df1, df2, F, p, note, basis) of the joint test that all rows of ``LL`` are 0 (emmeans:::test.emmGrid)."""
+        from scipy import stats
+        LL = np.asarray(LL, dtype=float)
+        LL = LL[~np.all(LL == 0, axis=1)]
+        LL = np.where(np.abs(LL) < 1e-7, 0.0, LL)
+        if LL.shape[0] == 0:
+            return 0, np.nan, np.nan, np.nan, " d e", np.zeros((0, LL.shape[1]))
+        _, s, Vt = np.linalg.svd(LL, full_matrices=False)
+        r = int(np.sum(s > 1e-7 * s[0])) if s[0] > 0 else 0
+        if r == 0:
+            return 0, np.nan, np.nan, np.nan, " d e", np.zeros((0, LL.shape[1]))
+        Q = Vt[:r]
+        z = Q @ self._bvec()
+        zcov = Q @ self.V @ Q.T
+        F = float(z @ np.linalg.solve(zcov, z) / r)
+        df2 = self.df
+        p = float(stats.chi2.sf(F * r, r)) if not np.isfinite(df2) else float(stats.f.sf(F, r, df2))
+        return r, df2, F, p, ("" if r == LL.shape[0] else " d"), Q
+
+    def _joint(self, LL):
+        r, df2, F, p, note, _ = self._joint_core(LL)
+        out = {"df1": [float(r)], "df2": [df2], "F.ratio": [round(F, 3)]}
+        if not np.isfinite(df2) and r > 0:
+            out["Chisq"] = [round(F * r, 3)]
+        out["p.value"] = [p]
+        if note != "":
+            out["note"] = [note]
+        return EmmTable(out, "F.ratio", _joint_mesg(out.get("note", [])))
+
+    def joint_tests(self, by=None):
+        """Joint F (or chi-square) tests of the model terms (R: ``emmeans::joint_tests(grid, by = )``).
+
+        With ``by`` (a variable name or list) the tests are done within each level of the by variables and printed
+        in one block per group."""
+        import itertools
+        rg = self._refgrid()
+        by_ = [by] if isinstance(by, str) else list(by or [])
+        for v in by_:
+            if v not in rg["levels"]:
+                raise ValueError("No variable named %s in the reference grid" % v)
+        facs = [v for v in rg["levels"] if v != "1" and v not in by_]
+        if not facs:
+            raise ValueError("There are no factors to test")
+        from .formula_utils import _expand_terms
+        _, terms = _expand_terms(self.formula)
+        tsets = [set(v for a in t for v in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", a) if v in rg["levels"]) - set(by_)
+                 for t in terms]
+        if by_:
+            combos = list(itertools.product(*[range(len(rg["levels"][v])) for v in reversed(by_)]))
+            allrows = []
+            for combo in combos:
+                combo = combo[::-1]
+                sel = np.ones(rg["n"], dtype=bool)
+                for v, j in zip(by_, combo):
+                    sel &= rg["idx"][v] == j
+                allrows.append((combo, self._joint_tests_slice(rg, facs, tsets, sel)[0]))
+            return self._joint_tests_by(rg, by_, allrows)
+        rows, bases = self._joint_tests_slice(rg, facs, tsets, np.ones(rg["n"], dtype=bool))
+        if not rows:
+            raise ValueError("numbers of columns of arguments do not match")
+        out = {"model term": [r[0] for r in rows], "df1": [float(r[1]) for r in rows], "df2": [r[2] for r in rows],
+               "F.ratio": [round(r[3], 3) for r in rows]}
+        if all(not np.isfinite(r[2]) for r in rows):
+            out["Chisq"] = [round(r[3], 3) * r[1] for r in rows]
+        out["p.value"] = [r[4] for r in rows]
+        if any(r[5] != "" for r in rows):
+            out["note"] = [r[5] for r in rows]
+        return EmmTable(out, "F.ratio", _joint_mesg(out.get("note", [])))
+
+
+    def _joint_tests_slice(self, rg, facs, tsets, sel):
+        import itertools
+        rows, bases = [], []
+        for size in range(1, len(facs) + 1):
+            for these in itertools.combinations(facs, size):
+                if not any(set(these) <= ts for ts in tsets):
+                    continue
+                sizes = [len(rg["levels"][v]) for v in these]
+                L = []
+                for combo in itertools.product(*[range(z) for z in reversed(sizes)]):
+                    combo = combo[::-1]
+                    m = sel.copy()
+                    for v, j in zip(these, combo):
+                        m &= rg["idx"][v] == j
+                    L.append(rg["linfct"][m].mean(axis=0))
+                L = np.array(L)
+                C = np.ones((1, 1))
+                for v in these:                     # first variable varies fastest: kron(last, ..., first)
+                    k = len(rg["levels"][v])
+                    D = np.array([[(-1.0 if j == i else (1.0 if j == i + 1 else 0.0)) for j in range(k)]
+                                  for i in range(k - 1)]).reshape(k - 1, k)
+                    C = np.kron(D, C)
+                r, df2, F, p, note, Q = self._joint_core(C @ L)
+                if r > 0:
+                    rows.append((":".join(these), r, df2, F, p, note))
+                    bases.append(Q)
+        if not rows:
+            return rows, bases
+        # the confounded part: R compares the consecutive contrasts of the whole grid with the terms tested
+        Lg = rg["linfct"][sel]
+        ref = self._joint_core(np.diff(Lg, axis=0)) if Lg.shape[0] > 1 else (0,)
+        tst = self._joint_core(np.vstack(bases))
+        if ref[0] - tst[0] > 0:
+            d1 = ref[0] - tst[0]
+            Fc = (ref[0] * round(ref[2], 3) - tst[0] * round(tst[2], 3)) / d1
+            from scipy import stats
+            pc = float(stats.chi2.sf(Fc * d1, d1)) if not np.isfinite(self.df) else float(stats.f.sf(Fc, d1, self.df))
+            rows.append(("(confounded)", d1, self.df, Fc, pc, ""))
+        return rows, bases
+
+    def _joint_tests_by(self, rg, by_, allrows):
+        rows, byv = [], {v: [] for v in by_}
+        for combo, rr in allrows:
+            if not rr:
+                raise ValueError("numbers of columns of arguments do not match")
+            for r in rr:
+                rows.append(r)
+                for v, j in zip(by_, combo):
+                    byv[v].append(rg["levels"][v][j])
+        out = {"model term": [r[0] for r in rows], "df1": [float(r[1]) for r in rows], "df2": [r[2] for r in rows],
+               "F.ratio": [round(r[3], 3) for r in rows]}
+        if all(not np.isfinite(r[2]) for r in rows):
+            out["Chisq"] = [round(r[3], 3) * r[1] for r in rows]
+        out["p.value"] = [r[4] for r in rows]
+        if any(r[5] != "" for r in rows):
+            out["note"] = [r[5] for r in rows]
+        out.update(byv)
+        return EmmTable(out, "F.ratio", _joint_mesg(out.get("note", [])), self._fcols(by_), by_)
+
+    def emtrends(self, spec="1", var=None):
+        """Not available for reference grids (R: emtrends() stops for an emmGrid object)."""
+        raise TypeError("Can't handle an object of class “emmGrid” \n Use help(\"models\", package = "
+                        "\"emmeans\") for information on supported models.")
+
+
+class _RegridGrid(EmmGrid, EmmTable):
+    """Result of :meth:`EmmGrid.regrid`: a reference grid whose cells are the (response scale) marginal means of
+    the spec, with their delta-method covariance. As a dict it is the summary table R prints for it."""
+
+    def __init__(self, parent, spec, by):
+        vars_, keys, L, by_ = parent._emm(spec, by)
+        est = L @ parent._bvec()
+        V = L @ parent.V @ L.T
+        lk = parent._link()
+        if lk is not None:
+            f, d = lk
+            D = d(est)
+            est, V = f(est), V * np.outer(D, D)
+        n = len(est)
+        names = ["cell%d" % i for i in range(n)]
+        prg = parent._refgrid()
+        sizes = [len(prg["levels"][v]) for v in vars_]
+        idx, stride = {}, 1
+        for v, sz in zip(vars_, sizes):
+            idx[v] = (np.arange(n) // stride) % sz
+            stride *= sz
+        EmmGrid.__init__(self, dict(zip(names, est)), V, parent.df, parent.sigma, None, "~ 1", {}, names)
+        self._prior_avgd = list(dict.fromkeys(parent._avgd(vars_)))
+        self._rg = {"levels": {v: list(prg["levels"][v]) for v in vars_} if vars_ else {"1": [1]}, "idx": idx,
+                    "linfct": np.eye(n), "n": n, "vars": list(vars_),
+                    "kind": {v: prg["kind"].get(v, "factor") for v in vars_}}
+        pri = [v for v in vars_ if v not in by_]
+        self._own_spec = (" + ".join(pri) if pri else "1") + (" | " + " + ".join(by_) if by_ else "")
+        tab = self.emmeans(self._own_spec)
+        EmmTable.__init__(self, tab, tab.est_name, tab.mesg, tab.factor_cols, tab.by)
+
+    def _avgd(self, vars_):
+        own = [v for v, lv in self._refgrid()["levels"].items() if len(lv) > 1 and v not in vars_ and v != "1"]
+        return list(dict.fromkeys(self._prior_avgd + own))
+
+    def _s(self, spec):
+        return self._own_spec if spec is None else spec
+
+    def summary(self, level=0.95):
+        """The table of the cells (R: ``summary(grid)``), with confidence limits at ``level``."""
+        return self.emmeans(self._own_spec, level=level)
+
+    def emmeans(self, spec=None, type="link", level=0.95, by=None):
+        return EmmGrid.emmeans(self, self._s(spec), type, level, by)
+
+    def test(self, spec=None, *args, **kw):
+        return EmmGrid.test(self, self._s(spec), *args, **kw)
+
+    def pairs(self, spec=None, *args, **kw):
+        return EmmGrid.pairs(self, self._s(spec), *args, **kw)
+
+    def contrast(self, spec=None, *args, **kw):
+        return EmmGrid.contrast(self, self._s(spec), *args, **kw)
+
+    def regrid(self, spec=None, by=None):
+        return _RegridGrid(self, self._s(spec), by)
+
+    def joint_tests(self, by=None):
+        raise NotImplementedError("joint_tests() of a regrid()ed grid is not implemented.")
+
+    def __str__(self):
+        return EmmTable.__str__(self)
+
+    __repr__ = __str__
+
+
+def _collate_key(s):
+    """Sort key close to R's locale collation: punctuation, then digits, then letters (case ignored at the first
+    level, lower case before upper case on ties)."""
+    prim = tuple((2, c.lower()) if c.isalpha() else (1, c) if c.isdigit() else (0, c) for c in str(s))
+    return prim, tuple(c.isupper() for c in str(s))
+
+
+def _emm_label(key, vars_=()):
+    """Row label of a marginal mean: the levels, with the variable name in front of a numeric level (as emmeans)."""
+    from .formula_utils import _level_label
+    def one(z):
+        return _r_aschar(z) if isinstance(z, (float, np.floating)) else _level_label(z)
+    lab = " ".join(z if isinstance(z, str) else (v + one(z)) for z, v in zip(key, list(vars_) + [""] * len(key)))
+    return "(%s)" % lab if re.search(r"[-/+]", lab) else lab
+
+
+def _emm_pairwise(k):
+    idx = [(i, j) for i in range(k - 1) for j in range(i + 1, k)]
+    C = np.zeros((len(idx), k))
+    for r, (i, j) in enumerate(idx):
+        C[r, i], C[r, j] = 1.0, -1.0
+    return C, idx
+
+
+_EMMC_DONE = ("consec", "del.eff", "dunnett", "eff", "helmert", "identity", "mean_chg", "poly", "trt.vs.ctrl",
+              "trt.vs.ctrl1", "trt.vs.ctrlk")
+
+
+def _emmc(method, labs):
+    """Coefficient matrix, names and default adjustment of the emmeans contrast function ``method`` for ``labs``."""
+    k = len(labs)
+    eye = np.eye(k)
+    if k == 1 and method == "helmert":
+        raise ValueError("not enough degrees of freedom to define contrasts")
+    if k == 1 and method == "poly":
+        raise ValueError("'degree' must be at least 1")
+    if method == "eff":
+        return dict(C=eye - 1.0 / k, names=["%s effect" % z for z in labs], adj="fdr", pairwise=False)
+    if method == "del.eff":
+        C = (eye - 1.0 / k) / (1 - 1.0 / k) if k > 1 else np.full((1, 1), np.nan)      # 0 / 0
+        return dict(C=C, names=["%s effect" % z for z in labs], adj="fdr", pairwise=False)
+    if method in ("trt.vs.ctrl", "trt.vs.ctrl1", "dunnett", "trt.vs.ctrlk"):
+        ref = k - 1 if method == "trt.vs.ctrlk" else 0
+        idx = [i for i in range(k) if i != ref]
+        C = np.array([eye[i] - eye[ref] for i in idx]).reshape(len(idx), k)
+        return dict(C=C, names=["%s - %s" % (labs[i], labs[ref]) for i in idx], adj="dunnettx", pairwise=False)
+    if method == "consec":
+        C = np.array([eye[i + 1] - eye[i] for i in range(k - 1)]).reshape(k - 1, k)
+        return dict(C=C, names=["%s - %s" % (labs[i + 1], labs[i]) for i in range(k - 1)], adj="mvt", pairwise=False)
+    if method == "mean_chg":
+        C = np.array([np.repeat([-1.0 / i, 1.0 / (k - i)], [i, k - i]) for i in range(1, k)]).reshape(k - 1, k)
+        return dict(C=C, names=["%s|%s" % (labs[i - 1], labs[i]) for i in range(1, k)], adj="mvt", pairwise=False)
+    if method == "helmert":
+        C = np.zeros((k - 1, k))
+        for j in range(1, k):
+            C[j - 1, :j] = -1.0
+            C[j - 1, j] = j
+        return dict(C=C, names=["%s vs earlier" % labs[j] for j in range(1, k)], adj="none", pairwise=False)
+    if method == "identity":
+        return dict(C=eye, names=list(labs), adj="none", pairwise=False)
+    if method == "poly":
+        C = _emm_poly(k)
+        names = ["linear", "quadratic", "cubic", "quartic"] + ["degree %d" % d for d in range(5, 21)]
+        return dict(C=C, names=names[:C.shape[0]], adj="none", pairwise=False)
+    raise NotImplementedError("Contrast method '%s' is not implemented." % (method,))
+
+
+def _emm_poly(k):
+    """Rows: the polynomial contrasts of emmeans::poly.emmc for ``k`` equally spaced levels."""
+    deg = min(6, k - 1)
+    x = np.arange(1.0, k + 1)
+    Z = np.column_stack([(x - x.mean()) ** j for j in range(deg + 1)])
+    Q, R = np.linalg.qr(Z)
+    cols = []
+    for j in range(1, deg + 1):
+        c = Q[:, j] * np.sign(R[j, j])
+        c = c / np.linalg.norm(c)
+        cols.append(c)
+    M = []
+    for con in cols:
+        pos = con > 0.01
+        con = con / con[pos].min()
+        z = np.max(np.abs(con - np.round(con)))
+        while z > 0.05:
+            con = con / z
+            z = np.max(np.abs(con - np.round(con)))
+        M.append(np.round(con))
+    return np.array(M)
+
+
+def _padjust(p, method, stat, df, n, rank=None):
+    """The p value adjustments of emmeans' summary() that the port knows."""
+    from scipy import stats
+    p = np.asarray(p, dtype=float)
+    a = np.abs(np.asarray(stat, dtype=float))
+    if method == "none":
+        return p
+    if method == "bonferroni":
+        return np.minimum(1.0, p * n)
+    if method == "scheffe":
+        r = n if rank is None else rank
+        F = a ** 2 / r
+        return stats.chi2.sf(F * r, r) if not np.isfinite(df) else stats.f.sf(F, r, df)
+    if method == "sidak":
+        return 1 - (1 - p) ** n
+    if method == "holm":
+        o = np.argsort(p, kind="stable")
+        adj = np.maximum.accumulate((n - np.arange(n)) * p[o])
+        out = np.empty(n)
+        out[o] = np.minimum(1.0, adj)
         return out
+    if method == "hochberg":
+        o = np.argsort(-p, kind="stable")
+        adj = np.minimum.accumulate((np.arange(n) + 1) * p[o])
+        out = np.empty(n)
+        out[o] = np.minimum(1.0, adj)
+        return out
+    if method == "BY":
+        q = np.sum(1.0 / np.arange(1, n + 1))
+        o = np.argsort(-p, kind="stable")
+        adj = np.minimum.accumulate(q * n / (n - np.arange(n)) * p[o])
+        out = np.empty(n)
+        out[o] = np.minimum(1.0, adj)
+        return out
+    if method == "hommel":
+        if n <= 1:
+            return p
+        o = np.argsort(p, kind="stable")
+        ps = p[o]
+        i = np.arange(1, n + 1)
+        q = np.full(n, np.min(n * ps / i))
+        pa = q.copy()
+        for m in range(n - 1, 1, -1):
+            i1 = np.arange(0, n - m + 1)
+            i2 = np.arange(n - m + 1, n)
+            q1 = np.min(m * ps[i2] / np.arange(2, m + 1))
+            q[i1] = np.minimum(m * ps[i1], q1)
+            q[i2] = q[n - m]
+            pa = np.maximum(pa, q)
+        res = np.maximum(pa, ps)
+        out = np.empty(n)
+        out[o] = res
+        return out
+    if method in ("fdr", "BH"):
+        o = np.argsort(-p, kind="stable")
+        adj = np.minimum.accumulate((n / (n - np.arange(n))) * p[o])
+        out = np.empty(n)
+        out[o] = np.minimum(1.0, adj)
+        return out
+    if method in ("tukey", "dunnettx"):
+        sr = stats.studentized_range
+        if method == "tukey":
+            nm = (1 + np.sqrt(1 + 8 * n)) / 2
+            return sr.sf(a * np.sqrt(2), nm, df)
+        if n == 1:
+            return p
+        nm = (1 + np.sqrt(1 + 8 * n)) / 2
+        twt = (n - 1) / n
+        tuk = sr.cdf(a * np.sqrt(2), nm, df)
+        sid = (stats.chi2.cdf(a ** 2, 1) if not np.isfinite(df) else stats.f.cdf(a ** 2, 1, df)) ** n
+        return 1 - (twt * tuk + (1 - twt) * sid)
+    raise NotImplementedError("p value adjustment '%s' is not implemented." % method)
 
 
 def _deparse_formula(f):
@@ -501,8 +1653,9 @@ def emmprep(x, verbose=False, file=None, **ddd):
         Where the ``verbose`` output is written. Defaults to standard output.
     **ddd
         Overrides passed to the grid: ``data`` (a dict or data frame with the variables of the model; by default the
-        data used in the fit), ``df`` (degrees of freedom), ``sigma`` (residual standard deviation) and ``tran``
-        (transformation name).
+        data used in the fit), ``df`` (degrees of freedom), ``sigma`` (residual standard deviation), ``tran``
+        (transformation name), ``at`` (a dict that gives the levels or values of variables of the grid) and
+        ``cov_reduce`` (a function that reduces a covariate to the value or values of the grid; default mean).
 
     Returns
     -------
@@ -618,7 +1771,16 @@ def emmprep(x, verbose=False, file=None, **ddd):
         out.write("Transformation:     %s \n" % tran)
     if verbose:
         out.write(sp)
-    return EmmGrid(bhat, V, df, sigma, tran, formula, dat, names)
+    at = ddd.pop("at", None)
+    cov_reduce = ddd.pop("cov_reduce", ddd.pop("cov.reduce", None))
+    grid = EmmGrid(bhat, V, df, sigma, tran, formula, dat, names, at=at, cov_reduce=cov_reduce)
+    try:
+        grid._refgrid()                      # R's qdrg() builds the grid at once: new levels in at= stop here
+    except _NewLevels:
+        raise
+    except Exception:
+        grid._rg = None
+    return grid
 
 
 # ----------------------------------------------------------------------------------------------------------------
