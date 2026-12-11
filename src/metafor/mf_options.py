@@ -446,6 +446,29 @@ class EmmTable(dict):
 
     __repr__ = __str__
 
+    def joint_tests(self, by=None):
+        """Joint tests of the model terms for the means in this table (R: ``emmeans::joint_tests(emmeans(grid, spec), by = )``)."""
+        src = getattr(self, "_jt_src", None)
+        if src is None:
+            raise AttributeError("joint_tests is only available for a table made by an emmeans() call")
+        parent, vars_, L = src
+        import copy
+        prg = parent._refgrid()
+        n = len(L)
+        idx, stride = {}, 1
+        for v in vars_:
+            sz = len(prg["levels"][v])
+            idx[v] = (np.arange(n) // stride) % sz
+            stride *= sz
+        px = copy.copy(parent)
+        px._rg = {"levels": {v: list(prg["levels"][v]) for v in vars_} if vars_ else {"1": [1]}, "idx": idx,
+                  "linfct": np.asarray(L), "n": n, "vars": list(vars_),
+                  "kind": {v: prg["kind"].get(v, "factor") for v in vars_}}
+        try:
+            return EmmGrid.joint_tests(px, by)
+        except _SingularJoint:
+            raise ValueError("numbers of columns of arguments do not match") from None
+
 
 def _emm_print(t):
     cols = list(t)
@@ -931,7 +954,9 @@ class EmmGrid:
         mesg.append("Confidence level used: %s" % ("%.15g" % level))
         if inv:
             mesg.append("Intervals are back-transformed from the %s scale" % self._link_name())
-        return EmmTable(out, label, mesg, self._fcols(vars_), by_)
+        tab = EmmTable(out, label, mesg, self._fcols(vars_), by_)
+        tab._jt_src = (self, list(vars_), L)
+        return tab
 
     def _pvalue(self, stat):
         from scipy import stats
@@ -1262,8 +1287,10 @@ class EmmGrid:
         return self._contrast(vars_, keys, L, by_, make, adjust, type, level, infer)
 
     # ---- joint tests ---------------------------------------------------------------------------------------------
-    def _joint_core(self, LL):
-        """-> (df1, df2, F, p, note, basis) of the joint test that all rows of ``LL`` are 0 (emmeans:::test.emmGrid)."""
+    def _joint_core(self, LL, soft=False):
+        """-> (df1, df2, F, p, note, basis) of the joint test that all rows of ``LL`` are 0 (emmeans:::test.emmGrid).
+
+        ``soft``: with a finite df a singular covariance gives NA for df2, F and p (R's confounded row) instead of an error."""
         from scipy import stats
         LL = np.asarray(LL, dtype=float)
         LL = LL[~np.all(LL == 0, axis=1)]
@@ -1277,6 +1304,11 @@ class EmmGrid:
         Q = Vt[:r]
         z = Q @ self._bvec()
         zcov = Q @ self.V @ Q.T
+        ev = np.linalg.eigvalsh((zcov + zcov.T) / 2)
+        if ev[0] <= 1e-12 * abs(ev[-1]):       # R: solve.default(zcov, z): "system is exactly singular"
+            if soft and np.isfinite(self.df):
+                return r, np.nan, np.nan, np.nan, ("" if r == LL.shape[0] else " d"), Q
+            raise _SingularJoint("Lapack routine dgesv: system is exactly singular")
         F = float(z @ np.linalg.solve(zcov, z) / r)
         df2 = self.df
         p = float(stats.chi2.sf(F * r, r)) if not np.isfinite(df2) else float(stats.f.sf(F, r, df2))
@@ -1307,7 +1339,7 @@ class EmmGrid:
         if not facs:
             raise ValueError("There are no factors to test")
         from .formula_utils import _expand_terms
-        _, terms = _expand_terms(self.formula)
+        _, terms = _expand_terms(getattr(self, "_jt_formula", self.formula))
         tsets = [set(v for a in t for v in re.findall(r"[A-Za-z_.][A-Za-z0-9_.]*", a) if v in rg["levels"]) - set(by_)
                  for t in terms]
         if by_:
@@ -1363,10 +1395,13 @@ class EmmGrid:
             return rows, bases
         # the confounded part: R compares the consecutive contrasts of the whole grid with the terms tested
         Lg = rg["linfct"][sel]
-        ref = self._joint_core(np.diff(Lg, axis=0)) if Lg.shape[0] > 1 else (0,)
-        tst = self._joint_core(np.vstack(bases))
+        ref = self._joint_core(np.diff(Lg, axis=0), soft=True) if Lg.shape[0] > 1 else (0,)
+        tst = self._joint_core(np.vstack(bases), soft=True)
         if ref[0] - tst[0] > 0:
             d1 = ref[0] - tst[0]
+            if np.isnan(ref[2]) or np.isnan(tst[2]):     # R: the failed solve gives NA (finite df only)
+                rows.append(("(confounded)", d1, np.nan, np.nan, np.nan, ""))
+                return rows, bases
             Fc = (ref[0] * round(ref[2], 3) - tst[0] * round(tst[2], 3)) / d1
             from scipy import stats
             pc = float(stats.chi2.sf(Fc * d1, d1)) if not np.isfinite(self.df) else float(stats.f.sf(Fc, d1, self.df))
@@ -1382,20 +1417,25 @@ class EmmGrid:
                 rows.append(r)
                 for v, j in zip(by_, combo):
                     byv[v].append(rg["levels"][v][j])
-        out = {"model term": [r[0] for r in rows], "df1": [float(r[1]) for r in rows], "df2": [r[2] for r in rows],
-               "F.ratio": [round(r[3], 3) for r in rows]}
+        out = {"model term": [r[0] for r in rows]}
+        out.update(byv)                                  # R: the by columns come right after "model term"
+        out.update({"df1": [float(r[1]) for r in rows], "df2": [r[2] for r in rows],
+                    "F.ratio": [round(r[3], 3) for r in rows]})
         if all(not np.isfinite(r[2]) for r in rows):
             out["Chisq"] = [round(r[3], 3) * r[1] for r in rows]
         out["p.value"] = [r[4] for r in rows]
         if any(r[5] != "" for r in rows):
             out["note"] = [r[5] for r in rows]
-        out.update(byv)
         return EmmTable(out, "F.ratio", _joint_mesg(out.get("note", [])), self._fcols(by_), by_)
 
     def emtrends(self, spec="1", var=None):
         """Not available for reference grids (R: emtrends() stops for an emmGrid object)."""
         raise TypeError("Can't handle an object of class “emmGrid” \n Use help(\"models\", package = "
                         "\"emmeans\") for information on supported models.")
+
+
+class _SingularJoint(ValueError):
+    pass
 
 
 class _RegridGrid(EmmGrid, EmmTable):
@@ -1421,6 +1461,7 @@ class _RegridGrid(EmmGrid, EmmTable):
             stride *= sz
         EmmGrid.__init__(self, dict(zip(names, est)), V, parent.df, parent.sigma, None, "~ 1", {}, names)
         self._prior_avgd = list(dict.fromkeys(parent._avgd(vars_)))
+        self._jt_formula = getattr(parent, "_jt_formula", parent.formula)   # the model terms joint_tests() works through
         self._rg = {"levels": {v: list(prg["levels"][v]) for v in vars_} if vars_ else {"1": [1]}, "idx": idx,
                     "linfct": np.eye(n), "n": n, "vars": list(vars_),
                     "kind": {v: prg["kind"].get(v, "factor") for v in vars_}}
@@ -1456,7 +1497,10 @@ class _RegridGrid(EmmGrid, EmmTable):
         return _RegridGrid(self, self._s(spec), by)
 
     def joint_tests(self, by=None):
-        raise NotImplementedError("joint_tests() of a regrid()ed grid is not implemented.")
+        try:
+            return EmmGrid.joint_tests(self, by)
+        except _SingularJoint:      # R: the failed solve leaves nothing to rbind
+            raise ValueError("numbers of columns of arguments do not match") from None
 
     def __str__(self):
         return EmmTable.__str__(self)
