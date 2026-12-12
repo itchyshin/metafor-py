@@ -7,7 +7,8 @@
 vectors (funnel.default)."""
 
 import warnings
-from ._print import r_formals as _r_formals, warn_graphics_args as _warn_graphics_args
+from ._print import r_formals as _r_formals
+from .addpoly_plot import _R_GRAPHICAL_PARS
 from ._warn import MetaforWarning
 
 import numpy as np
@@ -19,7 +20,7 @@ from .plot_common import (NotImplementedInPort, cls, digits_as_r, finish, na_act
                           rstandard_uni, slab_of)
 from .qqnorm_plot import _rstandard_mhpeto
 from .r_graphics_funs import color_ramp_palette
-from .plot_trace import NA, Trace, ax_ticks, coladj, fmtx, rseq, setlab
+from .plot_trace import NA, Trace, _norm_key, ax_ticks, coladj, fmtx, rseq, setlab
 
 _YLAB = {"sei": "Standard Error", "vi": "Variance", "seinv": "Inverse Standard Error",
          "vinv": "Inverse Variance", "ni": "Sample Size", "ninv": "Inverse Sample Size",
@@ -482,8 +483,12 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     # R passes 'cex' on through '...'; of the calls that receive it only points() and text() use it (size of the
     # points and of the study labels)
     cexkw = {"cex": ddd.pop("cex")} if "cex" in ddd else {}
-    if ddd:
-        _warn_graphics_args(ddd)
+    # R: every other argument in '...' goes on to plot(), rect(), axis(), abline(), lines(), segments(), points(),
+    # polygon() and text() (not box()); each warns when it is not a graphical parameter
+    gp = {_norm_key(nm): v for nm, v in ddd.items()}
+    for nm in ddd:
+        if _norm_key(nm) not in _R_GRAPHICAL_PARS:
+            warnings.warn('"%s" is not a graphical parameter' % nm, MetaforWarning, stacklevel=3)
     if digits is None:
         digits = _DIGITS.get(yaxis, (2, 3))
     else:
@@ -553,6 +558,7 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
         xlim = [min(xlim[0], np.nanmin(at)), max(xlim[1], np.nanmax(at))]
 
     tr = Trace() if trace is None else trace
+    tr.dots = gp
     tr.plot(np.nan, np.nan, xlim=list(xlim), ylim=list(ylim), xlab=xlab, ylab=ylab, xaxt="n", yaxt="n", bty="n")
     usr = tr.usr
     tr.rect(usr[0], usr[2], usr[1], usr[3], col=back, border=NA)
@@ -650,4 +656,5 @@ def _funnel_core(yaxis, yi, vi, sei, ni, weights, slab_, pch_, col_, bg_, reflin
     ret = dict(x=xvals, y=yvals, slab=slab_)
     if fill is not None:
         ret["fill"] = fill
+    tr.dots = None
     return finish(tr, ret, draw, ax)

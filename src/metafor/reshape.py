@@ -272,6 +272,12 @@ class RArray(np.ndarray):
     def format(self):
         """What R's print() of this matrix / array writes (one ', , k' block per trailing slice)."""
         from ._rformat import array_lines
+        if self.ndim == 2 and self.shape[0] == 0:
+            if self.shape[1] == 0:
+                return "<0 x 0 matrix>"
+            # R pads the header of a zero-row matrix to the width of "[0,]" (4), then one space per column
+            cn = self.colnames or ["[,%d]" % (j + 1) for j in range(self.shape[1])]
+            return " " * 4 + "".join(" " + str(c) for c in cn)
         return "\n".join(array_lines(np.asarray(self), self.dimnames))
 
 

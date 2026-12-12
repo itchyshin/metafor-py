@@ -22,6 +22,7 @@ Conventions of this version:
 
 import inspect
 import re
+import sys
 
 import numpy as np
 from scipy.special import ndtri
@@ -423,8 +424,9 @@ def _is_formula(v):
 class RmaCall:
     """An unevaluated call (R: the value of update(..., evaluate = FALSE)): ``fn`` with named ``args``."""
 
-    def __init__(self, fn, args):
+    def __init__(self, fn, args, symbols=None):
         self.fn, self.args = fn, dict(args)
+        self.symbols = dict(symbols or {})            # argument name -> symbol the caller used (R: data = dat)
 
     @property
     def name(self):
@@ -437,7 +439,10 @@ class RmaCall:
         return self.args[key]
 
     def __repr__(self):
-        return "%s(%s)" % (self.name, ", ".join("%s = %r" % kv for kv in self.args.items()))
+        def show(k, v):
+            sym = self.symbols.get(k)
+            return "%s = %s" % (k, sym if sym is not None and self.args.get(k) is v else repr(v))
+        return "%s(%s)" % (self.name, ", ".join(show(k, v) for k, v in self.args.items()))
 
 
 # Formal arguments of the R model-fitting functions, in R's order (without '...').  The order decides which
@@ -504,6 +509,25 @@ def _call_order(fn, named):
     return out
 
 
+def _data_symbol(obj):
+    """The name the caller gave to the data object (R keeps ``data = dat`` in the stored call, not the data itself);
+    the first variable of the calling frames outside the package that holds this very object, else ``data``."""
+    f = sys._getframe(1)
+    while f is not None:
+        if not f.f_globals.get("__name__", "").startswith("metafor"):
+            for scope in (f.f_locals, f.f_globals):
+                for k, v in scope.items():
+                    if v is obj and not k.startswith("_"):
+                        return k
+        f = f.f_back
+    return "data"
+
+
+def _symbols_for(args):
+    d = args.get("data")
+    return {} if d is None or isinstance(d, str) else {"data": _data_symbol(d)}
+
+
 def fit_call(fn, *args, **kwargs):
     """Fit ``fn(*args, **kwargs)`` and record the matched call on the result (R keeps ``res$call``).  Argument names
     of the model-fitting functions may be abbreviated as in R (see :func:`_match_formals`)."""
@@ -522,7 +546,7 @@ def fit_call(fn, *args, **kwargs):
         named = dict(kwargs)
     res = fn(**named)
     try:
-        res._rcall = RmaCall(fn, _call_order(fn, named))
+        res._rcall = RmaCall(fn, _call_order(fn, named), _symbols_for(named))
     except AttributeError:
         pass
     return res
@@ -531,7 +555,7 @@ def fit_call(fn, *args, **kwargs):
 def _getcall(x):
     c = getattr(x, "_rcall", None)
     if c is not None:
-        return RmaCall(c.fn, c.args)
+        return RmaCall(c.fn, c.args, c.symbols)
     if isinstance(x, RmaGlmm) and getattr(x, "_call", None) is not None:
         from .rma_glmm import rma_glmm
         args = dict(x._call)
@@ -573,13 +597,16 @@ def update_rma(x, formula_=None, evaluate=True, **extras):
             call.args["mods"] = update_formula(mods, formula_)
     for k, v in extras.items():                                   # existing arguments replaced, new ones appended
         call.args[k] = v
+        call.symbols.pop(k, None)
+    if "data" in extras:
+        call.symbols.update(_symbols_for({"data": extras["data"]}))
     if evaluate:
         # R evaluates the new call, so its names are matched like those of any call: update(res, lev=90) sets
         # 'level' unless the stored call has 'level' already (then 'lev' is an extra argument)
         matched = _call_order(call.fn, _match_formals(call.fn, (), call.args))
         res = call.fn(**matched)
         try:
-            res._rcall = RmaCall(call.fn, matched)
+            res._rcall = RmaCall(call.fn, matched, call.symbols)
         except AttributeError:
             pass
         return res

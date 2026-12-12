@@ -187,6 +187,19 @@ def _var_levels(token, data):
     return lv
 
 
+def _all_vars(formula):
+    """R: all.vars() of a 'random' formula with '|' read as '+': the variable names in order of appearance
+    (function names and numbers dropped)."""
+    out = []
+    for m in re.finditer(r"[A-Za-z_.][A-Za-z0-9_.]*(\s*\()?", formula):
+        if m.group(1):
+            continue
+        nm = m.group(0).strip()
+        if nm not in out and nm not in ("TRUE", "FALSE", "NA", "NULL"):
+            out.append(nm)
+    return out
+
+
 def _parse_random(random, data, k, structs):
     """Return (s_terms, g_terms, formulas): s_terms = list of (names, codes, na) for '~ 1 | ...'
     terms (one entry per level of a slash); g_terms = list of dicts for '~ inner | outer' terms
@@ -1606,6 +1619,22 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.formulas = [g["formula"] for g in g_terms] + [None] * (2 - len(g_terms))
     res.random = random
     res.mf_s, res.mf_g, res.mf_h = mf_s, mf_g, mf_h
+    # R: mf.r = lapply(random.plus, get_all_vars, data = data), then subset and NA removal
+    mf_r = None
+    if random is not None and method not in ("FE", "EE", "CE"):
+        mf_r = []
+        for f_ in ([random] if isinstance(random, str) else list(random)):
+            cols_ = {}
+            for nm_ in _all_vars(str(f_).replace("|", "+")):
+                try:
+                    v_ = np.asarray(_getdata(nm_, data))
+                except Exception:
+                    continue
+                if subset_idx is not None and len(v_) == k_all:
+                    v_ = v_[subset_idx]
+                cols_[nm_] = v_[not_na] if len(v_) == len(not_na) else v_
+            mf_r.append(cols_)
+    res.mf_r = mf_r
     res.mf_g_f = None if not withG else dict(inner=G_info["inner_codes"], outer=G_info["outer_codes"])
     res.mf_h_f = None if not withH else dict(inner=H_info["inner_codes"], outer=H_info["outer_codes"])
     res.Z_S = Z_S if withS else None
@@ -1615,7 +1644,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.xnames = xnames
     res.beta_names = xnames   # alias, the name rma uses
     res.data = data
-    res.dist = ddd.get("dist")
+    res.dist = distspec
     res.sparse = bool(sparse)
     res.optimizer = opt_info.get("engine", "none")
     return res

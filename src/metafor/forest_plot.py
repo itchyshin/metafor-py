@@ -117,6 +117,12 @@ def _nz(a):
     return None if len(a) == 0 else a
 
 
+def rpad(col, w):
+    """R: formatC(<character vector>, width = w) pads every string to max(w, longest string of the vector)."""
+    w = max(int(w), max((len(t) for t in col), default=0))
+    return [t.rjust(w) for t in col]
+
+
 def _isna(c):
     return c is NA or c is None or (isinstance(c, float) and np.isnan(c))
 
@@ -834,7 +840,7 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
             if len(wd) != len(txt):
                 raise ValueError("Length of the 'width' argument (%d) does not match the number of annotation "
                                  "columns (%d)." % (len(wd), len(txt)))
-        txt = [[s.rjust(int(w)) for s in c] for c, w in zip(txt, wd)]
+        txt = [rpad(c, w) for c, w in zip(txt, wd)]
         if showweights:
             wd = wd[1:]
         nrow = len(txt[0])
@@ -1365,7 +1371,7 @@ def forest_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, annotate=True, 
             if len(wd) != len(txt):
                 raise ValueError("Length of the 'width' argument (%d) does not match the number of annotation "
                                  "columns (%d)." % (len(wd), len(txt)))
-        txt = [[s.rjust(int(w)) for s in c] for c, w in zip(txt, wd)]
+        txt = [rpad(c, w) for c, w in zip(txt, wd)]
         lines = []
         for r in range(len(txt[0])):
             if showweights:
@@ -1753,7 +1759,7 @@ def forest_cumul(x, annotate=True, header=True, xlim=None, alim=None, olim=None,
             if len(wd) != 3:
                 raise ValueError("Length of the 'width' argument (%d) does not the match number of annotation "
                                  "columns (3)." % len(wd))
-        txt = [[s.rjust(int(w)) for s in c] for c, w in zip(txt, wd)]
+        txt = [rpad(c, w) for c, w in zip(txt, wd)]
         lines = [txt[0][r] + annosym[0] + txt[1][r] + annosym[1] + txt[2][r] + annosym[2] for r in range(len(txt[0]))]
         lines = ["" if "NA" in s else s for s in lines]
         lines = [s.replace("-", annosym[3]).replace(" ", annosym[4]) for s in lines]

@@ -200,7 +200,11 @@ class ListRma:
 
 
 class PredictRma(ListRma):
-    """The result of predict() (R: class "predict.rma")."""
+    """The result of predict() (R: class "predict.rma").
+
+    ``attr_level`` plays R's ``attr(pi.lb, "level")``: the level predict() was called with.  It is a slot, not an
+    element, so the names of the result stay those of R; addpoly() reads it for the label of the prediction interval."""
+    __slots__ = ("attr_level",)
 
 
 class CumulRma:
@@ -1115,6 +1119,7 @@ def predict(x, newmods=None, intercept=None, tau2_levels=None, gamma2_levels=Non
     out.method = x.method
     out.transf = do_transf
     out.pred_type = "location"
+    out.attr_level = lvl
     if x.test != "z":
         out.ddf = ddf
     out.pi_dist = pi_dist
@@ -1212,6 +1217,7 @@ def _predict_mv(x, newmods, intercept, tau2_levels, gamma2_levels, hetvar, prob,
     out.method = x.method
     out.transf = do_transf
     out.pred_type = "location"
+    out.attr_level = _level(x.level if level is None else level)
     if x.test != "z":
         out.ddf = r["ddf"]
     out.pi_dist = r["pi_dist"]
@@ -1473,6 +1479,7 @@ def _predict_ls(x, newmods, intercept, addx, newscale, addz, prob, level, adjust
     out.method = x.method
     out.transf = do_transf
     out.pred_type = "location" if pred_mui else "scale"
+    out.attr_level = lvl
     if x.test != "z":
         out.ddf = ddf
     if pred_mui:

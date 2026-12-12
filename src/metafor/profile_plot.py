@@ -66,12 +66,14 @@ def _plot_one(tr, x, xlim, ylim, pch, xlab, ylab, main, refline, cline, auto_lim
         ylim = list(np.asarray(x["ylim"], float))
     is_exp = _g(x, "exp") is True
     if xlab is None:
-        xlab = _g(x, "xlab", "expression(paste(tau^2, \" Value\"))")
+        xlab = _g(x, "xlab", "expression(paste(tau, \" Value\"))" if _g(x, "sqrt") is True
+                  else "expression(paste(tau^2, \" Value\"))")
     if ylab is None:
         pre = "Restricted " if x["method"] == "REML" else ""
         ylab = pre + ("Likelihood" if is_exp else "Log-Likelihood")
     if main is None:
-        main = _g(x, "title", "expression(paste(\"Profile Plot for \", tau^2))")
+        main = _g(x, "title", "expression(paste(\"Profile Plot for \", tau))" if _g(x, "sqrt") is True
+                  else "expression(paste(\"Profile Plot for \", tau^2))")
     if xv.min() <= vc and xv.max() >= vc:
         pos = int(np.argmax(xv >= vc))
         xv = np.r_[xv[:pos], vc, xv[pos:]]
