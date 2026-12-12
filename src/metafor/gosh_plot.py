@@ -401,6 +401,8 @@ def plot_gosh(x, het="I2", pch=16, cex=None, out=None, col=None, alpha=None, bor
         R's order.  For the scatterplot matrix the trace holds the primitives of the diagonal panels followed
         by one ``pairs`` record (the plotted matrix, symbols, colors and labels).
     """
+    if not isinstance(x, Gosh):       # R: .chkclass(class(x), must = "gosh.rma") comes before match.arg(het)
+        raise ValueError("Argument 'x' must be an object of class \"gosh.rma\".")
     if het not in ("QE", "I2", "I^2", "H2", "H^2", "tau2", "tau^2", "tau"):
         raise ValueError("'arg' should be one of “QE”, “I2”, “I^2”, “H2”, “H^2”, “tau2”, “tau^2”, “tau”")
     het = het.replace("^", "")

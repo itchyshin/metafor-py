@@ -15,8 +15,8 @@ from scipy import stats
 from ._forest import (_applyolim, _psort, draw_pred_distribution, parse_predtail, preddist_cdf_bounds,
                       process_fonts, process_preddist)
 from .rma_uni import _level
-from .plot_common import finish, predict_any
-from .forest_plot import (_MLAB, POLYLEN, apply_f, arrow_poly, current_plot, diamond, expand1, getfromenv,
+from .plot_common import finish, na_action_in_force, predict_any
+from .forest_plot import (_MLAB, POLYLEN, apply_f, arrow_poly, current_plot, diamond, expand1, getfromenv, rpad,
                         pct_label)
 from .plot_trace import NA, Trace, _norm_key, coladj, fmtx, rseq
 
@@ -284,6 +284,8 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
 
     na = np.isnan(yi) | np.isnan(vi_)
     if na.any():
+        if na_action_in_force() == "na.fail":     # R: stop(mstyle$stop("Missing values in results."))
+            raise ValueError("Missing values in results.")
         not_na = ~na
         yi, vi_, ci_lb, ci_ub, pi_lb, pi_ub = (a[not_na] for a in (yi, vi_, ci_lb, ci_ub, pi_lb, pi_ub))
         if predstyle == "line":
@@ -336,7 +338,7 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
             wd = [max(len(s) for s in c) for c in txt]
         else:
             wd = list(expand1(width, 3))
-        txt = [[s.rjust(int(w)) for s in c] for c, w in zip(txt, wd)]
+        txt = [rpad(c, w) for c, w in zip(txt, wd)]
         lines = [txt[0][r] + annosym[0] + txt[1][r] + annosym[1] + txt[2][r] + annosym[2] for r in range(len(txt[0]))]
         if two_rows:
             lines[1] = lines[1].replace("NA", "")
@@ -481,8 +483,11 @@ def addpoly_predict_rma(x, rows=-2, annotate=None, addpred=False, predstyle=None
     elif addpred:
         pi_lb, pi_ub = np.ravel(x["pi_lb"]), np.ravel(x["pi_ub"])
         extra = dict(pi_se=_g(x, "pi_se"), pi_dist=_g(x, "pi_dist", "norm"), pi_ddf=_g(x, "pi_ddf", np.inf))
-        if _g(x, "level") is not None:
-            extra["pi_level"] = _level(_g(x, "level"))
+        lvl = getattr(x, "attr_level", None)   # R: attr(pi.lb, "level"), set by predict()
+        if lvl is None:
+            lvl = _g(x, "level")
+        if lvl is not None:
+            extra["pi_level"] = lvl if getattr(x, "attr_level", None) is not None else _level(lvl)
     else:
         pi_lb = pi_ub = np.full(len(np.ravel(x["pred"])), np.nan)
     return addpoly_default(np.ravel(x["pred"]), ci_lb=np.ravel(x["ci_lb"]), ci_ub=np.ravel(x["ci_ub"]), pi_lb=pi_lb,

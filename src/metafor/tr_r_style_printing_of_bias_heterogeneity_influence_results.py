@@ -10,8 +10,6 @@ Every ``render_*`` function returns what R's ``print()`` writes to the console (
 including the blank lines that R's ``.space()`` adds.  ``render_bias_result()`` dispatches on the
 result class.  Only differences from R:
 
-* ``render_regtest(ret_fit=True)`` for ``model="lm"`` needs R's ``print(summary(lm))``, which is not
-  translated, and raises ``NotImplementedError``.
 * ``render_vif()`` with a coefficient table needs the full table (estimate, se, zval/tval, df, pval,
   ci.lb, ci.ub and row names).  ``vif(table=True)`` currently stores only estimate and se; pass a
   completed table, or the function raises ``NotImplementedError``.
@@ -231,6 +229,142 @@ _LIMIT_TEXT = {"sei": "Limit Estimate (as sei -> 0):   ", "vi": "Limit Estimate 
                "ninv": "Limit Estimate (as ni -> inf):  ", "sqrtninv": "Limit Estimate (as ni -> inf):  "}
 
 
+def _fmt_pval_r(pv, digits):
+    """R: format.pval(pv, digits = digits) for finite p-values (eps = .Machine$double.eps)."""
+    from .tr_print_permutest_gosh_profile_selmodel import format_real
+    eps = 2.220446049250313e-16
+    pv = [float(v) for v in pv]
+    r = [""] * len(pv)
+    is0 = [v < eps for v in pv]
+    rr = []
+    if not all(is0):
+        idx = [i for i, z in enumerate(is0) if not z]
+        sub = [pv[i] for i in idx]
+        expo = [math.floor(math.log10(v if v > 0 else 1e-50)) for v in sub]
+        fixp = [e >= -3 or v == 0 for e, v in zip(expo, sub)]
+        rr = [""] * len(sub)
+        for sel in (True, False):
+            ii = [i for i, f in enumerate(fixp) if f == sel]
+            if ii:
+                for i, s in zip(ii, format_real([sub[i] for i in ii], digits)):
+                    rr[i] = s
+        for i, s in zip(idx, rr):
+            r[i] = s
+    if any(is0):
+        dg = max(1, digits - 2)
+        if rr:
+            nc = max(len(s) for s in rr)
+            if dg > 1 and dg + 6 > nc:
+                dg = max(1, nc - 7)
+            sep = "" if (dg == 1 and nc <= 6) else " "
+        else:
+            sep = "" if dg == 1 else " "
+        s0 = format_real([eps], dg)[0]
+        for i, z in enumerate(is0):
+            if z:
+                r[i] = "<" + sep + s0
+    return r
+
+
+def _named_vector_text(names, vals):
+    """R: print(<named numeric vector>) with the cells already formatted: common width, one space after each cell,
+    wrapped at width 80."""
+    w = max(len(s) for s in list(names) + list(vals))
+    per = max(1, 80 // (w + 1))
+    out = []
+    for a in range(0, len(names), per):
+        out.append("".join(n.rjust(w) + " " for n in names[a:a + per]) + "\n")
+        out.append("".join(v.rjust(w) + " " for v in vals[a:a + per]) + "\n")
+    return "".join(out)
+
+
+def _print_summary_lm(fit, digits=4):
+    """R: print(summary(lm(yi ~ 0 + X, weights = 1/vi))) as regtest(model = "lm", ret.fit = TRUE) prints it (full-rank
+    model matrix, no intercept term in the formula, so the uncentred R-squared)."""
+    from scipy import stats as _st
+    from .tr_print_permutest_gosh_profile_selmodel import format_real
+    w = np.asarray(fit["weights"], dtype=float)
+    res = np.asarray(fit["residuals"], dtype=float)
+    f = np.asarray(fit["fitted_values"], dtype=float)
+    cn = list(fit["coef_names"])
+    est, se, tv, pv = (np.asarray(fit[k], dtype=float) for k in ("coef", "se", "t", "p"))
+    n, p, rdf = len(res), len(cn), int(fit["df_residual"])
+    mss = float(np.sum(w * f ** 2))
+    rss = float(np.sum(w * res ** 2))
+    wr = np.sqrt(w) * res
+    resvar = rss / rdf if rdf > 0 else float("nan")
+    sigma = math.sqrt(resvar) if rdf > 0 else float("nan")
+    o = ["\nCall:\nlm(formula = yi ~ 0 + X, weights = 1/vi)\n\n"]
+    o.append(("Weighted " if float(np.ptp(w)) != 0 else "") + "Residuals:\n")
+    if rdf > 5:
+        rq = np.asarray(_q7(wr, [0, 0.25, 0.5, 0.75, 1]), dtype=float)
+        mx = float(np.max(np.abs(rq)))
+        rq = r_round(rq, math.floor(max(0.0, 5 - math.log10(mx)) + 0.5) if mx > 0 else 5)   # R >= 4.4 zapsmall(): no ceiling; round() takes floor(digits + 0.5)
+        o.append(_named_vector_text(["Min", "1Q", "Median", "3Q", "Max"], format_real(list(rq), digits)))
+    elif rdf > 0:
+        o.append(_named_vector_text([str(i + 1) for i in range(n)], format_real(list(wr), digits)))
+    else:
+        o.append("ALL %d residuals are 0: no residual degrees of freedom!\n" % p)
+    o.append("\nCoefficients:\n")
+    # printCoefmat(): Estimate and Std. Error formatted jointly, t value to dig.tst digits, p-values by format.pval
+    dig_tst = max(1, min(5, digits - 1))
+    xm = {"e": est, "s": se, "t": tv, "p": pv}
+    cs = np.concatenate([est, se])
+    ina = {k: np.isnan(v) for k, v in xm.items()}
+    cf = {k: [""] * p for k in xm}
+    fin = np.isfinite(cs)
+    if fin.any():
+        acs = np.abs(cs[fin])
+        acs = acs[acs != 0]
+        digmin = 1 + (math.floor(math.log10(float(acs.min()))) if len(acs) else 0)
+        rnd = max(1, digits - digmin)
+        rcs = [float(v) for v in r_round(cs, rnd)]
+        fm = format_real(rcs, digits)
+        cf["e"], cf["s"] = [s.strip() for s in fm[:p]], [s.strip() for s in fm[p:]]
+    cf["t"] = [s.strip() for s in format_real([float(v) for v in r_round(tv, dig_tst)], digits)]
+    # elements that are 0 in one form but not the other are reformatted at digits - 1
+    for k in ("e", "s"):
+        bad = [i for i in range(p) if not ina[k][i] and cf[k][i] not in ("", "NaN", "NA")
+               and ((xm[k][i] == 0) != (float(cf[k][i]) == 0))]
+        if bad:
+            for i, s in zip(bad, format_real([float(xm[k][i]) for i in bad], max(1, digits - 1))):
+                cf[k][i] = s.strip()
+    for k in xm:
+        for i in range(p):
+            if ina[k][i]:
+                cf[k][i] = "NaN"
+    okp = [i for i in range(p) if not np.isnan(pv[i])]
+    stars = False
+    if okp:
+        for i, s in zip(okp, _fmt_pval_r([pv[i] for i in okp], dig_tst)):
+            cf["p"][i] = s
+        stars = any(pv[i] < 0.1 for i in okp)
+    cols = [cf["e"], cf["s"], cf["t"], cf["p"]]
+    names = ["Estimate", "Std. Error", "t value", "Pr(>|t|)"]
+    if stars:
+        sy = [("***" if v < 0.001 else "**" if v < 0.01 else "*" if v < 0.05 else "." if v < 0.1 else " ")
+              if not np.isnan(v) else "" for v in pv]
+        wsy = max(len(s) for s in sy)
+        cols.append([s.ljust(wsy) for s in sy])
+        names.append("")
+    o.append("\n".join(df_lines(cn, names, cols)) + "\n")
+    if stars:
+        o.append("---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n")
+    sg = float("%.*g" % (digits, sigma)) if math.isfinite(sigma) else sigma
+    o.append("\nResidual standard error: %s on %d degrees of freedom\n" % (format_real([sg])[0].strip(), rdf))
+    r2 = mss / (mss + rss) if (mss + rss) != 0 else float("nan")
+    adj = 1 - (1 - r2) * (n / rdf) if rdf > 0 else float("nan")
+    fst = (mss / p) / resvar if rdf > 0 else float("nan")
+    pf = float(_st.f.sf(fst, p, rdf)) if rdf > 0 and math.isfinite(fst) else float("nan")
+
+    def fc(v):
+        return "NaN" if math.isnan(v) else "%*.*g" % (digits + 1, digits, v)      # R: formatC(v, digits = digits)
+    o.append("Multiple R-squared:  %s,\tAdjusted R-squared:  %s \nF-statistic: %s on %d and %d DF,  p-value: %s\n"
+             % (fc(r2), fc(adj), fc(fst), p, rdf, _fmt_pval_r([pf], digits)[0] if not math.isnan(pf) else "NA"))
+    o.append("\n")
+    return "".join(o)
+
+
 @spaced
 def render_regtest(x, digits=None, ret_fit=None):
     """R: print.regtest()."""
@@ -251,10 +385,11 @@ def render_regtest(x, digits=None, ret_fit=None):
     o.append("\n")
     if ret_fit:
         if model == "lm":
-            raise NotImplementedError("print(summary(<lm>)) is not implemented; use ret_fit=False for model='lm'.")
-        from . import print_rma
-        gap = "" if space_on() else "\n"          # R: .space(FALSE) around print(x$fit)
-        o += [gap, print_rma.render_rma(_g(x, "fit"), digits=digits), gap]
+            o.append(_print_summary_lm(_g(x, "fit")))
+        else:
+            from . import print_rma
+            gap = "" if space_on() else "\n"          # R: .space(FALSE) around print(x$fit)
+            o += [gap, print_rma.render_rma(_g(x, "fit"), digits=digits), gap]
     else:
         o.append("\n")
     o.append("Test for Funnel Plot Asymmetry: ")
