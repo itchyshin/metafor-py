@@ -62,6 +62,27 @@ _F = {
 # `--sync` does not refresh these copies (their file names differ from the lane files); copy them again by hand if a lane re-runs.
 _F.update({'escalc': 'record-r12-escalc.json', 'helpers': 'record-r12-helpers.json', 'mh': 'record-r12-mh.json', 'infl': 'record-r12-infl.json', 'rp': 'record-r12-rp.json', 'plots': 'record-r12-plots.json', 'fits': 'record-r12-fits.json', 'wp5': 'record-r12-wp5.json', 'dm': 'record-r12-dm.json', 'ps': 'record-r12-ps.json', 'pd': 'record-r12-pd.json', 'ri': 'record-r12-ri.json', 'pc': 'record-r12-pc.json', 'us': 'record-r12-us.json', 'rt': 'record-r12-rt.json', 'as': 'record-r12-as.json', 'pf': 'record-r12-pf.json', 'pl': 'record-r12-pl.json', 'bt': 'record-r12-bt.json', 'oe': 'record-r12-oe.json', 'rc': 'record-r12-rc.json', 'ma': 'record-r12-ma.json', 'pb': 'record-r12-pb.json', 'gl': 'record-r12-gl.json', 'aw': 'record-r12-aw.json'})
 _R12_LANE = {'escalc': 'py-escalc-r12', 'helpers': 'py-helpers-reshape-r12', 'mh': 'py-mh-methods-r12', 'infl': 'py-influence-bias-r12', 'rp': 'py-robust-profile-r12', 'plots': 'py-plots-r12', 'fits': 'py-fits-r12', 'wp5': 'py-wp5-r12', 'dm': 'py-deltamethod-r12', 'ps': 'py-printers-selperm-r12', 'pd': 'py-plot-returns-dispatch-r12', 'ri': 'py-resid-influence-allclasses-r12', 'pc': 'py-predict-confint-allclasses-r12', 'us': 'py-update-simulate-allclasses-r12', 'rt': 'py-w2-result-types-r12', 'as': 'py-w2-asdf-se-listrma-r12', 'pf': 'py-w2-profile-matreg-fivenum-r12', 'pl': 'py-w2-plot-data-legacy-r12', 'bt': 'py-w2-bias-tests-allclasses-r12', 'oe': 'py-w2-options-emm-reporter-r12', 'rc': 'py-w2-r-containers-r12', 'ma': 'py-measure-attr-r12', 'pb': 'py-progbar-r12', 'gl': 'py-glmm-links-r12', 'aw': 'py-argsweep-r12'}
+# 10 December 2026 (round 14): post-fix reruns, Python side only, of every comparison above that has a "-r14" lane folder (planning/w5/py-*-r14), and for the 16 names with no R function ("ln") the repaired and re-recorded
+# lastnames lane.  Not rerun: rp (robust-profile; planning/w5/py-robust-profile-r13 holds a note only, so the 9 December record stays) and the two optimum notes.  The record of each is a copy of the record in the lane's "-r14" folder
+# (the file named in the lane's RERUN-r14.md / REPAIRS.md), with the keys it does not carry (older rerun blocks) filled from the record it supersedes (record-r12-*.json; for "ln" the 6 December record, without its "rerun" block).
+# Same rule as round 12: `--sync` does not refresh these copies; copy them again by hand if a lane re-runs.
+_F.update({'escalc': 'record-r14-escalc.json', 'helpers': 'record-r14-helpers.json', 'mh': 'record-r14-mh.json', 'infl': 'record-r14-infl.json', 'plots': 'record-r14-plots.json', 'fits': 'record-r14-fits.json', 'wp5': 'record-r14-wp5.json', 'dm': 'record-r14-dm.json', 'ps': 'record-r14-ps.json', 'pd': 'record-r14-pd.json', 'ri': 'record-r14-ri.json', 'pc': 'record-r14-pc.json', 'us': 'record-r14-us.json', 'rt': 'record-r14-rt.json', 'as': 'record-r14-as.json', 'pf': 'record-r14-pf.json', 'pl': 'record-r14-pl.json', 'bt': 'record-r14-bt.json', 'oe': 'record-r14-oe.json', 'rc': 'record-r14-rc.json', 'ma': 'record-r14-ma.json', 'pb': 'record-r14-pb.json', 'gl': 'record-r14-gl.json', 'aw': 'record-r14-aw.json', 'ln': 'record-r14-ln.json'})
+_R14_LANE = {'escalc': 'py-escalc-r14', 'helpers': 'py-helpers-reshape-r14', 'mh': 'py-mh-methods-r14', 'infl': 'py-influence-bias-r14', 'plots': 'py-plots-r14', 'fits': 'py-fits-r14', 'wp5': 'py-wp5-r14', 'dm': 'py-deltamethod-r14', 'ps': 'py-printers-selperm-r14', 'pd': 'py-plot-returns-dispatch-r14', 'ri': 'py-resid-influence-allclasses-r14', 'pc': 'py-predict-confint-allclasses-r14', 'us': 'py-update-simulate-allclasses-r14', 'rt': 'py-w2-result-types-r14', 'as': 'py-w2-asdf-se-listrma-r14', 'pf': 'py-w2-profile-matreg-fivenum-r14', 'pl': 'py-w2-plot-data-legacy-r14', 'bt': 'py-w2-bias-tests-allclasses-r14', 'oe': 'py-w2-options-emm-reporter-r14', 'rc': 'py-w2-r-containers-r14', 'ma': 'py-measure-attr-r14', 'pb': 'py-progbar-r14', 'gl': 'py-glmm-links-r14', 'aw': 'py-argsweep-r14', 'ln': 'py-lastnames-r14'}
+# 11 December 2026: two new lanes, run on the current source against fresh (or frozen, for regrid) R 5.3-4.  Copied by hand into records/fresh like the r12 and r14 records.
+#   qr = py-qqnorm-radial-r15 (qqnorm 116 of 116; radial 89 of 99, the 10 unmatched are rma.glmm UM.FS fits).  It supersedes the two stale second-comparison sentences of the plots groups
+#        "qqnorm" and "radial" (see _PLOT_SECOND) and repeats, on the current source, the counts of the "pl" groups of the same four names (_QR_NAMES).
+#   rj = py-regrid-joint-r16 (joint_tests of regrid()ed grids, of the reference grid and of emmeans() results: 156 of 156).  It supersedes py-regrid-joint-r15 (4 + 4 failures), which is not wired.
+_F.update({'qr': 'record-qqnorm-radial-r15.json', 'rj': 'record-regrid-joint-r16.json'})
+# 12 December 2026 (round 2 after the 11-12 December fixes): post-fix reruns, Python side only, of seven comparisons, wired by hand like r12 and r14.  Records are copies of the records in
+# planning/w5/py-regtest-gosh-addpoly-r2-12dec (pl, bt), py-funnel-profile-r2-12dec (aw, pf) and py-rarray-mv-update-r2-12dec (rc, rt, us), with the keys they lack filled from the r14 record they supersede.
+# Copy them again by hand if a lane re-runs (planning/w5/python-docs-wire-12dec/make_r2_records.py).
+_F.update({k: f'record-r2-{k}.json' for k in ('pl', 'bt', 'aw', 'pf', 'rt', 'us')})
+_R2_LANE = {'pl': 'py-regtest-gosh-addpoly-r2-12dec/plotdata', 'bt': 'py-regtest-gosh-addpoly-r2-12dec/bias', 'aw': 'py-funnel-profile-r2-12dec/argsweep', 'pf': 'py-funnel-profile-r2-12dec/profile',
+            'rt': 'py-rarray-mv-update-r2-12dec/py-w2-result-types', 'us': 'py-rarray-mv-update-r2-12dec/py-update-simulate-allclasses'}
+# 12 December 2026 (later run): rc (R-style containers) rerun on the COMMITTED source of commit 721de9e7 (git archive export; planning/w5/py-rcontainers-r4-13dec/py-w2-r-containers).  The record is a copy of that lane's record
+# (record-w2-r-containers-r4-py-fresh.json); it carries every key of the 12 December record it supersedes (record-r2-rc.json, now a prior).  Copy it again by hand if the lane re-runs.
+_F['rc'] = 'record-r4-rc.json'
+_R4_LANE = {'rc': 'py-rcontainers-r4-13dec/py-w2-r-containers'}
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -71,7 +92,7 @@ LANE_DIR = {"escalc": "py-escalc", "helpers": "py-helpers-reshape", "mh": "py-mh
             "ri": "py-resid-influence-allclasses-r2", "pc": "py-predict-confint-allclasses-r2", "us": "py-update-simulate-allclasses-r3-fix1", "ln": "py-lastnames-r2-r3",
             "rt": "py-w2-result-types-r5", "as": "py-w2-asdf-se-listrma-r4", "pf": "py-w2-profile-matreg-fivenum-r3", "pl": "py-w2-plot-data-legacy-r5",
             "bt": "py-w2-bias-tests-allclasses-r2", "oe": "py-w2-options-emm-reporter-r7-fix1", "rc": "py-w2-r-containers-r7",
-            "ma": "py-measure-attr-r3", "pb": "py-progbar", "gl": "py-glmm-links-r2", "aw": "py-argsweep-r5-fix1", "go": "glmm-optimum", "lo": "ls-optimum"}
+            "ma": "py-measure-attr-r3", "pb": "py-progbar", "gl": "py-glmm-links-r2", "aw": "py-argsweep-r5-fix1", "go": "glmm-optimum", "lo": "ls-optimum", "qr": "py-qqnorm-radial-r15", "rj": "py-regrid-joint-r16"}
 # Earlier records of the comparisons that were rerun after fixes on 6 December 2026 (round 12): fid -> [(what it was, record file, comparison folder)], oldest first.  They give the
 # "first comparison" and "previous rerun" counts of each group; the counts of the label come from the post-fix record in _F, as for every group.
 _PRIOR = {
@@ -84,10 +105,13 @@ _PRIOR = {
     "oe": [("first comparison", "record-w2-options-emm-reporter-py-fresh.json", "py-w2-options-emm-reporter"), ("first rerun", "record-w2-options-emm-reporter-r2-py-fresh.json", "py-w2-options-emm-reporter-r2"),
            ("second rerun", "record-w2-options-emm-reporter-r3-py-fresh.json", "py-w2-options-emm-reporter-r3"),
            ("previous rerun", "record-w2-options-emm-reporter-r5-py-fresh.json", "py-w2-options-emm-reporter-r5"),
-           ("rerun of 7 December", "record-w2-options-emm-reporter-r6-py-fresh.json", "py-w2-options-emm-reporter-r6")],
+           ("rerun of 7 December", "record-w2-options-emm-reporter-r6-py-fresh.json", "py-w2-options-emm-reporter-r6"),
+           ("rerun of 8 December", "record-w2-options-emm-reporter-r7-fix1-py-fresh.json", "py-w2-options-emm-reporter-r7-fix1")],
     "rc": [("first comparison", "record-w2-r-containers-py-fresh.json", "py-w2-r-containers"), ("previous rerun", "record-w2-r-containers-r2-py-fresh.json", "py-w2-r-containers-r2"),
            ("rerun of 7 December", "record-w2-r-containers-r3-py-fresh.json", "py-w2-r-containers-r3"),
-           ("rerun of 8 December", "record-w2-r-containers-r5-py-fresh.json", "py-w2-r-containers-r5")],
+           ("rerun of 8 December", "record-w2-r-containers-r5-py-fresh.json", "py-w2-r-containers-r5"),
+           ("second rerun of 8 December", "record-w2-r-containers-r7-py-fresh.json", "py-w2-r-containers-r7"), ("rerun of 9 December", "record-r12-rc.json", "py-w2-r-containers-r12"),
+           ("rerun of 10 December", "record-r14-rc.json", "py-w2-r-containers-r14"), ("rerun of 12 December", "record-r2-rc.json", "py-rarray-mv-update-r2-12dec/py-w2-r-containers")],
     "pl": [("first comparison", "record-w2-plot-data-legacy-py-fresh.json", "py-w2-plot-data-legacy"), ("previous rerun", "record-w2-plot-data-legacy-r2-py-fresh.json", "py-w2-plot-data-legacy-r2"),
            ("rerun of 7 December", "record-w2-plot-data-legacy-r3-py-fresh.json", "py-w2-plot-data-legacy-r3")],
     "us": [("previous rerun", "record-usa-py-fresh-r2.json", "py-update-simulate-allclasses-r2"), ("rerun of 7 December", "record-usa-py-fresh-r3.json", "py-update-simulate-allclasses-r3")],
@@ -436,8 +460,7 @@ def _base_issues(cases, passes, r_err, r_same) -> list:
 
 
 _R12_WHO = "; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder {lane})"
-_R12_LN = ("; a rerun of 9 December 2026 exists but is not used here, because the stored R output of this comparison names an old working folder that no longer exists, "
-           "so the post-fix rerun of 6 December 2026 stays the basis")
+_R14_WHO = ("; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder {lane})")
 _R12_REPAIR = {
     "infl": "Script repairs of 8 December 2026, made after the results were seen (not blind) and carried in this rerun: the R wrapper had changed the text of an R error, and a named result vector was read as a single value; cases and tolerances unchanged.",
     "rp": "Script repair of 8 December 2026, made after the results were seen (not blind): two value cases of rma.mv with one variance fixed had been written as error cases and so carried the closed-form tolerance; no tolerance value was changed.",
@@ -451,22 +474,51 @@ _R12_REPAIR = {
     "wp5": "Script repair of 8 December 2026, made after the results were seen (not blind): the adapter no longer stops on a result vector that gained a to_dict method; the package did not stop.",
     "aw": "Port fix of 9 December 2026: forest and radial record the graphics arguments they do not name; the sweep itself was not changed.",
 }
+_R14_REPAIR = {
+    "fits": "Script repair carried from the 9 December rerun, made after the results were seen (not blind): the encoder writes R's one-column string data frame (the hyp of anova with X =) in the same shape as the package's dict, so an equivalent representation is no longer counted as different; cases and tolerances unchanged. The record published on 9 December predates that repair; this one is regenerated.",
+    "ps": "Script repair carried from the 9 December rerun, made after the results were seen (not blind): the format_real cases hand the package the doubles R used, because R's parser reads four typed constants a few ulps off, so the two sides had different inputs; cases and tolerances unchanged. The record published on 9 December predates that repair; this one is regenerated.",
+    "pl": "The record published on 9 December predates a later rerun of the same comparison; this one is regenerated from it (no script fault was found in this lane).",
+    "bt": "Script repair of 10 December 2026, made after the results were seen (not blind): the rule that sorts printed-text failures into classes put three collapse = TRUE cases under a wrong row-label cause; they fail only on the last printed digit, at a rounding tie of tau2, and are now classed with the other last-digit cases. No case, R value or tolerance changed. The record published on 9 December predates a later rerun of the same comparison; this one is regenerated from it.",
+    "ln": "Script repair of 9 December 2026, made after the results were seen (not blind): the comparison script now maps the working-folder name that appears in the text of reporter() back to R's, and reads R's stop in its render step as an error case instead of an empty file; no tolerance or R result changed. Reporter 39 of 39 after the repair (37 of 39 on 6 December), and 664 of 664 for the 16 names.",
+}
 
 
-def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_same, max_gap, count_issues, tol_issue, gaps, set_aside=()):
+_R2_WHO = ("; post-fix rerun of 12 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder {lane})")
+_R4_WHO = ("; second post-fix rerun of 12 December 2026 on the committed source of the package (git commit 721de9e7, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances "
+           "(post-fix rerun, not blind; comparison folder {lane})")
+_R4_REPAIR = {
+    "rc": ("Fix to the package of 12 December 2026 (commit 721de9e7: the R container classes follow R): comparisons of NA give NA, NamedVec and RArray keep their names and dimension names through slicing, comparison and arithmetic, NaN prints as NaN, "
+           "and len() of a data frame container is its number of columns. The comparison (cases, R results, tolerances, script) was not changed; no script fault was found."),
+}
+_R2_REPAIR = {
+    "rt": "Script repair of 12 December 2026, made after the results were seen (not blind): a stale assert on the outcomes of the first comparison in the record script, which stopped the run once outcomes had changed, was replaced by a print. No case, R value or tolerance changed.",
+}
+
+
+def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_same, max_gap, count_issues, tol_issue, gaps, set_aside=(), failed_ids=None):
     """set_aside: ids of the unmatched cases that the record classes as R numerical noise, given ONLY when every unmatched case of the group is one of them
     (then gaps is False unless something else is listed); status_policy.policy() reads Measured for such a group and the name-level label is 'Measured, K cases set aside'."""
     set_aside = list(set_aside)
     if set_aside:
         gap = (gap + ". " if gap and gap != "none among the cases run" else "") + f"Set aside as R numerical noise ({len(set_aside)}): " + ", ".join(set_aside)
-    if fid in _R12_LANE:
-        who = (who or "") + _R12_WHO.format(lane=_R12_LANE[fid])
+    if fid in _R4_LANE:
+        who = (who or "") + _R4_WHO.format(lane=_R4_LANE[fid])
+        if fid in _R4_REPAIR:
+            note = (note + " " if note else "") + _R4_REPAIR[fid]
+    elif fid in _R2_LANE:
+        who = (who or "") + _R2_WHO.format(lane=_R2_LANE[fid])
+        if fid in _R2_REPAIR:
+            note = (note + " " if note else "") + _R2_REPAIR[fid]
+    elif fid in _R12_LANE:
+        who = (who or "") + (_R14_WHO.format(lane=_R14_LANE[fid]) if fid in _R14_LANE else _R12_WHO.format(lane=_R12_LANE[fid]))
         if fid in _R12_REPAIR:
             note = (note + " " if note else "") + _R12_REPAIR[fid]
     elif fid == "ln":
-        who = (who or "") + _R12_LN
+        who = (who or "") + _R14_WHO.format(lane=_R14_LANE[fid])
+    if fid in _R14_REPAIR:
+        note = (note + " " if note else "") + _R14_REPAIR[fid]
     e = dict(file_id=fid, cases=cases, passes=passes, tol=tol, gaps=gaps, label=label, rc=f"{cases}", py=py, gap=gap, note=note, who=who,
-             r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside)
+             r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside, failed_ids=None if failed_ids is None else list(failed_ids))
     e["line"] = quote_row(key, e)
     return e
 
@@ -480,11 +532,13 @@ _PLOT_SECOND = {
     # no failure left but the four KNOWN_BUG cases of test_cov_plots2.py).  What is listed here is what the KNOWN_BUG lists of the coverage tests still hold.
     "plots_forest": ("forest_default(zzz=1) and forest_default(na_action='na.fail'): Python plots do not forward graphics arguments; the argument is accepted with a warning and has no effect, "
                      "where R hands zzz to its drawing calls and takes na.action"),
-    "plots_radial": "radial(level=99, digits=2, arc_res=50): the arc has 12 points in Python, 13 in R; radial(lcol=...): Python plots do not forward graphics arguments, so lcol is accepted with a warning and has no effect",
+    # 10 December 2026: the radial(lcol=...) clause is gone (named/radial/lcol on three fits, all matched, in py-w2-plot-data-legacy-r14).  The arc clause stays: no case of the lane records holds that combination of arguments.
+    # 11 December 2026: the arc clause (12 points in Python, 13 in R) is gone: py-qqnorm-radial-r15 runs radial(level = 99, digits = 2, arc_res = 50) and every non-glmm fit matches (the unmatched ones are the rma.glmm fit).
     "plots_labbe": ("labbe(pi=True, ci=True, legend=True): R's legend has 5 entries, Python's 4; the fifth entry in R is NA and comes from a fault in R's own selection of the legend entries, "
                     "which the port does not copy"),
-    "plots_qqnorm": "qqnorm(fit with moderators, label='out', pos=2): the plotted residuals differ from R's by up to 0.04 (cause not found)",
-    "plots_cumul": "forest_cumul(zzz=1): Python plots do not forward graphics arguments; the argument is accepted with a warning and has no effect, where R hands it to its drawing calls",
+    # 11 December 2026: the label = "out", pos = 2 clause (residuals differ by up to 0.04) is gone: py-qqnorm-radial-r15 matches all named moderator-label cases (qqnorm 116 of 116).
+    # 10 December 2026: the forest_cumul(zzz=1) line is gone.  The comparison of returned plot data (planning/w5/py-w2-plot-data-legacy-r14) runs an unknown argument (zzz=1 on forest.cumul and on plot.cumul, 4 fits each; foo="bar", 4 cases in all) and
+    # na.action = "fail" through forest.cumul (4 cases), all matched; the r14 record of that lane holds these cases, so the second comparison's line is replaced by fresh evidence.
 }
 
 
@@ -520,6 +574,8 @@ def _build_plots(d: dict) -> dict:
         note = _PLOT_NOTE
         if key in ("plots_qqnorm", "plots_plotrma") and envelope_note(d):
             note += " " + envelope_note(d)
+        if key in ("plots_qqnorm", "plots_radial"):
+            note += " " + _qr_plots_note(key)
         second = _PLOT_SECOND.get(key)
         if second:
             gap += ". A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: " + second
@@ -791,6 +847,7 @@ def _build_itemised() -> dict:
     for fid in ("ma", "pb", "gl"):
         out.update(_build_r11(fid))
     out.update(_build_argsweep())
+    out.update(_build_rj())
     _fill_name_notes()
     return out
 
@@ -831,7 +888,16 @@ def _postfix_note(fid: str, d: dict) -> str:
     what, fixes = _POSTFIX[fid]
     t = d["total"]
     rr = d.get("rerun")
-    if rr:        # a second rerun (printers, permutest and selmodel text): the first comparison and the first rerun come from the record's rerun block
+    now_ids = {f["id"] for f in d.get("failures", [])}
+    if rr and fid == "ps" and rr["post_fix"]["passed"] != t["passed"]:   # a third rerun (10 December 2026) after a repair of the comparison script: the earlier counts come from the record's rerun block
+        c1, p1, pm = rr["lane_first_compare"]["cases"], rr["lane_first_compare"]["passed"], rr["lane_final_compare"]["passed"]
+        gained = sorted(set(rr["still_failing"]) - now_ids)
+        assert now_ids <= set(rr["still_failing"]) and pm == rr["post_fix"]["passed"] and t["passed"] == rr["post_fix"]["passed"] + len(gained) and len(gained) == 4, (gained, now_ids)
+        first = (f"Post-fix rerun, third: the first comparison gave {p1} of {c1} ({what}); the package was then fixed ({fixes}) and only the Python side was rerun, which gave {pm} of {c1}, and again on 6 December 2026 and on 9 December 2026 with the same {pm}. "
+                 f"On 9 December 2026 the comparison script was repaired after the results were seen (not blind): in the four format_real cases {', '.join(gained)} the two sides had been given different input numbers, because R reads four typed constants a few ulps off, "
+                 f"and the package is now given the numbers R used. Run again on 10 December 2026 on the package after further fixes, it gave {t['passed']} of {c1}: those {len(gained)} cases changed to matched and none changed from matched to not matched. "
+                 f"Each rerun used the same stored R results and the same tolerances.")
+    elif rr:        # a second rerun (printers, permutest and selmodel text): the first comparison and the first rerun come from the record's rerun block
         c1, p1, pm = rr["lane_first_compare"]["cases"], rr["lane_first_compare"]["passed"], rr["lane_final_compare"]["passed"]
         assert not rr["flipped_pass_to_fail"] and rr["post_fix"]["passed"] == t["passed"] and not rr["flipped_fail_to_pass"] and pm == t["passed"], rr
         first = (f"Post-fix rerun, second: the first comparison gave {p1} of {c1} ({what}); the port was then fixed ({fixes}) and only the Python side was rerun, which gave {pm} of {c1}; "
@@ -920,7 +986,7 @@ def _build_wp5(fid: str = "wp5") -> dict:
             post = _wp5_rerun_note(fid, d)
             note = " ".join(x for x in (note, post) if x)
         sa = _set_aside(fid, d, ids)
-        out[key] = _entry(key, fid, cases, passes, tol, b["label"], py, _wp5_gap(ids), note, WHO_WP5 + ("; post-fix rerun of the Python side only on 7 December 2026, not blind" if fid == "pd" else "; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind" if fid == "wp5" else ""), r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa)
+        out[key] = _entry(key, fid, cases, passes, tol, b["label"], py, _wp5_gap(ids), note, WHO_WP5 + ("; post-fix rerun of the Python side only on 7 December 2026, not blind" if fid == "pd" else "; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind" if fid == "wp5" else ""), r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
         out[key]["postfix"] = post       # shown again in this group's row on the Verification page
         ITEM_NAMES[key] = list(b["export"])
     return out
@@ -1136,7 +1202,10 @@ _US_CAUSE: list = [
     (r"^sim/err/notrma$", "an argument that is not an rma fit: both sides stop with the same message except for one word (integer in R, double in Python), because the comparison script gives R the vector 1:3 and Python a decimal vector; "
                           "read as a fault of the comparison script, not repaired, and still counted as not matched"),
     (r"^glmm/", "rma_glmm refitted by update: values or printed text differ beyond the kind B tolerance (relative gaps from 1.2e-6 to 4.7e-3 in the estimates, 7.7% in the CM.EL standard error)"),
-    (r"^uni/evalfalse/", "update(evaluate = FALSE) returns a call that prints differently: R prints rma(yi = yi, vi = vi, mods = ~x1, data = dat), Python prints the call with the whole data set written out"),
+    (r"^uni/evalfalse/", "update(evaluate = FALSE) returns a call that prints differently: R prints rma(yi = yi, vi = vi, mods = ~x1, data = dat), Python prints rma_uni(yi = 'yi', vi = 'vi', mods = '~ x1', data = dat) "
+                         "(the data set is now written as its name, but the function name and the quoting of the arguments still differ)"),
+    (r"^uni/args/uniX1/data_datC/print$", "the printed estimate of x1 is -0.0000 in R and 0.0000 in Python (a small negative value that prints as zero), which changes the column widths of the printed table (3 of 23 lines differ); "
+                                         "this case matched on 10 December 2026 and does not now; the change could not be tied to any one fix, and no cause is claimed"),
 ]
 _US_NOTE = ("All six model classes and edge inputs (missing values, k = 1 and 2, zero variance, constant yi, ties); each case is counted for the R function its call exercises. "
             "Simulation is compared only with seeded draws (set.seed streams); unseeded draws are not compared. "
@@ -1183,16 +1252,15 @@ def _lane_causes(fid: str, ids: list, fails: dict) -> list:
 
 
 def _ln_rerun_note(fn: str) -> str:
-    """Disclosure for the 16 names: the label rests on the 6 December post-fix rerun (662 of 664), which the record itself carries; the 5 December first run (660 of 664) is stated."""
-    r = _J["ln"]["rerun"]
-    assert (r["lane_first_compare"]["passed"], r["post_fix"]["passed"], r["post_fix"]["cases"], r["blind"]) == (660, 662, 664, False), r
-    assert not r["flipped_pass_to_fail"] and sorted(r["flipped_fail_to_pass"]) == ["gosh/robj/FE7m/d2", "reporter/err/dir-missing"], r
-    pf = r["per_function"].get(fn)
-    flipped = (pf or {}).get("flipped_to_pass", [])
-    own = (f"In this group, {len(flipped)} case(s) changed to matched in the rerun ({', '.join(flipped)})." if flipped else "No case of this group changed in the rerun.")
-    return ("Post-fix rerun, 6 December 2026, not blind: the first run on 5 December matched 660 of the 664 cases; after the port was fixed, the Python side was run again against the same stored R results and the same tolerances "
-            "and matched 662 of the 664. No case changed from matched to unmatched. The two unmatched cases are read as a fault of the comparison script, not of the port: R's reporter() stops with the same message as Python, "
-            f"but the script took an empty file left on disk as written output. This page's label rests on the rerun (662 of 664). {own}")
+    """Disclosure for the 16 names: the label rests on the 10 December post-fix rerun after a script repair (664 of 664), the record of lane py-lastnames-r14; the earlier runs (5 December 660, 6 December 662 of 664) are stated."""
+    t, pf = _J["ln"]["total"], _J["ln"]["by_function"]
+    assert (t["cases"], t["passed"], t["failed"]) == (664, 664, 0) and (pf["reporter"]["cases"], pf["reporter"]["passed"]) == (39, 39), t
+    own = f"In this group: {pf[fn]['passed']} of {pf[fn]['cases']} cases matched." if fn in pf else ""
+    return ("Reruns, not blind: the first run on 5 December matched 660 of the 664 cases; after the package was fixed, the Python side was run again on 6 December against the same stored R results and the same tolerances "
+            "and matched 662 of the 664. The two cases left (reporter, D3REML and D3FE) were then traced to the comparison script, not to the package: R's reporter() stops with the same message as Python, "
+            "but the script took an empty file that R leaves behind as written output. On 9 December the script was repaired after the results were seen (it also now maps the working-folder name in the report text back to R's), "
+            "with no change to a tolerance or an R result, and the Python side was run again on the package of 10 December 2026: 664 of 664 matched, reporter 39 of 39. "
+            f"This page's label rests on that last run. {own}").strip()
 
 
 def _build_lane(fid: str) -> dict:
@@ -1270,7 +1338,7 @@ def _oe_who() -> str:
     n = _oe_n()
     return (f"first comparison on 6 December 2026 ({n['p'][0]} of {n['cases']}); post-fix reruns of the Python side only on 6 December ({n['p'][1]}, then {n['p'][2]}) and on 7 December 2026 "
             f"({n['p'][3]}, then {n['p'][4]} of {n['cases']}) against the same stored R results, tolerances and comparison script; run again on 8 December 2026 ({_J['oe']['unrepaired_run']['passed']} with the script unchanged, "
-            f"{n['p'][5]} after the script was repaired with the results already seen); post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
+            f"{n['p'][5]} after the script was repaired with the results already seen), and on 10 December 2026 ({n['p'][6]} of {n['cases']}, with the repaired script and nothing else changed); post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
 
 
 # round 12: the post-fix reruns of the same day (Python side only, against the stored R results; not blind to the fixes or to the cases that failed before)
@@ -1298,9 +1366,8 @@ _W2_WHO_RERUN["rt"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); r
 (_p0, _nc), (_p1, _x), (_p2, _y) = _runs("as")
 _W2_WHO_RERUN["as"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); reruns of the Python side only on 6 December ({_p1}) and 7 December 2026 ({_p2} of {_nc}) against the same stored R results, "
                        "tolerances and comparison script; post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
-(_p0, _nc), (_p1, _x), (_p2, _y), (_p3, _z), (_p4, _w) = _runs("rc")
-_W2_WHO_RERUN["rc"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); reruns of the Python side only on 6 December ({_p1}), 7 December ({_p2}) and twice on 8 December 2026 ({_p3}, then {_p4} of {_nc}) against the same stored R results and "
-                       "tolerances (one line of the comparison script repaired before the last run); post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
+(_p0, _nc), (_p1, _x), (_p2, _y), (_p3, _z), (_p4, _w), (_p5, _v), (_p6, _u), (_p7, _t), (_p8, _s) = _runs("rc")
+_W2_WHO_RERUN["rc"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); reruns of the Python side only on 6 December ({_p1}), 7 December ({_p2}), twice on 8 December ({_p3}, {_p4}), 9 December ({_p5}), 10 December ({_p6}), twice on 12 December 2026 ({_p7}, then {_p8} of {_nc}) against the same stored R results and tolerances (one line of the comparison script repaired before the 8 December rerun); post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
 (_p0, _nc), (_p1, _x), (_p2, _y), (_p3, _z) = _runs("pl")
 _W2_WHO_RERUN["pl"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); rerun the same day after the repair of three faults of the comparison script ({_p1}); reruns of the Python side only on 7 December ({_p2}) "
                        f"and 8 December 2026 ({_p3} of {_nc}) against the same stored R results, tolerances and comparison script; post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
@@ -1474,7 +1541,7 @@ def _w2_rows(fid: str, d: dict) -> list:
         for n, b in d["by_name"].items():
             rows.append(dict(key="plotdat_" + n, names=[n], label=f"{n} (returned plot data on every model class, edge inputs and named arguments)", cases=b["cases"], passes=b["passed"], ids=b["failing_ids"],
                              r_err=b["r_errors"], r_same=b["r_errors_same_text"], kinds={k: b.get("kind" + k, 0) for k in "ABT"}, maxrel=(b.get("maxrel_A"), b.get("maxrel_B")), harness=0,
-                             extra=f"{b['values']:,} numbers were compared in these cases.", kk="cause_class", ck="cause"))
+                             extra=f"{b['values']:,} numbers were compared in these cases." + (_qr_pl_extra(n, b) if d is _J["pl"] else ""), kk="cause_class", ck="cause"))
     elif fid == "bt":
         for n, b in d["by_name"].items():
             if n == "fit (set-up)":
@@ -1584,11 +1651,12 @@ def _oe_note() -> str:
             f"Post-fix rerun, not blind: the first comparison matched {n['p'][0]} of {n['cases']} cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, "
             f"on 6 December ({n['p'][1]}, then {n['p'][2]}), on 7 December ({n['p'][3]}, then {n['p'][4]}) and on 8 December 2026, when it matched {u['passed']} with the comparison script unchanged. "
             "Comparison script repaired after the results were seen: where R received a list(), the script had passed a plain Python list or dictionary, which the package rightly reads as a vector; "
-            f"it now passes metafor.RList, and the repaired script matched {n['p'][5]} of {n['cases']} ({n['failed']} do not match). So {n['p'][5]} is a repaired, not a blind count. "
-            f"Since the rerun of 7 December, {n['fixed_prev']} cases changed from not matched to matched and none from matched to not matched. "
-            f"Of the {n['failed']} that still differ, {c['port bug']} are differences of the package, {c['port gap']} are features the package lacks "
-            "(the grid of emmprep cannot be inspected; pairs, contrast, joint_tests, test and regrid do not exist; at and cov.reduce are ignored) "
-            f"and {c['R fault']} are faults of R. "
+            f"it now passes metafor.RList, and the repaired script matched {n['p'][5]} of {n['cases']}. "
+            f"Run again on 10 December 2026, after further fixes to the package, with that repaired script and nothing else changed: {n['p'][6]} of {n['cases']} matched ({n['failed']} do not match). So {n['p'][6]} is a repaired, not a blind count. "
+            f"Since the repaired run of 8 December, {n['fixed_prev']} cases changed from not matched to matched and none from matched to not matched. "
+            f"Of the {n['failed']} that still differ, {c['port bug']} are differences of the package"
+            + (f", {c['port gap']} are features the package lacks (the grid of emmprep cannot be inspected; pairs, contrast, joint_tests, test and regrid do not exist; at and cov.reduce are ignored)" if c.get("port gap") else "")
+            + f" and {c['R fault']} are faults of R. "
             f"Printed output under the option settings: {n['eff']['passed']} of {n['eff']['cases']} cases match.")
 
 
@@ -1610,7 +1678,7 @@ def _rt_now() -> str:
             f"{len(clean)} of the {len(_J['rt']['by_name'])} names now match in every case ({', '.join(clean)}). "
             f"Of the {t['failed']} that still differ, {c['port deviation (design)']} are a design difference of the class chain (Escalc is not a data frame in Python), "
             f"{c.get('harness fault', 0) + c['harness fault (rule)']} are classed as faults of the comparison script (left unrepaired and counted as not matched), {c['port deviation']} are other differences of the package (internals of rma_mv), "
-            f"{c['port lacks element']} are an element the package does not carry (mf.r of rma_mv), {c['R numerical noise']} are R numerical noise by the rule fixed before the run, {c['boundary fit, R-sensitive']} are location-scale fits at a boundary where R's own result is sensitive, "
+            f"{c.get('port lacks element', 0)} are an element the package does not carry (mf.r of rma_mv), {c['R numerical noise']} are R numerical noise by the rule fixed before the run, {c['boundary fit, R-sensitive']} are location-scale fits at a boundary where R's own result is sensitive, "
             f"and {c['iterative gap above kind B']} are numeric gaps just above the tolerance that R's own movement does not explain. ")
 
 
@@ -1622,14 +1690,19 @@ def _as_now() -> str:
 
 
 def _rc_now() -> str:
-    t, c, (p0, n), (p1, _a), (p2, _b), (p3, _c), (p4, _d) = _J["rc"]["total"], _J["rc"]["failure_classes"], *_runs("rc")
+    t, c, (p0, n), (p1, _a), (p2, _b), (p3, _c), (p4, _d), (p5, _e), (p6, _f), (p7, _g), (p8, _h) = _J["rc"]["total"], _J["rc"]["failure_classes"], *_runs("rc")
     bc = _J["rc"]["failures_by_construction"]
     bc = bc if isinstance(bc, int) else len(bc)
     return (f" The rerun of 7 December 2026 (post-fix rerun, not blind; same stored R results, tolerances and script) matched {p2} of {n}: {p2 - p1} cases changed to matched (factor levels, names of vectors, a duplicated column name, and the row names and factor columns of escalc results). "
             f"After further fixes, the rerun of 8 December 2026 (same conditions) matched {p3} of {n}: {p3 - p2} more cases changed to matched (data frame columns with duplicated names or very small numbers, and the printing of an escalc object that is only a data frame). "
-            f"A second rerun on 8 December 2026 (post-fix, not blind) matched {p4} of {n} ({t['failed']} did not): {len(_fixed_since_previous('rc'))} more cases changed to matched (the attributes that escalc vectors keep or drop, and head() not being one of the registered methods). "
-            f"The {t['failed']} that still differ are {c['port bug']} differences of the package ({bc} of them by construction, because numpy or pandas behaviour shows through) and {c['R fault']} of one cause (blsplit stops on the ddiMatrix that vcalc(sparse = TRUE) returns for a diagonal V, "
-            f"which the record calls an R fault and the independent check reads as a deliberate argument check, not an R bug); all stay counted as unmatched.")
+            f"A second rerun on 8 December 2026 (post-fix, not blind) matched {p4} of {n}: {p4 - p3} more cases changed to matched (the attributes that escalc vectors keep or drop, and head() not being one of the registered methods). "
+            f"The rerun of 9 December 2026 matched {p5} of {n}: {p5 - p4} more cases changed to matched (a factor keeps a float NaN as a level, as R does). The rerun of 10 December 2026 matched {p6} of {n} (no outcome changed), and that of 12 December 2026 {p7} of {n} (one case, the printing of a matrix with zero rows). "
+            f"A second rerun on 12 December 2026 (post-fix, not blind; run on the committed source of commit 721de9e7, same stored R results, tolerances and script) matched {p8} of {n} ({t['failed']} did not): {len(_fixed_since_previous('rc'))} more cases changed to matched and none changed the other way "
+            "(comparisons of NA now give NA, as R does; NamedVec and RArray keep names and dimension names through slicing, comparison and arithmetic; NaN prints as NaN; len() of a data frame container is its number of columns). "
+            + (f"The {t['failed']} that still differ are {c['port bug']} differences of the package ({bc} of them by construction, because numpy or pandas behaviour shows through) and {c['R fault']} of one cause" if c.get("port bug") else
+               f"All {t['failed']} that still differ are of one cause, and none is classed in the record as a difference of the package")
+            + " (blsplit stops on the ddiMatrix that vcalc(sparse = TRUE) returns for a diagonal V, "
+            "which the record calls an R fault and the independent check reads as a deliberate argument check, not an R bug); all stay counted as unmatched.")
 
 
 def _pl_now() -> str:
@@ -1682,7 +1755,7 @@ _W2_VERIF = {
            "rma_glmm, selmodel and rma_mv are mostly refusal matches; 64 matches are cases where R stops with an internal error text that the package copies word for word (this is not claimed as intended behaviour); "
            "of the 66 cases classed as R noise only 19 were numeric, and 47 were printed text judged by a rule written after the run; 41 of the 126 differences of the package were both sides refusing with different wording; "
            "134 cumul matches depend on a slab type amendment made after a smoke run on 8 models."),
-    "oe": ("Independently verified for the runs of 6 December only (first comparison, first rerun and second rerun); the reruns of 7 and 8 December have not been independently verified. Caveats: the verifier's own recount agrees with every count (545, 592 and 600 of 730; 8 cases changed to matched since the first rerun and none the other way; 56 changed to matched and 1 to not matched since the first comparison) and found no loosening of a tolerance, no change of the stored R results and no change of the comparison script. "
+    "oe": ("Independently verified for the runs of 6 December only (first comparison, first rerun and second rerun); the reruns of 7, 8 and 10 December have not been independently verified. Caveats: the verifier's own recount agrees with every count (545, 592 and 600 of 730; 8 cases changed to matched since the first rerun and none the other way; 56 changed to matched and 1 to not matched since the first comparison) and found no loosening of a tolerance, no change of the stored R results and no change of the comparison script. "
            "Caveats: the state of the package during the second rerun is known only from the times its source files were last changed (six files were changed before the run began, one of them one second before), not from a saved copy, so it is inferred and not recorded; the package's own unit tests were not run; "
            "the one regression of that day (space = an empty list) came from the script passing an R list as a plain list; it was repaired on 8 December. "
            "From the first comparison: do not call setmfopt, emmprep or the option-aware printers verified; the clean counts of getmfopt, get_digits, space_on, default_digits and fmtx are for stored and returned values only; "
@@ -1690,7 +1763,7 @@ _W2_VERIF = {
            "emmprep matches only the slots, the verbose text, 4 error texts and 7 summaries with finite df; reporter and reporter_rmd cover the text of the .rmd only, and 52 of the 219 matches are both sides stopping; "
            "the option-effect grid is smaller than 20 objects by 14 settings (the settings for style, theme, check and silent have 1 case each, on one object, and show only 'text unchanged'); "
            "the 2 reporter 'package bugs' about the saved model file compare a stubbed R render with a non-rendering package call, which is more a design asymmetry than a defect."),
-    "rc": ("Independently verified, with caveats, for the runs of 6 December only (the reruns of 7 and 8 December have not been independently verified): the verifier's own comparator reproduces every outcome (982 before, 1006 after, 24 cases changed to matched, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). "
+    "rc": ("Independently verified, with caveats, for the runs of 6 December only (the reruns of 7 December and later, up to the second one of 12 December, have not been independently verified): the verifier's own comparator reproduces every outcome (982 before, 1006 after, 24 cases changed to matched, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). "
            "Caveats: the counts are of cases that match base R, Matrix or metafor behaviour on these inputs; not every name has an R counterpart "
            "(new_escalc, copy_escalc, escalc_info, register_escalc_methods and unregister_escalc_methods are Python-only helpers with an indirect counterpart, and the escalc-based groups and RSparse call metafor's own escalc, summary, aggregate, vcalc, rcalc and blsplit on the R side); "
            "RMatrix 28 of 28, unregister_escalc_methods 11 of 11 and NamedVector 20 of 21 in the first comparison were storage round trips or near-constant checks, not behavioural parity; the 37 failures 'by construction' are still failures and are counted as such; "
@@ -1776,7 +1849,7 @@ def _build_w2(fid: str) -> dict:
         note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO,
-                          r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa)
+                          r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
         ITEM_NAMES[key] = list(r["names"])
     return out
 
@@ -1942,6 +2015,75 @@ def _build_r11(fid: str) -> dict:
             ci.append("a failing id is missing from the record's failure list")
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, r["note"], who, r_err, None, None, ci, tol_issue, failed > 0 and not sa, sa)
         ITEM_NAMES[key] = list(r["names"])
+    return out
+
+
+
+# ---- 11 December 2026: py-qqnorm-radial-r15 (qr) and py-regrid-joint-r16 (rj)
+_LANE_QR = "py-qqnorm-radial-r15"
+_QR_FN = {"qqnorm": ["qqnorm.rma.uni", "qqnorm.rma.mh", "qqnorm.rma.peto"], "qqnorm_rma_glmm": ["qqnorm.rma.glmm"], "qqnorm_rma_mv": ["qqnorm.rma.mv"], "radial": ["radial.rma"]}
+
+
+def _qr_counts(name: str):
+    f = _J["qr"]["functions"]
+    return sum(f[x]["cases"] for x in _QR_FN[name]), sum(f[x]["passed"] for x in _QR_FN[name])
+
+
+def _qr_pl_extra(n: str, b: dict) -> str:
+    """The sentence a 'pl' group of qqnorm, qqnorm_rma_glmm, qqnorm_rma_mv or radial gets from the rerun record; the record must repeat that group's counts."""
+    if n not in _QR_FN:
+        return ""
+    cases, passes = _qr_counts(n)
+    assert (cases, passes) == (b["cases"], b["passed"]), (n, cases, passes, b["cases"], b["passed"])
+    if n == "radial":
+        assert _J["qr"]["functions"]["radial.rma"]["failing_ids"] == b["failing_ids"]
+    return (f" Run again on 11 December 2026 on the current source against fresh R 5.3-4 (comparison folder {_LANE_QR}, same cases and tolerances): {passes} of {cases} matched"
+            + (", the same unmatched cases." if n == "radial" else "."))
+
+
+def _qr_plots_note(key: str) -> str:
+    d = _J["qr"]
+    if key == "plots_qqnorm":
+        q = d["qqnorm_all"]
+        return (f"Rerun on 11 December 2026 on the current source against fresh R 5.3-4 (comparison folder {_LANE_QR}): qqnorm {q['passed']} of {q['cases']} cases matched on every model class, "
+                "including every named qqnorm(moderators, label = \"out\", pos = 2) case; the difference from R that the coverage tests of 4 December 2026 recorded for that call is not found in this rerun.")
+    r, n = d["functions"]["radial.rma"], d["radial_non_glmm"]
+    return (f"Rerun on 11 December 2026 on the current source against fresh R 5.3-4 (comparison folder {_LANE_QR}): radial {r['passed']} of {r['cases']} cases matched; all {n['passed']} of {n['cases']} cases without an rma_glmm fit matched, "
+            "including radial(level = 99, digits = 2, arc_res = 50), so the 12-against-13 arc points that the coverage tests of 4 December 2026 recorded are not found in this rerun. The unmatched cases are rma_glmm (UM.FS) fits, listed in the group 'radial (returned plot data ...)'.")
+
+
+_RJ_WHO = ("; run on 11 December 2026 on the current source (port commit 9ea74534) against the R 5.3.4 results of the py-regrid-joint-r15 run, kept unchanged; post-fix rerun, not blind: the author had seen the "
+           "r15 failures (comparison folder py-regrid-joint-r16)")
+_RJ_NOTE = ("Compares emmeans::joint_tests() with the Python joint_tests of regrid()ed grids (140 cases), of the reference grid of emmprep() (12) and of emmeans() results (4) on 26 fits (rma.uni, rma.mv, rma.ls). "
+            "The case list, R results and tolerances are those of py-regrid-joint-r15 (4 + 4 cases did not match there: the confounded row of joint_tests, and joint_tests of an emmeans() result); the port was fixed and the lane run again as py-regrid-joint-r16, "
+            "with column order now counted exactly also for cases with by. The methods belong to the class EmmGrid (joint_tests of an emmeans() result is a method of the table that emmeans() returns).")
+
+
+def _build_rj() -> dict:
+    out, d = {}, _J["rj"]
+    tb = d["tolerance"]["B"]
+    tol = f"relative {_tolfmt(tb['rtol'])}, absolute {_tolfmt(tb['atol'])} (numbers); exact for labels, df1, notes, by columns and column names; when R stops, Python must stop with the same text"
+    lab = {"regrid_joint_tests": "joint_tests of regrid()ed grids (regrid, then joint_tests, with and without by)",
+           "emmprep_joint_tests_direct": "joint_tests of the reference grid of emmprep()",
+           "emmtable_joint_tests": "joint_tests of an emmeans() result"}
+    assert set(lab) == set(d["groups"]), sorted(d["groups"])
+    for k, b in d["groups"].items():
+        key = k if k.startswith("regrid") else "regrid_" + k
+        cases, passes, r_err, r_same, ids = b["cases"], b["passed"], b["r_errors"], b["r_errors_same_text"], b["failing_ids"]
+        failed = cases - passes
+        ci = _base_issues(cases, passes, r_err, r_same)
+        if b["failed"] != failed or len(ids) != failed:
+            ci.append(f"{failed} failed cases but {len(ids)} failing ids listed")
+        mg = b.get("maxrel_B")
+        py = f"{passes} of the {cases} R cases matched, {failed} did not; {r_err} of the {cases} are R errors, which Python also raised with the same text in {r_same}"
+        if mg:
+            py += f"; largest relative gap among passing value cases {mg:.1e}"
+        gap = "none among the cases run" if not failed else f"{failed} case(s) did not match: " + ", ".join(ids)
+        assert key not in out and key not in KEYS and key not in ITEM_NAMES, key
+        out[key] = _entry(key, "rj", cases, passes, tol, lab[k], py, gap, _RJ_NOTE, _RJ_WHO, r_err, r_same, mg, ci, None, failed > 0)
+        ITEM_NAMES[key] = ["EmmGrid"]
+    t = d["total"]
+    assert (t["cases"], t["passed"]) == (sum(o["cases"] for o in out.values()), sum(o["passes"] for o in out.values())), t
     return out
 
 
