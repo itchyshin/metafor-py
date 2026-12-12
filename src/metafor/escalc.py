@@ -56,7 +56,48 @@ IMPLEMENTED = (_BIN | _INC2 | _CONT | _CLES | _CLESN | _COR | _PCOR | _R2 | _PRO
                | _ALPHA | {"REH", "GEN", "HR", "HD"})
 
 # R's NA_real_: a NaN whose low word is 1954 (R_IsNA)
-NA = np.array([0x7FF00000000007A2], dtype=np.uint64).view(np.float64)[0]
+_NA_BITS = np.array([0x7FF00000000007A2], dtype=np.uint64)
+
+
+class _NAType(np.float64):
+    """R's NA_real_ as a float64 (payload 1954).  As in R, a comparison with NA is NA (``NA == 1`` and ``NA == NA``
+    give NA), and NA has no truth value (R: ``if (NA)`` stops: "missing value where TRUE/FALSE needed").  Arithmetic
+    is float64 arithmetic and gives a plain ``numpy.float64`` NA; in arrays NA is an ordinary float64 element."""
+
+    def __new__(cls):
+        return np.float64.__new__(cls, _NA_BITS.view(np.float64)[0])
+
+    def __reduce__(self):
+        return (_NAType, ())
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+
+    def __bool__(self):
+        raise TypeError("missing value where TRUE/FALSE needed (R's NA has no truth value)")
+
+    def __hash__(self):
+        return np.float64.__hash__(self)
+
+
+def _na_cmp(name):
+    base = getattr(np.float64, name)
+
+    def f(self, other):
+        if isinstance(other, (int, float, np.number, np.bool_)):
+            return NA
+        return base(self, other)   # arrays and other objects: numpy's elementwise rules
+    f.__name__ = name
+    return f
+
+
+for _n in ("__eq__", "__ne__", "__lt__", "__le__", "__gt__", "__ge__"):
+    setattr(_NAType, _n, _na_cmp(_n))
+
+NA = _NAType()
 
 
 def _isna_payload(x):

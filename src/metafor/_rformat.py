@@ -17,6 +17,11 @@ def _is_na(v):
     return v is None or (isinstance(v, (float, np.floating)) and math.isnan(v))
 
 
+def _r_is_na(v):
+    """True for R's NA_real_ (a NaN whose low word is 1954), False for any other NaN."""
+    return (int(np.array([v], dtype=np.float64).view(np.uint64)[0]) & 0xFFFFFFFF) == 1954
+
+
 def _kind(vals):
     """R type of a sequence of Python / numpy scalars: logical, integer, numeric or character."""
     vals = [v for v in vals if not _is_na(v)]
@@ -38,7 +43,9 @@ def atomic_strings(vals, quote=True):
     if kind == "integer":
         return ["NA" if _is_na(v) else str(int(v)) for v in vals], True
     if kind == "numeric":
-        return rformat_num([np.nan if _is_na(v) else v for v in vals]), True
+        # R prints NA (NaN with payload 1954, or None here) as "NA" and any other NaN as "NaN"
+        cells = rformat_num([np.nan if _is_na(v) else v for v in vals])
+        return [("NA" if v is None or _r_is_na(v) else "NaN") if _is_na(v) else c for v, c in zip(vals, cells)], True
     na = "NA" if quote else "<NA>"
     return [na if _is_na(v) else ('"%s"' % v if quote else str(v)) for v in vals], False
 
@@ -92,13 +99,14 @@ def _levels_line(lev, width=_WIDTH):
 
 
 def matrix_lines(m, rownames=None, colnames=None):
-    """R printMatrix of a numeric 2-d matrix: each column formatted on its own, row names left-justified."""
+    """R printMatrix of a 2-d matrix: each column formatted on its own, row names left-justified; a character
+    (quoted) column and its header are left-justified, as R's print(quote = TRUE)."""
     m = np.asarray(m)
     nr, nc = m.shape
     rn = list(rownames) if rownames is not None else ["[%d,]" % (i + 1) for i in range(nr)]
     cn = list(colnames) if colnames is not None else ["[,%d]" % (j + 1) for j in range(nc)]
-    cols = [atomic_strings(list(m[:, j].tolist()))[0] for j in range(nc)]
-    return df_lines(rn, cn, cols, gap=1)
+    fmt = [atomic_strings(list(m[:, j].tolist())) for j in range(nc)]
+    return df_lines(rn, cn, [c for c, _ in fmt], gap=1, left_cols=[j for j, (_, right) in enumerate(fmt) if not right])
 
 
 def array_lines(a, dimnames=None):

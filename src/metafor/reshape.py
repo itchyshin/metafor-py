@@ -257,9 +257,52 @@ class Factor:
 
 
 class RArray(np.ndarray):
-    """numpy array carrying R's dimnames (list of lists/None, one per dimension) and class."""
+    """numpy array carrying R's dimnames (list of lists/None, one per dimension) and class.
+
+    As in R: an operation that keeps the shape (``x * 2``, ``np.exp(x)``, ``x > 0``, a copy) keeps the dimnames and
+    class; ``x.T`` / ``np.transpose`` / ``swapaxes`` permute the dimnames (R: ``t()``, ``aperm()``); indexing keeps
+    the names of the selected rows / columns per axis (an integer drops its axis, R's drop); a logical mask of the
+    array's shape gives a plain 1-d array of the selected values in column-major order (R: ``x[x > 2]``)."""
     dimnames = None
     cls = None
+
+    def __array_finalize__(self, obj):
+        # dimnames / cls only when the shape is unchanged (elementwise results, copies, views of the whole array);
+        # transpose / swapaxes reset them below; indexing sets them in __getitem__
+        if obj is not None and getattr(obj, "shape", None) == self.shape:
+            self.dimnames = getattr(obj, "dimnames", None)
+            self.cls = getattr(obj, "cls", None)
+
+    def transpose(self, *axes):
+        out = np.ndarray.transpose(self, *axes)
+        if isinstance(out, RArray):
+            ax = axes[0] if len(axes) == 1 and (axes[0] is None or not np.isscalar(axes[0])) else axes
+            ax = list(range(self.ndim))[::-1] if ax is None or len(ax) == 0 else [int(a) % self.ndim for a in ax]
+            out.dimnames = None if self.dimnames is None else [self.dimnames[a] for a in ax]
+        return out
+
+    @property
+    def T(self):
+        return self.transpose()
+
+    def swapaxes(self, axis1, axis2):
+        ax = list(range(self.ndim))
+        a1, a2 = int(axis1) % self.ndim, int(axis2) % self.ndim
+        ax[a1], ax[a2] = ax[a2], ax[a1]
+        return self.transpose(ax)
+
+    def __getitem__(self, key):
+        dn = self.dimnames
+        k = key.view(np.ndarray) if isinstance(key, RArray) else key
+        if isinstance(k, np.ndarray) and k.dtype == bool and k.shape == self.shape and self.ndim > 1:
+            # R: x[mask] runs through the array in column-major order and drops all attributes
+            return np.asarray(self).ravel(order="F")[k.ravel(order="F")]
+        out = np.ndarray.__getitem__(self, k)
+        if not isinstance(out, RArray):
+            return out
+        out.cls = None
+        out.dimnames = None if dn is None else _index_dimnames(dn, k, self.shape, out.ndim)
+        return out
 
     @property
     def rownames(self):
@@ -282,6 +325,45 @@ class RArray(np.ndarray):
 
 
 RMatrix = RArray
+
+
+def _index_dimnames(dn, key, shape, out_ndim):
+    """The dimnames of x[key] (R's x[i, j, ...]): per axis, an integer drops the axis, a slice / integer list /
+    logical vector selects names.  Several advanced indices at once (numpy's pointwise indexing, no R analogue) or an
+    index array of more than one dimension: no dimnames."""
+    key = key if isinstance(key, tuple) else (key,)
+    nidx = sum(1 for k in key if k is not None and k is not Ellipsis)
+    if any(k is Ellipsis for k in key):
+        i = next(j for j, k in enumerate(key) if k is Ellipsis)
+        key = key[:i] + (slice(None),) * (len(shape) - nidx) + key[i + 1:]
+    key = key + (slice(None),) * (len(shape) - sum(1 for k in key if k is not None))
+
+    def advanced(k):
+        return isinstance(k, (list, np.ndarray)) and not np.isscalar(k)
+    if sum(1 for k in key if advanced(k)) > 1:
+        return None
+    out, ax = [], 0
+    for k in key:
+        if k is None:                               # np.newaxis: a new axis without names
+            out.append(None)
+            continue
+        names = dn[ax] if ax < len(dn) else None
+        n = shape[ax]
+        ax += 1
+        if isinstance(k, (int, np.integer)):
+            continue
+        if isinstance(k, slice):
+            out.append(None if names is None else list(names)[k])
+            continue
+        a = np.asarray(k)
+        if a.ndim != 1:
+            return None
+        if a.dtype == bool:
+            a = np.flatnonzero(a)
+        out.append(None if names is None else [list(names)[int(i)] for i in np.arange(n)[a]])
+    if len(out) != out_ndim or all(d is None for d in out):
+        return None
+    return out
 
 
 def _wrap(arr, dimnames=None, cls=None):

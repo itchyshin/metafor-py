@@ -226,7 +226,8 @@ class RDataFrame:
         self._cols[key] = value
 
     def __len__(self):
-        return self.nrow
+        """R: length() of a data frame, the number of columns (as RFrame); the number of rows is ``nrow``."""
+        return self.ncol
 
     @property
     def nrow(self):

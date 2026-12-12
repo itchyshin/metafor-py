@@ -30,14 +30,41 @@ class NamedVec(dict):
     """A named numeric vector (R: c(ll=, dev=, ...)); converts to a float array with np.asarray."""
 
     def __array__(self, dtype=None, copy=None):
-        return np.array(list(self.values()), dtype=float if dtype is None else dtype)
+        vals = list(self.values())
+        if (dtype is None and any(isinstance(v, (bool, np.bool_)) for v in vals)
+                and all(v is None or isinstance(v, (bool, np.bool_)) for v in vals)):
+            # a logical vector (e.g. x > 0): a numpy bool array, NA (None) as False (numpy's NaN comparisons)
+            return np.array([False if v is None else bool(v) for v in vals], dtype=bool)
+        return np.array(vals, dtype=float if dtype is None else dtype)
 
-    # R indexes a named vector by name or by position: a number, slice, mask or index array selects by position.
+    # R indexes a named vector by name or by position: a number selects one value; a slice, an index array or list,
+    # a logical mask (also a logical NamedVec, e.g. x[x > 0]) or a list of names select a named vector, as R's x[i].
+    # A selection that repeats a name (R: c(b=, a=, b=)) cannot be a dict: it gives the plain array of the values.
     def __getitem__(self, key):
+        if isinstance(key, (int, np.integer)) and not dict.__contains__(self, key):
+            return np.asarray(self)[key]
+        if isinstance(key, NamedVec):
+            key = list(key.values())
         if isinstance(key, (list, np.ndarray)) and len(key) and all(isinstance(k, str) for k in key):
-            return np.array([dict.__getitem__(self, k) for k in key])
-        if isinstance(key, (int, np.integer, slice, list, tuple, np.ndarray)) and not (
-                isinstance(key, (int, np.integer)) and dict.__contains__(self, key)):
+            return _nv_sel([(str(k), dict.__getitem__(self, k)) for k in key])
+        if isinstance(key, (slice, list, np.ndarray)):
+            items = list(self.items())
+            if isinstance(key, slice):
+                return _nv_sel(items[key])
+            if len(key) and all(isinstance(k, (bool, np.bool_)) or k is None for k in key):
+                if len(key) != len(items):
+                    raise IndexError("logical index of length %d for a vector of length %d" % (len(key), len(items)))
+                if any(k is None for k in key):       # R: an NA in a logical index selects NA (name <NA>)
+                    from .escalc import NA
+                    return _nv_sel([("<NA>", NA) if k is None else it for k, it in zip(key, items) if k is None or k])
+                return _nv_sel([it for k, it in zip(key, items) if k])
+            idx = np.asarray(key)
+            if idx.size == 0:
+                return NamedVec()
+            if idx.ndim != 1 or idx.dtype.kind not in "iu":
+                return np.asarray(self)[key]
+            return _nv_sel([items[int(i)] for i in np.arange(len(items))[idx]])
+        if isinstance(key, tuple):
             return np.asarray(self)[key]
         return dict.__getitem__(self, key)
 
@@ -98,6 +125,13 @@ class NamedVec(dict):
         return "\n".join(named_lines([str(k) for k in self.keys()], cells, right))
 
 
+def _nv_sel(pairs):
+    """The selected (name, value) pairs as a NamedVec; with a repeated name the plain array of the values."""
+    if len({k for k, _ in pairs}) < len(pairs):
+        return np.asarray(NamedVec(enumerate(v for _, v in pairs)))
+    return NamedVec(pairs)
+
+
 def _nv_binop(op, rev=False):
     def f(self, other):
         a = np.asarray(self)
@@ -114,17 +148,68 @@ for _n, _f in (("add", _op.add), ("sub", _op.sub), ("mul", _op.mul), ("truediv",
                ("floordiv", _op.floordiv), ("mod", _op.mod)):
     setattr(NamedVec, "__%s__" % _n, _nv_binop(_f))
     setattr(NamedVec, "__r%s__" % _n, _nv_binop(_f, rev=True))
-for _n, _f in (("lt", _op.lt), ("le", _op.le), ("gt", _op.gt), ("ge", _op.ge)):
-    setattr(NamedVec, "__%s__" % _n, _nv_binop(_f))
-
-# == and != with a number are elementwise, as in R; with a dict (or another NamedVec) they compare whole dicts
-def _nv_eq(dict_op, op):
+def _nv_cmp(op):
+    """R: a comparison of a named vector is a named logical vector, NA where either side is NA or NaN."""
     def f(self, other):
-        if isinstance(other, (int, float, np.number, np.bool_)):
-            return op(np.asarray(self), other)
+        a = np.asarray(self)
+        o = other if np.isscalar(other) else np.asarray(other)
+        with np.errstate(invalid="ignore"):
+            out = op(a, o)
+        if not (isinstance(out, np.ndarray) and out.shape == a.shape):
+            return out
+        na = np.zeros(a.shape, dtype=bool)
+        for z in (a, o):
+            z = np.asarray(z)
+            if z.dtype.kind == "f":
+                na = na | np.broadcast_to(np.isnan(z), a.shape)
+            elif z.dtype.kind == "O":
+                na = na | np.broadcast_to(np.vectorize(lambda e: e is None or (isinstance(e, float) and e != e),
+                                                       otypes=[bool])(z), a.shape)
+        return NamedVec((k, None if n else bool(r)) for k, r, n in zip(self.keys(), out.tolist(), na.tolist()))
+    return f
+
+
+for _n, _f in (("lt", _op.lt), ("le", _op.le), ("gt", _op.gt), ("ge", _op.ge)):
+    setattr(NamedVec, "__%s__" % _n, _nv_cmp(_f))
+
+
+# == and != with a number or an array are elementwise, as in R; with a dict (or another NamedVec) they compare
+# whole dicts
+def _nv_eq(dict_op, op):
+    cmp = _nv_cmp(op)
+
+    def f(self, other):
+        if isinstance(other, (int, float, np.number, np.bool_, np.ndarray)):
+            return cmp(self, other)
         return dict_op(self, other)
     return f
 
+
+def _nv_logic(kind):
+    """R's & | xor() of a logical named vector (three-valued: FALSE & NA is FALSE, TRUE | NA is TRUE, else NA)."""
+    def lg(v):
+        return None if v is None or (isinstance(v, float) and v != v) else bool(v)
+
+    def one(a, b):
+        if kind == "and":
+            return False if a is False or b is False else (None if a is None or b is None else True)
+        if kind == "or":
+            return True if a is True or b is True else (None if a is None or b is None else False)
+        return None if a is None or b is None else a != b
+
+    def f(self, other):
+        keys = list(self.keys())
+        mine = [lg(v) for v in self.values()]
+        oth = list(other.values()) if isinstance(other, dict) else np.broadcast_to(np.asarray(other, dtype=object),
+                                                                                  (len(keys),)).tolist()
+        return NamedVec((k, one(a, lg(b))) for k, a, b in zip(keys, mine, oth))
+    return f
+
+
+for _n, _k in (("and", "and"), ("or", "or"), ("xor", "xor")):
+    setattr(NamedVec, "__%s__" % _n, _nv_logic(_k))
+    setattr(NamedVec, "__r%s__" % _n, _nv_logic(_k))
+NamedVec.__invert__ = lambda self: NamedVec((k, None if v is None else not bool(v)) for k, v in self.items())
 
 NamedVec.__eq__ = _nv_eq(dict.__eq__, _op.eq)
 NamedVec.__ne__ = _nv_eq(dict.__ne__, _op.ne)
