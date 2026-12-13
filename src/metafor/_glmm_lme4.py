@@ -32,6 +32,11 @@ function, and the fixed effects left by its last evaluation are the start of ste
 
 Step 1 is reproduced as a function (``Deviance0``) and minimised to about 1e-8 in theta; R's bobyqa is not
 followed iteration by iteration, so the start of step 2 agrees with R to about 1e-7, not to rounding.
+``_stage1_bobyqa`` is R's own route (lme4's optwrap calling minqa::bobyqa, translated in metafor._bobyqa); it
+follows R evaluation by evaluation when given R's function values, but Deviance0 differs from lme4's deviance
+by tens to hundreds of ulps, so its path still parts from R's near the end.  Measured on 12 December 2026 it
+left the stage-2 results farther from R than ``_stage1`` in twice as many glmm test cases as it brought closer,
+so ``_stage1`` stays in use until Deviance0 agrees with lme4 in the last bits.
 Steps 2 and 3 are followed decision by decision.  In most fits the simplex search then takes the same
 decisions as in R (same number of evaluations) and the result agrees to 1e-6 or better; where one
 comparison in the search falls the other way the end point differs by up to about 1e-3 standard errors.
@@ -41,6 +46,7 @@ import numpy as np
 from scipy import optimize
 
 from . import _glmm
+from ._bobyqa import minqa_bobyqa
 
 _DBL_MIN = np.finfo(float).tiny
 _SING_TOL = 1e-4          # lme4:::getSingTol()
@@ -501,6 +507,27 @@ def _stage1(f, theta0, lower):
             if np.max(np.abs(step)) < 1e-9:
                 break
     fval = f(th)          # leaves f.beta / f.u at the stage-1 solution, as optwrap() does
+    return th, fval
+
+
+def _stage1_bobyqa(f, theta0, lower, maxfun=10000):
+    """Minimum over theta of the first-stage deviance function ``f``: lme4's optwrap("bobyqa", adj = FALSE).
+
+    optwrap() moves an all-zero start to 0.001 and calls minqa::bobyqa(par, fn, lower, upper = Inf, control =
+    list(iprint = 0)) with minqa's defaults npt = max(n + 2, min(n + 2, 2 n)), rhobeg = min(0.95, 0.2 max|par|),
+    rhoend = 1e-6 rhobeg and maxfun (10000 unless optCtrl sets it); calc.derivs is FALSE in this stage, and
+    optwrap ends with a call of fn at the result (which leaves f.beta / f.u at the stage-1 solution).  The
+    calls of ``f`` are those of R in the same order: minqa's check call at the start, the calls of Powell's
+    BOBYQA (metafor._bobyqa), minqa's fval call at the result, optwrap's final call.  Not used by glmer() yet
+    (see the module docstring); a drop-in replacement for ``_stage1``."""
+    nth = len(theta0)
+    lo = np.array([-np.inf if v is None else v for v in lower], float)
+    par = np.array(theta0, dtype=float).copy()
+    if np.all(par == 0):
+        par[:] = 0.001
+    res = minqa_bobyqa(f, par, lo, np.full(nth, np.inf), maxfun=maxfun)
+    th = res["par"]
+    fval = f(th)          # optwrap(): fn(opt$par)
     return th, fval
 
 
