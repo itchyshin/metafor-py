@@ -339,7 +339,8 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     # R: outdat.f (cells after subsetting and drop00, before NA removal) and outdat (after NA removal)
     tab_keys = {"OR": "ai bi ci di", "RR": "ai bi ci di", "RD": "ai bi ci di", "IRR": "x1i x2i t1i t2i",
                 "PLO": "xi mi", "PR": "xi mi", "PLN": "xi mi"}.get(measure, "xi ti").split()
-    outdat_f = {key: None for key in ("ai", "bi", "ci", "di", "x1i", "x2i", "t1i", "t2i", "xi", "mi", "ni", "ti")}
+    # R: ai <- bi <- ... <- ti <- NA_real_ at the start, so the cells this measure does not use are NA (not NULL)
+    outdat_f = {key: np.nan for key in ("ai", "bi", "ci", "di", "x1i", "x2i", "t1i", "t2i", "xi", "mi", "ni", "ti")}
     outdat_f.update({key: tab[:, j].astype(float) for j, key in enumerate(tab_keys)})
     outdat_f["ni"] = ni_.copy()
     k_f = k
@@ -359,7 +360,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
             raise ValueError("Missing values in studies.")
     if k < 1:
         raise ValueError("Processing terminated since k = 0.")
-    outdat = {key: (None if v is None else (v[not_na] if has_na.any() and na_action in ("na.omit", "na.exclude", "na.pass") else v))
+    outdat = {key: (v if np.ndim(v) == 0 else (v[not_na] if has_na.any() and na_action in ("na.omit", "na.exclude", "na.pass") else v))
               for key, v in outdat_f.items() if key != "ni"}
 
     mods_yi = mods_f
