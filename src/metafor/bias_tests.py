@@ -582,21 +582,16 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
 # ----------------------------------------------------------------------------------------------------------
 
 def _lm_wls(X, y, w):
-    """lm(y ~ 0 + X, weights = w): coefficient table and df (full-rank X only)."""
-    W = np.diag(w)
-    XtWX = X.T @ W @ X
-    inv = np.linalg.inv(XtWX)
-    b = inv @ X.T @ W @ y
-    r = y - X @ b
-    df = len(y) - X.shape[1]
+    """lm(y ~ 0 + X, weights = w): coefficient table, df and the residuals, by R's own arithmetic (_rlm.lm_wfit: LINPACK dqrdc2 / dqrsl and chol2inv, as lm.wfit and
+    summary.lm do; full-rank X only)."""
+    from . import _rlm
+    f = _rlm.lm_wfit(X, y, w)
+    b, se, t, df = f["coef"], f["se"], f["t"], f["df"]
     if df == 0:     # R: summary(lm) has 0 residual df, so the standard errors, statistics and p-values are NaN
         nan = np.full(len(b), np.nan)
-        return b, nan, nan, nan, df
-    s2 = float(np.sum(w * r ** 2) / df)
-    se = np.sqrt(s2 * np.diag(inv))
-    t = b / se
+        return b, nan, nan, nan, df, f["residuals"]
     p = 2 * _sp_stats.t.sf(np.abs(t), df)
-    return b, se, t, p, df
+    return b, se, t, p, df, f["residuals"]
 
 
 def _lm_effects(X, y, w):
@@ -833,12 +828,12 @@ def regtest(x, vi=None, sei=None, ni=None, model="rma", predictor="sei", ret_fit
         pval = float(fit.pval[p])
         ddf = fit.ddf
     else:
-        b, se, t, pv, df = _lm_wls(X, yi, 1 / vi)
+        b, se, t, pv, df, resid = _lm_wls(X, yi, 1 / vi)
         fit = dict(coef=b, se=se, t=t, p=pv, df=df)
         # the parts of R's lm object: R names the coefficients "X" + column name (lm(yi ~ 0 + X, weights=1/vi))
         cn = ["X" + n for n in xnames]
-        fitted = X @ b
-        fit.update(coefficients=dict(zip(cn, b)), residuals=yi - fitted, fitted_values=fitted,
+        fitted = yi - resid       # R: z$fitted.values <- y - z$residuals
+        fit.update(coefficients=dict(zip(cn, b)), residuals=resid, fitted_values=fitted,
                    effects=_lm_effects(X, yi, 1 / vi), weights=1 / vi, rank=X.shape[1], df_residual=df,
                    coef_names=cn)
         zval, pval, ddf = float(t[p]), float(pv[p]), df
