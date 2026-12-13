@@ -15,7 +15,8 @@ Hessian from numDeriv.  Here the same likelihood is evaluated exactly:
   (exponential-family structure), instead of R's optimizer and numerical Hessian;
 * ML: the integral over u_i is evaluated once-per-fit on a fixed fine composite Gauss-Legendre grid of
   log-odds-ratio values (the log-pmf on the grid does not depend on the parameters), and the Hessian of the
-  (beta, log tau^2) objective is taken with a translation of numDeriv::hessian (Richardson, ``r`` from hessianCtrl).
+  (beta, log tau^2) objective is taken as R takes it: numDeriv::hessian (Richardson, R's method.args = hessianCtrl,
+  r = 16 unless given) or pracma::hessian (h = hessianCtrl$h) by hesspack, through _numderiv.hessian_by_pack.
 
 Optimizer-dependent quantities (beta, tau^2, log-likelihoods): the 13 optimizers of R agree with each other only
 to about 1e-5 in the oracle.  With optimizer="nlminb" (R's default) the ML model is fitted as R fits it (PYFIX19):
@@ -32,6 +33,7 @@ import numpy as np
 from scipy import integrate, optimize, stats
 from scipy.special import gammaln, logsumexp
 
+from . import _numderiv
 from .rma_uni import NotImplementedInPort
 
 _POW = 12
@@ -84,54 +86,6 @@ class _Tables:
         v = (pr * self.xs ** 2).sum(axis=1) - e ** 2
         clamped = (mu <= _LO + 1e-9) | (mu >= _HI - 1e-9)
         return e, np.where(clamped, 0.0, np.maximum(v, 0.0))
-
-
-# ----------------------------------------------------------------------------------------------------------------
-# numDeriv::hessian (Richardson), translation of genD.default
-# ----------------------------------------------------------------------------------------------------------------
-
-def numderiv_hessian(func, x, d=1e-4, eps=1e-4, r=4, v=2, zero_tol=None):
-    """numDeriv::hessian(func, x, method.args=list(d=d, eps=eps, r=r)) (hessian() calls genD with d = 0.1)."""
-    if zero_tol is None:
-        zero_tol = math.sqrt(np.finfo(float).eps / 7e-07)
-    x = np.asarray(x, float)
-    n = len(x)
-    f0 = func(x)
-    h0 = np.abs(d * x) + eps * (np.abs(x) < zero_tol)
-    Hdiag = np.zeros(n)
-    Dm = np.zeros((n, n))
-    for i in range(n):
-        h = h0.copy()
-        Haprox = np.zeros(r)
-        for k in range(r):
-            e = np.zeros(n)
-            e[i] = h[i]
-            f1, f2 = func(x + e), func(x - e)
-            Haprox[k] = (f1 - 2 * f0 + f2) / h[i] ** 2
-            h = h / v
-        for m in range(1, r):
-            for k in range(r - m):
-                Haprox[k] = (Haprox[k + 1] * 4 ** m - Haprox[k]) / (4 ** m - 1)
-        Hdiag[i] = Haprox[0]
-    H = np.zeros((n, n))
-    for i in range(n):
-        H[i, i] = Hdiag[i]
-        for j in range(i):
-            h = h0.copy()
-            Da = np.zeros(r)
-            for k in range(r):
-                ei = np.zeros(n)
-                ei[i] = h[i]
-                ej = np.zeros(n)
-                ej[j] = h[j]
-                f1, f2 = func(x + ei + ej), func(x - ei - ej)
-                Da[k] = (f1 - 2 * f0 + f2 - Hdiag[i] * h[i] ** 2 - Hdiag[j] * h[j] ** 2) / (2 * h[i] * h[j])
-                h = h / v
-            for m in range(1, r):
-                for k in range(r - m):
-                    Da[k] = (Da[k + 1] * 4 ** m - Da[k]) / (4 ** m - 1)
-            H[i, j] = H[j, i] = Da[0]
-    return H
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -392,10 +346,9 @@ def fit_cm_el(c, base):
         if tau2eff0:
             h_ML = None
         else:
-            r_ = hessianCtrl.get("r", 16)
-            d_ = hessianCtrl.get("d", 0.1)
-            e_ = hessianCtrl.get("eps", 1e-4)
-            h_ML = numderiv_hessian(f, par, d=d_, eps=e_, r=r_)
+            # R: numDeriv::hessian(.dnchg, x=res.ML$par, method.args=hessianCtrl, ...) (r = 16 unless given) or
+            # pracma::hessian(.dnchg, x0=res.ML$par, h=hessianCtrl$h, ...), by con$hesspack
+            h_ML = _numderiv.hessian_by_pack(f, par, hesspack, hessianCtrl, r=16)
         out["ll_ML"] = ll_ML
         out["optim"] = dict(par=par, nit=r.nit, success=r.success, message=str(r.message))
 
