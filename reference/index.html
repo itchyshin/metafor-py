@@ -182,6 +182,7 @@
           <li><a href="format_escalc.html"><code>format_escalc</code></a></li>
           <li><a href="print_deltamethod.html"><code>print_deltamethod</code></a></li>
           <li><a href="summary.html"><code>summary</code></a></li>
+          <li><a href="summary_rma.html"><code>summary_rma</code></a></li>
         </ul></details></li>
         <li><details class="ref-group"><summary>Extractor Functions</summary><ul>
           <li><a href="vcov.html"><code>vcov</code></a></li>
@@ -357,7 +358,7 @@
 <p>R’s own list of the functions: <a class="reference external" href="https://wviechtb.github.io/metafor/reference/index.html">wviechtb.github.io/metafor</a>.</p>
 <p>Python: <code>import metafor</code>, then call functions as <code>metafor.name(...)</code>.</p>
 <div class="note admonition"><p class="admonition-title">Start here</p><p>The six names most people need first:</p><ul><li><a href="escalc.html"><code>escalc</code></a>: turn reported numbers into effect sizes and variances.</li><li><a href="rma_uni.html"><code>rma_uni</code></a>: fit the meta-analysis model.</li><li><a href="predict.html"><code>predict</code></a>: estimates and prediction intervals from a fitted model.</li><li><a href="confint.html"><code>confint</code></a>: confidence intervals for τ² and the heterogeneity measures.</li><li><a href="forest.html"><code>forest</code></a>: draw a forest plot.</li><li><a href="leave1out.html"><code>leave1out</code></a>: check whether one study drives the result.</li></ul></div>
-<p>296 exported names of <code>metafor</code> for Python (264 functions, 2 constants, 30 types), grouped in the 12 sections of R <code>metafor</code>'s <code>_pkgdown.yml</code> plus the section <em>Python-side types and helpers</em> (names that have no R counterpart) and a last section, <em>Data types</em> (containers). Each name is listed once, in the section of its main R topic. </p>
+<p>297 exported names of <code>metafor</code> for Python (265 functions, 2 constants, 30 types), grouped in the 12 sections of R <code>metafor</code>'s <code>_pkgdown.yml</code> plus the section <em>Python-side types and helpers</em> (names that have no R counterpart) and a last section, <em>Data types</em> (containers). Each name is listed once, in the section of its main R topic. </p>
 <p class="note">Section mapping source: R <code>metafor</code> commit 0031b3ea9d76a38fde69961af957a3fe16f40c1a (directory name of the extracted source archive); DESCRIPTION Version 5.3-4; <code>_pkgdown.yml</code> sha256 <code>5cf9b29dbc13</code>, topics resolved to Rd files through the <code>\alias{}</code> entries of the pinned <code>man/*.Rd</code>. Not independently checked against GitHub (no network use); see the project notes in the repository.</p>
 <ul class="toc-list"><li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
 <li><a href="#model-fitting">Model Fitting</a> (6)</li>
@@ -365,19 +366,19 @@
 <li><a href="#publication-bias">Publication Bias</a> (7)</li>
 <li><a href="#inference-methods">Inference Methods</a> (21)</li>
 <li><a href="#model-diagnostics">Model Diagnostics</a> (10)</li>
-<li><a href="#print-methods">Print Methods</a> (5)</li>
+<li><a href="#print-methods">Print Methods</a> (6)</li>
 <li><a href="#extractor-functions">Extractor Functions</a> (14)</li>
 <li><a href="#convenience-functions">Convenience Functions</a> (81)</li>
 <li><a href="#other-methods">Other Methods</a> (24)</li>
 <li><a href="#python-side-types-and-helpers">Python-side types and helpers</a> (63)</li><li><a href="#data-types">Data types</a> (30)</li></ul>
-<div class="note label-key"><p><strong>What the status labels mean.</strong> Each name below carries one label:</p><ul><li><span class="badge ok">Measured</span>: every recorded R case matched within a recorded tolerance, and the record lists no gaps.</li><li><span class="badge ok">Measured, K cases set aside</span>: as Measured, except that K unmatched cases are set aside as R numerical noise or, for a single name, under one of the owner&#x27;s set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; glmm optimiser end point) and listed by id on the function&#x27;s page; no other case failed.</li><li><span class="badge partly">Partly matches R</span>: a comparison with R is on record, but at least one case did not match, or the record lists parts not checked. The function&#x27;s page says how many of how many matched.</li></ul><p class="small">The one rule that gives each label, in full, is on <a href="../compared-with-r.html">Compared with R</a>.</p></div><section id="effect-sizes-outcome-measures-data-prep">
+<div class="note label-key"><p><strong>What the status labels mean.</strong> Each name below carries one label:</p><ul><li><span class="badge ok">Measured</span>: every recorded R case matched within a recorded tolerance, and the record lists no gaps.</li><li><span class="badge ok">Measured, K cases set aside</span>: as Measured, except that K unmatched cases are set aside as R numerical noise or, for a single name, under one of the owner&#x27;s set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; glmm optimiser end point) and listed by id on the function&#x27;s page; no other case failed.</li><li><span class="badge partly">Partly matches R</span>: a comparison with R is on record, but at least one case did not match, or the record lists parts not checked. The function&#x27;s page says how many of how many matched.</li><li><span class="badge nv">NOT VERIFIED against R</span>: no comparison with R is on record yet. This does not mean it is wrong.</li></ul><p class="small">The one rule that gives each label, in full, is on <a href="../compared-with-r.html">Compared with R</a>.</p></div><section id="effect-sizes-outcome-measures-data-prep">
 <h2>Effect Sizes / Outcome Measures / Data Prep<a class="headerlink" href="#effect-sizes-outcome-measures-data-prep" title="Link to this heading">¶</a></h2>
 <p>Functions to compute various types of effect sizes / outcome measures and for data preparation.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="escalc.html"><code>escalc</code></a></td><td>escalc</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="escalc.html"><code>escalc</code></a></td><td>escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="conv_2x2.html"><code>conv_2x2</code></a></td><td>conv.2x2</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="conv_delta.html"><code>conv_delta</code></a></td><td>conv.delta</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="conv_fivenum.html"><code>conv_fivenum</code></a></td><td>conv.fivenum</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="conv_fivenum.html"><code>conv_fivenum</code></a></td><td>conv.fivenum</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="conv_wald.html"><code>conv_wald</code></a></td><td>conv.wald</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="rcalc.html"><code>rcalc</code></a></td><td>rcalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="vcalc.html"><code>vcalc</code></a></td><td>vcalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
@@ -416,7 +417,7 @@
 <tr><td><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></td><td>profile.rma.ls</td><td><span class="badge ok" title="Measured, 11 cases set aside">Measured, 11 cases set aside</span></td></tr>
 <tr><td><a href="profile_selmodel.html"><code>profile_selmodel</code></a></td><td>profile.rma.uni.selmodel</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="plot_selmodel.html"><code>plot_selmodel</code></a></td><td>plot.rma.uni.selmodel</td><td><span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></td></tr>
-<tr><td><a href="plot_permutest.html"><code>plot_permutest</code></a></td><td>plot.permutest.rma.uni</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="plot_permutest.html"><code>plot_permutest</code></a></td><td>plot.permutest.rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="plot_vif.html"><code>plot_vif</code></a></td><td>plot.vif.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="points_regplot.html"><code>points_regplot</code></a></td><td>points.regplot</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></td><td>plot.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
@@ -432,7 +433,7 @@
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="selmodel.html"><code>selmodel</code></a></td><td>selmodel, selmodel.rma.uni</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="trimfill.html"><code>trimfill</code></a></td><td>trimfill, trimfill.rma.uni</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
-<tr><td><a href="regtest.html"><code>regtest</code></a></td><td>regtest</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="regtest.html"><code>regtest</code></a></td><td>regtest</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="ranktest.html"><code>ranktest</code></a></td><td>ranktest</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="fsn.html"><code>fsn</code></a></td><td>fsn</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="tes.html"><code>tes</code></a></td><td>tes</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
@@ -488,6 +489,7 @@
 <tr><td><a href="format_escalc.html"><code>format_escalc</code></a></td><td>format.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="print_deltamethod.html"><code>print_deltamethod</code></a></td><td>print.deltamethod</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="summary.html"><code>summary</code></a></td><td>summary.escalc, summary.matreg, summary.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="summary_rma.html"><code>summary_rma</code></a></td><td>summary.rma</td><td><span class="badge nv" title="not yet compared with R">NOT VERIFIED against R</span> <span class="small">(not yet compared with R)</span></td></tr>
 </tbody></table></section>
 <section id="extractor-functions">
 <h2>Extractor Functions<a class="headerlink" href="#extractor-functions" title="Link to this heading">¶</a></h2>
@@ -552,15 +554,15 @@
 <tr><td><a href="tail_list_rma.html"><code>tail_list_rma</code></a></td><td>tail.list.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></td><td>as.data.frame.list.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></td><td>as.matrix.list.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
-<tr><td><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></td><td>[.vcovmat</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
-<tr><td><a href="format_vcovmat.html"><code>format_vcovmat</code></a></td><td>print.vcovmat</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></td><td>[.vcovmat</td><td><span class="badge ok" title="Measured, 10 cases set aside">Measured, 10 cases set aside</span></td></tr>
+<tr><td><a href="format_vcovmat.html"><code>format_vcovmat</code></a></td><td>print.vcovmat</td><td><span class="badge ok" title="Measured, 14 cases set aside">Measured, 14 cases set aside</span></td></tr>
 <tr><td><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></td><td>as.data.frame.anova.rma</td><td><span class="badge ok" title="Measured, 14 cases set aside">Measured, 14 cases set aside</span></td></tr>
 <tr><td><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></td><td>as.data.frame.list.anova.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></td><td>as.data.frame.confint.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></td><td>as.data.frame.list.confint.rma</td><td><span class="badge ok" title="Measured, 8 cases set aside">Measured, 8 cases set aside</span></td></tr>
 <tr><td><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></td><td>as.data.frame.vif.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
-<tr><td><a href="as_data_frame.html"><code>as_data_frame</code></a></td><td>as.data.frame.anova.rma, as.data.frame.confint.rma, as.data.frame.list.anova.rma, ...</td><td><span class="badge ok" title="Measured, 35 cases set aside">Measured, 35 cases set aside</span></td></tr>
-<tr><td><a href="as_matrix.html"><code>as_matrix</code></a></td><td>as.matrix.list.rma</td><td><span class="badge ok" title="Measured, 4 cases set aside">Measured, 4 cases set aside</span></td></tr>
+<tr><td><a href="as_data_frame.html"><code>as_data_frame</code></a></td><td>as.data.frame.anova.rma, as.data.frame.confint.rma, as.data.frame.list.anova.rma, ...</td><td><span class="badge ok" title="Measured, 34 cases set aside">Measured, 34 cases set aside</span></td></tr>
+<tr><td><a href="as_matrix.html"><code>as_matrix</code></a></td><td>as.matrix.list.rma</td><td><span class="badge ok" title="Measured, 3 cases set aside">Measured, 3 cases set aside</span></td></tr>
 <tr><td><a href="head.html"><code>head</code></a></td><td>head.list.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="tail.html"><code>tail</code></a></td><td>tail.list.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="cbind.html"><code>cbind</code></a></td><td>cbind.escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
@@ -638,7 +640,7 @@
 <h2>Data types<a class="headerlink" href="#data-types" title="Link to this heading">¶</a></h2>
 <p>These are the containers that functions above take or return (for example the table that <code>escalc</code> returns, or a fitted model). You rarely create them by hand; each page says what the type holds.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="Escalc-class.html"><code>Escalc</code></a> <span class="tag">type</span></td><td>class escalc</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="Escalc-class.html"><code>Escalc</code></a> <span class="tag">type</span></td><td>class escalc</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="AttrArray.html"><code>AttrArray</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="NamedVector.html"><code>NamedVector</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RDataFrame.html"><code>RDataFrame</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
@@ -671,7 +673,7 @@
 </tbody></table></section>
 <section id="r-help-topics">
 <h2>R help topics<a class="headerlink" href="#r-help-topics" title="Link to this heading">¶</a></h2>
-<p>Every help page of R <code>metafor</code> 5.3-4, translated for Python, in R's section order (Description, Usage, Arguments, Details, Value, Note, Author, References, See Also, Examples). 114 help pages; each function page above shows the page that documents it. 243 exported functions have a help page; 21 Python-only helpers and the 30 types have none.</p>
+<p>Every help page of R <code>metafor</code> 5.3-4, translated for Python, in R's section order (Description, Usage, Arguments, Details, Value, Note, Author, References, See Also, Examples). 114 help pages; each function page above shows the page that documents it. 244 exported functions have a help page; 21 Python-only helpers and the 30 types have none.</p>
 <table class="ref"><thead><tr><th>Help page</th><th>Title</th><th>Python functions</th></tr></thead><tbody>
 <tr><td><a href="topics/addpoly.html"><code>addpoly</code></a></td><td>Add Polygons to Forest Plots</td><td><a href="addpoly.html"><code>addpoly</code></a></td></tr>
 <tr><td><a href="topics/addpoly.default.html"><code>addpoly.default</code></a></td><td>Add Polygons to Forest Plots (Default Method)</td><td><span class="small">none</span></td></tr>
@@ -754,7 +756,7 @@
 <tr><td><a href="topics/print.permutest.rma.uni.html"><code>print.permutest.rma.uni</code></a></td><td>Print Method for &#x27;permutest.rma.uni&#x27; Objects</td><td><a href="render_permutest.html"><code>render_permutest</code></a></td></tr>
 <tr><td><a href="topics/print.ranktest.rma.html"><code>print.ranktest.rma</code></a></td><td>Print Method for &#x27;ranktest&#x27; Objects</td><td><a href="render_ranktest.html"><code>render_ranktest</code></a></td></tr>
 <tr><td><a href="topics/print.regtest.rma.html"><code>print.regtest.rma</code></a></td><td>Print Method for &#x27;regtest&#x27; Objects</td><td><a href="render_regtest.html"><code>render_regtest</code></a></td></tr>
-<tr><td><a href="topics/print.rma.html"><code>print.rma</code></a></td><td>Print and Summary Methods for &#x27;rma&#x27; Objects</td><td><a href="render_rma_mv.html"><code>render_rma_mv</code></a>, <a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a>, <a href="render_selmodel.html"><code>render_selmodel</code></a></td></tr>
+<tr><td><a href="topics/print.rma.html"><code>print.rma</code></a></td><td>Print and Summary Methods for &#x27;rma&#x27; Objects</td><td><a href="render_rma_mv.html"><code>render_rma_mv</code></a>, <a href="render_summary_rma_mv.html"><code>render_summary_rma_mv</code></a>, <a href="render_selmodel.html"><code>render_selmodel</code></a>, <a href="summary_rma.html"><code>summary_rma</code></a></td></tr>
 <tr><td><a href="topics/profile.rma.html"><code>profile.rma</code></a></td><td>Profile Likelihood Plots for &#x27;rma&#x27; Objects</td><td><a href="plot_profile.html"><code>plot_profile</code></a>, <a href="profile.html"><code>profile</code></a>, <a href="profile_rma_ls.html"><code>profile_rma_ls</code></a>, <a href="profile_selmodel.html"><code>profile_selmodel</code></a>, <a href="render_profile.html"><code>render_profile</code></a></td></tr>
 <tr><td><a href="topics/qqnorm.rma.html"><code>qqnorm.rma</code></a></td><td>Normal QQ Plots for &#x27;rma&#x27; Objects</td><td><a href="qqnorm.html"><code>qqnorm</code></a>, <a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a>, <a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></td></tr>
 <tr><td><a href="topics/radial.html"><code>radial</code></a></td><td>Radial Plots for &#x27;rma&#x27; Objects</td><td><a href="radial.html"><code>radial</code></a></td></tr>
