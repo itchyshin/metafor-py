@@ -258,6 +258,7 @@ made by the R script next to it):
 | `_metablue.py` | metaBLUE 1.0.0: `BLUE_s`, `Luo.mean`, `Wan.std` | GPL-2 | `conv_fivenum(method="blue")`, the add-on |
 | `_solnp.py` | Rsolnp 2.0.1: `solnp`, `.subnp`, `.solnpctrl`, `.checkpars`, `.checkfun`, `.checkineq`, `.checkeq`, `.safefunx`, `.vnorm` (plain R code) | GPL-2 | `selmodel(type="stepcon")`, `selmodel(control=dict(optimizer="solnp"))` |
 | `_lbfgsb.py` | R 4.6.0 `src/appl/lbfgsb.c`, the L-BFGS-B driver of `src/appl/optim.c`, `fminfn`/`fmingr` of `src/library/stats/src/optim.c` | GPL-2 or later | `metafor_estmeansd` (`qe_fit`, add-on) |
+| `_nmath_gamma.py` (2026-12-13) | R 4.6.0 `src/nmath`: `qgamma.c`, `pgamma.c`, `dgamma.c`, `dpois.c` (`dpois_raw`), `bd0.c` (`ebd0` and its table), `stirlerr.c`, `lgamma.c`, `gamma.c`, `lgammacor.c`, `chebyshev.c`, `pnorm.c`, `qnorm.c`, `dnorm.c`, `cospi.c` (`sinpi`), macros of `dpq.h` | R Core Team, R Foundation, Ross Ihaka, Morten Welinder; GPL version 2 or later | `metafor_estmeansd` (`qe_fit` gamma fit, add-on) |
 
 What is reproduced: estmeansd's control flow, including its quirks (`min(quants == 0)` replaces zeros only when all
 values are 0; `con$norm.mu.bound` reaches `norm.mu.bounds` by R's partial matching, and when `lnorm.mu.bounds` is
@@ -267,7 +268,10 @@ one fused multiply-add) from `r_rng`, so `seed=` gives R's numbers; R's `mean()`
 `optimize` is the existing Brent translation (non-finite values become DBL_MAX, as R's `fcn1`), Nelder-Mead the
 existing `nmmin` translation, nlminb the existing PORT translation.
 
-Stand-ins: SciPy `gammaincinv` / `betaincinv` for R's `qgamma` / `qbeta`; no `qbeta` accuracy warnings; unbounded
+Since 2026-12-13 R's `qgamma` is the translation in `_nmath_gamma.py` (bitwise against R 4.6.0 on arm64 macOS,
+`tests/test_r21_fivenum_nmath.py`), and the qe fits call L-BFGS-B with Apple's vecLib `ddot` where available
+(`_estmeansd.LBFGSB_BLAS`), as the R these results are compared with (`tests/test_r21_fivenum_qe.py`).
+Stand-ins: SciPy `betaincinv` for R's `qbeta`; no `qbeta` accuracy warnings; unbounded
 nlminb for the Weibull start value (estmeansd uses `lower = 0.001`); numpy LAPACK for `solve`/`det`/`chol` and a
 least-squares solve with a dqrdc2-style rank test (tolerance 1e-7) for `qr.solve` in solnp. Measured agreement: see
 the docstrings of `tests/port/test_pyfix17_fivenum.py` and `tests/port/test_pyfix17_stepcon.py`, and

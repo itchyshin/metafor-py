@@ -35,6 +35,9 @@ What differs from the C text
   and p/c updates, lnsrlb's x = stp*d + t, and dcsrch/dcstep's step formulas.  With these the pure-arithmetic
   test problems reproduce R bit for bit.  On x86-64 builds without contraction the last bits of intermediate
   results can differ (the fit agrees to rounding error; iteration counts can differ in rare ill-conditioned runs).
+* BLAS.  By default the reference BLAS above (R's own libRblas).  optim_lbfgsb(..., blas="veclib") calls Apple's
+  vecLib ddot through ctypes instead, with each vector placed at the 16-byte alignment it has inside R's work
+  block, for an R on macOS linked to vecLib (see the comment above _VECLIB_PATH; added 13 Dec 2026).
 * Uninitialised value in R: when the argument check in errclb fails before any evaluation, the C driver returns
   an uninitialised `f`; this port returns nan for value in that case.
 """
@@ -88,6 +91,73 @@ def _sqrt(a):
 # Vector argument: (list, index of element 1).
 # ---------------------------------------------------------------------------------------------------------------
 def _ddot(n, x, ix, y, iy):
+    """ddot of the BLAS selected for the current optim_lbfgsb call (see _BLAS_MODE)."""
+    if _BLAS_MODE[0] == "veclib" and n > 0:
+        return _veclib_ddot(n, x, ix, y, iy)
+    return _ddot_ref(n, x, ix, y, iy)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Apple vecLib (Accelerate) BLAS, which an R on macOS uses when libRblas is linked to it (as the R that produced
+# the comparison records here: extSoftVersion()["BLAS"] is vecLib's libBLAS.dylib).  Only ddot differs from the
+# reference BLAS in the calls lbfgsb.c makes (probed: daxpy is fused element by element and dscal a plain product,
+# as in the reference routines above).  vecLib's ddot sums in a different order, and for n >= 5 the order depends on
+# whether the second vector starts on a 16-byte boundary.  R's lbfgsb() takes every vector it passes to ddot from
+# one block `wa` (S_alloc of 2mn + 4n + 11m^2 + 8m doubles, laid out as ws, wy, sy, ss, wt, wn, snd, z, r, d, t, wa
+# in setulb); the block is a large R vector, whose data start on a 16-byte boundary.  So the parity of the element
+# offset inside the block decides the alignment, and calling vecLib's own ddot on copies placed at the same
+# parity reproduces R's sums exactly.  The work arrays of _mainlb carry their offset in the block (_RArr.roff).
+# ---------------------------------------------------------------------------------------------------------------
+_VECLIB_PATH = ("/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/"
+                "libBLAS.dylib")
+_VECLIB = []          # [ctypes function] once loaded, [None] if unavailable
+_BLAS_MODE = ["reference"]
+
+
+class _RArr(list):
+    """A 1-based work array of _mainlb that R keeps inside its block `wa`; roff = offset (in doubles) of element 1."""
+    __slots__ = ("roff",)
+
+
+def veclib_available():
+    """True when Apple's vecLib BLAS can be called (macOS)."""
+    if not _VECLIB:
+        fn = None
+        try:
+            import ctypes
+            lib = ctypes.CDLL(_VECLIB_PATH)
+            fn = lib.ddot_
+            fn.restype = ctypes.c_double
+        except (OSError, AttributeError):
+            fn = None
+        _VECLIB.append(fn)
+    return _VECLIB[0] is not None
+
+
+def _place(vals, parity):
+    """Copy vals into a fresh float64 buffer at an element whose address has the given parity in 8-byte words
+    (0: on a 16-byte boundary); returns (buffer, index of that element)."""
+    n = len(vals)
+    buf = np.empty(n + 2)
+    start = ((buf.ctypes.data // 8) + parity) % 2
+    buf[start:start + n] = vals
+    return buf, start
+
+
+def _veclib_ddot(n, x, ix, y, iy):
+    import ctypes
+    px = (getattr(x, "roff", 0) + ix - 1) % 2
+    py = (getattr(y, "roff", 0) + iy - 1) % 2
+    bx, sx = _place(x[ix:ix + n], px)
+    by, sy_ = _place(y[iy:iy + n], py)
+    dp = ctypes.POINTER(ctypes.c_double)
+    nn = ctypes.c_int(n)
+    one = ctypes.c_int(1)
+    return _VECLIB[0](ctypes.byref(nn), ctypes.cast(bx.ctypes.data + 8 * sx, dp), ctypes.byref(one),
+                      ctypes.cast(by.ctypes.data + 8 * sy_, dp), ctypes.byref(one))
+
+
+def _ddot_ref(n, x, ix, y, iy):
     """Reference BLAS ddot for unit strides: m = n mod 5 head loop, then groups of five, each term fused."""
     if n <= 0:
         return 0.0
@@ -1186,6 +1256,13 @@ def _mainlb(n, m, x, l, u, nbd, factr, pgtol, evalfg, newx):
     iwhere = [0] * (n + 1)
     indx2 = [0] * (n + 1)
     g = [0.0] * (n + 1)
+    # offsets of these arrays inside R's one work block (setulb's partition of wa), for the vecLib ddot
+    ws, wy, sy, ss, wt, wn, snd, z, r, d, t, wa = (_RArr(a) for a in (ws, wy, sy, ss, wt, wn, snd, z, r, d, t, wa))
+    off = 0
+    for a, ln in ((ws, nm), (wy, nm), (sy, m * m), (ss, m * m), (wt, m * m), (wn, 4 * m * m), (snd, 4 * m * m),
+                  (z, n), (r, n), (d, n), (t, n), (wa, 8 * m)):
+        a.roff = off
+        off += ln
 
     S = _State()
     S.ds = _Dcsrch()
@@ -1421,8 +1498,11 @@ _DEFAULTS = {"trace": 0, "fnscale": 1.0, "parscale": None, "ndeps": None, "maxit
 _IGNORED = {"abstol", "reltol", "alpha", "beta", "gamma", "warn.1d.NelderMead", "type", "tmax", "temp"}
 
 
-def optim_lbfgsb(fn, par, lower=-np.inf, upper=np.inf, gr=None, control=None):
+def optim_lbfgsb(fn, par, lower=-np.inf, upper=np.inf, gr=None, control=None, blas="reference"):
     """R's optim(par, fn, gr, method = "L-BFGS-B", lower, upper, control).
+
+    blas: the BLAS R is linked to, which decides how lbfgsb's dot products round: "reference" (R's own libRblas,
+    the default build) or "veclib" (Apple's Accelerate, as in an R on macOS switched to vecLib; needs macOS).
 
     fn(par) takes a float ndarray and returns a scalar (or length-1 array); gr(par), if given, returns the
     gradient (length npar).  control keys: factr (1e7), pgtol (0), lmm (5), maxit (100), ndeps (1e-3 each),
@@ -1547,7 +1627,16 @@ def optim_lbfgsb(fn, par, lower=-np.inf, upper=np.inf, gr=None, control=None):
             return True
         return False
 
-    task, f, nfgv = _mainlb(npar, lmm, x, lo, up, nbd, factr, pgtol, evalfg, newx)
+    if blas not in ("reference", "veclib"):
+        raise ValueError("blas must be 'reference' or 'veclib'")
+    if blas == "veclib" and not veclib_available():
+        raise RuntimeError("Apple's vecLib BLAS is not available on this system")
+    saved = _BLAS_MODE[0]
+    _BLAS_MODE[0] = blas
+    try:
+        task, f, nfgv = _mainlb(npar, lmm, x, lo, up, nbd, factr, pgtol, evalfg, newx)
+    finally:
+        _BLAS_MODE[0] = saved
     fail = state["fail"]
     if fail == 0:
         if task.startswith("CONV"):

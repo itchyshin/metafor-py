@@ -15,10 +15,16 @@
 * ``mln_mean_sd``: method for unknown non-normal distributions (Cai et al., 2021).  Monte Carlo with 10000 draws.
 
 R's ``optimize`` (Brent), ``optim`` Nelder-Mead and ``nlminb`` are the translations already in this package.
-Known stand-ins (see COMPATIBILITY.md): R's ``qgamma`` and ``qbeta`` are replaced by scipy's ``gammaincinv`` and
-``betaincinv`` (about 1e-15 relative), R's ``qbeta`` accuracy warnings (which make estmeansd drop the beta fit)
-are not reproduced, and ``nlminb(lower = 0.001)`` for the Weibull start value uses the unbounded nlminb
-translation (the bounded DRMNFB is not translated).
+R's ``qgamma`` is the translation in :mod:`metafor._nmath_gamma` (bit for bit with R 4.6.0 on arm64 macOS; until
+13 Dec 2026 scipy's ``gammaincinv`` stood in, which differs in the last digits and moved the gamma fit by up to
+4e-4).  The qe fits call optim L-BFGS-B with the BLAS given by ``LBFGSB_BLAS``: R's dot products in lbfgsb.c go
+through whatever BLAS R is linked to, and the path of the fit depends on their last bit.  The default is Apple's
+vecLib where it can be called (macOS), as in the R these results are compared with, else the reference BLAS;
+set ``LBFGSB_BLAS = "reference"`` to follow an R that uses its own libRblas.
+Known stand-ins (see COMPATIBILITY.md): R's ``qbeta`` is replaced by scipy's ``betaincinv`` (about 1e-15
+relative), R's ``qbeta`` accuracy warnings (which make estmeansd drop the beta fit) are not reproduced, and
+``nlminb(lower = 0.001)`` for the Weibull start value uses the unbounded nlminb translation (the bounded DRMNFB is
+not translated).
 """
 
 import math
@@ -28,8 +34,9 @@ import numpy as np
 
 from metafor import r_rng
 from metafor._fma import fma as _fma
-from metafor._lbfgsb import optim_lbfgsb
+from metafor._lbfgsb import optim_lbfgsb, veclib_available
 from metafor._metablue import luo_mean, wan_std
+from metafor._nmath_gamma import qgamma as _r_qgamma
 from metafor._rhelp import brent_fmin
 from metafor._rtet_pnorm import pnorm as _pnorm1
 from metafor._rtet_pnorm import qnorm as _qnorm1
@@ -38,6 +45,8 @@ DBL_MAX = 1.7976931348623157e308
 DBL_EPSILON = 2.220446049250313e-16
 _M_LN_SQRT_2PI = 0.918938533204672741780329736406
 _BIG = 134217728.0
+
+LBFGSB_BLAS = "veclib" if veclib_available() else "reference"   # see the module docstring
 
 
 class EstmeansdError(Exception):
@@ -422,10 +431,8 @@ def _qlnorm(p, ml, sl):
 
 
 def _qgamma(p, shape, rate):
-    from scipy.special import gammaincinv
-    if not (shape >= 0 and rate > 0):
-        return math.nan
-    return float(gammaincinv(shape, p)) * (1 / rate)
+    """R: qgamma(p, shape, rate), which calls C qgamma(p, shape, scale = 1/rate)."""
+    return _r_qgamma(p, shape, _dv(1.0, rate))
 
 
 def _qweibull(p, shape, scale):
@@ -578,7 +585,7 @@ def qe_fit(mn=math.nan, q1=math.nan, md=math.nan, q3=math.nan, mx=math.nan, n=ma
             if not lo or not up:
                 raise ValueError("bad bounds")
             res = optim_lbfgsb(S(qf), np.array(par, dtype=float), lower=np.array(lo, dtype=float),
-                               upper=np.array(up, dtype=float))
+                               upper=np.array(up, dtype=float), blas=LBFGSB_BLAS)
             return [float(v) for v in res["par"]], float(res["value"])
         except Exception:
             return None, math.nan
