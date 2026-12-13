@@ -1,0 +1,10 @@
+record	case id	rule	gap at worst element	R max move at that element	seeds	seeds with R NA at a failing element	verdict
+rtype_rma_ls_fresh	a/l_1/el/alpha	R1	3.837e-05	0.0001141	20	0	R1 (fit at a parameter bound / degenerate fit; smallest move/gap 2.97)
+rtype_rma_ls_fresh	a/l_1/el/va	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/se.alpha	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/zval.alpha	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/pval.alpha	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/ci.lb.alpha	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/ci.ub.alpha	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/QS	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+rtype_rma_ls_fresh	a/l_1/el/QSp	R1			20	6	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)

@@ -296,8 +296,10 @@ RETIRE = ["escalc", "escalc_methods", "helpers", "conv_fivenum", "rtet", "reshap
           "profile", "profile_ls", "profile_sel", "vcalc", "matreg", "glmm_meth",
           # Phase 2 (plots and fits records, 3 and 4 December 2026): each group below is replaced, name for name, by fresh groups (fresh_records._PLOT_SPEC and _FIT_SPEC)
           "p_forest", "p_funnel", "p_radial", "p_labbe", "p_baujat", "p_qqnorm", "p_regplot", "p_plotrma", "p_infl", "p_cumul",
-          "uni", "selmodel", "permutest", "permutest_ls", "mv_ll", "mv_fit", "mv_err", "glmm_fit"]
-# Old groups that stay (no fresh record covers them): p_llplot, p_addpoly, p_gosh, p_profile, util_opt, emm, reporter.
+          "uni", "selmodel", "permutest", "permutest_ls", "mv_ll", "mv_fit", "mv_err", "glmm_fit",
+          # 11 December 2026: retired at the request of the user (the options lane record-w2-options-emm-reporter replaces it; getmfopt and setmfopt now come from that fresh record)
+          "util_opt"]
+# Old groups that stay (no fresh record covers them): p_llplot, p_addpoly, p_gosh, p_profile, emm, reporter.
 RETIRED: dict[str, dict] = {k: REC.pop(k) for k in RETIRE}
 FRESH = FR.build()
 FR.check_quote_file(FRESH)
@@ -565,7 +567,7 @@ put(S_EXT, "df_residual model_matrix")                 # meth_df_residual, meth_
 put(S_CONV, "fmtp fmtp2 fmtt fmtx", ["helpers_fmt"])
 put(S_CONV, "replmiss dfround", ["helpers_utils"])
 put(S_CONV, "vec2mat", ["reshape_blocks_rp"])
-put(S_CONV, "getmfopt setmfopt", ["util_opt"])
+put(S_CONV, "getmfopt setmfopt")
 put(S_CONV, "emmprep", ["emm"])
 put(S_CONV, "reporter", ["reporter"])
 put(S_CONV, "reporter_rmd get_digits space_on load_metadat list_metadat EmmGrid")
@@ -946,9 +948,168 @@ extra_pages.R_EXPORTS = lambda r: r_exports_for(r)       # defined with the help
 def name_set_aside(name: str) -> list:
     """[(group key, case id)] of the unmatched cases set aside as R numerical noise for a name whose label is Measured (empty for every other name)."""
     keys = ASSIGN[name][1]
-    if not keys or final_labels()["key"][keys[0]] != "measured":
+    if not keys:
+        return []
+    if name in WIRED_NAMES and final_labels()["key"][keys[0]] != "measured":
+        return name_noise_set_aside(name)
+    if final_labels()["key"][keys[0]] != "measured":
         return []
     return list(final_labels()["set_aside"][keys[0]])
+
+
+# ---- Measured with R-noise cases set aside, by name (rule of 12 December 2026: "count R-noise names") --------------------------------------------------------
+# A name listed in noise_wire.json reads "Measured, K cases set aside" when EVERY failing case of EVERY group that covers it is a case that the jitter-test evidence table of the
+# name shows to be R noise (a random relative 1e-12 on every non-integer input of the R call, 20 seeds, live R 5.3-4; R's own value moves by at least the gap to this package).
+# The decision is made for the name alone: the groups themselves keep their own label (Partly matches R), and no other name that shares a group with it changes.
+NOISE_WIRE = json.loads((HERE / "noise_wire.json").read_text(encoding="utf-8"))
+NOISE_WIRE_NAMES = frozenset(NOISE_WIRE)
+
+
+def _noise_rows(name: str) -> dict:
+    """{group key: {case id}} of the cases that the evidence table of the name shows to be R noise (verdict NOISE, and R's movement at least the gap where both are numbers)."""
+    rows = [ln.split("\t") for ln in (HERE / NOISE_WIRE[name]["evidence_file"]).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    out: dict = {}
+    for r in rows[1:]:
+        if not r[-1].upper().startswith("NOISE"):
+            continue
+        try:
+            if float(r[4]) < float(r[3]):
+                continue
+        except ValueError:
+            pass
+        out.setdefault(r[0].split(" (")[0].strip(), set()).add(r[2 if rows[0][0] == "record_group" else 1])
+    return out
+
+
+def name_noise_set_aside(name: str) -> list:
+    """[(group key, case id)] of the failing cases set aside for a name of noise_wire.json or setaside_wire.json, or [] when any failing case of any covering group is not set aside
+    (or any covering group is weaker than Measured for another reason).  The cases and their rules: name_set_aside_detail()."""
+    return [(k, i) for k, i, _r, _e, _n in name_set_aside_detail(name)]
+
+
+# ---- Measured with cases set aside under the owner's four rules of 12 December 2026 (planning/w5/EVENING-DAY5.md; DECISIONS-OPEN-13dec.md rows 1-4) ----------------
+# setaside_wire.json: {name: {"cases": {group key: [{"case": id, "rule": "R1".."R4", "evidence": text, "note": text}]}}}.  Each entry counts like a noise_wire.json case: a name
+# reads "Measured, K cases set aside" only when EVERY failing case of EVERY group that covers it is set aside under some rule (noise wire, a rule below, or the record's own
+# R-noise set-aside), the group's failing ids are KNOWN (the record lists them all; never assumed), its tolerance is recorded and its counts agree.  The records are not
+# edited and the groups keep their own label; each set-aside case is listed on the name's page with its rule in plain words, its evidence and its note.
+SETASIDE_RULES = {
+    "R1": ("R unstable", "R's own result turns NA, jumps to another optimum, or moves by at least the gap when every non-integer input of the R call is moved by a random "
+                         "relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R value), including at a parameter boundary, with R's values per seed as evidence"),
+    "R2": ("R fault, not copied", "R itself errors or misbehaves here (shown with R's own error or output and why it is a fault of R), and this package keeps working behaviour "
+                                  "instead of copying the fault"),
+    "R3": ("printed digit flip", "a printed case that differs from R only in last-digit flips, where every number behind the flipped text in the same case matches R within "
+                                 "the record's tolerance or is shown to be R noise; R's text and this package's text are shown side by side with the numbers"),
+    "R4": ("glmm optimiser end point", "an rma_glmm case where this package's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings "
+                                       "(at least: default, bobyqa with a tight rhoend, Nelder_Mead tight, nloptwrap), and R's spread exceeds the gap"),
+}
+# METAFOR_SETASIDE_WIRE names another file of the same form (tests only: the wiring can be tried without editing the shared file)
+SETASIDE_WIRE = json.loads(Path(os.environ.get("METAFOR_SETASIDE_WIRE") or (HERE / "setaside_wire.json")).read_text(encoding="utf-8"))
+for _n, _w in SETASIDE_WIRE.items():
+    if _n not in ASSIGN or not isinstance(_w, dict) or set(_w) != {"cases"} or not isinstance(_w["cases"], dict) or not _w["cases"]:
+        raise SystemExit(f"setaside_wire.json: {_n!r} is not an exported name with a non-empty 'cases' map")
+    for _k, _items in _w["cases"].items():
+        if _k not in ASSIGN[_n][1]:
+            raise SystemExit(f"setaside_wire.json: {_n}: {_k!r} is not a group that covers this name ({ASSIGN[_n][1]})")
+        _seen = set()
+        for _it in _items:
+            if (not isinstance(_it, dict) or set(_it) != {"case", "rule", "evidence", "note"} or _it["rule"] not in SETASIDE_RULES
+                    or not all(isinstance(_it[f], str) and _it[f].strip() for f in ("case", "evidence", "note")) or _it["case"] in _seen):
+                raise SystemExit(f"setaside_wire.json: {_n}/{_k}: each case needs a unique 'case', a 'rule' among {sorted(SETASIDE_RULES)}, and non-empty 'evidence' and 'note': {_it!r}")
+            _seen.add(_it["case"])
+# every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
+WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
+# added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
+_MK_RULES_EXTRA = (" or, for a single name, under one of the owner's set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; "
+                   "glmm optimiser end point)") if SETASIDE_WIRE else ""
+# the source of a set-aside case, in plain words, in the order the page lists them
+_SA_SOURCE = {"noise": "R noise (jitter test)", "record": "R numerical noise (the record's own rule)", **{r: v[0] for r, v in SETASIDE_RULES.items()}}
+if SETASIDE_WIRE:
+    # the rule printed on every page that explains the labels (Verification, Compared with R) names the name-level set-aside rules as soon as one is in use
+    SP.RULE = SP.RULE + (" For a single exported name (never for a group), the owner's set-aside rules of 12 December 2026 also let a failing case be set aside, each case listed on the "
+                         "name's page with its rule, its evidence and a note; for that name these rules replace the exclusions above: "
+                         + "; ".join(f"{v[0]}: {v[1]}" for v in SETASIDE_RULES.values()) + ". The name then reads Measured, K cases set aside only when every failing case of "
+                         "every group that covers it is set aside under one of these rules or as R noise, the failing case ids are known, the tolerance is recorded and the counts agree.")
+
+
+def group_failed_ids(k: str):
+    """The ids of ALL unmatched cases of group k, or None when the record does not list every one of them (never assumed).  A record's own R-noise set-aside list counts,
+    since the record gives it only when every unmatched case is in it."""
+    st, fr = STRUCT[k], FRESH.get(k) or {}
+    if not fr or st["cases"] is None or st["passes"] is None:
+        return None
+    ids = fr.get("failed_ids")
+    if ids is None:
+        ids = fr.get("set_aside") or None
+    if ids is None or len(ids) != st["cases"] - st["passes"] or len(set(ids)) != len(ids):
+        return None
+    return list(ids)
+
+
+def name_set_aside_detail(name: str) -> list:
+    """[(group key, case id, source, evidence, note)] of the failing cases set aside for a name of noise_wire.json or setaside_wire.json (source: "noise", "record" or R1..R4),
+    or [] when any failing case of any covering group is not set aside, its failing ids are not known, or a covering group is weaker than Measured for another reason."""
+    if name not in WIRED_NAMES or not ASSIGN[name][1]:
+        return []
+    noise = _noise_rows(name) if name in NOISE_WIRE else {}
+    wire = {k: {it["case"]: it for it in items} for k, items in (SETASIDE_WIRE.get(name) or {}).get("cases", {}).items()}
+    out = []
+    for k in ASSIGN[name][1]:
+        st, fr = STRUCT[k], FRESH.get(k) or {}
+        if st["cases"] is None or st["passes"] is None or st.get("unrec") or fr.get("count_issues"):
+            return []
+        unmatched = st["cases"] - st["passes"]
+        if unmatched == 0:
+            if REC_STATUS[k][0] not in ("measured", "mk"):
+                return []
+            continue
+        fid_ = group_failed_ids(k)
+        if fid_ is None or unmatched < 0 or not st["tol"] or fr.get("tol_issue"):
+            return []
+        rec_sa = set(fr.get("set_aside") or [])
+        for i in fid_:
+            if i in rec_sa:
+                out.append((k, i, "record", "", ""))
+            elif i in noise.get(k, set()):
+                out.append((k, i, "noise", NOISE_WIRE[name]["evidence"], ""))
+            elif i in wire.get(k, {}):
+                out.append((k, i, wire[k][i]["rule"], wire[k][i]["evidence"], wire[k][i]["note"]))
+            else:
+                return []
+    if any(SP.ORDER[l] < SP.ORDER["measured"] and l not in ("nv", "na") for _r, l in final_labels()["ent_by_name"].get(name, [])):
+        return []
+    return out
+
+
+def _noise_only(name: str) -> bool:
+    """True when every set-aside case of a wired name is a noise_wire.json case (the page then keeps the R-noise sentence of 12 December 2026 unchanged)."""
+    return all(s == "noise" for _k, _i, s, _e, _n in name_set_aside_detail(name))
+
+
+def noise_wire_sentence(name: str, k: int) -> str:
+    """The one sentence shown for every wired name (page note and status text): the R-noise sentence when every case is a jitter-test noise case, else one count per rule."""
+    if _noise_only(name):
+        return (f"Measured; {k} failing case{'' if k == 1 else 's'} set aside as R noise (jitter test, evidence {NOISE_WIRE[name]['evidence']}; "
+                "a random relative 1e-12 on every non-integer input of the R call, 20 seeds, live R 5.3-4; R's own value moves by at least the gap to this package in each case).")
+    cnt = collections.Counter(s for _k, _i, s, _e, _n in name_set_aside_detail(name))
+    parts = [f"{cnt[s]} as {_SA_SOURCE[s]}" for s in _SA_SOURCE if cnt[s]]
+    return (f"Measured; {k} failing case{'' if k == 1 else 's'} set aside under the owner's set-aside rules of 12 December 2026 ("
+            + ", ".join(parts) + "); each case is listed on this page with its rule in plain words, its evidence and a note.")
+
+
+def setaside_cases_html(name: str) -> str:
+    """The visible list of the set-aside cases of a wired name: one item per case, naming its rule in plain words, with its evidence and note."""
+    items = []
+    for g, i, s, ev, nt in name_set_aside_detail(name):
+        if s == "noise":
+            why, ev = "R's own value moves by at least the gap under the jitter test (a random relative 1e-12 on every non-integer input of the R call, 20 seeds, live R 5.3-4)", ev
+        elif s == "record":
+            why, ev = "the record itself classes the case as R numerical noise by its pre-fixed R-against-R check (one input moved by 1e-12)", "the record of the group"
+        else:
+            why = SETASIDE_RULES[s][1]
+        items.append(f'<li class="setaside-case" data-rule="{esc(s)}" data-case="{esc(i)}"><code>{esc(i)}</code> (group "{esc(REC[g]["label"])}"): '
+                     f'<strong>{esc(_SA_SOURCE[s])}</strong>{"" if s in ("noise", "record") else " (rule " + esc(s) + " of 12 December 2026)"}: {esc(why)}. '
+                     f'Evidence: {esc(ev)}.' + (f' Note: {esc(nt)}' if nt else "") + '</li>')
+    return '<ul class="setaside-cases">' + "".join(items) + "</ul>"
 
 
 def norc_name(name: str) -> bool:
@@ -997,7 +1158,7 @@ def name_label(name: str) -> str:
     keys = ASSIGN[name][1]
     if keys:
         lab = final_labels()["key"][keys[0]]
-        return "mk" if lab == "measured" and name_set_aside(name) else lab
+        return "mk" if (lab == "measured" or (lab == "partly" and name in WIRED_NAMES)) and name_set_aside(name) else lab
     if _TR_OF.get(name) in TR_OK:
         return "tr"
     return "norc" if norc_name(name) else "nv"
@@ -1050,7 +1211,10 @@ def compute_tier(name: str, keys: list) -> dict:
         text += " The recorded cases cover the plotting step only; the profile calculation that feeds the plot is NOT VERIFIED, so the plot as a whole is not verified."
     if "plots_qqnorm" in keys and FR.envelope_note():
         text += " " + FR.envelope_note()        # read from the plots record, so it follows a re-run
-    if lab == "mk":
+    if lab == "mk" and name in WIRED_NAMES and fl["key"][keys[0]] != "measured":
+        _sa = name_set_aside(name)
+        text += f" {noise_wire_sentence(name, len(_sa))} Every other recorded case of every group of this name matched, and no other unmatched case is recorded for it."
+    elif lab == "mk":
         _sa = name_set_aside(name)
         text += (f" {len(_sa)} unmatched case{'' if len(_sa) == 1 else 's'} {'is' if len(_sa) == 1 else 'are'} set aside as R numerical noise (the record's own R-against-R check, with one input moved by 1e-12, moves R by more than the tolerance); "
                  "every other recorded case matched and no other unmatched case is recorded for any group of this name.")
@@ -2872,7 +3036,22 @@ def status_r_html(name: str, keys: list) -> str:
             if FRESH.get(k, {}).get("open_text"):
                 parts.append(f'<div class="notice" id="open-decision-{esc(k)}"><p><strong>Open decision.</strong> {esc(FRESH[k]["open_text"])} '
                              f'See <a href="../verification.html#open-decision">the open decision on the Verification page</a>.</p></div>')
-        if tr["key"] == "mk":
+        if tr["key"] == "mk" and name in WIRED_NAMES and final_labels()["key"][keys[0]] != "measured" and _noise_only(name):
+            _sa = name_set_aside(name)
+            parts.append('<div class="noise-note" id="noise-note"><p><strong>' + esc(noise_wire_sentence(name, len(_sa))) + '</strong> The cases are '
+                         + "; ".join(f'<code>{esc(i)}</code> (group "{esc(REC[g]["label"])}")' for g, i in _sa) + '.</p>'
+                         '<p class="small">' + esc(NOISE_WIRE[name]["caveat"] + (" " if NOISE_WIRE[name]["caveat"] else "")) +
+                         'The group result above is unchanged: its counts still treat these cases as not matched, and the group keeps its own label. This name reads Measured because every one of its failing cases, in every group that covers it, is shown to be R noise, and no other case of those groups failed.</p></div>')
+        elif tr["key"] == "mk" and name in WIRED_NAMES and final_labels()["key"][keys[0]] != "measured":
+            _sa = name_set_aside(name)
+            _cav = (NOISE_WIRE.get(name) or {}).get("caveat") or ""
+            parts.append('<div class="noise-note" id="noise-note"><p><strong>' + esc(noise_wire_sentence(name, len(_sa))) + '</strong> The cases, each with its rule:</p>'
+                         + setaside_cases_html(name) +
+                         '<p class="small">' + esc(_cav + (" " if _cav else "")) +
+                         'The group result above is unchanged: its counts still treat these cases as not matched, the record is not edited, and the group keeps its own label. '
+                         'This name reads Measured because every one of its failing cases, in every group that covers it, is set aside under one of the rules named above, '
+                         'and no other case of those groups failed.</p></div>')
+        elif tr["key"] == "mk":
             _sa = name_set_aside(name)
             parts.append('<p><strong>Cases set aside as R numerical noise (' + str(len(_sa)) + ').</strong> '
                          + "; ".join(f'<code>{esc(i)}</code> (group "{esc(REC[g]["label"])}")' for g, i in _sa) + '. '
@@ -3133,7 +3312,7 @@ def ref_index():
              "</div>")
     _keys = [k for k in ("measured", "mk", "matches", "partly", "tr", "nv", "norc") if any(SP.key_of_display(TIER[n]["label"]) == k for n in EXPORTS)]
     _short = {"measured": "every recorded R case matched within a recorded tolerance, and the record lists no gaps.",
-              "mk": "as Measured, except that K unmatched cases are set aside as R numerical noise and listed by id on the function's page; no other case failed.",
+              "mk": "as Measured, except that K unmatched cases are set aside as R numerical noise" + _MK_RULES_EXTRA + " and listed by id on the function's page; no other case failed.",
               "norc": "R has no function or behaviour of this name to compare (a type, constant, loader or helper of the Python package), and no record covers it.",
               "matches": "every recorded R case matched and the record lists no gaps, but no tolerance is recorded.",
               "partly": "a comparison with R is on record, but at least one case did not match, or the record lists parts not checked. The function's page says how many of how many matched.",
@@ -3596,7 +3775,7 @@ def verification() -> str:
     assert sum(_bylab.values()) == len(EXPORTS) and None not in _bylab
     _shown = dict(SP.DISPLAY, tr="Checked against R (translation test, N of M)")
     _means = {"measured": "Every recorded R case matched within a recorded tolerance.",
-              "mk": "As Measured, except that K unmatched cases are set aside as R numerical noise; each is listed by id on the function's page, and no other case failed.",
+              "mk": "As Measured, except that K unmatched cases are set aside as R numerical noise" + _MK_RULES_EXTRA + "; each is listed by id on the function's page, and no other case failed.",
               "norc": "R has no function or behaviour of this name to compare (a type, constant, loader or helper of the Python package); listed apart below with the kind of name.",
               "matches": "Every recorded R case matched, but no tolerance is recorded.",
               "partly": "A comparison is on record, and at least one case did not match or a part was not checked.",

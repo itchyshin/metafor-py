@@ -1168,7 +1168,9 @@ def _build_resid(fid: str = "ri") -> dict:
         post = _rerun_note(fid, d)
         note = " ".join([note, post])
         sa = _set_aside(fid, d, ids)
-        out[key] = _entry(key, fid, cases, passes, tol, f"{fn} on all six model classes and edge inputs", py, _lane_gap(list(by.items())), note, WHO_RI, r_err, r_same, None, ci, tol_issue, failed > 0 and not sa, sa)
+        # failed_ids: the by-name "failing_ids" of the lane record file _F[fid] (a count that disagrees is a count issue above); read only by the setaside_wire.json wiring
+        out[key] = _entry(key, fid, cases, passes, tol, f"{fn} on all six model classes and edge inputs", py, _lane_gap(list(by.items())), note, WHO_RI, r_err, r_same, None, ci, tol_issue, failed > 0 and not sa, sa,
+                          failed_ids=ids)
         out[key]["postfix"] = post       # shown again in this group's row on the Verification page
         ITEM_NAMES[key] = [_PY_NAME.get(x, x) for x in names]
     return out
@@ -1305,7 +1307,10 @@ def _build_lane(fid: str) -> dict:
         post = _rerun_note(fid, d) if fid in _RERUN_FIRST else _ln_rerun_note(fn)
         note = " ".join([base] + extra + [post])
         sa = _set_aside(fid, d, ids)
-        out[key] = _entry(key, fid, cases, passes, tol, b["label"], py, _lane_gap(_lane_causes(fid, ids, fails)), note, _WHO_LANE[fid], r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa)
+        # failed_ids: the failing case ids as the lane record file _F[fid] lists them (by_function, else by_name "failing_ids"); a count that disagrees is a count issue above,
+        # and gen.group_failed_ids() still refuses a list whose length is not cases - passes.  Read only by the name-level set-aside wiring (setaside_wire.json).
+        out[key] = _entry(key, fid, cases, passes, tol, b["label"], py, _lane_gap(_lane_causes(fid, ids, fails)), note, _WHO_LANE[fid], r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa,
+                          failed_ids=ids)
         out[key]["postfix"] = post       # shown again in this group's row on the Verification page
         ITEM_NAMES[key] = list(b["export"])
     return out

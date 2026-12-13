@@ -74,5 +74,61 @@
  "rstandard": {
   "text": "rma.uni, bcg with ablat + year, jitter 1e-12: R's standardized residuals move by 1.9e-10 against a gap of 4.7e-11. The design matrix is ill conditioned.",
   "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, influence rows; R script and output no. 03 and 03b in the project's evidence folder for that day."
+ },
+ "as_data_frame": {
+  "text": "Cases of this comparison left undecided on the as_data_frame family: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "as_data_frame_anova": {
+  "text": "Cases of this comparison left undecided on the as_data_frame anova form: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "as_data_frame_confint": {
+  "text": "Cases of this comparison left undecided on the as_data_frame confint form: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "as_data_frame_list_confint": {
+  "text": "Cases of this comparison left undecided on the as_data_frame list_confint form: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "as_data_frame_list_rma": {
+  "text": "Cases of this comparison left undecided on the as_data_frame list_rma form: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "as_matrix": {
+  "text": "Cases of this comparison left undecided on the as_matrix: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "as_matrix_list_rma": {
+  "text": "Cases of this comparison left undecided on the as_matrix_list_rma: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "vcov_mat": {
+  "text": "Cases of this comparison left undecided on the vcov_mat: when every non-integer input was moved by a random relative 1e-12, R's own value moved by at least the recorded gap to this package in every one of the 57 undecided cases of the comparison (20 seeds; the smallest ratio of R's move to the gap is 1.002), and in 48 of the 57 at 1e-10. The 57 cases are spread over as_data_frame (anova, confint, list_confint and list_rma forms), as_matrix, as_matrix_list_rma, vcov_mat and se; the note does not give a count for each name. As the margin is thin for some cases, this is evidence of R's own run-to-run noise, not a proof for each case.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P3 (Python, script 01), in the project's evidence folder for that day."
+ },
+ "confint": {
+  "text": "Python confint cases with R's own limits unstable: R's bound turns NA under the jitter for the location-scale fit of the kon data with a year-centred scale (5 of 20 runs at 1e-12, 4 of 20 at 1e-10; no numeric gap exists for that case), for l_ties and for the tau2_1 and gamma2_1 limits of m_g (NA in 3 of 20, 3 of 20 and 18 of 20 runs); where a numeric gap exists R moves 1.68e-5 against a gap of 2.78e-6 (l_t), about 1.1e-4 to 1.8e-4 against about 1e-4 (l_3 and l_1), and 2.56e-6 against 2.55e-6 (m_dvi, rho_1; a marginal case). One further case with a gap of 3.0e-6 could not be tested, because no case with that value is in the comparison's records.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), nine-unknowns table, Python confint rows, in the project's evidence folder for that day."
+ },
+ "rma": {
+  "text": "rma with uncentred ablat and year as moderators (4 cases): R's own value moved by 2e-9 to 4e-8 against gaps of 1.45e-12 to 7.4e-10 when every non-integer input was moved by a relative 1e-12 (three seeds only).",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P4 (Python, script 09, three seeds only), in the project's evidence folder for that day."
+ },
+ "rma_uni": {
+  "text": "rma with uncentred ablat and year as moderators (4 cases): R's own value moved by 2e-9 to 4e-8 against gaps of 1.45e-12 to 7.4e-10 when every non-integer input was moved by a relative 1e-12 (three seeds only).",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P4 (Python, script 09, three seeds only), in the project's evidence folder for that day."
+ },
+ "anova": {
+  "text": "anova of the location-scale fit att-ls: R's own value moved by 1.5e-6 against a gap of 4.5e-8 when every non-integer input was moved by a relative 1e-12 (three seeds only).",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P4 (Python, script 09, three seeds only), in the project's evidence folder for that day."
+ },
+ "selmodel": {
+  "text": "selmodel value cases: R's own value moved by at least the gap in all 9 value cases tested (every non-integer input moved by a relative 1e-12; three seeds only), including the two cases without the Hackshaw study that had been flagged to check for a fault of the package (R moved 0.42 against a gap of 0.054, and 0.20 against 0.069). The confidence limits of delta.1 are a separate case and are not covered by this evidence.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P4 (Python, script 09, three seeds only), in the project's evidence folder for that day."
+ },
+ "robust": {
+  "text": "robust with the CR2 adjustment: R's own value moved 1.1e-7 against a gap of 6.1e-8 when every non-integer input was moved by a relative 1e-12 (three seeds only). With the adjustment turned off, R moved by at least the gap at 1e-10 only, not at 1e-12.",
+  "record": "Record: the written evidence note of 10 December 2026 (\"R-noise evidence, 10 December 2026\"), section P4 (Python, script 09, three seeds only), in the project's evidence folder for that day."
  }
 }

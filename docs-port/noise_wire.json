@@ -1,0 +1,12 @@
+{
+ "as_matrix": {
+  "evidence_file": "records/noise-evidence-12dec/as_matrix.tsv",
+  "evidence": "table evidence-as_matrix.tsv in the project's evidence folder of 12 December 2026",
+  "caveat": ""
+ },
+ "se_rma": {
+  "evidence_file": "records/noise-evidence-12dec/se_rma.tsv",
+  "evidence": "table evidence-se_rma.tsv in the project's evidence folder of 12 December 2026",
+  "caveat": "The location-scale fits behind these cases sit on the tau2 = 0 boundary, so the finding is about the scale-coefficient standard errors only; in 4 of the 21 cases (ls16_ML and lszh, default and alpha) R's own movement exceeds the gap by only about 3 percent."
+ }
+}

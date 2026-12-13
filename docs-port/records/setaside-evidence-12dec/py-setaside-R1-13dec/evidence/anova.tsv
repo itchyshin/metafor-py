@@ -1,0 +1,8 @@
+record	case id	rule	gap at worst element	R max move at that element	seeds	seeds with R NA at a failing element	verdict
+fits_uni_m_anova	anova/att-ls	noise	3.526e-10	1.197e-08	20	0	NOISE (R moves by at least the gap at every failing element (smallest move/gap 33.9), interior fit, R never NA)
+fits_ls_m_anova	lsanova/bcg-att	noise	1.13e-08	2.045e-08	20	0	NOISE (R moves by at least the gap at every failing element (smallest move/gap 1.81), interior fit, R never NA)
+pc_anova_fresh	l_1/anova/att2	R1			20	7	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+pc_anova_fresh	l_1/anova/Z	R1			20	7	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+pc_anova_fresh	l_3/anova/att2	R1			20	11	R1 (NA flip of R at the failing element(s); fit at a parameter bound / degenerate fit)
+argsweep_anova_fresh	anova.rma/ls/att	noise	1.129e-08	1.979e-08	20	0	NOISE (R moves by at least the gap at every failing element (smallest move/gap 1.75), interior fit, R never NA)
+argsweep_anova_fresh	anova.rma/ls/Z	noise	0.0001528	0.0002683	20	0	NOISE (R moves by at least the gap at every failing element (smallest move/gap 1.76), interior fit, R never NA)

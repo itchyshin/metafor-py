@@ -1,0 +1,288 @@
+{
+ "group": "helpers and reshape, fresh comparison (transf_*, fmtp, fmtp2, fmtt, fmtx, replmiss, dfround, to_long, to_table, to_wide, blsplit, bldiag)",
+ "oracle": {
+  "part_A": "planning/w5/py-helpers-reshape/fresh/oracle-helpers.json and oracle-reshape.json: the old make-helpers.R and make-reshape.R re-run on 3 December 2026 with R 4.6.0 + metafor 5.3.4 from /Users/z3437171/metafor-work/Rlib-5.3-4 (the scripts assert packageVersion == 5.3.4). The new reshape file is byte-identical to planning/w1; the new helpers file differs from the old one in the 'generated' date only (all 1120 cases equal).",
+  "part_B": "planning/w5/py-helpers-reshape/out-b-r.json from run_b_r.R on spec-b.json (736 new cases, inputs drawn with a fixed seed in build_b.py and written to the spec, so R and Python receive the same numbers)",
+  "excluded": "conv_2x2, conv_delta, conv_fivenum, conv_wald and rcalc (covered by planning/w5/py-escalc); the 317 conv.* cases of the old helpers oracle and the 87 rcalc cases of the old reshape oracle were not run here",
+  "cases_total": 2430,
+  "R_error_cases": 307,
+  "R_value_cases": 2123
+ },
+ "python": {
+  "run": "metafor-py worktree /Users/z3437171/metafor-work/metafor-py-m2, PYTHONPATH=src, Python 3.13.2, NumPy 2.3.3; run_a.py (part A) and run_b_py.py + compare_b.py (part B)",
+  "by_group": {
+   "helpers_transf": {
+    "names": "all 58 transf_* functions",
+    "r_cases": 849,
+    "passed": 849,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 559,
+     "passed": 559
+    },
+    "part_B_new_inputs": {
+     "r_cases": 290,
+     "passed": 290
+    },
+    "r_error_cases": 135,
+    "r_error_reproduced_with_same_text": 135,
+    "r_value_cases": 714,
+    "max_rel_gap_in_passing_value_cases": 8.518146756033821e-13,
+    "warnings": {
+     "r_warned": 78,
+     "python_warned": 68,
+     "both": 68,
+     "r_only": 10,
+     "python_only": 0
+    },
+    "failing_ids": []
+   },
+   "helpers_fmt": {
+    "names": "fmtp, fmtp2, fmtt, fmtx",
+    "r_cases": 324,
+    "passed": 324,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 184,
+     "passed": 184
+    },
+    "part_B_new_inputs": {
+     "r_cases": 140,
+     "passed": 140
+    },
+    "r_error_cases": 11,
+    "r_error_reproduced_with_same_text": 11,
+    "r_value_cases": 313,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "warnings": {
+     "r_warned": 0,
+     "python_warned": 0,
+     "both": 0,
+     "r_only": 0,
+     "python_only": 0
+    },
+    "failing_ids": []
+   },
+   "helpers_utils": {
+    "names": "replmiss, dfround",
+    "r_cases": 88,
+    "passed": 88,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 60,
+     "passed": 60
+    },
+    "part_B_new_inputs": {
+     "r_cases": 28,
+     "passed": 28
+    },
+    "r_error_cases": 8,
+    "r_error_reproduced_with_same_text": 8,
+    "r_value_cases": 80,
+    "max_rel_gap_in_passing_value_cases": 3.4601817970908248e-15,
+    "warnings": {
+     "r_warned": 1,
+     "python_warned": 1,
+     "both": 1,
+     "r_only": 0,
+     "python_only": 0
+    },
+    "failing_ids": []
+   },
+   "reshape_long": {
+    "names": "to_long",
+    "r_cases": 499,
+    "passed": 499,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 389,
+     "passed": 389
+    },
+    "part_B_new_inputs": {
+     "r_cases": 110,
+     "passed": 110
+    },
+    "r_error_cases": 62,
+    "r_error_reproduced_with_same_text": 62,
+    "r_value_cases": 437,
+    "max_rel_gap_in_passing_value_cases": 2.0535917218500005e-16,
+    "warnings": {
+     "r_warned": 337,
+     "python_warned": 337,
+     "both": 337,
+     "r_only": 0,
+     "python_only": 0
+    },
+    "failing_ids": []
+   },
+   "reshape_table": {
+    "names": "to_table",
+    "r_cases": 474,
+    "passed": 474,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 364,
+     "passed": 364
+    },
+    "part_B_new_inputs": {
+     "r_cases": 110,
+     "passed": 110
+    },
+    "r_error_cases": 63,
+    "r_error_reproduced_with_same_text": 63,
+    "r_value_cases": 411,
+    "max_rel_gap_in_passing_value_cases": 2.0535917218500005e-16,
+    "warnings": {
+     "r_warned": 318,
+     "python_warned": 318,
+     "both": 318,
+     "r_only": 0,
+     "python_only": 0
+    },
+    "failing_ids": []
+   },
+   "reshape_wide": {
+    "names": "to_wide",
+    "r_cases": 89,
+    "passed": 89,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 59,
+     "passed": 59
+    },
+    "part_B_new_inputs": {
+     "r_cases": 30,
+     "passed": 30
+    },
+    "r_error_cases": 20,
+    "r_error_reproduced_with_same_text": 20,
+    "r_value_cases": 69,
+    "max_rel_gap_in_passing_value_cases": 0.0,
+    "warnings": {
+     "r_warned": 2,
+     "python_warned": 2,
+     "both": 2,
+     "r_only": 0,
+     "python_only": 0
+    },
+    "failing_ids": []
+   },
+   "reshape_blocks": {
+    "names": "blsplit, bldiag",
+    "r_cases": 107,
+    "passed": 107,
+    "failed": 0,
+    "part_A_old_inputs_fresh_R": {
+     "r_cases": 79,
+     "passed": 79
+    },
+    "part_B_new_inputs": {
+     "r_cases": 28,
+     "passed": 28
+    },
+    "r_error_cases": 8,
+    "r_error_reproduced_with_same_text": 8,
+    "r_value_cases": 99,
+    "max_rel_gap_in_passing_value_cases": 1.5820678100908457e-15,
+    "warnings": {
+     "r_warned": 1,
+     "python_warned": 1,
+     "both": 1,
+     "r_only": 0,
+     "python_only": 0
+    },
+    "failing_ids": []
+   }
+  },
+  "totals": {
+   "oracle_cases": 2430,
+   "case_runs": 2430,
+   "pass": 2430,
+   "fail": 0,
+   "skipped_or_not_implemented": 0,
+   "known_broken": 0
+  },
+  "tolerance": {
+   "numeric_values": "rtol 1e-10, atol 1e-12: |python - R| <= atol + rtol*|R|; exact positions of missing values (NA and NaN are not told apart in the output comparison); exact sign of Inf",
+   "strings_names_rownames_levels_dim_dimnames_logicals": "exact (fmt* output compared as text; the noquote class is compared in part A only)",
+   "errors": "both must stop; message text equal after whitespace normalisation",
+   "warnings": "not part of the pass count; recorded separately as R-warned / Python-warned per case",
+   "overrides": []
+  }
+ },
+ "struct_proposal_for_gen_py": {
+  "helpers_transf": {
+   "cases": 849,
+   "passes": 849,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  },
+  "helpers_fmt": {
+   "cases": 324,
+   "passes": 324,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  },
+  "helpers_utils": {
+   "cases": 88,
+   "passes": 88,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  },
+  "reshape_long": {
+   "cases": 499,
+   "passes": 499,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  },
+  "reshape_table": {
+   "cases": 474,
+   "passes": 474,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  },
+  "reshape_wide": {
+   "cases": 89,
+   "passes": 89,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  },
+  "reshape_blocks": {
+   "cases": 107,
+   "passes": 107,
+   "tol": "1e-10",
+   "gaps": false,
+   "unrec": false
+  }
+ },
+ "name_to_record_proposal": {
+  "helpers_transf": "transf_* (58 names)",
+  "helpers_fmt": "fmtp fmtp2 fmtt fmtx",
+  "helpers_utils": "replmiss dfround",
+  "reshape_long": "to_long",
+  "reshape_table": "to_table",
+  "reshape_wide": "to_wide",
+  "reshape_blocks": "blsplit bldiag",
+  "note": "conv_delta, conv_wald, conv_2x2 (old key helpers) and rcalc (old key reshape) stay with the escalc-family record; the old keys 'helpers' and 'reshape' are then replaced"
+ },
+ "conflicts_explained": [
+  "cases_total = passed + failed: 2430 = 2430 + 0 + 0 skipped. Every case was run in R and in Python; none was dropped.",
+  "A case passes only if every compared quantity is inside its stated tolerance; one failing quantity fails the case.",
+  "The old record says 1120 R cases and 1121 passes for helpers and 978 and 979 for reshape; the extra pass in each is the summary test item of the pytest file, not a case. This record counts cases only, and drops the 317 conv.* and 87 rcalc cases (covered elsewhere).",
+  "Part A is the old input design (same call text and data, so all 803 + 891 cases) with R run again; it reuses the port's own call evaluator and comparators from tests/port/test_helpers.py and test_reshape.py, with the tolerance of TOLERANCE.md substituted for the old (rtol 1e-10, atol 0). Part B is new inputs written for this record."
+ ],
+ "not_covered": [
+  "conv_2x2, conv_delta, conv_fivenum, conv_wald, rcalc (other record)",
+  "Python-only names with no R counterpart (RFrame, Factor, RArray, RSparse, RStrVec, RFactor, RDataFrame, NamedVector, RList) are not compared",
+  "inputs: R integer against double is not told apart (JSON); part A compares integer-valued results by value (as the old test did); part B sends every number as double",
+  "to_wide with slab/subset-style options not in the old list; to_long/to_table with data frames, slab, subset and append appear in part A only (part B sends vectors)",
+  "fmtt(call=TRUE) (a language object) in part B; part A has 4 such cases",
+  "sparse input to blsplit and bldiag in part B (part A has 7 dgCMatrix cases)"
+ ]
+}

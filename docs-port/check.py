@@ -331,7 +331,9 @@ for n in names:
     if idx_label[n] != head:
         label_problems.append(f"{n}: reference page says {head!r} but the Reference index says {idx_label[n]!r}")
     for k in gen.ASSIGN[n][1]:
-        if ver_label.get(k) != head:
+        # a name of noise_wire.json (R-noise names, rule of 12 December 2026) may read Measured while the group rows that cover it read weaker; its page says so
+        if ver_label.get(k) != head and not (n in gen.WIRED_NAMES and SP_.key_of_display(head) == "mk" and SP_.ORDER[SP_.key_of_display(ver_label.get(k))] < SP_.ORDER["measured"]
+                                             and "The group result above is unchanged" in t):
             label_problems.append(f"{n}: reference page says {head!r} but the Verification row {k} says {ver_label.get(k)!r}")
 _cf = (ROOT / "compared-with-r.html").read_text(encoding="utf-8")
 for _m in _re.finditer(r'<article class="cmp" id="([^"]+)">(.*?)</article>', _cf, _re.S):
@@ -491,8 +493,58 @@ for n in names:
         _pg = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
         if _kk != len(_ids) or not _ids or any(f"<code>{i}</code>" not in _pg for i in _ids):
             claim_problems.append(f"{n}: label says {ref_label[n]!r} but the page does not list exactly its {len(_ids)} set-aside case ids {_ids}")
-        if any(gen.final_labels()["key"][k] != "measured" for k in gen.ASSIGN[n][1]):
+        if n not in gen.WIRED_NAMES and any(gen.final_labels()["key"][k] != "measured" for k in gen.ASSIGN[n][1]):
             claim_problems.append(f"{n}: Measured with cases set aside but a group of the name is weaker than Measured")
+# Name-level wiring (noise_wire.json, 12 December; setaside_wire.json, owner's rules R1-R4 of 12 December 2026), recomputed here from FRESH without name_set_aside_detail():
+# a wired name may read "Measured, K cases set aside" while a covering group is weaker only if every covering group has a known list of ALL its failing ids, a tolerance and
+# agreeing counts, and every failing id is a noise-table case, a setaside_wire.json case or a case of the record's own set-aside list; each non-noise case is listed on the page
+# in one item that names its rule in plain words.  A setaside_wire.json entry that cannot take effect (failing ids not known, or a case that is not a failing case) is a problem.
+_SA_PLAIN = {r: v[0] for r, v in gen.SETASIDE_RULES.items()}
+for n in sorted(gen.WIRED_NAMES):
+    _wire = {k: {it["case"]: it["rule"] for it in its} for k, its in (gen.SETASIDE_WIRE.get(n) or {}).get("cases", {}).items()}
+    for k, _cs in _wire.items():
+        _fr = gen.FRESH.get(k) or {}
+        _st = gen.STRUCT[k]
+        _fi = _fr.get("failed_ids") if _fr.get("failed_ids") is not None else (_fr.get("set_aside") or None)
+        if _fi is None or _st["cases"] is None or _st["passes"] is None or len(_fi) != _st["cases"] - _st["passes"]:
+            claim_problems.append(f"setaside_wire.json: {n}/{k}: the record does not list all its failing case ids (failed_ids {'missing' if _fi is None else len(_fi)}), so the entry cannot take effect")
+            continue
+        for c in _cs:
+            if c not in _fi:
+                claim_problems.append(f"setaside_wire.json: {n}/{k}: case {c!r} is not a failing case of the record")
+    if SP_.key_of_display(ref_label.get(n)) != "mk" or all(gen.final_labels()["key"][k] == "measured" for k in gen.ASSIGN[n][1]):
+        continue
+    _noise = gen._noise_rows(n) if n in gen.NOISE_WIRE else {}
+    _pg = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
+    _li = {_html.unescape(m_.group(2)): (m_.group(1), m_.group(3)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="([^"]+)" data-case="([^"]+)">(.*?)</li>', _pg, _re.S)}
+    _n_sa = 0
+    for k in gen.ASSIGN[n][1]:
+        _fr, _st = gen.FRESH.get(k) or {}, gen.STRUCT[k]
+        if _st["cases"] is None or _st["passes"] is None or _st.get("unrec"):
+            claim_problems.append(f"{n}: wired to Measured but group {k} has no agreeing counts")
+            continue
+        if _st["cases"] == _st["passes"]:
+            if gen.REC_STATUS[k][0] != "measured":
+                claim_problems.append(f"{n}: wired to Measured but group {k}, with no failing case, is {gen.REC_STATUS[k][0]!r}")
+            continue
+        _fi = _fr.get("failed_ids") if _fr.get("failed_ids") is not None else (_fr.get("set_aside") or None)
+        if _fi is None or len(_fi) != _st["cases"] - _st["passes"] or not _st["tol"] or _fr.get("tol_issue"):
+            claim_problems.append(f"{n}: wired to Measured but group {k} has unknown failing ids, no tolerance or a tolerance issue")
+            continue
+        for c in _fi:
+            _n_sa += 1
+            if c in (_fr.get("set_aside") or []) or c in _noise.get(k, set()):
+                _src = "record" if c in (_fr.get("set_aside") or []) else "noise"
+            elif c in _wire.get(k, {}):
+                _src = _wire[k][c]
+            else:
+                claim_problems.append(f"{n}: wired to Measured but failing case {c!r} of group {k} is set aside under no rule")
+                continue
+            if _src in _SA_PLAIN and (c not in _li or _li[c][0] != _src or f"<strong>{_html.escape(_SA_PLAIN[_src])}</strong>" not in _li[c][1]
+                                      or "Evidence:" not in _li[c][1] or "Note:" not in _li[c][1]):
+                claim_problems.append(f"{n}: set-aside case {c!r} ({_src}) has no visible item naming its rule ({_SA_PLAIN[_src]}) with evidence and note on the page")
+    if _n_sa != int(_re.search(r"Measured, (\d+) case", ref_label[n]).group(1)):
+        claim_problems.append(f"{n}: label says {ref_label[n]!r} but its covering groups have {_n_sa} failing cases")
 # a group that sets cases aside has every unmatched case in the set-aside list (the rule is recomputed above from passes + set_aside == cases)
 for k, r in gen.FRESH.items():
     if r.get("set_aside") and (r["passes"] + len(r["set_aside"]) != r["cases"] or r["gaps"] or not r["tol"]):

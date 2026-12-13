@@ -1,0 +1,5 @@
+record	case id	element	type	R seed0 (oracle)	port (record)	R seed1	R seed2	R seed3	R seed4	R seed5	R seed6	R seed7	R seed8	R seed9	R seed10	R seed11	R seed12	R seed13	R seed14	R seed15	R seed16	R seed17	R seed18	R seed19	R seed20
+biasall_hettest	uk2_REML/hettest/boot=False	q:statistic[0]	NA_port	1.00197628e-15	NA	NA	NA	NA	NA	8.743006319e-16	1.686151219e-15	NA	-2.615429241e-15	-1.387778781e-15	NA	NA	NA	NA	NA	NA	2.043819659e-16	NA	1.945203258e-15	-9.415545267e-16	-1.561251128e-17
+biasall_hettest	uk2_REML/hettest/boot=False	q:pval[0]	NA_port	0.9999999747	NA	NA	NA	NA	NA	0.9999999764	0.9999999672	NA	1	1	NA	NA	NA	NA	NA	NA	0.9999999886	NA	0.9999999648	1	1
+biasall_hettest	uk2_REML/hettest/boot=False,test=wald	q:statistic[0]	NA_R	NA	-2.11682965e-48	1.347073414e-48	-1.710569414e-49	NA	NA	NA	1.731951532e-48	NA	NA	2.501707769e-48	NA	NA	NA	5.388293656e-48	NA	-3.421138829e-49	-1.000683107e-47	NA	1.231609978e-47	-2.587236239e-47	1.539512473e-48
+biasall_hettest	uk2_REML/hettest/boot=False,test=wald	q:pval[0]	NA_R	NA	1	1	1	NA	NA	NA	1	NA	NA	1	NA	NA	NA	1	NA	1	1	NA	1	1	1

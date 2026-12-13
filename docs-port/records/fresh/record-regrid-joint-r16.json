@@ -1,0 +1,72 @@
+{
+ "lane": "py-regrid-joint-r16: joint_tests() of regrid()ed grids, of the reference grid and of emmeans() results, compared with R 5.3-4",
+ "port": "python",
+ "date": "2026-12-11",
+ "r": "R 4.6.0 + metafor 5.3.4 (Rlib-5.3-4), emmeans 2.0.3",
+ "python": "worktree /Users/z3437171/metafor-work/metafor-py-m2 (PYTHONPATH=src); git state in port-state.txt",
+ "tolerance": {
+  "B": {
+   "rtol": 1e-06,
+   "atol": 1e-08
+  },
+  "E": "exact (labels, df1, notes, by columns, column names; column order, with or without by (r16))",
+  "T": "R stops: Python stops, same text after whitespace normalisation"
+ },
+ "groups": {
+  "regrid_joint_tests": {
+   "cases": 140,
+   "passed": 140,
+   "failed": 0,
+   "r_errors": 41,
+   "r_errors_same_text": 41,
+   "maxrel_B": 2.3725541273036583e-08,
+   "maxabs_B": 8.890290059682115e-09,
+   "not_counted_r_fit_failed": 0,
+   "failing_ids": []
+  },
+  "emmprep_joint_tests_direct": {
+   "cases": 12,
+   "passed": 12,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "maxrel_B": 1.1107259488442571e-10,
+   "maxabs_B": 8.675804519242547e-11,
+   "not_counted_r_fit_failed": 0,
+   "failing_ids": []
+  },
+  "emmtable_joint_tests": {
+   "cases": 4,
+   "passed": 4,
+   "failed": 0,
+   "r_errors": 0,
+   "r_errors_same_text": 0,
+   "maxrel_B": 8.632319000185246e-15,
+   "maxabs_B": 4.9960036108132044e-15,
+   "not_counted_r_fit_failed": 0,
+   "failing_ids": []
+  }
+ },
+ "failures": [],
+ "by_cause": {
+  "confounded-NA": {
+   "cls": "port bug",
+   "cause": "additive model (g + h [+ x]) with a finite-df test (t, knha) regridded to the g*h cells: R returns the terms g and h and a '(confounded)' row with NA df2, F.ratio and p.value (its failed solve in the confounded part is caught); Python raises ValueError 'numbers of columns of arguments do not match' (the _SingularJoint of the confounded block, mf_options.py _joint_tests_slice, becomes an error instead of an NA row). With test z (df Inf) R itself stops with that message and Python matches (regrid/f04, f17, f25 pass).",
+   "ids": []
+  },
+  "emmtable-gap": {
+   "cls": "port gap",
+   "cause": "joint_tests of an emmeans() result: the Python object (EmmTable) has no joint_tests method; R's emmGrid has it",
+   "ids": []
+  }
+ },
+ "total": {
+  "cases": 156,
+  "passed": 156
+ },
+ "col_order_equal_among_by_cases": {
+  "equal": 42,
+  "different": 0
+ },
+ "jitter": "out-r-jitter.json: 1e-12 on the first yi of each data set; R-noise sensitive failing cases: 0 of the failing cases"
+}
