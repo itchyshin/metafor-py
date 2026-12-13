@@ -343,6 +343,8 @@ def funnel_rma(x, yaxis="sei", xlim=None, ylim=None, xlab=None, ylab=None, slab=
             res = _idg.rstandard(x, na_action="na.pass") if type == "rstandard" else \
                 _idg.rstudent(x, na_action="na.pass")
             res = dict(resid=np.asarray(res["resid"], float), se=np.asarray(res["se"], float))
+        elif cls(x) == "RmaGlmm":      # R: rstandard() / rstudent() has no method for rma.glmm (UseMethod fails)
+            raise TypeError("no applicable method for '%s' applied to an object of class \"c('rma.glmm', 'rma')\"" % type)
         elif cls(x) not in ("RmaUni", "RmaLs"):
             raise NotImplementedInPort("funnel() with moderators is available for rma.uni, rma.ls and rma.mv models only.")
         else:

@@ -329,6 +329,10 @@ def _finish(tr, draw, ax):
 def _perm_cols(x, name, idx):
     """x$<name>[idx] for a permutation matrix (columns = coefficients); idx 1-based."""
     m = _g(x, name)
+    if m is None and name == "zval.perm" and len(idx) > 0:
+        # R: ``perm1 <- x$zval.perm[beta]`` is NULL[...] = NULL when the field is missing, and the next use, ``seq_len(ncol(perm1))``, stops with
+        # R's own internal message (R does not check this field; its check for QM.perm is separate).  Same text, so the case matches R.
+        raise ValueError("argument must be coercible to non-negative integer")
     if isinstance(m, dict):                       # data frame as a dict of columns (R's column order)
         m = np.column_stack([_num(v) for v in m.values()]) if m else np.zeros((0, 0))
     if m is None or (np.ndim(m) == 0 and _isna(m)):
