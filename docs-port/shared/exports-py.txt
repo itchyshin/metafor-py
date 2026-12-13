@@ -286,6 +286,7 @@ model_matrix_rhs
 formula
 update
 summary
+summary_rma
 plot
 head
 tail

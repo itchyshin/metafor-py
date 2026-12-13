@@ -118,6 +118,7 @@ MANUAL = {
     "head_escalc": [("head.escalc", "methods.escalc")], "summary_escalc": [("summary.escalc", "print.escalc")],
     "aggregate_escalc": [("aggregate.escalc", "aggregate.escalc")], "format_escalc": [("format.escalc", "print.escalc")],
     "profile": [("profile.rma.uni", "profile.rma"), ("profile.rma.mv", "profile.rma")],
+    "summary_rma": [("summary.rma", "print.rma")],      # exported 13 December 2026 (commit 4ee23ce5); the contract lists summary.rma only as the method Rma.summary
 }
 # R class behind an exported type (stated only where the port's own type docs or export lists say so)
 TYPE_R = {"Escalc": "escalc", "Rma": "rma", "RmaUni": "rma.uni", "RmaLs": "rma.ls", "RmaMh": "rma.mh", "RmaPeto": "rma.peto",

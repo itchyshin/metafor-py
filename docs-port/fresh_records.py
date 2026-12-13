@@ -88,6 +88,13 @@ _R4_LANE = {'rc': 'py-rcontainers-r4-13dec/py-w2-r-containers'}
 # Made by planning/w5/<lane>/wiring/make_r5_records.py; copy them again by hand if a lane re-runs.
 _F.update({'rp': 'record-r5-rp.json', 'pf': 'record-r5-pf.json', 'rt': 'record-r5-rt.json'})
 _R5_LANE = {'rp': 'py-profile-family-postfix-13dec/rp', 'pf': 'py-profile-family-postfix-13dec/profmat', 'rt': 'py-rmals-mv-postfix-13dec/rt'}
+# 13 December 2026 (planning round 14dec): post-fix reruns, Python side only, on the COMMITTED source of git commit 9c23b26f (git archive export, no uncommitted edit used; the commit holds
+# the integration of 13 December: glmm, conv_fivenum qe, selmodel start values, regtest model='lm', the Escalc class, escalc and plot fixes).  Records are copies of the lane records in
+# planning/w5/docs-wire-py-14dec/<key> (annotated with the commit; provenance fields only), with the keys they lack filled from the record they supersede, which stays in records/fresh.
+# Made by planning/w5/docs-wire-py-14dec/scripts/make_r6_records.py; copy them again by hand if a lane re-runs.  Only comparisons whose outcomes changed, or whose record the
+# owner's decision 8 needs (fits: the permutest_by_class table), are rewired; the plots comparison was rerun too and gave the same outcomes, so its record is kept.
+_F.update({'rt': 'record-r6-rt.json', 'bt': 'record-r6-bt.json', 'infl': 'record-r6-infl.json', 'pl': 'record-r6-pl.json', 'pd': 'record-r6-pd.json', 'pf': 'record-r6-pf.json', 'fits': 'record-r6-fits.json', 'as': 'record-r6-as.json', 'escalc': 'record-r6-escalc.json', 'oe': 'record-r6-oe.json'})
+_R6_LANE = {'rt': 'docs-wire-py-14dec/rt', 'bt': 'docs-wire-py-14dec/bt', 'infl': 'docs-wire-py-14dec/infl', 'pl': 'docs-wire-py-14dec/pl', 'pd': 'docs-wire-py-14dec/pd', 'pf': 'docs-wire-py-14dec/pf', 'fits': 'docs-wire-py-14dec/fits', 'as': 'docs-wire-py-14dec/as', 'escalc': 'docs-wire-py-14dec/escalc', 'oe': 'docs-wire-py-14dec/oe'}
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -405,8 +412,13 @@ _FIT_SPEC = [
     ("fits_uni", "uni", "rma_uni fits (16 tau2 estimators, test z/t/knha, moderators, weights, subset, missing values, k = 1 and 2, error paths)", ["rma", "rma_uni"], ""),
     ("fits_uni_print", "uni_print", "print of rma_uni fits (8 methods by 16 models, plus edge cases)", ["rma", "rma_uni"], ""),
     # uni_methods, ls_methods, sel_methods, mv_methods and glmm_methods are split per function (see _build_itemised)
-    ("fits_permutest", "permutest", "permutest for rma_uni and rma_ls (exact, seeded random, permci, print)", ["permutest", "permutest_ls"],
-     "Exact permutation was run only for k up to 8; the random version uses a shared seed on both sides."),
+    # Owner decision 8 (14 December 2026): the permutest record group is split by the R model class of each case (read from the case specification, never from a result),
+    # because the port has one exported name per class: rma_ls cases go to permutest_ls, every other case (rma_uni, and the one rma_mv error case) to permutest.
+    # The counts of each part are the "permutest_by_class" table of the fits record (planning/w5/docs-wire-py-14dec/scripts/permutest_by_class.py), which must add up to the record group.
+    ("fits_permutest", "permutest", "permutest for rma_uni (exact, seeded random, permci, print; and the error case of an rma_mv fit)", ["permutest"],
+     "Exact permutation was run only for k up to 8; the random version uses a shared seed on both sides. The rma_ls cases of the same comparison are counted for permutest_ls (owner decision of 14 December 2026: a shared record is split by R model class where the package has one name per class)."),
+    ("fits_permutest_ls", "permutest_ls", "permutest for rma_ls (exact, seeded random, permci, print)", ["permutest_ls"],
+     "Exact permutation was run only for k up to 8; the random version uses a shared seed on both sides. The other cases of the same comparison (rma_uni, and the error case of an rma_mv fit) are counted for permutest (owner decision of 14 December 2026: a shared record is split by R model class where the package has one name per class)."),
     ("fits_mv", "mv", "rma_mv fits (nested, crossed, CS/HCS/UN/UNR/DIAG/ID/AR/HAR/CAR, random slopes, V, W and R matrices, 14 optimisers, errors)", ["rma_mv"],
      "Optimisers hjk, nmk and mads need the R package dfoptim, which is not installed, so R's error text there is a missing-package message."),
     ("fits_mv_print", "mv_print", "print of rma_mv fits", ["rma_mv"], ""),
@@ -515,6 +527,24 @@ _R5_REPAIR = {
 }
 
 
+_R6_WHO = ("; post-fix rerun of 13 December 2026 on the committed source of the package (git commit 9c23b26f, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances "
+           "(post-fix rerun, not blind; comparison folder {lane})")
+_R6_REPAIR = {
+    "pd": ("Script repair of 13 December 2026, made after the results were seen (not blind): the record script asserted that every case with a typed cause still failed, which stopped it once "
+           "the plot_permutest case without zval.perm matched after the fix; it now asserts only that every failing case has a typed cause. No case, R value, tolerance or outcome changed."),
+}
+
+
+def _r6_state(fid: str) -> str:
+    """Run-state sentence of a comparison whose counts come from the post-fix rerun of 13 December 2026 on commit 9c23b26f (interpreter and NumPy read from the record)."""
+    d = _J[fid]
+    assert d.get("port_commit", "").startswith("9c23b26f"), fid
+    m = re.match(r"Python (\S+), NumPy (\S+?),", d["python"]) if isinstance(d.get("python"), str) else None
+    env = f" on Python {m[1]} and NumPy {m[2]} and" if m else ""
+    return (f"State of the package at run time: the counts given here are from the rerun of 13 December 2026,{env} the committed source of git commit 9c23b26f (not a released version); "
+            "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
+
+
 def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_same, max_gap, count_issues, tol_issue, gaps, set_aside=(), failed_ids=None):
     """set_aside: ids of the unmatched cases that the record classes as R numerical noise, given ONLY when every unmatched case of the group is one of them
     (then gaps is False unless something else is listed); status_policy.policy() reads Measured for such a group and the name-level label is 'Measured, K cases set aside'."""
@@ -542,6 +572,12 @@ def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_sam
         who = (who or "") + _R14_WHO.format(lane=_R14_LANE[fid])
     if fid in _R14_REPAIR:
         note = (note + " " if note else "") + _R14_REPAIR[fid]
+    if fid in _R6_LANE:
+        who = (who or "") + _R6_WHO.format(lane=_R6_LANE[fid])
+        if fid not in _W2_NOTE:
+            note = (note + " " if note else "") + _r6_sentence(fid).strip()
+        if fid in _R6_REPAIR:
+            note = (note + " " if note else "") + _R6_REPAIR[fid]
     e = dict(file_id=fid, cases=cases, passes=passes, tol=tol, gaps=gaps, label=label, rc=f"{cases}", py=py, gap=gap, note=note, who=who,
              r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside, failed_ids=None if failed_ids is None else list(failed_ids))
     e["line"] = quote_row(key, e)
@@ -645,18 +681,30 @@ def _build_fits(d: dict) -> dict:
     fails: dict = {}
     for f in d.get("failures", []):
         fails.setdefault(f["group"], []).append(f)
+    byc = d.get("permutest_by_class")      # owner decision 8 (14 December 2026): the permutest group split by R model class
+    if byc is None or set(byc) != {"permutest", "permutest_ls"}:
+        raise SystemExit(f"{DIR / _F['fits']}: no permutest_by_class table with the parts permutest and permutest_ls (owner decision 8)")
+    for k in ("cases", "passed", "failed", "r_errors", "r_errors_same_text", "kindA", "kindB", "kindS"):
+        if sum(p[k] for p in byc.values()) != grp["permutest"][k]:
+            raise SystemExit(f"{DIR / _F['fits']}: the permutest_by_class parts do not add up to the permutest group for {k}")
+    if sorted(i for p in byc.values() for i in p["failing_ids"]) != sorted(f["id"] for f in fails.get("permutest", [])):
+        raise SystemExit(f"{DIR / _F['fits']}: the permutest_by_class failing ids are not the failures of the permutest group")
     for key, gname, label, _names, extra in _FIT_SPEC:
-        if gname not in grp:
+        if gname in byc:
+            g = byc[gname]
+            fails[gname + " (by class)"] = [f for f in fails.get("permutest", []) if f["id"] in set(g["failing_ids"])]
+        elif gname not in grp:
             raise SystemExit(f"{DIR / _F['fits']}: group {gname!r} not found (groups: {sorted(grp)}); update _FIT_SPEC in fresh_records.py")
-        g = grp[gname]
+        else:
+            g = grp[gname]
         cases, passes, r_err, r_same = g["cases"], g["passed"], g["r_errors"], g["r_errors_same_text"]
         ci = _base_issues(cases, passes, r_err, r_same)
         if g["passed"] + g["failed"] != g["cases"]:
             ci.append(f"passed {g['passed']} + failed {g['failed']} is not {g['cases']} R cases")
-        fl = fails.get(gname, [])
+        fl = fails.get(gname + " (by class)" if gname in byc else gname, [])
         if len(fl) != g["failed"]:
             ci.append(f"{g['failed']} failed cases but {len(fl)} listed in the record's failure list")
-        prop = d.get("struct_proposal_for_gen_py", {}).get(gname)
+        prop = None if gname in byc else d.get("struct_proposal_for_gen_py", {}).get(gname)
         if prop is not None and (prop["cases"], prop["passes"]) != (cases, passes):
             ci.append(f"the record's own proposal gives {prop['passes']} of {prop['cases']}, its table {passes} of {cases}")
         tol, tol_issue = _tol_fits(d, g)
@@ -917,6 +965,8 @@ _BASE_TAG = "[generic on a base object]"
 
 def _postfix_note(fid: str, d: dict) -> str:
     what, fixes = _POSTFIX[fid]
+    if fid in _R6_LANE:      # the run history below describes the runs before the rerun of 13 December 2026, whose sentence is added in _entry
+        d = json.loads((DIR / d["superseded_record"]).read_text(encoding="utf-8"))
     t = d["total"]
     rr = d.get("rerun")
     now_ids = {f["id"] for f in d.get("failures", [])}
@@ -1154,6 +1204,35 @@ def _ri_breakdown(d: dict) -> str:
             "(models whose R fit stops, and print calls that stop in R).")
 
 
+# Owner decision 8 (14 December 2026): a record shared by a generic name and its per-class name is split by the R model class of each case (the record's by_class table,
+# made from the case specification): rma_mv cases go to the _mv name under the key below, every other class stays with the generic name under the record's own key.
+# cooks.distance is NOT split: the influence record (infl_cooks_distance, 29 cases, 18 matched) holds 10 failing rma_mv cooks.distance cases but has no by-class
+# table, so it cannot be split, and the shared name cooks_distance_mv must not be shown as Measured on the ri part alone.
+_RI_SPLIT = {"ri_dfbetas_fresh": ("dfbetas", "dfbetas_mv", "ri_dfbetas_mv_fresh"),
+             "ri_ranef_fresh": ("ranef", "ranef_mv", "ri_ranef_mv_fresh")}
+
+
+def _ri_parts(d: dict, rid: str, names: list, bn: dict, bf: dict):
+    """[(key, names, by-name counts, by-function counts)] of one ri record group: the group itself, or its two parts by R model class (owner decision 8)."""
+    if rid not in _RI_SPLIT:
+        return [(rid, names, bn, bf)]
+    gen_, mvn, mvkey = _RI_SPLIT[rid]
+    assert sorted(names) == sorted([gen_, mvn]) or sorted(_PY_NAME.get(x, x) for x in names) == sorted([gen_, mvn]), (rid, names)
+    cls_of = {f["id"]: f["group"] for f in d["failures"]}
+    out = []
+    for key, nm, keep in ((rid, gen_, lambda c: c != "rma.mv"), (mvkey, mvn, lambda c: c == "rma.mv")):
+        cl = [c for c in bf["by_class"] if keep(c)]
+        s = {k: sum(bf["by_class"][c][k] for c in cl) for k in ("cases", "passed", "failed", "skipped", "r_errors", "r_errors_same_text", "kindA", "kindB", "kindS")}
+        s["skipped_unassigned"] = bf["skipped"] - sum(bf["by_class"][c]["skipped"] for c in bf["by_class"])   # skipped cases the by_class table does not hold
+        ids = [i for i in bn.get("failing_ids", []) if cls_of[i] in cl]
+        pbn = dict(cases=s["cases"] - s["skipped"], passed=s["passed"], failed=s["failed"], failing_ids=ids, classes=cl)
+        out.append((key, [nm], pbn, s))
+    tot = {k: sum(p[3][k] for p in out) for k in ("cases", "passed", "failed", "skipped", "r_errors", "r_errors_same_text")}
+    assert tot["cases"] - tot["skipped"] == bf["cases"] - bf["skipped"] and all(tot[k] == bf[k] for k in ("passed", "failed", "r_errors", "r_errors_same_text")), (rid, tot)
+    assert sum(len(p[2]["failing_ids"]) for p in out) == len(bn.get("failing_ids", [])), rid
+    return out
+
+
 def _build_resid(fid: str = "ri") -> dict:
     out, d = {}, _J[fid]
     fails = {f["id"]: f for f in d["failures"]}
@@ -1166,8 +1245,13 @@ def _build_resid(fid: str = "ri") -> dict:
         bn = d["by_name"][names[0]]
         assert all(d["by_name"][x]["record_id"] == rid and d["by_name"][x]["cases"] == bn["cases"] for x in names)
         fn = bn["r_function"]
-        bf = d["by_function"][fn]
-        key = rid
+        for key, pnames, bn, bf in _ri_parts(d, rid, names, bn, d["by_function"][fn]):
+            _build_resid_one(out, fid, d, fails, brk, setup, rid, key, pnames, bn, bf, fn)
+    return out
+
+
+def _build_resid_one(out, fid, d, fails, brk, setup, rid, key, names, bn, bf, fn):
+    if True:
         assert key not in out and key not in KEYS and key not in ITEM_NAMES, key
         cases, passes, ids = bn["cases"], bn["passed"], bn.get("failing_ids", [])
         r_err, r_same = bf["r_errors"], bf["r_errors_same_text"]
@@ -1185,12 +1269,20 @@ def _build_resid(fid: str = "ri") -> dict:
             by.setdefault(_ri_reading(f) if f else _NO_READING, []).append(i)
         nz = sum(1 for i in ids if i in fails and fails[i]["klass"].startswith("R numerical"))
         failed = cases - passes
-        py = (f"{passes} of the {cases} compared R cases matched, {failed} did not; {bf['skipped']} further cases were skipped and are not counted; "
+        _skip = (f"{bf['skipped']} further cases were skipped and are not counted" if "skipped_unassigned" not in bf else
+                 f"{bf['skipped']} further cases of this part were skipped and are not counted (the comparison of {fn} as a whole skipped {bf['skipped'] + bf['skipped_unassigned']}, which its record does not assign to a model class)")
+        py = (f"{passes} of the {cases} compared R cases matched, {failed} did not; {_skip}; "
               f"{r_err} of the compared cases are R errors, which Python also raised with the same text in {r_same}")
         if failed:
             py += f"; of the {failed} that did not match, {nz} were classed as R numerical noise and {failed - nz} as differences of the package"
-        note = (f"All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv) and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); "
-                f"each case is counted for the R function its call exercises{', and the names ending in _mv are exercised through the generic' if len(names) > 1 else ''}. "
+        _cl = bn.get("classes")
+        _scope = ("All six model classes (rma_uni, rma_ls, rma_mh, rma_peto, rma_glmm, rma_mv)" if _cl is None else
+                  "The rma_mv cases of this comparison only" if _cl == ["rma.mv"] else
+                  "The model classes other than rma_mv (" + ", ".join(c.replace(".", "_") for c in _cl) + ")")
+        _split = ("" if _cl is None else " Owner decision of 14 December 2026: the comparison of " + fn + " is split by R model class, because the package has one name per class; "
+                  + ("the rma_mv cases are counted here and the other classes for " + _RI_SPLIT[rid][0] + "." if _cl == ["rma.mv"] else "the rma_mv cases are counted for " + _RI_SPLIT[rid][1] + "."))
+        note = (f"{_scope} and edge inputs (missing values, k = 1, 2 and 3, ties, zero variance, zero cells); "
+                f"each case is counted for the R function its call exercises{', and the names ending in _mv are exercised through the generic' if len(names) > 1 else ''}.{_split} "
                 f"Closed-form fits are held to the kind A tolerance and iterative or optimiser fits to kind B, fixed per model before the run. {brk} "
                 "A second check on the first comparison re-counted every figure and re-ran failing cases by hand; it noted that 502 matches had R names or labels that the Python result lacked "
                 "(names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. "
@@ -1200,11 +1292,12 @@ def _build_resid(fid: str = "ri") -> dict:
         note = " ".join([note, post])
         sa = _set_aside(fid, d, ids)
         # failed_ids: the by-name "failing_ids" of the lane record file _F[fid] (a count that disagrees is a count issue above); read only by the setaside_wire.json wiring
-        out[key] = _entry(key, fid, cases, passes, tol, f"{fn} on all six model classes and edge inputs", py, _lane_gap(list(by.items())), note, WHO_RI, r_err, r_same, None, ci, tol_issue, failed > 0 and not sa, sa,
+        _lab = (f"{fn} on all six model classes and edge inputs" if _cl is None else f"{fn} on rma_mv fits and edge inputs" if _cl == ["rma.mv"] else
+                f"{fn} on the model classes other than rma_mv, and edge inputs")
+        out[key] = _entry(key, fid, cases, passes, tol, _lab, py, _lane_gap(list(by.items())), note, WHO_RI, r_err, r_same, None, ci, tol_issue, failed > 0 and not sa, sa,
                           failed_ids=ids)
         out[key]["postfix"] = post       # shown again in this group's row on the Verification page
         ITEM_NAMES[key] = [_PY_NAME.get(x, x) for x in names]
-    return out
 
 
 # ---- predict, confint, anova, coef, vcov, fitstats, logLik, AIC, BIC, summary
@@ -1399,6 +1492,8 @@ def _oe_who() -> str:
 
 
 # round 12: the post-fix reruns of the same day (Python side only, against the stored R results; not blind to the fixes or to the cases that failed before)
+_J6_NOW = {k: _J[k] for k in _R6_LANE}     # the post-fix rerun of 13 December 2026 (commit 9c23b26f)
+_J.update({k: json.loads((DIR / _J[k]['superseded_record']).read_text(encoding='utf-8')) for k in _R6_LANE})     # narratives below describe the runs before it
 _W2_WHO_RERUN = {
     "pf": "first comparison on 6 December 2026 (1106 of 1238 compared); post-fix rerun the same day of the Python side only (1147 of 1238) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
     "bt": "first comparison on 6 December 2026 (5105 of 5317 compared); post-fix rerun the same day of the Python side only (5125 of 5317) against the same stored R results, tolerances and comparison script, not blind to the fixes (R 4.6.0, metafor 5.3.4)",
@@ -1858,6 +1953,23 @@ _W2_NOTE["rc"] += (" One line of the comparison script was repaired on 8 Decembe
                    "for the printed case of a plain data frame, R calls the generic print() and the script called the escalc printer, which R would also reject. "
                    "The repair alone changed no outcome.")
 _W2_NOTE["pl"] += _pl_now()
+_J.update(_J6_NOW)
+
+
+def _r6_sentence(fid: str) -> str:
+    """The rerun of 13 December 2026 on commit 9c23b26f, read from the record (its rerun_14dec_flips block, made from the outcome of every case in the two runs)."""
+    r = _J[fid]["rerun_14dec_flips"]
+    fx, rg = r["to_matched"], r["to_not_matched"]
+    ids = lambda v: ", ".join(v[:8]) + (f" and {len(v) - 8} more" if len(v) > 8 else "")
+    return (f" On 13 December 2026 the Python side alone was run again on the committed source of git commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): "
+            f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched"
+            + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched")
+            + f"; the comparison as a whole now matches {r['passed_new']} of {r['cases']} cases ({r['passed_prev']} before).")
+
+
+for _k in _R6_LANE:
+    if _k in _W2_NOTE:
+        _W2_NOTE[_k] += _r6_sentence(_k)
 
 
 _W2_VERIF = {
@@ -1979,7 +2091,7 @@ def _build_w2(fid: str) -> dict:
             _last = [w for w, rows in hist if key in rows][-1]
             py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the {_last}, not matched now)" if regr else "")
             extra.insert(0, hsent)
-        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
+        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO,
                           r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
@@ -2588,6 +2700,11 @@ def build() -> dict:
             who = (who or "") + _R5_WHO.format(lane=_R5_LANE[fid])
             if fid in _R5_REPAIR:
                 note = (note + " " if note else "") + _R5_REPAIR[fid]
+        if fid in _R6_LANE:
+            who = (who or "") + _R6_WHO.format(lane=_R6_LANE[fid])
+            note = (note + " " if note else "") + _r6_sentence(fid).strip()
+            if fid in _R6_REPAIR:
+                note = (note + " " if note else "") + _R6_REPAIR[fid]
         out[key] = dict(file_id=fid, cases=cases, passes=passes, tol=tol if tol_ok else None, gaps=bool(prop["gaps"]), label=label, rc=f"{cases}", py=py,
                         gap=gap or ("none among the cases run" if not failed else ""), note=note, who=who, r_err=r_err, r_err_same=r_same, max_gap=mg,
                         count_issues=_base_issues(cases, passes, r_err, r_same),

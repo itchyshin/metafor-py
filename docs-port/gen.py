@@ -544,7 +544,8 @@ put(S_INF, "anova predict")                            # meth_<fn>, fits_uni_m_<
 put(S_INF, "blup")
 put(S_INF, "ranef")
 put(S_INF, "confint", ["confint_varcomp"])
-put(S_INF, "permutest permutest_ls", ["fits_permutest"])
+put(S_INF, "permutest", ["fits_permutest"])
+put(S_INF, "permutest_ls", ["fits_permutest_ls"])      # owner decision 8 (14 December 2026): the permutest record is split by R model class
 put(S_INF, "robust", ["robust", "fits_club"])
 # Diagnostics
 put(S_DIAG, "influence dfbetas leave1out cumul")      # infl_<fn>, iprint_<fn>
