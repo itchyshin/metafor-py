@@ -287,7 +287,7 @@ def df_lines(rownames, colnames, cols, gap=1, left_cols=()):
     widths = [max([len(colnames[j])] + [len(c) for c in cols[j]]) for j in range(len(cols))]
     chunks, cur, tot = [], [], rw
     for j, w in enumerate(widths):
-        if cur and tot + gap + w > _WIDTH:
+        if cur and tot + gap + w >= _WIDTH:   # R printMatrix: a column is added only while width + w[j] < R_print.width
             chunks.append(cur)
             cur, tot = [], rw
         cur.append(j)

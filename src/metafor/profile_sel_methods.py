@@ -15,10 +15,9 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
-from scipy import stats
 
 from ._selmodel import RmaUniSelmodel, selmodel
-from .profile_likelihood import ProfileError, _collect, _seq_len_out, _steps, _ylim
+from .profile_likelihood import ProfileError, _QNORM_995, _collect, _seq_len_out, _steps, _ylim
 
 _FE = ("FE", "EE", "CE")
 
@@ -100,7 +99,7 @@ def profile_selmodel(fitted, tau2=None, delta=None, xlim=None, ylim=None, steps=
         raise ProfileError("No such 'delta' component in the model.")
     if delta is not None and dfix[int(delta[0]) - 1]:
         raise ProfileError("Specified 'delta' component was fixed.")
-    z = stats.norm.ppf(0.995)
+    z = _QNORM_995                          # R: qnorm(0.995), bit for bit
     if tau2 is not None:
         comp, pos, vc = "tau2", None, float(x.tau2)
     else:

@@ -196,14 +196,23 @@ def matreg(y=None, x=None, R=None, n=None, V=None, cov=False, means=None, ztor=F
     Rxx = R[np.ix_(xi, xi)]
 
     def _chol2inv(M):
-        L = np.linalg.cholesky(M)
-        Li = np.linalg.inv(L)
-        return Li.T @ Li
+        # R: chol2inv(chol(M)): LAPACK dpotrf then dpotri on the upper triangle, the lower triangle filled from the upper
+        from scipy.linalg import lapack
+        c, info = lapack.dpotrf(np.asarray(M, dtype=float), lower=0, clean=1)
+        if info != 0:
+            raise np.linalg.LinAlgError("the leading minor of order %d is not positive" % info)
+        inv, info = lapack.dpotri(c, lower=0)
+        if info != 0:
+            raise np.linalg.LinAlgError("element (%d, %d) is zero, so the inverse cannot be computed" % (info, info))
+        inv = np.triu(inv)
+        return inv + np.triu(inv, 1).T
     try:
         invRxx = _chol2inv(Rxx)
     except np.linalg.LinAlgError:
         if nearpd:
-            warnings.warn("Cannot invert R[x,x] matrix. Using nearPD(). Treat results with caution.", MetaforWarning)
+            # R: message(), not warning() -- to stderr, as the port's other message() calls
+            import sys
+            sys.stderr.write("Cannot invert R[x,x] matrix. Using nearPD(). Treat results with caution.\n")
             Rxx = _nearpd_corr(Rxx)
             try:
                 invRxx = _chol2inv(Rxx)

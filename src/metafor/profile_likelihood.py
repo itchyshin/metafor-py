@@ -15,9 +15,15 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
-from scipy import stats
 
 from ._mv_optim import refit_guard
+from ._fma import rfma as _rfma
+from ._rtet_pnorm import qnorm as _r_qnorm_lower
+
+# R's qnorm(0.995), bit for bit (nmath qnorm.c, fused as R's arm64 build).  profile() sets its default grid with it;
+# scipy's norm.ppf(0.995) is one unit in the last place larger, which moves the end point of the grid (R's seq() keeps
+# it exactly) and so the refit there.
+_QNORM_995 = _r_qnorm_lower(0.995, _rfma)
 
 
 class ProfileError(ValueError):
@@ -136,8 +142,8 @@ def profile_rma_uni(fitted, xlim=None, ylim=None, steps=20, lltol=1e-03, progbar
         if np.isnan(vc_lb) or np.isnan(vc_ub):
             se = getattr(x, "se_tau2", np.nan)
             se = np.nan if se is None else float(se)
-            vc_lb = max(0, tau2 - stats.norm.ppf(0.995) * se) if not np.isnan(se) else np.nan
-            vc_ub = max(0.1, tau2 + stats.norm.ppf(0.995) * se) if not np.isnan(se) else np.nan
+            vc_lb = max(0, tau2 - _QNORM_995 * se) if not np.isnan(se) else np.nan     # R: qnorm(0.995)
+            vc_ub = max(0.1, tau2 + _QNORM_995 * se) if not np.isnan(se) else np.nan
         if np.isnan(vc_lb) or np.isnan(vc_ub):
             vc_lb, vc_ub = max(0, tau2 / 4), max(0.1, tau2 * 4)
         if np.isnan(vc_lb) or np.isnan(vc_ub):

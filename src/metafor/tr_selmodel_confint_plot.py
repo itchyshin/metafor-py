@@ -26,7 +26,7 @@ from ._rhelp import quantile7 as _q7
 from scipy import stats
 
 from ._optim import uniroot
-from ._selmodel import RmaUniSelmodel, selmodel
+from ._selmodel import RmaUniSelmodel, selmodel, _r_qnorm4
 from .plot_common import finish
 from .plot_trace import Trace, coladj, rseq
 from .bias_tests import uniroot_ext
@@ -266,7 +266,7 @@ def confint_selmodel(x, parm=None, level=None, fixed=False, tau2=None, delta=Non
         if x.test in ("knha", "adhoc", "t"):
             crit = _qt_exact(level / 2, x.ddf, lower_tail=False)
         else:
-            crit = stats.norm.isf(level / 2)
+            crit = _r_qnorm4(level / 2, 0.0, 1.0, lower=False)   # R: qnorm(level/2, lower.tail=FALSE), bit for bit
         beta = np.asarray(x.beta, float).ravel()
         se = np.asarray(x.se, float).ravel()
         ci_lb, ci_ub = beta - crit * se, beta + crit * se

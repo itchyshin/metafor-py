@@ -327,6 +327,33 @@ def _bldiag(mats):
 # result class
 # ---------------------------------------------------------------------------
 
+class MvFactor:
+    """A grouping variable as R keeps it in mf.s, mf.g and mf.h of an rma.mv fit: a factor.
+
+    ``as_list()`` gives the values R holds (the level labels, e.g. "1/2" for the second school of the first
+    district); ``np.asarray()`` gives the 0-based level codes that the port's own helpers (ranef, robust,
+    predict) index with, so the helpers read the same object."""
+
+    def __init__(self, codes, levels):
+        self.codes = np.asarray(codes, dtype=int)
+        self.levels = [str(v) for v in levels]
+
+    def as_list(self):
+        return [self.levels[c] for c in self.codes]
+
+    def __len__(self):
+        return len(self.codes)
+
+    def __iter__(self):
+        return iter(self.codes)
+
+    def __array__(self, dtype=None, copy=None):
+        return self.codes if dtype is None else self.codes.astype(dtype)
+
+    def __repr__(self):
+        return "MvFactor(%r, levels=%r)" % (self.as_list(), self.levels)
+
+
 class RmaMv(Rma):
     """Fitted model of class c("rma.mv", "rma"); attribute names follow R ('.' -> '_')."""
     _chk = ("yi", "V", "X")
@@ -1471,7 +1498,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     ll_QE = -0.5 * k * math.log(2 * math.pi) - 0.5 * np.linalg.slogdet(V)[1] if not V0 else np.nan
 
     # ---- Hessian of the variance components (R: cvvc) -------------------------
-    hessian_, vvc = None, None
+    hessian_, vvc = np.nan, np.nan   # R: hessian <- NA_real_; vvc <- NA_real_
     if cvvc is True:
         cvvc = "varcor"
     if (not optbeta and method not in ("FE", "EE", "CE") and random is not None and isinstance(cvvc, str)
@@ -1588,12 +1615,20 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.measure, res.method, res.weighted, res.optbeta = measure, method, True, optbeta
     res.vccon, res.beta_fix, res.lambda1, res.lambda2 = vccon, ~beta_est, lambda1, lambda2
     res.na_action = na_action
-    res.opt_res = dict(par=par, **opt_info)
+    if opt_info.get("engine") == "nlminb" and not optbeta:
+        # R: opt.res is the list nlminb() returns: par (R's whole vector c(sigma2, tau2, rho, gamma2, phi) on the transformed scale, a
+        # term that is not in the model a single 0), objective, convergence, iterations, evaluations and message; the other
+        # entries (nfree, gnorm, engine, ...) are the port's own.
+        _start_r, _ = lik._r_start(par)
+        res.opt_res = dict(par=_start_r, objective=float(lik.negll(par)), **opt_info)
+    else:
+        res.opt_res = dict(par=par, **opt_info)
     res.test, res.dfs, res.ddf, res.s2w, res.btt, res.m = test, dfs, ddf, s2w, btt_, m
     res.level, res.control, res.verbose = lvl, control, verbose
     res.fit_stats = fit_stats
-    res.vc_fix = dict(sigma2=sigma2_fix if withS else None, tau2=tau2_fix if withG else None,
-                      rho=rho_fix if withG else None, gamma2=gamma2_fix if withH else None, phi=phi_fix if withH else None)
+    # R: vc.fix <- list(sigma2=sigma2.fix, tau2=tau2.fix, rho=rho.fix, gamma2=gamma2.fix, phi=phi.fix); NA for a component not in the model
+    res.vc_fix = dict(sigma2=sigma2_fix if withS else np.nan, tau2=tau2_fix if withG else np.nan,
+                      rho=rho_fix if withG else np.nan, gamma2=gamma2_fix if withH else np.nan, phi=phi_fix if withH else np.nan)
     res.withS, res.withG, res.withH, res.withR = withS, withG, withH, withR
     res.hessian, res.vvc, res.cvvc = hessian_, vvc, cvvc
     res.Rfix, res.R, res.Rscale = Rfix, ([None if rr is None else rr[0] for rr in R_in] if withR else None), Rscale
@@ -1618,7 +1653,15 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     res.struct = structs
     res.formulas = [g["formula"] for g in g_terms] + [None] * (2 - len(g_terms))
     res.random = random
-    res.mf_s, res.mf_g, res.mf_h = mf_s, mf_g, mf_h
+    # R: mf.s (list of factors), mf.g and mf.h (data frames of factors): the values R keeps are the level labels; MvFactor
+    # also gives the 0-based codes to the helpers.  An inner variable that is not a factor (GEN, GDIAG, SP*) keeps its codes.
+    def _mf_pub(T, mf_):
+        if T is None or mf_ is None:
+            return None
+        inner = MvFactor(mf_["inner"], T["inner_levels_f"]) if T["kind"] == "factor" else mf_["inner"]
+        return dict(inner=inner, outer=MvFactor(mf_["outer"], T["outer_levels_f"]))
+    res.mf_s = [MvFactor(c, lv) for c, lv in zip(mf_s, s_levels)] if withS else mf_s
+    res.mf_g, res.mf_h = _mf_pub(G_info, mf_g), _mf_pub(H_info, mf_h)
     # R: mf.r = lapply(random.plus, get_all_vars, data = data), then subset and NA removal
     mf_r = None
     if random is not None and method not in ("FE", "EE", "CE"):
@@ -1635,8 +1678,8 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
                 cols_[nm_] = v_[not_na] if len(v_) == len(not_na) else v_
             mf_r.append(cols_)
     res.mf_r = mf_r
-    res.mf_g_f = None if not withG else dict(inner=G_info["inner_codes"], outer=G_info["outer_codes"])
-    res.mf_h_f = None if not withH else dict(inner=H_info["inner_codes"], outer=H_info["outer_codes"])
+    res.mf_g_f = None if not withG else _mf_pub(G_info, dict(inner=G_info["inner_codes"], outer=G_info["outer_codes"]))
+    res.mf_h_f = None if not withH else _mf_pub(H_info, dict(inner=H_info["inner_codes"], outer=H_info["outer_codes"]))
     res.Z_S = Z_S if withS else None
     res.Z_G1, res.Z_G2 = (G_info["Z1"], G_info["Z2"]) if withG else (None, None)
     res.Z_H1, res.Z_H2 = (H_info["Z1"], H_info["Z2"]) if withH else (None, None)
@@ -1759,9 +1802,9 @@ def predict_rma_mv(x, newmods=None, intercept=None, tau2_levels=None, gamma2_lev
         else:
             k_new, X_new = x.k_f, x.X_f
             if x.withG:
-                tau2_levels = [x.g_levels_f[0][c] for c in x.mf_g_f["inner"]]
+                tau2_levels = [x.g_levels_f[0][c] for c in np.asarray(x.mf_g_f["inner"])]
             if x.withH:
-                gamma2_levels = [x.h_levels_f[0][c] for c in x.mf_h_f["inner"]]
+                gamma2_levels = [x.h_levels_f[0][c] for c in np.asarray(x.mf_h_f["inner"])]
     else:
         from .uni_methods import _resolve_named   # names matched to the model terms as in R
         nm = _resolve_named(newmods, x.p, x.int_incl, x.xnames, "newmods")

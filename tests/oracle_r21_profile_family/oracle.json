@@ -1,0 +1,18 @@
+{
+  "R": "R version 4.6.0 (2026-04-24)",
+  "metafor": "5.3.4",
+  "qnorm_0995": "0x1.49b4c64d6915fp+1",
+  "qnorm_upper": {
+    "a0025": "0x1.f5c0331eeff83p+0",
+    "a005": "0x1.a515209676abbp+0",
+    "a0005": "0x1.49b4c64d6915fp+1"
+  },
+  "sel_beta": {
+    "tau2": "0x1.a127b8af03589p-2",
+    "se_tau2": "0x1.8afc40ac95a16p-2",
+    "grid": ["0x0p+0", "0x1.1ee9fc5086f0ep-2", "0x1.1ee9fc5086f0ep-1", "0x1.ae5efa78ca695p-1", "0x1.1ee9fc5086f0ep+0", "0x1.66a47b64a8ad1p+0"],
+    "beta": "-0x1.9416d0bbaf60dp-1",
+    "se": "0x1.1fa64af1d7591p-1",
+    "ci_fixed": ["-0x1.9416d0bbaf60dp-1", "-0x1.e3ef9bc809a0ep+0", "0x1.3f632c3169002p-2"]
+  }
+}

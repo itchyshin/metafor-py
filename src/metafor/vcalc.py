@@ -49,6 +49,16 @@ def _is_vec(x):
     return np.ndim(x) <= 1
 
 
+def _eigen_sym(A):
+    """R: eigen(A, symmetric = TRUE): LAPACK dsyevr (jobz 'V', range 'A', uplo 'L', abstol 0), values in decreasing order.
+    numpy.linalg.eigh calls a different LAPACK routine (dsyevd), whose last bits differ from R's."""
+    from scipy.linalg import lapack
+    w, Z, _m, _isuppz, info = lapack.dsyevr(np.asfortranarray(A, dtype=float), compute_v=1, range="A", lower=1, abstol=0.0)
+    if info != 0:
+        raise np.linalg.LinAlgError("error code %d from Lapack routine 'dsyevr'" % info)
+    return w[::-1], Z[:, ::-1]
+
+
 def _nearpd_corr(x, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit=100):
     """Matrix::nearPD(x, corr=TRUE) (Higham 2002 with Dykstra's correction, then the final eigenvalue floor)."""
     x = (x + x.T) / 2
@@ -59,8 +69,7 @@ def _nearpd_corr(x, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit=100):
     while it < maxit and not converged:
         Y = X
         R = Y - D_S
-        d, Q = np.linalg.eigh(R)
-        d, Q = d[::-1], Q[:, ::-1]
+        d, Q = _eigen_sym(R)
         p = d > eig_tol * d[0]
         if not p.any():
             raise ValueError("Matrix seems negative semi-definite")
@@ -72,8 +81,7 @@ def _nearpd_corr(x, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit=100):
         conv = nrm(Y - X) / nrm(Y)
         it += 1
         converged = conv <= conv_tol
-    d, Q = np.linalg.eigh(X)
-    d, Q = d[::-1], Q[:, ::-1]
+    d, Q = _eigen_sym(X)
     Eps = posd_tol * abs(d[0])
     if d[n - 1] < Eps:
         d = np.where(d < Eps, Eps, d)
@@ -82,6 +90,10 @@ def _nearpd_corr(x, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit=100):
         D = np.sqrt(np.maximum(Eps, o_diag) / np.diag(X))
         X = D[:, None] * X * D[None, :]
     np.fill_diagonal(X, 1.0)   # R: if (corr) diag(X) <- 1, after the final eigenvalue floor
+    # R returns X as a "dpoMatrix" (symmetric, uplo "U"); the callers' as.matrix() of it reads the upper triangle only,
+    # so the lower triangle is the transpose of the upper (D * X * rep(D, each = n) above need not be exactly symmetric)
+    il = np.tril_indices(n, -1)
+    X[il] = X.T[il]
     return X
 
 

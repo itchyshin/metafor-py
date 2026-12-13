@@ -14,10 +14,9 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
-from scipy import stats
 
 from .rma_uni import RmaLs, _cols_dict, rma_uni
-from .profile_likelihood import ProfileError, _collect, _seq_len_out, _steps, _ylim
+from .profile_likelihood import ProfileError, _QNORM_995, _collect, _seq_len_out, _steps, _ylim
 
 
 def _one(val, x, pos):
@@ -82,7 +81,7 @@ def profile_rma_ls(fitted, alpha=None, xlim=None, ylim=None, steps=20, lltol=1e-
         if np.isnan(se):
             lb, ub = vc - 4 * abs(vc), vc + 4 * abs(vc)
         else:
-            z = stats.norm.ppf(0.995)
+            z = _QNORM_995                  # R: qnorm(0.995), bit for bit
             lb, ub = vc - z * se, vc + z * se
         if np.isnan(lb) or np.isnan(ub):
             raise ProfileError("Cannot set 'xlim' automatically. Please set this argument manually.")
