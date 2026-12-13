@@ -168,6 +168,56 @@ def _rsum(v):
     return float(s)
 
 
+# R's mean(), colMeans(), sd() and scale() for the starting values and the rescaling of X (PYFIX r21).  numpy's
+# pairwise sums differ from R's in the last bit, and the BFGS path of the optimiser amplifies a last-bit change of a
+# starting value into differences of 1e-6 to 1e-2 in the standard errors.
+
+def _r_mean(v):
+    """R: mean() of doubles (summary.c): long double sum divided by n, then one correction pass."""
+    x = [float(t) for t in np.ravel(np.asarray(v, float))]
+    n = len(x)
+    s = np.longdouble(0.0)
+    for t in x:
+        s += np.longdouble(t)
+    s /= n
+    if math.isfinite(float(s)):
+        c = np.longdouble(0.0)
+        for t in x:
+            c += np.longdouble(t) - s
+        s += c / n
+    return float(s)
+
+
+def _r_colmean(v):
+    """R: colMeans() of one column (array.c do_colsum): long double sum divided by n, no correction pass."""
+    x = np.ravel(np.asarray(v, float))
+    s = np.longdouble(0.0)
+    for t in x:
+        s += np.longdouble(float(t))
+    return float(s / len(x))
+
+
+def _r_sd(v):
+    """R: sd() = sqrt(var()) (cov.c, complete observations): the mean as in mean(), then the long double sum of the
+    squared deviations (not fused) divided by n - 1."""
+    x = [float(t) for t in np.ravel(np.asarray(v, float))]
+    n = len(x)
+    m = np.longdouble(_r_mean(x))
+    s = np.longdouble(0.0)
+    for t in x:
+        d = np.longdouble(t) - m
+        s += d * d
+    return math.sqrt(float(s / (n - 1)))
+
+
+def _r_scale(v):
+    """R: c(scale(v)) for one column: centred by colMeans(), then divided by sqrt(sum(v^2) / max(1, n - 1))."""
+    x = np.ravel(np.asarray(v, float))
+    c = x - _r_colmean(x)
+    sc = math.sqrt(_rsum(c * c) / max(1, len(c) - 1))
+    return c / sc
+
+
 class RmaUniSelmodel(RmaUni):
     """Class c("rma.uni.selmodel", "rma.uni", "rma")."""
 
@@ -697,20 +747,23 @@ def _ll_stepfun(par, ctx, delta_transf, tau2_transf, tau2_arg, beta_arg, delta_a
 def _ll_trunc(par, ctx, delta_transf, tau2_transf, tau2_arg, beta_arg, delta_arg, dofit=False):
     beta, tau2, delta = _unpack(par, ctx, delta_transf, tau2_transf, tau2_arg, beta_arg, delta_arg)
     yi, vi, X, subset, alt = ctx["yi"], ctx["vi"], ctx["X"], ctx["subset"], ctx["alternative"]
-    yhat = X @ beta
+    # R's arithmetic, as in _ll_cont and _ll_stepfun (PYFIX r21): X %*% beta, nmath dnorm(log=TRUE) and pnorm, the
+    # C library's log, and sum() left to right; scipy's logpdf / cdf and numpy's pairwise sum differ in the last bit
+    yhat = _r_matvec(X, beta)
     sei = np.sqrt(vi + tau2)
     steps = ctx["steps"][0]
     if np.isnan(steps):
         steps = delta[1]
+    steps = float(steps)
     s = subset
-    ll0i = stats.norm.logpdf(yi[~s], yhat[~s], sei[~s])
-    if alt == "greater":
-        ll1i = np.where(yi[s] > steps, 0.0, np.log(delta[0])) + stats.norm.logpdf(yi[s], yhat[s], sei[s]) \
-            - np.log(1 - (1 - delta[0]) * stats.norm.cdf(steps, yhat[s], sei[s]))
-    else:
-        ll1i = np.where(yi[s] < steps, 0.0, np.log(delta[0])) + stats.norm.logpdf(yi[s], yhat[s], sei[s]) \
-            - np.log(1 - (1 - delta[0]) * stats.norm.sf(steps, yhat[s], sei[s]))
-    llval = float(np.sum(ll0i) + np.sum(ll1i))
+    ll0i = _r_dnorm_log(yi[~s], yhat[~s], sei[~s])
+    lower = alt == "greater"     # R: pnorm(steps, yhat, sei, lower.tail = alternative == "greater")
+    with np.errstate(divide="ignore", invalid="ignore"):
+        keep = (yi[s] > steps) if lower else (yi[s] < steps)
+        pn = np.array([_r_pnorm4(steps, float(m), float(sd), lower) for m, sd in zip(yhat[s], sei[s])])
+        ll1i = (np.where(keep, 0.0, _rlog(delta[0])) + _r_dnorm_log(yi[s], yhat[s], sei[s])) \
+            - _rlog(1 - (1 - delta[0]) * pn)
+    llval = _rsum(ll0i) + _rsum(ll1i)
     if dofit:
         return {"ll": llval, "beta": beta, "tau2": tau2, "delta": delta}
     return -llval
@@ -809,10 +862,10 @@ def _typedef(type_, steps, stepsspec, steps_check, precspec, decreasing, yi, alt
                      delta_lb_excl=[False], delta_ub_excl=[False], delta_init=[1.0], delta_min=[0.0],
                      delta_max=[100.0], H0_delta=[1.0], delta_LRT=[True], pval_min=0.0, ll="trunc")
         else:
-            sdy = float(np.std(yi, ddof=1))
+            sdy = _r_sd(yi)        # R: sd(yi)
             d.update(deltas=2, delta_transf_fun=["exp", "I"], delta_inv_fun=["log", "I"], delta_lb=[0.0, -np.inf],
                      delta_ub=[np.inf, np.inf], delta_lb_excl=[False, False], delta_ub_excl=[False, False],
-                     delta_init=[1.0, float(np.mean(yi))],
+                     delta_init=[1.0, _r_mean(yi)],    # R: c(1, mean(yi))
                      delta_min=[0.0, (np.min(yi) - sdy) if alternative == "greater" else np.min(yi)],
                      delta_max=[100.0, np.max(yi) if alternative == "greater" else np.max(yi) + sdy],
                      H0_delta=[1.0, 0.0], delta_LRT=[True, False], pval_min=0.0, ll="trunc")
@@ -1078,8 +1131,8 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
     Xsave, mX = None, None
     if (not int_only) and int_incl and con["scaleX"]:
         Xsave = X.copy()
-        meanX = X[:, 1:].mean(axis=0)
-        sdX = X[:, 1:].std(axis=0, ddof=1)
+        meanX = np.array([_r_colmean(X[:, j]) for j in range(1, p)])     # R: colMeans(X[, 2:p, drop=FALSE])
+        sdX = np.array([_r_sd(X[:, j]) for j in range(1, p)])            # R: apply(X[, 2:p, drop=FALSE], 2, sd)
         is_d = np.array([_is_dummy(X[:, j]) for j in range(p)])
         mX = np.zeros((p, p))
         mX[0, 0] = 1.0
@@ -1087,7 +1140,7 @@ def _selmodel_impl(x, type=None, alternative="greater", prec=None, subset=None, 
         mX[1:, 1:] = np.diag(np.where(is_d[1:], 1.0, 1.0 / sdX))
         for j in range(p):
             if not is_d[j]:
-                X[:, j] = (X[:, j] - X[:, j].mean()) / X[:, j].std(ddof=1)
+                X[:, j] = _r_scale(X[:, j])      # R: apply(X[, !is.d, drop=FALSE], 2, scale)
 
     if con["beta_init"] is None:
         beta_init = np.ravel(np.asarray(x.beta, float))
