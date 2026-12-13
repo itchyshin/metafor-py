@@ -1001,30 +1001,6 @@
    ]
   }
  },
- "matreg": {
-  "cases": {
-   "profmat_matreg": [
-    {
-     "case": "matreg/ok/R-V-ill-conditioned/print",
-     "rule": "R3",
-     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-matreg.md in the repository's documentation folder (checked by a separate reviewer)",
-     "note": "One unit in the last digit of ci.lb of x2 (R -175788.5192, this package -175788.5193), relative gap 1.1e-11, inside the tolerance. The other failing elements of the same call are proven noise (next entry, ratio 1.0016, thin). R never prints exactly this package's token (0 of 20) because its printed ci.lb moves by up to 0.17."
-    },
-    {
-     "case": "matreg/ok/R-V-ill-conditioned",
-     "rule": "R1",
-     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-matreg.md in the repository's documentation folder (checked by a separate reviewer)",
-     "note": "Ill-conditioned matrix (r = 0.999999): R moves at least the gap under the jitter at all 7 failing elements; smallest ratio 1.0016 (R2: gap 2.9e-11, R moves 2.9e-11), a thin margin; 1.49 with a symmetric jitter. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
-    },
-    {
-     "case": "matreg/ok/R-n-ill-conditioned",
-     "rule": "R1",
-     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-matreg.md in the repository's documentation folder (checked by a separate reviewer)",
-     "note": "Ill-conditioned matrix (r = 0.999999): R moves at least the gap at all 5 failing elements; smallest ratio 1.0016 (thin), 1.49 with a symmetric jitter. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
-    }
-   ]
-  }
- },
  "profile_rma_ls": {
   "cases": {
    "profmat_profile_rma_ls": [

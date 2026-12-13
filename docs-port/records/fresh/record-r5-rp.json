@@ -1,0 +1,252 @@
+{
+ "group": "robust, profile (rma.uni, rma.mv, rma.ls, selmodel), confint for variance components, matreg, bldiag/blsplit/vec2mat: fresh comparison",
+ "oracle": {
+  "file": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-profile-family-postfix-13dec/rp/out-r.json",
+  "spec": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-profile-family-postfix-13dec/rp/spec.json",
+  "inputs": "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/py-profile-family-postfix-13dec/rp/inputs.json",
+  "producer": "R version 4.6.0 (2026-04-24), metafor 5.3.4 from /Users/z3437171/metafor-work/Rlib-5.3-4 (run_r.R asserts packageVersion == 5.3.4; R was run in this job)",
+  "cases_total": 450,
+  "R_error_cases": 78,
+  "inputs_description": "bundled data sets from the R package metadat (dat.bcg with RR, dat.konstantopoulos2011, dat.assink2016 with vcalc V at rho 0.6, dat.berkey1998, dat.normand1999, dat.hackshaw1998, dat.raudenbush1985, dat.bangertdrowns2004, dat.molloy2014), mtcars covariance, simulated correlation matrices for matreg (seeded), plus edge cases (missing values, two studies, one study, error paths)"
+ },
+ "python": {
+  "run": "metafor-py committed source, git commit fc082a3a (export-fc082a3a, PYTHONPATH=export-fc082a3a/src),  3.14.8, NumPy 2.5.5, SciPy 1.18.1; run_py.py then compare.py",
+  "by_family": {
+   "robust": {
+    "r_cases": 180,
+    "compared": 180,
+    "passed": 180,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 31,
+    "r_error_reproduced_with_same_text": 31,
+    "r_value_cases": 149,
+    "r_value_cases_passed": 149,
+    "tolerance_kind_A_cases": 144,
+    "tolerance_kind_B_cases": 36,
+    "numbers_compared": 579414,
+    "max_abs_gap_in_passing_value_cases_kindA": 9.677023626863956e-10,
+    "max_rel_gap_in_passing_value_cases_kindA": 8.905349605031281e-14,
+    "max_rel_gap_in_passing_value_cases_kindB": 1.1713531129897652e-11,
+    "failing_ids": [],
+    "causes": {}
+   },
+   "profile": {
+    "r_cases": 57,
+    "compared": 57,
+    "passed": 56,
+    "failed": 1,
+    "skipped": 0,
+    "r_error_cases": 6,
+    "r_error_reproduced_with_same_text": 6,
+    "r_value_cases": 51,
+    "r_value_cases_passed": 50,
+    "tolerance_kind_A_cases": 22,
+    "tolerance_kind_B_cases": 35,
+    "numbers_compared": 4852,
+    "max_abs_gap_in_passing_value_cases_kindA": 4.831690603168681e-13,
+    "max_rel_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindB": 1.5022276745436159e-09,
+    "failing_ids": [
+     "profile|mv/berkeyUN/tau2=2"
+    ],
+    "causes": {
+     "profile-mv-R-returns-NA-grid-point": 1
+    }
+   },
+   "profile_ls": {
+    "r_cases": 10,
+    "compared": 10,
+    "passed": 7,
+    "failed": 3,
+    "skipped": 0,
+    "r_error_cases": 1,
+    "r_error_reproduced_with_same_text": 1,
+    "r_value_cases": 9,
+    "r_value_cases_passed": 6,
+    "tolerance_kind_A_cases": 2,
+    "tolerance_kind_B_cases": 8,
+    "numbers_compared": 325,
+    "max_abs_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindB": 2.008576659948715e-07,
+    "failing_ids": [
+     "profile|ls/bcg-scale-ablat/alpha=2",
+     "profile|ls/bcg-mods-scale/alpha=1",
+     "profile|ls/bcg-mods-scale/alpha=2"
+    ],
+    "causes": {
+     "profile_ls-grid-gap-above-1e-6": 3
+    }
+   },
+   "profile_sel": {
+    "r_cases": 12,
+    "compared": 12,
+    "passed": 7,
+    "failed": 5,
+    "skipped": 0,
+    "r_error_cases": 2,
+    "r_error_reproduced_with_same_text": 2,
+    "r_value_cases": 10,
+    "r_value_cases_passed": 5,
+    "tolerance_kind_A_cases": 2,
+    "tolerance_kind_B_cases": 10,
+    "numbers_compared": 325,
+    "max_abs_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindB": 1.352601481481717e-08,
+    "failing_ids": [
+     "profile|sel/bcg-beta/tau2=1",
+     "profile|sel/bcg-halfnorm/tau2=1",
+     "profile|sel/hack-negexp/delta=1",
+     "profile|sel/bcg-logistic/tau2=1",
+     "profile|sel/bcg-logistic/delta=1"
+    ],
+    "causes": {
+     "profile_selmodel-gap-above-1e-6": 5
+    }
+   },
+   "confint_varcomp": {
+    "r_cases": 90,
+    "compared": 90,
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 5,
+    "r_error_reproduced_with_same_text": 5,
+    "r_value_cases": 85,
+    "r_value_cases_passed": 85,
+    "tolerance_kind_A_cases": 20,
+    "tolerance_kind_B_cases": 70,
+    "numbers_compared": 732,
+    "max_abs_gap_in_passing_value_cases_kindA": 1.917738190471141e-11,
+    "max_rel_gap_in_passing_value_cases_kindA": 5.27966553861307e-11,
+    "max_rel_gap_in_passing_value_cases_kindB": 0.0,
+    "failing_ids": [],
+    "causes": {}
+   },
+   "matreg": {
+    "r_cases": 65,
+    "compared": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 23,
+    "r_error_reproduced_with_same_text": 23,
+    "r_value_cases": 42,
+    "r_value_cases_passed": 42,
+    "tolerance_kind_A_cases": 65,
+    "tolerance_kind_B_cases": 0,
+    "numbers_compared": 1313,
+    "max_abs_gap_in_passing_value_cases_kindA": 52776558133248.0,
+    "max_rel_gap_in_passing_value_cases_kindA": 7.78716167923126e-15,
+    "max_rel_gap_in_passing_value_cases_kindB": 0.0,
+    "failing_ids": [],
+    "causes": {}
+   },
+   "reshape_blocks": {
+    "r_cases": 36,
+    "compared": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "r_error_cases": 10,
+    "r_error_reproduced_with_same_text": 10,
+    "r_value_cases": 26,
+    "r_value_cases_passed": 26,
+    "tolerance_kind_A_cases": 36,
+    "tolerance_kind_B_cases": 0,
+    "numbers_compared": 2671,
+    "max_abs_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindA": 0.0,
+    "max_rel_gap_in_passing_value_cases_kindB": 0.0,
+    "failing_ids": [],
+    "causes": {}
+   }
+  },
+  "totals": {
+   "oracle_cases": 450,
+   "case_runs": 450,
+   "pass": 441,
+   "fail": 9,
+   "skipped_or_not_implemented": 0,
+   "known_broken": 0
+  },
+  "tolerance": {
+   "kind_A": "rtol 1e-10, atol 1e-12: closed form, or iteration the port replicates step by step (rma.uni fits, robust on rma.uni and on rma.mv with variance components fixed, matreg, bldiag, blsplit, vec2mat, confint(fixed=TRUE), rma.uni profile on a fixed xlim)",
+   "kind_B": "rtol 1e-6, atol 1e-8: result of numerical optimisation or root finding (rma.mv estimates and everything built on them, profile on rma.mv, rma.ls and selmodel, default profile xlim, uniroot-based confint)",
+   "assignment": "the kind of every case was written into spec.json before the first run; after the results were seen (not blind) two value cases that had been written as error cases (profile and confint on rma.mv with one variance fixed) were given kind B, the kind this rule assigns to them (REPAIRS.md)",
+   "NA_Inf": "positions of NA and the sign of Inf must agree exactly",
+   "strings_counts_names": "exact; list names exact when both sides give names; both dims when both sides are matrices with more than one row and column",
+   "errors": "both must stop; message equal after whitespace normalisation",
+   "warnings": "not part of the pass count; recorded per case",
+   "overrides": []
+  },
+  "warnings": {
+   "r_warned": 27,
+   "python_warned": 27,
+   "both": 27,
+   "r_only": 0,
+   "python_only": 0
+  }
+ },
+ "struct_proposal_for_gen_py": {
+  "robust": {
+   "cases": 180,
+   "passes": 180,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": false,
+   "unrec": false
+  },
+  "profile": {
+   "cases": 57,
+   "passes": 56,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": true,
+   "unrec": false
+  },
+  "profile_ls": {
+   "cases": 10,
+   "passes": 7,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": true,
+   "unrec": false
+  },
+  "profile_sel": {
+   "cases": 12,
+   "passes": 7,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": true,
+   "unrec": false
+  },
+  "confint_varcomp": {
+   "cases": 90,
+   "passes": 90,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": false,
+   "unrec": false
+  },
+  "matreg": {
+   "cases": 65,
+   "passes": 65,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": false,
+   "unrec": false
+  },
+  "reshape_blocks": {
+   "cases": 36,
+   "passes": 36,
+   "tol": "1e-10 (kind A) / 1e-6 (kind B)",
+   "gaps": false,
+   "unrec": false
+  }
+ },
+ "conflicts_explained": [
+  "Comparison script repaired after the results were seen (not blind): profile and confint on rma.mv with one variance fixed had been written as error cases with kind A; R returns a result and they are root-finding results, so they are kind B. matreg ztor without means was also written as an error case, but matreg is closed form (kind A) in any case, so it stays kind A and stays a failure (1.2e-10 relative).",
+  "clubSandwich=TRUE is not in these counts: the R package clubSandwich is not installed on this machine (not in /Users/z3437171/metafor-work/Rlib-5.3-4 or any other library), so no fresh R result exists for CR2 / Satterthwaite / coef_test / conf_test / wald_test. The old record's cases for it are not repeated."
+ ],
+ "repair": "comparison script repaired after the results were seen (not blind)",
+ "date": "2026-12-13",
+ "rerun": "Post-fix rerun, not blind, Python side only, of py-robust-profile-r12 (as rerun in planning/w5/py-profile-family-13dec/rp) on the COMMITTED source of git commit fc082a3a (git archive of src and addons/estmeansd into py-profile-family-postfix-13dec/export-fc082a3a, file hashes in export-fc082a3a.SHA256SUMS; uncommitted worktree edits were not used), 13 December 2026, macOS arm64 (the platform of the stored R results). The R results, specification, inputs, tolerances, runner and comparison scripts are byte copies of the old lane (FROZEN-SHA256.txt); no tolerance, oracle or script logic was changed. The fixer's report and the failing ids of the earlier run were known before this run, so this is a post-fix rerun, not a blind comparison.",
+ "port_commit": "fc082a3a8c08806c2f40e215f4f5c83c13e3b884"
+}

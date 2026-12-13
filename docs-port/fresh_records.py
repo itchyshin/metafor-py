@@ -83,6 +83,11 @@ _R2_LANE = {'pl': 'py-regtest-gosh-addpoly-r2-12dec/plotdata', 'bt': 'py-regtest
 # (record-w2-r-containers-r4-py-fresh.json); it carries every key of the 12 December record it supersedes (record-r2-rc.json, now a prior).  Copy it again by hand if the lane re-runs.
 _F['rc'] = 'record-r4-rc.json'
 _R4_LANE = {'rc': 'py-rcontainers-r4-13dec/py-w2-r-containers'}
+# 13 December 2026: post-fix reruns, Python side only, on the COMMITTED source of git commit fc082a3a (git archive export, no uncommitted edit used; the commit holds the matreg nearPD, profile family and rma.mv result fixes).
+# Records are copies of the lane records, with the keys they lack filled from the record they supersede (record-r12-rp.json, record-r2-pf.json, record-r2-rt.json, which stay in records/fresh as priors).
+# Made by planning/w5/<lane>/wiring/make_r5_records.py; copy them again by hand if a lane re-runs.
+_F.update({'rp': 'record-r5-rp.json', 'pf': 'record-r5-pf.json', 'rt': 'record-r5-rt.json'})
+_R5_LANE = {'rp': 'py-profile-family-postfix-13dec/rp', 'pf': 'py-profile-family-postfix-13dec/profmat', 'rt': 'py-rmals-mv-postfix-13dec/rt'}
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -98,7 +103,10 @@ LANE_DIR = {"escalc": "py-escalc", "helpers": "py-helpers-reshape", "mh": "py-mh
 _PRIOR = {
     "rt": [("first comparison", "record-w2-result-types-py-fresh.json", "py-w2-result-types"), ("rerun of 6 December", "record-w2-result-types-py-fresh-r2.json", "py-w2-result-types-r2"),
            ("rerun of 7 December", "record-w2-result-types-py-fresh-r3.json", "py-w2-result-types-r3"),
-           ("script repair of 8 December", "record-w2-result-types-py-fresh-r3-fix1.json", "py-w2-result-types-r3-fix1")],
+           ("script repair of 8 December", "record-w2-result-types-py-fresh-r3-fix1.json", "py-w2-result-types-r3-fix1"),
+           ("class-name repair of 8 December", "record-w2-result-types-py-fresh-r5.json", "py-w2-result-types-r5"),
+           ("rerun of 9 December", "record-r12-rt.json", "py-w2-result-types-r12"), ("rerun of 10 December", "record-r14-rt.json", "py-w2-result-types-r14"),
+           ("rerun of 12 December", "record-r2-rt.json", "py-rarray-mv-update-r2-12dec/py-w2-result-types")],
     "as": [("first comparison", "record-w2-asdf-se-listrma-r2-py-fresh.json", "py-w2-asdf-se-listrma-r2"), ("previous rerun", "record-w2-asdf-se-listrma-r3-py-fresh.json", "py-w2-asdf-se-listrma-r3")],
     "pf": [("first comparison", "record-w2-profile-matreg-fivenum-r2-py-fresh.json", "py-w2-profile-matreg-fivenum-r2")],
     "bt": [("first comparison", "record-w2-bias-tests-allclasses-py-fresh.json", "py-w2-bias-tests-allclasses")],
@@ -250,10 +258,10 @@ _SPEC = [
      REPAIRED + ": one profile of an rma_mv fit with one variance fixed had been written as an error case and so carried the closed-form tolerance; R returns a result there, "
      "and it is now held to the tolerance for optimiser results, as the written rule says. Profile options pred, blup, time and plots are not covered."),
     ("profile_ls", "rp", ("python", "by_family", "profile_ls"), "profile_ls", TOL_RP, "profile for rma_ls",
-     "The default grid for alpha, and the likelihood on it, differ from R's by 1.9e-6 to 6.7e-5 relative (the differences the comparison lists for the 3 cases), "
-     "because the confidence interval that sets the grid differs by about 1e-5.", ""),
+     "The default grid for alpha, and the likelihood on it, differ from R's by 1.1e-6 to 2.5e-4 relative (the differences the comparison lists for the 3 cases); "
+     "the grid is derived from the confidence interval of alpha.", ""),
     ("profile_sel", "rp", ("python", "by_family", "profile_sel"), "profile_sel", TOL_RP, "profile for selmodel",
-     "Gaps of 1.0e-6 to 2.5e-2 relative in the grid, the profiled coefficients or their interval bounds (5 cases; the largest is at a bound of 0.011, where the absolute gap is 2.7e-4); "
+     "Gaps of 1.0e-6 to 2.7e-2 relative in the grid, the likelihood, the profiled coefficients or their interval bounds, among the differences the comparison lists (5 cases; the largest is at a bound of 0.011, where the absolute gap is 3.0e-4); "
      "the selmodel fit is by an optimiser.", ""),
     ("confint_varcomp", "rp", ("python", "by_family", "confint_varcomp"), "confint_varcomp", TOL_RP,
      "confint for variance components (rma_uni, rma_mv, rma_ls, selmodel)",
@@ -261,8 +269,8 @@ _SPEC = [
      REPAIRED + ": one interval of an rma_mv fit with one variance fixed had been written as an error case and so carried the closed-form tolerance (gap 2.0e-9 relative); R returns a result there, "
      "and it is now held to the tolerance for optimiser results, as the written rule says. confint for rma_glmm, rma_mh and rma_peto, and with transf or targs, is not covered."),
     ("matreg", "rp", ("python", "by_family", "matreg"), "matreg", TOL_RP, "matreg (fit, confint, predict, errors)",
-     "nearpd on a badly conditioned matrix: first coefficient 47206195.2009487 where R gives 47206194.9433061, relative gaps 5.5e-9 to 2.2e-8 (2 cases: matreg|ok/R-V-nearpd, matreg|ok/R-n-nearpd). "
-     "One case that was written as an error case returns a value in R; matreg is closed form, so the closed-form tolerance applies to it either way: 1.2e-10 relative (1 case: matreg|err/cov-with-R-and-ztor-no-means).",
+     "",
+     "One case that was written as an error case returns a value in R; matreg is closed form, so the closed-form tolerance applies to it either way, and it matches (1 case: matreg|err/cov-with-R-and-ztor-no-means). "
      "matreg with a formula or a data frame is not covered."),
     ("reshape_blocks_rp", "rp", ("python", "by_family", "reshape_blocks"), "reshape_blocks", TOL_RP, "bldiag, blsplit, vec2mat", "",
      "Second record for bldiag and blsplit, from the robust and profile lane; vec2mat is covered here only."),
@@ -495,13 +503,30 @@ _R2_REPAIR = {
 }
 
 
+_R5_WHO = ("; post-fix rerun of 13 December 2026 on the committed source of the package (git commit fc082a3a, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances "
+           "(post-fix rerun, not blind; comparison folder {lane})")
+_R5_REPAIR = {
+    "rp": ("Fixes to the package in commit fc082a3a: matreg with nearpd = TRUE follows R's eigen decomposition and matrix inverse routines, printed tables wrap at R's width, and the default grid of profile() is set with R's qnorm(0.995), bit for bit. "
+           "The comparison (cases, R results, tolerances, script) was not changed. Fixes to the arithmetic order of the rma.uni fit are not in this commit, so the selmodel profile cases that need them are still unmatched here."),
+    "pf": ("Fixes to the package in commit fc082a3a: matreg with nearpd = TRUE follows R's eigen decomposition and matrix inverse routines, printed tables wrap at R's width, the default grid of profile() is set with R's qnorm(0.995), and the critical value of confint for selmodel uses R's qnorm, both bit for bit. "
+           "The comparison (cases, R results, tolerances, script) was not changed. Fixes to the arithmetic order of the rma.uni fit are not in this commit, so the selmodel profile cases that need them are still unmatched here."),
+    "rt": ("Fix to the package in commit fc082a3a: rma.mv results follow R (NA instead of None for hessian and vvc, level labels of the mf.* factors, and an opt.res that carries R's par, the vector of all variance parameters, and the objective value). The comparison (cases, R results, tolerances, script) was not changed; "
+           "the record script is the one repaired on 12 December, used unchanged."),
+}
+
+
 def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_same, max_gap, count_issues, tol_issue, gaps, set_aside=(), failed_ids=None):
     """set_aside: ids of the unmatched cases that the record classes as R numerical noise, given ONLY when every unmatched case of the group is one of them
     (then gaps is False unless something else is listed); status_policy.policy() reads Measured for such a group and the name-level label is 'Measured, K cases set aside'."""
     set_aside = list(set_aside)
     if set_aside:
         gap = (gap + ". " if gap and gap != "none among the cases run" else "") + f"Set aside as R numerical noise ({len(set_aside)}): " + ", ".join(set_aside)
-    if fid in _R4_LANE:
+    if fid in _R5_LANE:
+        who = (who or "") + _R5_WHO.format(lane=_R5_LANE[fid])
+        for _rep in (_R2_REPAIR if fid in _R2_LANE else _R12_REPAIR, _R5_REPAIR):
+            if fid in _rep:
+                note = (note + " " if note else "") + _rep[fid]
+    elif fid in _R4_LANE:
         who = (who or "") + _R4_WHO.format(lane=_R4_LANE[fid])
         if fid in _R4_REPAIR:
             note = (note + " " if note else "") + _R4_REPAIR[fid]
@@ -1327,6 +1352,27 @@ _W2_STATE = ("State of the package at run time: Python 3.13.2 and NumPy 2.3.3, o
              "The comparison is therefore not blind to fixes made before the run.")
 _OE_STATE = ("State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 7 December 2026 (not a released version). Post-fix rerun, not blind.")
 _OE_STATE_8 = ("State of the package at run time: Python 3.13.2 and NumPy 2.3.3, on the working copy of the package as it stood on 8 December 2026 (not a released version). Post-fix rerun, not blind.")
+_R5_EARLIER = {"pf": ["record-w2-profile-matreg-fivenum-r3-py-fresh.json", "record-r12-pf.json", "record-r14-pf.json", "record-r2-pf.json"], "rt": []}   # earlier runs not in _PRIOR
+
+
+def _r5_state(fid: str) -> str:
+    """Run-state sentence of a comparison whose counts come from the post-fix rerun of 13 December 2026: interpreter, NumPy and commit read from that record,
+    and those of every earlier run read from their records."""
+    d, pat = _J[fid], r"Python (\S+), NumPy (\S+?),"
+    m = re.match(pat, d["python"])
+    assert m and d.get("port_commit") and "committed source of git commit" in d["python"], fid
+    old = [x for _w, x in _PJ.get(fid, [])] + [json.loads((DIR / fn).read_text(encoding="utf-8")) for fn in _R5_EARLIER[fid]]
+    vers = {re.match(pat, x["python"]).groups() for x in old}
+    days = sorted(re.search(r"run (\d{4}-\d\d-(\d\d))", x["python"]).group(2) for x in old)
+    assert len(vers) == 1 and all("worktree" in x["python"] for x in old), fid
+    (pv, nv), = vers
+    first = ("; at the first comparison several dozen source files differed from the last saved state, and the source was still being edited while the comparison was prepared, although it did not change "
+             "during the run, so that comparison is not blind to fixes made before it" if fid == "pf" else "")
+    return (f"State of the package at run time: the counts given here are from the rerun of 13 December 2026, on Python {m[1]} and NumPy {m[2]} and the committed source of git commit "
+            f"{d['port_commit'][:8]} (not a released version); the earlier runs, from {int(days[0])} to {int(days[-1])} December 2026, used Python {pv} and NumPy {nv} on the working copy of the package "
+            f"(not a released version{first}). Post-fix rerun, not blind.")
+
+
 _W2_WHO = ("run on 6 December 2026 (R 4.6.0 and metafor 5.3.4 run in the same job); the first comparison is the final comparison, nothing was changed after it; not blind to fixes made before the run")
 def _oe_n() -> dict:
     """Counts of the options comparison, all read from its records: the three earlier runs and the post-fix rerun of 7 December."""
@@ -1364,10 +1410,11 @@ def _fixed_since_previous(fid: str) -> list:
     return [f for f in _PJ[fid][-1][1]["failures"] if f["id"] not in now]
 
 
-(_p0, _nc), (_p1, _x), (_p2, _y), (_p3, _z), (_p4, _w) = _runs("rt")
+(_p0, _nc), (_p1, _x), (_p2, _y), (_p3, _z), (_p4, _w), (_p5, _v), (_p6, _u), (_p7, _t), (_p8, _s) = _runs("rt")
 _W2_WHO_RERUN["rt"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); reruns of the Python side only on 6 December ({_p1}) and 7 December 2026 ({_p2}) against the same stored R results, "
-                       f"tolerances and comparison script (post-fix, not blind); on 8 December 2026 the comparison script was repaired after the results were seen ({_p3} of {_nc}), and after further fixes to the package "
-                       f"and one more repair of the script it gave {_p4} of {_nc}, not blind (R 4.6.0, metafor 5.3.4)")
+                       f"tolerances and comparison script (post-fix, not blind); on 8 December 2026 the comparison script was repaired after the results were seen ({_p3} of {_nc}), and repaired again later that day "
+                       f"after further fixes to the package ({_p4}); reruns of the Python side only on 9 December ({_p5}) and 10 December ({_p6}); on 12 December, after further fixes to the package and a third repair "
+                       f"of the script, {_p7}; after the fix to the package of 13 December 2026, {_p8} of {_nc}; not blind (R 4.6.0, metafor 5.3.4)")
 (_p0, _nc), (_p1, _x), (_p2, _y) = _runs("as")
 _W2_WHO_RERUN["as"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); reruns of the Python side only on 6 December ({_p1}) and 7 December 2026 ({_p2} of {_nc}) against the same stored R results, "
                        "tolerances and comparison script; post-fix rerun, not blind (R 4.6.0, metafor 5.3.4)")
@@ -1466,6 +1513,18 @@ _REGR_TEXT = [
 _W2_TYPED = [
 ]
 
+# (case id, the record's reason lines) -> the cause text read in place of the record's own, which was carried over from an earlier run and no longer describes
+# the difference that its reason lines show.  Keyed on the reason lines, so a rerun that changes them falls back to the record's text.
+_W2_CAUSE_FIX = {
+    ("a/m_nest/el/opt.res", ("opt.res$evaluations[2]: R 266 | Python 265 (abs 1, rel 0.00376)",)):
+        "the difference that the comparison lists is the count of gradient evaluations reported by the optimiser (R 266, Python 265); "
+        "R's own result for this case moves under a change of 1e-12 in one input",
+    ("a/m_nest/el/dist", ("dist: R list (2), Python s",)):
+        "R stores the two distance names as a list, list('euclidean', 'euclidean'); the package stores them as a plain list of strings, which the comparison reads as a character vector, not as a list",
+    ("a/m_cs/el/dist", ("dist: R list (2), Python s",)):
+        "R stores the two distance names as a list, list('euclidean', 'euclidean'); the package stores them as a plain list of strings, which the comparison reads as a character vector, not as a list",
+}
+
 
 def _w2_readings(fails: dict, ids: list, kk: str, ck: str, regr=()) -> list:
     """[(reading, [ids])] with the class of each failure in front; the reading is the record's own cause text, scrubbed of file names, or a typed one where the text carries case-to-case numbers."""
@@ -1480,7 +1539,7 @@ def _w2_readings(fails: dict, ids: list, kk: str, ck: str, regr=()) -> list:
         if rt:
             by.setdefault((rt, ""), []).append(i)
             continue
-        cls, ct = str(f.get(kk, "")), _w2s(f.get(ck, ""))
+        cls, ct = str(f.get(kk, "")), _w2s(_W2_CAUSE_FIX.get((i0, tuple(f.get("reason") or ())), f.get(ck, "")))
         norm = cls + "|" + _NUMRX.sub("#", ct)
         gen = next((t for rx, t in _W2_GENERIC if re.search(rx, norm)), None)
         if gen:
@@ -1616,10 +1675,11 @@ _W2_NOTE = {
            "A per-function count depends on which way the cases are labelled (by the call typed for the case, or by the R function reached); the numbers here are by exported name."),
     "pf": ("Redo, on every model class and edge inputs, of the earlier comparisons of profile, the variance-component confint, matreg and conv_fivenum; R and the package were both run in the first comparison. "
            "1246 cases were fixed before the first run; 8 printed-text or plot cases whose R call stops were skipped, and 1238 were compared. "
-           "Post-fix rerun, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). "
+           "Post-fix reruns, not blind: the first comparison matched 1106 of 1238 cases; after fixes to the package the Python side alone was run again the same day against the same stored R results and tolerances, and 1147 of 1238 matched (91 did not). "
            "41 cases changed from not matched to matched (39 plot cases of plot_profile, whose returned axis label and title were missing for location-scale and selection-model fits; 2 cases of profile on rma_mh and rma_peto, which now stop with R's no-method error) and none changed from matched to not matched. "
-           "The 91 that still differ are classed in the record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R's own value or text moves under a change of 1e-12 in one input); "
-           "12 of the 49 were differences of the package in the first comparison and now differ only by a number that R itself does not reproduce, after the label problem was fixed. "
+           "The 91 that differed in that rerun are classed in its record as 42 differences of the package and 49 R numerical noise by the rule fixed before the run (R's own value or text moves under a change of 1e-12 in one input); "
+           "12 of the 49 were differences of the package in the first comparison and then differed only by a number that R itself does not reproduce, after the label problem was fixed. "
+           "LATER_RUNS "
            "As before, the independent check judged that some of the cases the rule sets aside are not noise in substance and that two rest on a wider reading than the written rule, so this page sets aside only numeric value cases and none of those, and every printed-text or plot case stays counted as unmatched. "
            "Matches at kind B are to 1e-6 relative only. In the first comparison, 73 of the 170 conv_fivenum matches had R return NA for every mean and sd, so those check only 'NA where R has NA'; this was not recounted. "
            "5 of the 175 conv_fivenum cases still differ and were not investigated. Items R returns as NULL are not compared. Plot data is the sequence of drawing calls and their arguments, not pixels."),
@@ -1669,21 +1729,31 @@ _W2_NOTE["oe"] = _oe_note()
 
 
 def _rt_now() -> str:
-    t, t7, (p0, n), (p1, _a), (p2, _b), (p3, _c), (p4, _d) = _J["rt"]["total"], _PJ["rt"][2][1]["total"], *_runs("rt")
+    t, t7, (p0, n), (p1, _a), (p2, _b), (p3, _c), (p4, _d), (p5, _e), (p6, _f), (p7, _g), (p8, _h) = _J["rt"]["total"], _PJ["rt"][2][1]["total"], *_runs("rt")
     c = t["failed_by_category"]
     clean = [k for k, b in _J["rt"]["by_name"].items() if not b["failed"]]
     day6 = {f["id"] for f in _PJ["rt"][1][1]["failures"]}
     fixed7 = len(day6 - {f["id"] for f in _PJ["rt"][2][1]["failures"]})
+    fs = [{f["id"] for f in d["failures"]} for _w, d in _PJ["rt"][3:]] + [{f["id"] for f in _J["rt"]["failures"]}]    # 8 Dec repair, 8 Dec class names, 9, 10, 12 and 13 Dec
+
+    def _chg(a, b):
+        fx, rg = len(a - b), len(b - a)
+        return f"{fx} case{'' if fx == 1 else 's'} changed to matched" + (f" and {rg} to not matched ({', '.join(sorted(b - a))})" if rg else " and none to not matched")
+    same910 = fs[1] == fs[2] == fs[3]
     return (f" Post-fix rerun, not blind: the first comparison matched {p0} of {n} cases, the rerun of 6 December {p1}, and the rerun of 7 December 2026 {p2} ({t7['failed']} did not), each of the Python side only against the same stored R results, "
             f"tolerances and comparison script. {fixed7} cases changed to matched on 7 December (PredictMatreg: its class and access by R name; IMPLEMENTED: the measures HR and HD are now listed). "
             f"{REPAIRED}: it now gives Python the same dimension names that it gives R, and counts an attribute that is NULL in R and absent in Python as a match; {p3} of {n} matched. "
             "Later the same day the package gained classes that stand for R's classes rma, predict.rma and cumul.rma, and fixes to outdat of rma_uni and rma_mh and to update of a call with a formula. "
             "The comparison script's table of class names was given lines for the three new classes, again after the results were seen (not blind); "
-            f"{len(_fixed_since_previous('rt'))} cases changed to matched and {p4} of {n} match ({t['failed']} do not). "
+            f"{_chg(fs[0], fs[1])}, and {p4} of {n} matched. "
+            + (f"The reruns of 9 and 10 December matched the same {p5} cases. " if same910 else f"The reruns of 9 and 10 December matched {p5} and {p6}. ")
+            + f"On 12 December, after further fixes to the package and a third repair of the script, {p7} of {n} matched: {_chg(fs[3], fs[4])}. "
+            f"After the fix to the package of 13 December 2026 (commit fc082a3a), {_chg(fs[4], fs[5])}, and {p8} of {n} match ({t['failed']} do not). "
             f"{len(clean)} of the {len(_J['rt']['by_name'])} names now match in every case ({', '.join(clean)}). "
             f"Of the {t['failed']} that still differ, {c['port deviation (design)']} are a design difference of the class chain (Escalc is not a data frame in Python), "
             f"{c.get('harness fault', 0) + c['harness fault (rule)']} are classed as faults of the comparison script (left unrepaired and counted as not matched), {c['port deviation']} are other differences of the package (internals of rma_mv), "
-            f"{c.get('port lacks element', 0)} are an element the package does not carry (mf.r of rma_mv), {c['R numerical noise']} are R numerical noise by the rule fixed before the run, {c['boundary fit, R-sensitive']} are location-scale fits at a boundary where R's own result is sensitive, "
+            + (f"{c['port lacks element']} are an element the package does not carry (mf.r of rma_mv), " if c.get('port lacks element') else "")
+            + f"{c['R numerical noise']} are R numerical noise by the rule fixed before the run, {c['boundary fit, R-sensitive']} are location-scale fits at a boundary where R's own result is sensitive, "
             f"and {c['iterative gap above kind B']} are numeric gaps just above the tolerance that R's own movement does not explain. ")
 
 
@@ -1722,6 +1792,57 @@ def _pl_now() -> str:
             f"{t['expr_not_compared']} arguments that are R expressions or functions were not compared. {t['both_stop_text_differs']} error cases stop on both sides with different text, and they are counted as unmatched.")
 
 
+def _pf_runs() -> list:
+    """The pf runs, read from their records: first comparison and rerun of 6 December, reruns of 9 and 12 December, and the post-fix rerun of 13 December 2026.
+    record-r14-pf.json is not counted as a run of its own: it repeats the counts and the run date of the record of 9 December (its lane notes say the Python side was rerun
+    on 10 December with the same outcome, which the record itself does not show)."""
+    runs = [_PJ["pf"][0][1]] + [json.loads((DIR / fn).read_text(encoding="utf-8")) for fn in
+                                ("record-w2-profile-matreg-fivenum-r3-py-fresh.json", "record-r12-pf.json", "record-r2-pf.json")] + [_J["pf"]]
+    days = [re.search(r"run \d{4}-\d\d-(\d\d)", d["python"]).group(1) for d in runs]
+    assert days == ["06", "06", "09", "12", "13"], days
+    return runs
+
+
+def _pf_chg(a: dict, b: dict) -> str:
+    fa, fb = {f["id"]: f for f in a["failures"]}, {f["id"]: f for f in b["failures"]}
+    fx, rg = [fa[i] for i in fa if i not in fb], sorted(i for i in fb if i not in fa)
+    by: dict = {}
+    for f in fx:
+        by[f["names"][0]] = by.get(f["names"][0], 0) + 1
+    s = f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched (" + ", ".join(f"{n} {k}" for n, k in by.items()) + ")"
+    return s + (f" and {len(rg)} to not matched ({', '.join(rg)})" if rg else " and none to not matched")
+
+
+def _pf_cls(d: dict) -> str:
+    t = d["total"]
+    assert t["failed"] == t["failed_port_bug"] + t["failed_set_aside_R_noise"], t
+    return f"{t['failed_port_bug']} differences of the package and {t['failed_set_aside_R_noise']} R numerical noise"
+
+
+def _pf_now() -> str:
+    _f, r6, r9, r12, r13 = _pf_runs()
+    n = r13["total"]["cases"]
+    assert all(d["total"]["cases"] == n for d in (r6, r9, r12)), n
+    return (f"On 9 December 2026 the jitter check of the comparison script was repaired after the results were seen (not blind): the check in R now also perturbs the block that the nearest-positive-definite step works on, "
+            f"and only the result of that check was regenerated. In the rerun of the Python side that day, after further fixes to the package, {r9['total']['passed']} of {n} matched: {_pf_chg(r6, r9)}; "
+            f"the record classes the {r9['total']['failed']} that differed as {_pf_cls(r9)}. "
+            f"On 12 December 2026, after further fixes to the package, the Python side alone was run again: {r12['total']['passed']} of {n} matched, {_pf_chg(r9, r12)}; "
+            f"the record classes the {r12['total']['failed']} that differed as {_pf_cls(r12)}. "
+            f"After the fixes to the package of 13 December 2026 (commit fc082a3a), {_pf_chg(r12, r13)}, and {r13['total']['passed']} of {n} match ({r13['total']['failed']} do not). "
+            f"The {r13['total']['failed']} that still differ are classed in the record as {_pf_cls(r13)} by the same rule.")
+
+
+def _pf_who() -> str:
+    f0, r6, r9, r12, _r13 = _pf_runs()
+    n = f0["total"]["cases"]
+    return (f"first comparison on 6 December 2026 ({f0['total']['passed']} of {n} compared); post-fix rerun the same day of the Python side only ({r6['total']['passed']} of {n}) against the same stored R results, tolerances and comparison script; "
+            f"rerun on 9 December 2026 ({r9['total']['passed']} of {n}), after the repair of the jitter check of the comparison script, and rerun of the Python side only on 12 December 2026 ({r12['total']['passed']} of {n}); "
+            "not blind to the fixes (R 4.6.0, metafor 5.3.4)")
+
+
+assert "LATER_RUNS " in _W2_NOTE["pf"]
+_W2_NOTE["pf"] = _W2_NOTE["pf"].replace("LATER_RUNS ", _pf_now() + " ")
+_W2_WHO_RERUN["pf"] = _pf_who()
 assert "every element of an R object is its own case. " in _W2_NOTE["rt"]
 _W2_NOTE["rt"] = _W2_NOTE["rt"].replace("every element of an R object is its own case. ", "every element of an R object is its own case. " + _rt_now().lstrip())
 _W2_NOTE["rt"] = _W2_NOTE["rt"].replace("were not recounted for the rerun", "were not recounted for the reruns")
@@ -1734,7 +1855,7 @@ _W2_NOTE["pl"] += _pl_now()
 
 
 _W2_VERIF = {
-    "rt": ("Independently verified, with caveats, for the runs of 6 December only (the reruns of 7 and 8 December have not been independently verified): the verifier's own recount agrees with the record (3054 and 295 before, 3166 and 183 after, the 112 changed cases the same ones), found no loosening (the written rules, stored R results, runner and comparison script are byte-identical to the first comparison), "
+    "rt": ("Independently verified, with caveats, for the runs of 6 December only (the reruns of 7 December and later, up to that of 13 December, have not been independently verified): the verifier's own recount agrees with the record (3054 and 295 before, 3166 and 183 after, the 112 changed cases the same ones), found no loosening (the written rules, stored R results, runner and comparison script are byte-identical to the first comparison), "
            "and found the package source unchanged during the run. Caveats: say 'post-fix rerun, not blind', and do not say that the package now agrees with R: 183 of 3349 still failed in that rerun; "
            "'fixed' means only the 112 changed cases; the 44 warning cases show only the category and equal text; the comparison script ran twice on the same output, with identical results; "
            "the review of the source changes was partial (about 70 changed source files from several sessions, so the fixes could not be separated from other work). "
@@ -1744,9 +1865,9 @@ _W2_VERIF = {
            "the review of the source changes was limited (the working copy held 821 changed files, so the fixes could not be separated from other work). "
            "From the first comparison: no record of an earlier dry run is kept, so 'tolerance fixed before any R output' holds for the retained outputs only; the numeric and NA failures sit on 12 fits (nine location-scale and three selection-model fits); "
            "the 'undecided' class was made after the results and is conservative, so do not read it as settled noise; the 22 cases where R fails at k = 1 are internal errors on both sides, and the package's own messages there are raw Python errors, so it is not clean either."),
-    "pf": ("Independently verified, with caveats: the verifier's own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). "
-           "Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the remaining 49 'R noise' cases were not recounted by the verifier and the first comparison's cautions on noise, kind B matches and conv_fivenum still stand; "
-           "two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and the result is tied to an uncommitted working copy."),
+    "pf": ("Independently verified, with caveats, for the runs of 6 December only (the reruns of 9, 12 and 13 December have not been independently verified): the verifier's own recount agrees (1106 before, 1147 after, 41 changed cases, none the other way) and found no loosening; the package source did not change during the run (one snapshot only, taken before the runs; no source file newer than it). "
+           "Caveats: the 39 plot cases fixed are the axis label and title of plot_profile, not a change of the numbers; the 49 'R noise' cases of that rerun were not recounted by the verifier and the first comparison's cautions on noise, kind B matches and conv_fivenum still stand; "
+           "two cases of profile() on rma_mh and rma_peto are an error-text difference where both sides stop, not a bug; the review of the source changes was limited (821 changed files in the working copy), and those runs are tied to an uncommitted working copy."),
     "pl": ("Independently verified, with caveats: the verifier checked the first comparison (984 of 1241, recounted exactly); none of the three reruns was checked separately. Caveats: 984 is not 984 plots matching: "
            "of the 970 cases in which R completes, 740 matched in the first comparison, and in 244 of the 271 cases where R stops the port stops with the same message; the plot data are the package's own record of its drawing calls "
            "against a trace of R's graphics calls, with no pixels compared; qqnorm on rma_glmm and rma_mv, and the 43 text matches of regplot, mean 'stops like R', not verified output; 12 labbe matches reproduce an internal R error text; "
@@ -1849,9 +1970,10 @@ def _build_w2(fid: str) -> dict:
         if fid in ("rt", "rc") and r["names"][0] in _FORMER_NORC:
             extra.append(_W2_KIND[fid])
         if hsent:
-            py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the first comparison, not matched now)" if regr else "")
+            _last = [w for w, rows in hist if key in rows][-1]
+            py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the {_last}, not matched now)" if regr else "")
             extra.insert(0, hsent)
-        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
+        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO,
                           r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
@@ -2450,8 +2572,13 @@ def build() -> dict:
         if un:
             note = (note + " " if note else "") + f"Names are compared only where the Python result carries names; {un} of the {cases} cases are not checked for names."
         tol_ok = _tol_words_in(tol, json.dumps(d))
+        who = WHO
+        if fid in _R5_LANE:
+            who = (who or "") + _R5_WHO.format(lane=_R5_LANE[fid])
+            if fid in _R5_REPAIR:
+                note = (note + " " if note else "") + _R5_REPAIR[fid]
         out[key] = dict(file_id=fid, cases=cases, passes=passes, tol=tol if tol_ok else None, gaps=bool(prop["gaps"]), label=label, rc=f"{cases}", py=py,
-                        gap=gap or ("none among the cases run" if not failed else ""), note=note, who=WHO, r_err=r_err, r_err_same=r_same, max_gap=mg,
+                        gap=gap or ("none among the cases run" if not failed else ""), note=note, who=who, r_err=r_err, r_err_same=r_same, max_gap=mg,
                         count_issues=_base_issues(cases, passes, r_err, r_same),
                         tol_issue=None if tol_ok else f"the tolerance {tol!r} is not found in the record's own text")
         out[key]["line"] = quote_row(key, out[key])

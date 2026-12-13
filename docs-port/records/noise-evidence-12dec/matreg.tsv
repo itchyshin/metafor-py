@@ -1,0 +1,2 @@
+record_group	lane	case_id	gap_port_vs_R(max,numeric failing elements)	R_jitter_move_at_failing_elements(max over seeds)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seeds_with_NA_flip	verdict
+profmat_matreg	pf	matreg/ok/R-V-nearpd/print	0.125	8.415e+05	5.387e+07	20/20	0	NOISE

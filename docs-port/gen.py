@@ -3585,8 +3585,9 @@ LIMITS = [
     ("matreg (regression from a correlation matrix)",
      "You can fit a matreg model, print it, summarise it, and get confidence intervals and predictions for it. All four are listed as Done in the 1 December ledger (they were not ported when the first records were made).",
      "print, summary, confint and predict were not implemented when the first records were made; they are ported now (print_matreg, summary_matreg, confint_matreg, predict_matreg) and count as Done. "
-     "The 3 December comparison with R (matreg group, "
-     f"{STRUCT['matreg']['passes']} of {STRUCT['matreg']['cases']} cases matched) also checked the nearpd path: it equals R for a well-conditioned matrix and differs for a badly conditioned one (2 cases, relative gaps 5.5e-9 to 2.2e-8).",
+     "The comparison with R (matreg group; first run 3 December, rerun after the package fix of 13 December 2026: "
+     f"{STRUCT['matreg']['passes']} of {STRUCT['matreg']['cases']} cases matched) also checked the nearpd path. After that fix it equals R for a well-conditioned matrix and for a badly conditioned one; "
+     "in the second matreg comparison (113 of 114 cases matched) the printed table of one nearpd case on a badly conditioned matrix still differs from R's in the last printed digits of five very large numbers on three of its lines, and the match was measured on the macOS build used for the R results.",
      "the project notes (multivariate-model comparison record); the project notes (fresh comparison with R 5.3-4, 3 December 2026)"),
     ("Plots",
      "The recorded tests compared plot data and shapes with R's, not images; plots are re-drawn, not pixel copies of R's, and the figures in the Plots gallery were looked at, not tested. The gallery figures show the radial plot with its axis and labels; known drawing differences are listed on each plot page. The plot types that the older records listed as missing (qqnorm envelope, gosh random subsets, preddist, plot.permutest, plot.vif) are available now; the details say which others were not re-checked.",

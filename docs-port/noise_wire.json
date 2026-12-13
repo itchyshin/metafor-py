@@ -8,5 +8,10 @@
   "evidence_file": "records/noise-evidence-12dec/se_rma.tsv",
   "evidence": "table evidence-se_rma.tsv in the project's evidence folder of 12 December 2026",
   "caveat": "The location-scale fits behind these cases sit on the tau2 = 0 boundary, so the finding is about the scale-coefficient standard errors only; in 4 of the 21 cases (ls16_ML and lszh, default and alpha) R's own movement exceeds the gap by only about 3 percent."
+ },
+ "matreg": {
+  "evidence_file": "records/noise-evidence-12dec/matreg.tsv",
+  "evidence": "tables matreg.tsv and matreg-elements.tsv in records/noise-evidence-12dec of the documentation folder (R's text per seed in matreg-jitter-R.json, made by matreg-jitter-R.R on 12 December 2026; seed 0 reproduces the stored R text), with the five failing printed numbers re-measured on the post-fix record of 13 December 2026 (commit fc082a3a, post-fix rerun, not blind) in matreg-postfix-remeasure.tsv",
+  "caveat": "The one case is the printed text of matreg(R = Rbad, V = Vc, nearpd = TRUE) (matreg/ok/R-V-nearpd/print). Five printed numbers of size 4.6e13 to 4.6e14 differ from R by 1 to 2 units in the last place (0.016 to 0.125); R's own printed numbers move by 3.1e4 to 8.3e6 there under the jitter, in 20 of 20 seeds (condition number of R[x,x] after nearPD about 1e8). This measurement holds on the macOS arm64 build used for the stored R results and the records; it is not claimed for Linux x86_64 (OpenBLAS), where the nearPD results differ from R in the last bits and the gap is larger (about 9.4e-9 relative on the ill-conditioned fits; matreg-PLATFORM-NOTE.md in the same folder)."
  }
 }
