@@ -2255,7 +2255,8 @@ def reporter(x, dir=None, filename=None, format="html_document", open=False, dig
     footnotes : bool, default False
         Whether to add explanatory footnotes.
     verbose : bool, default False
-        Write the progress messages of R's reporter() to standard error.
+        Write the progress messages of R's reporter() to standard error (also the line about saving the model object,
+        which is written to a file only with ``render=True``).
     object_name : str, optional
         Name of the model object used in the report and in the default file name.
     call : str, optional
@@ -2338,8 +2339,8 @@ def reporter(x, dir=None, filename=None, format="html_document", open=False, dig
     lines = reporter_rmd(x, dir_=dir, filename=stem, format=fmt, digits=digits, forest=forest, funnel=funnel,
                          footnotes=footnotes, object_name=object_name if has_name else None, call=call)
     path = os.path.join(dir, stem + ".rmd")
+    _msg("Saving model object to %s.rdata ..." % stem)      # R's message; the .rdata file itself is written only with render=True (it needs R)
     if render:
-        _msg("Saving model object to %s.rdata ..." % stem)
         _reporter_save_model(x, os.path.join(dir, stem + ".rdata"), call)
     _msg("Creating %s.rmd file ..." % stem)
     import builtins

@@ -22,10 +22,11 @@ import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
-from ._rhelp import qt_exact as _qt_exact
+from ._rhelp import RDataFrame, qt_exact as _qt_exact
 from scipy import special, stats
 
 from ._rtet import rtet as _rtet
+from ._nmath_gamma import lgammafn as _lgammafn
 from .transf import transf_rtoz
 
 _R_MEASURES = (
@@ -360,26 +361,7 @@ def _convp2f(pval, df1, df2):
     return _keepna(stats.f.isf(pval, df1, df2), pval, df1, df2)
 
 
-_ALGMCS = (+.1666389480451863247205729650822e+0, -.1384948176067563840732986059135e-4,
-           +.9810825646924729426157171547487e-8, -.1809129475572494194263306266719e-10,
-           +.6221098041892605227126015543416e-13)
-
-
-def _rlgamma(x):
-    """R's lgammafn() for x > 10 (nmath/lgamma.c with lgammacor.c and chebyshev_eval, 5 terms), same operation order."""
-    x = np.asarray(x, dtype=float)
-    lx = np.array([math.log(v) for v in np.ravel(x)]).reshape(x.shape)      # libm log, as R
-    base = 0.918938533204672741780329736406 + (x - 0.5) * lx - x      # M_LN_SQRT_2PI
-    t = 10 / x
-    z = t * t * 2 - 1
-    twox = z * 2
-    b0 = b1 = b2 = 0.0
-    for i in range(1, 6):
-        b2, b1 = b1, b0
-        b0 = twox * b1 - b2 + _ALGMCS[5 - i]
-    cor = (b0 - b2) * 0.5 / x
-    cor = np.where(x >= 94906265.62425156, 1 / (x * 12), cor)
-    return np.where(x > 4934720.0, base, base + cor)
+_SQRT_DBL_EPS = 1.4901161193847656e-08   # sqrt(DBL_EPSILON)
 
 
 def _cmicalc(mi, method=True):
@@ -398,12 +380,15 @@ def _cmicalc(mi, method=True):
         return np.ones(mi.shape)
     with np.errstate(all="ignore"):
         if method == "exact":
-            cmi = np.exp(special.gammaln(mi / 2) - np.log(np.sqrt(mi / 2)) - special.gammaln((mi - 1) / 2))
-            # for large mi the two lgamma terms cancel and scipy's gammaln differs from R's lgamma() (up to 1e-8
-            # relative in cmi); use a translation of R's lgammafn() for arguments > 10
-            big = mi > 22
-            cmi = np.where(big, np.exp(_rlgamma(np.where(big, mi, 40.0) / 2) - np.log(np.sqrt(np.where(big, mi, 40.0) / 2))
-                                       - _rlgamma((np.where(big, mi, 40.0) - 1) / 2)), cmi)
+            # R: exp(lgamma(mi/2) - log(sqrt(mi/2)) - lgamma((mi-1)/2)) with R's lgammafn() (nmath, fused multiply-adds
+            # where R's build fuses them) and R's exp(), which gives 1 + x for |x| <= sqrt(DBL_EPSILON).  For large mi
+            # the two lgamma terms cancel, so a 1-ulp difference in either (as scipy's gammaln gives) shows in cmi.
+            def _one(m):
+                if not m > 1:
+                    return math.nan     # set to NA below, as R's ifelse(mi <= 1, NA, ...)
+                z = _lgammafn(m / 2) - math.log(math.sqrt(m / 2)) - _lgammafn((m - 1) / 2)
+                return 1.0 + z if abs(z) <= _SQRT_DBL_EPS else math.exp(z)
+            cmi = np.array([_one(float(m)) for m in mi.ravel()], dtype=float).reshape(mi.shape)
         else:
             cmi = 1 - 3 / (4 * mi - 1)
     return np.where(mi <= 1, NA, cmi)
@@ -531,17 +516,20 @@ def _make_names(names, unique=True):
 _DIGIT_NAMES = ["est", "se", "test", "pval", "ci", "var", "sevar", "fit", "het"]
 
 
-class Escalc:
+class Escalc(RDataFrame):
     """Result of escalc(): an ordered set of named numpy columns including the 'yi' and 'vi' columns.
 
-    R's ``data.frame`` of class ``escalc`` is modelled as:
+    R: ``class(x)`` is ``c("escalc", "data.frame")``, so the class derives from the data-frame container
+    (``RDataFrame``), whose ``cls`` vector it carries.  R's ``data.frame`` of class ``escalc`` is modelled as:
       * ``_cols``: ordered mapping column name -> numpy array (``obj[name]``, ``obj.keys()``);
       * ``row_names``: list of str;
       * ``col_attrs``: per-column attributes (the yi column carries ``ni``, ``measure`` and optionally ``slab``);
       * ``attrs``: object attributes (``digits`` (dict), ``yi.names``, ``vi.names`` and, if present, ``sei.names``,
         ``zi.names``, ``pval.names``, ``ci.lb.names``, ``ci.ub.names``).
-    Not a DataFrame subclass; ``pandas.DataFrame(obj.to_dict())`` converts.
+    Not a pandas DataFrame subclass; ``pandas.DataFrame(obj.to_dict())`` converts.
     """
+
+    cls = ["escalc", "data.frame"]       # R: class(x); read by RDataFrame.copy() and the helpers that take a data frame
 
     def __init__(self, columns, measure=None, ni=None, yi_name="yi", vi_name="vi", row_names=None, attrs=None,
                  col_attrs=None, slab=None):

@@ -256,6 +256,9 @@ def subset_vcovmat(x, i=None, j=None, drop=True):
     """R: ``[.vcovmat``: matrix subsetting that keeps the 'vcovmat' class while the result is still a matrix.
     With drop=True a single row/column gives a named vector (:class:`NamedVec`) and a single cell a float."""
     m = np.asarray(x, dtype=float)
+    cls = getattr(x, "cls", None)
+    if m.ndim == 0:   # R: the bare number that vcov(type = "obs"/"fitted") gives for k = 1; R's `[` stops on it ("incorrect number of dimensions"), a fault of R that is not copied
+        m, cls = m.reshape(1, 1), _VCOVMAT           # it is the 1 x 1 matrix it should be (what `[` does on the 1 x 1 matrix of type = "resid")
     dn = getattr(x, "dimnames", None) or [None, None]
     rn, cn = dn[0], dn[1] if len(dn) > 1 else None
     ii = _axis_index(i, rn, m.shape[0])
@@ -270,7 +273,6 @@ def subset_vcovmat(x, i=None, j=None, drop=True):
         if nms is None:
             return vals.copy()
         return NamedVec(zip(nms, vals))
-    cls = getattr(x, "cls", None)
     return _wrap(out, [rsub, csub], cls if cls is not None and "vcovmat" in cls else None)
 
 
@@ -278,6 +280,8 @@ def format_vcovmat(x, digits=4, tol=None, zero=".", na="NA"):
     """R: print.vcovmat() with separate row and column names (the text that print() writes)."""
     from .print_rma import df_lines, table_text
     m = np.asarray(x, dtype=float)
+    if m.ndim == 0:   # the bare number of a k = 1 model (see subset_vcovmat): R's print() stops on it ("argument of length 0"), not copied; print it as the 1 x 1 matrix
+        m = m.reshape(1, 1)
     if any(s == 0 for s in m.shape):
         return "< table of extent %s >\n" % " x ".join(str(s) for s in m.shape)
     if tol is None:

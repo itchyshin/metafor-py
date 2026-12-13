@@ -78,7 +78,7 @@ def _implicit_class(x):
     if x is None:
         return ["NULL"]
     if isinstance(x, (dict, RDataFrame)):
-        return ["data.frame"] if isinstance(x, RDataFrame) else ["list"]
+        return list(x.cls) if isinstance(x, RDataFrame) else ["list"]
     a = np.asarray(x) if isinstance(x, (bool, int, float, str, list, tuple, np.ndarray, np.generic)) else None
     if a is None or a.dtype.kind not in "biufUS":
         return ["list"] if isinstance(x, (list, tuple)) else [type(x).__name__]

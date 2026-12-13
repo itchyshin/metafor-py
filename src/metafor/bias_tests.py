@@ -2352,7 +2352,9 @@ def _det(A):
 
 def _cov2cor(V):
     d = np.sqrt(np.diag(V))
-    return V / np.outer(d, d)
+    r = V / np.outer(d, d)
+    np.fill_diagonal(r, 1.0)   # R's cov2cor() sets the diagonal to exactly 1, also where diag(V) is NA, NaN or not positive
+    return r
 
 
 def _mv_fixed_M(x, base, sigma2, Rkw):

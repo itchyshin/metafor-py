@@ -46,14 +46,18 @@ _GL = {
 
 
 def _bvu(sh, sk, r):
-    """P(X > sh, Y > sk), standard bivariate normal with correlation r.
+    """P(X > sh, Y > sk), standard bivariate normal with correlation r (mvtnorm's MVBVU, mvt.f).
 
-    Translation of Genz's BVU (mvtnorm's mvt.f).  The reference build is compiled with
-    fused multiply-add contraction, which is reproduced with math.fma so that
-    results agree with R to the last bit.
+    Follows the compiled routine of the reference build (mvtnorm 1.4-1, gfortran on arm64 macOS) operation by
+    operation, as read from its machine code: the fused multiply-adds gfortran emits are math.fma calls, and every
+    square is a product ``t * t`` (Fortran ``**2``), never ``pow`` -- Python's ``t ** 2`` calls the C library's
+    pow(), which on macOS differs from ``t * t`` in the last bit for about 1 argument in 800.  The routine does
+    not clamp its result to [0, 1].
     """
     fma = _fma
-    twopi = 2 * math.pi
+    exp = math.exp
+    phi = pnorm
+    twopi = 6.283185307179586
     ar = abs(r)
     # the Fortran literals 0.3 and 0.925 are single precision
     ng = 1 if ar < 0.30000001192092896 else (2 if ar < 0.75 else 3)
@@ -61,84 +65,96 @@ def _bvu(sh, sk, r):
     h, k = sh, sk
     hk = h * k
     bvn = 0.0
-    phi = pnorm
     if ar < 0.9250000119209290:
-        if ar > 0:
-            hs = fma(h, h, k * k) / 2
-            asr = math.asin(r)
-            for x, w in zip(xs_, ws_):
-                for sg in (1, -1):
-                    sn = math.sin(asr * (sg * x + 1) / 2)
-                    bvn = fma(w, math.exp(fma(sn, hk, -hs) / fma(-sn, sn, 1.0)), bvn)
-            bvn = bvn * asr / (2 * twopi)
-        bvn = fma(phi(-h), phi(-k), bvn)
-    else:
-        if r < 0:
-            k, hk = -k, -hk
-        if ar < 1:
-            as_ = (1 - r) * (1 + r)
-            a = math.sqrt(as_)
-            bs = (h - k) ** 2
-            c = (4 - hk) / 8
-            d = (12 - hk) / 16
-            asr = -(bs / as_ + hk) / 2
-            # no "asr > -100" guard: R keeps (tiny) values far into the tail
-            bvn = a * math.exp(asr) * (1 - c * (bs - as_) * (1 - d * bs / 5) / 3 + c * d * as_ * as_ / 5)
-            if -hk < 100:
-                b = math.sqrt(bs)
-                pr = math.exp(-hk / 2) * math.sqrt(twopi) * phi(-b / a) * b
-                bvn = fma(-pr, 1 - c * bs * (1 - d * bs / 5) / 3, bvn)
-            a = a / 2
-            for x, w in zip(xs_, ws_):
-                for sg in (1, -1):
-                    u = a * (sg * x + 1)
-                    xs = u * u
-                    rs = math.sqrt(1 - xs)
-                    asr = -(bs / xs + hk) / 2
-                    q = 1 + rs
-                    t1 = math.exp(-hk * xs / (2 * (q * q))) / rs
-                    t2 = fma(c, xs * fma(d, xs, 1.0), 1.0)
-                    bvn = fma(a * w * math.exp(asr), t1 - t2, bvn)
-            bvn = -bvn / twopi
-        if r > 0:
-            bvn = bvn + phi(-max(h, k))
-        elif k > h:
-            bvn = -bvn + phi(-h) - phi(-k)
-        else:
-            bvn = -bvn
-    return max(0.0, min(1.0, bvn))
+        hs = fma(h, h, k * k) / 2
+        asr = math.asin(r)
+        for x, w in zip(xs_, ws_):
+            sn = math.sin(asr * (x + 1) / 2)
+            bvn = fma(w, exp(fma(sn, hk, -hs) / fma(-sn, sn, 1.0)), bvn)
+            sn = math.sin(asr * (-x + 1) / 2)
+            bvn = fma(w, exp(fma(sn, hk, -hs) / fma(-sn, sn, 1.0)), bvn)
+        return fma(phi(-h), phi(-k), bvn * asr / (2 * twopi))
+    if r < 0:
+        k, hk = -k, -hk
+    if ar < 1:
+        as_ = (1 - r) * (1 + r)
+        a = math.sqrt(as_)
+        bs = (h - k) * (h - k)
+        c = (4 - hk) / 8
+        d = (12 - hk) / 16
+        bvn = a * exp(-(bs / as_ + hk) / 2) * (1 - c * (bs - as_) * (1 - d * bs / 5) / 3 + c * d * as_ * as_ / 5)
+        if hk > -160:
+            b = math.sqrt(bs)
+            bvn = fma(-(exp(-hk / 2) * math.sqrt(twopi) * phi(-b / a) * b), 1 - c * bs * (1 - d * bs / 5) / 3, bvn)
+        a = a / 2
+        for x, w in zip(xs_, ws_):
+            t = a * (x + 1)
+            xs = t * t
+            rs = math.sqrt(1 - xs)
+            z = fma(-exp(-(bs / xs + hk) / 2), fma(c * xs, fma(d, xs, 1.0), 1.0),
+                    exp(-bs / (2 * xs) - hk / (1 + rs)) / rs)
+            bvn = fma(a * w, z, bvn)
+            t = -x + 1
+            xs = as_ * (t * t) / 4
+            rs = math.sqrt(1 - xs)
+            q = 1 + rs
+            z = exp(-hk * xs / (2 * (q * q))) / rs - fma(c * xs, fma(d, xs, 1.0), 1.0)
+            bvn = fma(a * w * exp(-(bs / xs + hk) / 2), z, bvn)
+        bvn = -bvn / twopi
+    if r > 0:
+        return bvn + phi(-max(h, k))
+    bvn = -bvn
+    if k > h:
+        if h < 0:
+            return bvn + phi(k) - phi(h)
+        return bvn + phi(-h) - phi(-k)
+    return bvn
+
+
+def _mvlims(a, b, infin):
+    """mvtnorm's MVLIMS for infin 0 (upper limit b) or 1 (lower limit a)."""
+    lo, up = 0.0, 1.0
+    if infin != 0:
+        lo = pnorm(a)
+    if infin != 1:
+        up = pnorm(b)
+    return lo, max(up, lo)
 
 
 def _pmv2(lo1, up1, lo2, up2, rho):
-    """mvtnorm::pmvnorm() for two variables, each with exactly one infinite bound.
+    """mvtnorm::pmvnorm(lower = c(lo1, lo2), upper = c(up1, up2), corr) for two variables with exactly one
+    infinite limit each (GenzBretz; deterministic for two dimensions).
 
-    Reproduces the MVNDNT/BVNMVN path: the variable with the smaller marginal
-    probability goes first, the second limit and the correlation are rescaled
-    through the Cholesky factor, then BVU is evaluated.
+    MVTDST -> MVSORT (the variable with the smaller probability first, Cholesky factor of the correlation
+    matrix) -> MVSPCL (two-dimensional case: limits and correlation rescaled) -> MVBVN -> MVBVU.
     """
-    def marg(lo, up):
-        return pnorm(up) if lo == -math.inf else pnorm(-lo)
-    v = [(lo1, up1, marg(lo1, up1)), (lo2, up2, marg(lo2, up2))]
-    if v[1][2] < v[0][2]:
-        v.reverse()
-    l22 = math.sqrt(_fma(-rho, rho, 1.0))
-    c = rho / l22
-    dd = math.sqrt(_fma(c, c, 1.0))
-    r = c / dd
-    (l1, u1, _), (l2, u2, _) = v
-    l2s = l2 / l22 / dd
-    u2s = u2 / l22 / dd
-    i1 = 0 if l1 == -math.inf else 1
-    i2 = 0 if l2 == -math.inf else 1
-    x = u1 if i1 == 0 else l1
-    y = u2s if i2 == 0 else l2s
-    if i1 == 0 and i2 == 0:
-        return _bvu(-x, -y, r)
-    if i1 == 1 and i2 == 1:
-        return _bvu(x, y, r)
+    inf = [1 if math.isinf(up1) else 0, 1 if math.isinf(up2) else 0]
+    A = [lo1 if inf[0] != 0 else 0.0, lo2 if inf[1] != 0 else 0.0]
+    B = [up1 if inf[0] != 1 else 0.0, up2 if inf[1] != 1 else 0.0]
+    d1, e1 = _mvlims(A[0], B[0], inf[0])
+    d2, e2 = _mvlims(A[1], B[1], inf[1])
+    if e1 - d1 >= e2 - d2:   # MVSORT: DEMIN = 1 >= E1 - D1 selects 1; 2 replaces it when E1 - D1 >= E2 - D2
+        A.reverse()
+        B.reverse()
+        inf.reverse()
+    cv = math.sqrt(_fma(-rho, rho, 1.0))
+    A[1] /= cv
+    B[1] /= cv
+    c = rho / cv
+    r = math.sqrt(_fma(c, c, 1.0))
+    if inf[1] != 0:
+        A[1] /= r
+    if inf[1] != 1:
+        B[1] /= r
+    c /= r
+    i1, i2 = inf
     if i1 == 1 and i2 == 0:
-        return _bvu(x, -y, -r)
-    return _bvu(-x, y, -r)
+        return _bvu(A[0], -B[1], -c)
+    if i1 == 0 and i2 == 1:
+        return _bvu(-B[0], A[1], -c)
+    if i1 == 1 and i2 == 1:
+        return _bvu(A[0], A[1], c)
+    return _bvu(-B[0], -B[1], c)
 
 
 def _cell_probs(rho, cut_row, cut_col):
