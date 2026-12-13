@@ -664,8 +664,9 @@ class EmmGrid:
     itself (all combinations of the factor levels, covariates at their means or at the values in ``at``) is
     available as :attr:`levels` and :attr:`linfct`. The method :meth:`emmeans` computes estimated marginal means
     (equal weights over the levels of the other factors); :meth:`pairs`, :meth:`contrast`, :meth:`test`,
-    :meth:`joint_tests` and :meth:`regrid` work on them as in the emmeans package. Specifications with ``|``
-    (by variables), weights other than equal weights, bias adjustment and trend estimation are not available.
+    :meth:`joint_tests` and :meth:`regrid` work on them as in the emmeans package, also within by variables
+    (a ``|`` in the specification). Weights other than equal weights, bias adjustment and trend estimation are
+    not available.
 
     Attributes
     ----------
