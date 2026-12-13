@@ -1098,6 +1098,26 @@
      "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
      "note": "R moves at least the gap at all 14 failing elements over 20 seeds (smallest move/gap 1.80); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
     }
+   ],
+   "profile_ls": [
+    {
+     "case": "profile|ls/bcg-scale-ablat/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-profile-ls-remeasure-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 30 failing elements over 20 seeds (smallest move/gap 2.42); R never NA and never errors; interior fit. Measured against the post-fix rerun of 13 December 2026 (comparison folder py-profile-family-postfix-13dec/rp; this package at git commit fc082a3a). Filed under R1 by owner decision: R noise under the jitter test (R moves by at least the gap), which is the third clause of R1; nothing in this package is changed for it."
+    },
+    {
+     "case": "profile|ls/bcg-mods-scale/alpha=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-profile-ls-remeasure-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 39 failing elements over 20 seeds (smallest move/gap 1.34, a thin margin); R never NA and never errors; interior fit. Measured against the post-fix rerun of 13 December 2026 (comparison folder py-profile-family-postfix-13dec/rp; this package at git commit fc082a3a). Filed under R1 by owner decision: R noise under the jitter test (R moves by at least the gap), which is the third clause of R1; nothing in this package is changed for it."
+    },
+    {
+     "case": "profile|ls/bcg-mods-scale/alpha=2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-profile-ls-remeasure-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 46 failing elements over 20 seeds (smallest move/gap 1.34, a thin margin); R never NA and never errors; interior fit. Measured against the post-fix rerun of 13 December 2026 (comparison folder py-profile-family-postfix-13dec/rp; this package at git commit fc082a3a). Filed under R1 by owner decision: R noise under the jitter test (R moves by at least the gap), which is the third clause of R1; nothing in this package is changed for it."
+    }
    ]
   }
  },
