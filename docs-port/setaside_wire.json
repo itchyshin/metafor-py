@@ -122,6 +122,36 @@
      "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
      "note": "This package returns NA where R returns a number; R itself is NA in 11 of 20 seeds. Boundary fit. The record's printed-text element (QS line) is not in the TSV; in R's NA seeds R prints this package's line 'QS(df = 1) = NA, p-val = NA'."
     }
+   ],
+   "fits_uni_m_anova": [
+    {
+     "case": "anova/att-ls",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at both failing elements over 20 seeds (smallest move/gap 33.94); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "fits_ls_m_anova": [
+    {
+     "case": "lsanova/bcg-att",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at the failing element (move/gap 1.81); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "argsweep_anova_fresh": [
+    {
+     "case": "anova.rma/ls/att",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at the failing element (move/gap 1.75); interior fit. The record's stored class for this row ('class' against 'class_') comes from a blanket pattern and is not evidence. Run again on the current source, the gap is not reached. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "anova.rma/ls/Z",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/anova.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 6 failing elements (smallest move/gap 1.76); interior fit. The record's stored class for this row ('class' against 'class_') comes from a blanket pattern and is not evidence. Run again on the current source, the move/gap ratio is 0.85; the record's values, which the label reads, meet the rule. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
    ]
   }
  },
@@ -854,6 +884,20 @@
      "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
      "note": "Only the sign of a rounding zero differs in 16 printed numbers (values about 1e-15). The other numbers pass; R prints either sign under the jitter."
     }
+   ],
+   "infl_influence": [
+    {
+     "case": "REML_mods/na.omit/influence",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "rma.uni with uncentred ablat + year (badly conditioned X'WX): R moves at least the gap under the jitter at all 25 failing elements; smallest ratio 1.063 (dfbs.ablat[5], gap 2.9e-12, R moves 3.1e-12), a thin margin. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    },
+    {
+     "case": "REML_mods/na.omit/influence-btt2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R3-13dec/evidence-influence.md in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "Same fit with btt = 2: R moves at least the gap under the jitter at all 15 failing elements; smallest ratio 1.063 (thin). Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
    ]
   }
  },
@@ -1045,6 +1089,14 @@
      "rule": "R1",
      "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
      "note": "R moves at least the gap at all 20 failing elements over 20 seeds (smallest move/gap 2.42); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
+    }
+   ],
+   "fits_ls_m_profile": [
+    {
+     "case": "lsprofile/bcg-alpha1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-12dec/py-setaside-R1-13dec/evidence/profile_rma_ls.tsv in the repository's documentation folder (checked by a separate reviewer)",
+     "note": "R moves at least the gap at all 14 failing elements over 20 seeds (smallest move/gap 1.80); R never NA; interior fit. Filed under R1 by owner decision: the separate reviewer classed this case as R noise under the jitter test (R moves by at least the gap), which is the third clause of R1."
     }
    ]
   }

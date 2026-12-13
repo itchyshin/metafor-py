@@ -604,7 +604,10 @@ def _build_plots(d: dict) -> dict:
         second = _PLOT_SECOND.get(key)
         if second:
             gap += ". A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: " + second
-        out[key] = _entry(key, "plots", cases, passes, tol, label, py, gap, note, WHO_PLOTS, r_err, r_same, mg, ci, tol_issue, failed > 0 or bool(second))
+        # failed_ids: the family's "failing_ids" in the lane record file _F["plots"]; not given when a second comparison records differences outside these cases,
+        # since the name-level set-aside wiring reads only the failing ids and would not see that gap.
+        out[key] = _entry(key, "plots", cases, passes, tol, label, py, gap, note, WHO_PLOTS, r_err, r_same, mg, ci, tol_issue, failed > 0 or bool(second),
+                          failed_ids=None if second else ids)
     return out
 
 
@@ -682,7 +685,9 @@ def _build_fits(d: dict) -> dict:
         if gname == "uni" and (g.get("maxrel_A") or 0) > d["tolerance"]["A"]["rtol"]:
             note = (f"The largest relative gap among passing cases ({g['maxrel_A']:.1e}) is above the relative bound {_tolfmt(d['tolerance']['A']['rtol'])}; "
                     "the tolerance is an absolute term plus a relative term, and the passing case is a large value where the absolute term applies. " + note).strip()
-        out[key] = _entry(key, "fits", cases, passes, tol, label, py, gap, note, WHO_CLUB if gname == "club" else WHO_FITS, r_err, r_same, mg, ci, tol_issue, failed > 0)
+        # failed_ids: the ids of this group's entries in the "failures" list of the lane record file _F["fits"] (a count that disagrees is a count issue above)
+        out[key] = _entry(key, "fits", cases, passes, tol, label, py, gap, note, WHO_CLUB if gname == "club" else WHO_FITS, r_err, r_same, mg, ci, tol_issue, failed > 0,
+                          failed_ids=[f["id"] for f in fl])
     return out
 
 
@@ -857,7 +862,8 @@ def _build_itemised() -> dict:
                 note = f"{r_err} of the {cases} cases are R errors (R itself stops), so {cases - r_err} compare computed values. "
             note = (f"One of the {len(table)} per-function groups that replace the group \"{_ITEM_OLD_LABEL[old]}\" ({tot[1]} of {tot[0]} cases in all): "
                     "each case is counted for the function its R call ends in. " + note).strip()
-            out[key] = _entry(key, fid, cases, passes, tol, _ITEM_LABEL[prefix](fn), py, gap, note, who, r_err, r_same, mg, ci, tol_issue, failed > 0)
+            # failed_ids: the function's "failing_ids" in the by-function table of the lane record file _F[fid] (a count that disagrees is a count issue above)
+            out[key] = _entry(key, fid, cases, passes, tol, _ITEM_LABEL[prefix](fn), py, gap, note, who, r_err, r_same, mg, ci, tol_issue, failed > 0, failed_ids=ids)
             ITEM_NAMES[key] = list(names)
             ITEM_PARENT[key] = old
     out.update(_build_wp5("wp5"))
@@ -2140,7 +2146,9 @@ def _build_r11(fid: str) -> dict:
             sa = _gl_set_aside(d, ids)
         if any(i not in fails for i in ids) and fid != "ma":
             ci.append("a failing id is missing from the record's failure list")
-        out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, r["note"], who, r_err, None, None, ci, tol_issue, failed > 0 and not sa, sa)
+        # failed_ids: the by-name "failing_ids" of the lane record file _F[fid] (ma, gl; pb lists none, so none is given); a count that disagrees is a count issue above
+        out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, r["note"], who, r_err, None, None, ci, tol_issue, failed > 0 and not sa, sa,
+                          failed_ids=None if fid == "pb" else ids)
         ITEM_NAMES[key] = list(r["names"])
     return out
 
@@ -2348,7 +2356,10 @@ def _build_argsweep() -> dict:
                  + ("" if not r_same else " The other 1 is a row where R stops and Python stops with the same message." if r_same == 1
                     else f" The other {r_same} are rows where R stops and Python stops with the same message.")]
         note = " ".join([_aw_note()] + extra)
-        e = _entry(key, "aw", cases, passes, tol, _aw_label(n, b), py, gap, note, _AW_WHO, r_err, r_same, None, ci, tol_issue, bool(miss or notrun) and not sa, sa)
+        # failed_ids: the "id" of each not-matched row of this name in the per-row results ("rows") of the lane record file _F["aw"]; not given when a row was not run
+        # (a gap the name-level set-aside wiring would not see) or when the record's own set-aside list (ids "fn arg") is used instead.
+        e = _entry(key, "aw", cases, passes, tol, _aw_label(n, b), py, gap, note, _AW_WHO, r_err, r_same, None, ci, tol_issue, bool(miss or notrun) and not sa, sa,
+                   failed_ids=None if (notrun or sa) else [x["id"] for x in miss])
         e["open_decision"] = [(x["fn"], x["py_msg"]) for x in e3]
         e["open_text"] = _AW_E3.format(k=len(e3), rows=", ".join(f"{x['fn']} ({x['py_msg']})" for x in e3), c=cases, c2=cases + len(e3), p=passes) if e3 else ""
         out[key] = e
@@ -2581,6 +2592,10 @@ def build() -> dict:
                         gap=gap or ("none among the cases run" if not failed else ""), note=note, who=who, r_err=r_err, r_err_same=r_same, max_gap=mg,
                         count_issues=_base_issues(cases, passes, r_err, r_same),
                         tol_issue=None if tol_ok else f"the tolerance {tol!r} is not found in the record's own text")
+        # failed_ids: the "failing_ids" the lane record file _F[fid] lists for this family (or record) next to its counts; gen.group_failed_ids() refuses a list
+        # whose length is not cases - passes.  Read only by the name-level set-aside wiring (setaside_wire.json).
+        if isinstance(entry.get("failing_ids"), list):
+            out[key]["failed_ids"] = list(entry["failing_ids"])
         out[key]["line"] = quote_row(key, out[key])
     out.update(_build_plots(_J["plots"]))
     out.update(_build_fits(_J["fits"]))
