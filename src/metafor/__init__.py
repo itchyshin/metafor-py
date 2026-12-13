@@ -319,6 +319,15 @@ def summary(object, *args, **kw):
     raise TypeError("no applicable method for 'summary' applied to an object of class \"%s\"" % type(object).__name__)
 
 
+def summary_rma(object, digits=None, **ddd):
+    """R: summary.rma(object, digits, ...): the fit, classed to print with the fit statistics (``summary()`` on a fit
+    calls this).  Stops, as R, when ``object`` is not a fitted model; further arguments are ignored, as in R."""
+    from .tr_deltamethod_and_se_generics import _is_rma_obj
+    if not _is_rma_obj(object):
+        raise TypeError("Argument 'object' must be an object of class \"rma\".")
+    return object.summary() if digits is None else object.summary(digits=digits)
+
+
 def _pandas_column(s):
     """A pandas column as the port holds it: a categorical becomes a Factor, anything else a numpy array."""
     if getattr(s.dtype, "categories", None) is None:
@@ -503,7 +512,7 @@ rma_glmm = _record_call(rma_glmm)
 rma_mh = _record_call(rma_mh)
 rma_peto = _record_call(rma_peto)
 
-__all__ += ["get_na_action", "set_na_action", "sigma", "model_matrix_rhs", "formula", "update", "summary", "plot", "head", "tail", "aggregate",
+__all__ += ["get_na_action", "set_na_action", "sigma", "model_matrix_rhs", "formula", "update", "summary", "summary_rma", "plot", "head", "tail", "aggregate",
     "cbind", "rbind", "points", "simulate"]
 
 # R-style default printing (display layer): attaches print/str/summary to the result classes.
