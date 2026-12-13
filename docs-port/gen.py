@@ -1312,11 +1312,44 @@ USE_NOTE = ('<p>Python: <code>import metafor</code>, then call functions as <cod
             'Julia: <code>using Metafor</code>, then call <code>name(...)</code>.</p>')
 
 
+_LEAD_COUNT = re.compile(r"^[\W_]*(\d[\d,]*)")     # the same reading of a count as shared/build_cross.py (a count that STARTS the string)
+CROSS_JL_DATE = "6 December 2026"                  # shared/cross.json (the Julia figures in it) was written on this date
+
+
+def _lead_count(s: str):
+    m = _LEAD_COUNT.match(s or "")
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def _recount(p: dict, py_key: str) -> tuple[str, str]:
+    """flag and note of a pair row, recomputed from the Python figures shown in the row (the live record) and the Julia figures stored in shared/cross.json.
+    Same rule as shared/build_cross.py compare(); without this the note kept the Python counts of the older evidence file the cross file was built from."""
+    d = p["flag_detail"]
+    if not d.startswith("R oracle case count") or "without itemising" in d:
+        return p["flag"], d          # status differences and other forms are not count comparisons; left as recorded
+    ent = CROSS["by_name"].get("py:" + p["names"].split(",")[0].strip()) if CROSS else None
+    jl_gid = ent["jl"].get("group_id") if ent and ent.get("jl") else None
+    different_groups = (py_key != jl_gid) if jl_gid else ("divide the functions into different groups" in d)
+    parts, flag = [], "SAME"
+    for lab, pv, jv in (("R oracle case count", p["py_rcases"], p["jl_rcases"]), ("matched count", p["py_result"], p["jl_result"])):
+        a, b = _lead_count(pv), _lead_count(jv)
+        if a is None or b is None:
+            parts.append(f"{lab}: not comparable by number (Python {a}, Julia {b}); read both texts.")
+            if flag == "SAME":
+                flag = "NOT COMPARABLE"
+        elif a != b:
+            parts.append(f"{lab} DIFFERS: Python {a}, Julia {b}.")
+            flag = "DIFFER"
+        else:
+            parts.append(f"{lab}: {a} on both.")
+    if flag != "DIFFER" and different_groups:
+        parts.append("The two ports' reports divide the functions into different groups, so the group figures cover different sets of functions.")
+    return flag, " ".join(parts)
+
+
 def _live_pair(p: dict) -> dict:
     """The Python side of a pair row, refreshed from the current evidence records (shared/cross.json was built before the wording changed)."""
     p = dict(p)
-    if p["flag"] == "DIFFER" and _type_pair(p["names"]):
-        p["flag"] = TYPE_FLAG       # a type-versus-function pairing artefact, not a numeric difference
     r = next((x for x in REC.values() if x["label"] == p["py_group"]), None)
     _old_permutest = r is None and p["py_group"].startswith("permutest.rma.uni") and "permutest" in RETIRED
     if r is None and p["py_group"].startswith("permutest.rma.uni") and "permutest" in REC:
@@ -1324,6 +1357,10 @@ def _live_pair(p: dict) -> dict:
     if r is not None:
         _k = next(kk for kk, vv in REC.items() if vv is r)
         p["py_group"], p["py_rcases"], p["py_result"] = r["label"], r["rc"], py_display(_k)
+        p["flag"], p["flag_detail"] = _recount(p, _k)      # the counts in the note come from the same live record as the cells
+    if p["flag"] == "DIFFER" and _type_pair(p["names"]):
+        p["flag"] = TYPE_FLAG       # a type-versus-function pairing artefact, not a numeric difference
+    if r is not None:
         if "rma_glmm fits" in r["label"]:
             p["flag_detail"] = p["flag_detail"].replace("case count: 336 on both.", "case count: Python 334 scored (336 listed), Julia 336 of 339 listed.")
     if r is None and (_old_permutest or any(x["label"] == p["py_group"] for x in RETIRED.values())):
@@ -1454,8 +1491,8 @@ def cross_table_html() -> str:
     out.append("<p>One row per pair of evidence groups that describe the same R function(s) in metafor for Python and metafor for Julia. Both are compared with the same "
                "R metafor 5.3-4 (pinned commit 0031b3e). \"DIFFER\" is shown wherever the two reports give different numbers (for example because the two sites count test cases in different groups); nothing is "
                f"averaged or smoothed. In the comparison of 3 and 4 December 2026 each package was run against its own newly written set of R calls. The two sets were written separately and have no case in common, so the case counts differ in almost every row; such a row shows two separate results against R, not a difference between the two packages. The same table is on the Julia site. Pairs: {len(pairs)}; DIFFER: {nd}; SAME: {ns} ({nsd} of these have groups that cover different sets of functions, so only the numbers are the same); "
-               f"NOT COMPARABLE: {nc} (no number can be compared, which is not the same as differing). {TYPE_FLAG}: {ntp} (each pairs a Python data type, a result container with no comparison of its own, with a Julia function group; they differ in what is compared, not in any number, so they are not counted as DIFFER, and the Python functions that return those types have their own rows). Where the Python counts do not agree with the R case count ({'; '.join(REC[k]['label'] for k in REC if unreconciled(k))}), the reports do not reconcile them ({SP.NOT_RECONCILED}), so a difference against Julia for those groups is not explained either. The section is for readers who also use the Julia package; if you only use Python you can skip it.</p>")
-    out.append('<div class="table-scroll"><table class="ref prose-table xtab"><thead><tr><th>Python group</th><th>Julia group</th><th>R cases (Py / Jl)</th><th>Matched (Py / Jl)</th><th>Numbers</th></tr></thead><tbody>')
+               f"NOT COMPARABLE: {nc} (no number can be compared, which is not the same as differing). {TYPE_FLAG}: {ntp} (each pairs a Python data type, a result container with no comparison of its own, with a Julia function group; they differ in what is compared, not in any number, so they are not counted as DIFFER, and the Python functions that return those types have their own rows). Where the Python counts do not agree with the R case count ({'; '.join(REC[k]['label'] for k in REC if unreconciled(k))}), the reports do not reconcile them ({SP.NOT_RECONCILED}), so a difference against Julia for those groups is not explained either. The Python figures, including the Python counts quoted in the Numbers column, are read from the current Python records each time this site is built. The Julia figures (counts and wording) are those of the shared comparison file written on {CROSS_JL_DATE}; the Julia site has re-run some of its groups since, so a Julia figure in this table can be older than the one on the Julia site's own pages, and the Numbers column is computed from these dated figures. The section is for readers who also use the Julia package; if you only use Python you can skip it.</p>")
+    out.append(f'<div class="table-scroll"><table class="ref prose-table xtab"><thead><tr><th>Python group</th><th>Julia group</th><th>R cases (Py / Jl)<br><span class="small">Julia as of {CROSS_JL_DATE}</span></th><th>Matched (Py / Jl)<br><span class="small">Julia as of {CROSS_JL_DATE}</span></th><th>Numbers</th></tr></thead><tbody>')
     for p in pairs:
         out.append(f'<tr><td>{esc(p["py_group"])}<br><span class="small">{esc(p["names"])}</span></td><td>{esc(p["jl_group"])}</td>'
                    f'<td>{esc(p["py_rcases"])}<br>{esc(p["jl_rcases"])}</td><td>{esc(p["py_result"])}<br>{esc(jl_fix(p["jl_result"]))}</td>'
