@@ -442,6 +442,43 @@ FRESH_TOL_TEXT = (f"3 December comparison, one tolerance per kind of quantity: {
                   "printed text is compared line by line; none has a per-case override")
 
 
+# The linear-algebra library behind the reference values and behind the package (14 December 2026, owner's ruling: R with Apple's vecLib stays the ground truth, and the site says so).
+# Facts checked on 14 December 2026: R 4.6.0 and 4.5 on this Mac have libRblas -> libRblas.vecLib.dylib (re-exports Accelerate) and their own libRlapack.  The documentation environment
+# (the repo .venv: Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1) lists /System/Library/Frameworks/Accelerate.framework in otool -L for NumPy and for SciPy's _fblas and _flapack, and
+# numpy.show_config() names accelerate for BLAS and LAPACK.  The comparison RECORDS do not show that this holds for the runs that made them: most records state Python 3.13.2, NumPy 2.3.3
+# (and SciPy 1.16.2 where named) run in the metafor-py-m2 worktree, a few state Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1 (the repo .venv); the counts are computed by py_env_counts(); no record names the BLAS of the Python side
+# (several set OPENBLAS_NUM_THREADS=1, which proves nothing about the library that was loaded).  Four GLMM records (record-glmm-links-py-fresh.json, its -r2, record-r12-gl.json and
+# record-r14-gl.json) name R's BLAS as libBLAS.dylib; the other records do not name it.  So: only the documentation environment was checked for Accelerate; nothing is claimed for the comparison runs.
+def py_env_counts() -> dict:
+    """How many of the comparison records state which Python stack (read from the record files, not typed)."""
+    n = {"records": 0, "py313": 0, "scipy313": 0, "py314": 0, "none": 0}
+    for f in sorted(FR.DIR.glob("record-*.json")):
+        t = f.read_text(encoding="utf-8")
+        a = bool(re.search(r"python 3\.13\.2", t, re.I) and re.search(r"numpy 2\.3\.3", t, re.I))
+        b = bool(re.search(r"3\.14\.8", t) and re.search(r"numpy 2\.5\.5", t, re.I))
+        assert not (a and b), f"{f.name}: states both Python stacks"
+        n["records"] += 1
+        n["py313"] += a
+        n["scipy313"] += bool(a and re.search(r"scipy 1\.16\.2", t, re.I))
+        n["py314"] += b
+        n["none"] += not (a or b)
+    return n
+
+
+_PYENV = py_env_counts()
+BLAS_NOTE = ("Reference values and the linear-algebra library (BLAS). The R reference values were computed with R 4.6.0 (24 April 2026) on macOS arm64; the clubSandwich group of the robust comparison used R 4.5.2 "
+             "with clubSandwich 0.6.1. On that machine R's BLAS is Apple's vecLib (R's libRblas is linked to its vecLib build), and its LAPACK is the reference LAPACK that R bundles. Most comparison records do not name "
+             "the BLAS; the four GLMM records that do give R's as libBLAS.dylib (vecLib). The Python package uses NumPy and SciPy. "
+             f"Of the {_PYENV['records']} comparison records, {_PYENV['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_PYENV['scipy313']} also give SciPy 1.16.2), in a separate development worktree; "
+             f"{_PYENV['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_PYENV['none']} state no Python or NumPy version. "
+             "None of them names the BLAS of the Python side; NumPy's macOS arm64 builds may use "
+             "Apple's Accelerate or OpenBLAS. The environment that was checked is the documentation environment (Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1): its NumPy and SciPy link to Apple's Accelerate framework "
+             "for BLAS and LAPACK, which is not R's build or call path. The BLAS used by the comparison runs themselves was not recorded, and none of the Python-against-R comparisons on this site was repeated with another BLAS, "
+             "so the effect of the library on these comparisons has not been measured. (The three-way comparison page of this site reports a different measurement: R compared with itself on a different BLAS, for rma.mv fits.) "
+             "Last-bit differences in matrix products and solves are possible. That is a possible cause, not a confirmed cause of any single gap on this site. "
+             "R with vecLib is the ground truth throughout: the Python values are not adjusted to follow a different BLAS.")
+
+
 def tol_show(k: str) -> str:
     """The tolerance line of record k on the Verification page: the family wording if the record belongs to one, else the record's own."""
     fam = [t for _n, t, _e, _m, keys in TOL_FAMILIES if k in keys]
@@ -861,6 +898,99 @@ HELD_REASON = {
               "The seven set-aside cases stay on file but are not counted."),
 }
 
+# Names whose label is decided by their OWN groups alone (owner's ruling of 14 December 2026: "a name whose own record groups all read Measured must read Measured even when it
+# shares a generic umbrella name with a Partly group").  final_labels() merges every group that shares an exported name, and a name then takes the weakest label of the merge.
+# The three names below each share one group (and so the merge) with the generic names `se` and `as_data_frame`, whose OTHER groups hold recorded gaps; their own groups
+# matched in every case.  The list is explicit on purpose: a name enters it only by a typed line and a reason here, and the build stops if one of its own groups is not Measured.
+# cooks_distance_mv is NOT in the list: it shares the group ri_cooks_distance_fresh with cooks_distance, whose group infl_cooks_distance holds the failing rma_mv leave-one-out
+# cases of cooks.distance.rma.mv, the very R function that cooks_distance_mv stands for, so it keeps the merged label (Partly matches R).
+OWN_GROUP_NAMES = {
+    "se_default": "its groups share the group wp5_se_default with se, whose other groups (se.rma standard errors) hold recorded gaps",
+    "as_data_frame_list_anova": "its groups sit in the as_data_frame family, whose other groups (as.data.frame.list.rma, .anova.rma, .confint.rma, .list.confint.rma) hold recorded gaps",
+    "as_data_frame_vif": "its groups sit in the as_data_frame family, whose other groups (as.data.frame.list.rma, .anova.rma, .confint.rma, .list.confint.rma) hold recorded gaps",
+}
+
+
+# The R function each OWN_GROUP_NAMES name stands for.  A failing case of this very function in any group merged with the name would be a case of the name's own, and the build stops.
+OWN_R_FUNCTION = {"se_default": "se.default", "as_data_frame_list_anova": "as.data.frame.list.anova.rma", "as_data_frame_vif": "as.data.frame.vif.rma"}
+_REC_JSON: dict = {}
+
+
+def _record_json(fid: str) -> dict:
+    if fid not in _REC_JSON:
+        _REC_JSON[fid] = json.loads((FR.DIR / FR._F[fid]).read_text(encoding="utf-8"))
+    return _REC_JSON[fid]
+
+
+def merged_failing_cases(name: str) -> dict:
+    """What the groups merged with a name of OWN_GROUP_NAMES contain, read from the record files: {"groups": [keys], "fails": {(record id, case id): R function},
+    "own": (passed, cases) of the name's own R function in those records}.  The build stops when a failing id of a merged group is not listed with its R function in its record,
+    when a failing case is a call to the name's own R function, or when the name's own function has a case that did not pass."""
+    own_fn = OWN_R_FUNCTION[name]
+    groups = sorted(set(ASSIGN[name][1]) | {g for k in ASSIGN[name][1] for g in final_labels()["comp_groups"][k]})
+    fails: dict = {}
+    fids = set()
+    for k in groups:
+        fr = FRESH.get(k) or {}
+        fid, ids = fr.get("file_id"), fr.get("failed_ids")
+        if fid is None or ids is None:
+            raise SystemExit(f"OWN_GROUP_NAMES: {name}: the failing cases of the merged group {k} are not listed in its record, so their functions cannot be shown")
+        fids.add(fid)
+        fn_of = {}
+        for f in _record_json(fid)["failures"]:
+            if fn_of.setdefault(f["id"], f.get("fn")) != f.get("fn"):
+                raise SystemExit(f"OWN_GROUP_NAMES: {name}: case id {f['id']!r} is listed with two functions in the record of {fid}")
+        for i in ids:
+            if not fn_of.get(i):
+                raise SystemExit(f"OWN_GROUP_NAMES: {name}: failing case {i!r} of the merged group {k} has no R function in its record")
+            if fn_of[i] == own_fn:
+                raise SystemExit(f"OWN_GROUP_NAMES: {name}: failing case {i!r} of the merged group {k} is a call to {own_fn}, the name's own R function; remove it from the list")
+            fails[(fid, i)] = fn_of[i]
+    p = c = 0
+    for fid in sorted(fids):
+        bf = _record_json(fid).get("by_function", {}).get(own_fn)
+        if bf:
+            if bf["failed"] or bf["passed"] + bf.get("skipped", 0) != bf["cases"] or bf.get("skipped", 0):
+                raise SystemExit(f"OWN_GROUP_NAMES: {name}: {own_fn} has {bf['failed']} failed and {bf.get('skipped', 0)} skipped of {bf['cases']} cases in the record of {fid}")
+            p, c = p + bf["passed"], c + bf["cases"]
+    if not c:
+        raise SystemExit(f"OWN_GROUP_NAMES: {name}: no record of the merged groups lists cases of {own_fn}")
+    return {"groups": groups, "fails": fails, "own": (p, c)}
+
+
+def own_group_label(name: str) -> str:
+    """The label of a name of OWN_GROUP_NAMES: the weakest label of its own groups and of its own Compared with R entries that are not superseded and not 'not verified' /
+    'not applicable' (the entries that join the merge in final_labels()).  Groups that only share an exported name with it do not count."""
+    labs = [REC_STATUS[k][0] for k in ASSIGN[name][1]]
+    labs += [l for _r, l in final_labels()["ent_own_by_name"].get(name, []) if l not in ("nv", "na")]
+    lab = SP.weakest(labs)
+    if lab != "measured":
+        raise SystemExit(f"OWN_GROUP_NAMES: {name} is listed as Measured from its own groups, but its own groups and entries give {lab!r}; remove it from the list")
+    merged_failing_cases(name)
+    return lab
+
+
+def own_group_note_text(name: str) -> str:
+    """The sentence block printed on the page of a name of OWN_GROUP_NAMES: why it reads Measured although a group that shares an exported name with it does not."""
+    ks = ASSIGN[name][1]
+    own = "; ".join(f'the group "{REC[k]["label"]}" ({STRUCT[k]["passes"]} of {STRUCT[k]["cases"]} cases matched)' for k in ks)
+    other = []
+    for x in final_labels()["why"].get(ks[0], []):
+        m = re.search(r'the group "([^"]+)"', x)
+        other.append(f'"{m.group(1)}"' if m else x)
+    mg = merged_failing_cases(name)
+    own_fn = OWN_R_FUNCTION[name]
+    by_fn: dict = {}
+    for fn in mg["fails"].values():
+        by_fn[fn] = by_fn.get(fn, 0) + 1
+    fn_list = "; ".join(f"{fn} ({n} case{'' if n == 1 else 's'})" for fn, n in sorted(by_fn.items(), key=lambda t: (-t[1], t[0])))
+    return (f"Every case of the groups assigned to this name matched: {own}, and so did this function's own cases inside the merged groups ({own_fn}: {mg['own'][0]} of {mg['own'][1]} cases); "
+            f"every failing case in the merged groups is a call to another function: {fn_list}. "
+            f"When groups are merged through a shared exported name, a name normally takes the weakest label of the merge, and here the merge holds {len(other)} group(s) that read "
+            f"{SP.DISPLAY['partly']}: " + "; ".join(other) + ". "
+            "Those gaps are recorded for the other functions' cases, not for this name's own cases, so by the owner's per-name ruling of 14 December 2026 this name is labelled from its own groups alone. "
+            "The merged groups keep their own labels (see the Verification page) and nothing in them is edited or hidden.")
+
 
 def final_labels() -> dict:
     """The ONE label per evidence group, per export name and per Compared-with-R entry.
@@ -913,6 +1043,7 @@ def final_labels() -> dict:
     for r, xs in members.items():
         sa_comp[r] = [(x[1], i) for x in xs if x[0] == "k" for i in (FRESH.get(x[1], {}).get("set_aside") or [])]
     key_setaside = {k: sa_comp[find(("k", k))] for k in REC}
+    comp_groups = {k: sorted(x[1] for x in members[find(("k", k))] if x[0] == "k") for k in REC}      # the groups merged with group k (same component)
     ent_label, ent_nv = {}, {}
     for i, (f, e) in enumerate(items):
         # an entry that covers several exported names carries the weakest of them: a covered name with no record (NOT VERIFIED) makes the entry NOT VERIFIED
@@ -940,18 +1071,18 @@ def final_labels() -> dict:
             ent_by_name.setdefault(n, []).append((e["r_name"], ekey[i]))
             if not sup[i] or n in HELD_NAMES:      # an entry that is superseded for the name's own label (it does not join the name's group) never decides that label
                 ent_own_by_name.setdefault(n, []).append((e["r_name"], ekey[i]))
-    _FINAL.update(key=key_label, set_aside=key_setaside, entry=ent_label, why=why, ent_by_name=ent_by_name, ent_own_by_name=ent_own_by_name, ent_nv=ent_nv,
+    _FINAL.update(key=key_label, set_aside=key_setaside, comp_groups=comp_groups, entry=ent_label, why=why, ent_by_name=ent_by_name, ent_own_by_name=ent_own_by_name, ent_nv=ent_nv,
                   superseded={(f, e["r_name"]): sup[i] for i, (f, e) in enumerate(items)})
     return _FINAL
 
 
 def entry_label_for(fstem: str, e: dict) -> str:
     """Hook for extra_pages: the final label key of a Compared-with-R entry.  A superseded entry takes the label of the names it covers: when every one of them reads
-    "Measured, K cases set aside" (name_label 'mk'), the entry reads Measured too (entry_show then prints the set-aside label), so entry and reference page never differ."""
+    "Measured, K cases set aside" (name_label 'mk') or Measured (an OWN_GROUP_NAMES name), the entry reads Measured too (entry_show then prints the set-aside label), so entry and reference page never differ."""
     lab = final_labels()["entry"][(fstem, e["r_name"])]
     if lab not in ("measured", "nv", "na") and final_labels()["superseded"][(fstem, e["r_name"])]:
         tg = extra_pages.ref_targets(e, EXPORTS, NAMEMAP)
-        if tg and all(name_label(n) == "mk" for n in tg):
+        if tg and all(name_label(n) in ("mk", "measured") for n in tg):
             return "measured"
     return lab
 
@@ -1049,6 +1180,10 @@ if SETASIDE_WIRE:
                          "name's page with its rule, its evidence and a note; for that name these rules replace the exclusions above: "
                          + "; ".join(f"{v[0]}: {v[1]}" for v in SETASIDE_RULES.values()) + ". The name then reads Measured, K cases set aside only when every failing case of "
                          "every group that covers it is set aside under one of these rules or as R noise, the failing case ids are known, the tolerance is recorded and the counts agree.")
+
+# the rule printed on every page that explains the labels also names the per-name exception of 14 December 2026
+SP.RULE = SP.RULE + (f" For {len(OWN_GROUP_NAMES)} individual exported names ({', '.join(OWN_GROUP_NAMES)}) the label is decided by the name's own groups alone: "
+                     "their own groups all matched, although a group that shares an exported name with them does not; each of their pages says so.")
 
 
 def group_failed_ids(k: str):
@@ -1177,7 +1312,7 @@ NORC_KIND = {
 def name_label(name: str) -> str:
     keys = ASSIGN[name][1]
     if keys:
-        lab = final_labels()["key"][keys[0]]
+        lab = own_group_label(name) if name in OWN_GROUP_NAMES else final_labels()["key"][keys[0]]
         return "mk" if (lab == "measured" or (lab == "partly" and name in WIRED_NAMES)) and name_set_aside(name) else lab
     if _TR_OF.get(name) in TR_OK:
         return "tr"
@@ -3080,6 +3215,9 @@ NO_RD_TYPE = "No R help page: this is a Python-only type"
 
 
 NOISE_NOTES = json.loads((HERE / "noise_notes.json").read_text(encoding="utf-8"))   # written reasons (R's own noise) shown on the page of a Partly name; no effect on any label or count
+# noise_notes.json is not edited.  Its se_default text says "This name has no case of its own", which is false (se_default has 16 cases of its own: 4 in wp5_se_default and 12 in
+# asdfse_se_default, all matched), and se_default reads Measured by the per-name rule (OWN_GROUP_NAMES), so the note is never shown for it; it is dropped here so that it cannot reappear.
+NOISE_NOTES.pop("se_default", None)
 
 
 def status_r_html(name: str, keys: list) -> str:
@@ -3115,6 +3253,8 @@ def status_r_html(name: str, keys: list) -> str:
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
+        if name in OWN_GROUP_NAMES:
+            parts.append('<div class="notice" id="own-groups-note"><p><strong>Measured for this name alone.</strong> ' + esc(own_group_note_text(name)) + '</p></div>')
         if name in HELD_NAMES and tr["key"] == "partly":
             parts.append('<div class="notice" id="held-note"><p><strong>Held at Partly matches R.</strong> ' + esc(HELD_REASON[name]) + '</p></div>')
         if name in NOISE_NOTES and tr["key"] == "partly" and name not in HELD_NAMES:
@@ -3862,6 +4002,7 @@ def verification() -> str:
          "Nothing was re-measured by the site generator. Each row's source lines are quoted verbatim on the reference pages of its functions.</p>",
          "<p><strong>Tolerances.</strong> Where the reports record a tolerance, the default is a relative difference of 1e-10 (about ten significant digits). Several families used looser tolerances, "
          f"{('and the records give them as: ' + esc(TOL_TEXT) + '. ') if TOL_TEXT else ''}The {esc(FRESH_TOL_TEXT)}. {esc(RTET_NOTE)} Each row shows its recorded tolerance on the line <em>Tolerance</em> in the Status column. For many groups the reports record no tolerance at all (the line then reads <em>none recorded</em>), so do not assume 1e-10 for them.</p></details>",
+         "<p><strong>Reference values and the linear-algebra library (BLAS).</strong> " + esc(BLAS_NOTE.split(". ", 1)[1]) + "</p>",
          FOLD.format("The rule that gives each status") + "<p><strong>Status column.</strong> One rule gives the status on every page of this site (this table, the reference pages, Compared with R). "
          f"{esc(SP.RULE)} A Compared with R entry that a group joins, and an entry that covers several exported names, also carries the weakest status of its members. "
          f"In this table {labcount['measured']} group(s) {'is' if labcount['measured'] == 1 else 'are'} {esc(SP.DISPLAY['measured'])}, {labcount['matches']} {'is' if labcount['matches'] == 1 else 'are'} {esc(SP.DISPLAY['matches'])} and {labcount['partly']} {'is' if labcount['partly'] == 1 else 'are'} {esc(SP.DISPLAY['partly'])}; "

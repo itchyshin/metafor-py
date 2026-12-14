@@ -333,7 +333,9 @@ for n in names:
     for k in gen.ASSIGN[n][1]:
         # a name of noise_wire.json (R-noise names, rule of 12 December 2026) may read Measured while the group rows that cover it read weaker; its page says so
         if ver_label.get(k) != head and not (n in gen.WIRED_NAMES and SP_.key_of_display(head) == "mk" and SP_.ORDER[SP_.key_of_display(ver_label.get(k))] < SP_.ORDER["measured"]
-                                             and "The group result above is unchanged" in t):
+                                             and "The group result above is unchanged" in t) \
+                and not (n in gen.OWN_GROUP_NAMES and head == SP_.DISPLAY["measured"] and SP_.ORDER[SP_.key_of_display(ver_label.get(k))] < SP_.ORDER["measured"]
+                         and 'id="own-groups-note"' in t and "labelled from its own groups alone" in t):     # per-name rule of 14 December 2026: the group rows keep their label, the page says why
             label_problems.append(f"{n}: reference page says {head!r} but the Verification row {k} says {ver_label.get(k)!r}")
 _cf = (ROOT / "compared-with-r.html").read_text(encoding="utf-8")
 for _m in _re.finditer(r'<article class="cmp" id="([^"]+)">(.*?)</article>', _cf, _re.S):
@@ -581,6 +583,140 @@ for n in sorted(gen.HELD_NAMES):
     _hp = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
     if ref_label.get(n) != SP_.DISPLAY["partly"] or 'id="held-note"' not in _hp or "Held at Partly matches R" not in _hp:
         claim_problems.append(f"{n}: held name must read {SP_.DISPLAY['partly']!r} and carry its held note, the page says {ref_label.get(n)!r}")
+# Per-name rule of 14 December 2026 (gen.OWN_GROUP_NAMES): a listed name reads Measured only if EVERY case of EVERY one of its own groups matched, recomputed here from FRESH and STRUCT
+# (not from gen.REC_STATUS or gen.own_group_label); its page says why it reads Measured although a merged group does not; and no other name reads Measured while a group of its
+# merge is weaker, so the list is the only way in.  Negative control: the same recomputation must reject a name with a failing own group (se) and a listed name whose group is
+# given one extra failing case.
+_RJ: dict = {}
+
+
+def _rjson(_fid):
+    """The record file of a group's file id, read from disk here (not through gen's helpers)."""
+    if _fid not in _RJ:
+        _RJ[_fid] = _json.loads((gen.FR.DIR / gen.FR._F[_fid]).read_text(encoding="utf-8"))
+    return _RJ[_fid]
+
+
+def _own_fn(_n):
+    """The one R function a name stands for, read from by_name[name]["r_functions"] of the records of its own groups (None when the records do not give exactly one)."""
+    _fs = set()
+    for _k in gen.ASSIGN[_n][1]:
+        _b = _rjson(gen.FRESH[_k]["file_id"]).get("by_name", {}).get(_n)
+        if _b:
+            _fs |= set(_b.get("r_functions") or [])
+    return next(iter(_fs)) if len(_fs) == 1 else None
+
+
+def _merged_groups(_n):
+    """Every group merged with the own groups of _n: the closure over exported names that share a group, plus the component that gen.final_labels() built (entries included)."""
+    _seen = set(gen.ASSIGN[_n][1])
+    _ch = True
+    while _ch:
+        _ch = False
+        for _m, _v in gen.ASSIGN.items():
+            if set(_v[1]) & _seen and not set(_v[1]) <= _seen:
+                _seen |= set(_v[1])
+                _ch = True
+    for _k in gen.ASSIGN[_n][1]:
+        _seen |= set(gen.final_labels()["comp_groups"][_k])
+    return sorted(_seen)
+
+
+def _own_all_matched(_n, _bump=None, _inject=None):
+    """True when every own group of exported name _n has cases == passes > 0, a recorded tolerance, agreeing counts and no recorded gap, AND (guard) no failing case of any group
+    merged with it is a call to the name's own R function (or has no R function in its record), AND the name's own R function has no case that did not pass in those records.
+    _bump: a group key whose pass count is lowered by one (negative control).  _inject: [(group key, case id, R function)] failing cases added to the merged groups (negative control)."""
+    _ks = gen.ASSIGN[_n][1]
+    if not _ks:
+        return False
+    for _k in _ks:
+        _fr = gen.FRESH.get(_k)
+        if not _fr or _fr.get("count_issues") or _fr.get("tol_issue") or not _fr["tol"] or _fr["gaps"]:
+            return False
+        _p = _fr["passes"] - (1 if _k == _bump else 0)
+        if not _fr["cases"] or _p != _fr["cases"] or _fr.get("set_aside"):
+            return False
+    _own = _own_fn(_n)
+    if _own is None:
+        return False
+    _fids = set()
+    for _k in _merged_groups(_n):
+        _fr = gen.FRESH.get(_k) or {}
+        _ids = _fr.get("failed_ids")
+        if _ids is None or _fr.get("file_id") is None:
+            return False                                           # the failing cases of a merged group are not all listed: nothing can be shown about them
+        _fids.add(_fr["file_id"])
+        _fn_of = {_f["id"]: _f.get("fn") for _f in (_rjson(_fr["file_id"]).get("failures") or [])}
+        for _i in _ids:
+            if not _fn_of.get(_i) or _fn_of[_i] == _own:
+                return False
+    for _k, _i, _fn in (_inject or []):
+        if _k in _merged_groups(_n) and (not _fn or _fn == _own):
+            return False
+    for _fid in _fids:
+        _bf = _rjson(_fid).get("by_function", {}).get(_own)
+        if _bf and (_bf["failed"] or _bf.get("skipped", 0) or _bf["passed"] != _bf["cases"]):
+            return False
+    return True
+
+
+for n in sorted(gen.OWN_GROUP_NAMES):
+    _pg = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
+    if not _own_all_matched(n):
+        claim_problems.append(f"{n}: listed in OWN_GROUP_NAMES but not every case of every own group matched (recomputed from FRESH)")
+    if ref_label.get(n) != SP_.DISPLAY["measured"]:
+        claim_problems.append(f"{n}: every own group matched, so it must read {SP_.DISPLAY['measured']!r}; the page says {ref_label.get(n)!r}")
+    if 'id="own-groups-note"' not in _pg or "Measured for this name alone" not in _pg or "labelled from its own groups alone" not in _pg:
+        claim_problems.append(f"{n}: reads Measured by the per-name rule but its page does not say why")
+    _ogt = " ".join(_html.unescape(_strip_all.sub(" ", _pg)).split())
+    for _ogph in ("Every case of the groups assigned to this name matched", "and so did this function's own cases inside the merged groups",
+                  "every failing case in the merged groups is a call to another function", "Those gaps are recorded for the other functions' cases, not for this name's own cases"):
+        if _ogph not in _ogt:
+            claim_problems.append(f"{n}: the own-groups note lacks {_ogph!r}")
+    if "Every recorded case of every group that covers this name matched" in _ogt:
+        claim_problems.append(f"{n}: the own-groups note still carries the retired sentence 'Every recorded case of every group that covers this name matched'")
+    _ogown = _own_fn(n)
+    if _ogown != gen.OWN_R_FUNCTION.get(n):
+        claim_problems.append(f"{n}: the records give the own R function {_ogown!r}, gen.OWN_R_FUNCTION gives {gen.OWN_R_FUNCTION.get(n)!r}")
+    # the other functions named on the page are exactly the functions of the failing cases of the merged groups, read here from the records
+    _ogfl = {}
+    for _ogk in _merged_groups(n):
+        _ogmap = {_ogf["id"]: _ogf.get("fn") for _ogf in (_rjson(gen.FRESH[_ogk]["file_id"]).get("failures") or [])}
+        if gen.FRESH[_ogk]["failed_ids"] is None:
+            claim_problems.append(f"{n}: the failing cases of the merged group {_ogk} are not all listed in its record")
+        for _ogi in (gen.FRESH[_ogk]["failed_ids"] or []):
+            _ogfl[(gen.FRESH[_ogk]["file_id"], _ogi)] = _ogmap.get(_ogi)
+    for _ogfn in sorted(set(_ogfl.values()), key=str):
+        if _ogfn is None or _ogfn == _ogown or _ogfn not in _ogt:
+            claim_problems.append(f"{n}: a failing case of a merged group has function {_ogfn!r} (own function {_ogown!r}) and the page does not name it as another function")
+    if all(gen.final_labels()["key"][k] == "measured" for k in gen.ASSIGN[n][1]):
+        claim_problems.append(f"{n}: listed in OWN_GROUP_NAMES but its merged groups are all Measured, so the entry has no effect; remove it")
+for n in names:
+    if n not in gen.OWN_GROUP_NAMES and ref_label.get(n) == SP_.DISPLAY["measured"] and any(gen.final_labels()["key"][k] != "measured" for k in gen.ASSIGN[n][1]):
+        claim_problems.append(f"{n}: reads Measured while a group of its merge is weaker, and it is not in OWN_GROUP_NAMES")
+    if n in gen.OWN_GROUP_NAMES and 'id="own-groups-note"' not in (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8"):
+        claim_problems.append(f"{n}: no own-groups note")
+    if n not in gen.OWN_GROUP_NAMES and 'id="own-groups-note"' in (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8"):
+        claim_problems.append(f"{n}: carries an own-groups note but is not in OWN_GROUP_NAMES")
+_oc_name = sorted(gen.OWN_GROUP_NAMES)[0]
+_oc_bump = gen.ASSIGN[_oc_name][1][0]
+_oc_hit = (_own_all_matched("se"), _own_all_matched(_oc_name, _bump=_oc_bump))
+_oc_clean = _own_all_matched(_oc_name)
+print(f"negative control (per-name rule): se -> {_oc_hit[0]}; {_oc_name} with one failing case injected in {_oc_bump} -> {_oc_hit[1]}; {_oc_name} real -> {_oc_clean}")
+if _oc_hit != (False, False) or not _oc_clean:
+    claim_problems.append(f"negative control failed (per-name rule): se {_oc_hit[0]}, injected {_oc_hit[1]}, real {_oc_clean}")
+# negative control of the guard: a failing case of the name's OWN R function injected into a merged group must be rejected; the same injected case with another function must not
+for _ogn in sorted(gen.OWN_GROUP_NAMES):
+    _ogkk = next(k for k in _merged_groups(_ogn) if k not in gen.ASSIGN[_ogn][1] and gen.FRESH[k]["failed_ids"])
+    _ogof = _own_fn(_ogn)
+    _ogr = (_own_all_matched(_ogn), _own_all_matched(_ogn, _inject=[(_ogkk, "INJECTED-case", _ogof)]), _own_all_matched(_ogn, _inject=[(_ogkk, "INJECTED-case", "some.other.function")]))
+    print(f"negative control (guard): {_ogn} real -> {_ogr[0]}; failing case of {_ogof} injected in merged group {_ogkk} -> {_ogr[1]}; failing case of another function injected -> {_ogr[2]}")
+    if _ogr != (True, False, True):
+        claim_problems.append(f"negative control failed (guard): {_ogn}: real {_ogr[0]}, own-function injection {_ogr[1]}, other-function injection {_ogr[2]}")
+# cooks_distance_mv and cooks_distance share a real group with failing rma_mv cases and keep the merged label
+for n in ("cooks_distance_mv", "cooks_distance"):
+    if ref_label.get(n) != SP_.DISPLAY["partly"]:
+        claim_problems.append(f"{n}: must stay {SP_.DISPLAY['partly']!r} (shares a group with failing rma_mv cases), the page says {ref_label.get(n)!r}")
 # a group that sets cases aside has every unmatched case in the set-aside list (the rule is recomputed above from passes + set_aside == cases)
 for k, r in gen.FRESH.items():
     if r.get("set_aside") and (r["passes"] + len(r["set_aside"]) != r["cases"] or r["gaps"] or not r["tol"]):
@@ -593,6 +729,42 @@ for _n, _t, _e, _m, _keys in gen.TOL_FAMILIES:
             claim_problems.append(f"tolerance paragraph lists {_n!r} ({_t!r}) but row {k} does not show it")
         if "no tolerance is recorded" in _rows.get(k, ("", ""))[1] and "for the whole group" not in _rows.get(k, ("", ""))[1]:
             claim_problems.append(f"row {k} says 'no tolerance is recorded' although the tolerance paragraph lists {_n!r}")
+# BLAS statement (14 December 2026): printed on the Verification page, in full, naming R 4.6.0, vecLib, NumPy's library and the order of the gap, and not claiming a confirmed cause
+_vtxt = " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / "verification.html").read_text(encoding="utf-8"))).split())
+if " ".join(gen.BLAS_NOTE.split(". ", 1)[1].split()) not in _vtxt:
+    claim_problems.append("verification.html: the BLAS statement (gen.BLAS_NOTE) is not printed")
+for _w in ("R 4.6.0", "vecLib", "libBLAS.dylib", "Most comparison records do not name the BLAS", "Python 3.13.2", "NumPy 2.3.3", "SciPy 1.16.2", "Python 3.14.8", "NumPy 2.5.5", "SciPy 1.18.1",
+           "documentation environment", "Accelerate", "OpenBLAS", "was not recorded", "Last-bit differences in matrix products and solves are possible",
+           "possible cause, not a confirmed cause", "none of the Python-against-R comparisons on this site was repeated with another BLAS",
+           "so the effect of the library on these comparisons has not been measured", "three-way comparison page", "R compared with itself on a different BLAS"):
+    if _w not in gen.BLAS_NOTE:
+        claim_problems.append(f"BLAS_NOTE: lacks {_w!r}")
+for _w in ("do not name the BLAS", "1e-10", "uncentred", "ill-conditioned", "order of", "used for these comparisons are linked", "comparison builds",
+           "no comparison was repeated with another BLAS", "so the effect of the library has not been measured", "a few records state"):
+    if _w in gen.BLAS_NOTE.replace("Most comparison records do not name the BLAS", ""):
+        claim_problems.append(f"BLAS_NOTE: carries the retired or unsupported wording {_w!r}")
+# the records that name R's BLAS (libBLAS.dylib) are exactly the four GLMM records (the sentence says "most records do not name it")
+_ogblas = sorted(f.name for f in (gen.FR.DIR).glob("record-*.json") if "BLAS libBLAS.dylib" in f.read_text(encoding="utf-8"))
+if set(_ogblas) != {"record-glmm-links-py-fresh.json", "record-glmm-links-py-fresh-r2.json", "record-r12-gl.json", "record-r14-gl.json"}:
+    claim_problems.append(f"BLAS statement: the records that name R's BLAS are not exactly the four GLMM records: {_ogblas}")
+# the Python-stack counts of the BLAS paragraph, recomputed here from the record files by this script's own code (the brief expects 141 / 108 / 8 / 5 / 28)
+_pe = {"records": 0, "py313": 0, "scipy313": 0, "py314": 0, "none": 0}
+for _f in sorted((gen.FR.DIR).glob("record-*.json")):
+    _t = _f.read_text(encoding="utf-8")
+    _a = ("Python 3.13.2" in _t or "python 3.13.2" in _t.lower()) and "numpy 2.3.3" in _t.lower()
+    _b = "3.14.8" in _t and "numpy 2.5.5" in _t.lower()
+    if _a and _b:
+        claim_problems.append(f"{_f.name}: states both Python stacks")
+    _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (141, 108, 8, 5, 28):
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 141 / 108 / 8 / 5 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+_sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree; "
+         f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
+if _sent not in gen.BLAS_NOTE or " ".join(_sent.split()) not in _vtxt:
+    claim_problems.append("BLAS statement: the sentence on the Python versions in the records is missing or does not match the counts recomputed from the record files")
+# the NumPy of the documentation environment, as the statement says, is the one that is imported here
+if "NumPy " + __import__("numpy").__version__ not in gen.BLAS_NOTE:
+    claim_problems.append("BLAS_NOTE: the NumPy version of the documentation environment is not the one that runs here")
 for pg in ("verification.html", "compared-with-r.html"):
     if " ".join(SP_.RULE.split()) not in " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / pg).read_text(encoding="utf-8"))).split()):
         claim_problems.append(f"{pg}: the stated status rule (status_policy.RULE) is not printed")
