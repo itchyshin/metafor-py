@@ -26,7 +26,7 @@ from scipy import special as _sp_special
 from scipy import stats as _sp_stats
 
 from ._optim import zeroin2
-from .rma_uni import RmaLs, RmaUni, _level, _set_btt, rma_uni
+from .rma_uni import RmaLs, RmaUni, _level, _linpack_invcalc, _set_btt, rma_uni
 from .formula_utils import keep_factor as _keep_factor
 from ._warn import chkviarg as _chkviarg
 from ._rhelp import chkdots as _chkdots, chksubset as _chksubset, pandas_ni
@@ -466,7 +466,9 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
         kw = dict(weights=w, method=x.method, weighted=x.weighted, control=ctl)
         kw.update(extra)
         kw.update(ddd)
-        return _fit(y, v, **kw)
+        # R's pooled mean and its slope on sqrt(vi) are rounding error when all yi are equal, and only R's own arithmetic (LINPACK QR) gives their last bits
+        with _linpack_invcalc():
+            return _fit(y, v, **kw)
 
     if side is None:
         res = refit(yi, vi, wi, mods=np.sqrt(vi), skipr2=True)
@@ -549,7 +551,8 @@ def trimfill(x, side=None, estimator="L0", maxiter=100, verbose=False, ilim=None
             wi_fill = np.concatenate([np.asarray(x.weights_f, dtype=float), wi[k - k0:k]])
         kw = dict(weights=wi_fill, method=x.method, weighted=x.weighted, digits=x.digits)
         kw.update(ddd)
-        res = _fit(yi_fill, vi_fill, measure=x.measure, **kw)
+        with _linpack_invcalc():
+            res = _fit(yi_fill, vi_fill, measure=x.measure, **kw)
         res.fill = np.array([False] * x.k_f + [True] * k0)
         ids = list(np.asarray(x.ids).ravel())
         mx = max(ids)

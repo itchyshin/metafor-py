@@ -17,6 +17,7 @@ Conventions that differ from R (all documented in PROVENANCE.md):
   * ``level`` is stored as R stores it after ``.level()``: the tail probability (0.05).
 """
 
+import contextlib
 import math
 import re
 import sys
@@ -54,6 +55,13 @@ def _tr(A):
 def _invcalc(X, W, k):
     """solve(t(X) %*% W %*% X) via the QR decomposition (R: .invcalc)."""
     sWX = np.sqrt(W) @ X
+    if _LINPACK_INVCALC and sWX.shape[0] == k and np.all(np.isfinite(sWX)):
+        if sWX.shape[1] == 1 and np.any(sWX != 0):
+            return _invcalc_p1(sWX)
+        if sWX.shape[1] == 2:
+            r = _invcalc_linpack(sWX)
+            if r is not None:
+                return r
     R = np.linalg.qr(sWX, mode="r")
     # relative test, as R's qr.solve() (rank from column norms): very small weights (a location-scale fit with huge
     # tau^2 values, as in profile refits at extreme alpha) scale the whole matrix down without making it singular
@@ -62,6 +70,69 @@ def _invcalc(X, W, k):
         raise ValueError("singular matrix 'a' in solve")
     Ri = np.linalg.inv(R)
     return Ri @ Ri.T
+
+
+def _invcalc_p1(sWX):
+    """R's .invcalc for a single column: tcrossprod(qr.solve(sWX, diag(k))), with qr.solve() on LINPACK dqrdc2/dqrsl (R's qr.coef) instead of LAPACK's QR.
+
+    With one column dqrdc2 makes one Householder vector v, and Q'e_c has first element e_c[0] - v[c] / v[0] * v[0] (a fused multiply-add, as in the R build); the
+    solution of R b = Q'e is divided by the (negative) norm, and tcrossprod() sums b^2 left to right. The last bits then agree with R's; LAPACK's QR gives
+    another rounding, which decides the sign of x - mean(x) when all x are equal (trimfill)."""
+    from . import _rlm
+    from ._fma import fma
+    k = sWX.shape[0]
+    x = np.asfortranarray(sWX.astype(float).copy())
+    qraux, _jp, _rank = _rlm._dqrdc2(x, 1e-7)
+    if k == 1:
+        b = np.array([1.0 / x[0, 0]])
+    else:
+        v = x[:, 0].copy()
+        v[0] = qraux[0]
+        q0 = np.array([fma(-v[c] / v[0], v[0], 1.0 if c == 0 else 0.0) for c in range(k)])
+        b = q0 / x[0, 0]
+    s = 0.0
+    for t in b:
+        s = fma(float(t), float(t), s)
+    return np.array([[s]])
+
+
+_LINPACK_INVCALC = False    # opt-in (trimfill's fits): LINPACK .invcalc for one and two columns, which differs from LAPACK's QR in the last bits
+
+
+@contextlib.contextmanager
+def _linpack_invcalc():
+    """Within the block, .invcalc for one and two columns follows R's LINPACK arithmetic (see _invcalc_p1, _invcalc_linpack)."""
+    global _LINPACK_INVCALC
+    saved = _LINPACK_INVCALC
+    _LINPACK_INVCALC = True
+    try:
+        yield
+    finally:
+        _LINPACK_INVCALC = saved
+
+
+def _invcalc_linpack(sWX):
+    """General R .invcalc: tcrossprod(qr.solve(sWX, diag(k))) with LINPACK dqrdc2/dqrsl; None if rank deficient."""
+    from . import _rlm
+    from ._fma import fma
+    k, p = sWX.shape
+    x = np.asfortranarray(sWX.astype(float).copy())
+    qraux, jpvt, rank = _rlm._dqrdc2(x, 1e-7)
+    if rank < p:
+        return None
+    C = np.zeros((p, k))
+    for c in range(k):
+        e = np.zeros(k); e[c] = 1.0
+        _q, b, _r = _rlm._dqrsl(x, qraux, rank, e)
+        C[jpvt[:rank], c] = b
+    out = np.zeros((p, p))
+    for i in range(p):
+        for j in range(p):
+            s = 0.0
+            for c in range(k):
+                s = fma(float(C[i, c]), float(C[j, c]), s)
+            out[i, j] = s
+    return out
 
 
 def _is_intercept(x, eps=1e-08):
