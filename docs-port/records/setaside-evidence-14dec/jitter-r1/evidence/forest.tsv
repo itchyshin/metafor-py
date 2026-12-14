@@ -1,0 +1,2 @@
+record_group	lane	case_id	gap_port_vs_R (abs, tightest failing element)	R_jitter_move_at_that_element (max over seeds)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seeds_with_NA_at_an_element	verdict
+plots_forest	py-docs-wire-14dec/plots	f.mods2	4.225e-11	5.901e-11	1.3967	20/20	0	NOISE (R moves by 1.396673x the gap at the tightest of 123920 failing elements; R NA at an element in up to 0 of 20 seeds)

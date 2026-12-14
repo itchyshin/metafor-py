@@ -22,7 +22,10 @@ ALLOWED = tuple(SP.DISPLAY[k] for k in ("measured", "matches", "partly", "nv")) 
 BASE_ALLOWED = ("confirmed", "confirmed (pattern)", "not confirmed yet")
 _KEY_OF_EFF = {"measured": "measured", "matches": "matches", "partly": "partly", "not verified": "nv", "not applicable": "na"}
 _CLASS = {**SP.CSS, "na": "na"}
-_GLOSS = {**SP.GLOSS, "na": "There is no function to compare: the R entry is a help page or a method with no separate code."}
+_GLOSS = {**SP.GLOSS,
+          "measured": SP.GLOSS["measured"] + " The count here also includes entries whose names read Measured, K cases set aside: for those, K recorded R cases did not match and are set aside "
+                      "as R numerical noise or under the owner's set-aside rules, each listed with its rule on the reference page of the name; every other recorded case matched.",
+          "na": "There is no function to compare: the R entry is a help page or a method with no separate code."}
 ENTRY_NV = None          # set by gen.py: callable(fstem, entry) -> exported names the entry covers that have no record (NOT VERIFIED)
 ENTRY_SUPERSEDED = None  # set by gen.py: callable(fstem, entry) -> True when a fresh comparison has replaced this entry's record for every name it covers
 ENTRY_LABEL = None      # set by gen.py: callable(fstem, entry) -> label key shared with the reference pages (see gen.final_labels)

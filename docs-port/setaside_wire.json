@@ -1818,5 +1818,565 @@
     }
    ]
   }
+ },
+ "rma": {
+  "cases": {
+   "fits_uni": [
+    {
+     "case": "uni/bcg/mods=yearablat/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/DL",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.13 (tightest element: gap 2.62e-11, R moves 2.96e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/FE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/hack/mods",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.14 (tightest element: gap 1.22e-11, R moves 2.6e-11). R is never NA at a failing element."
+    }
+   ],
+   "fits_ls": [
+    {
+     "case": "ls/bcg/scale=ablatc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc+alloc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.68 (tightest element: gap 7.11e-06, R moves 2.61e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.10 (tightest element: gap 7.04e-07, R moves 3.59e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/link=log-explicit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/level90",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/tau2-fixed-error",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/weights",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=nlminb",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=optim",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=Nelder-Mead",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.80 (tightest element: gap 0.000134, R moves 0.000241). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=BFGS",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=uobyqa",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.38 (tightest element: gap 3.4e-05, R moves 8.1e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/k2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.19 (tightest element: gap 2.12e-05, R moves 2.53e-05). R is NA at an element in 8 of 20 seeds."
+    }
+   ],
+   "meth_fit": [
+    {
+     "case": "u-ML-ls|fit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.69 (tightest element: gap 1.7e-07, R moves 4.56e-07). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "rma_uni": {
+  "cases": {
+   "fits_uni": [
+    {
+     "case": "uni/bcg/mods=yearablat/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/DL",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.13 (tightest element: gap 2.62e-11, R moves 2.96e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/bcg/mods=yearablat/FE",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.28 (tightest element: gap 1.43e-12, R moves 1.83e-12). R is never NA at a failing element."
+    },
+    {
+     "case": "uni/hack/mods",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.14 (tightest element: gap 1.22e-11, R moves 2.6e-11). R is never NA at a failing element."
+    }
+   ],
+   "fits_ls": [
+    {
+     "case": "ls/bcg/scale=ablatc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc+alloc/REML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.68 (tightest element: gap 7.11e-06, R moves 2.61e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/ML",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.10 (tightest element: gap 7.04e-07, R moves 3.59e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=t",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/mods+scale/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.75e-05, R moves 9.02e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/scale=ablatc/test=knha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/link=log-explicit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/level90",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/tau2-fixed-error",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/weights",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.43 (tightest element: gap 0.000496, R moves 0.0012). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=nlminb",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 4.47e-06, R moves 5.98e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=optim",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=Nelder-Mead",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.80 (tightest element: gap 0.000134, R moves 0.000241). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=BFGS",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.84 (tightest element: gap 2.63e-06, R moves 4.83e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/bcg/optimizer=uobyqa",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.38 (tightest element: gap 3.4e-05, R moves 8.1e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "ls/k2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.19 (tightest element: gap 2.12e-05, R moves 2.53e-05). R is NA at an element in 8 of 20 seeds."
+    }
+   ],
+   "meth_fit": [
+    {
+     "case": "u-ML-ls|fit",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rma_uni.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.69 (tightest element: gap 1.7e-07, R moves 4.56e-07). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "confint": {
+  "cases": {
+   "fits_sel_m_confint": [
+    {
+     "case": "selconfint/bcg-delta1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/confint.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.0557, R moves 0.0557); thin margin. R is NA at an element in 5 of 20 seeds."
+    }
+   ],
+   "profmat_confint": [
+    {
+     "case": "csel/bcg-beta/all",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/confint.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.0557, R moves 0.0557); thin margin. R is NA at an element in 5 of 20 seeds."
+    }
+   ]
+  }
+ },
+ "vcov": {
+  "cases": {
+   "meth_vcov": [
+    {
+     "case": "u-ML-ls|vcov",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/vcov.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.69 (tightest element: gap 1.62e-08, R moves 4.35e-08). R is never NA at a failing element."
+    }
+   ],
+   "fits_ls_m_vcov": [
+    {
+     "case": "lsvcov/bcg",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/vcov.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 7.39e-05, R moves 9.88e-05). R is never NA at a failing element."
+    },
+    {
+     "case": "lsvcov/bcg-alpha",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/vcov.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 7.39e-05, R moves 9.88e-05). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "selmodel": {
+  "cases": {
+   "fits_selmodel": [
+    {
+     "case": "sel/bcg/negexp/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.88 (tightest element: gap 4.08e-07, R moves 1.17e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/bcg/logistic/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.54 (tightest element: gap 1.56e-06, R moves 8.62e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/hackshaw/negexp/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.32 (tightest element: gap 4.35e-08, R moves 5.76e-08). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/hackshaw/halfnorm/alternative=less",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.34 (tightest element: gap 0.227, R moves 0.532). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/hackshaw/negexp/alternative=less",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.19 (tightest element: gap 0.00336, R moves 0.00399). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/molloy/negexp/plain",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.80 (tightest element: gap 6.49e-08, R moves 3.76e-07). R is never NA at a failing element."
+    },
+    {
+     "case": "sel/molloy/logistic/alternative=two.sided",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.00211, R moves 0.00211); thin margin. R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "profile_selmodel": {
+  "cases": {
+   "profile_sel": [
+    {
+     "case": "profile|sel/bcg-beta/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 6.33 (tightest element: gap 8.37e-05, R moves 0.00053). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/bcg-halfnorm/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.73 (tightest element: gap 0.000171, R moves 0.000637). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/hack-negexp/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.45 (tightest element: gap 1.65e-07, R moves 2.39e-07). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/bcg-logistic/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.33 (tightest element: gap 0.00233, R moves 0.00544). R is never NA at a failing element."
+    },
+    {
+     "case": "profile|sel/bcg-logistic/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.57 (tightest element: gap 1.2e-06, R moves 6.68e-06). R is never NA at a failing element."
+    }
+   ],
+   "profmat_profile_selmodel": [
+    {
+     "case": "psel/bcg-beta/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.12 (tightest element: gap 0.00025, R moves 0.00053). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-halfnorm/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.28 (tightest element: gap 0.000279, R moves 0.000637). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-negexp/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.36 (tightest element: gap 0.0029, R moves 0.00685). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-negexp/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 2.88 (tightest element: gap 9.6e-07, R moves 2.76e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-logistic/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.51 (tightest element: gap 0.00461, R moves 0.00694). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-logistic/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 5.57 (tightest element: gap 1.2e-06, R moves 6.68e-06). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-power/tau2=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.36 (tightest element: gap 0.00288, R moves 0.00969). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-halfnorm/all-steps4",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 69.97 (tightest element: gap 9.27e-06, R moves 0.000649). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/bcg-halfnorm-ML/tau2=1-direct-call",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 69.97 (tightest element: gap 9.27e-06, R moves 0.000649). R is never NA at a failing element."
+    },
+    {
+     "case": "psel/hack-negexp/delta=1",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/profile_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.45 (tightest element: gap 6.33e-08, R moves 9.19e-08). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "confint_selmodel": {
+  "cases": {
+   "profmat_confint_selmodel": [
+    {
+     "case": "csel/bcg-beta/all",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/confint_selmodel.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.00 (tightest element: gap 0.0557, R moves 0.0557); thin margin. R is NA at an element in 5 of 20 seeds."
+    }
+   ]
+  }
+ },
+ "rstandard": {
+  "cases": {
+   "infl_rstandard": [
+    {
+     "case": "REML_mods/na.omit/rstandard-marg",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rstandard.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.07 (tightest element: gap 7.22e-12, R moves 2.22e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "REML_mods/na.omit/rstandard-cond",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/rstandard.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 3.09 (tightest element: gap 2.3e-11, R moves 7.13e-11). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "regplot": {
+  "cases": {
+   "plots_regplot": [
+    {
+     "case": "g.mod2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/regplot.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.40 (tightest element: gap 4.11e-11, R moves 5.74e-11). R is never NA at a failing element."
+    },
+    {
+     "case": "g.mod.index",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/regplot.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.40 (tightest element: gap 3.96e-11, R moves 5.53e-11). R is never NA at a failing element."
+    }
+   ]
+  }
+ },
+ "permutest_ls": {
+  "cases": {
+   "fits_permutest_ls": [
+    {
+     "case": "lspermutest/bcg-mod/permci",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/jitter-r1/evidence/permutest_ls.tsv in the repository's documentation folder (R 4.6.0, metafor 5.3-4; 20 seeds, run 14 Dec 2026; seed 0 reproduces the stored R value)",
+     "note": "Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20), R's own value moves by at least the gap to this package at every failing element: smallest move/gap 1.34 (tightest element: gap 6.01e-05, R moves 8.03e-05). R is never NA at a failing element."
+    }
+   ]
+  }
  }
 }

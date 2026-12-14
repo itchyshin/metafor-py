@@ -545,6 +545,42 @@ for n in sorted(gen.WIRED_NAMES):
                 claim_problems.append(f"{n}: set-aside case {c!r} ({_src}) has no visible item naming its rule ({_SA_PLAIN[_src]}) with evidence and note on the page")
     if _n_sa != int(_re.search(r"Measured, (\d+) case", ref_label[n]).group(1)):
         claim_problems.append(f"{n}: label says {ref_label[n]!r} but its covering groups have {_n_sa} failing cases")
+# A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
+# label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
+_cmp_items = extra_pages.load_comparison(HERE)
+
+
+def _weak_own_entries(_n, _supersede=True, _inject=()):
+    """[(entry r_name, key)] of the entries that name an exported name _n, are weaker than Measured, are not 'not verified' / 'not applicable', and are not superseded.
+    _inject: synthetic entries (r_name, key, [exported names it covers]) added to the list (used only by the negative control below)."""
+    _out = []
+    _all = [(_e["r_name"], gen._ENTRY_KEY[extra_pages.eff(_e)[0]], extra_pages.ref_targets(_e, gen.EXPORTS, gen.NAMEMAP)) for _f, _e in _cmp_items] + list(_inject)
+    for _r, _k, _tg in _all:
+        if _n not in _tg or _k in ("nv", "na"):
+            continue
+        _sup = bool(_supersede and _tg and all(gen.ASSIGN[x][1] and all(g in gen.FRESH for g in gen.ASSIGN[x][1]) for x in _tg))
+        if not _sup and SP_.ORDER[_k] < SP_.ORDER["measured"]:
+            _out.append((_r, _k))
+    return _out
+
+
+_mk_names = [n for n in names if SP_.key_of_display(ref_label.get(n)) == "mk"]
+for n in _mk_names:
+    if _weak_own_entries(n):
+        claim_problems.append(f"{n}: reads {ref_label[n]!r} but a Compared with R entry of its own that is not superseded is weaker than Measured: {_weak_own_entries(n)}")
+# negative control: a synthetic weak entry that covers a wired Measured-with-set-aside name AND a name with no record (so it cannot be superseded) must be reported; the same call without it must not
+_nc_name = next((n for n in _mk_names if n in gen.WIRED_NAMES), None)
+_nc_other = next((x for x in names if not gen.ASSIGN[x][1] and x != _nc_name), None)
+_nc_hit = _weak_own_entries(_nc_name, _inject=[("synthetic weak entry", "partly", [_nc_name, _nc_other])]) if _nc_name and _nc_other else []
+_nc_clean = _weak_own_entries(_nc_name) if _nc_name else None
+print(f"negative control: {_nc_name} with an injected non-superseded weak entry -> {_nc_hit}; without it -> {_nc_clean}")
+if not _nc_hit or _nc_clean:
+    claim_problems.append(f"negative control failed: injected weak entry gave {_nc_hit}, the real entries gave {_nc_clean}")
+# held names (owner's ruling of 14 December 2026): they stay Partly matches R and say why on their page
+for n in sorted(gen.HELD_NAMES):
+    _hp = (ROOT / "reference" / f"{stem[n]}.html").read_text(encoding="utf-8")
+    if ref_label.get(n) != SP_.DISPLAY["partly"] or 'id="held-note"' not in _hp or "Held at Partly matches R" not in _hp:
+        claim_problems.append(f"{n}: held name must read {SP_.DISPLAY['partly']!r} and carry its held note, the page says {ref_label.get(n)!r}")
 # a group that sets cases aside has every unmatched case in the set-aside list (the rule is recomputed above from passes + set_aside == cases)
 for k, r in gen.FRESH.items():
     if r.get("set_aside") and (r["passes"] + len(r["set_aside"]) != r["cases"] or r["gaps"] or not r["tol"]):

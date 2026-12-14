@@ -1,0 +1,4 @@
+record_group	lane	case_id	gap_port_vs_R (abs, tightest failing element)	R_jitter_move_at_that_element (max over seeds)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seeds_with_NA_at_an_element	verdict
+asdfse_as_matrix_list_rma	py-docs-wire-14dec/as	sel_beta/predict/default/as.matrix	1.073e-05	5.896e-05	5.4962	20/20	0	NOISE (R moves by 5.496202x the gap at the tightest of 5 failing elements; R NA at an element in up to 0 of 20 seeds)
+asdfse_as_matrix_list_rma	py-docs-wire-14dec/as	sel_power_m1/predict/default/as.matrix	3.993e-05	0.000333	8.3392	20/20	0	NOISE (R moves by 8.339197x the gap at the tightest of 80 failing elements; R NA at an element in up to 0 of 20 seeds)
+asdfse_as_matrix_list_rma	py-docs-wire-14dec/as	selNA_logistic/predict/default/as.matrix	0.006106	0.02681	4.3915	20/20	0	NOISE (R moves by 4.391486x the gap at the tightest of 5 failing elements; R NA at an element in up to 0 of 20 seeds)

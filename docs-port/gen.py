@@ -849,6 +849,17 @@ _ENTRY_KEY = {"measured": "measured", "matches": "matches", "partly": "partly", 
 # An old Compared-with-R entry records the 27 November suites.  When every exported name it covers has only fresh (3 December) groups, the entry no longer takes part in
 # the weakest-member rule: the fresh group replaces the old record for those names, and the entry shows the label of its names.  False restores the old behaviour.
 SUPERSEDE_ENTRIES = True
+# Names held at their group label by the owner's ruling of 14 December 2026: they never read "Measured, K cases set aside", their set-aside entries in setaside_wire.json stay on file
+# unedited, and their own Compared with R entries keep their label.  The reason is printed on the page of each name (HELD_REASON).
+HELD_NAMES = frozenset({"hettest", "anova"})
+HELD_REASON = {
+    "hettest": ("One of the two set-aside cases, uk2_REML/hettest/boot=False, is recorded as a regression of the package: it returns a missing value where R returns a number, because a residual-degrees-of-freedom rule "
+                "meant for regtest was applied to hettest. The other, uk2_REML/hettest/boot=False,test=wald, is recorded as R returning a missing value where the package returns a number. "
+                "Until the first is resolved, neither case is counted as set aside. render_hettest, which has the same two cases in printed form, also reads Partly matches R. Both cases stay on file."),
+    "anova": ("One set-aside case, anova.rma/ls/Z, had a move-to-gap ratio of 0.85 when run again on the current source, which does not meet rule R1. "
+              "The values the label would rest on come from the reruns of 10 December (the fits comparison groups) and 12 December (the argument-sweep group), and neither was repeated at commit 9c23b26f. "
+              "The seven set-aside cases stay on file but are not counted."),
+}
 
 
 def final_labels() -> dict:
@@ -923,18 +934,26 @@ def final_labels() -> dict:
                     else:
                         notes.append(f"the group \"{REC[y[1]]['label']}\", which shares an exported name with it, records \"{SP.DISPLAY[base[y]]}\"")
             why[x[1]] = notes
-    ent_by_name: dict = {}
+    ent_by_name, ent_own_by_name = {}, {}
     for i, (f, e) in enumerate(items):
         for n in etg[i]:
             ent_by_name.setdefault(n, []).append((e["r_name"], ekey[i]))
-    _FINAL.update(key=key_label, set_aside=key_setaside, entry=ent_label, why=why, ent_by_name=ent_by_name, ent_nv=ent_nv,
+            if not sup[i] or n in HELD_NAMES:      # an entry that is superseded for the name's own label (it does not join the name's group) never decides that label
+                ent_own_by_name.setdefault(n, []).append((e["r_name"], ekey[i]))
+    _FINAL.update(key=key_label, set_aside=key_setaside, entry=ent_label, why=why, ent_by_name=ent_by_name, ent_own_by_name=ent_own_by_name, ent_nv=ent_nv,
                   superseded={(f, e["r_name"]): sup[i] for i, (f, e) in enumerate(items)})
     return _FINAL
 
 
 def entry_label_for(fstem: str, e: dict) -> str:
-    """Hook for extra_pages: the final label key of a Compared-with-R entry."""
-    return final_labels()["entry"][(fstem, e["r_name"])]
+    """Hook for extra_pages: the final label key of a Compared-with-R entry.  A superseded entry takes the label of the names it covers: when every one of them reads
+    "Measured, K cases set aside" (name_label 'mk'), the entry reads Measured too (entry_show then prints the set-aside label), so entry and reference page never differ."""
+    lab = final_labels()["entry"][(fstem, e["r_name"])]
+    if lab not in ("measured", "nv", "na") and final_labels()["superseded"][(fstem, e["r_name"])]:
+        tg = extra_pages.ref_targets(e, EXPORTS, NAMEMAP)
+        if tg and all(name_label(n) == "mk" for n in tg):
+            return "measured"
+    return lab
 
 
 extra_pages.ENTRY_LABEL = entry_label_for
@@ -1020,7 +1039,7 @@ for _n, _w in SETASIDE_WIRE.items():
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
-_MK_RULES_EXTRA = (" or, for a single name, under one of the owner's set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; "
+_MK_RULES_EXTRA = (" or, for an individual exported name (never for a group), under one of the owner's set-aside rules of 12 December 2026 (R unstable; R fault, not copied; printed digit flip; "
                    "glmm optimiser end point)") if SETASIDE_WIRE else ""
 # the source of a set-aside case, in plain words, in the order the page lists them
 _SA_SOURCE = {"noise": "R noise (jitter test)", "record": "R numerical noise (the record's own rule)", **{r: v[0] for r, v in SETASIDE_RULES.items()}}
@@ -1049,7 +1068,7 @@ def group_failed_ids(k: str):
 def name_set_aside_detail(name: str) -> list:
     """[(group key, case id, source, evidence, note)] of the failing cases set aside for a name of noise_wire.json or setaside_wire.json (source: "noise", "record" or R1..R4),
     or [] when any failing case of any covering group is not set aside, its failing ids are not known, or a covering group is weaker than Measured for another reason."""
-    if name not in WIRED_NAMES or not ASSIGN[name][1]:
+    if name not in WIRED_NAMES or not ASSIGN[name][1] or name in HELD_NAMES:
         return []
     noise = _noise_rows(name) if name in NOISE_WIRE else {}
     wire = {k: {it["case"]: it for it in items} for k, items in (SETASIDE_WIRE.get(name) or {}).get("cases", {}).items()}
@@ -1076,7 +1095,7 @@ def name_set_aside_detail(name: str) -> list:
                 out.append((k, i, wire[k][i]["rule"], wire[k][i]["evidence"], wire[k][i]["note"]))
             else:
                 return []
-    if any(SP.ORDER[l] < SP.ORDER["measured"] and l not in ("nv", "na") for _r, l in final_labels()["ent_by_name"].get(name, [])):
+    if any(SP.ORDER[l] < SP.ORDER["measured"] and l not in ("nv", "na") for _r, l in final_labels()["ent_own_by_name"].get(name, [])):
         return []
     return out
 
@@ -3096,7 +3115,9 @@ def status_r_html(name: str, keys: list) -> str:
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
-        if name in NOISE_NOTES and tr["key"] == "partly":
+        if name in HELD_NAMES and tr["key"] == "partly":
+            parts.append('<div class="notice" id="held-note"><p><strong>Held at Partly matches R.</strong> ' + esc(HELD_REASON[name]) + '</p></div>')
+        if name in NOISE_NOTES and tr["key"] == "partly" and name not in HELD_NAMES:
             _nn = NOISE_NOTES[name]
             parts.append('<div class="noise-note" id="noise-note"><p><strong>Differs from R only within R\'s own run-to-run noise.</strong> ' + esc(_nn["text"]) + '</p>'
                          '<p class="small">' + esc(_nn["record"]) + ' This note is evidence only: it does not change the label above, and the name is still counted as Partly matches R.</p></div>')
