@@ -107,7 +107,7 @@ def _unbuf(b, n, m):
 
 if _lib is not None:
     def dgemm(ta, tb, m, n, k, alpha, A, B, beta, C):
-        if m == 0 or n == 0:
+        if m == 0 or n == 0 or ((alpha == 0.0 or k == 0) and beta == 1.0):   # the BLAS's quick return
             return
         _lib.dgemm_(_c(ta.encode()), _c(tb.encode()), _ip(m), _ip(n), _ip(k), _dp(alpha), _ptr(A.base, A.off), _ip(A.ld),
                     _ptr(B.base, B.off), _ip(B.ld), _dp(beta), _ptr(C.base, C.off), _ip(C.ld))
@@ -120,7 +120,7 @@ if _lib is not None:
                     _dp(beta), _ptr(y[1], y[2]), _ip(incy))
 
     def dsyrk(uplo, t, n, k, alpha, A, beta, C):
-        if n == 0:
+        if n == 0 or ((alpha == 0.0 or k == 0) and beta == 1.0):   # the BLAS's quick return
             return
         _lib.dsyrk_(_c(uplo.encode()), _c(t.encode()), _ip(n), _ip(k), _dp(alpha), _ptr(A.base, A.off), _ip(A.ld), _dp(beta),
                     _ptr(C.base, C.off), _ip(C.ld))
@@ -172,7 +172,7 @@ else:  # pragma: no cover - non-macOS: same calls through SciPy's BLAS on copies
         M.a[_view(M, m, n)] = V
 
     def dgemm(ta, tb, m, n, k, alpha, A, B, beta, C):
-        if m == 0 or n == 0:
+        if m == 0 or n == 0 or ((alpha == 0.0 or k == 0) and beta == 1.0):   # the BLAS's quick return
             return
         Am = _gm(A, *((m, k) if ta == "N" else (k, m)))
         Bm = _gm(B, *((k, n) if tb == "N" else (n, k)))
@@ -193,7 +193,7 @@ else:  # pragma: no cover - non-macOS: same calls through SciPy's BLAS on copies
         _pvec(y, ly, incy, _B.dgemv(alpha, Am, _vec(x, lx, incx), beta, _vec(y, ly, incy), trans=int(t != "N")))
 
     def dsyrk(uplo, t, n, k, alpha, A, beta, C):
-        if n == 0:
+        if n == 0 or ((alpha == 0.0 or k == 0) and beta == 1.0):   # the BLAS's quick return
             return
         Am = _gm(A, *((n, k) if t == "N" else (k, n)))
         Cm = _gm(C, n, n)
