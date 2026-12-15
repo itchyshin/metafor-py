@@ -40,7 +40,7 @@ from . import _nmath_gamma as _ng
 _EPS = 2.220446049250313e-16          # DBL_EPSILON
 _ONE_M_EPS = 1.0 - _EPS
 _M_LN_2PI = 1.837877066409345483560659472811
-_SQRT2PI = 2.506628274631000502415765284811      # lme4: sqrt2pi = std::sqrt(2 * PI)
+_SQRT2PI = math.sqrt(2.0 * math.pi)             # lme4: static sqrt2pi = std::sqrt(2. * PI), set at load time
 
 
 def _dot(a, b):
@@ -654,17 +654,17 @@ class Lme4Glmm:
         return self.laplace()
 
     def glmerAGQ(self, fac, GQ, tol=1e-7, maxit=100):
-        """glmerAGQ (external.cpp 413-459); fac: 0-based level of each observation; GQ: rows (z, w, ldnorm)."""
+        """glmerAGQ (external.cpp 413-459, as compiled): fac: 0-based level of each observation; GQ: rows (z, w,
+        ldnorm) of GHrule().  The nodes are evaluated with pp's u0 set to z * sd and u(1) = u0 + delu; at the end u0
+        is set to zero and the mean updated at linPred(1)."""
         self.pwrssUpdate(True, tol, maxit)
-        u0 = self.u(1.0)
-        dres = self.devResid().tolist()
 
-        def devc(uu):
+        def devc(uu, dres):
             ans = (uu * uu).tolist()
             for i, f in enumerate(fac):
-                ans[f] = ans[f] + dres[i]
+                ans[f] = dres[i] + ans[f]
             return ans
-        devc0 = devc(u0)
+        devc0 = devc(self.u(1.0), self.devResid().tolist())
         q = self.q
         sd = 1.0 / np.diag(self.L)                  # simplicial LL' of a diagonal: L->x is the diagonal
         mult = [0.0] * q
@@ -672,14 +672,12 @@ class Lme4Glmm:
             if z == 0:
                 mult = [m + w for m in mult]
             else:
-                uk = u0 + sd * z
-                self.u0 = uk
-                self.updateMu(self.linPred(0.0))
-                dres = self.devResid().tolist()
-                dk = devc(uk)
-                mult = [mult[i] + math.exp((dk[i] - devc0[i]) * -0.5 - ld) * w / _SQRT2PI for i in range(q)]
-        self.u0 = u0.copy()
-        self.updateMu(self.linPred(0.0))
+                self.u0 = sd * z
+                self.updateMu(self.linPred(1.0))
+                dk = devc(self.u(1.0), self.devResid().tolist())
+                mult = [mult[i] + (math.exp((dk[i] - devc0[i]) * -0.5 - ld) * w) / _SQRT2PI for i in range(q)]
+        self.u0 = np.zeros(q)
+        self.updateMu(self.linPred(1.0))
         pr = mult[0]
         for i in range(1, q):
             pr = pr * mult[i]
