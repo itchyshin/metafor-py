@@ -116,8 +116,10 @@ LOOSE: set = set()      # export names whose group has counts that are not recon
 NAME_CAVEAT = {
     "hatvalues": "For rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components. "
                  "The 27 November records disagreed about rma.mv hatvalues; they no longer stand behind this name.",
-    "ranef": "For rma.mv, ranef is part of the 3 December comparison (the groups \"ranef() on rma_mv fits\"); the case with moderators is just outside the tolerance, "
-             "and the returned object is a list of tables where R returns a list of matrices (see the gap lines of those groups).",
+    "ranef": "For an rma_mv fit, ranef hands the fit to ranef_mv, so the rma_mv cases of the comparisons are counted for ranef_mv (see that page); "
+             "there the returned object is a list of tables where R returns a list of data frames (fits comparison, mvranef/kon and mvranef/berkey).",
+    "ranef_mv": "ranef(fit) on an rma_mv fit calls this function, so the rma_mv cases of ranef in the methods and fits comparisons are counted here; "
+                "two of them (mvranef/kon, mvranef/berkey) do not match because the returned object is a list of tables where R returns a list of data frames.",
     **{n: extra_pages.FIT_STORY for n in ("fitstats", "logLik", "deviance", "AIC", "BIC", "df_residual", "fitted")},
     "nobs": extra_pages.FIT_STORY + extra_pages.NOBS_EXTRA,
 }
@@ -462,18 +464,19 @@ def py_env_counts() -> dict:
         n["scipy313"] += bool(a and re.search(r"scipy 1\.16\.2", t, re.I))
         n["py314"] += b
         n["none"] += not (a or b)
+        n["r7"] = n.get("r7", 0) + f.name.startswith("record-r7-")
     return n
 
 
 _PYENV = py_env_counts()
 BLAS_NOTE = ("Reference values and the linear-algebra library (BLAS). The R reference values were computed with R 4.6.0 (24 April 2026) on macOS arm64; the clubSandwich group of the robust comparison used R 4.5.2 "
              "with clubSandwich 0.6.1. On that machine R's BLAS is Apple's vecLib (R's libRblas is linked to its vecLib build), and its LAPACK is the reference LAPACK that R bundles. Most comparison records do not name "
-             "the BLAS; the four GLMM records that do give R's as libBLAS.dylib (vecLib). The Python package uses NumPy and SciPy. "
-             f"Of the {_PYENV['records']} comparison records, {_PYENV['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_PYENV['scipy313']} also give SciPy 1.16.2), in a separate development worktree; "
+             "the BLAS; the five GLMM link records that do (four, and the rerun of 15 December 2026) give R's as libBLAS.dylib (vecLib). The Python package uses NumPy and SciPy. "
+             f"Of the {_PYENV['records']} comparison records, {_PYENV['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_PYENV['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
              f"{_PYENV['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_PYENV['none']} state no Python or NumPy version. "
-             "None of them names the BLAS of the Python side; NumPy's macOS arm64 builds may use "
+             f"Before 15 December 2026 none of them named the BLAS of the Python side; the {_PYENV['r7']} records of the post-fix rerun of 15 December 2026 (commit d85341f4, macOS arm64) state their run stack, and in each run NumPy and SciPy used Apple's Accelerate for BLAS and LAPACK. NumPy's macOS arm64 builds may use "
              "Apple's Accelerate or OpenBLAS. The environment that was checked is the documentation environment (Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1): its NumPy and SciPy link to Apple's Accelerate framework "
-             "for BLAS and LAPACK, which is not R's build or call path. The BLAS used by the comparison runs themselves was not recorded, and none of the Python-against-R comparisons on this site was repeated with another BLAS, "
+             "for BLAS and LAPACK, which is not R's build or call path. For the earlier comparison runs the BLAS was not recorded, and none of the Python-against-R comparisons on this site was repeated with another BLAS, "
              "so the effect of the library on these comparisons has not been measured. (The three-way comparison page of this site reports a different measurement: R compared with itself on a different BLAS, for rma.mv fits.) "
              "Last-bit differences in matrix products and solves are possible. That is a possible cause, not a confirmed cause of any single gap on this site. "
              "R with vecLib is the ground truth throughout: the Python values are not adjusted to follow a different BLAS.")
@@ -890,7 +893,7 @@ SUPERSEDE_ENTRIES = True
 # unedited, and their own Compared with R entries keep their label.  The reason is printed on the page of each name (HELD_REASON).
 HELD_NAMES = frozenset({"hettest"})
 HELD_REASON = {
-    "hettest": ("One of the two set-aside cases, uk2_REML/hettest/boot=False, returns a missing value where R returns a number. An earlier record attributed this to a residual-degrees-of-freedom rule applied too widely; that cause was wrong. "
+    "hettest": ("Two cases of hettest are entered for setting aside in the owner's list, but while this hold stands neither is counted as set aside. The first, uk2_REML/hettest/boot=False, returns a missing value where R returns a number. An earlier record attributed this to a residual-degrees-of-freedom rule applied too widely; that cause was wrong. "
                 "The cause is last-bit differences from R's LAPACK and BLAS arithmetic: at k = 2 with REML the information matrix is near-singular, whether R's solve() stops depends on an rcond at the 2.2e-16 edge (R itself gives NA in 12 of 20 jittered seeds), "
                 "and rma's tau2 differs from R's in the last bits (0.017050000000000003 against 0.01705000000000001). The other, uk2_REML/hettest/boot=False,test=wald, is recorded as R returning a missing value where the package returns a number. "
                 "Until the first is resolved, neither case is counted as set aside. render_hettest, which has the same two cases in printed form, also reads Partly matches R. Both cases stay on file."),
@@ -1180,6 +1183,34 @@ if SETASIDE_SUPERSEDE_FILE.exists():
                     raise SystemExit(f"{SETASIDE_SUPERSEDE_FILE.name}: {_n}/{_k}: an entry must replace an existing setaside_wire.json entry of the same case and rule, once: {_it!r}")
                 SETASIDE_SUPERSEDED[(_n, _k, _it["case"])] = SETASIDE_WIRE[_n]["cases"][_k][_old[_it["case"]]]
                 SETASIDE_WIRE[_n]["cases"][_k][_old[_it["case"]]] = _it
+# setaside_retired_d85341f4.json (docs-wire-py-15dec): entries of setaside_wire.json whose case MATCHES R in the record read now (the post-fix rerun of 15 December 2026 on commit
+# d85341f4).  A case that matches is no longer a failing case, so there is nothing to set aside: the entry is dropped from the name-level wiring and the page no longer lists it.
+# setaside_wire.json is NOT edited (check.py pins its SHA-256); the retired entries stay on file there.  The build stops unless each retired entry names an existing entry of the same
+# case and rule, the group's failing case ids are known and do not hold the case, and the record's own flip list (rerun_15dec_flips) shows the case changed to matched in that rerun.
+SETASIDE_RETIRE_FILE = HERE / "setaside_retired_d85341f4.json"
+SETASIDE_RETIRED: dict = {}         # (name, group, case) -> the entry on file in setaside_wire.json, kept for check.py
+if SETASIDE_RETIRE_FILE.exists():
+    for _n, _w in json.loads(SETASIDE_RETIRE_FILE.read_text(encoding="utf-8")).items():
+        for _k, _items in _w["cases"].items():
+            for _it in _items:
+                _on = [x for x in (((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k) or []) if x["case"] == _it.get("case")]
+                _fr = FRESH.get(_k) or {}
+                _fi = _fr.get("failed_ids")
+                _fid = _fr.get("file_id")
+                _flips = (json.loads((FR.DIR / FR._F[_fid]).read_text(encoding="utf-8")).get("rerun_15dec_flips") or {}) if _fid in FR._F else {}
+                if (set(_it) != {"case", "rule", "record", "note"} or len(_on) != 1 or _on[0]["rule"] != _it["rule"] or (_n, _k, _it["case"]) in SETASIDE_RETIRED
+                        or (_n, _k, _it["case"]) in SETASIDE_SUPERSEDED or _fi is None or STRUCT[_k]["cases"] is None or STRUCT[_k]["passes"] is None
+                        or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or _it["record"] != FR._F.get(_fid)
+                        or _it["case"] not in (_flips.get("to_matched") or []) or not (isinstance(_it["note"], str) and _it["note"].strip())):
+                    raise SystemExit(f"{SETASIDE_RETIRE_FILE.name}: {_n}/{_k}: a retired entry must name one existing setaside_wire.json entry (same case and rule), the record read now, "
+                                     f"and a case that is not failing there and changed to matched in its 15 December rerun: {_it!r}")
+                SETASIDE_RETIRED[(_n, _k, _it["case"])] = _on[0]
+    for (_n, _k, _c) in SETASIDE_RETIRED:
+        SETASIDE_WIRE[_n]["cases"][_k] = [x for x in SETASIDE_WIRE[_n]["cases"][_k] if x["case"] != _c]
+    for _n in list(SETASIDE_WIRE):
+        SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
+        if not SETASIDE_WIRE[_n]["cases"]:
+            del SETASIDE_WIRE[_n]
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
@@ -3233,6 +3264,16 @@ NOISE_NOTES = json.loads((HERE / "noise_notes.json").read_text(encoding="utf-8")
 NOISE_NOTES.pop("se_default", None)
 
 
+# 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
+# rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
+MAC_ONLY_NAMES = ("AIC", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial")
+MAC_ONLY_NOTE = ("Measured on macOS arm64 only. The comparisons of 15 December 2026 behind this label were run on macOS arm64, where rma_mv and rma_glmm use R's arithmetic by default: "
+                 "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower), and rma_glmm uses lme4's own arithmetic. "
+                 "On other systems the earlier path is used, and the comparisons with R behind this label were not run there. "
+                 "METAFOR_MV_RLINALG=1 or METAFOR_GLMM_EXACT=1 in the environment opts in on other systems (for rma_mv this gives R's call order through SciPy's BLAS, not R's exact bits); "
+                 "=0 opts out on macOS arm64.")
+
+
 def status_r_html(name: str, keys: list) -> str:
     """Our status against R (the "Compared with R" block of every reference page)."""
     tr = TIER[name]
@@ -3266,6 +3307,10 @@ def status_r_html(name: str, keys: list) -> str:
                          "In each of these R itself gives a different answer when one input is moved by 1e-12, by more than the tolerance, so the package could not be required to match it.</p>")
         if name in FR.NAME_NOTES:
             parts.append('<p class="note"><strong>Further evidence (no effect on the label above).</strong> ' + esc(FR.NAME_NOTES[name]) + '</p>')
+        if name in MAC_ONLY_NAMES:
+            if tr["key"] not in ("measured", "mk"):
+                raise SystemExit(f"MAC_ONLY_NAMES: {name} is not Measured ({tr['key']}); remove it from the list")
+            parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc(MAC_ONLY_NOTE.split(". ", 1)[1]) + '</p></div>')
         if name in OWN_GROUP_NAMES:
             parts.append('<div class="notice" id="own-groups-note"><p><strong>Measured for this name alone.</strong> ' + esc(own_group_note_text(name)) + '</p></div>')
         if name in HELD_NAMES and tr["key"] == "partly":
@@ -4016,6 +4061,8 @@ def verification() -> str:
          "<p><strong>Tolerances.</strong> Where the reports record a tolerance, the default is a relative difference of 1e-10 (about ten significant digits). Several families used looser tolerances, "
          f"{('and the records give them as: ' + esc(TOL_TEXT) + '. ') if TOL_TEXT else ''}The {esc(FRESH_TOL_TEXT)}. {esc(RTET_NOTE)} Each row shows its recorded tolerance on the line <em>Tolerance</em> in the Status column. For many groups the reports record no tolerance at all (the line then reads <em>none recorded</em>), so do not assume 1e-10 for them.</p></details>",
          "<p><strong>Reference values and the linear-algebra library (BLAS).</strong> " + esc(BLAS_NOTE.split(". ", 1)[1]) + "</p>",
+         '<p id="mac-only-note"><strong>Measured on macOS arm64 only.</strong> ' + esc(MAC_ONLY_NOTE.split(". ", 1)[1]) + " The names whose label rests on these comparisons: "
+         + ", ".join(MAC_ONLY_NAMES) + ".</p>",
          FOLD.format("The rule that gives each status") + "<p><strong>Status column.</strong> One rule gives the status on every page of this site (this table, the reference pages, Compared with R). "
          f"{esc(SP.RULE)} A Compared with R entry that a group joins, and an entry that covers several exported names, also carries the weakest status of its members. "
          f"In this table {labcount['measured']} group(s) {'is' if labcount['measured'] == 1 else 'are'} {esc(SP.DISPLAY['measured'])}, {labcount['matches']} {'is' if labcount['matches'] == 1 else 'are'} {esc(SP.DISPLAY['matches'])} and {labcount['partly']} {'is' if labcount['partly'] == 1 else 'are'} {esc(SP.DISPLAY['partly'])}; "

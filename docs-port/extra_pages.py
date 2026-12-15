@@ -123,9 +123,10 @@ _TEXT_FIX = [
 ]
 # ONE account of the fit statistics, used on the fitstats, logLik, deviance, AIC, BIC, nobs and df_residual reference pages, on Verification
 # and in the fitstats entry here, so the siblings tell the same story.
-FIT_STORY = ("logLik, deviance, AIC, BIC, nobs and df_residual are not named in the recorded test reports against R metafor 5.3-4, so they have no group result of their own "
-             "(fitstats returns logLik, deviance, AIC, BIC and AICc together; its group result is for the result-methods group as a whole, and the reports do not say "
-             "whether these statistics are inside that count). Against R 5.3-4 they were checked in one worked example only (the REML example on the Examples pages): "
+FIT_STORY = ("Each of fitstats, logLik, deviance, AIC, BIC, nobs, df_residual and fitted has groups of its own in the recorded comparisons with R metafor 5.3-4: the methods comparison and the fits comparison "
+             "(one group per function), and for fitstats, logLik, AIC and BIC also the comparison of predict, confint and the fit statistics on every model class; fitted also the comparison of residuals and influence. "
+             "The counts are in the group lines of each page; an earlier version of this note said these names had no group result of their own, which was out of date. "
+             "Besides those groups they were checked in one worked example (the REML example on the Examples pages): "
              "logLik and AIC as full-precision numbers, and the printed block (logLik, deviance, AIC, BIC, AICc) as R's rounded printed text, which matches; "
              "nobs and df_residual were not checked there. A separate R 5.3-4 cross-check on simulated data (first run against R 5.0-1 and re-run against 5.3-4 with identical results; "
              "it is not one of the recorded test reports, so it does not change any status here) compared logLik, deviance, AIC, BIC, nobs, df_residual and fitted: 72 of 73 checks match, and the one left is fitted for an "
@@ -136,7 +137,7 @@ _NAME_EXTRA = {
     "fitstats": " Caution: " + FIT_STORY,
     "hatvalues": " Caution: for rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components.",
     "permutest": " Random numbers: permutest uses the code's own copy of R's generator, so a given seed reproduces R's permutations; only if you pass rng= does it use NumPy's generator, which does not match R.",
-    "ranef": " Caution: for rma.mv, ranef is part of the 3 December comparison and the case with moderators is just outside the tolerance.",
+    "ranef": " Note: for an rma_mv fit, ranef hands the fit to ranef_mv, and the rma_mv cases of the comparisons are counted for ranef_mv.",
 }
 
 

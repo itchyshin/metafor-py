@@ -637,6 +637,12 @@ print(f"negative controls (superseding notes): {_sup_ctl}; real notes -> {_sup_r
 print(f"superseding set-aside entries: {len(gen.SETASIDE_SUPERSEDED)}")
 _gitroot = gen.HERE.parent
 _chk = lambda *a: _sp.run(["git", "-C", str(_gitroot), *a], capture_output=True, text=True)
+# 15 December 2026 (docs-wire-py-15dec): src changed after 36fd8e7f (commits up to d85341f4: trimfill, rma_mv R order, glmm exact arithmetic).  The port side of the 7 anova
+# cases was run again at d85341f4 (full-lane reruns of the fits, pc and argsweep comparisons) and every value is identical to the 36fd8e7f values the TSV figures were computed from
+# (the R side, 20 jittered R runs, does not depend on the package).  The guard therefore accepts either an empty `git diff 36fd8e7f <build>` or an empty `git diff d85341f4 <build>`
+# together with the identity file below listing all 7 cases as identical.
+_ANOVA_ID = gen.HERE / "records" / "setaside-evidence-15dec" / "anova-port-d85341f4" / "anova-identity-d85341f4.json"
+_ANOVA_CASES = {"fits:anova/att-ls", "fits:lsanova/bcg-att", "pc:l_1/anova/att2", "pc:l_1/anova/Z", "pc:l_3/anova/att2", "aw:anova.rma/ls/att", "aw:anova.rma/ls/Z"}
 if _chk("cat-file", "-e", "36fd8e7f^{commit}").returncode != 0 or _chk("rev-parse", "HEAD").returncode != 0:
     print("src/tests unchanged since 36fd8e7f: SKIPPED (this checkout has no commit 36fd8e7f or no git history)")
 else:
@@ -644,7 +650,59 @@ else:
     _sdd = _chk("diff", "--stat", "36fd8e7f", _shead, "--", "src", "tests")
     print(f"git diff 36fd8e7f {_shead[:8]} -- src tests: {'empty' if _sdd.returncode == 0 and not _sdd.stdout.strip() else 'NOT EMPTY'}")
     if _sdd.returncode != 0 or _sdd.stdout.strip():
-        claim_problems.append(f"src or tests differ between 36fd8e7f (where the anova figures were measured) and the build commit {_shead[:8]}: rerun the anova evidence")
+        _sdd2 = _chk("diff", "--stat", "d85341f4", _shead, "--", "src", "tests") if _chk("cat-file", "-e", "d85341f4^{commit}").returncode == 0 else None
+        _idj = _json.loads(_ANOVA_ID.read_text(encoding="utf-8")) if _ANOVA_ID.exists() else {}
+        _id_ok = set(_idj) == _ANOVA_CASES and all(v.get("identical") is True for v in _idj.values())
+        print(f"git diff d85341f4 {_shead[:8]} -- src tests: {'empty' if _sdd2 is not None and _sdd2.returncode == 0 and not _sdd2.stdout.strip() else 'NOT EMPTY or commit absent'}; "
+              f"anova port values at d85341f4 identical to 36fd8e7f: {sum(v.get('identical') is True for v in _idj.values())} of {len(_ANOVA_CASES)}")
+        if _sdd2 is None or _sdd2.returncode != 0 or _sdd2.stdout.strip() or not _id_ok:
+            claim_problems.append(f"src or tests differ between 36fd8e7f (where the anova figures were measured) and the build commit {_shead[:8]}, and the identity of the anova port values is not shown for it: rerun the anova evidence")
+# Retired set-aside entries (setaside_retired_d85341f4.json, 15 December 2026): recomputed here from the pinned setaside_wire.json bytes (not gen's pruned copy), FRESH and the record file:
+# each retired entry is an entry on file (same case and rule), its case is not among the group's failing ids (which are known and complete), the record read now lists it as changed
+# to matched in its 15 December rerun, and the name's page does not list it as set aside.  Negative control: retiring a case that still fails (one per name that still has one) is rejected.
+def _ret_problems(_n, _k, _it):
+    _ps = []
+    _on = [x for x in (((_SUP_BASE.get(_n) or {}).get("cases") or {}).get(_k) or []) if x["case"] == _it["case"]]
+    if len(_on) != 1 or _on[0]["rule"] != _it["rule"]:
+        _ps.append(f"retired {_n}/{_k}/{_it['case']}: not one entry of the same case and rule on file in setaside_wire.json")
+    _fr, _st = gen.FRESH.get(_k) or {}, gen.STRUCT[_k]
+    _fi = _fr.get("failed_ids")
+    if _fi is None or _st["cases"] is None or _st["passes"] is None or len(_fi) != _st["cases"] - _st["passes"]:
+        _ps.append(f"retired {_n}/{_k}/{_it['case']}: the failing ids of the group are not known")
+    elif _it["case"] in _fi:
+        _ps.append(f"retired {_n}/{_k}/{_it['case']}: the case still fails")
+    _rf = gen.FR.DIR / _it["record"]
+    _fl = (_json.loads(_rf.read_text(encoding="utf-8")).get("rerun_15dec_flips") or {}) if _rf.exists() else {}
+    if _it["case"] not in (_fl.get("to_matched") or []) or _it["record"] != gen.FR._F.get(_fr.get("file_id")):
+        _ps.append(f"retired {_n}/{_k}/{_it['case']}: the record read now does not show the case changed to matched in its 15 December rerun")
+    return _ps
+
+
+_RET_FILE = gen.HERE / "setaside_retired_d85341f4.json"
+_ret = _json.loads(_RET_FILE.read_text(encoding="utf-8")) if _RET_FILE.exists() else {}
+_ret_n = 0
+for _n, _w in sorted(_ret.items()):
+    _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
+    _listed = {_html.unescape(m_.group(1)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">', _pg)}
+    for _k, _its in _w["cases"].items():
+        for _it in _its:
+            _ret_n += 1
+            claim_problems += _ret_problems(_n, _k, _it)
+            if _it["case"] in _listed:
+                claim_problems.append(f"retired {_n}/{_k}/{_it['case']}: the page still lists the case as set aside")
+            if (_n, _k, _it["case"]) not in gen.SETASIDE_RETIRED:
+                claim_problems.append(f"retired {_n}/{_k}/{_it['case']}: gen.py did not retire it")
+_ret_ctl = []
+for _n, _w in sorted(_SUP_BASE.items()):
+    for _k, _its in _w["cases"].items():
+        _fi = (gen.FRESH.get(_k) or {}).get("failed_ids") or []
+        _still = [x for x in _its if x["case"] in _fi]
+        if _still and _n in _ret:
+            _bad = dict(case=_still[0]["case"], rule=_still[0]["rule"], record=gen.FR._F.get((gen.FRESH.get(_k) or {}).get("file_id")), note="x")
+            _ret_ctl.append((_n, _k, _bad["case"], bool(_ret_problems(_n, _k, _bad))))
+if not _ret_ctl or not all(x[3] for x in _ret_ctl):
+    claim_problems.append(f"negative control (retired entries): a still-failing case was not rejected, or no control could be made: {_ret_ctl}")
+print(f"retired set-aside entries: {_ret_n} (gen retired {len(gen.SETASIDE_RETIRED)}); negative control, still-failing case rejected: {sum(x[3] for x in _ret_ctl)} of {len(_ret_ctl)}")
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)
@@ -843,8 +901,8 @@ for _w in ("do not name the BLAS", "1e-10", "uncentred", "ill-conditioned", "ord
         claim_problems.append(f"BLAS_NOTE: carries the retired or unsupported wording {_w!r}")
 # the records that name R's BLAS (libBLAS.dylib) are exactly the four GLMM records (the sentence says "most records do not name it")
 _ogblas = sorted(f.name for f in (gen.FR.DIR).glob("record-*.json") if "BLAS libBLAS.dylib" in f.read_text(encoding="utf-8"))
-if set(_ogblas) != {"record-glmm-links-py-fresh.json", "record-glmm-links-py-fresh-r2.json", "record-r12-gl.json", "record-r14-gl.json"}:
-    claim_problems.append(f"BLAS statement: the records that name R's BLAS are not exactly the four GLMM records: {_ogblas}")
+if set(_ogblas) != {"record-glmm-links-py-fresh.json", "record-glmm-links-py-fresh-r2.json", "record-r12-gl.json", "record-r14-gl.json", "record-r7-gl.json"}:     # record-r7-gl.json added 15 December 2026
+    claim_problems.append(f"BLAS statement: the records that name R's BLAS are not exactly the five GLMM link records: {_ogblas}")
 # the Python-stack counts of the BLAS paragraph, recomputed here from the record files by this script's own code (the brief expects 141 / 108 / 8 / 5 / 28)
 _pe = {"records": 0, "py313": 0, "scipy313": 0, "py314": 0, "none": 0}
 for _f in sorted((gen.FR.DIR).glob("record-*.json")):
@@ -854,12 +912,16 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (141, 108, 8, 5, 28):
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 141 / 108 / 8 / 5 / 28 (the statement prints the counts of the build; update the brief's numbers)")
-_sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree; "
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (155, 119, 19, 8, 28):     # 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 155 / 119 / 19 / 8 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+_sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(_sent.split()) not in _vtxt:
     claim_problems.append("BLAS statement: the sentence on the Python versions in the records is missing or does not match the counts recomputed from the record files")
+# 15 December 2026: every r7 record states Accelerate for NumPy and SciPy, as the statement says, and their number is the one printed
+_r7f = sorted((gen.FR.DIR).glob("record-r7-*.json"))
+if not _r7f or any("Apple Accelerate" not in _json.loads(_f.read_text(encoding="utf-8")).get("run_stack", {}).get("stated", "") for _f in _r7f) or f"the {len(_r7f)} records of the post-fix rerun of 15 December 2026" not in gen.BLAS_NOTE:
+    claim_problems.append("BLAS statement: the 15 December records do not all state Accelerate, or their number is not the one printed")
 # the NumPy of the documentation environment, as the statement says, is the one that is imported here
 if "NumPy " + __import__("numpy").__version__ not in gen.BLAS_NOTE:
     claim_problems.append("BLAS_NOTE: the NumPy version of the documentation environment is not the one that runs here")
@@ -877,6 +939,21 @@ for _m in _re.finditer(r'<article class="cmp" id="([^"]+)">(.*?)</article>', _cf
         _rk = _KEY_OF_DISPLAY.get(ref_label.get(_n)) if _n else None
         if _rk is not None and SP_.ORDER[_lk] > SP_.ORDER[_rk]:
             claim_problems.append(f"Compared with R entry {_m.group(1)} says {_lab.group(1)!r}, stronger than the reference page of {_n} ({ref_label.get(_n)!r})")
+# 15 December 2026 (docs-wire-py-15dec-c): the Mac-only notice is printed on Verification and on the page of every listed name; and no per-function group of the rma_mv methods comparisons
+# for ranef, anova, confint, residuals or weights is counted for the generic name (they belong to the _mv name the generic dispatches to)
+for _n in gen.MAC_ONLY_NAMES:
+    if 'id="mac-only-note"' not in (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8"):
+        claim_problems.append(f"reference/{_n}: the Mac-only notice is missing")
+if 'id="mac-only-note"' not in (ROOT / "verification.html").read_text(encoding="utf-8"):
+    claim_problems.append("verification: the Mac-only notice is missing")
+for _g, _m in gen.FR._MV_OF.items():
+    for _k in gen.ASSIGN[_g][1]:
+        if _k.startswith(("meth_mv_", "fits_mv_m_")):
+            claim_problems.append(f"{_g}: the rma_mv group {_k} is counted for the generic name, not for {_m}")
+    for _k in (f"meth_mv_{_g}", f"fits_mv_m_{_g}"):
+        if _k in gen.REC and _k not in gen.ASSIGN[_m][1]:
+            claim_problems.append(f"{_m}: the rma_mv group {_k} is not counted for it")
+print(f"rma_mv per-function groups moved to the _mv names: {sorted(gen.FR._MV_REMAPPED)}")
 # the fit-statistic siblings tell one story
 _story = " ".join(extra_pages.FIT_STORY.split())
 for _n in ("fitstats", "logLik", "deviance", "AIC", "BIC", "nobs", "df_residual", "fitted"):

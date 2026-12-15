@@ -1,0 +1,248 @@
+{
+ "coef": {
+  "cases": {
+   "pc_coef_fresh": [
+    {
+     "case": "g_irr/coef",
+     "rule": "R4",
+     "record": "record-r7-pc.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pc.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "dfbetas_mv": {
+  "cases": {
+   "ri_dfbetas_mv_fresh": [
+    {
+     "case": "mv_nest_REML/dfbetas/default/print",
+     "rule": "R3",
+     "record": "record-r7-ri.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-ri.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R3 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "labbe": {
+  "cases": {
+   "plotdat_labbe": [
+    {
+     "case": "grid/gl13/labbe",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/labbe-ci-pi",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/labbe-flip-grid",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/glZZ/labbe",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "named/labbe/legend-ci/gl13",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "named/labbe/legend-only/gl13",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "named/labbe/legend-pi-ci/gl13",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "named/labbe/legend-pi/gl13",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "addpoly": {
+  "cases": {
+   "plotdat_addpoly": [
+    {
+     "case": "addpoly/gl13/predict-addpred",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/predict-default",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/predict-digits-mlab",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/predict-level90",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/rma-addpred",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/rma-annotate-off",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/rma-default",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/rma-level90",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/rma-mlab",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/gl13/rma-two",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/u13_DL/predict-glmm",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "addpoly/u13_DL/rma-glmm",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "forest": {
+  "cases": {
+   "plotdat_forest": [
+    {
+     "case": "grid/gl13/forest",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/forest-addpred",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/forest-order-prec",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/forest-transf",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/glZZ/forest",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "named/forest/unknown-arg-chr/gl13",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "named/forest/unknown-arg/gl13",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "funnel": {
+  "cases": {
+   "plotdat_funnel": [
+    {
+     "case": "grid/gl13/funnel",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/funnel-seinv-level3",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/gl13/funnel-vi",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "grid/glZZ/funnel",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "radial": {
+  "cases": {
+   "plotdat_radial": [
+    {
+     "case": "grid/gl13/radial-center",
+     "rule": "R4",
+     "record": "record-r7-pl.json",
+     "note": "Retired on 15 December 2026: in the post-fix rerun at commit d85341f4 (record record-r7-pl.json) this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R4 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ }
+}

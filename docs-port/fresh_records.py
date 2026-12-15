@@ -95,6 +95,14 @@ _R5_LANE = {'rp': 'py-profile-family-postfix-13dec/rp', 'pf': 'py-profile-family
 # owner's decision 8 needs (fits: the permutest_by_class table), are rewired; the plots comparison was rerun too and gave the same outcomes, so its record is kept.
 _F.update({'rt': 'record-r6-rt.json', 'bt': 'record-r6-bt.json', 'infl': 'record-r6-infl.json', 'pl': 'record-r6-pl.json', 'pd': 'record-r6-pd.json', 'pf': 'record-r6-pf.json', 'fits': 'record-r6-fits.json', 'as': 'record-r6-as.json', 'escalc': 'record-r6-escalc.json', 'oe': 'record-r6-oe.json'})
 _R6_LANE = {'rt': 'docs-wire-py-14dec/rt', 'bt': 'docs-wire-py-14dec/bt', 'infl': 'docs-wire-py-14dec/infl', 'pl': 'docs-wire-py-14dec/pl', 'pd': 'docs-wire-py-14dec/pd', 'pf': 'docs-wire-py-14dec/pf', 'fits': 'docs-wire-py-14dec/fits', 'as': 'docs-wire-py-14dec/as', 'escalc': 'docs-wire-py-14dec/escalc', 'oe': 'docs-wire-py-14dec/oe'}
+# 15 December 2026 (docs-wire-py-15dec): post-fix reruns, Python side only, on the COMMITTED source of git commit d85341f4 (branch combined-15dec-e, git archive export, no uncommitted edit used;
+# the commits after a6cc7b2d hold the trimfill solve, the rma_mv R-order path and the lme4-exact arithmetic of rma_glmm, both on by default on macOS arm64; the hettest change of combined-15dec-b was dropped).  Records are copies of
+# the lane records (annotated with the commit and the run stack; provenance fields only), with the keys they lack filled from the record they supersede, which stays in records/fresh.
+# Made by planning/w5/docs-wire-py-15dec-c/scripts/make_r7_records.py.  Only comparisons whose outcomes changed are rewired.  The narratives below keep reading the superseded record
+# (_F7_PREV); build() swaps the r7 records in before any group is counted.
+_R7_LANE = {'pc': 'docs-wire-py-15dec-c/pc', 'ri': 'docs-wire-py-15dec-c/ri', 'fits': 'docs-wire-py-15dec-c/fits', 'mh': 'docs-wire-py-15dec-c/mh', 'infl': 'docs-wire-py-15dec-c/infl', 'pl': 'docs-wire-py-15dec-c/pl', 'rt': 'docs-wire-py-15dec-c/rt', 'gl': 'docs-wire-py-15dec-c/gl', 'aw': 'docs-wire-py-15dec-c/aw', 'pf': 'docs-wire-py-15dec-c/pf', 'rp': 'docs-wire-py-15dec-c/rp', 'bt': 'docs-wire-py-15dec-c/bt', 'us': 'docs-wire-py-15dec-c/us', 'qr': 'docs-wire-py-15dec-c/qr'}
+_F7_PREV = {k: _F[k] for k in _R7_LANE}
+_F.update({k: f'record-r7-{k}.json' for k in _R7_LANE})
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -204,6 +212,15 @@ def _copy(src: Path, dst: Path, dry: bool) -> str:
 if any(not (DIR / v).exists() for v in _F.values()) or any(not (DIR / fn).exists() for olds in _PRIOR.values() for _w, fn, _l in olds):
     sync()          # first use: copy the records from the lane folders
 _J = {k: json.loads((DIR / v).read_text(encoding="utf-8")) for k, v in _F.items()}
+_J7_NOW = {k: _J[k] for k in _R7_LANE}     # the post-fix rerun of 15 December 2026 (commit d85341f4); swapped in by build()
+
+
+def _narr(fid: str, d: dict) -> dict:
+    """The record a sentence about an EARLIER run must read: for a comparison rewired on 15 December 2026, the record that the 15 December record supersedes
+    (its counts are those of the runs the sentence describes); otherwise the record itself.  The 15 December counts appear only in the 15 December sentence."""
+    return _J7_PREV[fid] if fid in _R7_LANE else d
+_J.update({k: json.loads((DIR / _F7_PREV[k]).read_text(encoding='utf-8')) for k in _R7_LANE})     # narratives built at import time describe the runs before it
+_J7_PREV = {k: _J[k] for k in _R7_LANE}
 _PJ = {k: [(what, json.loads((DIR / fn).read_text(encoding="utf-8"))) for what, fn, _l in olds] for k, olds in _PRIOR.items()}
 
 TOL_ESCALC = "relative 1e-10, absolute 1e-12"
@@ -246,7 +263,9 @@ _SPEC = [
      "", ""),
     # the record "methods" is split per function (see _build_itemised)
     ("methods_print", "mh", ("python", "by_record", "methods_print"), "methods_print", TOL_TEXT, "print and summary text of rma_uni and rma_ls fits",
-     "", ""),
+     # 15 December 2026: two cases that matched in the run of 10 December 2026 do not match in the rerun of 15 December (nor at commit a6cc7b2d)
+     "u-REML-ls|print and u-REML-ls|summary (2 cases): the scale coefficient intrcpt prints standard error 3.4198, z -0.7435 and interval -9.2451 to 4.1601 where R prints 3.4200, -0.7434, -9.2455 and 4.1605. "
+     "Both cases matched in the run of 10 December 2026 and do not match on the source of commit a6cc7b2d (checked by a rerun of this comparison at a6cc7b2d on 15 December 2026) or of commit d85341f4", ""),
     # the records "mv_methods" and "glmm_methods" are split per function as well (see _build_itemised)
     ("mv_methods_print", "mh", ("python", "by_record", "mv_methods_print"), "mv_methods_print", TOL_TEXT, "print and summary text of rma_mv fits", "", ""),
     ("glmm_methods_print", "mh", ("python", "by_record", "glmm_methods_print"), "glmm_methods_print", TOL_TEXT, "print and summary text of rma_glmm fits",
@@ -545,6 +564,39 @@ def _r6_state(fid: str) -> str:
             "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
 
 
+_R7_WHO = ("; post-fix rerun of 15 December 2026 on the committed source of the package (git commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, "
+           "on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder {lane})")
+_R7_REPAIR = {
+    "infl": ("Harness repair of 15 December 2026, made after the results were seen (not blind; owner ruling R-b4): the comparison reads the rma.mv models' fixed variance components (sigma2, tau2, rho) and the "
+             "year-centred moderator kon$yearc at R's exact bits (R's values written with 17 significant digits) instead of the 15-digit text of the stored oracle. The R results compared against, the cases and the tolerances were not changed."),
+}
+
+
+def _r7_stack(fid: str) -> str:
+    st = _J7_NOW[fid]["run_stack"]
+    return f"Python {st['python']}, NumPy {st['numpy']}, SciPy {st['scipy']}, BLAS and LAPACK {st['numpy_blas_lapack'].split(' / ')[0].capitalize()} (macOS arm64)"
+
+
+def _r7_sentence(fid: str) -> str:
+    """The rerun of 15 December 2026 on commit d85341f4, read from the record (its rerun_15dec_flips block, made from the outcome of every case in the two runs)."""
+    r = _J7_NOW[fid]["rerun_15dec_flips"]
+    fx, rg = r["to_matched"], r["to_not_matched"]
+    ids = lambda v: ", ".join(v[:8]) + (f" and {len(v) - 8} more" if len(v) > 8 else "")
+    return (f" On 15 December 2026 the Python side alone was run again on the committed source of git commit d85341f4 ({_r7_stack(fid)}; the rma_mv R-order path on, the default on that platform; "
+            f"rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): "
+            f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched"
+            + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched")
+            + f"; the comparison as a whole now matches {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)." + ((" " + _R7_REPAIR[fid]) if fid in _R7_REPAIR else ""))
+
+
+def _r7_state(fid: str) -> str:
+    """Run-state sentence of a comparison whose counts come from the post-fix rerun of 15 December 2026 on commit d85341f4."""
+    d = _J7_NOW[fid]
+    assert d.get("port_commit", "").startswith("d85341f4"), fid
+    return (f"State of the package at run time: the counts given here are from the rerun of 15 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d85341f4 (not a released version); "
+            "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
+
+
 def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_same, max_gap, count_issues, tol_issue, gaps, set_aside=(), failed_ids=None):
     """set_aside: ids of the unmatched cases that the record classes as R numerical noise, given ONLY when every unmatched case of the group is one of them
     (then gaps is False unless something else is listed); status_policy.policy() reads Measured for such a group and the name-level label is 'Measured, K cases set aside'."""
@@ -578,6 +630,9 @@ def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_sam
             note = (note + " " if note else "") + _r6_sentence(fid).strip()
         if fid in _R6_REPAIR:
             note = (note + " " if note else "") + _R6_REPAIR[fid]
+    if fid in _R7_LANE:
+        who = (who or "") + _R7_WHO.format(lane=_R7_LANE[fid])
+        note = (note + " " if note else "") + _r7_sentence(fid).strip()
     e = dict(file_id=fid, cases=cases, passes=passes, tol=tol, gaps=gaps, label=label, rc=f"{cases}", py=py, gap=gap, note=note, who=who,
              r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside, failed_ids=None if failed_ids is None else list(failed_ids))
     e["line"] = quote_row(key, e)
@@ -767,6 +822,8 @@ _ITEM_CAUSE: list = [
     (r"^bias:vif-bcg2DL", "vif table on a DL fit with the uncentred moderators ablat + year (badly conditioned X'WX): relative gap 2.9e-10"),
     (r"^meth:u-(ML|REML)-ls\|(fit|vcov)", "location-scale fits: se.alpha differs from R by 7.6e-7 (ML) and 1.9e-6 (REML) relative, the alpha part of vcov by 1.5e-6 and 3.7e-6; "
                                           "both sides take them from a numerically differentiated Hessian"),
+    (r"^meth:u-ML-ls\|ranef$", "ranef on the ML location-scale fit: one prediction-interval bound (pi_ub[9]) is 1.41e-10 from R where 1.24e-10 is allowed; the case matched in the run of 10 December 2026 "
+                               "and does not match on the source of commit a6cc7b2d (checked by a rerun of this comparison at a6cc7b2d on 15 December 2026) or of commit d85341f4"),
     (r"^meth_mv:m-konst-mods\|predict$", "predict on the rma_mv model with a moderator: one interval bound is 5.0e-8 from R in absolute terms where 1.9e-8 is allowed (the fit is by an optimiser on both sides)"),
     (r"^meth_mv:m-konst-mods\|ranef$", "ranef on the rma_mv model with a moderator: two values are 1.5e-8 and 2.4e-8 from R in absolute terms where 1.0e-8 and 1.7e-8 are allowed (the fit is by an optimiser on both sides)"),
     (r"^meth_glmm:g-bcg-CMEL-ML\|fit$", "CM.EL: se.tau2 is 0.16118929765921935 where R gives 0.161211675714032 (R's value comes from a numerically differentiated Hessian)"),
@@ -1224,6 +1281,14 @@ def _ri_parts(d: dict, rid: str, names: list, bn: dict, bf: dict):
         cl = [c for c in bf["by_class"] if keep(c)]
         s = {k: sum(bf["by_class"][c][k] for c in cl) for k in ("cases", "passed", "failed", "skipped", "r_errors", "r_errors_same_text", "kindA", "kindB", "kindS")}
         s["skipped_unassigned"] = bf["skipped"] - sum(bf["by_class"][c]["skipped"] for c in bf["by_class"])   # skipped cases the by_class table does not hold
+        _sk = (d.get("skipped_by_class_15dec") or {}).get(gen_)      # gen_ is the R function of the split (ranef, dfbetas)
+        if _sk is not None and s["skipped_unassigned"]:
+            # 15 December 2026: the class of each skipped case, read from the model of the case in the lane specification (record field skipped_by_class_15dec)
+            assert sum(len(v) for v in _sk.values()) == s["skipped_unassigned"], (rid, gen_)
+            _k = sum(len(v) for c_, v in _sk.items() if keep(c_))
+            s["cases"] += _k; s["skipped"] += _k
+            del s["skipped_unassigned"]
+            s["skipped_by_spec"] = True
         ids = [i for i in bn.get("failing_ids", []) if cls_of[i] in cl]
         pbn = dict(cases=s["cases"] - s["skipped"], passed=s["passed"], failed=s["failed"], failing_ids=ids, classes=cl)
         out.append((key, [nm], pbn, s))
@@ -1269,7 +1334,8 @@ def _build_resid_one(out, fid, d, fails, brk, setup, rid, key, names, bn, bf, fn
             by.setdefault(_ri_reading(f) if f else _NO_READING, []).append(i)
         nz = sum(1 for i in ids if i in fails and fails[i]["klass"].startswith("R numerical"))
         failed = cases - passes
-        _skip = (f"{bf['skipped']} further cases were skipped and are not counted" if "skipped_unassigned" not in bf else
+        _skip = (f"{bf['skipped']} further case{'' if bf['skipped'] == 1 else 's'} of this part {'was' if bf['skipped'] == 1 else 'were'} skipped and {'is' if bf['skipped'] == 1 else 'are'} not counted (the model class of each skipped case is read from the comparison's specification)" if bf.get("skipped_by_spec") else
+                 f"{bf['skipped']} further cases were skipped and are not counted" if "skipped_unassigned" not in bf else
                  f"{bf['skipped']} further cases of this part were skipped and are not counted (the comparison of {fn} as a whole skipped {bf['skipped'] + bf['skipped_unassigned']}, which its record does not assign to a model class)")
         py = (f"{passes} of the {cases} compared R cases matched, {failed} did not; {_skip}; "
               f"{r_err} of the compared cases are R errors, which Python also raised with the same text in {r_same}")
@@ -1288,7 +1354,7 @@ def _build_resid_one(out, fid, d, fails, brk, setup, rid, key, names, bn, bf, fn
                 "(names are compared only where the Python result carries names) and that the noise class rests on one change of 1e-12 in the first input value. "
                 "The comparison script had one fault of its own, repaired after the first run (1734 of 2340 matched at first); the first run is kept. "
                 f"The set-up fits of the models ({setup['cases']} cases, {setup['failed']} not matched, all rma_ls fits on flat likelihoods) belong to no exported name and are not counted here.")
-        post = _rerun_note(fid, d)
+        post = _rerun_note(fid, _narr(fid, d))      # the run it narrates: the record the 15 December record supersedes
         note = " ".join([note, post])
         sa = _set_aside(fid, d, ids)
         # failed_ids: the by-name "failing_ids" of the lane record file _F[fid] (a count that disagrees is a count issue above); read only by the setaside_wire.json wiring
@@ -1303,7 +1369,8 @@ def _build_resid_one(out, fid, d, fails, brk, setup, rid, key, names, bn, bf, fn
 # ---- predict, confint, anova, coef, vcov, fitstats, logLik, AIC, BIC, summary
 _PC_CAUSE = {
     ("port-bug", "P7"): "rma_ls at a degenerate scale fit (alpha about -24.9, tau2 = 0): R gives numbers (QS, a printed bound of -273.9452 against -273.9451) where Python gives NA; R's own values do not move in these three cases when one input changes by 1e-12",
-    ("port-bug", "P8"): "rma_glmm optimum differs by more than the kind B tolerance (UM.FS ci.lb by 1.2e-7, IRR beta by 1e-6 and logLik by 4.7e-5, CM.EL se by 2.6e-5 and vcov by 1.1e-5)",
+    ("port-bug", "P8"): ("rma_glmm optimum differs by more than the kind B tolerance: since the rerun of 15 December 2026 only the CM.EL fit (se by 2.6e-5, vcov by 1.1e-5); "
+                         "in the run of 10 December 2026 also UM.FS (ci.lb by 1.2e-7) and IRR (beta by 1e-6, logLik by 4.7e-5)"),
     ("port-bug", "P11"): "confint of an rma_mv fit with two inner|outer terms, tau2 = 1: R's table has one more row",
     ("R-noise", "P6"): "printed predict at a rounding tie (0.35625 prints as 0.3562 or 0.3563): R's own text changes under a change of 1e-12 in one input, so it is classed as R numerical noise",
     ("R-noise", "P7"): "rma_ls at a degenerate scale fit (Hessian of alpha 5e4 to 3e9, or alpha moving by 2.5e-7): R's own value changes or turns NA under a change of 1e-12 in one input, so it is classed as R numerical noise",
@@ -1428,7 +1495,7 @@ def _build_lane(fid: str) -> dict:
                              + ("; all of them are counted as matched." if not set(sens) & set(ids) else "."))
         if fid == "us" and key == "usa_formula_fresh":
             extra.append("13 of the matches compare a missing formula on both sides (nothing is returned by either), so they test little.")
-        post = _rerun_note(fid, d) if fid in _RERUN_FIRST else _ln_rerun_note(fn)
+        post = _rerun_note(fid, _narr(fid, d)) if fid in _RERUN_FIRST else _ln_rerun_note(fn)      # the run it narrates: the record the 15 December record supersedes
         note = " ".join([base] + extra + [post])
         sa = _set_aside(fid, d, ids)
         # failed_ids: the failing case ids as the lane record file _F[fid] lists them (by_function, else by_name "failing_ids"); a count that disagrees is a count issue above,
@@ -1527,8 +1594,12 @@ _W2_WHO_RERUN["pl"] = (f"first comparison on 6 December 2026 ({_p0} of {_nc}); r
 
 
 def _w2_hist(fid: str) -> list:
-    """[(what, {group key: row})] of the earlier records of a round 10 comparison (first comparison)."""
-    return [(what, {r["key"]: r for r in _w2_rows(fid, pd)}) for what, pd in _PJ.get(fid, [])]
+    """[(what, {group key: row})] of the earlier records of a round 10 comparison (first comparison).  For a comparison rewired on 15 December 2026 the record it supersedes
+    (the rerun of 13 December 2026, or the run before) is the last earlier run."""
+    h = [(what, {r["key"]: r for r in _w2_rows(fid, pd)}) for what, pd in _PJ.get(fid, [])]
+    if fid in _R7_LANE:
+        h.append(("rerun of 13 December" if _F7_PREV[fid].startswith("record-r6-") else "previous rerun", {r["key"]: r for r in _w2_rows(fid, _J7_PREV[fid])}))
+    return h
 
 
 def _hist_text(hist: list, key: str, cases: int, passes: int, ids: list) -> tuple:
@@ -1612,6 +1683,9 @@ _REGR_TEXT = [
 
 # Failures read by hand where the record's own class text is not the reading kept here.
 _W2_TYPED = [
+    # 15 December 2026: the record's class text gives the direction the wrong way round for this case; the cause is left to the hold note of hettest (owner ruling open)
+    (r"^uk2_REML/hettest/boot=False(/print|/printd)?$", "hettest on the two-study model uk2_REML with boot = FALSE: R returns a statistic of about 1e-15 and p = 0.99999997 (printed X^2(df = 1) = 0.0000, p = 1.0000); "
+                                                       "the package returns a missing value for both. The record's own class text states the direction the wrong way round. The cause is not settled; see the hold note on the page of hettest"),
 ]
 
 # (case id, the record's reason lines) -> the cause text read in place of the record's own, which was carried over from an earlier run and no longer describes
@@ -1964,7 +2038,7 @@ def _r6_sentence(fid: str) -> str:
     return (f" On 13 December 2026 the Python side alone was run again on the committed source of git commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): "
             f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched"
             + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched")
-            + f"; the comparison as a whole now matches {r['passed_new']} of {r['cases']} cases ({r['passed_prev']} before).")
+            + f"; the comparison as a whole {'then matched' if fid in _R7_LANE else 'now matches'} {r['passed_new']} of {r['cases']} cases ({r['passed_prev']} before).")
 
 
 for _k in _R6_LANE:
@@ -2091,7 +2165,7 @@ def _build_w2(fid: str) -> dict:
             _last = [w for w, rows in hist if key in rows][-1]
             py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the {_last}, not matched now)" if regr else "")
             extra.insert(0, hsent)
-        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
+        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r7_state(fid) if fid in _R7_LANE else _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO,
                           r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
@@ -2182,7 +2256,7 @@ _GL_CAUSE = [
                     "The record classes it as R noise because R's NA pattern changes, but the rule has no gap to compare, so it is counted as not matched and not set aside"),
 ]
 _GL_NOTE = ("Post-fix rerun, not blind: the first comparison matched 49 of 62 cases and the post-fix rerun matched 49 of 62, with the same 13 cases not matched; no case changed in either direction (regressions: none). "
-            "This rerun is not evidence of any fix to rma_glmm: no change was made for these cases, so the unchanged count is the expected result. The 7 differences of the package and the 6 cases of R numerical noise are still open. "
+            "This rerun is not evidence of any fix to rma_glmm: no change was made for these cases, so the unchanged count is the expected result. The 7 differences of the package and the 6 cases of R numerical noise were still open after that rerun. "
             "Independent check, with caveats: the verifier's own comparator gives the same 49 of 62 and the same 13 cases; it could not confirm that the package source stayed unchanged while the run was made "
             "(the source file of rma_glmm had a later modification time than the end of the run and a checksum that differs from the one recorded before it), so the result holds for the source as it stood at about 05:58 on 6 December 2026. "
             "62 cases, 54 where R fits (compared at relative 1e-6, absolute 1e-8: beta, se, tau2, logLik, QE.Wld, QE.LRT) and 8 where R stops (Python must stop too; the message text is recorded, not required). "
@@ -2272,7 +2346,7 @@ _QR_FN = {"qqnorm": ["qqnorm.rma.uni", "qqnorm.rma.mh", "qqnorm.rma.peto"], "qqn
 
 
 def _qr_counts(name: str):
-    f = _J["qr"]["functions"]
+    f = _narr("qr", _J["qr"])["functions"]
     return sum(f[x]["cases"] for x in _QR_FN[name]), sum(f[x]["passed"] for x in _QR_FN[name])
 
 
@@ -2281,6 +2355,8 @@ def _qr_pl_extra(n: str, b: dict) -> str:
     if n not in _QR_FN:
         return ""
     cases, passes = _qr_counts(n)
+    if "qr" in _R7_LANE:      # both comparisons were run again on 15 December 2026; the 11 December rerun is told with its own counts
+        return (f" Run again on 11 December 2026 on the source of that day against fresh R 5.3-4 (comparison folder {_LANE_QR}, same cases and tolerances): {passes} of {cases} matched then.")
     assert (cases, passes) == (b["cases"], b["passed"]), (n, cases, passes, b["cases"], b["passed"])
     if n == "radial":
         assert _J["qr"]["functions"]["radial.rma"]["failing_ids"] == b["failing_ids"]
@@ -2289,7 +2365,7 @@ def _qr_pl_extra(n: str, b: dict) -> str:
 
 
 def _qr_plots_note(key: str) -> str:
-    d = _J["qr"]
+    d = _narr("qr", _J["qr"])      # the 11 December rerun, with its own counts
     if key == "plots_qqnorm":
         q = d["qqnorm_all"]
         return (f"Rerun on 11 December 2026 on the current source against fresh R 5.3-4 (comparison folder {_LANE_QR}): qqnorm {q['passed']} of {q['cases']} cases matched on every model class, "
@@ -2384,7 +2460,7 @@ def _aw_label(n: str, b: dict) -> str:
 
 
 def _aw_note() -> str:
-    d, p = _J["aw"], _PJ["aw"][0][1]
+    d, p = _narr("aw", _J["aw"]), _PJ["aw"][0][1]      # the run it narrates: the record the 15 December record supersedes
     t, pt = d["total"], p["total"]
     was = {(x["fn"], x["arg"]): x["outcome"] for x in p["rows"]}
     to_match = [x for x in d["rows"] if x["outcome"] == "matches" and was[(x["fn"], x["arg"])] != "matches"]
@@ -2670,6 +2746,7 @@ def build() -> dict:
     """key -> dict(file_id, cases, passes, tol, gaps, label, rc, py, gap, note, who, r_err, r_err_same, max_gap, line)."""
     out = {}
     REGRESSIONS.clear()
+    _J.update(_J7_NOW)      # the records of the post-fix rerun of 15 December 2026 (commit d85341f4); the narratives above were built from the records they supersede
     for key, fid, path, prop_key, tol, label, gap, note in _SPEC:
         d = _J[fid]
         entry = _walk(d, path)
@@ -2705,6 +2782,9 @@ def build() -> dict:
             note = (note + " " if note else "") + _r6_sentence(fid).strip()
             if fid in _R6_REPAIR:
                 note = (note + " " if note else "") + _R6_REPAIR[fid]
+        if fid in _R7_LANE:
+            who = (who or "") + _R7_WHO.format(lane=_R7_LANE[fid])
+            note = (note + " " if note else "") + _r7_sentence(fid).strip()
         out[key] = dict(file_id=fid, cases=cases, passes=passes, tol=tol if tol_ok else None, gaps=bool(prop["gaps"]), label=label, rc=f"{cases}", py=py,
                         gap=gap or ("none among the cases run" if not failed else ""), note=note, who=who, r_err=r_err, r_err_same=r_same, max_gap=mg,
                         count_issues=_base_issues(cases, passes, r_err, r_same),
@@ -2717,6 +2797,7 @@ def build() -> dict:
     out.update(_build_plots(_J["plots"]))
     out.update(_build_fits(_J["fits"]))
     out.update(_build_itemised())
+    _mv_remap()          # rma_mv per-function groups to the _mv names (15 December 2026, docs-wire-py-15dec-c)
     NAMES.update(ITEM_NAMES)
     # a record whose own totals do not add up: which group is wrong cannot be told, so every group of that record carries the problem (none reads Measured)
     for f, kind, detail in record_audit():
@@ -2768,10 +2849,27 @@ NAMES = {
 # the per-function groups (ITEM_NAMES) are added by build()
 
 
+# 15 December 2026 (docs-wire-py-15dec-c): the per-function groups of the rma_mv methods comparisons (prefix meth_mv_ and fits_mv_m_) hold rma_mv cases only.  For the five functions
+# below the generic Python name hands an rma_mv fit to its own _mv function (uni_methods.py), so, by the rule of owner decision 8 (rma_mv cases go to the _mv name), these groups are counted
+# for the _mv name and not for the generic one.  Before this the two failing ranef cases of fits_mv_m_ranef (an rma_mv result shape) were counted for ranef only, and ranef_mv read Measured.
+_MV_OF = {"ranef": "ranef_mv", "anova": "anova_mv", "confint": "confint_rma_mv", "residuals": "residuals_mv", "weights": "weights_mv"}
+_MV_REMAPPED: dict = {}
+
+
+def _mv_remap() -> None:
+    for k, ns in ITEM_NAMES.items():
+        if k.startswith(("meth_mv_", "fits_mv_m_")) and any(n in _MV_OF for n in ns):
+            new = [_MV_OF.get(n, n) for n in ns]
+            if new != ns:
+                _MV_REMAPPED[k] = (list(ns), new)
+                ITEM_NAMES[k] = new
+
+
 def item_keys_of(name: str) -> list:
     """The per-function groups of an exported name, in the order of the records (gen.put() appends them to the name's groups)."""
     if not ITEM_NAMES:
         _build_itemised()
+    _mv_remap()          # idempotent; ITEM_NAMES may have been filled by build() before the first call
     return [k for k, ns in ITEM_NAMES.items() if name in ns]
 
 
