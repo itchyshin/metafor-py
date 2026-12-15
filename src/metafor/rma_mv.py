@@ -1220,7 +1220,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     Y = yi
     total = None
     QE = np.nan
-    _rstart = _mo._R_LINALG and not V0 and V.shape[0] < _mvl.NB
+    _rstart = _mo._R_LINALG and not V0
     if _rstart:
         # R's own call sequence (rma.mv, 5.3-4): U <- chol(chol2inv(chol(V))); sX <- U %*% X; sY <- U %*% Y;
         # beta.FE <- solve(crossprod(sX), crossprod(sX, sY)); total <- max(.001 * (sigma2s + tau2s + gamma2s),
@@ -1342,7 +1342,7 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         if chol:
             Gm = _mo.con_vcov_UN(vinit, rinit)
             try:
-                if _mo._R_LINALG and len(vinit) < _mvl.NB:
+                if _mo._R_LINALG:
                     # R: G <- chol(.con.vcov.UN(tau2.init, rho.init)) (the upper factor; t(G) is the lower one)
                     L = _mvl.chol(_mo._con_vcov_UN_r(vinit, rinit)).T
                     if np.any(np.isnan(L)):

@@ -215,7 +215,7 @@ def refit_guard(x):
 # with R's own call sequence: chol()/chol2inv()/solve()/determinant() through the reference LAPACK routines R 4.6.0
 # runs (translated in _mvlinalg) and every matrix product through the BLAS R uses (Accelerate on macOS), plus libm's
 # tanh() for the correlations.  Off by default; METAFOR_MV_RLINALG=1 in the environment, or r_order_linalg(), turns it
-# on.  Matrices of order >= 64 fall back to the NumPy path.
+# on.
 _R_LINALG = os.environ.get("METAFOR_MV_RLINALG", "") == "1"
 
 
@@ -302,7 +302,7 @@ class Term:
             E = S @ C @ S
             E[np.diag_indices(n)] = v
         elif st in ("UN", "GEN"):
-            rl = _R_LINALG and n < _rl.NB
+            rl = _R_LINALG
             if chol:
                 E = _con_vcov_UN_chol_r(v, r) if rl else con_vcov_UN_chol(v, r)
                 v = np.diag(E).copy()
@@ -497,9 +497,7 @@ class MVLik:
         """R: .ll.rma.mv(dofit=TRUE).  Returns dict(beta, vb, M, llvals, parts)."""
         M, parts = self.build(par)
         if _R_LINALG and A is None:
-            out = self._fit_r(M, parts, beta_par)
-            if out is not None:
-                return out
+            return self._fit_r(M, parts, beta_par)
         sol = self._solve(M)
         if sol is None:
             raise ValueError("Final variance-covariance matrix is not positive definite.")
@@ -527,8 +525,7 @@ class MVLik:
         return dict(beta=beta, vb=vb, M=M, llvals=(ll_ml, ll_reml), parts=parts)
 
     def _negll_r(self, M, beta_par):
-        """.ll.rma.mv(dofit=FALSE) after M, in R's call order with R's LAPACK (_mvlinalg).  Returns None when a matrix
-        is too large for the translated (unblocked) LAPACK routines."""
+        """.ll.rma.mv(dofit=FALSE) after M, in R's call order with R's LAPACK (_mvlinalg)."""
         if not np.all(np.isfinite(M)):
             return np.inf
         try:
@@ -538,8 +535,6 @@ class MVLik:
             stXWX = _rl.chol2inv(_rl.chol(XWX))
         except _rl.RLinAlgError:
             return np.inf
-        except NotImplementedError:
-            return None
         cXW = _rl.crossprod(X, W)
         if beta_par is not None:
             beta = np.asarray(beta_par, dtype=float).reshape(-1, 1)
@@ -564,7 +559,7 @@ class MVLik:
         return -1 * ll
 
     def _fit_r(self, M, parts, beta_par):
-        """.ll.rma.mv(dofit=TRUE, A=NULL) in R's call order (see _negll_r); None for too large a matrix."""
+        """.ll.rma.mv(dofit=TRUE, A=NULL) in R's call order (see _negll_r)."""
         if not np.all(np.isfinite(M)):
             raise ValueError("Final variance-covariance matrix is not positive definite.")
         try:
@@ -588,8 +583,6 @@ class MVLik:
             ll_reml = -1 / 2 * (k - p) * math.log(2 * math.pi)
             ll_reml = ll_reml + (1 / 2 * _rl.det_modulus(_rl.crossprod(X)) if self.REMLf else 0.0)
             ll_reml = ll_reml + -1 / 2 * ldM - 1 / 2 * _rl.det_modulus(_rl.mm(cXW, X)) - 1 / 2 * RSS
-        except NotImplementedError:
-            return None
         except _rl.RLinAlgError as e:
             raise ValueError(str(e)) from None
         return dict(beta=np.asarray(beta, dtype=float), vb=stXWX, M=M, llvals=(ll_ml, ll_reml), parts=parts)
@@ -598,9 +591,7 @@ class MVLik:
         """R: .ll.rma.mv(dofit=FALSE) (returns -1 * llval; Inf if M is not positive definite)."""
         M, _ = self.build(par, vctransf, vccov, chol)
         if _R_LINALG:
-            v = self._negll_r(M, beta_par)
-            if v is not None:
-                return v
+            return self._negll_r(M, beta_par)
         sol = self._solve(M)
         if sol is None:
             return np.inf

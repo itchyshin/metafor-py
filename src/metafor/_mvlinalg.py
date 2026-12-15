@@ -14,8 +14,8 @@ they make, with the same arguments, on the same column-major memory, through the
 Accelerate's Fortran interface (``dgemm_`` ...), called here through ctypes, so the results agree with R to the last
 bit.  Elsewhere SciPy's BLAS is used: the same algorithm with that BLAS's rounding.
 
-Only the unblocked branch of DPOTRF / DTRTRI / DLAUUM / DGETRF is translated (``NB = 64`` from ILAENV, so matrices of
-order < 64 take it); larger matrices raise ``NotImplementedError`` and the caller falls back to NumPy.
+Both branches of DPOTRF / DTRTRI / DLAUUM / DGETRF are translated: the unblocked one for order <= NB = 64 (ILAENV's
+block size) and the blocked loop above it.
 
 Used only by rma_mv (``_mv_optim``) behind the switch ``_mv_optim.r_order_linalg``.
 """
@@ -57,30 +57,40 @@ def _dp(v):
     return ctypes.byref(_D(float(v)))
 
 
-def _ptr(a, off=0):
-    """Pointer to element ``off`` (in doubles) of the Fortran-ordered buffer ``a``."""
-    return ctypes.c_void_p(a.ctypes.data + 8 * int(off))
+def _ptr(base, off=0):
+    """Pointer to element ``off`` (in doubles) of the buffer whose first element is at address ``base``."""
+    return ctypes.c_void_p(base + 8 * off)
 
 
 class _Mat:
     """A column-major view: buffer ``a`` (1-d float64, contiguous), leading dimension ``ld``, element (i, j) at
     ``off + i + j * ld`` (0-based)."""
-    __slots__ = ("a", "ld", "off")
+    __slots__ = ("a", "ld", "off", "base")
 
-    def __init__(self, a, ld, off=0):
+    def __init__(self, a, ld, off=0, base=None):
         self.a, self.ld, self.off = a, ld, off
+        self.base = a.ctypes.data if base is None else base
 
     def at(self, i, j):
         return self.off + i + j * self.ld
 
     def sub(self, i, j):
-        return _Mat(self.a, self.ld, self.at(i, j))
+        return _Mat(self.a, self.ld, self.at(i, j), self.base)
+
+    def vec(self, i, j):
+        """(buffer, base address, offset) of element (i, j), for the vector arguments of the BLAS."""
+        return (self.a, self.base, self.at(i, j))
 
     def get(self, i, j):
         return self.a[self.at(i, j)]
 
     def set(self, i, j, v):
         self.a[self.at(i, j)] = v
+
+
+def _v(b):
+    """A whole 1-d buffer as a BLAS vector argument."""
+    return (b, b.ctypes.data, 0)
 
 
 def _buf(A):
@@ -99,49 +109,55 @@ if _lib is not None:
     def dgemm(ta, tb, m, n, k, alpha, A, B, beta, C):
         if m == 0 or n == 0:
             return
-        _lib.dgemm_(_c(ta.encode()), _c(tb.encode()), _ip(m), _ip(n), _ip(k), _dp(alpha), _ptr(A.a, A.off), _ip(A.ld),
-                    _ptr(B.a, B.off), _ip(B.ld), _dp(beta), _ptr(C.a, C.off), _ip(C.ld))
+        _lib.dgemm_(_c(ta.encode()), _c(tb.encode()), _ip(m), _ip(n), _ip(k), _dp(alpha), _ptr(A.base, A.off), _ip(A.ld),
+                    _ptr(B.base, B.off), _ip(B.ld), _dp(beta), _ptr(C.base, C.off), _ip(C.ld))
 
     def dgemv(t, m, n, alpha, A, x, incx, beta, y, incy):
         """x, y: (buffer, offset)."""
         if m == 0 or n == 0:
             return
-        _lib.dgemv_(_c(t.encode()), _ip(m), _ip(n), _dp(alpha), _ptr(A.a, A.off), _ip(A.ld), _ptr(x[0], x[1]), _ip(incx),
-                    _dp(beta), _ptr(y[0], y[1]), _ip(incy))
+        _lib.dgemv_(_c(t.encode()), _ip(m), _ip(n), _dp(alpha), _ptr(A.base, A.off), _ip(A.ld), _ptr(x[1], x[2]), _ip(incx),
+                    _dp(beta), _ptr(y[1], y[2]), _ip(incy))
 
     def dsyrk(uplo, t, n, k, alpha, A, beta, C):
         if n == 0:
             return
-        _lib.dsyrk_(_c(uplo.encode()), _c(t.encode()), _ip(n), _ip(k), _dp(alpha), _ptr(A.a, A.off), _ip(A.ld), _dp(beta),
-                    _ptr(C.a, C.off), _ip(C.ld))
+        _lib.dsyrk_(_c(uplo.encode()), _c(t.encode()), _ip(n), _ip(k), _dp(alpha), _ptr(A.base, A.off), _ip(A.ld), _dp(beta),
+                    _ptr(C.base, C.off), _ip(C.ld))
 
     def dtrsm(side, uplo, ta, diag, m, n, alpha, A, B):
         if m == 0 or n == 0:
             return
         _lib.dtrsm_(_c(side.encode()), _c(uplo.encode()), _c(ta.encode()), _c(diag.encode()), _ip(m), _ip(n), _dp(alpha),
-                    _ptr(A.a, A.off), _ip(A.ld), _ptr(B.a, B.off), _ip(B.ld))
+                    _ptr(A.base, A.off), _ip(A.ld), _ptr(B.base, B.off), _ip(B.ld))
+
+    def dtrmm(side, uplo, ta, diag, m, n, alpha, A, B):
+        if m == 0 or n == 0:
+            return
+        _lib.dtrmm_(_c(side.encode()), _c(uplo.encode()), _c(ta.encode()), _c(diag.encode()), _ip(m), _ip(n), _dp(alpha),
+                    _ptr(A.base, A.off), _ip(A.ld), _ptr(B.base, B.off), _ip(B.ld))
 
     def dtrmv(uplo, t, diag, n, A, x, incx):
         if n == 0:
             return
-        _lib.dtrmv_(_c(uplo.encode()), _c(t.encode()), _c(diag.encode()), _ip(n), _ptr(A.a, A.off), _ip(A.ld),
-                    _ptr(x[0], x[1]), _ip(incx))
+        _lib.dtrmv_(_c(uplo.encode()), _c(t.encode()), _c(diag.encode()), _ip(n), _ptr(A.base, A.off), _ip(A.ld),
+                    _ptr(x[1], x[2]), _ip(incx))
 
     def ddot(n, x, incx, y, incy):
         if n <= 0:
             return 0.0
-        return float(_lib.ddot_(_ip(n), _ptr(x[0], x[1]), _ip(incx), _ptr(y[0], y[1]), _ip(incy)))
+        return float(_lib.ddot_(_ip(n), _ptr(x[1], x[2]), _ip(incx), _ptr(y[1], y[2]), _ip(incy)))
 
     def dscal(n, alpha, x, incx):
         if n <= 0:
             return
-        _lib.dscal_(_ip(n), _dp(alpha), _ptr(x[0], x[1]), _ip(incx))
+        _lib.dscal_(_ip(n), _dp(alpha), _ptr(x[1], x[2]), _ip(incx))
 
     def idamax(n, x, incx):
         """1-based, as the BLAS."""
         if n <= 0:
             return 0
-        return int(_lib.idamax_(_ip(n), _ptr(x[0], x[1]), _ip(incx)))
+        return int(_lib.idamax_(_ip(n), _ptr(x[1], x[2]), _ip(incx)))
 else:  # pragma: no cover - non-macOS: same calls through SciPy's BLAS on copies of the operands
     from scipy.linalg import blas as _B
 
@@ -164,10 +180,10 @@ else:  # pragma: no cover - non-macOS: same calls through SciPy's BLAS on copies
         _pm(C, m, n, _B.dgemm(alpha, Am, Bm, beta, Cm, trans_a=int(ta != "N"), trans_b=int(tb != "N")))
 
     def _vec(x, n, inc):
-        return x[0][x[1] + inc * np.arange(n)]
+        return x[0][x[2] + inc * np.arange(n)]
 
     def _pvec(x, n, inc, v):
-        x[0][x[1] + inc * np.arange(n)] = v
+        x[0][x[2] + inc * np.arange(n)] = v
 
     def dgemv(t, m, n, alpha, A, x, incx, beta, y, incy):
         if m == 0 or n == 0:
@@ -188,6 +204,13 @@ else:  # pragma: no cover - non-macOS: same calls through SciPy's BLAS on copies
             return
         na = m if side == "L" else n
         _pm(B, m, n, _B.dtrsm(alpha, _gm(A, na, na), _gm(B, m, n), side=int(side != "L"), lower=int(uplo == "L"),
+                              trans_a=int(ta != "N"), diag=int(diag == "U")))
+
+    def dtrmm(side, uplo, ta, diag, m, n, alpha, A, B):
+        if m == 0 or n == 0:
+            return
+        na = m if side == "L" else n
+        _pm(B, m, n, _B.dtrmm(alpha, _gm(A, na, na), _gm(B, m, n), side=int(side != "L"), lower=int(uplo == "L"),
                               trans_a=int(ta != "N"), diag=int(diag == "U")))
 
     def dtrmv(uplo, t, diag, n, A, x, incx):
@@ -238,9 +261,19 @@ def dpotrf2_u(n, A):
 
 
 def dpotrf_u(n, A):
-    if n >= NB:
-        raise NotImplementedError("blocked DPOTRF (order >= %d)" % NB)
-    return dpotrf2_u(n, A)
+    """DPOTRF, UPLO = 'U' (DPOTRF2 for n <= NB, else the blocked loop)."""
+    if NB >= n:
+        return dpotrf2_u(n, A)
+    for j in range(0, n, NB):
+        jb = min(NB, n - j)
+        dsyrk("U", "T", jb, j, -1.0, A.sub(0, j), 1.0, A.sub(j, j))
+        info = dpotrf2_u(jb, A.sub(j, j))
+        if info != 0:
+            return info + j
+        if j + jb < n:
+            dgemm("T", "N", jb, n - j - jb, j, -1.0, A.sub(0, j), A.sub(0, j + jb), 1.0, A.sub(j, j + jb))
+            dtrsm("L", "U", "T", "N", jb, n - j - jb, 1.0, A.sub(j, j), A.sub(j, j + jb))
+    return 0
 
 
 def dtrti2_un(n, A):
@@ -248,8 +281,8 @@ def dtrti2_un(n, A):
     for j in range(n):
         A.set(j, j, 1.0 / A.get(j, j))
         ajj = -A.get(j, j)
-        dtrmv("U", "N", "N", j, A, (A.a, A.at(0, j)), 1)
-        dscal(j, ajj, (A.a, A.at(0, j)), 1)
+        dtrmv("U", "N", "N", j, A, A.vec(0, j), 1)
+        dscal(j, ajj, A.vec(0, j), 1)
     return 0
 
 
@@ -257,9 +290,14 @@ def dtrtri_un(n, A):
     for i in range(n):
         if A.get(i, i) == 0.0:
             return i + 1
-    if n >= NB:
-        raise NotImplementedError("blocked DTRTRI (order >= %d)" % NB)
-    return dtrti2_un(n, A)
+    if NB >= n:
+        return dtrti2_un(n, A)
+    for j in range(0, n, NB):
+        jb = min(NB, n - j)
+        dtrmm("L", "U", "N", "N", j, jb, 1.0, A, A.sub(0, j))
+        dtrsm("R", "U", "N", "N", j, jb, -1.0, A.sub(j, j), A.sub(0, j))
+        dtrti2_un(jb, A.sub(j, j))
+    return 0
 
 
 def dlauu2_u(n, A):
@@ -267,16 +305,23 @@ def dlauu2_u(n, A):
     for i in range(n):
         aii = A.get(i, i)
         if i < n - 1:
-            A.set(i, i, ddot(n - i, (A.a, A.at(i, i)), A.ld, (A.a, A.at(i, i)), A.ld))
-            dgemv("N", i, n - i - 1, 1.0, A.sub(0, i + 1), (A.a, A.at(i, i + 1)), A.ld, aii, (A.a, A.at(0, i)), 1)
+            A.set(i, i, ddot(n - i, A.vec(i, i), A.ld, A.vec(i, i), A.ld))
+            dgemv("N", i, n - i - 1, 1.0, A.sub(0, i + 1), A.vec(i, i + 1), A.ld, aii, A.vec(0, i), 1)
         else:
-            dscal(i + 1, aii, (A.a, A.at(0, i)), 1)
+            dscal(i + 1, aii, A.vec(0, i), 1)
 
 
 def dlauum_u(n, A):
-    if n >= NB:
-        raise NotImplementedError("blocked DLAUUM (order >= %d)" % NB)
-    dlauu2_u(n, A)
+    if NB >= n:
+        dlauu2_u(n, A)
+        return
+    for i in range(0, n, NB):
+        ib = min(NB, n - i)
+        dtrmm("R", "U", "T", "N", i, ib, 1.0, A.sub(i, i), A.sub(0, i))
+        dlauu2_u(ib, A.sub(i, i))
+        if i + ib < n:
+            dgemm("N", "T", i, ib, n - i - ib, 1.0, A.sub(0, i + ib), A.sub(i, i + ib), 1.0, A.sub(0, i))
+            dsyrk("U", "N", ib, n - i - ib, 1.0, A.sub(i, i + ib), 1.0, A.sub(i, i))
 
 
 def dpotri_u(n, A):
@@ -291,12 +336,14 @@ def dlaswp(n, A, k1, k2, ipiv):
     """DLASWP with INCX = 1 (k1, k2 1-based, ipiv 1-based values; pure row interchanges)."""
     if n <= 0:
         return
+    cols = A.off + A.ld * np.arange(n)
     for i in range(k1 - 1, k2):
         ip = ipiv[i] - 1
         if ip != i:
-            for kk in range(n):
-                a, b = A.at(i, kk), A.at(ip, kk)
-                A.a[a], A.a[b] = A.a[b], A.a[a]
+            ri, rp = cols + i, cols + ip
+            tmp = A.a[ri].copy()
+            A.a[ri] = A.a[rp]
+            A.a[rp] = tmp
 
 
 def dgetrf2(m, n, A, ipiv, poff=0):
@@ -309,7 +356,7 @@ def dgetrf2(m, n, A, ipiv, poff=0):
         if A.get(0, 0) == 0.0:
             info = 1
     elif n == 1:
-        i = idamax(m, (A.a, A.at(0, 0)), 1)
+        i = idamax(m, A.vec(0, 0), 1)
         ipiv[poff] = i
         if A.get(i - 1, 0) != 0.0:
             if i != 1:
@@ -317,7 +364,7 @@ def dgetrf2(m, n, A, ipiv, poff=0):
                 A.set(0, 0, A.get(i - 1, 0))
                 A.set(i - 1, 0, t)
             if abs(A.get(0, 0)) >= _SFMIN:
-                dscal(m - 1, 1.0 / A.get(0, 0), (A.a, A.at(1, 0)), 1)
+                dscal(m - 1, 1.0 / A.get(0, 0), A.vec(1, 0), 1)
             else:
                 for ii in range(1, m):
                     A.set(ii, 0, A.get(ii, 0) / A.get(0, 0))
@@ -343,9 +390,25 @@ def dgetrf2(m, n, A, ipiv, poff=0):
 
 
 def dgetrf(m, n, A, ipiv):
-    if NB <= min(m, n):
-        raise NotImplementedError("blocked DGETRF (order >= %d)" % NB)
-    return dgetrf2(m, n, A, ipiv, 0)
+    """DGETRF (DGETRF2 for min(m, n) <= NB, else the blocked loop).  ipiv: 1-based values."""
+    mn = min(m, n)
+    if NB >= mn:
+        return dgetrf2(m, n, A, ipiv, 0)
+    info = 0
+    for j in range(0, mn, NB):
+        jb = min(mn - j, NB)
+        iinfo = dgetrf2(m - j, jb, A.sub(j, j), ipiv, j)
+        if info == 0 and iinfo > 0:
+            info = iinfo + j
+        for i in range(j, min(m, j + jb)):
+            ipiv[i] += j
+        dlaswp(j, A, j + 1, j + jb, ipiv)
+        if j + jb < n:
+            dlaswp(n - j - jb, A.sub(0, j + jb), j + 1, j + jb, ipiv)
+            dtrsm("L", "L", "N", "U", jb, n - j - jb, 1.0, A.sub(j, j), A.sub(j, j + jb))
+            if j + jb < m:
+                dgemm("N", "N", m - j - jb, n - j - jb, jb, -1.0, A.sub(j + jb, j), A.sub(j, j + jb), 1.0, A.sub(j + jb, j + jb))
+    return info
 
 
 def dgetrs_n(n, nrhs, A, ipiv, B):
@@ -370,13 +433,12 @@ def _finite(*xs):
 def chol(A):
     """R: chol(A) (La_chol, pivot = FALSE): zero the lower triangle, DPOTRF('U').  Raises RLinAlgError with R's
     message when a leading minor is not positive."""
-    b, n, m = _buf(A)
+    A = np.asarray(A, dtype=float)
+    n, m = A.shape
     if n != m:
         raise RLinAlgError("'a' must be a square matrix")
+    b = np.array(np.triu(np.asarray(A, dtype=float).reshape(n, n)).ravel(order="F"))
     M = _Mat(b, n)
-    for j in range(n):
-        for i in range(j + 1, n):
-            M.set(i, j, 0.0)
     info = dpotrf_u(n, M)
     if info != 0:
         raise RLinAlgError("the leading minor of order %d is not positive" % info)
@@ -387,11 +449,8 @@ def chol2inv(R):
     """R: chol2inv(R) (La_chol2inv, size = ncol): copy the upper triangle, DPOTRI('U'), mirror."""
     R = np.asarray(R, dtype=float)
     n = R.shape[1]
-    b = np.zeros(n * n)
+    b = np.array(np.triu(R[:n, :n]).ravel(order="F"))
     M = _Mat(b, n)
-    for j in range(n):
-        for i in range(j + 1):
-            M.set(i, j, R[i, j])
     info = dpotri_u(n, M)
     if info != 0:
         raise RLinAlgError("element (%d, %d) is zero, so the inverse cannot be computed" % (info, info))
@@ -465,9 +524,9 @@ def mm(x, y):
     by, _, _ = _buf(y)
     z = np.zeros(nrx * ncy)
     if ncy == 1:
-        dgemv("N", nrx, ncx, 1.0, _Mat(bx, nrx), (by, 0), 1, 0.0, (z, 0), 1)
+        dgemv("N", nrx, ncx, 1.0, _Mat(bx, nrx), _v(by), 1, 0.0, _v(z), 1)
     elif nrx == 1:
-        dgemv("T", nry, ncy, 1.0, _Mat(by, nry), (bx, 0), 1, 0.0, (z, 0), 1)
+        dgemv("T", nry, ncy, 1.0, _Mat(by, nry), _v(bx), 1, 0.0, _v(z), 1)
     else:
         dgemm("N", "N", nrx, ncy, ncx, 1.0, _Mat(bx, nrx), _Mat(by, nry), 0.0, _Mat(z, nrx))
     return _unbuf(z, nrx, ncy)
@@ -500,9 +559,9 @@ def crossprod(x, y=None):
     by, _, _ = _buf(y)
     z = np.zeros(ncx * ncy)
     if ncy == 1:
-        dgemv("T", nrx, ncx, 1.0, _Mat(bx, nrx), (by, 0), 1, 0.0, (z, 0), 1)
+        dgemv("T", nrx, ncx, 1.0, _Mat(bx, nrx), _v(by), 1, 0.0, _v(z), 1)
     elif ncx == 1:
-        dgemv("T", nry, ncy, 1.0, _Mat(by, nry), (bx, 0), 1, 0.0, (z, 0), 1)
+        dgemv("T", nry, ncy, 1.0, _Mat(by, nry), _v(bx), 1, 0.0, _v(z), 1)
     else:
         dgemm("T", "N", ncx, ncy, nrx, 1.0, _Mat(bx, nrx), _Mat(by, nry), 0.0, _Mat(z, ncx))
     return _unbuf(z, ncx, ncy)
