@@ -231,6 +231,22 @@ def r_order_linalg(on=True):
         _R_LINALG = old
 
 
+@contextlib.contextmanager
+def _nlminb_blas():
+    """With the switch on and Accelerate available (macOS), nlminb's ddot (DD7TPR) and dnrm2 (DV2NRM) are those of the
+    BLAS R loads (vecLib) instead of the reference-BLAS kernels of _nlminb (owner ruling R-b2); otherwise nothing changes."""
+    if not (_R_LINALG and _rl._lib is not None):
+        yield
+        return
+    from . import _nlminb as _nb
+    old = (_nb.dd7tpr, _nb.dv2nrm)
+    _nb.dd7tpr, _nb.dv2nrm = _rl.nlminb_ddot, _rl.nlminb_dnrm2
+    try:
+        yield
+    finally:
+        _nb.dd7tpr, _nb.dv2nrm = old
+
+
 def _tanh(r):
     """tanh() of R (libm), element by element; NumPy's vectorised tanh differs from libm in the last bit."""
     if not _R_LINALG:
@@ -699,7 +715,8 @@ class MVLik:
                 pp[fr] = x[p:][pos][fr]
             return self.negll(pp, beta_par=x[:p])
 
-        res = nlminb(np.concatenate([np.zeros(p), start_vc]), fun, control=optcontrol, fun="rma.mv")
+        with _nlminb_blas():
+            res = nlminb(np.concatenate([np.zeros(p), start_vc]), fun, control=optcontrol, fun="rma.mv")
         x = np.asarray(res["par"], dtype=float)
         par = par0.copy()
         if len(fr):
@@ -759,7 +776,8 @@ class MVLik:
                 return cache[key]
 
             no_grad = self.vccon is not None or self.nearpd
-            res = nlminb(start, fun_r, control=optcontrol, fun="rma.mv", check=no_grad)
+            with _nlminb_blas():
+                res = nlminb(start, fun_r, control=optcontrol, fun="rma.mv", check=no_grad)
             if no_grad:  # the analytic gradient below does not know about the constraints or about nearPD()
                 x = res["par"][pos][fr]
                 return embed(x), dict(converged=True, gnorm=np.nan, nfree=len(fr), optimizer="nlminb", engine="nlminb",

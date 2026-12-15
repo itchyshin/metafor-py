@@ -1,8 +1,9 @@
 """rma_mv() with R's call order and R's LAPACK (the internal switch _mv_optim.r_order_linalg / METAFOR_MV_RLINALG=1).
 
 Oracle: tests/mv_b2_r_trace.json, R 4.6.0 (vecLib BLAS, R's own libRlapack 3.12.1) and metafor 5.3-4 on Mac arm64:
-every evaluation of metafor:::.ll.rma.mv under nlminb for three fits (m-konst-mods: konstantopoulos2011, mods = ~ year,
-random = ~ 1 | district/school; berkey1998 ~ outcome + year with struct CS and DIAG), and R's estimates.
+every evaluation of metafor:::.ll.rma.mv under nlminb for five fits (m-konst-mods: konstantopoulos2011, mods = ~ year,
+random = ~ 1 | district/school; berkey1998 ~ outcome + year with struct CS, DIAG, UN and HCS), and R's estimates.
+With the switch on, nlminb's own ddot/dnrm2 (DD7TPR/DV2NRM) are vecLib's on macOS (UN and HCS need that to follow R).
 
 On Mac arm64 the port then reproduces R to the last bit: the starting values, the objective at every point R evaluated,
 nlminb's path and the estimates.  Elsewhere (another BLAS) only the tolerance of the fits record (kind B) is asserted.
@@ -127,3 +128,28 @@ def test_objective_start_path_and_estimates(cid):
     else:
         for k in ("beta", "se", "sigma2", "tau2", "rho"):
             np.testing.assert_allclose(np.ravel(np.atleast_1d(getattr(m, k))), fit[k], rtol=1e-6, atol=1e-8)
+
+
+def test_nlminb_kernels_swapped_only_inside_switched_fit():
+    from metafor import _nlminb as nb
+    orig = (nb.dd7tpr, nb.dv2nrm)
+    seen = []
+    real_opt = mvo.nlminb
+
+    def spy(*a, **k):
+        seen.append((nb.dd7tpr, nb.dv2nrm))
+        return real_opt(*a, **k)
+    mvo.nlminb = spy
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            with mvo.r_order_linalg(True):
+                _fit("m-konst-mods")
+            with mvo.r_order_linalg(False):
+                _fit("m-konst-mods")
+    finally:
+        mvo.nlminb = real_opt
+    assert (nb.dd7tpr, nb.dv2nrm) == orig
+    if ml._lib is not None:
+        assert seen[0] == (ml.nlminb_ddot, ml.nlminb_dnrm2)
+    assert seen[-1] == orig

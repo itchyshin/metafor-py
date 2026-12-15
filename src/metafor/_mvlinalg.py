@@ -38,6 +38,7 @@ if sys.platform == "darwin":
     try:
         _lib = ctypes.CDLL("/System/Library/Frameworks/Accelerate.framework/Accelerate")
         _lib.ddot_.restype = ctypes.c_double
+        _lib.dnrm2_.restype = ctypes.c_double
         _lib.idamax_.restype = ctypes.c_int
     except OSError:  # pragma: no cover
         _lib = None
@@ -625,3 +626,26 @@ def rvar(x):
         d = v - m
         s += d * d
     return s / (n - 1)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# nlminb's two BLAS calls (PORT DD7TPR = ddot, DV2NRM = dnrm2) through the BLAS R loads (owner ruling R-b2, 15 Dec 2026)
+# ---------------------------------------------------------------------------------------------------------------
+
+def nlminb_ddot(p, x, y):
+    """ddot_(p, x, 1, y, 1) of Accelerate (R's vecLib BLAS), for the PORT routine DD7TPR."""
+    if p <= 0:
+        return np.float64(0.0)
+    a = np.ascontiguousarray(x[:p], dtype=np.float64)
+    b = np.ascontiguousarray(y[:p], dtype=np.float64)
+    one = _I(1)
+    return np.float64(_lib.ddot_(_ip(p), a.ctypes.data_as(ctypes.c_void_p), ctypes.byref(one),
+                                 b.ctypes.data_as(ctypes.c_void_p), ctypes.byref(one)))
+
+
+def nlminb_dnrm2(n, x):
+    """dnrm2_(n, x, 1) of Accelerate (R's vecLib BLAS), for the PORT routine DV2NRM."""
+    if n <= 0:
+        return np.float64(0.0)
+    a = np.ascontiguousarray(x[:n], dtype=np.float64)
+    return np.float64(_lib.dnrm2_(_ip(n), a.ctypes.data_as(ctypes.c_void_p), ctypes.byref(_I(1))))
