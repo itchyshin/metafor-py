@@ -1365,6 +1365,116 @@ def _l4_tightmin(fn, x0, lower):
     return xv, float(f)
 
 
+class _L4Exact:
+    """_L4Model's interface on lme4's own arithmetic (metafor._lme4_exact.Lme4Glmm): one scalar random-effects term,
+    or (group || study) as two scalar terms; the second-stage deviance uses lme4's GHrule table and R's X %*% beta."""
+
+    def __init__(self, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re):
+        from ._lme4_exact import Lme4Glmm
+        self.link = link
+        wt = np.asarray(n, float)
+        x = np.asarray(x, float)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            self.y = np.where(wt == 0, 0.0, x / np.where(wt == 0, 1.0, wt))
+        self.wt = wt
+        self.X = np.asarray(X, float)
+        self.N, self.p = self.X.shape
+        Z = np.asarray(Z, float)
+        self.q = Z.shape[1]
+        self.theta0 = np.asarray(theta0, float)
+        self.nth = len(self.theta0)
+        self.lower = np.asarray(lower, float)
+        self.grp = [int(v) for v in np.asarray(grp, int)]
+        zp, zi, zx = [0], [], []
+        for r in range(self.N):
+            for c in range(self.q):
+                if Z[r, c] != 0:
+                    zi.append(c)
+                    zx.append(float(Z[r, c]))
+            zp.append(len(zi))
+        lind, perm = re
+        off = np.zeros(self.N) if off is None else np.asarray(off, float)
+        self.M = Lme4Glmm("binomial", self.y, wt, wt, off, self.X, (zp, zi, zx), (list(range(self.q + 1)),
+                          list(range(self.q))), lind, np.ones(self.nth), perm=perm, link=link)
+        self.Xoff = _xoff_fn(self.X)
+        self.nfev = 0
+        self.nAGQ = 0
+        self.gq = None
+
+    @property
+    def theta(self):
+        return self.M.theta
+
+    @property
+    def delb(self):
+        return self.M.delb
+
+    def init(self):
+        with np.errstate(divide="ignore", invalid="ignore"):
+            mustart = (self.wt * self.y + 0.5) / (self.wt + 1)
+        try:
+            self.M.init_from_mustart(mustart)
+        except FloatingPointError as e:
+            raise L4Error(str(e))
+
+    def dev0(self, theta):
+        self.nfev += 1
+        try:
+            return self.M.dev0(np.asarray(theta, float))
+        except FloatingPointError as e:
+            raise L4Error(str(e))
+
+    def stage2(self, nagq):
+        from ._lme4_ghrule import ghrule
+        self.nAGQ = int(nagq)
+        self.M.set_stage2(int(nagq), self.grp, ghrule(nagq) if nagq >= 1 else None)
+
+    def devn(self, pars):
+        self.nfev += 1
+        try:
+            return self.M.devn(np.asarray(pars, float), self.Xoff)
+        except FloatingPointError as e:
+            raise L4Error(str(e))
+
+    def unsc(self):
+        return self.M.unsc_full()
+
+    def resdev(self):
+        """deviance(): R's sum of the squared deviance residuals at the current state."""
+        d = np.sqrt(np.maximum(self.M.devResid(), 0.0))
+        s = 0.0
+        for v in (d * d).tolist():
+            s = s + v
+        return s
+
+
+def _l4_re_structure(Z, lamfn, nth, grp):
+    """(lind, perm) of lme4's Lambdat / CHOLMOD ordering when lamfn(theta) is diagonal with one theta per column
+    block of one scalar term (nth = 1) or of (group || study) (nth = 2, levels in the two halves); else None."""
+    try:
+        q = np.asarray(Z).shape[1]
+        cols = []
+        for t in range(nth):
+            e = np.zeros(nth)
+            e[t] = 1.0
+            Lm = np.asarray(lamfn(e), float)
+            if Lm.shape != (q, q) or np.any(Lm != np.diag(np.diag(Lm))):
+                return None
+            cols.append(np.diag(Lm))
+        D = np.array(cols)
+        if not np.all((D == 0) | (D == 1)) or not np.all(D.sum(axis=0) == 1):
+            return None
+        lind = [int(np.argmax(D[:, c])) for c in range(q)]
+        if nth == 1:
+            return lind, list(range(q))
+        if nth == 2 and q % 2 == 0 and lind == [0] * (q // 2) + [1] * (q // 2):
+            k = q // 2
+            return lind, [v for i in range(k) for v in (i, k + i)]
+    except Exception:                                                               # noqa: BLE001
+        return None
+    return None
+
+
 def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, start=None, calc_derivs=None,
                optimizer=("bobyqa", "Nelder_Mead"), maxfun=10000, boundary_tol=_BOUNDARY_TOL):
     """lme4::glmer(cbind(x, n - x) ~ 0 + X + (random terms), family = binomial(link), nAGQ = nagq).
@@ -1372,7 +1482,10 @@ def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, st
     Returns dict(beta, theta, vcov (as vcov.merMod), fval (deviance at the optimum, -2 logLik), ll, dev_cond
     (deviance(): sum of the deviance residuals at the conditional modes), warnings (messages lme4 would give),
     feval, status, hessian).  Errors of lme4 are raised as L4Error."""
-    m = _L4Model(link, x, n, X, Z, lamfn, theta0, lower, grp, off)
+    re = _l4_re_structure(Z, lamfn, len(theta0), grp) if (_EXACT and nagq >= 1 and np.asarray(X).shape[1] < 32) else None
+    exact = re is not None
+    m = _L4Exact(link, x, n, X, Z, lamfn, theta0, lower, grp, off, re) if exact else \
+        _L4Model(link, x, n, X, Z, lamfn, theta0, lower, grp, off)
     warns = []
     p = m.p
     if calc_derivs is None:      # glmerControl(calc.derivs = NULL): check.conv.nobsmax, check.conv.nparmax
@@ -1388,10 +1501,14 @@ def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, st
         th1, _, _, c1 = _l4_nelder_mead(m.dev0, th0, m.lower, np.full(m.nth, np.inf), xs1, xs1 * 5e-4, maxfun)
         if c1 == "evals":
             warns.extend(msg4)
+    elif exact:
+        th1, f1 = _stage1_bobyqa(m.dev0, th0, [None if not np.isfinite(v) else float(v) for v in m.lower],
+                                 maxfun=maxfun)                 # minqa::bobyqa, then optwrap's fn(opt$par)
     else:
         th1, _ = _stage1(m.dev0, th0, [None if not np.isfinite(v) else float(v) for v in m.lower])
     th1 = np.asarray(th1, float).copy()
-    f1 = m.dev0(th1)                                        # state at the optimum (optwrap's final call)
+    if not exact or opt1 == "Nelder_Mead":
+        f1 = m.dev0(th1)                                    # state at the optimum (optwrap's final call)
     if nagq == 0:
         for i in range(m.nth):                              # check.boundary
             dl = th1[i] - m.lower[i]
@@ -1406,9 +1523,12 @@ def glmer_link(link, x, n, X, Z, lamfn, theta0, lower, grp, off=None, nagq=1, st
     # ---- stage 2
     par0 = np.concatenate([th1, m.delb])
     betaSD = np.sqrt(np.diag(m.unsc())) if p > 0 else np.zeros(0)
-    m.nAGQ = int(nagq)
-    m.gq = _l4_ghrule(nagq) if nagq > 1 else None
-    m.lp0 = m.linpred()
+    if exact:
+        m.stage2(nagq)                                      # updateGlmerDevfun(): lp0, baseOffset, GHrule, fac
+    else:
+        m.nAGQ = int(nagq)
+        m.gq = _l4_ghrule(nagq) if nagq > 1 else None
+        m.lp0 = m.linpred()
     lower_all = np.concatenate([m.lower, np.full(p, -np.inf)])
     upper_all = np.full(m.nth + p, np.inf)
     xst = 0.2 * np.concatenate([np.full(m.nth, 0.1), np.minimum(betaSD, 10.0)])

@@ -141,8 +141,9 @@ class Lme4Glmm:
     theta index of each stored entry of Lambdat; theta0: start of theta; perm: CHOLMOD's fill-reducing permutation
     (L's row k is row perm[k] of LamtUt)."""
 
-    def __init__(self, fam, y, weights, n, offset, X, zt, lam, lind, theta0, perm=None):
+    def __init__(self, fam, y, weights, n, offset, X, zt, lam, lind, theta0, perm=None, link=None):
         self.fam = fam
+        self.link = link or ("logit" if fam == "binomial" else "log")
         self.y = np.asarray(y, float).copy()
         self.weights = np.asarray(weights, float).copy()
         self.n = np.asarray(n, float).copy()
@@ -246,17 +247,30 @@ class Lme4Glmm:
 
     def linkinv(self, eta):
         with np.errstate(all="ignore"):
-            if self.fam == "binomial":
+            if self.link == "logit":
                 return np.maximum(np.minimum(1.0 / (1.0 + np.exp(-eta)), _ONE_M_EPS), _EPS)   # plogis, clamped
-            return np.maximum(np.exp(eta), _EPS)
+            if self.link == "log":
+                return np.maximum(np.exp(eta), _EPS)                             # boundexp
+            return np.array(eta, float, copy=True)                               # identity
+
+    def linkfun(self, mu):
+        """R's family()$linkfun (mkRespMod: updateMu(linkfun(mustart)))."""
+        with np.errstate(all="ignore"):
+            if self.link == "logit":
+                return np.log(mu / (1.0 - mu))
+            if self.link == "log":
+                return np.log(mu)
+            return np.array(mu, float, copy=True)
 
     def muEta(self):
         with np.errstate(all="ignore"):
-            if self.fam == "binomial":
+            if self.link == "logit":
                 e = np.exp(-np.abs(self.eta))                                   # dlogis(eta, 0, 1)
                 f = 1.0 + e
                 return np.maximum(e / (f * f), _EPS)
-            return np.maximum(np.exp(self.eta), _EPS)
+            if self.link == "log":
+                return np.maximum(np.exp(self.eta), _EPS)
+            return np.ones(len(self.eta))
 
     def variance(self):
         if self.fam == "binomial":
@@ -305,6 +319,8 @@ class Lme4Glmm:
 
     def _dbinom_log(self, i, p):
         x, n = float(self._yy[i]), float(self._m[i])
+        if math.isnan(p) or p < 0 or p > 1:
+            return math.nan                              # dbinom(): ML_WARN_return_NAN
         q = 1.0 - p
         if p == 0:
             return 0.0 if x == 0 else -math.inf
@@ -646,7 +662,7 @@ class Lme4Glmm:
                 break
             if math.isnan(pdev) or pdev > oldpdev:
                 k = 0
-                while k < 10 and (math.isnan(pdev) or pdev > oldpdev):
+                while k < 20 and (math.isnan(pdev) or pdev > oldpdev):     # maxstephalfit = 20 (external.cpp)
                     self.delu = (olddelu + self.delu) * 0.5
                     if not uOnly:
                         self.delb = (olddelb + self.delb) * 0.5
@@ -700,12 +716,7 @@ class Lme4Glmm:
     # ---------------------------------------------------------------------------------------- R level
     def init_from_mustart(self, mustart, nAGQinit=0, tol=1e-7, maxit=100):
         """mkRespMod (updateMu(linkfun(mustart))) and mkGlmerDevfun's glmerLaplace; sets lp0."""
-        with np.errstate(all="ignore"):
-            if self.fam == "binomial":
-                gamma = np.log(mustart / (1.0 - mustart))
-            else:
-                gamma = np.log(mustart)
-        self.updateMu(gamma)
+        self.updateMu(self.linkfun(np.asarray(mustart, float)))
         self.glmerLaplace(nAGQinit > 0, tol, maxit)
         self.lp0 = self.linPred(1.0)
 

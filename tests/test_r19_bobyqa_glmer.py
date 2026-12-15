@@ -1,6 +1,6 @@
 """First stage of glmer() by R's route (_glmm_lme4._stage1_bobyqa: lme4 optwrap with adj = FALSE calling
-minqa::bobyqa) against R for lane case g_irr.  glmer() itself still uses _glmm_lme4._stage1; these tests put
-_stage1_bobyqa in its place.
+minqa::bobyqa) against R for lane case g_irr.  glmer() uses _stage1_bobyqa on lme4's own arithmetic
+(metafor._lme4_exact); these tests record its calls.
 
 g_irr: rma.glmm(x1i, x2i, t1i, t2i, measure = "IRR", model = "UM.FS") on the data RG of lane
 py-predict-confint-allclasses.  R (metafor 5.3-4, lme4 2.0-1, minqa 1.2.8): stage-1 theta
@@ -12,10 +12,11 @@ What is exact and what is not:
   and stops after the same 22 evaluations (test_stage1_replay_is_bitwise);
 * everything after stage 1: started from R's stage-1 theta, the port takes R's 556 Nelder-Mead evaluations
   and gives R's logLik to 1e-12 (test_stage2_from_r_theta_matches_r);
-* the live run does not reach R's theta: the port's first-stage deviance (Deviance0) differs from lme4's by
-  up to 49 ulps at R's points, the bobyqa path parts from R's at evaluation 17, and the stage-1 theta ends
-  5e-8 from R's.  The three tests marked xfail(strict) record that gap; they pass once Deviance0 agrees
-  with lme4 in the last bits."""
+* the live run: the first-stage deviance is lme4's bit for bit (metafor._lme4_exact), so bobyqa evaluates R's
+  points and stops at R's theta, and the second stage takes R's 556 evaluations (the three *_live tests; until
+  15 December 2026 they were xfail: the earlier Deviance0 differed from lme4's by up to 49 ulps).
+  Bit-equality is specific to arm64 macOS (fused multiply-add, Apple libm); the live tests use the
+  lane tolerances."""
 import json
 import os
 
@@ -29,7 +30,6 @@ from metafor._bobyqa import minqa_bobyqa
 ORACLE = json.load(open(os.path.join(os.path.dirname(__file__), "r19_bobyqa_oracle.json")))["g_irr"]
 DATA = dict(x1i=np.array([10, 8, 15, 3, 12, 7, 9, 20.0]), t1i=np.array([100, 120, 150, 90, 110, 130, 95, 200.0]),
             x2i=np.array([5, 9, 6, 7, 4, 10, 8, 12.0]), t2i=np.array([105, 115, 140, 100, 120, 125, 100, 190.0]))
-DEV0_GAP = "Deviance0 differs from lme4's nAGQ = 0 deviance by up to 49 ulps; the bobyqa path then parts from R's"
 
 
 def _kind_b(py, r):
@@ -39,14 +39,14 @@ def _kind_b(py, r):
 
 def _fit(patch_bobyqa=None):
     rec = dict(calls=[], stage1=[], nm=[])
-    orig_s1, orig_nm, orig_b = _glmm_lme4._stage1, _glmm_lme4.nelder_mead, _glmm_lme4.minqa_bobyqa
+    orig_s1, orig_nm, orig_b = _glmm_lme4._stage1_bobyqa, _glmm_lme4.nelder_mead, _glmm_lme4.minqa_bobyqa
 
     def s1(f, theta0, lower, *a, **k):
         def g(th):
             v = f(th)
             rec["calls"].append((np.array(th, float).copy(), float(v)))
             return v
-        out = _glmm_lme4._stage1_bobyqa(g, theta0, lower, *a, **k)
+        out = orig_s1(g, theta0, lower, *a, **k)
         rec["stage1"].append(out)
         return out
 
@@ -55,14 +55,14 @@ def _fit(patch_bobyqa=None):
         rec["nm"].append(out)
         return out
 
-    _glmm_lme4._stage1, _glmm_lme4.nelder_mead = s1, nm
+    _glmm_lme4._stage1_bobyqa, _glmm_lme4.nelder_mead = s1, nm
     if patch_bobyqa is not None:
         _glmm_lme4.minqa_bobyqa = patch_bobyqa
     try:
         fit = mf.rma_glmm(x1i=DATA["x1i"], x2i=DATA["x2i"], t1i=DATA["t1i"], t2i=DATA["t2i"], measure="IRR",
                           model="UM.FS")
     finally:
-        _glmm_lme4._stage1, _glmm_lme4.nelder_mead, _glmm_lme4.minqa_bobyqa = orig_s1, orig_nm, orig_b
+        _glmm_lme4._stage1_bobyqa, _glmm_lme4.nelder_mead, _glmm_lme4.minqa_bobyqa = orig_s1, orig_nm, orig_b
     return fit, rec
 
 
@@ -110,7 +110,6 @@ def test_stage2_from_r_theta_matches_r():
     assert float(fit.tau2) == pytest.approx(ORACLE["tau2"], rel=1e-10)
 
 
-@pytest.mark.xfail(strict=True, reason=DEV0_GAP)
 def test_stage1_theta_and_count_match_r_live(run):
     _, rec = run
     theta = np.asarray(rec["stage1"][0][0], float)
@@ -118,7 +117,6 @@ def test_stage1_theta_and_count_match_r_live(run):
     assert abs(theta[0] - ORACLE["theta"]) <= 1e-12
 
 
-@pytest.mark.xfail(strict=True, reason=DEV0_GAP)
 def test_stage1_evaluations_match_r_live(run):
     _, rec = run
     rx = np.array(ORACLE["x"], float)
@@ -127,7 +125,6 @@ def test_stage1_evaluations_match_r_live(run):
     np.testing.assert_allclose(pyx[:len(rx)], rx, rtol=0, atol=1e-12)
 
 
-@pytest.mark.xfail(strict=True, reason=DEV0_GAP + "; stage 2 then stops at another point (540 evaluations)")
 def test_fit_matches_r_kind_b_live(run):
     fit, rec = run
     assert rec["nm"][0]["feval"] == ORACLE["nm_feval"]
