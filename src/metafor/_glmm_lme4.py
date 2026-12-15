@@ -30,13 +30,13 @@ inner iteration from one fixed linear predictor and stops at a relative change o
 ``Deviance0``).  Its minimum over theta can lie 1e-5 to 1e-4 away from the minimum of the converged
 function, and the fixed effects left by its last evaluation are the start of step 2.
 
-Step 1 is reproduced as a function (``Deviance0``) and minimised to about 1e-8 in theta; R's bobyqa is not
-followed iteration by iteration, so the start of step 2 agrees with R to about 1e-7, not to rounding.
-``_stage1_bobyqa`` is R's own route (lme4's optwrap calling minqa::bobyqa, translated in metafor._bobyqa); it
-follows R evaluation by evaluation when given R's function values, but Deviance0 differs from lme4's deviance
-by tens to hundreds of ulps, so its path still parts from R's near the end.  Measured on 12 December 2026 it
-left the stage-2 results farther from R than ``_stage1`` in twice as many glmm test cases as it brought closer,
-so ``_stage1`` stays in use until Deviance0 agrees with lme4 in the last bits.
+Since 15 December 2026 glmer() and glmer_link() run on lme4's own arithmetic (metafor._lme4_exact: merPredD and
+glmResp operation for operation as the CRAN arm64 macOS binary of lme4 2.0-1 computes them) for one scalar
+random-effects term and for (group || study), with R's first-stage optimiser (``_stage1_bobyqa``: lme4's optwrap
+calling minqa::bobyqa, translated in metafor._bobyqa).  On arm64 macOS the deviance is then lme4's bit for bit at
+every point R evaluates, and both stages take R's steps (checked against R's evaluation traces).  Correlated terms
+((group | study), cor = TRUE) and ``_EXACT = False`` keep the earlier path: ``Deviance0`` minimised by ``_stage1``
+(L-BFGS-B and a Newton polish), whose start of step 2 agrees with R to about 1e-7, not to rounding.
 Steps 2 and 3 are followed decision by decision.  In most fits the simplex search then takes the same
 decisions as in R (same number of evaluations) and the result agrees to 1e-6 or better; where one
 comparison in the search falls the other way the end point differs by up to about 1e-3 standard errors.
@@ -519,8 +519,8 @@ def _stage1_bobyqa(f, theta0, lower, maxfun=10000):
     rhoend = 1e-6 rhobeg and maxfun (10000 unless optCtrl sets it); calc.derivs is FALSE in this stage, and
     optwrap ends with a call of fn at the result (which leaves f.beta / f.u at the stage-1 solution).  The
     calls of ``f`` are those of R in the same order: minqa's check call at the start, the calls of Powell's
-    BOBYQA (metafor._bobyqa), minqa's fval call at the result, optwrap's final call.  Not used by glmer() yet
-    (see the module docstring); a drop-in replacement for ``_stage1``."""
+    BOBYQA (metafor._bobyqa), minqa's fval call at the result, optwrap's final call.  Used by glmer() and
+    glmer_link() on lme4's exact arithmetic; a drop-in replacement for ``_stage1``."""
     nth = len(theta0)
     lo = np.array([-np.inf if v is None else v for v in lower], float)
     par = np.array(theta0, dtype=float).copy()
