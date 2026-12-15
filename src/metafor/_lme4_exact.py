@@ -29,6 +29,7 @@ Supported: binomial (logit link) and Poisson (log link) families, random-effects
 one off-diagonal entry per row (one scalar term, or the 2 x 2 blocks of ``(group || study)`` and ``(group | study)``).
 """
 
+import functools
 import math
 
 import numpy as np
@@ -85,6 +86,7 @@ def _acc(P, split):
     return C
 
 
+@functools.lru_cache(maxsize=None)
 def _split_cols(size):
     """For the triangular rank update of Eigen 3.4 (general_matrix_matrix_triangular_product, mr = 1, nr = 4, block
     size 4, mc = 4 * floor(size / 4) when size > 4): which result entries (i <= j, upper; or i >= j, lower) come from a
@@ -120,9 +122,19 @@ def _gram_upper(A):
     G1 = _acc(P, True)
     G0 = _acc(P, False)
     S = _split_cols(n)
-    G = np.where(S, G1, G0)
+    G = np.where(S, G1, G0) if S.any() else G0
     G = np.triu(G)
     return G + np.triu(G, 1).T
+
+
+_vfma = np.frompyfunc(fma, 3, 1)
+
+
+def _rowdot(A, x):
+    """Eigen's GEMV rows (scalar): for every row r of A, ((A[r,0] x[0] + A[r,1] x[1]) + ...), products rounded."""
+    if A.shape[1] == 0:
+        return np.zeros(A.shape[0])
+    return np.add.accumulate(A * x[None, :], axis=1)[:, -1]
 
 
 def _cumsum_last(P, axis):
@@ -402,7 +414,7 @@ class Lme4Glmm:
         for j in range(self.N):
             for pz in range(self.zt_p[j], self.zt_p[j + 1]):
                 self.ut_x[pz] = self.zt_x[pz] * wl[j]
-        self.VtV = _gram_upper(self.V)
+        self._rx_valid = False                           # VtV, RZX, RX: computed by updateDecomp / on demand
         self.updateL()
 
     def _lsolve(self, x):
@@ -422,28 +434,54 @@ class Lme4Glmm:
                 yv = fma(-L[r, j], x[r], yv)
             x[j] = yv / L[j, j]
 
-    def updateDecomp(self):
-        self.updateL()
+    def updateDecomp(self, lazy=False):
+        """merPredD::updateDecomp: updateL (unchanged inputs since updateXwts: the same factor, not recomputed),
+        RZX = L^-1 P LamtUt V and RX = chol(VtV - RZX' RZX).  With ``lazy`` (solveU follows, which uses neither)
+        RZX and RX are computed only when unsc() asks for them; their values are the same."""
+        if lazy:
+            self._rx_valid = False
+            return
+        self._decomp_rx()
+
+    def _decomp_rx(self):
         q, p, N = self.q, self.p, self.N
         RZX = np.zeros((q, p))
         if p > 0:
-            Vl = self.V.tolist()
-            for c in range(p):
-                col = [0.0] * q
-                for j in range(N):
-                    rj = Vl[j][c]
-                    rows = self.lut_rows[j]
-                    vals = self.lut_x[j]
-                    for idx, i in enumerate(rows):
-                        col[i] = fma(vals[idx], rj, col[i])
-                xp = [col[self.perm[k]] for k in range(q)]
-                self._lsolve(xp)
-                RZX[:, c] = xp
+            V = self.V
+            rows_of = [[] for _ in range(q)]                 # LamtUt row i: (observation j, value) with j ascending
+            for j in range(N):
+                for idx, i in enumerate(self.lut_rows[j]):
+                    rows_of[i].append((j, self.lut_x[j][idx]))
+            C = np.zeros((q, p))
+            for i in range(q):
+                t = None
+                for j, v in rows_of[i]:
+                    if t is None:
+                        t = v * V[j]                          # fma(v, V(j, c), 0): one rounding
+                    else:
+                        t = _vfma(v, V[j], t).astype(float)
+                if t is not None:
+                    C[i] = t
+            Xp = [C[self.perm[k]].copy() for k in range(q)]  # CHOLMOD_P, then CHOLMOD_L on all columns
+            L = self.L
+            for j in range(q):
+                Xp[j] = Xp[j] / L[j, j]
+                for r in self.lcol[j]:
+                    Xp[r] = _vfma(-L[r, j], Xp[j], Xp[r]).astype(float)
+            RZX = np.array(Xp).reshape(q, p)
             self.RZX = RZX
+            self.VtV = _gram_upper(V)
             # VtVdown = VtV (upper) - RZX' RZX ; Eigen LLT (lower) of its selfadjoint view
             self.RX = self._llt(self.VtV - _gram_upper(RZX))
         else:
             self.RZX = RZX
+            self.VtV = np.zeros((0, 0))
+            self.RX = np.zeros((0, 0))
+        self._rx_valid = True
+
+    def _ensure_rx(self):
+        if not getattr(self, "_rx_valid", False):
+            self._decomp_rx()
 
     @staticmethod
     def _llt(A):
@@ -462,17 +500,16 @@ class Lme4Glmm:
             x = math.sqrt(x)
             m[k, k] = x
             if k > 0 and rs > 0:
-                a10 = m[k, :k]
-                for r in range(k + 1, n):
-                    m[r, k] = m[r, k] - _dot(m[r, :k], a10)
+                m[k + 1:, k] = m[k + 1:, k] - _rowdot(m[k + 1:, :k], m[k, :k].copy())
             if rs > 0:
                 m[k + 1:, k] = m[k + 1:, k] / x
         return np.tril(m)
 
-    def updateRes(self, wtres):
+    def updateRes(self, wtres, utr_only=False):
         wt = np.asarray(wtres, float)
         V = self.V
-        self.Vtr = np.array([_dot(V[:, c], wt) for c in range(self.p)])
+        if not utr_only:
+            self.Vtr = _rowdot(V.T, wt) if self.p else np.zeros(0)
         q = self.q
         utr = [0.0] * q
         wl = wt.tolist()
@@ -500,13 +537,11 @@ class Lme4Glmm:
         if p > 0:
             RZX = self.RZX
             t = self.Vtr.copy()
-            for r in range(p):                                           # t = Vtr; t -= RZX' cu (row-major GEMV)
-                t[r] = t[r] - _dot(RZX[:, r], x)
+            t = t - _rowdot(RZX.T, np.array(x))                        # t = Vtr; t -= RZX' cu (row-major GEMV)
             t = self._lower_solve(self.RX, t)
             t = self._upper_solve(self.RX, t)
             self.delb = t
-            for i in range(q):                                           # cu -= RZX delb (col-major GEMV)
-                x[i] = x[i] - _dot(RZX[i, :], t)
+            x = (np.array(x) - _rowdot(RZX, t)).tolist()                # cu -= RZX delb (col-major GEMV)
         self._ltsolve(x)
         out = [0.0] * q
         for k in range(q):
@@ -531,8 +566,10 @@ class Lme4Glmm:
                     x[i] = x[i] / Lm[i, i]
                     for s in range(i + 1, pi + apw):
                         x[s] = x[s] - x[i] * Lm[s, i]
-            for r in range(pi + apw, n):
-                x[r] = x[r] - _dot(Lm[r, pi:pi + apw], x[pi:pi + apw])
+            if pi + apw < n:
+                xs = np.array(x)
+                upd = xs[pi + apw:] - _rowdot(Lm[pi + apw:, pi:pi + apw], xs[pi:pi + apw])
+                x[pi + apw:] = upd.tolist()
         return np.array(x)
 
     @staticmethod
@@ -545,8 +582,9 @@ class Lme4Glmm:
         while pi > 0:
             apw = min(pi, PW)
             if n - pi > 0:
-                for row in range(pi - apw, pi):
-                    x[row] = x[row] - _dot(Lm[pi:n, row], x[pi:n])
+                xs = np.array(x)
+                upd = xs[pi - apw:pi] - _rowdot(Lm[pi:n, pi - apw:pi].T, xs[pi:n])
+                x[pi - apw:pi] = upd.tolist()
             for k in range(apw):
                 i = pi - k - 1
                 s = i + 1
@@ -592,6 +630,10 @@ class Lme4Glmm:
         return _dot(uu, uu)
 
     def _rxi(self):
+        self._ensure_rx()
+        return self._rxi0()
+
+    def _rxi0(self):
         """RXi = RX^-T: Eigen triangular_solve_matrix<OnTheLeft, Upper, RowMajor> of the identity (panels of 4,
         inner products fused, gebp updates of the rows above the panel)."""
         p = self.p
@@ -642,8 +684,8 @@ class Lme4Glmm:
     # ---------------------------------------------------------------------------------------- external.cpp
     def wrkIter(self, uOnly):
         self.updateXwts(self.sqrtWrkWt())
-        self.updateDecomp()
-        self.updateRes(self.wtWrkResp())
+        self.updateDecomp(lazy=uOnly)
+        self.updateRes(self.wtWrkResp(), utr_only=uOnly)
         if uOnly:
             self.solveU()
         else:
