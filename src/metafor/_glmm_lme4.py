@@ -53,6 +53,7 @@ _SING_TOL = 1e-4          # lme4:::getSingTol()
 _BOUNDARY_TOL = 1e-5      # glmerControl(boundary.tol)
 _NPARMAX = 20             # glmerControl(check.conv.nparmax)
 _NOBSMAX = 10000          # glmerControl(check.conv.nobsmax)
+_EXACT = True             # glmer(): lme4's own arithmetic (_lme4_exact) and minqa's bobyqa in the first stage
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -139,7 +140,7 @@ class _NelderMead:
         self.il = int(np.argmin(self.vals))
         self.ih = int(np.argmax(self.vals))
         self.fl, self.fh = self.vals[self.il], self.vals[self.ih]
-        self.c = (self.pts.sum(axis=1) - self.pts[:, self.ih]) / self.n
+        self.c = (np.add.accumulate(self.pts, axis=1)[:, -1] - self.pts[:, self.ih]) / self.n   # Eigen rowwise().sum(): left to right
         dev = np.max(np.abs(self.pts - self.c[:, None]), axis=1)
         # nl_stop::x(0, dev): every coordinate passes relstop(0, dev_i, xtol_rel, xtol_abs_i)
         if bool(np.all((dev < self.xt) | (dev < self.xtol_rel * dev * 0.5) | (dev == 0.0))):
@@ -657,6 +658,189 @@ def _rx_vcov(cl, Xfull, eta0, ZL):
         return np.linalg.pinv(A - np.einsum("kad,kde,kbe->ab", B, Ci, B))
 
 
+def _re_structure(zl_fn, nth, m):
+    """lme4's random-effects terms from the per-cluster matrix Z Lambda_theta (linear in theta): ('scalar', Z) for
+    one scalar term (theta = sd), ('indep2', Z0, Z1) for (group || study) (two scalar terms with their own theta);
+    None for anything else (correlated terms), which then takes the approximate path."""
+    try:
+        if nth == 1:
+            Z = np.asarray(zl_fn(np.ones(1)), float)
+            if Z.shape == (m, 1) and np.array_equal(np.asarray(zl_fn(np.full(1, 2.0)), float), 2.0 * Z):
+                return ("scalar", Z[:, 0].copy())
+        if nth == 2:
+            A = np.asarray(zl_fn(np.array([1.0, 0.0])), float)
+            B = np.asarray(zl_fn(np.array([0.0, 1.0])), float)
+            if A.shape == (m, 2) and np.all(A[:, 1] == 0) and np.all(B[:, 0] == 0) and \
+                    np.array_equal(np.asarray(zl_fn(np.array([2.0, 3.0])), float), np.column_stack([2.0 * A[:, 0], 3.0 * B[:, 1]])):
+                return ("indep2", A[:, 0].copy(), B[:, 1].copy())
+    except Exception:                                                               # noqa: BLE001
+        return None
+    return None
+
+
+def _lme4_model(cl, Xfull, re):
+    """lme4's merPredD / glmResp of glmer(cbind(x, n - x) ~ 0 + Xfull + (terms | cluster)) (binomial, logit) or
+    glmer(x ~ 0 + Xfull + (terms | cluster) + offset(off), family = poisson): rows in cluster-major order."""
+    from ._lme4_exact import Lme4Glmm
+    k, m = cl.x.shape
+    N = k * m
+    x = cl.x.reshape(-1)
+    if cl.fam == "poisson":
+        y, w, n = x.copy(), np.ones(N), np.ones(N)
+    else:
+        nn = cl.n.reshape(-1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            y = np.where(nn == 0, 0.0, x / np.where(nn == 0, 1.0, nn))
+        w, n = nn.copy(), nn.copy()
+    off = cl.off.reshape(-1).copy()
+    zp, zi, zx = [0], [], []
+    if re[0] == "scalar":
+        Z = re[1]
+        q = k
+        for r in range(N):
+            i, j = divmod(r, m)
+            if Z[j] != 0:
+                zi.append(i)
+                zx.append(float(Z[j]))
+            zp.append(len(zi))
+        lam = (list(range(q + 1)), list(range(q)))
+        lind = [0] * q
+        perm = list(range(q))
+    else:
+        Z0, Z1 = re[1], re[2]
+        q = 2 * k
+        for r in range(N):
+            i, j = divmod(r, m)
+            if Z0[j] != 0:
+                zi.append(i)
+                zx.append(float(Z0[j]))
+            if Z1[j] != 0:
+                zi.append(k + i)
+                zx.append(float(Z1[j]))
+            zp.append(len(zi))
+        lam = (list(range(q + 1)), list(range(q)))
+        lind = [0] * k + [1] * k
+        perm = [v for i in range(k) for v in (i, k + i)]            # CHOLMOD's ordering: level-major
+    nth = 1 if re[0] == "scalar" else 2
+    M = Lme4Glmm("poisson" if cl.fam == "poisson" else "binomial", y, w, n, off, np.asarray(Xfull, float),
+                 (zp, zi, zx), lam, lind, np.ones(nth), perm=perm)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        mustart = (w * y + 0.5) / (w + 1.0) if cl.fam != "poisson" else y + 0.1
+    return M, mustart
+
+
+def _xoff_fn(X):
+    """R's pp$X %*% spars (dgemv of the BLAS R was built with, vecLib on the oracle): sum over the columns in order,
+    one fused multiply-add per column."""
+    from ._fma import fma
+    Xl = np.asarray(X, float).tolist()
+
+    def f(s):
+        sl = [float(v) for v in s]
+        out = []
+        for row in Xl:
+            t = 0.0
+            for a, b in zip(row, sl):
+                t = fma(a, b, t)
+            out.append(t)
+        return np.array(out)
+    return f
+
+
+def _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, maxfun, start):
+    """glmer() with lme4's own arithmetic (metafor._lme4_exact) and R's optimizer sequence: minqa::bobyqa (or lme4's
+    Nelder_Mead) on the nAGQ = 0 deviance, then lme4's Nelder_Mead on the Laplace / adaptive Gauss-Hermite
+    deviance, deriv12, check.boundary.  Same return value as glmer()."""
+    from ._lme4_ghrule import ghrule
+    Xfull = np.asarray(Xfull, float)
+    k, m = cl.x.shape
+    q = Xfull.shape[1]
+    nth = len(theta0)
+    lo = np.array([-np.inf if v is None else v for v in lower], float)
+    M, mustart = _lme4_model(cl, Xfull, re)
+    M.init_from_mustart(mustart)
+    start = np.asarray(theta0 if start is None else start, float)
+    dev0 = M.dev0
+    if optimizer[0] == "Nelder_Mead":
+        s1 = nelder_mead(dev0, start, lo, np.full(nth, np.inf), maxfun=maxfun)
+        theta1 = s1["par"]
+        dev0(theta1)
+    else:
+        theta1, _ = _stage1_bobyqa(dev0, start, lower, maxfun=maxfun)
+    theta1 = np.asarray(theta1, float).copy()
+    beta1 = M.delb.copy()
+    betaSD = np.sqrt(np.diag(M.unsc()))
+    fac = [r // m for r in range(k * m)]
+    M.set_stage2(nagq, fac, ghrule(nagq) if nagq >= 1 else None)
+    Xoff = _xoff_fn(Xfull)
+
+    def devfun(par):
+        try:
+            return M.devn(np.asarray(par, float), Xoff)
+        except FloatingPointError:
+            return np.nan
+    start2 = np.concatenate([theta1, beta1])
+    xst = 0.2 * np.concatenate([np.full(nth, 0.1), np.minimum(betaSD, 10.0)])
+    lower_all = np.concatenate([lo, np.full(q, -np.inf)])
+    upper_all = np.full(nth + q, np.inf)
+    opt = nelder_mead(devfun, start2, lower_all, upper_all, xst=xst, xt=xst * 5e-4, maxfun=maxfun)
+    par, fval = opt["par"], opt["fval"]
+    nobs = k * m
+    if calc_derivs is None:
+        calc_derivs = nobs < _NOBSMAX and (nth + q) < _NPARMAX
+    singular = bool(np.min(par - lower_all) < _SING_TOL)
+    H = None
+    if calc_derivs and not singular:
+        _, H = deriv12(devfun, par, fx=fval)
+    devfun(par)                                       # optwrap(): fn(opt$par), the state of the fitted model
+    dl = par[:nth] - lo
+    wl = np.where((dl > 0) & (dl < _BOUNDARY_TOL))[0]
+    if len(wl):
+        par0 = par.copy()
+        for i in wl:
+            tmp = par.copy()
+            tmp[i] = lo[i]
+            if devfun(tmp) < fval:
+                par0[i] = tmp[i]
+        par = par0
+        fval = devfun(par)
+    theta, beta = par[:nth].copy(), par[nth:].copy()
+    # deviance(): sum of the squared deviance residuals at the final state (residuals.glmResp, R's sum)
+    dres = np.sqrt(np.maximum(M.devResid(), 0.0))
+    dev_cond = 0.0
+    for v in (dres * dres).tolist():
+        dev_cond = dev_cond + v
+    try:
+        V_rx = M.unsc_full()
+        if not np.all(np.isfinite(V_rx)):
+            raise FloatingPointError
+    except (FloatingPointError, np.linalg.LinAlgError):
+        V_rx = _rx_vcov(cl, Xfull, Xfull.reshape(k, m, q) @ beta, zl_from_re(re, theta, m))
+    V = V_rx
+    used_hess = False
+    if H is not None and np.any(np.abs(np.diag(H)) * 1e-8 <= 16.0 * np.finfo(float).eps * abs(fval)):
+        H = None
+    if H is not None:
+        try:
+            hinv = np.linalg.inv(H)[nth:, nth:]
+            Vh = hinv + hinv.T
+            if np.all(np.isfinite(Vh)) and np.min(np.linalg.eigvalsh(Vh)) > 0:
+                V, used_hess = Vh, True
+        except np.linalg.LinAlgError:
+            pass
+    if nagq > 1:
+        fval = fval - 2.0 * _glmm.cell_saturated_ll(cl)     # to the scale of the likelihood with its constants
+    return dict(theta=theta, beta=beta, vcov=V, fval=float(fval), ll=-0.5 * float(fval), dev_cond=float(dev_cond),
+                feval=opt["feval"], status=opt["status"], hessian=used_hess, singular=singular,
+                stage1=dict(theta=theta1, beta=beta1, betaSD=betaSD), par=par)
+
+
+def zl_from_re(re, theta, m):
+    if re[0] == "scalar":
+        return re[1][:, None] * theta[0]
+    return np.column_stack([re[1] * theta[0], re[2] * theta[1]])
+
+
 def glmer(cl, Xfull, zl_fn, theta0, lower, nagq=1, beta0=None, calc_derivs=None, optimizer=("bobyqa", "Nelder_Mead"),
           maxfun=10000, start=None):
     """glmer(y ~ 0 + Xfull + (random terms), nAGQ = nagq) with R's default optimizers and stopping rules.
@@ -677,6 +861,9 @@ def glmer(cl, Xfull, zl_fn, theta0, lower, nagq=1, beta0=None, calc_derivs=None,
     nth = len(theta0)
     lo = np.array([-np.inf if v is None else v for v in lower], float)
     X3 = Xfull.reshape(k, m, q)
+    re = _re_structure(zl_fn, nth, m) if (_EXACT and nagq >= 1 and q < 32) else None
+    if re is not None:
+        return _glmer_exact(cl, Xfull, re, theta0, lower, nagq, calc_derivs, optimizer, maxfun, start)
 
     dev0 = Deviance0(cl, Xfull, zl_fn, theta0)
     start = np.asarray(theta0 if start is None else start, float)
@@ -1051,7 +1238,7 @@ class _NelderMeadL(_NelderMead):
             if self.vals[i] > fh:
                 fh, ih = self.vals[i], i
         self.il, self.ih, self.fl, self.fh = il, ih, fl, fh
-        self.c = (self.pts.sum(axis=1) - self.pts[:, self.ih]) / self.n
+        self.c = (np.add.accumulate(self.pts, axis=1)[:, -1] - self.pts[:, self.ih]) / self.n   # Eigen rowwise().sum(): left to right
         dev = np.max(np.abs(self.pts - self.c[:, None]), axis=1)
         with np.errstate(invalid="ignore"):
             ok_ = ~np.isinf(dev) & ((dev < self.xt) | (dev < self.xtol_rel * dev * 0.5) | (dev == 0.0))

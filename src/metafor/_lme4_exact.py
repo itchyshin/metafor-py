@@ -575,8 +575,9 @@ class Lme4Glmm:
         uu = self.u(f)
         return _dot(uu, uu)
 
-    def unsc(self):
-        """pp$unsc(): RXi RXi' with RXi = RX^-T (Eigen triangular_solve_matrix, upper row-major) -- diagonal exact."""
+    def _rxi(self):
+        """RXi = RX^-T: Eigen triangular_solve_matrix<OnTheLeft, Upper, RowMajor> of the identity (panels of 4,
+        inner products fused, gebp updates of the rows above the panel)."""
         p = self.p
         Lm = self.RX
         O = np.eye(p)
@@ -602,13 +603,25 @@ class Lme4Glmm:
                         acc = _dot(Lm[start_block:start_block + apw, r], O[start_block:start_block + apw, j])
                         O[r, j] = O[r, j] + (-1.0) * acc
             k1 += SPW
-        U = O
+        return O
+
+    def unsc(self):
+        """pp$unsc() as far as optwrap() uses it (its diagonal, bit for bit): RXi RXi' (Eigen rank update, Lower)."""
+        p = self.p
+        U = self._rxi()
         S = _split_cols(p)                              # Lower rank update: the diagonal blocks are those of Upper
         P = U.T[:, :, None] * U.T[:, None, :]
         diag = np.where(np.diag(S), np.diag(_acc(P, True)), np.diag(_acc(P, False)))
         out = np.zeros((p, p))
         np.fill_diagonal(out, diag)
         return out
+
+    def unsc_full(self):
+        """The whole of pp$unsc() (off-diagonal entries summed as the Upper rank update would; vcov fallback)."""
+        U = self._rxi()
+        G = _gram_upper(U.T)
+        np.fill_diagonal(G, np.diag(self.unsc()))
+        return G
 
     # ---------------------------------------------------------------------------------------- external.cpp
     def wrkIter(self, uOnly):
