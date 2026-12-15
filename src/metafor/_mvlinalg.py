@@ -17,7 +17,8 @@ bit.  Elsewhere SciPy's BLAS is used: the same algorithm with that BLAS's roundi
 Both branches of DPOTRF / DTRTRI / DLAUUM / DGETRF are translated: the unblocked one for order <= NB = 64 (ILAENV's
 block size) and the blocked loop above it.
 
-Used only by rma_mv (``_mv_optim``) behind the switch ``_mv_optim.r_order_linalg``.
+Used only by rma_mv (``_mv_optim``): on by default on macOS arm64 when the Accelerate symbols load, off elsewhere;
+``METAFOR_MV_RLINALG=0`` / ``=1`` overrides (see ``_mv_optim._R_LINALG`` and COMPATIBILITY.md).
 """
 
 import ctypes

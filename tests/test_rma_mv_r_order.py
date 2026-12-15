@@ -67,13 +67,34 @@ def _fit_capture(cid):
     return m, cap
 
 
-def test_switch_is_off_by_default_and_scoped():
-    if os.environ.get("METAFOR_MV_RLINALG", "") != "1":
-        assert mvo._R_LINALG is False
+def test_switch_default_and_scope():
+    """Default (owner ruling R-b3): on for macOS arm64 with Accelerate, off elsewhere; METAFOR_MV_RLINALG=0/1 override."""
+    env = os.environ.get("METAFOR_MV_RLINALG", "").strip()
+    expect = {"1": True, "0": False}.get(env, BITWISE and ml._lib is not None)
+    assert mvo._R_LINALG is expect
+    assert mvo._DEFAULT_R_LINALG is (BITWISE and ml._lib is not None)
     before = mvo._R_LINALG
-    with mvo.r_order_linalg(True):
-        assert mvo._R_LINALG is True
+    with mvo.r_order_linalg(not before):
+        assert mvo._R_LINALG is (not before)
     assert mvo._R_LINALG is before
+
+
+@pytest.mark.parametrize("cid", sorted(ORACLE["cases"]))
+def test_default_fit(cid):
+    """rma_mv() as a user calls it (no switch touched): R's estimates to the last bit on Mac arm64 (default on), kind B
+    elsewhere."""
+    if os.environ.get("METAFOR_MV_RLINALG", "").strip() in ("0", "1"):
+        pytest.skip("METAFOR_MV_RLINALG set: not the default configuration")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        m = _fit(cid)
+    fit = {k: _h(v) for k, v in ORACLE["cases"][cid]["fit"].items()}
+    for k in ("beta", "se", "sigma2", "tau2", "rho"):
+        got = np.ravel(np.atleast_1d(getattr(m, k)))
+        if mvo._DEFAULT_R_LINALG:
+            assert np.array_equal(got, fit[k]), k
+        else:
+            np.testing.assert_allclose(got, fit[k], rtol=1e-6, atol=1e-8)
 
 
 def test_lapack_translation_matches_rlapack():

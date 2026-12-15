@@ -18,6 +18,8 @@
 import contextlib
 import math
 import os
+import platform
+import sys
 import warnings
 from ._warn import MetaforWarning
 
@@ -214,9 +216,14 @@ def refit_guard(x):
 # Internal switch (B2, 15 Dec 2026): compute the objective of rma.mv (.ll.rma.mv) and the starting values ('total')
 # with R's own call sequence: chol()/chol2inv()/solve()/determinant() through the reference LAPACK routines R 4.6.0
 # runs (translated in _mvlinalg) and every matrix product through the BLAS R uses (Accelerate on macOS), plus libm's
-# tanh() for the correlations.  Off by default; METAFOR_MV_RLINALG=1 in the environment, or r_order_linalg(), turns it
-# on.
-_R_LINALG = os.environ.get("METAFOR_MV_RLINALG", "") == "1"
+# tanh() for the correlations; with it, nlminb's own ddot/dnrm2 are vecLib's (_nlminb_blas).
+# Default (owner ruling R-b3, 15 Dec 2026): ON on macOS arm64 when Accelerate's legacy Fortran BLAS symbols load
+# (there the fits are R's to the last bit), OFF everywhere else (the NumPy path).  METAFOR_MV_RLINALG=0 opts out,
+# METAFOR_MV_RLINALG=1 opts in (elsewhere the same call order through SciPy's BLAS, not R's bits).  Cost: rma_mv fits
+# and the methods that refit (profile, confint, influence, vif) run about 4 to 6 times slower with the switch on.
+_DEFAULT_R_LINALG = (sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+                     and _rl._lib is not None)
+_R_LINALG = {"1": True, "0": False}.get(os.environ.get("METAFOR_MV_RLINALG", "").strip(), _DEFAULT_R_LINALG)
 
 
 @contextlib.contextmanager
