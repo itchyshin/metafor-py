@@ -30,8 +30,8 @@ inner iteration from one fixed linear predictor and stops at a relative change o
 ``Deviance0``).  Its minimum over theta can lie 1e-5 to 1e-4 away from the minimum of the converged
 function, and the fixed effects left by its last evaluation are the start of step 2.
 
-Since 15 December 2026 glmer() and glmer_link() run on lme4's own arithmetic (metafor._lme4_exact: merPredD and
-glmResp operation for operation as the CRAN arm64 macOS binary of lme4 2.0-1 computes them) for one scalar
+On macOS arm64 (default since 15 December 2026; ``METAFOR_GLMM_EXACT`` overrides) glmer() and glmer_link() run
+on lme4's own arithmetic (metafor._lme4_exact: merPredD and glmResp operation for operation as the CRAN arm64 macOS binary of lme4 2.0-1 computes them) for one scalar
 random-effects term and for (group || study), with R's first-stage optimiser (``_stage1_bobyqa``: lme4's optwrap
 calling minqa::bobyqa, translated in metafor._bobyqa).  On arm64 macOS the deviance is then lme4's bit for bit at
 every point R evaluates, and both stages take R's steps (checked against R's evaluation traces).  Correlated terms
@@ -41,6 +41,10 @@ Steps 2 and 3 are followed decision by decision.  In most fits the simplex searc
 decisions as in R (same number of evaluations) and the result agrees to 1e-6 or better; where one
 comparison in the search falls the other way the end point differs by up to about 1e-3 standard errors.
 """
+
+import os
+import platform
+import sys
 
 import numpy as np
 from scipy import optimize
@@ -53,12 +57,22 @@ _SING_TOL = 1e-4          # lme4:::getSingTol()
 _BOUNDARY_TOL = 1e-5      # glmerControl(boundary.tol)
 _NPARMAX = 20             # glmerControl(check.conv.nparmax)
 _NOBSMAX = 10000          # glmerControl(check.conv.nobsmax)
-_EXACT = True             # glmer(): lme4's own arithmetic (_lme4_exact) and minqa's bobyqa in the first stage
+# glmer() / glmer_link() on lme4's own arithmetic (_lme4_exact) with minqa's bobyqa in the first stage: ON by default on
+# macOS arm64 only, the platform whose arithmetic it reproduces (CRAN's lme4 binary, Apple libm, fused multiply-add);
+# OFF elsewhere (the earlier path: Deviance0 minimised by _stage1).  METAFOR_GLMM_EXACT=0 opts out, =1 opts in.
+_DEFAULT_EXACT = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+_EXACT = {"1": True, "0": False}.get(os.environ.get("METAFOR_GLMM_EXACT", "").strip(), _DEFAULT_EXACT)
 
 
 # ----------------------------------------------------------------------------------------------------------------
 # lme4's Nelder-Mead simplex search
 # ----------------------------------------------------------------------------------------------------------------
+
+def _rowsum(pts):
+    """Sum of the simplex vertices per coordinate: left to right as Eigen's rowwise().sum() on the exact path; numpy's
+    sum (the earlier behaviour) otherwise."""
+    return np.add.accumulate(pts, axis=1)[:, -1] if _EXACT else pts.sum(axis=1)
+
 
 def _close(a, b):
     return abs(a - b) <= 1e-13 * (abs(a) + abs(b))
@@ -140,7 +154,7 @@ class _NelderMead:
         self.il = int(np.argmin(self.vals))
         self.ih = int(np.argmax(self.vals))
         self.fl, self.fh = self.vals[self.il], self.vals[self.ih]
-        self.c = (np.add.accumulate(self.pts, axis=1)[:, -1] - self.pts[:, self.ih]) / self.n   # Eigen rowwise().sum(): left to right
+        self.c = (_rowsum(self.pts) - self.pts[:, self.ih]) / self.n
         dev = np.max(np.abs(self.pts - self.c[:, None]), axis=1)
         # nl_stop::x(0, dev): every coordinate passes relstop(0, dev_i, xtol_rel, xtol_abs_i)
         if bool(np.all((dev < self.xt) | (dev < self.xtol_rel * dev * 0.5) | (dev == 0.0))):
@@ -1238,7 +1252,7 @@ class _NelderMeadL(_NelderMead):
             if self.vals[i] > fh:
                 fh, ih = self.vals[i], i
         self.il, self.ih, self.fl, self.fh = il, ih, fl, fh
-        self.c = (np.add.accumulate(self.pts, axis=1)[:, -1] - self.pts[:, self.ih]) / self.n   # Eigen rowwise().sum(): left to right
+        self.c = (_rowsum(self.pts) - self.pts[:, self.ih]) / self.n
         dev = np.max(np.abs(self.pts - self.c[:, None]), axis=1)
         with np.errstate(invalid="ignore"):
             ok_ = ~np.isinf(dev) & ((dev < self.xt) | (dev < self.xtol_rel * dev * 0.5) | (dev == 0.0))

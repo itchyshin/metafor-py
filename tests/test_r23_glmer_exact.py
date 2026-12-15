@@ -8,7 +8,8 @@ all stage-2 (Nelder-Mead) points and values, the end points, and the coefficient
 logLik of the fit.
 
 Bit-equality depends on the platform's floating point (arm64 macOS: fused multiply-add in R's and lme4's
-compiled code, Apple's libm); on other platforms only the tolerance tests apply."""
+compiled code, Apple's libm).  The whole file runs only where the exact path is on and the platform is macOS arm64;
+elsewhere (and with METAFOR_GLMM_EXACT=0) it is skipped."""
 import hashlib
 import json
 import os
@@ -20,10 +21,13 @@ import numpy as np
 import pytest
 
 import metafor as mf
-from metafor import _lme4_exact
+from metafor import _glmm_lme4, _lme4_exact
 
 ORACLE = json.load(open(os.path.join(os.path.dirname(__file__), "r23_glmer_exact_oracle.json")))
 BITWISE = sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64")
+pytestmark = pytest.mark.skipif(not (_glmm_lme4._EXACT and BITWISE),
+                                reason="lme4's exact arithmetic is the default glmer path on macOS arm64 only (the "
+                                       "platform it reproduces; METAFOR_GLMM_EXACT); elsewhere the earlier path runs")
 
 BCG = dict(ai=[4, 6, 3, 62, 33, 180, 8, 505, 29, 17, 186, 5, 27],
            bi=[119, 300, 228, 13536, 5036, 1361, 2537, 87886, 7470, 1699, 50448, 2493, 16886],

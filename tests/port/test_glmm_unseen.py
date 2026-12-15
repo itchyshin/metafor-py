@@ -34,6 +34,9 @@ START_TOL = 1e-6          # |start - R's start| <= START_TOL * max(1, |R's start
 # Measured exception (not hidden): in the saturated model of this case one coefficient belongs to a cell without
 # events and runs off to minus infinity; the inner iteration stops it at -20.99 here and at -20.90 in R.
 START_KNOWN = {"egger.IRR.UM.RS.ML": 4.4e-3}
+# Measured gaps of the earlier glmer path (the default off macOS arm64).  With lme4's own arithmetic
+# (_glmm_lme4._EXACT, the default on macOS arm64) these cases match R, so there the table entry is not stale.
+EXACT_PATH_MATCHES = {"li.OR.UM.RS.ML", "li.OR.UM.RS.EE", "bcg.OR.UM.RS.FE.ablat"}
 
 with open(os.path.join(HERE, "data", "glmm_unseen_r534.json")) as _fh:
     R = json.load(_fh)
@@ -161,7 +164,8 @@ def test_results():
 
 def test_known_gap_table_is_current():
     """A case listed as a gap that now matches R must be taken out of the table."""
-    stale = [c["id"] for c in R["cases"] if c["id"] in KNOWN and judge(c)[0] == "match"]
+    stale = [c["id"] for c in R["cases"] if c["id"] in KNOWN and judge(c)[0] == "match"
+             and not (L._EXACT and c["id"] in EXACT_PATH_MATCHES)]
     assert not stale, stale
 
 
