@@ -29,6 +29,22 @@ with open(ORACLE) as fh:
 CASES = {c["id"]: c for c in _O["cases"]}
 IDS = [c["id"] for c in _O["cases"]]
 
+# Cases compared against the exact-digit copy of the oracle (oracle_mv/oracle-w5-mv-exact.json, written by
+# oracle_mv/make-w5-mv-exact.R: the same R run with 17 significant digits, owner ruling 15 Dec 2026).  oracle-w5-mv.json
+# holds 15 digits, so the synthetic inputs of these cases are not R's own bits; on arm64 macOS, where rma_mv follows R's
+# arithmetic, sp-SPEXP-2groups (rho on a flat likelihood) then lands 1.3e-5 from R, outside its measured tolerance.
+# The case's spec and R results are taken from the exact copy; its data set is registered under "<name>@exact".
+EXACT_ORACLE_CASES = ("sp-SPEXP-2groups",)
+with open(_op.here("oracle_mv", "oracle-w5-mv-exact.json")) as fh:
+    _OX = json.load(fh)
+for _c in _OX["cases"]:
+    if _c["id"] in EXACT_ORACLE_CASES:
+        _c = json.loads(json.dumps(_c))
+        _nm = _c["spec"]["data"]
+        _O["datasets"][_nm + "@exact"] = _OX["datasets"][_nm]
+        _c["spec"]["data"] = _nm + "@exact"
+        CASES[_c["id"]] = _c
+
 RTOL, ATOL = 1e-6, 1e-8
 FIX_RTOL, FIX_ATOL = 1e-8, 1e-10
 
