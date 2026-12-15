@@ -547,6 +547,104 @@ for n in sorted(gen.WIRED_NAMES):
                 claim_problems.append(f"{n}: set-aside case {c!r} ({_src}) has no visible item naming its rule ({_SA_PLAIN[_src]}) with evidence and note on the page")
     if _n_sa != int(_re.search(r"Measured, (\d+) case", ref_label[n]).group(1)):
         claim_problems.append(f"{n}: label says {ref_label[n]!r} but its covering groups have {_n_sa} failing cases")
+# Superseding entries (setaside_supersede_36fd8e7f.json): each replaces an earlier setaside_wire.json entry that stays on file unedited.  Recomputed here from the evidence TSV that the
+# entry names: the note must EQUAL a template built from the TSV row (so a wrong figure, a wrong count or an added sentence fails), the evidence must name the commit of the TSV, the
+# page must print the later note and NOT the earlier one, and setaside_wire.json must still be the file of e231a4a7 (SHA-256 pinned below, not read from the working file).
+# Negative controls: a changed figure, a changed element count and an added sentence are each rejected.  Also: the figures were measured at 36fd8e7f, so `git diff 36fd8e7f <build commit>
+# -- src tests` must be empty (skipped with a message when the clone lacks that commit).
+import csv as _csv
+import hashlib as _hl
+import subprocess as _sp
+_SUP_BASE_SHA = "c071a55dddf093e4cbba8523367cdfd645e9dea7af6f93992d3949157f037573"      # git show e231a4a7:docs-port/setaside_wire.json | shasum -a 256
+_SUP_BASE_BYTES = (gen.HERE / "setaside_wire.json").read_bytes()
+if _hl.sha256(_SUP_BASE_BYTES).hexdigest() != _SUP_BASE_SHA:
+    claim_problems.append("setaside_wire.json is not the file of e231a4a7 (SHA-256 differs from the pinned value): the earlier set-aside entries must stay on file unedited")
+_SUP_BASE = _json.loads(_SUP_BASE_BYTES.decode("utf-8"))
+_SUP_MOVE = "gap_port_vs_R (abs, tightest element)"
+_SUP_R = "R_max_move_over_20_seeds (same element)"
+_SUP_RATIO = "min_over_failing_elements(move/gap)"
+_SUP_NA = "R_NA_seeds (max over failing elements)"
+_SUP_VERD = "R1_verdict_at_36fd8e7f"
+
+
+def _sup_template(_r):
+    """The note the TSV row supports, word for word (None for a verdict that is neither NOISE nor NA-POSITION)."""
+    _n = _r["n_failing_elements"]
+    _head = f"Measured at commit {_r['port']} of this package (14 December 2026): "
+    if _r[_SUP_VERD].startswith("NOISE"):
+        _cnt = "the failing element" if _n == "1" else "both failing elements" if _n == "2" else f"all {_n} failing elements"
+        return (_head + f"R moves at least the gap at {_cnt} over 20 seeds (smallest move/gap {_r[_SUP_RATIO]}; at the tightest element {_r['tightest_element']} the gap is {_r[_SUP_MOVE]} "
+                f"and R's largest move is {_r[_SUP_R]}); R is never NA at those elements. This replaces the figures of the earlier note on file, which were measured on an earlier source.")
+    if _r[_SUP_VERD].startswith("NA-POSITION"):
+        return (_head + f"this package returns NA where R returns a number, at {_n} element{'s' if _n != '1' else ''} ({_r['tightest_element']}); R itself is NA in {_r[_SUP_NA]} of 20 seeds. "
+                "The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. "
+                "The owner accepted the NA clause for these cases on 14 December 2026.")
+    return None
+
+
+def _sup_problems(_n, _k, _c, _it, _old):
+    _ps = []
+    _m = _re.search(r"file (\S+\.tsv) in the repository", _it["evidence"])
+    _f = gen.HERE / _m.group(1) if _m else None
+    if not _f or not _f.exists():
+        return [f"{_n}/{_k}/{_c}: the evidence file {_m.group(1) if _m else None!r} is not in the documentation folder"]
+    _rows = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_f.open(encoding="utf-8"), delimiter="\t")}
+    _r = _rows.get((_k, _c))
+    if _r is None:
+        return [f"{_n}/{_k}/{_c}: no row in {_f.name}"]
+    _t = _it["note"]
+    if f"commit {_r['port']}" not in _it["evidence"]:
+        _ps.append(f"{_n}/{_k}/{_c}: evidence must name commit {_r['port']}")
+    _tp = _sup_template(_r)
+    if _tp is None:
+        _ps.append(f"{_n}/{_k}/{_c}: TSV verdict {_r[_SUP_VERD]!r} is neither NOISE nor NA-POSITION")
+    elif _t != _tp:
+        _ps.append(f"{_n}/{_k}/{_c}: the note differs from the note the TSV row supports")
+    elif _r[_SUP_VERD].startswith("NOISE") and not (float(_r[_SUP_RATIO]) >= 1 and _r[_SUP_NA] == "0"):
+        _ps.append(f"{_n}/{_k}/{_c}: the numeric R1 claim does not follow from the TSV row")
+    if _r["valid_seeds/seeds"] != "20/20" or _r["seed0_vs_stored_R_maxrel"] != "0" or "20 seeds" not in _it["evidence"]:
+        _ps.append(f"{_n}/{_k}/{_c}: TSV does not show 20 valid seeds with seed 0 reproducing the stored R value")
+    _b = [x for x in _SUP_BASE[_n]["cases"][_k] if x["case"] == _c]
+    if _b != [_old]:
+        _ps.append(f"{_n}/{_k}/{_c}: the earlier entry is no longer on file unedited in setaside_wire.json")
+    return _ps
+
+
+_sup_real = 0
+for (_n, _k, _c), _old in sorted(gen.SETASIDE_SUPERSEDED.items()):
+    _it = next(x for x in gen.SETASIDE_WIRE[_n]["cases"][_k] if x["case"] == _c)
+    _spp = _sup_problems(_n, _k, _c, _it, _old)
+    _sup_real += len(_spp)
+    claim_problems += _spp
+    _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
+    _li = {_html.unescape(m_.group(1)): _html.unescape(m_.group(2)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">(.*?)</li>', _pg, _re.S)}
+    if _it["note"] not in _li.get(_c, "") or _old["note"] in _li.get(_c, "") or _old["evidence"] in _li.get(_c, ""):
+        claim_problems.append(f"{_n}/{_k}/{_c}: the page must print the superseding note and evidence and not the earlier ones")
+_sup_items = sorted(gen.SETASIDE_SUPERSEDED.items())
+_sup_ctl = []
+for _slab, _sfn in (("changed figure", lambda _t: _re.sub(r"\d\.\d{4}|(\d+) of 20", "9.9999", _t, count=1)),
+                  ("changed element count", lambda _t: _re.sub(r"the failing element|both failing elements|all \d+ failing elements|at \d+ element", lambda m: "all 9 failing elements" if m.group(0).startswith(("the", "both", "all")) else "at 9 element", _t, count=1)),
+                  ("added sentence", lambda _t: _t + " R was NA in no seed of any other case.")):
+    _shit = 0
+    for (_n, _k, _c), _old in _sup_items:
+        _it = next(x for x in gen.SETASIDE_WIRE[_n]["cases"][_k] if x["case"] == _c)
+        _bad = dict(_it, note=_sfn(_it["note"]))
+        _shit += bool(_bad["note"] != _it["note"] and _sup_problems(_n, _k, _c, _bad, _old))
+    _sup_ctl.append((_slab, _shit))
+    if _shit != len(_sup_items):
+        claim_problems.append(f"negative control failed: '{_slab}' rejected for {_shit} of {len(_sup_items)} superseding notes")
+print(f"negative controls (superseding notes): {_sup_ctl}; real notes -> {_sup_real} problem(s)")
+print(f"superseding set-aside entries: {len(gen.SETASIDE_SUPERSEDED)}")
+_gitroot = gen.HERE.parent
+_chk = lambda *a: _sp.run(["git", "-C", str(_gitroot), *a], capture_output=True, text=True)
+if _chk("cat-file", "-e", "36fd8e7f^{commit}").returncode != 0 or _chk("rev-parse", "HEAD").returncode != 0:
+    print("src/tests unchanged since 36fd8e7f: SKIPPED (this checkout has no commit 36fd8e7f or no git history)")
+else:
+    _shead = _chk("rev-parse", "HEAD").stdout.strip()
+    _sdd = _chk("diff", "--stat", "36fd8e7f", _shead, "--", "src", "tests")
+    print(f"git diff 36fd8e7f {_shead[:8]} -- src tests: {'empty' if _sdd.returncode == 0 and not _sdd.stdout.strip() else 'NOT EMPTY'}")
+    if _sdd.returncode != 0 or _sdd.stdout.strip():
+        claim_problems.append(f"src or tests differ between 36fd8e7f (where the anova figures were measured) and the build commit {_shead[:8]}: rerun the anova evidence")
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)

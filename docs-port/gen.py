@@ -886,17 +886,14 @@ _ENTRY_KEY = {"measured": "measured", "matches": "matches", "partly": "partly", 
 # An old Compared-with-R entry records the 27 November suites.  When every exported name it covers has only fresh (3 December) groups, the entry no longer takes part in
 # the weakest-member rule: the fresh group replaces the old record for those names, and the entry shows the label of its names.  False restores the old behaviour.
 SUPERSEDE_ENTRIES = True
-# Names held at their group label by the owner's ruling of 14 December 2026: they never read "Measured, K cases set aside", their set-aside entries in setaside_wire.json stay on file
+# Names held at their group label by the owner's ruling of 14 December 2026 (anova was released the same day: "Yes, release anova"): they never read "Measured, K cases set aside", their set-aside entries in setaside_wire.json stay on file
 # unedited, and their own Compared with R entries keep their label.  The reason is printed on the page of each name (HELD_REASON).
-HELD_NAMES = frozenset({"hettest", "anova"})
+HELD_NAMES = frozenset({"hettest"})
 HELD_REASON = {
     "hettest": ("One of the two set-aside cases, uk2_REML/hettest/boot=False, returns a missing value where R returns a number. An earlier record attributed this to a residual-degrees-of-freedom rule applied too widely; that cause was wrong. "
                 "The cause is last-bit differences from R's LAPACK and BLAS arithmetic: at k = 2 with REML the information matrix is near-singular, whether R's solve() stops depends on an rcond at the 2.2e-16 edge (R itself gives NA in 12 of 20 jittered seeds), "
                 "and rma's tau2 differs from R's in the last bits (0.017050000000000003 against 0.01705000000000001). The other, uk2_REML/hettest/boot=False,test=wald, is recorded as R returning a missing value where the package returns a number. "
                 "Until the first is resolved, neither case is counted as set aside. render_hettest, which has the same two cases in printed form, also reads Partly matches R. Both cases stay on file."),
-    "anova": ("One set-aside case, anova.rma/ls/Z, had a move-to-gap ratio of 0.85 when run again on the current source, which does not meet rule R1. "
-              "The values the label would rest on come from the reruns of 10 December (the fits comparison groups) and 12 December (the argument-sweep group), and neither was repeated at commit 9c23b26f. "
-              "The seven set-aside cases stay on file but are not counted."),
 }
 
 # Names whose label is decided by their OWN groups alone (owner's ruling of 14 December 2026: "a name whose own record groups all read Measured must read Measured even when it
@@ -1168,6 +1165,21 @@ for _n, _w in SETASIDE_WIRE.items():
                     or not all(isinstance(_it[f], str) and _it[f].strip() for f in ("case", "evidence", "note")) or _it["case"] in _seen):
                 raise SystemExit(f"setaside_wire.json: {_n}/{_k}: each case needs a unique 'case', a 'rule' among {sorted(SETASIDE_RULES)}, and non-empty 'evidence' and 'note': {_it!r}")
             _seen.add(_it["case"])
+# setaside_supersede_36fd8e7f.json (same form as setaside_wire.json): a later entry for a case that setaside_wire.json already holds.  setaside_wire.json is NOT edited; the page
+# prints the later entry's evidence and note instead of the earlier one's (same name, group, case and rule; the case still counts once).  check.py recomputes every figure of a
+# later note from the evidence file that the entry names.  Used for anova, whose earlier notes carry figures measured on an earlier source (rerun at commit 36fd8e7f, 14 December 2026).
+SETASIDE_SUPERSEDE_FILE = HERE / "setaside_supersede_36fd8e7f.json"
+SETASIDE_SUPERSEDED: dict = {}      # (name, group, case) -> the earlier entry, kept for check.py
+if SETASIDE_SUPERSEDE_FILE.exists():
+    for _n, _w in json.loads(SETASIDE_SUPERSEDE_FILE.read_text(encoding="utf-8")).items():
+        for _k, _items in _w["cases"].items():
+            _old = {_it["case"]: _i for _i, _it in enumerate((((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k)) or [])}
+            for _it in _items:
+                if (set(_it) != {"case", "rule", "evidence", "note"} or _it["case"] not in _old or _it["rule"] != SETASIDE_WIRE[_n]["cases"][_k][_old[_it["case"]]]["rule"]
+                        or not all(isinstance(_it[f], str) and _it[f].strip() for f in ("case", "evidence", "note")) or (_n, _k, _it["case"]) in SETASIDE_SUPERSEDED):
+                    raise SystemExit(f"{SETASIDE_SUPERSEDE_FILE.name}: {_n}/{_k}: an entry must replace an existing setaside_wire.json entry of the same case and rule, once: {_it!r}")
+                SETASIDE_SUPERSEDED[(_n, _k, _it["case"])] = SETASIDE_WIRE[_n]["cases"][_k][_old[_it["case"]]]
+                SETASIDE_WIRE[_n]["cases"][_k][_old[_it["case"]]] = _it
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)

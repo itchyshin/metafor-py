@@ -1,0 +1,8 @@
+record_group	case_id	port	n_failing_elements	tightest_element	gap_port_vs_R (abs, tightest element)	R_max_move_over_20_seeds (same element)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seed0_vs_stored_R_maxrel	R_NA_seeds (max over failing elements)	R1_verdict_at_36fd8e7f
+fits_uni_m_anova	anova/att-ls	36fd8e7f	2	QS[0]	4.931e-09	1.197e-08	2.4275	20/20	0	0	NOISE (R1 met)
+fits_ls_m_anova	lsanova/bcg-att	36fd8e7f	1	QS[0]	1.521e-08	2.045e-08	1.3444	20/20	0	0	NOISE (R1 met)
+pc_anova_fresh	l_1/anova/att2	36fd8e7f	2	QS[0]; QSp[0]				20/20	0	7	NA-POSITION (port NA, R a number at 2 elements; R NA in 7 of 20 seeds); numeric move rule not defined; set aside under existing R1 NA clause only
+pc_anova_fresh	l_1/anova/Z	36fd8e7f	5	QS[0]; QSp[0]; se[0]; zval[0]; pval[0]				20/20	0	7	NA-POSITION (port NA, R a number at 5 elements; R NA in 7 of 20 seeds); numeric move rule not defined; set aside under existing R1 NA clause only
+pc_anova_fresh	l_3/anova/att2	36fd8e7f	2	QS[0]; QSp[0]				20/20	0	11	NA-POSITION (port NA, R a number at 2 elements; R NA in 11 of 20 seeds); numeric move rule not defined; set aside under existing R1 NA clause only
+argsweep_anova_fresh	anova.rma/ls/att	36fd8e7f	1	QS[0]	1.129e-08	1.979e-08	1.7531	20/20	0	0	NOISE (R1 met)
+argsweep_anova_fresh	anova.rma/ls/Z	36fd8e7f	6	se[0]	0.0001528	0.0002683	1.7562	20/20	0	0	NOISE (R1 met)

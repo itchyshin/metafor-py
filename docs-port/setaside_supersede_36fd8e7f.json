@@ -1,0 +1,56 @@
+{
+ "anova": {
+  "cases": {
+   "fits_uni_m_anova": [
+    {
+     "case": "anova/att-ls",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): R moves at least the gap at both failing elements over 20 seeds (smallest move/gap 2.4275; at the tightest element QS[0] the gap is 4.931e-09 and R's largest move is 1.197e-08); R is never NA at those elements. This replaces the figures of the earlier note on file, which were measured on an earlier source."
+    }
+   ],
+   "fits_ls_m_anova": [
+    {
+     "case": "lsanova/bcg-att",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): R moves at least the gap at the failing element over 20 seeds (smallest move/gap 1.3444; at the tightest element QS[0] the gap is 1.521e-08 and R's largest move is 2.045e-08); R is never NA at those elements. This replaces the figures of the earlier note on file, which were measured on an earlier source."
+    }
+   ],
+   "pc_anova_fresh": [
+    {
+     "case": "l_1/anova/att2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): this package returns NA where R returns a number, at 2 elements (QS[0]; QSp[0]); R itself is NA in 7 of 20 seeds. The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. The owner accepted the NA clause for these cases on 14 December 2026."
+    },
+    {
+     "case": "l_1/anova/Z",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): this package returns NA where R returns a number, at 5 elements (QS[0]; QSp[0]; se[0]; zval[0]; pval[0]); R itself is NA in 7 of 20 seeds. The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. The owner accepted the NA clause for these cases on 14 December 2026."
+    },
+    {
+     "case": "l_3/anova/att2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): this package returns NA where R returns a number, at 2 elements (QS[0]; QSp[0]); R itself is NA in 11 of 20 seeds. The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. The owner accepted the NA clause for these cases on 14 December 2026."
+    }
+   ],
+   "argsweep_anova_fresh": [
+    {
+     "case": "anova.rma/ls/att",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): R moves at least the gap at the failing element over 20 seeds (smallest move/gap 1.7531; at the tightest element QS[0] the gap is 1.129e-08 and R's largest move is 1.979e-08); R is never NA at those elements. This replaces the figures of the earlier note on file, which were measured on an earlier source."
+    },
+    {
+     "case": "anova.rma/ls/Z",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-14dec/anova-rerun-36fd8e7f/anova-36fd8e7f.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 14 Dec 2026 against this package at commit 36fd8e7f; seed 0 reproduces the stored R value in every case)",
+     "note": "Measured at commit 36fd8e7f of this package (14 December 2026): R moves at least the gap at all 6 failing elements over 20 seeds (smallest move/gap 1.7562; at the tightest element se[0] the gap is 0.0001528 and R's largest move is 0.0002683); R is never NA at those elements. This replaces the figures of the earlier note on file, which were measured on an earlier source."
+    }
+   ]
+  }
+ }
+}
