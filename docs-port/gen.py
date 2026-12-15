@@ -890,8 +890,9 @@ SUPERSEDE_ENTRIES = True
 # unedited, and their own Compared with R entries keep their label.  The reason is printed on the page of each name (HELD_REASON).
 HELD_NAMES = frozenset({"hettest", "anova"})
 HELD_REASON = {
-    "hettest": ("One of the two set-aside cases, uk2_REML/hettest/boot=False, is recorded as a regression of the package: it returns a missing value where R returns a number, because a residual-degrees-of-freedom rule "
-                "meant for regtest was applied to hettest. The other, uk2_REML/hettest/boot=False,test=wald, is recorded as R returning a missing value where the package returns a number. "
+    "hettest": ("One of the two set-aside cases, uk2_REML/hettest/boot=False, returns a missing value where R returns a number. An earlier record attributed this to a residual-degrees-of-freedom rule applied too widely; that cause was wrong. "
+                "The cause is last-bit differences from R's LAPACK and BLAS arithmetic: at k = 2 with REML the information matrix is near-singular, whether R's solve() stops depends on an rcond at the 2.2e-16 edge (R itself gives NA in 12 of 20 jittered seeds), "
+                "and rma's tau2 differs from R's in the last bits (0.017050000000000003 against 0.01705000000000001). The other, uk2_REML/hettest/boot=False,test=wald, is recorded as R returning a missing value where the package returns a number. "
                 "Until the first is resolved, neither case is counted as set aside. render_hettest, which has the same two cases in printed form, also reads Partly matches R. Both cases stay on file."),
     "anova": ("One set-aside case, anova.rma/ls/Z, had a move-to-gap ratio of 0.85 when run again on the current source, which does not meet rule R1. "
               "The values the label would rest on come from the reruns of 10 December (the fits comparison groups) and 12 December (the argument-sweep group), and neither was repeated at commit 9c23b26f. "
