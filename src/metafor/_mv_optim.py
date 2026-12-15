@@ -16,12 +16,15 @@
 """-2 log-likelihood style objective, analytic gradient and optimiser for rma_mv()."""
 
 import contextlib
+import math
+import os
 import warnings
 from ._warn import MetaforWarning
 
 import numpy as np
 
 from ._optim import minimize_newton, nlminb
+from . import _mvlinalg as _rl
 
 _EPS = np.finfo(float).eps
 _SP = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH")
@@ -65,6 +68,37 @@ def con_vcov_UN_chol(vars_, covs):
         L[ri, ci] = covs
     L[np.diag_indices(d)] = vars_
     return L @ L.T
+
+
+def _con_vcov_UN_chol_r(vars_, covs):
+    """R's .con.vcov.UN.chol in R's call order: tcrossprod(G) is dsyrk (upper triangle, then mirrored)."""
+    d = len(vars_)
+    L = np.zeros((d, d))
+    if d > 1:
+        ri, ci = lower_tri_idx(d)
+        L[ri, ci] = covs
+    L[np.diag_indices(d)] = vars_
+    return _rl.tcrossprod1(L)
+
+
+def _con_vcov_UN_r(vars_, cors):
+    """R's .con.vcov.UN (vccov = FALSE) in R's call order: S %*% R %*% S through dgemm."""
+    d = len(vars_)
+    R = np.ones((d, d))
+    if d > 1:
+        ri, ci = lower_tri_idx(d)
+        R[ri, ci] = cors
+        R[ci, ri] = cors
+    S = np.diag(np.sqrt(vars_))
+    return _rl.mm(_rl.mm(S, R), S)
+
+
+def _cov2cor_r(E):
+    """R's cov2cor(): Is <- sqrt(1/diag(V)); r <- Is * V * rep(Is, each = p); diag(r) <- 1."""
+    Is = np.sqrt(1 / np.diag(E))
+    r = (Is[:, None] * E) * Is[None, :]
+    r[np.diag_indices(len(Is))] = 1.0
+    return r
 
 
 def _cov2cor(E):
@@ -177,6 +211,33 @@ def refit_guard(x):
     return strict_nlminb(True)
 
 
+# Internal switch (B2, 15 Dec 2026): compute the objective of rma.mv (.ll.rma.mv) and the starting values ('total')
+# with R's own call sequence: chol()/chol2inv()/solve()/determinant() through the reference LAPACK routines R 4.6.0
+# runs (translated in _mvlinalg) and every matrix product through the BLAS R uses (Accelerate on macOS), plus libm's
+# tanh() for the correlations.  Off by default; METAFOR_MV_RLINALG=1 in the environment, or r_order_linalg(), turns it
+# on.  Matrices of order >= 64 fall back to the NumPy path.
+_R_LINALG = os.environ.get("METAFOR_MV_RLINALG", "") == "1"
+
+
+@contextlib.contextmanager
+def r_order_linalg(on=True):
+    """Within the block, rma_mv() uses R's call order and R's LAPACK (see _R_LINALG)."""
+    global _R_LINALG
+    old = _R_LINALG
+    _R_LINALG = bool(on)
+    try:
+        yield
+    finally:
+        _R_LINALG = old
+
+
+def _tanh(r):
+    """tanh() of R (libm), element by element; NumPy's vectorised tanh differs from libm in the last bit."""
+    if not _R_LINALG:
+        return np.tanh(r)
+    return np.array([math.tanh(z) for z in np.ravel(r)], dtype=float).reshape(np.shape(r))
+
+
 class Term:
     """One '~ inner | outer' term (R: the G or the H part)."""
 
@@ -216,7 +277,7 @@ class Term:
                     elif sp:
                         r = np.where(np.isnan(r_arg), np.exp(r), r_arg)
                     else:
-                        r = np.where(np.isnan(r_arg), np.tanh(r), r_arg)
+                        r = np.where(np.isnan(r_arg), _tanh(r), r_arg)
                 else:
                     v = np.where(np.isnan(v_arg), v, v_arg)
                     r = np.where(np.isnan(r_arg), r, r_arg)
@@ -241,14 +302,15 @@ class Term:
             E = S @ C @ S
             E[np.diag_indices(n)] = v
         elif st in ("UN", "GEN"):
+            rl = _R_LINALG and n < _rl.NB
             if chol:
-                E = con_vcov_UN_chol(v, r)
+                E = _con_vcov_UN_chol_r(v, r) if rl else con_vcov_UN_chol(v, r)
                 v = np.diag(E).copy()
-                r = _cov2cor(E)[lower_tri_idx(n)] if n > 1 else r
+                r = (_cov2cor_r(E) if rl else _cov2cor(E))[lower_tri_idx(n)] if n > 1 else r
                 v[~np.isnan(v_arg)] = v_arg[~np.isnan(v_arg)]
                 if n > 1:
                     r[~np.isnan(r_arg)] = r_arg[~np.isnan(r_arg)]
-            E = con_vcov_UN(v, r, vccov)
+            E = _con_vcov_UN_r(v, r) if (rl and not vccov) else con_vcov_UN(v, r, vccov)
             if self.nearpd:
                 E = near_pd(E)
                 v = np.diag(E).copy()
@@ -434,6 +496,10 @@ class MVLik:
     def fit(self, par, A=None, dofit=True, beta_par=None):
         """R: .ll.rma.mv(dofit=TRUE).  Returns dict(beta, vb, M, llvals, parts)."""
         M, parts = self.build(par)
+        if _R_LINALG and A is None:
+            out = self._fit_r(M, parts, beta_par)
+            if out is not None:
+                return out
         sol = self._solve(M)
         if sol is None:
             raise ValueError("Final variance-covariance matrix is not positive definite.")
@@ -460,9 +526,81 @@ class MVLik:
                    - 0.5 * logdetM - 0.5 * ld_xwx - 0.5 * RSS)
         return dict(beta=beta, vb=vb, M=M, llvals=(ll_ml, ll_reml), parts=parts)
 
+    def _negll_r(self, M, beta_par):
+        """.ll.rma.mv(dofit=FALSE) after M, in R's call order with R's LAPACK (_mvlinalg).  Returns None when a matrix
+        is too large for the translated (unblocked) LAPACK routines."""
+        if not np.all(np.isfinite(M)):
+            return np.inf
+        try:
+            W = _rl.chol2inv(_rl.chol(M))                       # W <- try(chol2inv(chol(M)))
+            X, Y, k, p = self.X, self.Y.reshape(-1, 1), self.k, self.p
+            XWX = _rl.mm(_rl.mm(X.T, W), X)                    # as.matrix(t(X) %*% W %*% X)
+            stXWX = _rl.chol2inv(_rl.chol(XWX))
+        except _rl.RLinAlgError:
+            return np.inf
+        except NotImplementedError:
+            return None
+        cXW = _rl.crossprod(X, W)
+        if beta_par is not None:
+            beta = np.asarray(beta_par, dtype=float).reshape(-1, 1)
+        else:
+            beta = _rl.mm(_rl.mm(stXWX, cXW), Y)                # stXWX %*% crossprod(X, W) %*% Y
+        if self.beta_arg is not None:
+            beta = np.where(np.isnan(self.beta_arg).reshape(-1, 1), beta, self.beta_arg.reshape(-1, 1))
+        r = Y - _rl.mm(X, beta)
+        RSS = float(_rl.mm(_rl.mm(r.T, W), r)[0, 0])          # t(Y - X %*% beta) %*% W %*% (Y - X %*% beta)
+        if beta_par is not None and (self.lambda1 > 0 or self.lambda2 > 0):
+            b = beta[1:, 0] if self.intercept else beta[:, 0]
+            RSS = RSS + float(self.lambda1 * np.sum(np.abs(b)) + self.lambda2 * float(_rl.crossprod(b)[0, 0]))
+        ldM = _rl.det_modulus(M)
+        if self.reml:
+            ll = -1 / 2 * (k - p) * math.log(2 * math.pi)
+            ll = ll + (1 / 2 * _rl.det_modulus(_rl.crossprod(X)) if self.REMLf else 0.0)
+            ll = ll + -1 / 2 * ldM
+            ll = ll - 1 / 2 * _rl.det_modulus(_rl.mm(cXW, X))
+            ll = ll - 1 / 2 * RSS
+        else:
+            ll = -1 / 2 * k * math.log(2 * math.pi) - 1 / 2 * ldM - 1 / 2 * RSS
+        return -1 * ll
+
+    def _fit_r(self, M, parts, beta_par):
+        """.ll.rma.mv(dofit=TRUE, A=NULL) in R's call order (see _negll_r); None for too large a matrix."""
+        if not np.all(np.isfinite(M)):
+            raise ValueError("Final variance-covariance matrix is not positive definite.")
+        try:
+            try:
+                W = _rl.chol2inv(_rl.chol(M))
+            except _rl.RLinAlgError:
+                raise ValueError("Final variance-covariance matrix is not positive definite.")
+            X, Y, k, p = self.X, self.Y.reshape(-1, 1), self.k, self.p
+            stXWX = _rl.chol2inv(_rl.chol(_rl.mm(_rl.mm(X.T, W), X)))
+            cXW = _rl.crossprod(X, W)
+            beta = _rl.mm(_rl.mm(stXWX, cXW), Y)[:, 0]
+            beta, _ = self._beta_and_rss(beta, W, beta_par)
+            bcol = np.asarray(beta, dtype=float).reshape(-1, 1)
+            r = Y - _rl.mm(X, bcol)
+            RSS = float(_rl.mm(_rl.mm(r.T, W), r)[0, 0])
+            if beta_par is not None and (self.lambda1 > 0 or self.lambda2 > 0):
+                b = bcol[1:, 0] if self.intercept else bcol[:, 0]
+                RSS = RSS + float(self.lambda1 * np.sum(np.abs(b)) + self.lambda2 * float(_rl.crossprod(b)[0, 0]))
+            ldM = _rl.det_modulus(M)
+            ll_ml = -1 / 2 * k * math.log(2 * math.pi) - 1 / 2 * ldM - 1 / 2 * RSS
+            ll_reml = -1 / 2 * (k - p) * math.log(2 * math.pi)
+            ll_reml = ll_reml + (1 / 2 * _rl.det_modulus(_rl.crossprod(X)) if self.REMLf else 0.0)
+            ll_reml = ll_reml + -1 / 2 * ldM - 1 / 2 * _rl.det_modulus(_rl.mm(cXW, X)) - 1 / 2 * RSS
+        except NotImplementedError:
+            return None
+        except _rl.RLinAlgError as e:
+            raise ValueError(str(e)) from None
+        return dict(beta=np.asarray(beta, dtype=float), vb=stXWX, M=M, llvals=(ll_ml, ll_reml), parts=parts)
+
     def negll(self, par, vctransf=True, vccov=False, chol=(None, None), beta_par=None):
         """R: .ll.rma.mv(dofit=FALSE) (returns -1 * llval; Inf if M is not positive definite)."""
         M, _ = self.build(par, vctransf, vccov, chol)
+        if _R_LINALG:
+            v = self._negll_r(M, beta_par)
+            if v is not None:
+                return v
         sol = self._solve(M)
         if sol is None:
             return np.inf

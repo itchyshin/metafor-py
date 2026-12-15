@@ -42,6 +42,7 @@ from scipy import linalg as _sla
 from scipy import stats
 
 from . import _mv_optim as _mo
+from . import _mvlinalg as _mvl
 from ._control import match_control as _match_control
 from . import _numderiv
 from ._warn import warn as _mfwarn
@@ -1219,7 +1220,34 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
     Y = yi
     total = None
     QE = np.nan
-    if not V0:
+    _rstart = _mo._R_LINALG and not V0 and V.shape[0] < _mvl.NB
+    if _rstart:
+        # R's own call sequence (rma.mv, 5.3-4): U <- chol(chol2inv(chol(V))); sX <- U %*% X; sY <- U %*% Y;
+        # beta.FE <- solve(crossprod(sX), crossprod(sX, sY)); total <- max(.001 * (sigma2s + tau2s + gamma2s),
+        # var(Y - X %*% beta.FE) - 1/mean(1/diag(V))); QE <- sum((sY - sX %*% beta.FE)^2)
+        try:
+            U = _mvl.chol(_mvl.chol2inv(_mvl.chol(V)))
+            if np.any(np.isinf(U)):
+                raise _mvl.RLinAlgError("infinite")
+        except _mvl.RLinAlgError:
+            U = None
+        if U is not None:
+            Ym = np.asarray(Y, dtype=float).reshape(-1, 1)
+            sX = _mvl.mm(U, X)
+            sY = _mvl.mm(U, Ym)
+            try:
+                beta_fe = _mvl.solve(_mvl.crossprod(sX), _mvl.crossprod(sX, sY))
+            except _mvl.RLinAlgError:
+                beta_fe = None
+            if beta_fe is None:
+                total = _mvl.rvar(Y)
+            else:
+                with np.errstate(divide="ignore"):
+                    total = max(0.001 * (sigma2s + tau2s + gamma2s),
+                                _mvl.rvar(np.ravel(Y) - _mvl.mm(X, beta_fe)[:, 0]) - 1 / _mvl.rmean(1 / np.diag(V)))
+                e_ = (sY - _mvl.mm(sX, beta_fe))[:, 0]
+                QE = _mvl.rsum(e_ * e_)
+    elif not V0:
         try:
             Lc = np.linalg.cholesky(V)
             Vi = np.linalg.inv(V)
@@ -1314,8 +1342,14 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         if chol:
             Gm = _mo.con_vcov_UN(vinit, rinit)
             try:
-                L = np.linalg.cholesky(Gm)
-            except np.linalg.LinAlgError:
+                if _mo._R_LINALG and len(vinit) < _mvl.NB:
+                    # R: G <- chol(.con.vcov.UN(tau2.init, rho.init)) (the upper factor; t(G) is the lower one)
+                    L = _mvl.chol(_mo._con_vcov_UN_r(vinit, rinit)).T
+                    if np.any(np.isnan(L)):
+                        raise np.linalg.LinAlgError
+                else:
+                    L = np.linalg.cholesky(Gm)
+            except (np.linalg.LinAlgError, _mvl.RLinAlgError):
                 raise ValueError("Cannot take Choleski decomposition of initial 'G' matrix.")
             n = len(vinit)
             vp = np.diag(L).copy()
