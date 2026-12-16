@@ -618,7 +618,7 @@ for (_n, _k, _c), _old in sorted(gen.SETASIDE_SUPERSEDED.items()):
     claim_problems += _spp
     _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
     _li = {_html.unescape(m_.group(1)): _html.unescape(m_.group(2)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">(.*?)</li>', _pg, _re.S)}
-    if _it["note"] not in _li.get(_c, "") or _old["note"] in _li.get(_c, "") or _old["evidence"] in _li.get(_c, ""):
+    if gen.local_commits(_it["note"]) not in _li.get(_c, "") or gen.local_commits(_old["note"]) in _li.get(_c, "") or gen.local_commits(_old["evidence"]) in _li.get(_c, ""):     # pages name commits as local commits (gen.local_commits)
         claim_problems.append(f"{_n}/{_k}/{_c}: the page must print the superseding note and evidence and not the earlier ones")
 _sup_items = sorted(gen.SETASIDE_SUPERSEDED.items())
 _sup_ctl = []
@@ -776,7 +776,7 @@ for _n, _w in sorted(_add_json.items()):
             claim_problems += _add_problems(_n, _k, _it)
             if _it["case"] not in _listed:
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not list the case as set aside under R1")
-            if _html.escape(_it["note"], quote=False) not in _pg and _it["note"] not in _html.unescape(_pg):
+            if _html.escape(gen.local_commits(_it["note"]), quote=False) not in _pg and gen.local_commits(_it["note"]) not in _html.unescape(_pg):
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not print the note")
     if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED if _a == _n):
         claim_problems.append(f"added {_n}: gen.py did not take every entry")
@@ -992,7 +992,7 @@ for _n, _t, _e, _m, _keys in gen.TOL_FAMILIES:
             claim_problems.append(f"row {k} says 'no tolerance is recorded' although the tolerance paragraph lists {_n!r}")
 # BLAS statement (14 December 2026): printed on the Verification page, in full, naming R 4.6.0, vecLib, NumPy's library and the order of the gap, and not claiming a confirmed cause
 _vtxt = " ".join(_html.unescape(_strip_all.sub(" ", (ROOT / "verification.html").read_text(encoding="utf-8"))).split())
-if " ".join(gen.BLAS_NOTE.split(". ", 1)[1].split()) not in _vtxt:
+if " ".join(gen.local_commits(gen.BLAS_NOTE.split(". ", 1)[1]).split()) not in _vtxt:
     claim_problems.append("verification.html: the BLAS statement (gen.BLAS_NOTE) is not printed")
 for _w in ("R 4.6.0", "vecLib", "libBLAS.dylib", "Most comparison records do not name the BLAS", "Python 3.13.2", "NumPy 2.3.3", "SciPy 1.16.2", "Python 3.14.8", "NumPy 2.5.5", "SciPy 1.18.1",
            "documentation environment", "Accelerate", "OpenBLAS", "was not recorded", "Last-bit differences in matrix products and solves are possible",
@@ -1021,7 +1021,7 @@ if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) !=
     claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 157 / 120 / 20 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
-if _sent not in gen.BLAS_NOTE or " ".join(_sent.split()) not in _vtxt:
+if _sent not in gen.BLAS_NOTE or " ".join(gen.local_commits(_sent).split()) not in _vtxt:
     claim_problems.append("BLAS statement: the sentence on the Python versions in the records is missing or does not match the counts recomputed from the record files")
 # 15 December 2026: every r7 record states Accelerate for NumPy and SciPy, as the statement says, and their number is the one printed
 _r7f = sorted((gen.FR.DIR).glob("record-r7-*.json"))

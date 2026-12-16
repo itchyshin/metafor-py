@@ -5525,5 +5525,15 @@
   "to_not_matched": [],
   "rule": "outcome of every case in this run (16 December 2026) against the run of 15 December 2026 whose record is superseded (record-r7-bt.json)"
  },
- "rerun_16dec": "Rerun of 16 December 2026, Python side only, of the same comparison (full run of all 7204 cases), on the committed source of git commit fad9e4f4 (the source of d85341f4 plus the print path of vif for rma.ls fits), macOS arm64, one job at a time, one thread, rma_mv R-order path on and lme4-exact arithmetic of rma_glmm (the defaults on that platform); the stored R results, the specification, the tolerances, the runner and the comparison scripts are those of the run of 15 December 2026 (post-fix rerun, not blind). 3 cases changed to matched, 0 to not matched."
+ "rerun_16dec": "Rerun of 16 December 2026, Python side only, of the same comparison (full run of all 7204 cases), on the committed source of git commit fad9e4f4 (the source of d85341f4 plus the print path of vif for rma.ls fits), macOS arm64, one job at a time, one thread, rma_mv R-order path on and lme4-exact arithmetic of rma_glmm (the defaults on that platform); the stored R results, the specification, the tolerances, the runner and the comparison scripts are those of the run of 15 December 2026 (post-fix rerun, not blind). 3 cases changed to matched, 0 to not matched.",
+ "hand_reclassified": [
+  {
+   "case": "lsNA_c/vif/table=True/print",
+   "old_class": "R fault",
+   "old_cause": "print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni",
+   "new_class": "port bug",
+   "new_cause": "unresolved: print of vif(table = TRUE) for a location-scale fit with NA on a flat likelihood ridge: 3 of 14 printed lines differ in their values because the fit differs (intercept -218.7138 in R, -222.9937 in the package); the p-value column is printed with one digit, as R does",
+   "reason": "classify.py still names the old cause of the vif print cases (R's one-digit p column against four digits). The package now prints one digit; this case fails on values (3 of 14 lines, flat-ridge rma.ls fit with NA), seen in the rerun's own output. Reclassified by hand, after the results were seen; no case, tolerance or outcome changed."
+  }
+ ]
 }

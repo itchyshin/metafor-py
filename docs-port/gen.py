@@ -1913,9 +1913,17 @@ def _unkeep(t: str) -> str:
     return re.sub(r"@@KEEP\d+@@", lambda m: _KEEPRAW[m.group(0)], t)
 
 
+_LOCAL_COMMIT = re.compile(r"(?<!local )(?<![\w-])((?:git )?commit) (?!0031b3e)(?=[0-9a-f]{0,7}\d)([0-9a-f]{7,8})\b")
+
+
+def local_commits(text: str) -> str:
+    """16 December 2026: the source code is not published, so no commit named on a page is a public one; each reads as a local commit (0031b3e is the pinned commit of R metafor itself, which is public)."""
+    return _LOCAL_COMMIT.sub(lambda m: f"local {m.group(1)} {m.group(2)}", text)
+
+
 def write(path: Path, text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(_unkeep(_noport(_unverb(jl_fix(plainify(deport(public_text(text))))))), encoding="utf-8")      # jl_fix: one grammar fix in Julia-record text shown here; _unverb: R help text and code back verbatim
+    path.write_text(local_commits(_unkeep(_noport(_unverb(jl_fix(plainify(deport(public_text(text)))))))), encoding="utf-8")      # jl_fix: one grammar fix in Julia-record text shown here; _unverb: R help text and code back verbatim
 
 
 def kind_of(obj) -> str:
@@ -3283,11 +3291,6 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-# 16 December 2026: the package commit named on the getting-started page is the last public one (d85341f).  When the source of this build differs from it (src, git diff), the page says so in words and
-# does not name a commit that a reader cannot reach.
-PUBLIC_PACKAGE_COMMIT = "d85341f"
-_src_diff = subprocess.run(["git", "diff", "--name-only", "d85341f4", "HEAD", "--", "src"], cwd=str(HERE.parent), capture_output=True, text=True)
-PACKAGE_STATE_EXTRA = (", plus one later change that has no public commit yet: the print of vif for rma.ls fits" if _src_diff.returncode == 0 and _src_diff.stdout.strip() else "")
 MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec)
 MAC_ONLY_NOTE = ("Measured on macOS arm64 only. The comparisons of 15 and 16 December 2026 behind this label were run on macOS arm64, where rma_mv and rma_glmm use R's arithmetic by default: "
                  "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower), and rma_glmm uses lme4's own arithmetic. "
@@ -3817,8 +3820,8 @@ def getting_started(env) -> str:
                "<p class=\"small\">The repository README also describes an editable install from a local checkout (<code>python -m pip install -e .</code>); this site was built with "
                "<code>PYTHONPATH=src</code> and was not tested with an install.</p>"),
            raw("<p>Every block below was run by the generator when this page was built "
-               f"({esc(env['date'])}, Python {esc(env['py'])}, NumPy {esc(env['np'])}, SciPy {esc(env['sp'])}, package commit "
-               f"<code>{PUBLIC_PACKAGE_COMMIT}</code>{PACKAGE_STATE_EXTRA}). The numbers are invented, only to show the syntax, and the output is the real output of that run. "
+               f"({esc(env['date'])}, Python {esc(env['py'])}, NumPy {esc(env['np'])}, SciPy {esc(env['sp'])}; the source code is not published yet, publication is pending, so there is no public package commit to cite, "
+               "and this build was made from a local, unpublished working copy). The numbers are invented, only to show the syntax, and the output is the real output of that run. "
                'It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. '
                "Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>")]
     for title, text, code, output in run_snippets():
