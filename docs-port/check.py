@@ -793,8 +793,11 @@ if _add_json:
     _ADD_CTL.append(("added sentence", bool(_add_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly noise.")))))
     _ADD_CTL.append(("case not failing", bool(_add_problems(_n0, _k0, dict(_it0, case="vif-bcg2-noSuchCase")))))
     _rows_bad = {k_: dict(v_) for k_, v_ in _ADD_ROWS.items()}
-    _rows_bad[(_k0, _it0["case"])][_SUP_VERD] = "NOT NOISE"
-    _ADD_CTL.append(("NOT NOISE row", bool(_add_problems(_n0, _k0, _it0, _rows_bad))))
+    if (_k0, _it0["case"]) in _rows_bad:
+        _rows_bad[(_k0, _it0["case"])][_SUP_VERD] = "NOT NOISE"
+        _ADD_CTL.append(("NOT NOISE row", bool(_add_problems(_n0, _k0, _it0, _rows_bad))))
+    else:
+        _ADD_CTL.append(("NOT NOISE row (no row for the first entry in the evidence table)", False))
 if not _add_json or not all(x[1] for x in _ADD_CTL):
     claim_problems.append(f"negative control (added entries): not every bad entry was rejected: {_ADD_CTL}")
 _ADD_BASE = "d85341f4"
@@ -1048,6 +1051,14 @@ for _n in gen.MAC_ONLY_NAMES:
         claim_problems.append(f"reference/{_n}: the Mac-only notice is missing")
 if 'id="mac-only-note"' not in (ROOT / "verification.html").read_text(encoding="utf-8"):
     claim_problems.append("verification: the Mac-only notice is missing")
+# 16 December 2026: vif is listed (its Measured label rests on three bias_vif cases that changed to matched only in the 15 December run on macOS arm64 with the rma_mv R-order path on:
+# docs-wire-py-15dec-c/infl/FLIPS-15dec.json).  Negative control: the notice test must reject a page that has none (a name outside the list), and the list must name exactly the names
+# whose label changed on the macOS-only runs.
+_mac_has = lambda _n_: 'id="mac-only-note"' in (ROOT / "reference" / f"{stem[_n_]}.html").read_text(encoding="utf-8")
+_mac_ctl = [("vif page has the notice", "vif" in gen.MAC_ONLY_NAMES and _mac_has("vif")), ("a page outside the list is rejected", not _mac_has("escalc") and "escalc" not in gen.MAC_ONLY_NAMES)]
+if not all(x[1] for x in _mac_ctl):
+    claim_problems.append(f"Mac-only notice: vif is missing or the negative control failed: {_mac_ctl}")
+print(f"Mac-only notice listed names: {len(gen.MAC_ONLY_NAMES)}; vif listed and printed; negative control (page without notice rejected): {_mac_ctl[1][1]}")
 for _g, _m in gen.FR._MV_OF.items():
     for _k in gen.ASSIGN[_g][1]:
         if _k.startswith(("meth_mv_", "fits_mv_m_")):

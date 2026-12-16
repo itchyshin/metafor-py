@@ -3283,7 +3283,12 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec)
+# 16 December 2026: the package commit named on the getting-started page is the last public one (d85341f).  When the source of this build differs from it (src, git diff), the page says so in words and
+# does not name a commit that a reader cannot reach.
+PUBLIC_PACKAGE_COMMIT = "d85341f"
+_src_diff = subprocess.run(["git", "diff", "--name-only", "d85341f4", "HEAD", "--", "src"], cwd=str(HERE.parent), capture_output=True, text=True)
+PACKAGE_STATE_EXTRA = (", plus one later change that has no public commit yet: the print of vif for rma.ls fits" if _src_diff.returncode == 0 and _src_diff.stdout.strip() else "")
+MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec)
 MAC_ONLY_NOTE = ("Measured on macOS arm64 only. The comparisons of 15 and 16 December 2026 behind this label were run on macOS arm64, where rma_mv and rma_glmm use R's arithmetic by default: "
                  "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower), and rma_glmm uses lme4's own arithmetic. "
                  "On other systems the earlier path is used, and the comparisons with R behind this label were not run there. "
@@ -3813,7 +3818,7 @@ def getting_started(env) -> str:
                "<code>PYTHONPATH=src</code> and was not tested with an install.</p>"),
            raw("<p>Every block below was run by the generator when this page was built "
                f"({esc(env['date'])}, Python {esc(env['py'])}, NumPy {esc(env['np'])}, SciPy {esc(env['sp'])}, package commit "
-               f"<code>{esc(env['commit'])}</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. "
+               f"<code>{PUBLIC_PACKAGE_COMMIT}</code>{PACKAGE_STATE_EXTRA}). The numbers are invented, only to show the syntax, and the output is the real output of that run. "
                'It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. '
                "Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>")]
     for title, text, code, output in run_snippets():

@@ -487,8 +487,8 @@
  },
  "failure_classes": {
   "R numerical noise": 67,
-  "R fault": 6,
-  "port bug": 25
+  "R fault": 5,
+  "port bug": 26
  },
  "failure_subclasses": {
   "R numerical noise / printed last digit: the value sits on a decimal rounding tie and R and the port differ in the last bits (value case passes)": 35,
@@ -501,9 +501,9 @@
   "port bug / unresolved: rma.ls permutation p-values (R's own p-values move by 0.025 under jitter and its draw sequence shifts; the gap is larger)": 1,
   "R numerical noise / vif(sim) draw of a degenerate refit (VIF 2.6e8): R's own value becomes NA under jitter": 1,
   "port bug / unresolved: rma.ls fit with NA on a flat likelihood ridge (alpha about -220; R moves 2.8 under jitter, the gap is 11.8; the port's log-likelihood is higher by 4.5e-10)": 9,
-  "R fault / print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni": 1,
   "port bug / unresolved: vif(sim) on the flat-likelihood rma.ls fit with NA: one simulated refit is NA in the port (R's own NA positions move under jitter, not this one)": 1,
-  "R numerical noise / rma.ls fit on a flat boundary (k = 3): jitter moves R more than the gap": 1
+  "R numerical noise / rma.ls fit on a flat boundary (k = 3): jitter moves R more than the gap": 1,
+  "port bug / unresolved: print of vif(table = TRUE) for a location-scale fit with NA on a flat likelihood ridge: 3 of 14 printed lines differ in their values because the fit differs (intercept -218.7138 in R, -222.9937 in the package); the p-value column is printed with one digit, as R does": 1
  },
  "root_failures": 98,
  "derived_failures": 0,
@@ -2821,7 +2821,7 @@
     "lsNA_c/vif/table=True/print"
    ],
    "causes": {
-    "R fault / print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni": 1
+    "port bug / unresolved: print of vif(table = TRUE) for a location-scale fit with NA on a flat likelihood ridge: 3 of 14 printed lines differ in their values because the fit differs (intercept -218.7138 in R, -222.9937 in the package); the p-value column is printed with one digit, as R does": 1
    },
    "by_class": {
     "rma.uni": {
@@ -5242,8 +5242,8 @@
    "port_name": "render_vif",
    "group": "rma.ls",
    "edge": "NA",
-   "klass": "R fault",
-   "sub": "print of vif(table = TRUE) for a location-scale fit: R prints the p-value column with 1 digit (0.1, <.1); the port prints 4 digits as R does for rma.uni",
+   "klass": "port bug",
+   "sub": "unresolved: print of vif(table = TRUE) for a location-scale fit with NA on a flat likelihood ridge: 3 of 14 printed lines differ in their values because the fit differs (intercept -218.7138 in R, -222.9937 in the package); the p-value column is printed with one digit, as R does",
    "derived": false,
    "reason": [
     "text: 3 of 14 lines differ (R 14 lines, Python 14); first at line 12: R 'intrcpt -218.7138 NA   NA   NA    NA    NA  NA  NA' | Python 'intrcpt -222.9937 NA   NA   NA    NA    NA  NA  NA'"
