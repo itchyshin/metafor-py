@@ -1,0 +1,13 @@
+record_group	case_id	port	n_failing_elements	tightest_element	gap_port_vs_R (abs, tightest element)	R_max_move_over_20_seeds (same element)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seed0_vs_stored_R_maxrel	R_NA_seeds (max over failing elements)	R1_verdict_at_36fd8e7f
+bias_vif	vif-bcg2DL-table	d85341f4	1	/table_est[0]	4.46e-10	1.342e-09	3.0080	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls1-	d85341f4	4	/beta/vif[0]	5.224e-08	4.634e-07	8.8704	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls1-table=TRUE	d85341f4	12	/alpha/table_se	4.334e-08	9.418e-08	2.1730	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls1-reestimate=TRUE	d85341f4	4	/beta/vif[0]	3.133e-07	2.788e-06	8.9005	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls2-	d85341f4	4	/alpha/sif[0]	4.997e-05	6.8e-05	1.3608	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls2-table=TRUE	d85341f4	11	/alpha/table_se[1]	2.602e-08	3.541e-08	1.3607	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls2-reestimate=TRUE	d85341f4	4	/alpha/sif[1]	4.972e-05	6.765e-05	1.3607	20/20	0	0	NOISE (R1 met)
+bias_vif	vif-ls2-att=L2	d85341f4	2	/alpha/sif	4.997e-05	6.8e-05	1.3608	20/20	0	0	NOISE (R1 met)
+biasall_vif	ls_c/vif/reestimate=True	d85341f4	2	alpha.vif[0]	5.91e-06	7.111e-06	1.2032	20/20	0	0	NOISE (R1 met)
+biasall_vif	ls_c/vif/sim=10,seed=42/dist	d85341f4	4	alpha.sim[3]	2.201e+08	2.534e+08	1.1513	20/20	0	12	NOISE (R1 met, R also NA)
+biasall_vif	lsNA_c/vif/table=True	d85341f4	4	beta.table_est[0]	2.842e-07	1.092e-06	3.8421	20/20	0	0	NOISE (R1 met)
+biasall_vif	lsNA_c/vif/sim=10,seed=42/dist	d85341f4	2	beta.sim[16]				20/20	0	3	NA-POSITION (R1 NA clause)

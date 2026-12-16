@@ -703,6 +703,98 @@ for _n, _w in sorted(_SUP_BASE.items()):
 if not _ret_ctl or not all(x[3] for x in _ret_ctl):
     claim_problems.append(f"negative control (retired entries): a still-failing case was not rejected, or no control could be made: {_ret_ctl}")
 print(f"retired set-aside entries: {_ret_n} (gen retired {len(gen.SETASIDE_RETIRED)}); negative control, still-failing case rejected: {sum(x[3] for x in _ret_ctl)} of {len(_ret_ctl)}")
+# Added entries (setaside_add_vif_16dec.json, 16 December 2026): the 12 failing cases of the name vif, set aside under R1 on the 20-seed R jitter run of 16 December 2026.  Recomputed here from
+# the evidence TSV: the note must EQUAL a template built from the TSV row (a wrong figure, count or an added sentence fails); the TSV row must show 20 valid seeds, seed 0 reproducing the stored R
+# value, and a NOISE verdict that follows from its own figures (smallest move/gap >= 1) or an NA-POSITION verdict; the case must be a failing case of its group; both files are pinned by SHA-256;
+# setaside_wire.json stays the pinned file of e231a4a7; the figures were measured at d85341f4, so `git diff d85341f4 <build commit> -- src tests` must be empty (skipped when the clone lacks the commit).
+# Negative controls: a changed figure, an added sentence, a case that is not failing and a TSV row of verdict NOT NOISE are each rejected.
+_ADD_FILE = gen.HERE / "setaside_add_vif_16dec.json"
+_ADD_TSV = gen.HERE / "records" / "setaside-evidence-16dec" / "vif-r1" / "vif-r1-16dec.tsv"
+_ADD_PINS = {_ADD_FILE: "ee2e881fde81a59a27b329d99bcdc402ceecf147c7b2b6637b448cd53dd236e1", _ADD_TSV: "f9e3c4002f59be607617444b14d1a3c74f683820d8fb81b6dfb91da2eb00e037"}
+for _f, _sha in _ADD_PINS.items():
+    if not _f.exists() or _hl.sha256(_f.read_bytes()).hexdigest() != _sha:
+        claim_problems.append(f"{_f.name}: missing or not the file pinned for the 16 December 2026 vif entries (SHA-256)")
+_ADD_EV = ("file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit "
+           "d85341f4; seed 0 reproduces the stored R value in every case)")
+
+
+def _add_template(_r):
+    _n = _r["n_failing_elements"]
+    _head = f"Measured at commit {_r['port']} of this package (16 December 2026): "
+    _v = _r[_SUP_VERD]
+    if _v.startswith("NOISE"):
+        _cnt = "the failing element" if _n == "1" else "both failing elements" if _n == "2" else f"all {_n} failing elements"
+        _s = (_head + f"R moves at least the gap at {_cnt} over 20 seeds (smallest move/gap {_r[_SUP_RATIO]}; at the tightest element {_r['tightest_element']} the gap is {_r[_SUP_MOVE]} "
+              f"and R's largest move is {_r[_SUP_R]}); ")
+        return _s + ("R is never NA at those elements." if _r[_SUP_NA] == "0" else f"R is also NA at an element in {_r[_SUP_NA]} of the 20 seeds, which is R1's own condition that R's result turns NA.")
+    if _v.startswith("NA-POSITION"):
+        return (_head + f"this package returns NA where R returns a number, at {_n} element{'s' if _n != '1' else ''} ({_r['tightest_element']}); R itself is NA in {_r[_SUP_NA]} of 20 seeds. "
+                "The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. "
+                "The owner's acceptance of that clause on 14 December 2026 named the anova cases; this case awaits the same ruling.")
+    return None
+
+
+_ADD_ROWS = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_ADD_TSV.open(encoding="utf-8"), delimiter="\t")} if _ADD_TSV.exists() else {}
+
+
+def _add_problems(_n, _k, _it, _rows=None):
+    _ps = []
+    _rows = _ADD_ROWS if _rows is None else _rows
+    _c = _it["case"]
+    _fi = (gen.FRESH.get(_k) or {}).get("failed_ids") or []
+    if _c not in _fi:
+        _ps.append(f"{_n}/{_k}/{_c}: not a failing case of the record")
+    _r = _rows.get((_k, _c))
+    if _r is None:
+        return _ps + [f"{_n}/{_k}/{_c}: no row in the evidence TSV"]
+    if _it["evidence"] != _ADD_EV or _it["rule"] != "R1":
+        _ps.append(f"{_n}/{_k}/{_c}: evidence text or rule is not the pinned one")
+    _tp = _add_template(_r)
+    if _tp is None:
+        _ps.append(f"{_n}/{_k}/{_c}: TSV verdict {_r[_SUP_VERD]!r} is neither NOISE nor NA-POSITION")
+    elif _it["note"] != _tp:
+        _ps.append(f"{_n}/{_k}/{_c}: the note differs from the note the TSV row supports")
+    elif _r[_SUP_VERD].startswith("NOISE") and not float(_r[_SUP_RATIO]) >= 1:
+        _ps.append(f"{_n}/{_k}/{_c}: the numeric R1 claim does not follow from the TSV row")
+    if _r["valid_seeds/seeds"] != "20/20" or _r["seed0_vs_stored_R_maxrel"] != "0" or _r["port"] != "d85341f4":
+        _ps.append(f"{_n}/{_k}/{_c}: TSV does not show 20 valid seeds with seed 0 reproducing the stored R value at d85341f4")
+    return _ps
+
+
+_add_n = 0
+_add_json = _json.loads(_ADD_FILE.read_text(encoding="utf-8")) if _ADD_FILE.exists() else {}
+for _n, _w in sorted(_add_json.items()):
+    _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
+    _listed = {_html.unescape(m_.group(1)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">', _pg)}
+    for _k, _its in _w["cases"].items():
+        for _it in _its:
+            _add_n += 1
+            claim_problems += _add_problems(_n, _k, _it)
+            if _it["case"] not in _listed:
+                claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not list the case as set aside under R1")
+            if _html.escape(_it["note"], quote=False) not in _pg and _it["note"] not in _html.unescape(_pg):
+                claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not print the note")
+    if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED if _a == _n):
+        claim_problems.append(f"added {_n}: gen.py did not take every entry")
+_ADD_CTL = []
+if _add_json:
+    _n0 = sorted(_add_json)[0]
+    _k0 = sorted(_add_json[_n0]["cases"])[0]
+    _it0 = dict(_add_json[_n0]["cases"][_k0][0])
+    _num = _re.search(r"smallest move/gap ([0-9.]+)", _it0["note"])
+    _ADD_CTL.append(("changed figure", bool(_add_problems(_n0, _k0, dict(_it0, note=_it0["note"].replace(_num.group(1), "9.9999"))) if _num else True)))
+    _ADD_CTL.append(("added sentence", bool(_add_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly noise.")))))
+    _ADD_CTL.append(("case not failing", bool(_add_problems(_n0, _k0, dict(_it0, case="vif-bcg2-noSuchCase")))))
+    _rows_bad = {k_: dict(v_) for k_, v_ in _ADD_ROWS.items()}
+    _rows_bad[(_k0, _it0["case"])][_SUP_VERD] = "NOT NOISE"
+    _ADD_CTL.append(("NOT NOISE row", bool(_add_problems(_n0, _k0, _it0, _rows_bad))))
+if not _add_json or not all(x[1] for x in _ADD_CTL):
+    claim_problems.append(f"negative control (added entries): not every bad entry was rejected: {_ADD_CTL}")
+_ADD_BASE = "d85341f4"
+_ADD_DIFF = _sp.run(["git", "diff", "--stat", _ADD_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
+if _ADD_DIFF.returncode == 0 and _ADD_DIFF.stdout.strip():
+    claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit: {_ADD_DIFF.stdout.strip()[:200]}")
+print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls rejected: {sum(x[1] for x in _ADD_CTL)} of {len(_ADD_CTL)}; src/tests diff vs {_ADD_BASE}: {'skipped (commit missing)' if _ADD_DIFF.returncode else 'empty' if not _ADD_DIFF.stdout.strip() else 'NOT EMPTY'}")
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)
