@@ -104,6 +104,7 @@ _R7_LANE = {'pc': 'docs-wire-py-15dec-c/pc', 'ri': 'docs-wire-py-15dec-c/ri', 'f
 _F7_PREV = {k: _F[k] for k in _R7_LANE}
 _F.update({k: f'record-r7-{k}.json' for k in _R7_LANE})
 _F['rt'] = 'record-r7b-rt.json'     # 16 December 2026 (planning/w5/py-mvopt-16dec): the 15 December record with the harness repair of the rma.mv 'dist' slot (two cases changed to matched)
+_F['bt'] = 'record-r7b-bt.json'     # 16 December 2026: the full rerun of the bias-tests comparison at the commit that carries the print path of vif for rma.ls fits (three printed-text cases changed to matched)
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -568,6 +569,9 @@ def _r6_state(fid: str) -> str:
 _R7_WHO = ("; post-fix rerun of 15 December 2026 on the committed source of the package (git commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, "
            "on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder {lane})")
 _R7_REPAIR = {
+    "bt": ("Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison was run again, Python side only, on the committed source of git commit fad9e4f4 (the source of d85341f4 plus one change, "
+           "the print of vif(table = TRUE) for an rma.ls fit, which now prints the p-value column with one digit, as R does), against the same stored R results, tolerances and comparison scripts. "
+           "Three cases changed to matched (ls_ML, ls_b and ls_c, vif, table = TRUE, printed text), none to not matched; the comparison as a whole then matched 5219 of its 5317 compared cases."),
     "rt": ("Harness repair of 16 December 2026, made after the results were seen (not blind): the runner writes a list of strings in the 'dist' slot of an rma.mv object as a list of scalars, the way R's list holds one character value per random-effects term "
            "(before, it was written as one character vector, so two cases of RmaMv differed in container type only). The comparison script, the tolerances and the stored R results were not changed, and the source of the package was the same (git commit 8461d4a9, source files as in d85341f4). "
            "Two cases changed to matched (a/m_nest/el/dist, a/m_cs/el/dist), none to not matched; the comparison as a whole then matched 3331 of 3349 cases."),
@@ -596,6 +600,9 @@ def _r7_sentence(fid: str) -> str:
 def _r7_state(fid: str) -> str:
     """Run-state sentence of a comparison whose counts come from the post-fix rerun of 15 December 2026 on commit d85341f4."""
     d = _J7_NOW[fid]
+    if d.get("port_commit", "").startswith("fad9e4f4"):     # 16 December 2026: the bias-tests comparison was run again at the commit with the print path of vif for rma.ls fits
+        return (f"State of the package at run time: the counts given here are from the rerun of 16 December 2026, on {_r7_stack(fid)}, on the committed source of git commit fad9e4f4 (not a released version; "
+                "its source differs from that of d85341f4 only in the print path of vif for rma.ls fits); earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
     assert d.get("port_commit", "").startswith("d85341f4"), fid
     return (f"State of the package at run time: the counts given here are from the rerun of 15 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d85341f4 (not a released version); "
             "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
