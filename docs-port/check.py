@@ -912,8 +912,8 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (155, 119, 19, 8, 28):     # 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 155 / 119 / 19 / 8 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (156, 119, 19, 9, 28):     # 16 December 2026: record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 156 / 119 / 19 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(_sent.split()) not in _vtxt:

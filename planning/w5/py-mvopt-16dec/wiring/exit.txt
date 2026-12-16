@@ -1,0 +1,5 @@
+fresh_records 0
+gen 0
+sphinx 0
+check 0
+done

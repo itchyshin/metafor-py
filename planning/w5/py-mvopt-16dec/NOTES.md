@@ -52,3 +52,8 @@ Wiring still to do (not done, docs not published): regenerate record-w2-result-t
 2. ucminf: R2 for the one case, or a port.
 3. hjk, nmk, mads: install dfoptim into the oracle library (download), or a set-aside class for "R package absent in the oracle library".
 4. Whether to go ahead with the nlm / nloptr / ucminf ports (32 to 56 h in total; the pre-run evidence above, bit-equal objective at all 335 trace points, is the go/no-go input).
+
+## Wiring (16 Dec, after the ruling accepting the dist serializer copy)
+Base 8461d4a9. New record docs-port/records/fresh/record-r7b-rt.json (the r7 rt record with the 19 field changes the lane's own make_record.py gives, plus rerun_16dec; record-r7-rt.json untouched); fresh_records.py points rt at it and adds a 16 December repair sentence (_R7_REPAIR); gen.py adds RmaMv to MAC_ONLY_NAMES (on the earlier rma_mv path 1 RmaMv case plus 5 others differ: wiring/legacy-path-compare-details.json) and says "15 and 16 December"; check.py record-count pins 155/8 to 156/9.
+Negative control: a wrong dist value, and the old character-vector form, both still FAIL (wiring/negative-control-compare-details.json). fresh_records --write, gen, sphinx -E -a -W --keep-going, check: all exit 0, claim problems 0, leak grep 0. Built site: scratchpad/py-mvopt-091551/repo/docs-port/_build/html (not published).
+Result: Measured 219 + 31 set aside = 250 of 297 (was 249); Partly 46 (was 47). Only RmaMv changes label; no name moves down. Generated docs-port/source files are not committed (a base build also rewrites 348 of them).
