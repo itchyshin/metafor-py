@@ -1235,8 +1235,11 @@ if SETASIDE_ADD_FILE.exists():
 # is outside the range of the non-default values and does not match).  check.py recomputes every figure independently.
 SETASIDE_CMEL_FILE = HERE / "setaside_cmel_16dec.json"
 SETASIDE_CMEL: dict = {}            # (name, group, case) -> entry
+CMEL_MISSING: list = []            # evidence files the CM.EL entries rest on that are not on file: check.py reports them as a claim problem (no traceback); the entries are then not loaded
 if SETASIDE_CMEL_FILE.exists():
     import cmel16 as _cm
+    CMEL_MISSING = [_f for _f in ("cmel-r2-evidence-R.tsv", "cmel-r2-evidence-port.tsv") if not (_cm.DIR / _f).is_file()]
+if SETASIDE_CMEL_FILE.exists() and not CMEL_MISSING:
     import re as _re_cm
     for _n, _w in json.loads(SETASIDE_CMEL_FILE.read_text(encoding="utf-8")).items():
         if _n not in ASSIGN or set(_w) != {"cases"} or not _w["cases"]:
@@ -1949,7 +1952,8 @@ _LOCAL_COMMIT = re.compile(r"(?<!local )(?<![\w-])((?:git )?commit) (?!0031b3e)(
 
 def local_commits(text: str) -> str:
     """16 December 2026: the source code is not published, so no commit named on a page is a public one; each reads as a local commit (0031b3e is the pinned commit of R metafor itself, which is public)."""
-    return _LOCAL_COMMIT.sub(lambda m: f"local {m.group(1)} {m.group(2)}", text)
+    # 16 December 2026: the folder of the CM.EL rerun has the name of a local branch; pages show a neutral folder name instead (the folder and the records keep their names)
+    return _LOCAL_COMMIT.sub(lambda m: f"local {m.group(1)} {m.group(2)}", text).replace("py-cmel-16dec", "cm-el-rerun-16dec")
 
 
 def write(path: Path, text: str):

@@ -816,9 +816,38 @@ print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls 
 def _cmel_r2_block():
     import csv as _csv
     _CM_PINS = {'setaside_cmel_16dec.json': '7be2a9b0a46bba110c34b3bc92d39ba4848dbd3b3aec70ea83feefbbfe3f0449', 'records/setaside-evidence-16dec/cmel/cmel-r2-evidence-R.tsv': '2807b886c1181a21915f4f1fcff97da7d7b5b396b80d7af95fa0a1dcdd174ff1', 'records/setaside-evidence-16dec/cmel/cmel-r2-evidence-port.tsv': '84f69c2532e0b461b86ed79337bf2368310484e4c8f0f32dd5a988ed345b31b0', 'records/setaside-evidence-16dec/cmel/case-elements.json': '47010acb76be536769d6fbbee7b91608c37ec21bced70b032a75274cc807cfcd'}
-    for _rel, _sha in _CM_PINS.items():
-        if _hl.sha256((gen.HERE / _rel).read_bytes()).hexdigest() != _sha:
-            claim_problems.append(f"{_rel} is not the pinned file of the CM.EL R2 wiring (SHA-256 differs): the evidence and the entries must stay on file unedited")
+    def _cm_pin_problems(_root):
+        _pp = []
+        for _rel, _sha in _CM_PINS.items():
+            _fp = _root / _rel
+            if not _fp.is_file():
+                _pp.append(f"{_rel} is missing: the pinned evidence and the entries of the CM.EL R2 wiring must stay on file")
+            elif _hl.sha256(_fp.read_bytes()).hexdigest() != _sha:
+                _pp.append(f"{_rel} is not the pinned file of the CM.EL R2 wiring (SHA-256 differs): the evidence and the entries must stay on file unedited")
+        return _pp
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _empty:
+        _cm_miss_ctl = len(_cm_pin_problems(Path(_empty))) == len(_CM_PINS)      # negative control: every pinned file missing gives one clean problem each, no traceback
+        import cmel16 as _c16
+        _old_dir = _c16.DIR
+        try:
+            _c16.DIR = Path(_empty)
+            try:
+                _c16.load()
+                _cm_miss_ctl = False
+            except FileNotFoundError:
+                pass
+        finally:
+            _c16.DIR = _old_dir
+    if not _cm_miss_ctl:
+        claim_problems.append("negative control (CM.EL R2): a missing pinned or evidence file was not reported cleanly")
+    _cm_pp = _cm_pin_problems(gen.HERE)
+    claim_problems.extend(_cm_pp)
+    if gen.CMEL_MISSING:
+        claim_problems.append(f"CM.EL R2 evidence file(s) missing: {gen.CMEL_MISSING}; the entries were not loaded")
+    if _cm_pp or gen.CMEL_MISSING:
+        print(f"CM.EL R2 entries: not checked ({len(_cm_pp)} pinned file problem(s), {len(gen.CMEL_MISSING)} evidence file(s) missing); negative control for a missing file: {_cm_miss_ctl}")
+        return
     _CM_V = {}
     for _fn in ("cmel-r2-evidence-R.tsv", "cmel-r2-evidence-port.tsv"):
         with (gen.HERE / "records" / "setaside-evidence-16dec" / "cmel" / _fn).open(encoding="utf-8") as _fh:
