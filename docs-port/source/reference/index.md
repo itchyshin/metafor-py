@@ -144,7 +144,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <tr><td><a href="weights.html"><code>weights</code></a></td><td>weights.rma.glmm, weights.rma.mh, weights.rma.mv, ...</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
 <tr><td><a href="residuals.html"><code>residuals</code></a></td><td>residuals.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="dfbetas.html"><code>dfbetas</code></a></td><td>dfbetas.rma.mv, dfbetas.rma.uni</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
-<tr><td><a href="vif.html"><code>vif</code></a></td><td>vif, vif.rma</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="vif.html"><code>vif</code></a></td><td>vif, vif.rma</td><td><span class="badge ok" title="Measured, 12 cases set aside">Measured, 12 cases set aside</span></td></tr>
 </tbody></table>
 ```
 
@@ -338,7 +338,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <tr><td><a href="RList.html"><code>RList</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RmaLs.html"><code>RmaLs</code></a> <span class="tag">type</span></td><td>class rma.ls</td><td><span class="badge ok" title="Measured, 9 cases set aside">Measured, 9 cases set aside</span></td></tr>
 <tr><td><a href="RmaUni.html"><code>RmaUni</code></a> <span class="tag">type</span></td><td>class rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="RmaMv.html"><code>RmaMv</code></a> <span class="tag">type</span></td><td>class rma.mv</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="RmaMv.html"><code>RmaMv</code></a> <span class="tag">type</span></td><td>class rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="RmaGlmm.html"><code>RmaGlmm</code></a> <span class="tag">type</span></td><td>class rma.glmm</td><td><span class="badge ok" title="Measured, 9 cases set aside">Measured, 9 cases set aside</span></td></tr>
 <tr><td><a href="ListRma.html"><code>ListRma</code></a> <span class="tag">type</span></td><td>class list.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="NamedVec.html"><code>NamedVec</code></a> <span class="tag">type</span></td><td>none</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
