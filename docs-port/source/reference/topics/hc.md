@@ -9,7 +9,7 @@ orphan: true
 # `hc`
 
 ```{raw} html
-<p class="rd-title">Meta-Analysis based on the Method by Henmi and Copas (2010)</p><p class="small">R help page <a href="hc.html"><code>hc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hc</code>, <code>hc.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hc.html"><code>hc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_hc.html"><code>render_hc</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="print.hc.rma.uni.html"><code>print.hc.rma.uni</code></a>)</span></li></ul>
+<p class="rd-title">Meta-Analysis based on the Method by Henmi and Copas (2010)</p><p class="small">R help page <a href="hc.html"><code>hc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/hc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>hc</code>, <code>hc.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../hc.html"><code>hc</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../render_hc.html"><code>render_hc</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span> <span class="small">(its main page is the help page <a href="print.hc.rma.uni.html"><code>print.hc.rma.uni</code></a>)</span></li></ul>
 ```
 
 ```{raw} html
@@ -140,8 +140,4 @@ rma   REML 0.3526  -0.6820 0.2013 -1.0766 -0.2874
 hc      DL 0.3325  -0.5145 0.2178 -0.9994 -0.0295 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hc(res, transf=np.exp))</code></p><pre class="out">    method   tau2 estimate  ci.lb  ci.ub 
 rma   REML 0.3526   0.5056 0.3408 0.7502 
 hc      DL 0.3325   0.5978 0.3681 0.9709 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hc.html#examples">the examples of the R help page <code>hc</code></a>.</p>
 ```

@@ -113,7 +113,3 @@ for key, sub, row in (("L36", "systematic", 18.5), ("L38", "random", 7.5), ("L40
     res = rma("yi", "vi", data=dat, subset=(alloc == sub))
     addpoly(res, row=row, mlab="RE Model for Subgroup", trace=tmp["trace"])
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/addpoly.rma.html#examples">the examples of the R help page <code>addpoly.rma</code></a>.</p>
-```

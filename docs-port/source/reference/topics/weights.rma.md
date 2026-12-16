@@ -123,7 +123,3 @@ print(np.round(np.asarray(weights(res, type="matrix"), dtype=float), 4))
  [0.     0.     0.     0.     0.     0.     0.     0.     0.     0.
   0.     0.     5.4887]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html#examples">the examples of the R help page <code>weights.rma</code></a>.</p>
-```

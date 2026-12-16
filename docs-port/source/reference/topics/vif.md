@@ -300,7 +300,3 @@ GVIF = 1.2339, GSIF = 1.0540
 2   3:4 2 1.2339 1.0540 0.23 
 3     5 1 1.9148 1.3838 0.87</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/vif.html#examples">the examples of the R help page <code>vif</code></a>.</p>
-```

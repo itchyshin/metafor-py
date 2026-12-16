@@ -226,7 +226,3 @@ print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())
 0  28.0  5.0  7.0  18.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(conv_2x2(sens=sens, spec=spec, ppv=ppv, npv=npv, ni=n).to_pandas())</code></p><pre class="out">     ai   bi   ci    di
 0  28.0  5.0  7.0  18.0</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/conv.2x2.html#examples">the examples of the R help page <code>conv.2x2</code></a>.</p>
-```

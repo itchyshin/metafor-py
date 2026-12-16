@@ -637,7 +637,3 @@ imag       2.1258  1.1857   1.7929  0.0730  -0.1981   4.4497   .
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.uni.html#examples">the examples of the R help page <code>rma.uni</code></a>.</p>
-```

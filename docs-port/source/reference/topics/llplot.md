@@ -88,7 +88,3 @@ llplot(measure="GEN", yi="yi", vi="vi", data=dat, lwd=1, refline=float("nan"), x
 
 ### create plot (Figure 2 in van Houwelingen, Zwinderman, & Stijnen, 1993)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/llplot.html#examples">the examples of the R help page <code>llplot</code></a>.</p>
-```

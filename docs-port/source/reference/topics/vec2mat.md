@@ -87,7 +87,3 @@ print(vec2mat(np.arange(1, 7), corr=False, dimnames=["A", "B", "C", "D"]))
  [ 2.  4. nan  6.]
  [ 3.  5.  6. nan]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/vec2mat.html#examples">the examples of the R help page <code>vec2mat</code></a>.</p>
-```

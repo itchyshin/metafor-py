@@ -237,7 +237,3 @@ Name: measure, dtype: str, &#x27;mi&#x27;: array([ 29.,  31.,  14.,  12., 144., 
        0.97082632, 0.9885859 , 0.96836523, 0.99488781, 0.98284074,
        0.96194453, 0.97191864])}</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/cmicalc.html#examples">the examples of the R help page <code>cmicalc</code></a>.</p>
-```

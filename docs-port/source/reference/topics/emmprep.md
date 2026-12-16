@@ -292,7 +292,3 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Degrees of freedom: 154 
 Value of tau^2:     0.0283 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/emmprep.html#examples">the examples of the R help page <code>emmprep</code></a>.</p>
-```

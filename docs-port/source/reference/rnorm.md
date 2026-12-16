@@ -5,7 +5,7 @@
 # `rnorm`
 
 ```{raw} html
-<p class="rd-title sig-summary">R: rnorm(n) with normal.kind = &quot;Inversion&quot; on the Mersenne-Twister stream of :mod:`metafor.r_rng`.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rnorm(n)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L596-L603">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">R: rnorm(n) with normal.kind = &quot;Inversion&quot; on the Mersenne-Twister stream of :mod:`metafor.r_rng`.</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rnorm(n)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/tr_rma_model_object_utilities.py#L623-L630">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -38,7 +38,7 @@
 <dl class="ev">
 <dt>Group</dt><dd>rnorm after set.seed (compared with the base R function, not a <code>metafor</code> function)</dd>
 <dt>R reference cases</dt><dd>6</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-wp5-r12))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>6 of the 6 R cases matched, 0 did not; 0 of the 6 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-wp5-r14))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

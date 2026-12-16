@@ -130,7 +130,3 @@ estimate      se     zval    pval    ci.lb    ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/labbe.html#examples">the examples of the R help page <code>labbe</code></a>.</p>
-```

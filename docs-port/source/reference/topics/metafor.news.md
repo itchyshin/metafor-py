@@ -62,7 +62,3 @@ orphan: true
 # The R NEWS is shown on this site under News.
 # ---- end of the part not run by default ----
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/metafor.news.html#examples">the examples of the R help page <code>metafor.news</code></a>.</p>
-```

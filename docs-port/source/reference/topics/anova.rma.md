@@ -9,7 +9,7 @@ orphan: true
 # `anova.rma`
 
 ```{raw} html
-<p class="rd-title">Likelihood Ratio and Wald-Type Tests for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="anova.rma.html"><code>anova.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/anova.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>anova</code>, <code>anova.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../anova.html"><code>anova</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../anova_mv.html"><code>anova_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+<p class="rd-title">Likelihood Ratio and Wald-Type Tests for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="anova.rma.html"><code>anova.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/anova.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>anova</code>, <code>anova.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../anova.html"><code>anova</code></a> <span class="badge ok" title="Measured, 7 cases set aside">Measured, 7 cases set aside</span></li><li><a href="../anova_mv.html"><code>anova_mv</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -349,8 +349,4 @@ Full     3 151.5334 159.3188 151.7861 -72.7667               745.4385
 Reduced  2 157.3625 162.5528 157.4875 -76.6813 7.8291 0.0051 745.4385 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(anova_mv(res, res0))</code></p><pre class="out">        df      AIC      BIC     AICc    logLik      LRT   pval       QE 
 Full     3 151.5334 159.3188 151.7861  -72.7667                 745.4385 
 Reduced  2 528.5630 533.7532 528.6880 -262.2815 379.0295 &lt;.0001 745.4385 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/anova.rma.html#examples">the examples of the R help page <code>anova.rma</code></a>.</p>
 ```

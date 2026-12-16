@@ -9,7 +9,7 @@ orphan: true
 # `plot.cumul.rma`
 
 ```{raw} html
-<p class="rd-title">Plot Method for &#x27;cumul.rma&#x27; Objects</p><p class="small">R help page <a href="plot.cumul.rma.html"><code>plot.cumul.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.cumul.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.cumul.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_cumul.html"><code>plot_cumul</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Plot Method for &#x27;cumul.rma&#x27; Objects</p><p class="small">R help page <a href="plot.cumul.rma.html"><code>plot.cumul.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.cumul.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.cumul.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_cumul.html"><code>plot_cumul</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -93,8 +93,4 @@ plot_cumul(sav)
 
 ### illustrate some other plot options
 plot_cumul(sav, yaxis="I2", ylim=[0, 100], transf=np.exp, xlim=[0.25, 0.55], lwd=5, cex=1.5, cols=["green", "blue", "red"])
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.cumul.rma.html#examples">the examples of the R help page <code>plot.cumul.rma</code></a>.</p>
 ```

@@ -9,7 +9,7 @@ orphan: true
 # `funnel`
 
 ```{raw} html
-<p class="rd-title">Funnel Plots</p><p class="small">R help page <a href="funnel.html"><code>funnel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/funnel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>funnel</code>, <code>funnel.rma</code>, <code>funnel.default</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../funnel.html"><code>funnel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Funnel Plots</p><p class="small">R help page <a href="funnel.html"><code>funnel</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/funnel.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>funnel</code>, <code>funnel.rma</code>, <code>funnel.default</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../funnel.html"><code>funnel</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -183,8 +183,4 @@ res = rma(measure="ZCOR", ri=ri, ni=ni, method="EE")   # use r-to-z transformed 
 for key, ya in zip(("L84", "L85", "L86", "L87", "L88", "L89", "L90", "L91", "L92", "L93"),
                    ("sei", "vi", "seinv", "vinv", "ni", "ninv", "sqrtni", "sqrtninv", "lni", "wi")):
     funnel(res, yaxis=ya, **D)
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/funnel.html#examples">the examples of the R help page <code>funnel</code></a>.</p>
 ```

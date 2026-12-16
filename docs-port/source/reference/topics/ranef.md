@@ -109,7 +109,3 @@ print(ranef(res))
 12  0.4298 0.4491 -0.4504  1.3100 
 13  0.5678 0.2821  0.0149  1.1207 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/ranef.html#examples">the examples of the R help page <code>ranef</code></a>.</p>
-```

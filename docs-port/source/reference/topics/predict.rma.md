@@ -248,7 +248,3 @@ print(predict(res, newmods={"sys": 1, "ran": 0, "abl": 30}))
  -0.7926 0.1941 -1.1729 -0.4122 -1.6293 0.0442 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, newmods={&quot;sys&quot;: 1, &quot;ran&quot;: 0, &quot;abl&quot;: 30}))</code></p><pre class="out">    pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
  -0.4666 0.2420 -0.9410 0.0078 -1.3501 0.4168 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/predict.rma.html#examples">the examples of the R help page <code>predict.rma</code></a>.</p>
-```

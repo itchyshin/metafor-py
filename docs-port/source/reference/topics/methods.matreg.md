@@ -9,7 +9,7 @@ orphan: true
 # `methods.matreg`
 
 ```{raw} html
-<p class="rd-title">Extractor Functions for Matreg Objects</p><p class="small">R help page <a href="methods.matreg.html"><code>methods.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>coef.matreg</code>, <code>vcov.matreg</code>, <code>sigma.matreg</code>, <code>confint.matreg</code>, <code>print.confint.matreg</code>, <code>logLik.matreg</code>, <code>AIC.matreg</code>, <code>BIC.matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../confint_matreg.html"><code>confint_matreg</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../sigma.html"><code>sigma</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+<p class="rd-title">Extractor Functions for Matreg Objects</p><p class="small">R help page <a href="methods.matreg.html"><code>methods.matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>coef.matreg</code>, <code>vcov.matreg</code>, <code>sigma.matreg</code>, <code>confint.matreg</code>, <code>print.confint.matreg</code>, <code>logLik.matreg</code>, <code>AIC.matreg</code>, <code>BIC.matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../confint_matreg.html"><code>confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../format_confint_matreg.html"><code>format_confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../print_confint_matreg.html"><code>print_confint_matreg</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../sigma.html"><code>sigma</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -145,8 +145,4 @@ intrcpt  34.0029 28.5896 39.4161
 hp       -0.0375 -0.0572 -0.0178 
 wt       -2.8786 -4.7323 -1.0248 
 am        2.0837 -0.7358  4.9032 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.logLik())</code></p><pre class="out">-73.06742037265235</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.AIC())</code></p><pre class="out">156.1348407453047</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(res.BIC())</code></p><pre class="out">163.46352025930332</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.matreg.html#examples">the examples of the R help page <code>methods.matreg</code></a>.</p>
 ```

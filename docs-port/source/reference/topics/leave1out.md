@@ -9,7 +9,7 @@ orphan: true
 # `leave1out`
 
 ```{raw} html
-<p class="rd-title">Leave-One-Out Diagnostics for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="leave1out.html"><code>leave1out</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>leave1out</code>, <code>leave1out.rma.uni</code>, <code>leave1out.rma.mh</code>, <code>leave1out.rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../leave1out.html"><code>leave1out</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Leave-One-Out Diagnostics for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="leave1out.html"><code>leave1out</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>leave1out</code>, <code>leave1out.rma.uni</code>, <code>leave1out.rma.mh</code>, <code>leave1out.rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../leave1out.html"><code>leave1out</code></a> <span class="badge ok" title="Measured, 5 cases set aside">Measured, 5 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -269,8 +269,4 @@ print(leave1out(res, transf=np.exp))
 -11   0.6120 -11.3135 0.0000 0.5621 0.6663 166.5326 0.0000 93.3947 15.1393 
 -12   0.6204 -11.7236 0.0000 0.5728 0.6719 166.0703 0.0000 93.3763 15.0973 
 -13   0.6155 -11.7960 0.0000 0.5679 0.6672 164.7427 0.0000 93.3229 14.9766 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html#examples">the examples of the R help page <code>leave1out</code></a>.</p>
 ```

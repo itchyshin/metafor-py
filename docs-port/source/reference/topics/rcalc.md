@@ -455,7 +455,3 @@ print(blsplit(V, dat["id"], np.round, [4])["3"])
  [ 0.0021 -0.002   0.0114 -0.0044  0.0165  0.0079]
  [ 0.0034  0.0001 -0.0027 -0.0066  0.0079  0.0196]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rcalc.html#examples">the examples of the R help page <code>rcalc</code></a>.</p>
-```

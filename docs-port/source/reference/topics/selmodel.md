@@ -1325,7 +1325,3 @@ delta.sev.1  estimate = 0.32  varcomp = 0.010
 delta.mod.2  estimate = 0.36  varcomp = 0.003
 delta.sev.2  estimate = 0.33  varcomp = 0.006</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/selmodel.html#examples">the examples of the R help page <code>selmodel</code></a>.</p>
-```

@@ -9,7 +9,7 @@ orphan: true
 # `regtest`
 
 ```{raw} html
-<p class="rd-title">Regression Test for Funnel Plot Asymmetry</p><p class="small">R help page <a href="regtest.html"><code>regtest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/regtest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>regtest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../regtest.html"><code>regtest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Regression Test for Funnel Plot Asymmetry</p><p class="small">R help page <a href="regtest.html"><code>regtest</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/regtest.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>regtest</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../regtest.html"><code>regtest</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -79,10 +79,6 @@ regtest(
 
 ```{raw} html
 <p class="small">R's examples translated to Python (from <code>examples/rd/regtest.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
-```
-
-```{raw} html
-<p class="note examples-missing"><strong>Not translated.</strong> The Python version does not include these calls of R's example: <code>coef()</code>.</p>
 ```
 
 ```{code-block} python
@@ -253,8 +249,4 @@ Model:     mixed-effects meta-regression model
 Predictor: standard error
 
 Test for Funnel Plot Asymmetry: z = -2.3198, p = 0.0204</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/regtest.html#examples">the examples of the R help page <code>regtest</code></a>.</p>
 ```

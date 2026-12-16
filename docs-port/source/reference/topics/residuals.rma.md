@@ -156,7 +156,3 @@ print(rstudent(res))
 12  1.1763 0.7867  1.4954 
 13  0.7315 0.3529  2.0730 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html#examples">the examples of the R help page <code>residuals.rma</code></a>.</p>
-```

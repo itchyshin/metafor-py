@@ -5,7 +5,7 @@
 # `aggregate_escalc`
 
 ```{raw} html
-<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1812-L2178">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Aggregate Multiple Estimates Within Studies</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.aggregate_escalc(</span><span class="sig-l">    x, cluster=None, time=None, obs=None, V=None, struct=&quot;CS&quot;, rho=None,</span><span class="sig-l">    phi=None, weighted=True, checkpd=True, fun=None, na_rm=True, addk=False,</span><span class="sig-l">    subset=None, select=None, digits, var_names=None</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/escalc_methods.py#L1818-L2184">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -300,10 +300,6 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
        125.        ])}</pre></details>
 ```
 
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html#examples">the examples of the R help page <code>aggregate.escalc</code></a>.</p>
-```
-
 ## Compared with R
 
 ```{raw} html
@@ -311,14 +307,15 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
 <dl class="ev">
 <dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
 <dt>R reference cases</dt><dd>46</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 13 December 2026 on the committed source of the package (git commit 9c23b26f, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind; comparison folder docs-wire-py-14dec/escalc))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">On 13 December 2026 the Python side alone was run again on the committed source of git commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): 12 cases changed to matched and none to not matched; the comparison as a whole now matches 1419 of 1419 cases (1407 before). </p>
 <dl class="ev">
 <dt>Group</dt><dd>aggregate_escalc (aggregate of three escalc data sets)</dd>
 <dt>R reference cases</dt><dd>3</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 compared cases matched, 0 did not; first comparison 3 of 3; previous rerun 3 of 3 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0); post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-measure-attr-r12))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>3 of the 3 compared cases matched, 0 did not; first comparison 3 of 3; previous rerun 3 of 3 (first comparison on 6 December 2026 (256 of 283), blind as to the tolerances and the comparison script; first post-fix rerun the same day of the Python side only (258 of 283); second post-fix rerun the same day of the Python side only (283 of 283), against the same stored R results and tolerances, not blind to the fixes, which are the two changes the first comparison itself proposed (R 4.6.0, <code>metafor</code> 5.3.4, metadat 1.6.0); post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-measure-attr-r14))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

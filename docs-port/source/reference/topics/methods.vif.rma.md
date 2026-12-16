@@ -9,7 +9,7 @@ orphan: true
 # `methods.vif.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for &#x27;vif.rma&#x27; Objects</p><p class="small">R help page <a href="methods.vif.rma.html"><code>methods.vif.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span> <span class="small">(its main page is the help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a>)</span></li></ul>
+<p class="rd-title">Methods for &#x27;vif.rma&#x27; Objects</p><p class="small">R help page <a href="methods.vif.rma.html"><code>methods.vif.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.vif.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_vif.html"><code>as_data_frame_vif</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge ok" title="Measured, 34 cases set aside">Measured, 34 cases set aside</span> <span class="small">(its main page is the help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a>)</span></li></ul>
 ```
 
 ```{raw} html
@@ -95,8 +95,4 @@ allocsystematic     5 1 2.019317 1.421027</pre><p class="small ex-call">Printed 
 1 ablat     2 1 1.769732 1.330313
 2 alloc   4:5 2 1.233922 1.053955
 3  year     3 1 1.914820 1.383770</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.vif.rma.html#examples">the examples of the R help page <code>methods.vif.rma</code></a>.</p>
 ```

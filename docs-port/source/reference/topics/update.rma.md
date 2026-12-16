@@ -236,7 +236,3 @@ ablat      -0.030  0.005  -5.583  &lt;.001  -0.040  -0.019  ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/update.rma.html#examples">the examples of the R help page <code>update.rma</code></a>.</p>
-```

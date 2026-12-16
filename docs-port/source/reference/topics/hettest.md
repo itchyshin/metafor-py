@@ -116,7 +116,3 @@ Bootstrapping:     Yes (1000/1000 iterations)
 
 X^2(df = 47) = 73.2355, p = 0.0650</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/hettest.html#examples">the examples of the R help page <code>hettest</code></a>.</p>
-```

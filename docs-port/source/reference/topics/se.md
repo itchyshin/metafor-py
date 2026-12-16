@@ -9,7 +9,7 @@ orphan: true
 # `se`
 
 ```{raw} html
-<p class="rd-title">Extract the Standard Errors from Fitted Models</p><p class="small">R help page <a href="se.html"><code>se</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/se.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>se</code>, <code>se.default</code>, <code>se.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../se.html"><code>se</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../se_default.html"><code>se_default</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../se_rma.html"><code>se_rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Extract the Standard Errors from Fitted Models</p><p class="small">R help page <a href="se.html"><code>se</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/se.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>se</code>, <code>se.default</code>, <code>se.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../se.html"><code>se</code></a> <span class="badge ok" title="Measured, 21 cases set aside">Measured, 21 cases set aside</span></li><li><a href="../se_default.html"><code>se_default</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../se_rma.html"><code>se_rma</code></a> <span class="badge ok" title="Measured, 21 cases set aside">Measured, 21 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -116,8 +116,4 @@ year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(coef(res).format())</code></p><pre class="out">     intrcpt        ablat         year 
 -3.545505079 -0.028011275  0.001907557 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(se(res).format())</code></p><pre class="out">    intrcpt       ablat        year 
 29.09587983  0.01023404  0.01468382 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/se.html#examples">the examples of the R help page <code>se</code></a>.</p>
 ```

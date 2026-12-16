@@ -105,6 +105,11 @@ _F7_PREV = {k: _F[k] for k in _R7_LANE}
 _F.update({k: f'record-r7-{k}.json' for k in _R7_LANE})
 _F['rt'] = 'record-r7b-rt.json'     # 16 December 2026 (planning/w5/py-mvopt-16dec): the 15 December record with the harness repair of the rma.mv 'dist' slot (two cases changed to matched)
 _F['bt'] = 'record-r7b-bt.json'     # 16 December 2026: the full rerun of the bias-tests comparison at the commit that carries the print path of vif for rma.ls fits (three printed-text cases changed to matched)
+# 16 December 2026 (py-cmel-16dec): the comparisons whose outcomes changed in the rerun on commit d4133665 (branch py-cmel-16dec; the only source change against d85341f4 is the default Hessian of
+# rma_glmm(model = "CM.EL", method = "ML"), owner ruling of 16 December 2026).  Records made by planning/w5/py-cmel-16dec/scripts/make_r8_records.py.  The r7 record each supersedes stays in records/fresh.
+_R8_LANE = {'mh': 'py-cmel-16dec/mh'}
+_F7_NOWNAME = {k: _F[k] for k in _R8_LANE}      # the r7 record names (the retired set-aside entries name them)
+_F.update({k: f'record-r8-{k}.json' for k in _R8_LANE})
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -214,7 +219,8 @@ def _copy(src: Path, dst: Path, dry: bool) -> str:
 if any(not (DIR / v).exists() for v in _F.values()) or any(not (DIR / fn).exists() for olds in _PRIOR.values() for _w, fn, _l in olds):
     sync()          # first use: copy the records from the lane folders
 _J = {k: json.loads((DIR / v).read_text(encoding="utf-8")) for k, v in _F.items()}
-_J7_NOW = {k: _J[k] for k in _R7_LANE}     # the post-fix rerun of 15 December 2026 (commit d85341f4); swapped in by build()
+_J7_NOW = {k: (json.loads((DIR / _F7_NOWNAME[k]).read_text(encoding="utf-8")) if k in _R8_LANE else _J[k]) for k in _R7_LANE}     # the post-fix rerun of 15 December 2026 (commit d85341f4); swapped in by build()
+_J8_NOW = {k: _J[k] for k in _R8_LANE}     # the post-fix rerun of 16 December 2026 (commit d4133665); swapped in by build() after the r7 records
 
 
 def _narr(fid: str, d: dict) -> dict:
@@ -594,7 +600,25 @@ def _r7_sentence(fid: str) -> str:
             f"rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): "
             f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched"
             + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched")
-            + f"; the comparison as a whole now matches {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)." + ((" " + _R7_REPAIR[fid]) if fid in _R7_REPAIR else ""))
+            + f"; the comparison as a whole {'then matched' if fid in _R8_LANE else 'now matches'} {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)." + ((" " + _R7_REPAIR[fid]) if fid in _R7_REPAIR else ""))
+
+
+_R8_WHO = ("; post-fix rerun of 16 December 2026 on the committed source of the package (git commit d4133665, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, "
+           "on macOS arm64 with the rma_mv R-order path on and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder {lane})")
+
+
+def _r8_sentence(fid: str) -> str:
+    """The rerun of 16 December 2026 on commit d4133665, read from the record (its rerun_16dec_flips block, made from the outcome of every case in the two runs)."""
+    r = _J8_NOW[fid]["rerun_16dec_flips"]
+    fx, rg = r["to_matched"], r["to_not_matched"]
+    ids = lambda v: ", ".join(v[:8]) + (f" and {len(v) - 8} more" if len(v) > 8 else "")
+    return (f" On 16 December 2026 the Python side alone was run again on the committed source of git commit d4133665 ({_r7_stack(fid)}; the rma_mv R-order path on; rma_glmm on its lme4-exact arithmetic; the only change "
+            f"of the source against the run of 15 December 2026 is the default Hessian of rma_glmm(model = \"CM.EL\", method = \"ML\"), set by the owner's ruling of 16 December 2026), against the same stored R results and tolerances (post-fix rerun, not blind): "
+            f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched ({ids(fx)})" if fx else
+            f" On 16 December 2026 the Python side alone was run again on the committed source of git commit d4133665 (same stack; the only change of the source against the run of 15 December 2026 is the default Hessian of "
+            f"rma_glmm(model = \"CM.EL\", method = \"ML\"), owner ruling of 16 December 2026), against the same stored R results and tolerances (post-fix rerun, not blind): no case changed to matched")\
+        + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched") \
+        + f"; the comparison as a whole now matches {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)."
 
 
 def _r7_state(fid: str) -> str:
@@ -605,6 +629,14 @@ def _r7_state(fid: str) -> str:
                 "its source differs from that of local commit d85341f4 only in the print path of vif for rma.ls fits); earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
     assert d.get("port_commit", "").startswith("d85341f4"), fid
     return (f"State of the package at run time: the counts given here are from the rerun of 15 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d85341f4 (not a released version); "
+            "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
+
+
+def _r8_state(fid: str) -> str:
+    """Run-state sentence of a comparison whose counts come from the post-fix rerun of 16 December 2026 on commit d4133665."""
+    d = _J8_NOW[fid]
+    assert d.get("port_commit", "").startswith("d4133665"), fid
+    return (f"State of the package at run time: the counts given here are from the rerun of 16 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d4133665 (not a released version); "
             "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
 
 
@@ -644,6 +676,9 @@ def _entry(key, fid, cases, passes, tol, label, py, gap, note, who, r_err, r_sam
     if fid in _R7_LANE:
         who = (who or "") + _R7_WHO.format(lane=_R7_LANE[fid])
         note = (note + " " if note else "") + _r7_sentence(fid).strip()
+    if fid in _R8_LANE:
+        who = (who or "") + _R8_WHO.format(lane=_R8_LANE[fid])
+        note = (note + " " if note else "") + _r8_sentence(fid).strip()
     e = dict(file_id=fid, cases=cases, passes=passes, tol=tol, gaps=gaps, label=label, rc=f"{cases}", py=py, gap=gap, note=note, who=who,
              r_err=r_err, r_err_same=r_same, max_gap=max_gap, count_issues=count_issues, tol_issue=tol_issue, set_aside=set_aside, failed_ids=None if failed_ids is None else list(failed_ids))
     e["line"] = quote_row(key, e)
@@ -1610,6 +1645,8 @@ def _w2_hist(fid: str) -> list:
     h = [(what, {r["key"]: r for r in _w2_rows(fid, pd)}) for what, pd in _PJ.get(fid, [])]
     if fid in _R7_LANE:
         h.append(("rerun of 13 December" if _F7_PREV[fid].startswith("record-r6-") else "previous rerun", {r["key"]: r for r in _w2_rows(fid, _J7_PREV[fid])}))
+    if fid in _R8_LANE:
+        h.append(("rerun of 15 December", {r["key"]: r for r in _w2_rows(fid, _J7_NOW[fid])}))
     return h
 
 
@@ -2176,7 +2213,7 @@ def _build_w2(fid: str) -> dict:
             _last = [w for w, rows in hist if key in rows][-1]
             py += f"; first comparison {pr_first(hist, key)}" + (f"; {len(regr)} regression{'' if len(regr) == 1 else 's'} (matched in the {_last}, not matched now)" if regr else "")
             extra.insert(0, hsent)
-        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r7_state(fid) if fid in _R7_LANE else _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
+        note = " ".join(x for x in [_W2_NOTE[fid], _W2_VERIF[fid], *extra, _r8_state(fid) if fid in _R8_LANE else _r7_state(fid) if fid in _R7_LANE else _r6_state(fid) if fid in _R6_LANE else _r5_state(fid) if fid in _R5_LANE else _OE_STATE_8 if fid == "oe" else _OE_STATE if fid == "as" else _OE_STATE_8 if fid in ("rt", "rc", "pl") else _W2_STATE] if x)
         sa = _set_aside(fid, d, ids)
         out[key] = _entry(key, fid, cases, passes, tol, r["label"], py, gap, note, _W2_WHO_RERUN.get(fid) or _W2_WHO,
                           r_err, r_same, mg, ci, tol_issue, failed > 0 and not sa, sa, failed_ids=ids)
@@ -2758,6 +2795,7 @@ def build() -> dict:
     out = {}
     REGRESSIONS.clear()
     _J.update(_J7_NOW)      # the records of the post-fix rerun of 15 December 2026 (commit d85341f4); the narratives above were built from the records they supersede
+    _J.update(_J8_NOW)      # the records of the post-fix rerun of 16 December 2026 (commit d4133665)
     for key, fid, path, prop_key, tol, label, gap, note in _SPEC:
         d = _J[fid]
         entry = _walk(d, path)
@@ -2796,6 +2834,9 @@ def build() -> dict:
         if fid in _R7_LANE:
             who = (who or "") + _R7_WHO.format(lane=_R7_LANE[fid])
             note = (note + " " if note else "") + _r7_sentence(fid).strip()
+        if fid in _R8_LANE:
+            who = (who or "") + _R8_WHO.format(lane=_R8_LANE[fid])
+            note = (note + " " if note else "") + _r8_sentence(fid).strip()
         out[key] = dict(file_id=fid, cases=cases, passes=passes, tol=tol if tol_ok else None, gaps=bool(prop["gaps"]), label=label, rc=f"{cases}", py=py,
                         gap=gap or ("none among the cases run" if not failed else ""), note=note, who=who, r_err=r_err, r_err_same=r_same, max_gap=mg,
                         count_issues=_base_issues(cases, passes, r_err, r_same),

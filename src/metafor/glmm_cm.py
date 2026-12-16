@@ -15,8 +15,11 @@ Hessian from numDeriv.  Here the same likelihood is evaluated exactly:
   (exponential-family structure), instead of R's optimizer and numerical Hessian;
 * ML: the integral over u_i is evaluated once-per-fit on a fixed fine composite Gauss-Legendre grid of
   log-odds-ratio values (the log-pmf on the grid does not depend on the parameters), and the Hessian of the
-  (beta, log tau^2) objective is taken as R takes it: numDeriv::hessian (Richardson, R's method.args = hessianCtrl,
-  r = 16 unless given) or pracma::hessian (h = hessianCtrl$h) by hesspack, through _numderiv.hessian_by_pack.
+  (beta, log tau^2) objective is taken as R takes it: numDeriv::hessian (Richardson, R's method.args = hessianCtrl) or
+  pracma::hessian (h = hessianCtrl$h) by hesspack, through _numderiv.hessian_by_pack, EXCEPT that R's DEFAULT Hessian (no
+  hessianCtrl, no hesspack: r = 16) is not copied: it is taken with r = 4 and, on the nlminb path, with the integral to 1e-10
+  (R: 1.2e-4).  R's default Hessian of this likelihood is noise limited and its own other settings contradict it (owner
+  ruling of 16 December 2026).  A Hessian the user asks for is computed as R computes it.
 
 Optimizer-dependent quantities (beta, tau^2, log-likelihoods): the 13 optimizers of R agree with each other only
 to about 1e-5 in the oracle.  With optimizer="nlminb" (R's default) the ML model is fitted as R fits it (PYFIX19):
@@ -37,6 +40,11 @@ from . import _numderiv
 from .rma_uni import NotImplementedInPort
 
 _POW = 12
+# accurate Hessian of the CM.EL ML objective (owner ruling of 16 December 2026), used when the user gave no hessianCtrl and no
+# hesspack: integral tolerance, subdivisions, and the number of Richardson iterations (R's default there is 16)
+_HESS_RELTOL = 1e-10
+_HESS_SUBDIV = 500
+_R_HESS = 4
 _LO, _HI = math.log(10.0 ** -_POW), math.log(10.0 ** _POW)
 
 
@@ -315,6 +323,8 @@ def fit_cm_el(c, base):
             # integrate() (QUADPACK); R's convergence check and message
             from ._optim import nlminb as _nlminb
             f = _RObjective(T, X, p, intCtrl)
+            f_hess = _RObjective(T, X, p, dict(intCtrl, **{"rel.tol": _HESS_RELTOL,
+                                                           "subdivisions": max(int(intCtrl.get("subdivisions", 100)), _HESS_SUBDIV)}))
             rn = _nlminb(par0, f, control=c.get("control_ctrl", {}).get("optCtrl") or None, check=False)
             if rn["convergence"] != 0:
                 raise ValueError("Cannot fit ML model. Optimizer (nlminb) did not achieve convergence "
@@ -347,8 +357,18 @@ def fit_cm_el(c, base):
             h_ML = None
         else:
             # R: numDeriv::hessian(.dnchg, x=res.ML$par, method.args=hessianCtrl, ...) (r = 16 unless given) or
-            # pracma::hessian(.dnchg, x0=res.ML$par, h=hessianCtrl$h, ...), by con$hesspack
-            h_ML = _numderiv.hessian_by_pack(f, par, hesspack, hessianCtrl, r=16)
+            # pracma::hessian(.dnchg, x0=res.ML$par, h=hessianCtrl$h, ...), by con$hesspack.  The DEFAULT Hessian is NOT copied
+            # (owner ruling of 16 December 2026, planning/w5/cmel-sheet-16dec/SHEET.md, option B): at r = 16 the Hessian of this
+            # likelihood is noise limited (dat.bcg: QE.Wld 268.45 against 163.09 from R's own r = 4 to 12, pracma, calculus and
+            # the exact form; se off by up to 5.7 % on small data sets).  When the user gave no hessianCtrl and no hesspack, the
+            # Hessian is taken at the same point from an accurate objective (QUADPACK to 1e-10 instead of R's integrate()
+            # default 1.2e-4) with r = 4, which matches R's own non-default settings to about 1e-7.  A Hessian the user asks
+            # for is computed as R computes it (R's objective, R's recipe).
+            if c.get("hessian_default", False):
+                h_ML = _numderiv.hessian_by_pack(f_hess if optimizer == "nlminb" else f, par, hesspack, dict(hessianCtrl, r=_R_HESS),
+                                                 r=_R_HESS)
+            else:
+                h_ML = _numderiv.hessian_by_pack(f, par, hesspack, hessianCtrl, r=16)
         out["ll_ML"] = ll_ML
         out["optim"] = dict(par=par, nit=r.nit, success=r.success, message=str(r.message))
 

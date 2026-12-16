@@ -9,7 +9,7 @@ orphan: true
 # `mfopt`
 
 ```{raw} html
-<p class="rd-title">Getting and Setting Package Options</p><p class="small">R help page <a href="mfopt.html"><code>mfopt</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>getmfopt</code>, <code>setmfopt</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../getmfopt.html"><code>getmfopt</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../setmfopt.html"><code>setmfopt</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Getting and Setting Package Options</p><p class="small">R help page <a href="mfopt.html"><code>mfopt</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>getmfopt</code>, <code>setmfopt</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../getmfopt.html"><code>getmfopt</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../setmfopt.html"><code>setmfopt</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -83,8 +83,4 @@ print(getmfopt())
 
 ```{raw} html
 <details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (4 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt())</code></p><pre class="out">{&#x27;check&#x27;: True, &#x27;silent&#x27;: False, &#x27;space&#x27;: True, &#x27;theme&#x27;: &#x27;default&#x27;}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt(&quot;space&quot;))</code></p><pre class="out">True</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt())</code></p><pre class="out">{&#x27;check&#x27;: True, &#x27;silent&#x27;: False, &#x27;space&#x27;: False, &#x27;theme&#x27;: &#x27;default&#x27;}</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(getmfopt())</code></p><pre class="out">{&#x27;check&#x27;: True, &#x27;silent&#x27;: False, &#x27;space&#x27;: True, &#x27;theme&#x27;: &#x27;default&#x27;}</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/mfopt.html#examples">the examples of the R help page <code>mfopt</code></a>.</p>
 ```

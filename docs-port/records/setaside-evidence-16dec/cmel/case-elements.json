@@ -1,0 +1,101 @@
+{
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/se": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "se"
+  ],
+  "fails": [
+   "se[1]: R 0.18986420700178 | Python 0.18984492990652291 (abs 1.93e-05, rel 0.000102)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/zval": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "zval"
+  ],
+  "fails": [
+   "zval[1]: R 1.7063464026675701 | Python 1.7065196683846593 (abs 0.000173, rel 0.000102)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/pval": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "pval"
+  ],
+  "fails": [
+   "pval[1]: R 0.087943603335691206 | Python 0.087911367519113492 (abs 3.22e-05, rel 0.000367)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/ci.lb": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "ci.lb"
+  ],
+  "fails": [
+   "ci.lb[1]: R -0.048152901063928201 | Python -0.048115118435727633 (abs 3.78e-05, rel 0.000785)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/ci.ub": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "ci.ub"
+  ],
+  "fails": [
+   "ci.ub[1]: R 0.696101114289566 | Python 0.69606333209290439 (abs 3.78e-05, rel 5.43e-05)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/vb": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "vb"
+  ],
+  "fails": [
+   "vb[1]: R 0.036048417100414898 | Python 0.0360410974112126 (abs 7.32e-06, rel 0.000203)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/se.tau2": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "se.tau2"
+  ],
+  "fails": [
+   "se.tau2[1]: R 0.159700943901222 | Python 0.15964711966057882 (abs 5.38e-05, rel 0.000337)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/QM": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "QM"
+  ],
+  "fails": [
+   "QM[1]: R 2.9116180458965601 | Python 2.9122093785836869 (abs 0.000591, rel 0.000203)"
+  ]
+ },
+ "RmaGlmm/rtype_rma_glmm_fresh/a/g_cmel/el/QMp": {
+  "lane": "rt",
+  "data": "rtT",
+  "method": "ML",
+  "elements": [
+   "QMp"
+  ],
+  "fails": [
+   "QMp[1]: R 0.087943603335691095 | Python 0.087911367519113937 (abs 3.22e-05, rel 0.000367)"
+  ]
+ }
+}

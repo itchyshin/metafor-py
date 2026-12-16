@@ -13,7 +13,7 @@ html_static_path = [str(Path(__file__).resolve().parent.parent / "assets")]
 html_css_files = ["site.css", "extra.css", "plots.css", "guide.css"]
 # math in the help-page text ($...$ and \(...\)) is typeset by MathJax
 html_js_files = ["mathjax-config.js", ("https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js", {"defer": "defer", "id": "MathJax-script"})]
-html_context = {"build_date": "2026-12-09", "dataset_line": "This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations."}
+html_context = {"build_date": "2026-12-16", "dataset_line": "This build of the package contains dataset files (metafor/data, from the metadat package); their licence status is described under Limitations."}
 html_show_copyright = False
 html_show_sphinx = False
 html_copy_source = False

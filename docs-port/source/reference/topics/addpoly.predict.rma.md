@@ -106,7 +106,3 @@ addpoly(x, efac=1.2, col="gray", addpred=True,
 fo["trace"].abline(h=0)
 fo["trace"].text(-9, -1, "Model-Based Estimates:", pos=4, cex=0.9, font=2)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/addpoly.predict.rma.html#examples">the examples of the R help page <code>addpoly.predict.rma</code></a>.</p>
-```

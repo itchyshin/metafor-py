@@ -178,7 +178,3 @@ print(summary_escalc(dat, transf=np.exp))
 12 0.3737 6.5284 
 13 0.5821 1.6593 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html#examples">the examples of the R help page <code>print.escalc</code></a>.</p>
-```

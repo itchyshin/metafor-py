@@ -7,7 +7,7 @@ In R: [`rma.uni`](https://wviechtb.github.io/metafor/reference/rma.uni.html) is 
 ```
 
 ```{raw} html
-<p>Every block below was run by the generator when this page was built (2026-12-09, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, package commit <code>faaeed85</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>
+<p>Every block below was run by the generator when this page was built (2026-12-16, Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, package commit <code>d4133665</code>). The numbers are invented, only to show the syntax, and the output is the real output of that run. It was not compared with R here; the R comparisons are on the <a href="verification.html">Verification</a> page. Under each output, a <strong>Reading this</strong> line says in plain words what the printed numbers mean.</p>
 ```
 
 ## Load the module
@@ -108,7 +108,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 ```{raw} html
 <p>regtest is an Egger-type regression test for funnel-plot asymmetry, a possible sign of publication bias. It returns an object indexed by R&#x27;s element names; here we print two of its entries.</p><pre class="code">rt = mp.regtest(fit)
-print({&quot;zval&quot;: rt[&quot;zval&quot;], &quot;pval&quot;: rt[&quot;pval&quot;]})</pre><p class="small">Output:</p><pre class="out">{&#x27;zval&#x27;: -2.625333830409844, &#x27;pval&#x27;: 0.0086564050098774}</pre><p class="note"><strong>Reading this.</strong> Funnel-plot asymmetry (small studies with weak results missing) can be a sign of publication bias. A small p-value suggests asymmetry; here p = 0.0087, so these invented data look asymmetric. A test like this can only point to a possible problem; it cannot prove bias, and with six studies it has little power.</p>
+print({&quot;zval&quot;: rt[&quot;zval&quot;], &quot;pval&quot;: rt[&quot;pval&quot;]})</pre><p class="small">Output:</p><pre class="out">{&#x27;zval&#x27;: -2.6253338304098444, &#x27;pval&#x27;: 0.008656405009877388}</pre><p class="note"><strong>Reading this.</strong> Funnel-plot asymmetry (small studies with weak results missing) can be a sign of publication bias. A small p-value suggests asymmetry; here p = 0.0087, so these invented data look asymmetric. A test like this can only point to a possible problem; it cannot prove bias, and with six studies it has little power.</p>
 ```
 
 ## A forest plot layout

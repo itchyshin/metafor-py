@@ -161,7 +161,3 @@ print(predict(res, transf=transf_exp_int))
  0.5724 0.4024 0.8142 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_exp_int))</code></p><pre class="out">   pred  ci.lb  ci.ub 
  0.5724 0.4024 0.8142 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/transf.html#examples">the examples of the R help page <code>transf</code></a>.</p>
-```

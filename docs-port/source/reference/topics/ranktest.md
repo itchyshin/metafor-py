@@ -103,7 +103,3 @@ Kendall&#x27;s tau = 0.0256, p = 0.9524</pre><p class="small ex-call">Printed by
 
 Kendall&#x27;s tau = 0.0256, p = 0.9524</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/ranktest.html#examples">the examples of the R help page <code>ranktest</code></a>.</p>
-```

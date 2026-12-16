@@ -105,7 +105,3 @@ pers      5.6780  1.00
 imag      1.1554  0.47 
 meta      4.5333  1.00 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.vif.rma.html#examples">the examples of the R help page <code>plot.vif.rma</code></a>.</p>
-```

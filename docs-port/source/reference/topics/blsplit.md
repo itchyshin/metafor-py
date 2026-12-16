@@ -129,7 +129,3 @@ print(first2(blsplit(V, cluster=np.asarray(dat["study"], float), fun=np.round, a
        [0.006, 0.008, 0.004],
        [0.005, 0.004, 0.006]])}</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/blsplit.html#examples">the examples of the R help page <code>blsplit</code></a>.</p>
-```

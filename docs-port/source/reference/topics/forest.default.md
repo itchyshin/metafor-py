@@ -125,7 +125,3 @@ forest(yi, vi, slab=slab, atransf=np.exp, at=at5, xlim=(-10, 8), order=bcg["abla
 
 ### see also examples for the forest.rma function
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/forest.default.html#examples">the examples of the R help page <code>forest.default</code></a>.</p>
-```
