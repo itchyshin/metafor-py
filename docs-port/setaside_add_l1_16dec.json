@@ -1,0 +1,164 @@
+{
+ "confint_selmodel": {
+  "cases": {
+   "profmat_confint_selmodel": [
+    {
+     "case": "csel/bcg-beta/all/print",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed line differs: R prints \"delta.1   1.4925 0.6114 3.7695 \" and this package prints \"delta.1   1.4925 0.6114 3.7138 \". The value behind the line is case csel/bcg-beta/all, set aside under R1 because R's own value turns NA or moves under the jitter. Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's text in 2 of the 20 seeds."
+    }
+   ]
+  }
+ },
+ "dfbetas": {
+  "cases": {
+   "ri_dfbetas_fresh": [
+    {
+     "case": "uzy_DL/dfbetas/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the 8 differing printed tokens (R -0.0000, this package 0.0000; R 0.0000, this package -0.0000). The value case behind it, uzy_DL/dfbetas/default, matches R within the record's tolerance (kind A), by at most 3.61e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 to 15 of the 20 seeds, depending on the token."
+    },
+    {
+     "case": "uzy_FE/dfbetas/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the 8 differing printed tokens (R -0.0000, this package 0.0000; R 0.0000, this package -0.0000). The value case behind it, uzy_FE/dfbetas/default, matches R within the record's tolerance (kind A), by at most 3.61e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 to 15 of the 20 seeds, depending on the token."
+    },
+    {
+     "case": "uzy_REML/dfbetas/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the 8 differing printed tokens (R -0.0000, this package 0.0000; R 0.0000, this package -0.0000). The value case behind it, uzy_REML/dfbetas/default, matches R within the record's tolerance (kind B), by at most 3.61e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 to 15 of the 20 seeds, depending on the token."
+    }
+   ]
+  }
+ },
+ "hettest": {
+  "cases": {
+   "biasall_hettest": [
+    {
+     "case": "uk2_REML/hettest/boot=False",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): this package returns NA where R returns a number at 2 elements (statistic and pval). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored result), R's own result turns NA in 12 of the 20 seeds and is a number in 8; R's NA or number status is this package's in 12 of the 20 seeds. R1 covers a result of R that turns NA under this change; the numeric move-to-gap rule is not defined at a position where one side is NA. By the owner's ruling of 16 December 2026 the hold on hettest is released and these two k = 2 REML cases are set aside under R1."
+    },
+    {
+     "case": "uk2_REML/hettest/boot=False,test=wald",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): this package returns a number where R returns NA at 2 elements (statistic and pval). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored result), R's own result turns NA in 10 of the 20 seeds and is a number in 10; R's NA or number status is this package's in 10 of the 20 seeds. Where R and this package both return numbers they agree within the record's tolerance. R1 covers a result of R that turns NA under this change; the numeric move-to-gap rule is not defined at a position where one side is NA. By the owner's ruling of 16 December 2026 the hold on hettest is released and these two k = 2 REML cases are set aside under R1."
+    }
+   ]
+  }
+ },
+ "labbe": {
+  "cases": {
+   "plots_labbe": [
+    {
+     "case": "l.legend.lty3",
+     "rule": "R2",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): labbe(pi = TRUE, ci = TRUE, legend = TRUE) with a three-element lty. R's labbe.rma builds sel <- c(lty != \"blank\" & lty != 0, ci, pi), which is five entries long for four legend items, so R's legend call receives 5 items, 1 of them NA (live R 5.3-4; the default two-element lty gives 4 items). This package draws 4 items and does not copy the fault. By the owner's ruling of 16 December 2026 this R2 case is set aside."
+    }
+   ]
+  }
+ },
+ "render_fsn": {
+  "cases": {
+   "biasall_render_fsn": [
+    {
+     "case": "VK2/fsn/vi,type=General,method=DL/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in one unit in the last printed digit at the one differing printed token (R 0.0171, this package 0.0170). The value case behind it, VK2/fsn/vi,type=General,method=DL, matches R within the record's tolerance (kind B), by at most 5.27e-16 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 of the 20 seeds."
+    },
+    {
+     "case": "uk2_DL/fsn/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in one unit in the last printed digit at the one differing printed token (R 0.0171, this package 0.0170). The value case behind it, uk2_DL/fsn/default, matches R within the record's tolerance (kind A), by at most 5.27e-16 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 of the 20 seeds."
+    },
+    {
+     "case": "uk2_DL/fsn/type=General/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in one unit in the last printed digit at the one differing printed token (R 0.0171, this package 0.0170). The value case behind it, uk2_DL/fsn/type=General, matches R within the record's tolerance (kind B), by at most 5.27e-16 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 of the 20 seeds."
+    },
+    {
+     "case": "uk2_DL/fsn/type=Orwin/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in one unit in the last printed digit at the one differing printed token (R 0.0171, this package 0.0170). The value case behind it, uk2_DL/fsn/type=Orwin, matches R within the record's tolerance (kind A), by at most 5.27e-16 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 of the 20 seeds."
+    },
+    {
+     "case": "uk2_DL/fsn/type=Rosenberg/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in one unit in the last printed digit at the one differing printed token (R 0.0171, this package 0.0170). The value case behind it, uk2_DL/fsn/type=Rosenberg, matches R within the record's tolerance (kind A), by at most 5.27e-16 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 of the 20 seeds."
+    }
+   ]
+  }
+ },
+ "render_hettest": {
+  "cases": {
+   "biasall_render_hettest": [
+    {
+     "case": "uk2_REML/hettest/boot=False,test=wald/print",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed line differs: R prints \"X^2(df = 1) = NA, p = NA\" and this package prints \"X^2(df = 1) = -0.0000, p = 1.0000\". The value behind the line is case uk2_REML/hettest/boot=False,test=wald, set aside under R1 because R's own value turns NA or moves under the jitter. Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's text in 4 of the 20 seeds."
+    },
+    {
+     "case": "uk2_REML/hettest/boot=False/print",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed line differs: R prints \"X^2(df = 1) = 0.0000, p = 1.0000\" and this package prints \"X^2(df = 1) = NA, p = NA\". The value behind the line is case uk2_REML/hettest/boot=False, set aside under R1 because R's own value turns NA or moves under the jitter. Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's text in 12 of the 20 seeds."
+    }
+   ]
+  }
+ },
+ "render_regtest": {
+  "cases": {
+   "biasall_render_regtest": [
+    {
+     "case": "VZY/regtest/vi/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the one differing printed token (R 0.0000, this package -0.0000). The value case behind it, VZY/regtest/vi, matches R within the record's tolerance (kind B), by at most 5.34e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 6 of the 20 seeds."
+    },
+    {
+     "case": "uzy_FE/regtest/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the one differing printed token (R 0.0000, this package -0.0000). The value case behind it, uzy_FE/regtest/default, matches R within the record's tolerance (kind A), by at most 5.34e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 6 of the 20 seeds."
+    },
+    {
+     "case": "uzy_FE/regtest/predictor=vi/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the one differing printed token (R 0.0000, this package -0.0000). The value case behind it, uzy_FE/regtest/predictor=vi, matches R within the record's tolerance (kind A), by at most 4.88e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 6 of the 20 seeds."
+    },
+    {
+     "case": "uzy_REML/regtest/default/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in the sign of a printed zero at the one differing printed token (R 0.0000, this package -0.0000). The value case behind it, uzy_REML/regtest/default, matches R within the record's tolerance (kind B), by at most 5.34e-15 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 6 of the 20 seeds."
+    }
+   ]
+  }
+ },
+ "trimfill": {
+  "cases": {
+   "biasall_trimfill": [
+    {
+     "case": "uk2_DL/trimfill/side=right,estimator=R0/print",
+     "rule": "R3",
+     "evidence": "file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)",
+     "note": "Measured against this package's local commit (16 December 2026): the printed text differs from R's only in one unit in the last printed digit at the one differing printed token (R 0.0171, this package 0.0170). The value case behind it, uk2_DL/trimfill/side=right,estimator=R0, matches R within the record's tolerance (kind A), by at most 2.84e-14 (absolute). Under a random relative 1e-12 change of every non-integer input of the R call (seeds 1 to 20; seed 0 reproduces R's stored text), R itself prints this package's token in 7 of the 20 seeds."
+    }
+   ]
+  }
+ }
+}

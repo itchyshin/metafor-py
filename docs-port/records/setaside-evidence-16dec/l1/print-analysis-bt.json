@@ -1,0 +1,734 @@
+[
+ {
+  "id": "VK2/fsn/vi,type=General,method=DL/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 5,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "VK2/fsn/vi,type=General,method=DL",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "B",
+  "value_case_maxabs": 5.273559366969494e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "VK2/regtest/vi,model=lm/print",
+  "status": "R or port text missing",
+  "r_has": false,
+  "p_has": true
+ },
+ {
+  "id": "VK2/regtest/vi,ni,model=lm,predictor=ninv/print",
+  "status": "R or port text missing",
+  "r_has": false,
+  "p_has": true
+ },
+ {
+  "id": "VZY/regtest/vi/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "VZY/regtest/vi",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "B",
+  "value_case_maxabs": 5.337361284240262e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ },
+ {
+  "id": "VZY/regtest/vi/printd",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "VZY/regtest/vi",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "B",
+  "value_case_maxabs": 5.337361284240262e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ },
+ {
+  "id": "uk2_DL/fsn/default/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 5,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/fsn/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 5.273559366969494e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_DL/fsn/default/printd",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 5,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/fsn/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 5.273559366969494e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_DL/fsn/type=General/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 5,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/fsn/type=General",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "B",
+  "value_case_maxabs": 5.273559366969494e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_DL/fsn/type=Orwin/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 5,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/fsn/type=Orwin",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 5.273559366969494e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_DL/fsn/type=Rosenberg/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 5,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/fsn/type=Rosenberg",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 5.273559366969494e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_DL/hc/default/printd",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 3,
+    "idx": 0,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/hc/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 4.163336342344337e-16,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_DL/regtest/model=lm/print",
+  "status": "R or port text missing",
+  "r_has": false,
+  "p_has": true
+ },
+ {
+  "id": "uk2_DL/trimfill/side=right,estimator=R0/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "one-unit"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 1,
+    "R": "0.0171",
+    "port": "0.0170",
+    "kind": "one-unit",
+    "R_equals_port_token": 7,
+    "R_equals_own_token": 13,
+    "per_seed": [
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0170",
+     "0.0170",
+     "0.0171",
+     "0.0171",
+     "0.0171",
+     "0.0171"
+    ]
+   }
+  ],
+  "value_case": "uk2_DL/trimfill/side=right,estimator=R0",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 2.842170943040401e-14,
+  "R_full_text_equals_port_text_seeds": 7
+ },
+ {
+  "id": "uk2_FE/regtest/model=lm/print",
+  "status": "R or port text missing",
+  "r_has": false,
+  "p_has": true
+ },
+ {
+  "id": "uk2_REML/hettest/boot=False,test=wald/print",
+  "status": "layout differs"
+ },
+ {
+  "id": "uk2_REML/hettest/boot=False/print",
+  "status": "layout differs"
+ },
+ {
+  "id": "uk2_REML/hettest/boot=False/printd",
+  "status": "layout differs"
+ },
+ {
+  "id": "uk2_REML/regtest/model=lm/print",
+  "status": "R or port text missing",
+  "r_has": false,
+  "p_has": true
+ },
+ {
+  "id": "uzy_FE/regtest/default/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "uzy_FE/regtest/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 5.337361284240262e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ },
+ {
+  "id": "uzy_FE/regtest/default/printd",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "uzy_FE/regtest/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 5.337361284240262e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ },
+ {
+  "id": "uzy_FE/regtest/predictor=vi/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "uzy_FE/regtest/predictor=vi",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "A",
+  "value_case_maxabs": 4.884981308350689e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ },
+ {
+  "id": "uzy_REML/regtest/default/print",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "uzy_REML/regtest/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "B",
+  "value_case_maxabs": 5.337361284240262e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ },
+ {
+  "id": "uzy_REML/regtest/default/printd",
+  "status": "differs",
+  "seed0_reproduces_stored_R": true,
+  "kinds": [
+   "sign-of-zero"
+  ],
+  "tokens": [
+   {
+    "line": 7,
+    "idx": 0,
+    "R": "0.0000",
+    "port": "-0.0000",
+    "kind": "sign-of-zero",
+    "R_equals_port_token": 6,
+    "R_equals_own_token": 14,
+    "per_seed": [
+     "-0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "0.0000",
+     "0.0000",
+     "-0.0000",
+     "0.0000",
+     "-0.0000"
+    ]
+   }
+  ],
+  "value_case": "uzy_REML/regtest/default",
+  "value_case_outcome": "PASS",
+  "value_case_kind": "B",
+  "value_case_maxabs": 5.337361284240262e-15,
+  "R_full_text_equals_port_text_seeds": 6
+ }
+]
