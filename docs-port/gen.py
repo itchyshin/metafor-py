@@ -1187,30 +1187,32 @@ if SETASIDE_SUPERSEDE_FILE.exists():
 # d85341f4).  A case that matches is no longer a failing case, so there is nothing to set aside: the entry is dropped from the name-level wiring and the page no longer lists it.
 # setaside_wire.json is NOT edited (check.py pins its SHA-256); the retired entries stay on file there.  The build stops unless each retired entry names an existing entry of the same
 # case and rule, the group's failing case ids are known and do not hold the case, and the record's own flip list (rerun_15dec_flips) shows the case changed to matched in that rerun.
-SETASIDE_RETIRE_FILE = HERE / "setaside_retired_d85341f4.json"
+_RETIRE_FILES = ((HERE / "setaside_retired_d85341f4.json", "rerun_15dec_flips"), (HERE / "setaside_retired_r21_16dec.json", "rerun_16dec_flips"))     # 16 December 2026 (py-r21-16dec): the second file retires the four REML_mods entries whose case now matches
 SETASIDE_RETIRED: dict = {}         # (name, group, case) -> the entry on file in setaside_wire.json, kept for check.py
-if SETASIDE_RETIRE_FILE.exists():
-    for _n, _w in json.loads(SETASIDE_RETIRE_FILE.read_text(encoding="utf-8")).items():
-        for _k, _items in _w["cases"].items():
-            for _it in _items:
-                _on = [x for x in (((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k) or []) if x["case"] == _it.get("case")]
-                _fr = FRESH.get(_k) or {}
-                _fi = _fr.get("failed_ids")
-                _fid = _fr.get("file_id")
-                _flips = (json.loads((FR.DIR / FR._F[_fid]).read_text(encoding="utf-8")).get("rerun_15dec_flips") or {}) if _fid in FR._F else {}
-                if (set(_it) != {"case", "rule", "record", "note"} or len(_on) != 1 or _on[0]["rule"] != _it["rule"] or (_n, _k, _it["case"]) in SETASIDE_RETIRED
-                        or (_n, _k, _it["case"]) in SETASIDE_SUPERSEDED or _fi is None or STRUCT[_k]["cases"] is None or STRUCT[_k]["passes"] is None
-                        or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or _it["record"] != FR._F.get(_fid)
-                        or _it["case"] not in (_flips.get("to_matched") or []) or not (isinstance(_it["note"], str) and _it["note"].strip())):
-                    raise SystemExit(f"{SETASIDE_RETIRE_FILE.name}: {_n}/{_k}: a retired entry must name one existing setaside_wire.json entry (same case and rule), the record read now, "
-                                     f"and a case that is not failing there and changed to matched in its 15 December rerun: {_it!r}")
-                SETASIDE_RETIRED[(_n, _k, _it["case"])] = _on[0]
-    for (_n, _k, _c) in SETASIDE_RETIRED:
-        SETASIDE_WIRE[_n]["cases"][_k] = [x for x in SETASIDE_WIRE[_n]["cases"][_k] if x["case"] != _c]
-    for _n in list(SETASIDE_WIRE):
-        SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
-        if not SETASIDE_WIRE[_n]["cases"]:
-            del SETASIDE_WIRE[_n]
+for SETASIDE_RETIRE_FILE, _FLIPKEY in _RETIRE_FILES:
+    if SETASIDE_RETIRE_FILE.exists():
+        for _n, _w in json.loads(SETASIDE_RETIRE_FILE.read_text(encoding="utf-8")).items():
+            for _k, _items in _w["cases"].items():
+                for _it in _items:
+                    _on = [x for x in (((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k) or []) if x["case"] == _it.get("case")]
+                    _fr = FRESH.get(_k) or {}
+                    _fi = _fr.get("failed_ids")
+                    _fid = _fr.get("file_id")
+                    _flips = (json.loads((FR.DIR / FR._F[_fid]).read_text(encoding="utf-8")).get(_FLIPKEY) or {}) if _fid in FR._F else {}
+                    if (set(_it) != {"case", "rule", "record", "note"} or len(_on) != 1 or _on[0]["rule"] != _it["rule"] or (_n, _k, _it["case"]) in SETASIDE_RETIRED
+                            or (_n, _k, _it["case"]) in SETASIDE_SUPERSEDED or _fi is None or STRUCT[_k]["cases"] is None or STRUCT[_k]["passes"] is None
+                            or len(_fi) != STRUCT[_k]["cases"] - STRUCT[_k]["passes"] or _it["case"] in _fi or _it["record"] != FR._F.get(_fid)
+                            or _it["case"] not in (_flips.get("to_matched") or []) or not (isinstance(_it["note"], str) and _it["note"].strip())):
+                        raise SystemExit(f"{SETASIDE_RETIRE_FILE.name}: {_n}/{_k}: a retired entry must name one existing setaside_wire.json entry (same case and rule), the record read now, "
+                                         f"and a case that is not failing there and changed to matched in its 15 December rerun: {_it!r}")
+                    SETASIDE_RETIRED[(_n, _k, _it["case"])] = _on[0]
+        for (_n, _k, _c) in SETASIDE_RETIRED:
+            if _n in SETASIDE_WIRE and _k in SETASIDE_WIRE[_n]["cases"]:     # 16 December 2026: the loop runs once per retired file, over all entries so far
+                SETASIDE_WIRE[_n]["cases"][_k] = [x for x in SETASIDE_WIRE[_n]["cases"][_k] if x["case"] != _c]
+        for _n in list(SETASIDE_WIRE):
+            SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
+            if not SETASIDE_WIRE[_n]["cases"]:
+                del SETASIDE_WIRE[_n]
 # setaside_add_vif_16dec.json (docs-wire-py-16dec): NEW entries (name vif) of the form of setaside_wire.json, from the 20-seed R jitter run of 16 December 2026; setaside_wire.json is NOT edited.
 # Each entry must name a name and a group that exist, a case that setaside_wire.json does not already hold, rule R1, and the evidence file; check.py recomputes every note from the TSV.
 SETASIDE_ADD_FILE = HERE / "setaside_add_vif_16dec.json"
@@ -3326,7 +3328,12 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64
+MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64
+MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
+MAC_ONLY_R21_NOTE = ("Measured on macOS arm64 only. The comparison of 16 December 2026 behind this label was run on macOS arm64, where NumPy and SciPy use Apple's Accelerate for BLAS. "
+                     "For a plain rma.uni fit, rstandard, rstudent, cooks_distance and influence compute in the call order of R's LINPACK QR and BLAS (a scoped path of the package, on by default on every system and used by no other function). "
+                     "The model with the uncentred moderator year (REML_mods) has a badly conditioned X'WX, so its match to R at relative 1e-10 depends on the last bits of the BLAS; it was measured with Accelerate only, "
+                     "with the R model inputs read at full precision (17 digits) by a new copy of the influence runner (user ruling of 16 December 2026). On another BLAS (for example OpenBLAS on Linux) this comparison was not run.")
 MAC_ONLY_NOTE = ("Measured on macOS arm64 only. The comparisons of 15 and 16 December 2026 behind this label were run on macOS arm64, where rma_mv and rma_glmm use R's arithmetic by default: "
                  "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower), and rma_glmm uses lme4's own arithmetic. "
                  "On other systems the earlier path is used, and the comparisons with R behind this label were not run there. "
@@ -3370,7 +3377,7 @@ def status_r_html(name: str, keys: list) -> str:
         if name in MAC_ONLY_NAMES:
             if tr["key"] not in ("measured", "mk"):
                 raise SystemExit(f"MAC_ONLY_NAMES: {name} is not Measured ({tr['key']}); remove it from the list")
-            parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc(MAC_ONLY_NOTE.split(". ", 1)[1]) + '</p></div>')
+            parts.append('<div class="notice" id="mac-only-note"><p><strong>Measured on macOS arm64 only.</strong> ' + esc((MAC_ONLY_R21_NOTE if name in MAC_ONLY_R21_NAMES else MAC_ONLY_NOTE).split(". ", 1)[1]) + '</p></div>')
         if name in OWN_GROUP_NAMES:
             parts.append('<div class="notice" id="own-groups-note"><p><strong>Measured for this name alone.</strong> ' + esc(own_group_note_text(name)) + '</p></div>')
         if name in HELD_NAMES and tr["key"] == "partly":
@@ -4122,7 +4129,7 @@ def verification() -> str:
          f"{('and the records give them as: ' + esc(TOL_TEXT) + '. ') if TOL_TEXT else ''}The {esc(FRESH_TOL_TEXT)}. {esc(RTET_NOTE)} Each row shows its recorded tolerance on the line <em>Tolerance</em> in the Status column. For many groups the reports record no tolerance at all (the line then reads <em>none recorded</em>), so do not assume 1e-10 for them.</p></details>",
          "<p><strong>Reference values and the linear-algebra library (BLAS).</strong> " + esc(BLAS_NOTE.split(". ", 1)[1]) + "</p>",
          '<p id="mac-only-note"><strong>Measured on macOS arm64 only.</strong> ' + esc(MAC_ONLY_NOTE.split(". ", 1)[1]) + " The names whose label rests on these comparisons: "
-         + ", ".join(MAC_ONLY_NAMES) + ".</p>",
+         + ", ".join(MAC_ONLY_NAMES) + ". For " + " and ".join(MAC_ONLY_R21_NAMES) + " the comparison is the influence comparison of 16 December 2026: " + esc(MAC_ONLY_R21_NOTE.split(". ", 1)[1]) + "</p>",
          FOLD.format("The rule that gives each status") + "<p><strong>Status column.</strong> One rule gives the status on every page of this site (this table, the reference pages, Compared with R). "
          f"{esc(SP.RULE)} A Compared with R entry that a group joins, and an entry that covers several exported names, also carries the weakest status of its members. "
          f"In this table {labcount['measured']} group(s) {'is' if labcount['measured'] == 1 else 'are'} {esc(SP.DISPLAY['measured'])}, {labcount['matches']} {'is' if labcount['matches'] == 1 else 'are'} {esc(SP.DISPLAY['matches'])} and {labcount['partly']} {'is' if labcount['partly'] == 1 else 'are'} {esc(SP.DISPLAY['partly'])}; "

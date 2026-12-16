@@ -31,6 +31,7 @@ from ._rhelp import qt_exact as _qt_exact
 from scipy import stats
 
 from . import _numderiv as numderiv
+from . import _rlinalg as _rl
 from ._optim import minimize_newton, nlminb, uniroot
 from ._control import match_control as _match_control
 from ._warn import chkviarg as _chkviarg, warn as _mfwarn
@@ -48,12 +49,28 @@ class NotImplementedInPort(NotImplementedError):
 # small helpers (R: .tr, .diag, .invcalc, .is.intercept, .chkpd, .level, .set.btt, ...)
 # ---------------------------------------------------------------------------
 
+_R_ORDER = [False]   # opt-in: R's LINPACK .invcalc and BLAS call order (see _rlinalg); on only inside _r_linalg_scope()
+
+
+@contextlib.contextmanager
+def _r_linalg_scope():
+    """Within the block, rma_uni()'s matrix arithmetic follows R call for call (_rlinalg); the default arithmetic is unchanged."""
+    saved = _R_ORDER[0]
+    _R_ORDER[0] = True
+    try:
+        yield
+    finally:
+        _R_ORDER[0] = saved
+
+
 def _tr(A):
     return float(np.trace(A))
 
 
 def _invcalc(X, W, k):
     """solve(t(X) %*% W %*% X) via the QR decomposition (R: .invcalc)."""
+    if _R_ORDER[0]:
+        return _rl.invcalc(X, W, k)
     sWX = np.sqrt(W) @ X
     if _LINPACK_INVCALC and sWX.shape[0] == k and np.all(np.isfinite(sWX)):
         if sWX.shape[1] == 1 and np.any(sWX != 0):
@@ -1161,8 +1178,11 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             raise ValueError("NA/NaN/Inf in foreign function call (arg 1)")
         if methods[0] in ("PM", "MP", "EB", "DLIT", "ML", "REML"):
             raise ValueError("missing value where TRUE/FALSE needed")
-    with np.errstate(invalid="ignore"):
-        ymci = yi - yi.mean()
+    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+        ymci = _rl.center(yi)   # R: scale(yi, center = TRUE, scale = FALSE)
+    else:
+        with np.errstate(invalid="ignore"):
+            ymci = yi - yi.mean()
     Ymc = ymci
 
     # =====================================================================
@@ -1224,32 +1244,62 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
                 vb = np.diag(np.full(p, np.inf))
             else:
                 stXWX = _invcalc(X, W, k)
-                beta = stXWX @ (X.T @ W) @ Y
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    beta = _rl.wls_beta(stXWX, X, W, Y)
+                else:
+                    beta = stXWX @ (X.T @ W) @ Y
                 vb = stXWX
-            RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS_f = _rl.rsum(wi * (yi - _rl.xb(X, beta)) ** 2)
+            else:
+                RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
             RSS_knha = RSS_f
         if weights is not None:
             A = np.diag(weights)
             stXAX = _invcalc(X, A, k)
-            beta = stXAX @ (X.T @ A) @ Y
-            vb = stXAX @ X.T @ A @ M @ A @ X @ stXAX
-            RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                beta = _rl.wls_beta(stXAX, X, A, Y)
+            else:
+                beta = stXAX @ (X.T @ A) @ Y
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                vb = _rl.mm(_rl.mm(_rl.mm(_rl.mm(_rl.mm(_rl.mm(stXAX, X.T), A), M), A), X), stXAX)   # R: left to right
+            else:
+                vb = stXAX @ X.T @ A @ M @ A @ X @ stXAX
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS_f = _rl.rsum(wi * (yi - _rl.xb(X, beta)) ** 2)
+            else:
+                RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
         if test in ("knha", "adhoc"):
             if np.isnan(RSS_knha):
                 raise ValueError("missing value where TRUE/FALSE needed")   # R stops here too
             s2w = 0.0 if RSS_knha <= _EPS else RSS_knha / (k - p)
     else:
         stXX = _invcalc(X, np.eye(k), k)
-        beta = stXX @ (X.T @ Y)
+        if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+            beta = _rl.mm(stXX, _rl.crossprod(X, np.asarray(Y, float).reshape(-1, 1)))[:, 0]
+        else:
+            beta = stXX @ (X.T @ Y)
         with np.errstate(invalid="ignore"):  # tau2 = Inf gives Inf and NaN here, as in R
-            vb = (stXX @ X.T) @ M @ X @ stXX
-        RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                vb = _rl.mm(_rl.mm(_rl.mm(_rl.tcrossprod(stXX, X), M), X), stXX)
+            else:
+                vb = (stXX @ X.T) @ M @ X @ stXX
+        if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+            RSS_f = _rl.rsum(wi * (yi - _rl.xb(X, beta)) ** 2)
+        else:
+            RSS_f = float(np.sum(wi * (yi - X @ beta) ** 2))
         if test in ("knha", "adhoc"):
             if np.any(np.isinf(wi)):
                 raise ValueError("Division by zero when computing the inverse variance weights.")
             stXWX = _invcalc(X, W, k)
-            beta_knha = stXWX @ (X.T @ W) @ Y
-            RSS_knha = float(np.sum(wi * (yi - X @ beta_knha) ** 2))
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                beta_knha = _rl.wls_beta(stXWX, X, W, Y)
+            else:
+                beta_knha = stXWX @ (X.T @ W) @ Y
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS_knha = _rl.rsum(wi * (yi - _rl.xb(X, beta_knha)) ** 2)
+            else:
+                RSS_knha = float(np.sum(wi * (yi - X @ beta_knha) ** 2))
             if np.isnan(RSS_knha):
                 raise ValueError("missing value where TRUE/FALSE needed")   # R stops here too
             s2w = 0.0 if RSS_knha <= _EPS else RSS_knha / (k - p)
@@ -1291,12 +1341,21 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
             wiF = 1 / vi
             WFE = np.diag(wiF)
             stXWX = _invcalc(X, WFE, k)
-            P = WFE - WFE @ X @ stXWX @ X.T @ WFE
-            QE = float(Ymc @ P @ Ymc)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = _rl.P_matrix(WFE, X, stXWX)
+            else:
+                P = WFE - WFE @ X @ stXWX @ X.T @ WFE
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                QE = _rl.quadform(Ymc, P)
+            else:
+                QE = float(Ymc @ P @ Ymc)
             QE = QE if np.isnan(QE) else max(0.0, QE)   # R: pmax-style, a NaN stays NaN
             QEp = stats.chi2.sf(QE, k - p)
             if i2def == "1":
-                vt = (k - p) / _tr(P)
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    vt = (k - p) / _rl.rtr(P)
+                else:
+                    vt = (k - p) / _tr(P)
             elif i2def == "2":
                 vt = 1 / np.mean(wiF)
             else:
@@ -1465,8 +1524,14 @@ def _QE_func(tau2val, Y, vi, X, k, objective, verbose=False, dvar=4):
         raise ValueError("Some marginal variances are negative.")
     W = np.diag(1 / (vi + tau2val))
     stXWX = _invcalc(X, W, k)
-    P = W - W @ X @ stXWX @ X.T @ W
-    out = float(Y @ P @ Y) - objective
+    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+        P = _rl.P_matrix(W, X, stXWX)
+    else:
+        P = W - W @ X @ stXWX @ X.T @ W
+    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+        out = _rl.quadform(Y, P) - objective
+    else:
+        out = float(Y @ P @ Y) - objective
     if verbose:
         sys.stdout.write("tau2 = %s   RSS - objective = %s \n" % (_fmtv(tau2val, dvar, width=dvar + 4),
                                                                    _fmtv(out, dvar, flag=" ")))
@@ -1539,19 +1604,43 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
             wi = 1 / vi
             W = np.diag(wi)
             stXWX = _invcalc(X, W, k)
-            P = W - W @ X @ stXWX @ X.T @ W
-            RSS = float(Ymc @ P @ Ymc)
-            if m0 == "HS":
-                tau2 = tau2_arg if tau2_fix else (RSS - k) / np.sum(wi)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = _rl.P_matrix(W, X, stXWX)
             else:
-                tau2 = tau2_arg if tau2_fix else (k / (k - p) * RSS - k) / np.sum(wi)
+                P = W - W @ X @ stXWX @ X.T @ W
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS = _rl.quadform(Ymc, P)
+            else:
+                RSS = float(Ymc @ P @ Ymc)
+            if m0 == "HS":
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    tau2 = tau2_arg if tau2_fix else (RSS - k) / _rl.rsum(wi)
+                else:
+                    tau2 = tau2_arg if tau2_fix else (RSS - k) / np.sum(wi)
+            else:
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    tau2 = tau2_arg if tau2_fix else (k / (k - p) * RSS - k) / _rl.rsum(wi)
+                else:
+                    tau2 = tau2_arg if tau2_fix else (k / (k - p) * RSS - k) / np.sum(wi)
         if m0 in ("HE", "CO", "VC", "ML", "REML", "EB"):
             stXX = _invcalc(X, np.eye(k), k)
-            P = np.eye(k) - X @ (stXX @ X.T)
-            RSS = float(Ymc @ P @ Ymc)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = np.eye(k) - _rl.mm(X, _rl.tcrossprod(stXX, X))
+            else:
+                P = np.eye(k) - X @ (stXX @ X.T)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS = _rl.quadform(Ymc, P)
+            else:
+                RSS = float(Ymc @ P @ Ymc)
             V = np.diag(vi)
-            PV = P @ V
-            trPV = _tr(PV)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                PV = _rl.mm(P, V)
+            else:
+                PV = P @ V
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                trPV = _rl.rtr(PV)
+            else:
+                trPV = _tr(PV)
             tau2 = tau2_arg if tau2_fix else (RSS - trPV) / (k - p)
         if m0 == "DL":
             if not allvipos:
@@ -1559,9 +1648,18 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
             wi = 1 / vi
             W = np.diag(wi)
             stXWX = _invcalc(X, W, k)
-            P = W - W @ X @ stXWX @ X.T @ W
-            RSS = float(Ymc @ P @ Ymc)
-            trP = _tr(P)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = _rl.P_matrix(W, X, stXWX)
+            else:
+                P = W - W @ X @ stXWX @ X.T @ W
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS = _rl.quadform(Ymc, P)
+            else:
+                RSS = float(Ymc @ P @ Ymc)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                trP = _rl.rtr(P)
+            else:
+                trP = _tr(P)
             tau2 = tau2_arg if tau2_fix else (RSS - (k - p)) / trP
         if m0 == "DLIT":
             tau2 = 0.0 if con["tau2_init"] is None else con["tau2_init"]
@@ -1577,12 +1675,24 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                     raise ValueError("Division by zero when computing the inverse variance weights.")
                 W = np.diag(wi)
                 stXWX = _invcalc(X, W, k)
-                P = W - W @ X @ stXWX @ X.T @ W
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    P = _rl.P_matrix(W, X, stXWX)
+                else:
+                    P = W - W @ X @ stXWX @ X.T @ W
                 V = np.diag(vi)
-                trP = _tr(P)
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    trP = _rl.rtr(P)
+                else:
+                    trP = _tr(P)
                 with np.errstate(invalid="ignore"):   # vi = Inf: 0 * Inf is NaN without a message, as in R
-                    trPV = _tr(P @ V)
-                RSS = float(Ymc @ P @ Ymc)
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        trPV = _rl.rtr(_rl.mm(P, V))
+                    else:
+                        trPV = _tr(P @ V)
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    RSS = _rl.quadform(Ymc, P)
+                else:
+                    RSS = float(Ymc @ P @ Ymc)
                 tau2 = tau2_arg if tau2_fix else (RSS - trPV) / trP
                 if tau2 < con["tau2_min"]:
                     tau2 = con["tau2_min"]
@@ -1602,24 +1712,51 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                 raise ValueError("Must specify the 'weights' argument when method='GENQ'.")
             A = np.diag(weights)
             stXAX = _invcalc(X, A, k)
-            P = A - A @ X @ stXAX @ X.T @ A
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = _rl.P_matrix(A, X, stXAX)
+            else:
+                P = A - A @ X @ stXAX @ X.T @ A
             V = np.diag(vi)
-            PV = P @ V
-            trP = _tr(P)
-            trPV = _tr(PV)
-            RSS = float(Ymc @ P @ Ymc)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                PV = _rl.mm(P, V)
+            else:
+                PV = P @ V
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                trP = _rl.rtr(P)
+            else:
+                trP = _tr(P)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                trPV = _rl.rtr(PV)
+            else:
+                trPV = _tr(PV)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS = _rl.quadform(Ymc, P)
+            else:
+                RSS = float(Ymc @ P @ Ymc)
             tau2 = tau2_arg if tau2_fix else (RSS - trPV) / trP
         if m0 == "GENQM":
             if weights is None:
                 raise ValueError("Must specify the 'weights' argument when method='GENQM'.")
             A = np.diag(weights)
             stXAX = _invcalc(X, A, k)
-            P = A - A @ X @ stXAX @ X.T @ A
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = _rl.P_matrix(A, X, stXAX)
+            else:
+                P = A - A @ X @ stXAX @ X.T @ A
             V = np.diag(vi)
-            PV = P @ V
-            trP = _tr(P)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                PV = _rl.mm(P, V)
+            else:
+                PV = P @ V
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                trP = _rl.rtr(P)
+            else:
+                trP = _tr(P)
             if not tau2_fix:
-                RSS = float(Ymc @ P @ Ymc)
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    RSS = _rl.quadform(Ymc, P)
+                else:
+                    RSS = float(Ymc @ P @ Ymc)
                 if _GENQ_func(con["tau2_min"], P, vi, RSS, 0, k, p, True) > 0.5:
                     tau2 = con["tau2_min"]
                 else:
@@ -1647,10 +1784,19 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
             wi = 1 / (vi + tau2_0)
             W = np.diag(wi)
             stXWX = _invcalc(X, W, k)
-            P = W - W @ X @ stXWX @ X.T @ W
-            RSS = float(Ymc @ P @ Ymc)
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                P = _rl.P_matrix(W, X, stXWX)
+            else:
+                P = W - W @ X @ stXWX @ X.T @ W
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                RSS = _rl.quadform(Ymc, P)
+            else:
+                RSS = float(Ymc @ P @ Ymc)
             V = np.diag(vi)
-            PV = P @ V
+            if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                PV = _rl.mm(P, V)
+            else:
+                PV = P @ V
             tau2 = tau2_arg if tau2_fix else tau2_0 * RSS / (k - p)
         if m0 == "SJIT":
             tau2 = con["tau2_init"] if con["tau2_init"] is not None else float(np.var(ymci, ddof=1) * (k - 1) / k)
@@ -1663,10 +1809,19 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                 wi = 1 / (vi + tau2)
                 W = np.diag(wi)
                 stXWX = _invcalc(X, W, k)
-                P = W - W @ X @ stXWX @ X.T @ W
-                RSS = float(Ymc @ P @ Ymc)
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    P = _rl.P_matrix(W, X, stXWX)
+                else:
+                    P = W - W @ X @ stXWX @ X.T @ W
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    RSS = _rl.quadform(Ymc, P)
+                else:
+                    RSS = float(Ymc @ P @ Ymc)
                 V = np.diag(vi)
-                PV = P @ V
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    PV = _rl.mm(P, V)
+                else:
+                    PV = P @ V
                 tau2 = tau2_arg if tau2_fix else tau2 * RSS / (k - p)
                 change = abs(old2 - tau2)
                 if it > con["maxiter"]:
@@ -1721,15 +1876,33 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                     raise ValueError("Division by zero when computing the inverse variance weights.")
                 W = np.diag(wi)
                 stXWX = _invcalc(X, W, k)
-                P = W - W @ X @ stXWX @ X.T @ W
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    P = _rl.P_matrix(W, X, stXWX)
+                else:
+                    P = W - W @ X @ stXWX @ X.T @ W
                 if m0 == "ML":
-                    PP = P @ P
-                    adj = (float(Ymc @ PP @ Ymc) - np.sum(wi)) / np.sum(wi ** 2)
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        PP = _rl.mm(P, P)
+                    else:
+                        PP = P @ P
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        adj = (_rl.quadform(Ymc, PP) - _rl.rsum(wi)) / _rl.rsum(wi ** 2)
+                    else:
+                        adj = (float(Ymc @ PP @ Ymc) - np.sum(wi)) / np.sum(wi ** 2)
                 if m0 == "REML":
-                    PP = P @ P
-                    adj = (float(Ymc @ PP @ Ymc) - _tr(P)) / _tr(PP)
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        PP = _rl.mm(P, P)
+                    else:
+                        PP = P @ P
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        adj = (_rl.quadform(Ymc, PP) - _rl.rtr(P)) / _rl.rtr(PP)
+                    else:
+                        adj = (float(Ymc @ PP @ Ymc) - _tr(P)) / _tr(PP)
                 if m0 == "EB":
-                    adj = (float(Ymc @ P @ Ymc) * k / (k - p) - k) / np.sum(wi)
+                    if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                        adj = (_rl.quadform(Ymc, P) * k / (k - p) - k) / _rl.rsum(wi)
+                    else:
+                        adj = (float(Ymc @ P @ Ymc) * k / (k - p) - k) / np.sum(wi)
                 adj = adj * con["stepadj"]
                 if np.isnan(adj):
                     adj = 0.0
@@ -1749,8 +1922,14 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                 wi0 = 1 / vi
                 W0 = np.diag(wi0)
                 stXWX0 = _invcalc(X, W0, k)
-                b0 = stXWX0 @ (X.T @ W0) @ Ymc
-                RSS0 = float(np.sum(wi0 * (ymci - X @ b0) ** 2))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    b0 = _rl.wls_beta(stXWX0, X, W0, Ymc)
+                else:
+                    b0 = stXWX0 @ (X.T @ W0) @ Ymc
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    RSS0 = _rl.rsum(wi0 * (ymci - _rl.xb(X, b0)) ** 2)
+                else:
+                    RSS0 = float(np.sum(wi0 * (ymci - X @ b0) ** 2))
                 if m0 == "ML":
                     ll0 = -0.5 * k * math.log(2 * math.pi) - 0.5 * np.sum(np.log(vi)) - 0.5 * RSS0
                 else:
@@ -1763,8 +1942,14 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                     raise ValueError("Division by zero when computing the inverse variance weights.")
                 W1 = np.diag(wi1)
                 stXWX1 = _invcalc(X, W1, k)
-                b1 = stXWX1 @ (X.T @ W1) @ Ymc
-                RSS1 = float(np.sum(wi1 * (ymci - X @ b1) ** 2))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    b1 = _rl.wls_beta(stXWX1, X, W1, Ymc)
+                else:
+                    b1 = stXWX1 @ (X.T @ W1) @ Ymc
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    RSS1 = _rl.rsum(wi1 * (ymci - _rl.xb(X, b1)) ** 2)
+                else:
+                    RSS1 = float(np.sum(wi1 * (ymci - X @ b1) ** 2))
                 if m0 == "ML":
                     ll1 = -0.5 * k * math.log(2 * math.pi) - 0.5 * np.sum(np.log(vi + tau2)) - 0.5 * RSS1
                 else:
@@ -1787,7 +1972,10 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                     raise ValueError("Division by zero when computing the inverse variance weights.")
                 W = np.diag(wi)
                 stXWX = _invcalc(X, W, k)
-                P = W - W @ X @ stXWX @ X.T @ W
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    P = _rl.P_matrix(W, X, stXWX)
+                else:
+                    P = W - W @ X @ stXWX @ X.T @ W
         if conv:
             tau2 = _rmax(con["tau2_min"], float(tau2) if tau2 is not None else con["tau2_min"])
             if not np.isnan(tau2) and np.any(tau2 + vi < 0):
@@ -1797,24 +1985,51 @@ def _estimate_tau2(methods, yi, vi, X, k, p, con, tau2_fix, tau2_arg, allvipos, 
                 sys.stdout.write("Fisher scoring algorithm converged after %d iterations.\n" % it)
             t2 = _rmax(tau2, 0)
             if m0 == "HS":
-                se_tau2 = math.sqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(1 / _rl.rsum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _rl.rtr(P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                else:
+                    se_tau2 = math.sqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
             if m0 == "HSk":
-                se_tau2 = k / (k - p) * math.sqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = k / (k - p) * math.sqrt(1 / _rl.rsum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _rl.rtr(P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                else:
+                    se_tau2 = k / (k - p) * math.sqrt(1 / np.sum(wi) ** 2 * (2 * (k - p) + 4 * t2 * _tr(P) + 2 * t2 ** 2 * np.sum(P * P)))
             if m0 in ("HE", "CO", "VC"):
-                se_tau2 = math.sqrt(1 / (k - p) ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(1 / (k - p) ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
+                else:
+                    se_tau2 = math.sqrt(1 / (k - p) ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * trPV + 2 * t2 ** 2 * (k - p)))
             if m0 == "DL":
-                se_tau2 = math.sqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * np.sum(P * P)))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                else:
+                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * (k - p) + 4 * t2 * trP + 2 * t2 ** 2 * np.sum(P * P)))
             if m0 in ("GENQ", "GENQM"):
-                se_tau2 = math.sqrt(1 / trP ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * _rl.rsum(PV * P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                else:
+                    se_tau2 = math.sqrt(1 / trP ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
             if m0 == "SJ":
-                se_tau2 = math.sqrt(tau2_0 ** 2 / (k - p) ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(tau2_0 ** 2 / (k - p) ** 2 * (2 * _rl.rsum(PV * PV.T) + 4 * t2 * _rl.rsum(PV * P) + 2 * t2 ** 2 * _rl.rsum(P * P)))
+                else:
+                    se_tau2 = math.sqrt(tau2_0 ** 2 / (k - p) ** 2 * (2 * np.sum(PV * PV.T) + 4 * t2 * np.sum(PV * P) + 2 * t2 ** 2 * np.sum(P * P)))
             if m0 == "ML":
-                se_tau2 = math.sqrt(2 / np.sum(wi ** 2))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(2 / _rl.rsum(wi ** 2))
+                else:
+                    se_tau2 = math.sqrt(2 / np.sum(wi ** 2))
             if m0 == "REML":
-                se_tau2 = math.sqrt(2 / np.sum(P * P))
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(2 / _rl.rsum(P * P))
+                else:
+                    se_tau2 = math.sqrt(2 / np.sum(P * P))
             if m0 in ("EB", "PM", "MP", "PMM", "DLIT", "SJIT"):
                 wi = 1 / (vi + tau2)
-                se_tau2 = math.sqrt(2 * k ** 2 / (k - p) / np.sum(wi) ** 2)
+                if _R_ORDER[0]:  # R's LINPACK .invcalc and BLAS call order (scoped: influence diagnostics only)
+                    se_tau2 = math.sqrt(2 * k ** 2 / (k - p) / _rl.rsum(wi) ** 2)
+                else:
+                    se_tau2 = math.sqrt(2 * k ** 2 / (k - p) / np.sum(wi) ** 2)
             return tau2, se_tau2, m0
         else:
             methods = methods[1:]

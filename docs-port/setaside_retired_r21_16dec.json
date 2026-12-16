@@ -1,0 +1,38 @@
+{
+ "influence": {
+  "cases": {
+   "infl_influence": [
+    {
+     "case": "REML_mods/na.omit/influence",
+     "rule": "R1",
+     "record": "record-r7c-infl.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit d6415bd8 (record record-r7c-infl.json), with the exact-input copy of the influence runner (user ruling of 16 December 2026), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "REML_mods/na.omit/influence-btt2",
+     "rule": "R1",
+     "record": "record-r7c-infl.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit d6415bd8 (record record-r7c-infl.json), with the exact-input copy of the influence runner (user ruling of 16 December 2026), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ },
+ "rstandard": {
+  "cases": {
+   "infl_rstandard": [
+    {
+     "case": "REML_mods/na.omit/rstandard-marg",
+     "rule": "R1",
+     "record": "record-r7c-infl.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit d6415bd8 (record record-r7c-infl.json), with the exact-input copy of the influence runner (user ruling of 16 December 2026), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    },
+    {
+     "case": "REML_mods/na.omit/rstandard-cond",
+     "rule": "R1",
+     "record": "record-r7c-infl.json",
+     "note": "Retired on 16 December 2026: in the rerun at commit d6415bd8 (record record-r7c-infl.json), with the exact-input copy of the influence runner (user ruling of 16 December 2026), this case matches R within the record's tolerance, so there is nothing to set aside; the entry of rule R1 stays on file in setaside_wire.json, unedited."
+    }
+   ]
+  }
+ }
+}

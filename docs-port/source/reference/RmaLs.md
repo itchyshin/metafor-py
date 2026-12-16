@@ -5,7 +5,7 @@
 # `RmaLs`
 
 ```{raw} html
-<p class="rd-title sig-summary">Location-scale model: class c(&quot;rma.ls&quot;, &quot;rma.uni&quot;, &quot;rma&quot;).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.RmaLs()</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L486-L487">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Location-scale model: class c(&quot;rma.ls&quot;, &quot;rma.uni&quot;, &quot;rma&quot;).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.RmaLs()</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L503-L504">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

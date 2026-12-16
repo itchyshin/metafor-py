@@ -5,7 +5,7 @@
 # `rma_uni`
 
 ```{raw} html
-<p class="rd-title sig-summary">Meta-Analysis via Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_uni(</span><span class="sig-l">    yi=None, vi=None, sei=None, weights=None, mods=None, scale=None,</span><span class="sig-l">    measure=&quot;GEN&quot;, data=None, slab=None, subset=None, add=None, to=&quot;only0&quot;,</span><span class="sig-l">    drop00=False, intercept=True, method=&quot;REML&quot;, weighted=True, test=&quot;z&quot;,</span><span class="sig-l">    level=95, btt=None, att=None, tau2=None, verbose=False, digits=None,</span><span class="sig-l">    control=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L727-L1436">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Meta-Analysis via Linear (Mixed-Effects) Models</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.rma_uni(</span><span class="sig-l">    yi=None, vi=None, sei=None, weights=None, mods=None, scale=None,</span><span class="sig-l">    measure=&quot;GEN&quot;, data=None, slab=None, subset=None, add=None, to=&quot;only0&quot;,</span><span class="sig-l">    drop00=False, intercept=True, method=&quot;REML&quot;, weighted=True, test=&quot;z&quot;,</span><span class="sig-l">    level=95, btt=None, att=None, tau2=None, verbose=False, digits=None,</span><span class="sig-l">    control=None, na_action=None, **ddd</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L744-L1495">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

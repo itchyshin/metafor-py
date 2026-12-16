@@ -17,6 +17,8 @@ The ``na_action`` keyword takes the values "na.omit", "na.exclude", "na.pass" an
 set_na_action() at the time of the call is used ("na.omit" unless changed), as R reads the option then. ``transf`` is a Python callable such as ``np.exp``.
 """
 
+import copy
+import functools
 import math
 import sys
 import time as _time
@@ -26,7 +28,7 @@ from ._warn import MetaforWarning
 import numpy as np
 from scipy import stats
 
-from .rma_uni import RmaLs, RmaUni, _invcalc, _set_btt, rma_uni
+from .rma_uni import RmaLs, RmaUni, _invcalc, _r_linalg_scope, _set_btt, rma_uni
 from .rma_mh_peto import RmaMh, RmaPeto, rma_mh, rma_peto
 from ._print import _DIGIT_NAMES, get_digits as _get_digits
 from ._rhelp import r_round as _r_round
@@ -39,6 +41,43 @@ _EPS = np.finfo(float).eps
 # ---------------------------------------------------------------------------
 # small helpers
 # ---------------------------------------------------------------------------
+
+def _r_linalg(fn):
+    """Run ``fn`` with R's LINPACK .invcalc and BLAS call order (rma_uni._r_linalg_scope) when the first argument is a plain
+    rma_uni fit.  Location-scale, rma_mh, rma_peto and rma_mv fits, and every other function, keep the default arithmetic."""
+    @functools.wraps(fn)
+    def wrapped(x, *args, **kwargs):
+        if type(x) is RmaUni:
+            with _r_linalg_scope():
+                return fn(_refit_r_order(x), *args, **kwargs)
+        return fn(x, *args, **kwargs)
+    return wrapped
+
+
+_REFIT_KEEP = ("yi", "vi", "X", "ni", "weights", "slab", "wi", "yi_f", "vi_f", "X_f", "ni_f", "not_na")
+
+
+def _refit_r_order(x):
+    """Copy of the fit ``x`` whose numeric results are recomputed in R's arithmetic (call inside _r_linalg_scope).
+    The leave-one-out refits of the diagnostics always use the scope; the stored full fit was made with the default
+    arithmetic, whose last bits differ from R's and are amplified when X'WX is ill conditioned (uncentred moderators)."""
+    try:
+        res = _quiet(rma_uni, x.yi, x.vi, weights=x.weights, mods=x.X, intercept=False, method=x.method,
+                     weighted=x.weighted, test=x.test, level=x.level, tau2=x.tau2 if x.tau2_fix else None,
+                     control=x.control, skipr2=True)
+    except Exception:
+        return x
+    x2 = copy.copy(x)
+    for key, new in vars(res).items():
+        old = vars(x).get(key)
+        if key in _REFIT_KEEP or old is None:
+            continue
+        if isinstance(new, np.ndarray) and isinstance(old, np.ndarray) and new.shape == old.shape and new.dtype.kind == "f":
+            setattr(x2, key, new)
+        elif isinstance(new, float) and isinstance(old, float):
+            setattr(x2, key, new)
+    return x2
+
 
 def _na(na_action, x=None):
     """The na.action in force: the value given in the call, else R's ``getOption("na.action")`` at the time of the call
@@ -834,6 +873,7 @@ def _out3(resid, se, z, x, na, mask_name="not_na"):
     return dict(resid=resid, se=se, z=z, slab=slab)
 
 
+@_r_linalg
 def rstandard(x, type="marginal", cluster=None, digits=None, na_action=None):
     """Internally standardized residuals.
 
@@ -983,6 +1023,7 @@ def _run_code(code, ns):
         exec(compile(code, "<code>", "exec"), ns)
 
 
+@_r_linalg
 def influence(x, btt=None, digits=None, measure="all", na_action=None, progbar=False, time=False, code1=None,
               code2=None, **ddd):
     """Leave-one-out influence diagnostics for a model fitted with ``rma_uni``.
@@ -1213,6 +1254,7 @@ def _rstudent_mh(x, na, dig):
     return ListRma(**out)
 
 
+@_r_linalg
 def rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None):
     """Externally standardized residuals (standardized deleted residuals).
 
@@ -1270,6 +1312,7 @@ def rstudent(x, cluster=None, reestimate=True, digits=None, na_action=None):
     return influence(x, digits=digits, measure="rstudent", na_action=na)
 
 
+@_r_linalg
 def cooks_distance(x, cluster=None, reestimate=True, btt=None, na_action=None, progbar=False):
     """Cook's distances from leave-one-out refits.
 

@@ -104,6 +104,7 @@ _R7_LANE = {'pc': 'docs-wire-py-15dec-c/pc', 'ri': 'docs-wire-py-15dec-c/ri', 'f
 _F7_PREV = {k: _F[k] for k in _R7_LANE}
 _F.update({k: f'record-r7-{k}.json' for k in _R7_LANE})
 _F['rt'] = 'record-r7b-rt.json'     # 16 December 2026 (planning/w5/py-mvopt-16dec): the 15 December record with the harness repair of the rma.mv 'dist' slot (two cases changed to matched)
+_F['infl'] = 'record-r7c-infl.json'     # 16 December 2026 (planning/w5/py-r21-16dec): the influence and bias comparison run again at the commit with the scoped R-order arithmetic, influence runner = the exact-input copy (user ruling of 16 December 2026)
 _F['bt'] = 'record-r7b-bt.json'     # 16 December 2026: the full rerun of the bias-tests comparison at the commit that carries the print path of vif for rma.ls fits (three printed-text cases changed to matched)
 # 16 December 2026 (py-cmel-16dec): the comparisons whose outcomes changed in the rerun on commit d4133665 (branch py-cmel-16dec; the only source change against d85341f4 is the default Hessian of
 # rma_glmm(model = "CM.EL", method = "ML"), owner ruling of 16 December 2026).  Records made by planning/w5/py-cmel-16dec/scripts/make_r8_records.py.  The r7 record each supersedes stays in records/fresh.
@@ -582,7 +583,12 @@ _R7_REPAIR = {
            "(before, it was written as one character vector, so two cases of RmaMv differed in container type only). The comparison script, the tolerances and the stored R results were not changed, and the source of the package was the same (git commit 8461d4a9, source files as in d85341f4). "
            "Two cases changed to matched (a/m_nest/el/dist, a/m_cs/el/dist), none to not matched; the comparison as a whole then matched 3331 of 3349 cases."),
     "infl": ("Harness repair of 15 December 2026, made after the results were seen (not blind; owner ruling R-b4): the comparison reads the rma.mv models' fixed variance components (sigma2, tau2, rho) and the "
-             "year-centred moderator kon$yearc at R's exact bits (R's values written with 17 significant digits) instead of the 15-digit text of the stored oracle. The R results compared against, the cases and the tolerances were not changed."),
+             "year-centred moderator kon$yearc at R's exact bits (R's values written with 17 significant digits) instead of the 15-digit text of the stored oracle. The R results compared against, the cases and the tolerances were not changed. "
+             "Rerun of 16 December 2026, made after the results were seen (not blind), by the user's ruling of 16 December 2026: the whole comparison was run again, Python side only, on the committed source of git commit d6415bd8 (the merged local build plus the scoped R-order arithmetic "
+             "that rstandard, rstudent, cooks_distance and influence use on plain rma.uni fits; every other path is unchanged), with a NEW copy of the influence runner (run_influence_exactinputs.py) that reads all R model inputs at full precision (17 significant digits) instead of 15; "
+             "the stored R results, the cases, the comparison and the tolerances (relative 1e-10, absolute 1e-12) are the same, and the old runner, oracles and records are untouched. "
+             "Six cases changed to matched (REML_mods, the model with the uncentred moderator year: rstudent, cooks.distance, influence twice, rstandard twice), none to not matched; the comparison as a whole then matched 1088 of its 1096 cases. "
+             "The same run with the 15-digit inputs (the earlier runner) is kept in the comparison folder for transparency; with it the whole comparison matched 1082 of 1096, so these six matches rest on the exact-input copy."),
 }
 
 
@@ -600,7 +606,7 @@ def _r7_sentence(fid: str) -> str:
             f"rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): "
             f"{len(fx)} case{'' if len(fx) == 1 else 's'} changed to matched"
             + (f" and {len(rg)} to not matched ({ids(rg)})" if rg else " and none to not matched")
-            + f"; the comparison as a whole {'then matched' if fid in _R8_LANE else 'now matches'} {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)." + ((" " + _R7_REPAIR[fid]) if fid in _R7_REPAIR else ""))
+            + f"; the comparison as a whole {'then matched' if (fid in _R8_LANE or fid == 'infl') else 'now matches'} {r['passed_new']} of its {r['compared_new']} compared cases ({r['passed_prev']} of {r['compared_prev']} before; skipped cases and rows not run are not counted)." + ((" " + _R7_REPAIR[fid]) if fid in _R7_REPAIR else ""))
 
 
 _R8_WHO = ("; post-fix rerun of 16 December 2026 on the committed source of the package (git commit d4133665, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, "
@@ -627,6 +633,10 @@ def _r7_state(fid: str) -> str:
     if d.get("port_commit", "").startswith("fad9e4f4"):     # 16 December 2026: the bias-tests comparison was run again at the commit with the print path of vif for rma.ls fits
         return (f"State of the package at run time: the counts given here are from the rerun of 16 December 2026, on {_r7_stack(fid)}, on the committed source of git commit fad9e4f4 (not a released version; "
                 "its source differs from that of local commit d85341f4 only in the print path of vif for rma.ls fits); earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
+    if d.get("port_commit", "").startswith("d6415bd8"):     # 16 December 2026: the influence and bias comparison was run again at the commit with the scoped R-order arithmetic
+        return (f"State of the package at run time: the counts given here are from the rerun of 16 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d6415bd8 (not a released version; "
+                "its source differs from that of local commit d85341f4 in the default Hessian of rma.glmm with model CM.EL, the print path of vif for rma.ls fits, and an R-order arithmetic that only rstandard, rstudent, cooks_distance and influence use on plain rma.uni fits); "
+                "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
     assert d.get("port_commit", "").startswith("d85341f4"), fid
     return (f"State of the package at run time: the counts given here are from the rerun of 15 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d85341f4 (not a released version); "
             "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
