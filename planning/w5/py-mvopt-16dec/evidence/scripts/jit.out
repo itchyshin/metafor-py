@@ -1,0 +1,5 @@
+nlm seed0: fit  errors in 20 jittered runs: 0 
+  max move (beta, se, pval, sigma2_1, sigma2_2): 2.06e-11 1.79e-10 3.41e-10 3.18e-10 7.34e-11 
+nloptr seed0: fit  errors in 20 jittered runs: 0 
+  max move (beta, se, pval, sigma2_1, sigma2_2): 8.15e-12 3.21e-11 6.78e-11 4.98e-11 4.16e-11 
+ucminf seed0: ERROR  errors in 20 jittered runs: 20 

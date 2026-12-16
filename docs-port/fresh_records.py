@@ -103,6 +103,7 @@ _R6_LANE = {'rt': 'docs-wire-py-14dec/rt', 'bt': 'docs-wire-py-14dec/bt', 'infl'
 _R7_LANE = {'pc': 'docs-wire-py-15dec-c/pc', 'ri': 'docs-wire-py-15dec-c/ri', 'fits': 'docs-wire-py-15dec-c/fits', 'mh': 'docs-wire-py-15dec-c/mh', 'infl': 'docs-wire-py-15dec-c/infl', 'pl': 'docs-wire-py-15dec-c/pl', 'rt': 'docs-wire-py-15dec-c/rt', 'gl': 'docs-wire-py-15dec-c/gl', 'aw': 'docs-wire-py-15dec-c/aw', 'pf': 'docs-wire-py-15dec-c/pf', 'rp': 'docs-wire-py-15dec-c/rp', 'bt': 'docs-wire-py-15dec-c/bt', 'us': 'docs-wire-py-15dec-c/us', 'qr': 'docs-wire-py-15dec-c/qr'}
 _F7_PREV = {k: _F[k] for k in _R7_LANE}
 _F.update({k: f'record-r7-{k}.json' for k in _R7_LANE})
+_F['rt'] = 'record-r7b-rt.json'     # 16 December 2026 (planning/w5/py-mvopt-16dec): the 15 December record with the harness repair of the rma.mv 'dist' slot (two cases changed to matched)
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -567,6 +568,9 @@ def _r6_state(fid: str) -> str:
 _R7_WHO = ("; post-fix rerun of 15 December 2026 on the committed source of the package (git commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, "
            "on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder {lane})")
 _R7_REPAIR = {
+    "rt": ("Harness repair of 16 December 2026, made after the results were seen (not blind): the runner writes a list of strings in the 'dist' slot of an rma.mv object as a list of scalars, the way R's list holds one character value per random-effects term "
+           "(before, it was written as one character vector, so two cases of RmaMv differed in container type only). The comparison script, the tolerances and the stored R results were not changed, and the source of the package was the same (git commit 8461d4a9, source files as in d85341f4). "
+           "Two cases changed to matched (a/m_nest/el/dist, a/m_cs/el/dist), none to not matched; the comparison as a whole then matched 3331 of 3349 cases."),
     "infl": ("Harness repair of 15 December 2026, made after the results were seen (not blind; owner ruling R-b4): the comparison reads the rma.mv models' fixed variance components (sigma2, tau2, rho) and the "
              "year-centred moderator kon$yearc at R's exact bits (R's values written with 17 significant digits) instead of the 15-digit text of the stored oracle. The R results compared against, the cases and the tolerances were not changed."),
 }

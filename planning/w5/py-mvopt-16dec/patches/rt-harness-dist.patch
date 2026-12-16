@@ -1,0 +1,15 @@
+--- run_py.orig.py	2026-12-16 09:23:31
++++ run_py.py	2026-12-16 09:24:02
+@@ -300,6 +300,12 @@
+                 res["found"] = found; res["via_call"] = via
+                 if found:
+                     res["q"] = pser(v); res["pytype"] = type(v).__name__
++                    # py-mvopt-16dec harness copy: R's rma.mv `dist` slot is an R list with one character scalar per
++                    # random-effects term (list("euclidean", "euclidean")); a Python list is the port's R list, so a list of
++                    # strings in this slot is written as a list of scalars, not as one character vector (a type-mapping
++                    # repair of the serializer; the comparison itself is unchanged and still exact)
++                    if cs["el"] == "dist" and isinstance(v, list) and v and all(isinstance(z, str) for z in v):
++                        res["q"] = {"t": "l", "k": None, "e": [pser(z) for z in v]}
+             elif t == "access":
+                 first = cs["first"]
+                 n = len(np.atleast_1d(getattr(x, pyname(first)))) if hasattr(x, pyname(first)) else 1
