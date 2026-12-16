@@ -474,6 +474,9 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
             intCtrl[nm] = default
     hesspack = _match_arg(con["hesspack"], ["numDeriv", "pracma", "calculus"])
     hessianCtrl = _sub("hessianCtrl")
+    # CM.EL: R's default Hessian (numDeriv, r = 16) is not copied (glmm_cm.py, owner ruling of 16 Dec 2026); a Hessian the user asks for
+    # (any hessianCtrl entry, or hesspack other than numDeriv) is computed as R computes it
+    hessian_default = not hessianCtrl and hesspack == "numDeriv"
     if hesspack == "numDeriv":
         hessianCtrl.setdefault("r", 16)
     if hesspack == "pracma":
@@ -530,7 +533,7 @@ def rma_glmm(ai=None, bi=None, ci=None, di=None, n1i=None, n2i=None, x1i=None, x
     # ---- model fitting ---------------------------------------------------------------------------------------------
     ctx = dict(k=k, p=p, X=X, method=method, nAGQ=nAGQ, package=package, skiphet=skiphet, coding=coding, cor=cor,
                tab=tab, con=con, optimizer=optimizer, optmethod=optmethod, intCtrl=intCtrl, hesspack=hesspack,
-               hessianCtrl=hessianCtrl, measure=measure, model=model, level=level_, control=control,
+               hessianCtrl=hessianCtrl, hessian_default=hessian_default, measure=measure, model=model, level=level_, control=control,
                control_ctrl=dict(optCtrl=_sub("optCtrl")), glm_kw=glm_kw,
                glmer_kw=glmer_kw if glmer_steps else None, glmer_opt=glmer_kw)
     if measure in ("RR", "RD", "PR", "PLN"):

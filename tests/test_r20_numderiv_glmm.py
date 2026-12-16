@@ -65,13 +65,16 @@ def test_replay_of_R_trace_gives_R_hessian_bit_for_bit(which):
 
 
 # ---- 2. the caller ---------------------------------------------------------------------------------------------------
-@pytest.mark.parametrize("control, pack, key, val", [
-    ({}, "numDeriv", "r", 16),
-    ({"hessianCtrl": {"r": 8, "zero.tol": 1e-3}}, "numDeriv", "zero.tol", 1e-3),
-    ({"hesspack": "pracma"}, "pracma", "h", np.finfo(float).eps ** 0.25),
-    ({"hesspack": "pracma", "hessianCtrl": {"h": 1e-3}}, "pracma", "h", 1e-3),
+# 16 December 2026 (owner ruling, planning/w5/cmel-sheet-16dec/SHEET.md, option B): with NO hessianCtrl and NO hesspack the Hessian is no
+# longer R's noisy default (r = 16) but r = 4 on an accurate objective (test_cmel_accurate_hessian.py); a Hessian the user asks for is
+# still computed as R computes it (r = 16 where hessianCtrl gives none).
+@pytest.mark.parametrize("control, pack, key, val, want_r", [
+    ({}, "numDeriv", "r", 4, 4),
+    ({"hessianCtrl": {"r": 8, "zero.tol": 1e-3}}, "numDeriv", "zero.tol", 1e-3, 16),
+    ({"hesspack": "pracma"}, "pracma", "h", np.finfo(float).eps ** 0.25, 16),
+    ({"hesspack": "pracma", "hessianCtrl": {"h": 1e-3}}, "pracma", "h", 1e-3, 16),
 ])
-def test_cmel_ml_hessian_uses_numderiv_module_with_R_settings(monkeypatch, control, pack, key, val):
+def test_cmel_ml_hessian_uses_numderiv_module_with_R_settings(monkeypatch, control, pack, key, val, want_r):
     calls = []
     real = ND.hessian_by_pack
 
@@ -84,7 +87,7 @@ def test_cmel_ml_hessian_uses_numderiv_module_with_R_settings(monkeypatch, contr
     assert len(calls) == 1
     hesspack, ctrl, r = calls[0]
     assert hesspack == pack
-    assert r == 16                                                  # R: hessianCtrl$r <- 16 unless given
+    assert r == want_r                                              # R: hessianCtrl$r <- 16 unless given (default Hessian: r = 4, 16 Dec 2026)
     assert ctrl[key] == val
 
 

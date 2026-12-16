@@ -43,6 +43,8 @@ DATA = {k: C.to_data(v) for k, v in META["data"].items()}
 CASES = [c for c in _O["cases"] if c["fn"] == "rma.glmm" and "dataset" in c]
 with open(__file__.rsplit("/", 1)[0] + "/data/glmm_known_gaps.json") as _fh:
     KNOWN = json.load(_fh)
+with open(__file__.rsplit("/", 1)[0] + "/data/glmm_known_gaps_cmel_16dec.json") as _fh:
+    KNOWN.update({k: v for k, v in json.load(_fh).items() if not k.startswith("_")})
 
 # x86-64 Linux only: 15 UM.FS cases (8 different fits) whose gap there is above the bound that holds on arm64 macOS,
 # where the table above was measured.  The second stage of these fits follows lme4's simplex search step by step; a
@@ -60,6 +62,26 @@ if sys.platform.startswith("linux") and platform.machine() == "x86_64":
         KNOWN_PLATFORM = {k: v for k, v in json.load(_fh).items() if not k.startswith("_")}
 
 SKIP = lambda cid: "SANN" in cid or "clogit" in cid   # noqa: E731
+
+# 16 December 2026 (owner ruling, option B of planning/w5/cmel-sheet-16dec/SHEET.md): R's DEFAULT Hessian of the CM.EL ML fit (numDeriv, r = 16) is
+# noise limited and R's own other settings contradict it, so the port no longer copies it.  For the 13 CM.EL cases whose stored R value is that
+# default, the port is compared with R's own r = 4 Hessian instead (same call; tests/port/oracle_cmel_16dec/make_cmel_r4.R), at the same RTOL and
+# with no known-gap allowance; the stored R-default values stay in the oracle, unedited.  The fields the Hessian does not touch are compared as before.
+with open(__file__.rsplit("/", 1)[0] + "/oracle_cmel_16dec/oracle-cmel-r4.json") as _fh:
+    CMEL_R4 = json.load(_fh)
+# Two of the 13 are ill-conditioned fits (tau2 about 5e-4 to 6e-4, condition number of the Hessian 7e3 and 1.5e6): R's own Hessian settings disagree
+# with each other by factors of 10 to 400 there (se of the intercept, bcg k = 2: 1.6e-6 at r = 16, 3.7e-3 at r = 4; the port's accurate value, 0.36,
+# is the same to 6 digits for integral tolerances 1e-10 to 1e-13 and r = 4 to 8).  There is no R value to compare with; they keep the known-gap
+# table of the R default, with the gaps measured on 16 December 2026 added in data/glmm_known_gaps_cmel_16dec.json (new file; the old table is unedited).
+CMEL_ILL = {"OR.bcg.btt-2.CM.EL", "OR.bcg.k2.CM.EL.ML"}
+
+
+def _r4_case(case):
+    c = json.loads(json.dumps(case))
+    for fld, val in CMEL_R4[case["id"]].items():
+        if fld in c["out"]["fields"] and isinstance(val, list):
+            c["out"]["fields"][fld]["value"] = val
+    return c
 
 # R stops with an optimiser convergence error; the port's optimiser converges and returns a fit.  (Until PYFIX19 six
 # nlminb cases of CM.EL were listed here too; the FE / ML fits of CM.EL now run the nlminb translation on R's objective
@@ -132,7 +154,7 @@ def run_case(case, timeout=240):
         rec["status"] = "fail"
         rec["err"] = err
     else:
-        g = C.compare_fit(out, case)
+        g = C.compare_fit(out, _r4_case(case) if case["id"] in CMEL_R4 and case["id"] not in CMEL_ILL else case)
         rec["gaps"] = {k: v for k, v in g.items() if v > RTOL and not math.isinf(v)}
         rec["inf"] = [k for k, v in g.items() if math.isinf(v)]
         rec["status"] = "ok"
