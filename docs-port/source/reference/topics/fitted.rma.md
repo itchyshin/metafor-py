@@ -94,7 +94,3 @@ print(fitted(res))
  -0.31411014 -0.1326896  -0.54773813 -0.98126015 -0.28419131 -0.71389822
  -0.70054533]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/fitted.rma.html#examples">the examples of the R help page <code>fitted.rma</code></a>.</p>
-```

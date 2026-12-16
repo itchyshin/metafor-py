@@ -251,7 +251,3 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 1) p-values based on permutation testing</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/permutest.html#examples">the examples of the R help page <code>permutest</code></a>.</p>
-```

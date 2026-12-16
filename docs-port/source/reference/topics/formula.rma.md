@@ -9,7 +9,7 @@ orphan: true
 # `formula.rma`
 
 ```{raw} html
-<p class="rd-title">Extract the Model Formula from &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="formula.rma.html"><code>formula.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/formula.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>formula</code>, <code>formula.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../formula_rma.html"><code>formula_rma</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../formula.html"><code>formula</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Extract the Model Formula from &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="formula.rma.html"><code>formula.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/formula.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>formula</code>, <code>formula.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../formula_rma.html"><code>formula_rma</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li><li><a href="../formula.html"><code>formula</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -92,8 +92,4 @@ print(formula_rma(res, type="yi"))
 
 ```{raw} html
 <details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python, each result under the call that printed it (2 lines)</summary><p class="small ex-call">Printed by <code class="ex-call-src">print(formula_rma(res, type=&quot;mods&quot;))</code></p><pre class="out">~ ablat + alloc</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(formula_rma(res, type=&quot;yi&quot;))</code></p><pre class="out">yi ~ ablat + alloc</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/formula.rma.html#examples">the examples of the R help page <code>formula.rma</code></a>.</p>
 ```

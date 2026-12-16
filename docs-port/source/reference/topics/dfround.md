@@ -86,7 +86,3 @@ intrcpt     -3.55  29.096 -0.12  0.903 -60.57  53.48
 ablat       -0.03   0.010 -2.74  0.006  -0.05  -0.01
 year         0.00   0.015  0.13  0.897  -0.03   0.03</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/dfround.html#examples">the examples of the R help page <code>dfround</code></a>.</p>
-```

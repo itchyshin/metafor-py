@@ -141,7 +141,3 @@ Estimated Power of Tests (based on theta = 0.3123)
 Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
 Limit Estimate (theta_lim):  0.4062 (where p = 0.1)</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/tes.html#examples">the examples of the R help page <code>tes</code></a>.</p>
-```

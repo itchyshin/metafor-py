@@ -215,10 +215,6 @@ print(summary_escalc(dat, transf=np.exp))
 13 0.5821 1.6593 </pre></details>
 ```
 
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/print.escalc.html#examples">the examples of the R help page <code>print.escalc</code></a>.</p>
-```
-
 ## Compared with R
 
 ```{raw} html
@@ -226,10 +222,11 @@ print(summary_escalc(dat, transf=np.exp))
 <dl class="ev">
 <dt>Group</dt><dd>escalc methods (summary, aggregate, head, [, $, $&lt;-, rbind, cbind, print, format)</dd>
 <dt>R reference cases</dt><dd>46</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>46 of the 46 R cases matched, 0 did not; 3 of the 46 are R errors, which Python also raised with the same text in 3 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 13 December 2026 on the committed source of the package (git commit 9c23b26f, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind; comparison folder docs-wire-py-14dec/escalc))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
+<p class="note">On 13 December 2026 the Python side alone was run again on the committed source of git commit 9c23b26f, against the same stored R results and tolerances (post-fix rerun, not blind): 12 cases changed to matched and none to not matched; the comparison as a whole now matches 1419 of 1419 cases (1407 before). </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#escalc_methods">this group on the Verification page</a>.</p>
 ```
 

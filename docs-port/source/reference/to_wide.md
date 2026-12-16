@@ -5,7 +5,7 @@
 # `to_wide`
 
 ```{raw} html
-<p class="rd-title sig-summary">Convert Data from a Long to a Wide Format</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.to_wide(</span><span class="sig-l">    data=None, study=None, grp=None, ref=None, grpvars=None,</span><span class="sig-l">    postfix=(&#x27;.1&#x27;, &#x27;.2&#x27;), addid=True, addcomp=True, adddesign=True, minlen=2,</span><span class="sig-l">    var_names=(&#x27;id&#x27;, &#x27;comp&#x27;, &#x27;design&#x27;)</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1387-L1638">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Convert Data from a Long to a Wide Format</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.to_wide(</span><span class="sig-l">    data=None, study=None, grp=None, ref=None, grpvars=None,</span><span class="sig-l">    postfix=(&#x27;.1&#x27;, &#x27;.2&#x27;), addid=True, addcomp=True, adddesign=True, minlen=2,</span><span class="sig-l">    var_names=(&#x27;id&#x27;, &#x27;comp&#x27;, &#x27;design&#x27;)</span><span class="sig-l">)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1515-L1766">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -659,10 +659,6 @@ Name: sdi, dtype: float64}
 24  187 in-no    in-no
 25  584 in-no    in-no
 26 1177 in-no    in-no</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.wide.html#examples">the examples of the R help page <code>to.wide</code></a>.</p>
 ```
 
 ## Compared with R

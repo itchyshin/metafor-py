@@ -135,7 +135,3 @@ Model Results (RR scale):
 estimate   ci.lb   ci.ub 
   0.6353  0.5881  0.6862 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mh.html#examples">the examples of the R help page <code>rma.mh</code></a>.</p>
-```

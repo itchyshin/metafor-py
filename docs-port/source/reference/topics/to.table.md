@@ -133,7 +133,3 @@ print(dat)
   [ 64.   4.  29.  48.  11.   4.  34.  27.  20.]
   [156.  32.  71.  18.  13.  52.  33. 183.  52.]]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.table.html#examples">the examples of the R help page <code>to.table</code></a>.</p>
-```

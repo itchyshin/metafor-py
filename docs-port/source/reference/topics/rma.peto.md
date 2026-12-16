@@ -115,7 +115,3 @@ Model Results (OR scale):
 estimate   ci.lb   ci.ub 
   0.6222  0.5746  0.6738 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.peto.html#examples">the examples of the R help page <code>rma.peto</code></a>.</p>
-```

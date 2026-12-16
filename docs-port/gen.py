@@ -1211,6 +1211,31 @@ if SETASIDE_RETIRE_FILE.exists():
         SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
         if not SETASIDE_WIRE[_n]["cases"]:
             del SETASIDE_WIRE[_n]
+# setaside_cmel_16dec.json (py-cmel-16dec, 16 December 2026): entries of rule R2 for the CM.EL cases whose R value comes from R's DEFAULT numerical Hessian (numDeriv, r = 16), the outlier among R's own
+# settings.  Owner ruling of 16 December 2026 (option B of planning/w5/cmel-sheet-16dec/SHEET.md): R2 is read to cover a default numerical setting whose value R's own alternative settings contradict.
+# Same form as setaside_wire.json (rule R2 only); merged into SETASIDE_WIRE after the retire layer.  setaside_wire.json is NOT edited.  The build stops unless each entry's evidence and note are the
+# texts that cmel16.py makes from the evidence TSVs and the guard holds for every quantity of the case (the package matches a non-default R setting within the record's kind B tolerance; R's default
+# is outside the range of the non-default values and does not match).  check.py recomputes every figure independently.
+SETASIDE_CMEL_FILE = HERE / "setaside_cmel_16dec.json"
+SETASIDE_CMEL: dict = {}            # (name, group, case) -> entry
+if SETASIDE_CMEL_FILE.exists():
+    import cmel16 as _cm
+    import re as _re_cm
+    for _n, _w in json.loads(SETASIDE_CMEL_FILE.read_text(encoding="utf-8")).items():
+        if _n not in ASSIGN or set(_w) != {"cases"} or not _w["cases"]:
+            raise SystemExit(f"{SETASIDE_CMEL_FILE.name}: {_n!r} is not an exported name with a non-empty 'cases' map")
+        for _k, _items in _w["cases"].items():
+            if _k not in ASSIGN[_n][1]:
+                raise SystemExit(f"{SETASIDE_CMEL_FILE.name}: {_n}: {_k!r} is not a group that covers this name")
+            for _it in _items:
+                _m = _re_cm.match(r"cmel16:([^:]+):([^:]+):([^;]+);", _it.get("evidence", ""))
+                _qs = _m.group(3).split(",") if _m else []
+                if (set(_it) != {"case", "rule", "evidence", "note"} or _it["rule"] != "R2" or not _m or _it["evidence"] != _cm.evidence_text(_m.group(1), _m.group(2), _qs)
+                        or _it["note"] != _cm.note_text(_m.group(1), _m.group(2), _qs) or not all(_cm.figures(_m.group(1), _m.group(2), q)["ok"] for q in _qs)
+                        or any(x["case"] == _it["case"] for x in ((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k, []))):
+                    raise SystemExit(f"{SETASIDE_CMEL_FILE.name}: {_n}/{_k}: entry does not hold (rule R2, texts of cmel16.py, guard, no duplicate of an entry on file): {_it.get('case')!r}")
+                SETASIDE_WIRE.setdefault(_n, {"cases": {}})["cases"].setdefault(_k, []).append(_it)
+                SETASIDE_CMEL[(_n, _k, _it["case"])] = _it
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
@@ -1224,6 +1249,12 @@ if SETASIDE_WIRE:
                          "name's page with its rule, its evidence and a note; for that name these rules replace the exclusions above: "
                          + "; ".join(f"{v[0]}: {v[1]}" for v in SETASIDE_RULES.values()) + ". The name then reads Measured, K cases set aside only when every failing case of "
                          "every group that covers it is set aside under one of these rules or as R noise, the failing case ids are known, the tolerance is recorded and the counts agree.")
+
+if SETASIDE_CMEL:
+    # owner ruling of 16 December 2026 (CM.EL, option B): the reading of rule R2 that the entries of setaside_cmel_16dec.json rest on
+    SP.RULE = SP.RULE + (" Owner ruling of 16 December 2026: rule R2 (R fault, not copied) is read to cover a default numerical setting of R whose value R's own alternative settings contradict; it is used for the "
+                         "CM.EL model of rma.glmm, whose default numerical Hessian (numDeriv, r = 16) is noise limited, and for no other case. The package then takes an accurate Hessian for CM.EL, and the "
+                         "entry holds only if the package matches a non-default setting of R within the record's tolerance while R's default does not.")
 
 # the rule printed on every page that explains the labels also names the per-name exception of 14 December 2026
 SP.RULE = SP.RULE + (f" For {len(OWN_GROUP_NAMES)} individual exported names ({', '.join(OWN_GROUP_NAMES)}) the label is decided by the name's own groups alone: "
@@ -3266,7 +3297,7 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial")
+MAC_ONLY_NAMES = ("AIC", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "RmaGlmm")
 MAC_ONLY_NOTE = ("Measured on macOS arm64 only. The comparisons of 15 December 2026 behind this label were run on macOS arm64, where rma_mv and rma_glmm use R's arithmetic by default: "
                  "rma_mv computes in the call order of R's LAPACK and BLAS (its fits, and the methods that refit them, run about 4 to 6 times slower), and rma_glmm uses lme4's own arithmetic. "
                  "On other systems the earlier path is used, and the comparisons with R behind this label were not run there. "

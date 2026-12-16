@@ -9,7 +9,7 @@ orphan: true
 # `methods.confint.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for confint.rma Objects</p><p class="small">R help page <a href="methods.confint.rma.html"><code>methods.confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.confint.rma</code>, <code>as.data.frame.list.confint.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Methods for confint.rma Objects</p><p class="small">R help page <a href="methods.confint.rma.html"><code>methods.confint.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.confint.rma</code>, <code>as.data.frame.list.confint.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_confint.html"><code>as_data_frame_confint</code></a> <span class="badge ok" title="Measured, 9 cases set aside">Measured, 9 cases set aside</span></li><li><a href="../as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a> <span class="badge ok" title="Measured, 8 cases set aside">Measured, 8 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -115,8 +115,4 @@ rho   0.6088 -0.5996 1.0000 </pre><p class="small ex-call">Printed by <code clas
  [ 1.17330230e-02  9.59730957e-05  1.11442905e-01]
  [ 1.08319080e-01  9.79658592e-03  3.33830653e-01]
  [ 6.08798575e-01 -5.99643854e-01  1.00000000e+00]]</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html#examples">the examples of the R help page <code>methods.confint.rma</code></a>.</p>
 ```

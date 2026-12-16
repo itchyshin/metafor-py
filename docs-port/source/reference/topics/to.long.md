@@ -396,7 +396,3 @@ print(dat_long.format())
 17     9            Uppsala  60  30   27  52  23   20  9     1   30 27  60
 18     9            Uppsala  60  30   27  52  23   20  9     2   23 20  52</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.long.html#examples">the examples of the R help page <code>to.long</code></a>.</p>
-```

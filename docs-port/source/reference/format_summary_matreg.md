@@ -72,7 +72,7 @@ print_matreg(x, digits=None, signif_stars=True, signif_legend=None, file=None)
 <dl class="ev">
 <dt>Group</dt><dd>print.summary.matreg (printed text)</dd>
 <dt>R reference cases</dt><dd>21</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>21 of the 21 R cases matched, 0 did not; 0 of the 21 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind; post-fix rerun of 9 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-wp5-r12))</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>21 of the 21 R cases matched, 0 did not; 0 of the 21 are R errors, which Python also raised with the same text in 0 (run on 5 December 2026, with R 4.6.0 and <code>metafor</code> 5.3.4 run in the same job; rerun of the Python side only on 8 December 2026 after the comparison script was repaired with the results already seen, not blind; post-fix rerun of 10 December 2026 on the package after further fixes, Python side only, against the same stored R results and the same tolerances (not blind; comparison folder py-wp5-r14))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>

@@ -586,7 +586,3 @@ Name: sdi, dtype: float64}
 25  584 in-no    in-no
 26 1177 in-no    in-no</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/to.wide.html#examples">the examples of the R help page <code>to.wide</code></a>.</p>
-```

@@ -245,7 +245,3 @@ print(dat.format())
 25  584 in-no    in-no   0   1   0  -1
 26 1177 in-no    in-no   0   1   0  -1</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/contrmat.html#examples">the examples of the R help page <code>contrmat</code></a>.</p>
-```

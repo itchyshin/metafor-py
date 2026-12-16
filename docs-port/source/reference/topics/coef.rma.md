@@ -9,7 +9,7 @@ orphan: true
 # `coef.rma`
 
 ```{raw} html
-<p class="rd-title">Extract the Model Coefficients and Coefficient Table from &#x27;rma&#x27; and &#x27;summary.rma&#x27; Objects</p><p class="small">R help page <a href="coef.rma.html"><code>coef.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/coef.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>coef.rma</code>, <code>coef.summary.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../coef.html"><code>coef</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Extract the Model Coefficients and Coefficient Table from &#x27;rma&#x27; and &#x27;summary.rma&#x27; Objects</p><p class="small">R help page <a href="coef.rma.html"><code>coef.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/coef.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>coef.rma</code>, <code>coef.summary.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../coef.html"><code>coef</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -117,8 +117,4 @@ year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/coef.rma.html#examples">the examples of the R help page <code>coef.rma</code></a>.</p>
 ```

@@ -284,7 +284,3 @@ groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.mv.html#examples">the examples of the R help page <code>rma.mv</code></a>.</p>
-```

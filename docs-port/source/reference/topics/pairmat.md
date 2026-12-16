@@ -351,7 +351,3 @@ Results:
 5:   0.3572 0.1625  2.1977 0.1678   
 6:  -0.0404 0.1263 -0.3197 1.0000   </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/pairmat.html#examples">the examples of the R help page <code>pairmat</code></a>.</p>
-```

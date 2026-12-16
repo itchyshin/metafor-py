@@ -93,7 +93,3 @@ sav = gosh(res, progbar=False)
 plot(sav, out=16, breaks=100)
 # ---- end of the part not run by default ----
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.gosh.rma.html#examples">the examples of the R help page <code>plot.gosh.rma</code></a>.</p>
-```

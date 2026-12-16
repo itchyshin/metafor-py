@@ -5,7 +5,7 @@
 # `bldiag`
 
 ```{raw} html
-<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1746-L1837">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Construct Block Diagonal Matrix</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">metafor.bldiag(*blocks, order=None, order_called=False)</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/reshape.py#L1874-L1965">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html
@@ -169,10 +169,6 @@ print(Vb)
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]</pre></details>
 ```
 
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/bldiag.html#examples">the examples of the R help page <code>bldiag</code></a>.</p>
-```
-
 ## Compared with R
 
 ```{raw} html
@@ -187,11 +183,11 @@ print(Vb)
 <dl class="ev">
 <dt>Group</dt><dd>bldiag, blsplit, vec2mat</dd>
 <dt>R reference cases</dt><dd>36</dd>
-<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job)</dd>
+<dt>Matched by <code>metafor</code> for Python</dt><dd>36 of the 36 R cases matched, 0 did not; 10 of the 36 are R errors, which Python also raised with the same text in 10 (first run on 3 December 2026; re-run on 4 December 2026 on the source as it stood after the fixes, with R 4.6.0 and <code>metafor</code> 5.3.4 run again in the same job; post-fix rerun of 13 December 2026 on the committed source of the package (git commit fc082a3a, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances (post-fix rerun, not blind; comparison folder py-profile-family-postfix-13dec/rp); post-fix rerun of 15 December 2026 on the committed source of the package (git commit d85341f4, exported with git archive; uncommitted edits were not used), Python side only, against the same stored R results and the same tolerances, on macOS arm64 with the rma_mv R-order path on (the default on that platform) and the lme4-exact arithmetic of rma_glmm (post-fix rerun, not blind; comparison folder docs-wire-py-15dec-c/rp))</dd>
 <dt>Unmatched, measured gap</dt><dd>none among the cases run</dd>
 <dt>Source</dt><dd><code>project notes (fresh comparison with R 5.3-4, 3 December 2026)</code></dd>
 </dl>
-<p class="note">Second record for bldiag and blsplit, from the robust and profile suite; vec2mat is covered here only. </p>
+<p class="note">Second record for bldiag and blsplit, from the robust and profile suite; vec2mat is covered here only. Fixes to the package in commit fc082a3a: matreg with nearpd = TRUE follows R&#x27;s eigen decomposition and matrix inverse routines, printed tables wrap at R&#x27;s width, and the default grid of profile() is set with R&#x27;s qnorm(0.995), bit for bit. The comparison (cases, R results, tolerances, script) was not changed. Fixes to the arithmetic order of the rma.uni fit are not in this commit, so the selmodel profile cases that need them are still unmatched here. On 15 December 2026 the Python side alone was run again on the committed source of git commit d85341f4 (Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, BLAS and LAPACK Accelerate (macOS arm64); the rma_mv R-order path on, the default on that platform; rma_glmm on its lme4-exact arithmetic), against the same stored R results and tolerances (post-fix rerun, not blind): 1 case changed to matched and none to not matched; the comparison as a whole now matches 442 of its 450 compared cases (441 of 450 before; skipped cases and rows not run are not counted). </p>
 <p class="note">This is a group result: it covers every function in the group above and is not a per-function count. See <a href="../verification.html#reshape_blocks">this group on the Verification page</a>.</p>
 ```
 

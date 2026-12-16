@@ -107,7 +107,3 @@ res = rma_mh(measure="RR", ai="tpos", bi="tneg", ci="cpos", di="cneg", data=bcg,
 x = cumul(res, order=bcg["year"])
 forest(x, xlim=(-4, 2.5), alim=(-2, 1), steps=7)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/forest.cumul.rma.html#examples">the examples of the R help page <code>forest.cumul.rma</code></a>.</p>
-```

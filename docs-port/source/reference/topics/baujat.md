@@ -113,7 +113,3 @@ y = np.asarray(sav["y"], float)
 keep = (x >= 10) | (y >= 0.10)
 sav["trace"].text(x[keep], y[keep], np.asarray(sav["slab"], dtype=object)[keep], pos=1, cex=0.8)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/baujat.html#examples">the examples of the R help page <code>baujat</code></a>.</p>
-```

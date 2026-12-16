@@ -192,7 +192,3 @@ tau^2   0.0978 0.0528 0.2398
 tau     0.3127 0.2298 0.4897 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(sav)</code></p><pre class="out">    estimate  ci.lb  ci.ub 
 rho   0.6653 0.3282 0.8855 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html#examples">the examples of the R help page <code>confint.rma</code></a>.</p>
-```

@@ -102,7 +102,3 @@ res = rma("yi", "vi", mods="~ ablat + year", data=dat)
 plot_rma(res, qqplot=True)
 plot_rma(res, qqplot=True, envelope=False)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.rma.html#examples">the examples of the R help page <code>plot.rma</code></a>.</p>
-```

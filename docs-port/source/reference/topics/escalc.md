@@ -9,7 +9,7 @@ orphan: true
 # `escalc`
 
 ```{raw} html
-<p class="rd-title">Calculate Effect Sizes and Outcome Measures</p><p class="small">R help page <a href="escalc.html"><code>escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/escalc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>escalc</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../escalc.html"><code>escalc</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Calculate Effect Sizes and Outcome Measures</p><p class="small">R help page <a href="escalc.html"><code>escalc</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/escalc.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>escalc</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../escalc.html"><code>escalc</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -403,8 +403,4 @@ print(escalc(measure="SMD", yi="yi", vi="vi", data=d, slab=["Study ID: %d" % i f
 8   172  0.150 0.093      1         4 
 9   537 -0.020 0.012      1         5 
 10 7049  0.000 0.067      1         6 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/escalc.html#examples">the examples of the R help page <code>escalc</code></a>.</p>
 ```

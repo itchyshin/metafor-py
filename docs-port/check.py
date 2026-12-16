@@ -650,12 +650,17 @@ else:
     _sdd = _chk("diff", "--stat", "36fd8e7f", _shead, "--", "src", "tests")
     print(f"git diff 36fd8e7f {_shead[:8]} -- src tests: {'empty' if _sdd.returncode == 0 and not _sdd.stdout.strip() else 'NOT EMPTY'}")
     if _sdd.returncode != 0 or _sdd.stdout.strip():
-        _sdd2 = _chk("diff", "--stat", "d85341f4", _shead, "--", "src", "tests") if _chk("cat-file", "-e", "d85341f4^{commit}").returncode == 0 else None
-        _idj = _json.loads(_ANOVA_ID.read_text(encoding="utf-8")) if _ANOVA_ID.exists() else {}
-        _id_ok = set(_idj) == _ANOVA_CASES and all(v.get("identical") is True for v in _idj.values())
-        print(f"git diff d85341f4 {_shead[:8]} -- src tests: {'empty' if _sdd2 is not None and _sdd2.returncode == 0 and not _sdd2.stdout.strip() else 'NOT EMPTY or commit absent'}; "
-              f"anova port values at d85341f4 identical to 36fd8e7f: {sum(v.get('identical') is True for v in _idj.values())} of {len(_ANOVA_CASES)}")
-        if _sdd2 is None or _sdd2.returncode != 0 or _sdd2.stdout.strip() or not _id_ok:
+        _ok_ref = None
+        for _ref, _idf in (("d4133665", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d4133665" / "anova-identity-d4133665.json"), ("d85341f4", _ANOVA_ID)):
+            _sdd2 = _chk("diff", "--stat", _ref, _shead, "--", "src", "tests") if _chk("cat-file", "-e", f"{_ref}^{{commit}}").returncode == 0 else None
+            _idj = _json.loads(_idf.read_text(encoding="utf-8")) if _idf.exists() else {}
+            _id_ok = set(_idj) == _ANOVA_CASES and all(v.get("identical") is True for v in _idj.values())
+            print(f"git diff {_ref} {_shead[:8]} -- src tests: {'empty' if _sdd2 is not None and _sdd2.returncode == 0 and not _sdd2.stdout.strip() else 'NOT EMPTY or commit absent'}; "
+                  f"anova port values at {_ref} identical to 36fd8e7f: {sum(v.get('identical') is True for v in _idj.values())} of {len(_ANOVA_CASES)}")
+            if _sdd2 is not None and _sdd2.returncode == 0 and not _sdd2.stdout.strip() and _id_ok:
+                _ok_ref = _ref
+                break
+        if _ok_ref is None:
             claim_problems.append(f"src or tests differ between 36fd8e7f (where the anova figures were measured) and the build commit {_shead[:8]}, and the identity of the anova port values is not shown for it: rerun the anova evidence")
 # Retired set-aside entries (setaside_retired_d85341f4.json, 15 December 2026): recomputed here from the pinned setaside_wire.json bytes (not gen's pruned copy), FRESH and the record file:
 # each retired entry is an entry on file (same case and rule), its case is not among the group's failing ids (which are known and complete), the record read now lists it as changed
@@ -703,6 +708,70 @@ for _n, _w in sorted(_SUP_BASE.items()):
 if not _ret_ctl or not all(x[3] for x in _ret_ctl):
     claim_problems.append(f"negative control (retired entries): a still-failing case was not rejected, or no control could be made: {_ret_ctl}")
 print(f"retired set-aside entries: {_ret_n} (gen retired {len(gen.SETASIDE_RETIRED)}); negative control, still-failing case rejected: {sum(x[3] for x in _ret_ctl)} of {len(_ret_ctl)}")
+# CM.EL set-asides under rule R2 (setaside_cmel_16dec.json, owner ruling of 16 December 2026): pinned bytes, independent recomputation of the guard, listing on the page, negative controls.
+def _cmel_r2_block():
+    import csv as _csv
+    _CM_PINS = {'setaside_cmel_16dec.json': '7be2a9b0a46bba110c34b3bc92d39ba4848dbd3b3aec70ea83feefbbfe3f0449', 'records/setaside-evidence-16dec/cmel/cmel-r2-evidence-R.tsv': '2807b886c1181a21915f4f1fcff97da7d7b5b396b80d7af95fa0a1dcdd174ff1', 'records/setaside-evidence-16dec/cmel/cmel-r2-evidence-port.tsv': '84f69c2532e0b461b86ed79337bf2368310484e4c8f0f32dd5a988ed345b31b0', 'records/setaside-evidence-16dec/cmel/case-elements.json': '47010acb76be536769d6fbbee7b91608c37ec21bced70b032a75274cc807cfcd'}
+    for _rel, _sha in _CM_PINS.items():
+        if _hl.sha256((gen.HERE / _rel).read_bytes()).hexdigest() != _sha:
+            claim_problems.append(f"{_rel} is not the pinned file of the CM.EL R2 wiring (SHA-256 differs): the evidence and the entries must stay on file unedited")
+    _CM_V = {}
+    for _fn in ("cmel-r2-evidence-R.tsv", "cmel-r2-evidence-port.tsv"):
+        with (gen.HERE / "records" / "setaside-evidence-16dec" / "cmel" / _fn).open(encoding="utf-8") as _fh:
+            for _r in _csv.DictReader(_fh, delimiter="\t"):
+                _CM_V[(_r["data"], _r["method"], _r["setting"], _r["quantity"])] = (float("nan") if _r["value"] == "NA" else float(_r["value"]))
+    _cm_close = lambda a, b: abs(a - b) <= 1e-8 + 1e-6 * abs(b)
+
+
+    def _cm_guard(d, m, q, port=None, dflt_key="default"):
+        """True when, for the quantity q of data set d (method m): the package value matches R under a non-default setting within kind B, and R's default does not and is outside their range."""
+        pv = _CM_V[(d, m, "port", q)] if port is None else port
+        nd = [_CM_V[(d, m, s, q)] for s in ("r4", "r8", "pracma", "calculus")]
+        df = _CM_V[(d, m, dflt_key, q)]
+        sl = 1e-8 + 1e-6 * max(abs(min(nd)), abs(max(nd)))
+        return any(_cm_close(pv, x) for x in nd) and not _cm_close(pv, df) and (df < min(nd) - sl or df > max(nd) + sl)
+
+
+    _cm_file = _json.loads((gen.HERE / "setaside_cmel_16dec.json").read_text(encoding="utf-8"))
+    _cm_el = _json.loads((gen.HERE / "records" / "setaside-evidence-16dec" / "cmel" / "case-elements.json").read_text(encoding="utf-8"))
+    _cm_n, _cm_listed, _cm_ctl = 0, 0, []
+    for _n, _w in sorted(_cm_file.items()):
+        _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
+        _lst = {_html.unescape(m_.group(1)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="R2" data-case="([^"]+)">', _pg)}
+        for _k, _its in _w["cases"].items():
+            for _it in _its:
+                _cm_n += 1
+                _m = _re.match(r"cmel16:([^:]+):([^:]+):([^;]+);", _it["evidence"])
+                _qs = _m.group(3).split(",") if _m else []
+                _e = _cm_el.get(f"{_n}/{_k}/{_it['case']}")
+                if _it["rule"] != "R2" or not _m or _e is None or sorted(_e["elements"]) != sorted(_qs) or (_e["data"], _e["method"]) != (_m.group(1), _m.group(2)):
+                    claim_problems.append(f"CM.EL R2 {_n}/{_k}/{_it['case']}: the quantities of the entry are not the failing elements of the case")
+                    continue
+                if _it["case"] not in (gen.group_failed_ids(_k) or []):
+                    claim_problems.append(f"CM.EL R2 {_n}/{_k}/{_it['case']}: not a failing case of the record read now")
+                for _q in _qs:
+                    if not _cm_guard(_m.group(1), _m.group(2), _q):
+                        claim_problems.append(f"CM.EL R2 {_n}/{_k}/{_it['case']}: the guard fails for {_q}")
+                if (_n, _k, _it["case"]) not in gen.SETASIDE_CMEL:
+                    claim_problems.append(f"CM.EL R2 {_n}/{_k}/{_it['case']}: gen.py did not load it")
+                _on_page = _it["case"] in _lst
+                _cm_listed += _on_page
+                if _on_page != bool(gen.name_noise_set_aside(_n)):
+                    claim_problems.append(f"CM.EL R2 {_n}/{_k}/{_it['case']}: listed on the page = {_on_page}, but the name {'is' if gen.name_noise_set_aside(_n) else 'is not'} Measured with cases set aside")
+                # negative controls: the R default as the package value, a package value moved by 1e-3 (relative), and a quantity whose R default lies inside the non-default range
+                _d, _mm = _m.group(1), _m.group(2)
+                for _q in _qs[:1]:
+                    _cm_ctl.append(("default-as-port", not _cm_guard(_d, _mm, _q, port=_CM_V[(_d, _mm, "default", _q)])))
+                    _cm_ctl.append(("moved-1e-3", not _cm_guard(_d, _mm, _q, port=_CM_V[(_d, _mm, "port", _q)] * 1.001)))
+    for _d, _mm in sorted({(x[0], x[1]) for x in _CM_V}):
+        if (_d, _mm, "default", "beta") in _CM_V:
+            _cm_ctl.append(("beta (R default inside the range)", not _cm_guard(_d, _mm, "beta")))
+    if not _cm_ctl or not all(x[1] for x in _cm_ctl):
+        claim_problems.append(f"negative control (CM.EL R2): the guard accepted a case it must reject: {[x for x in _cm_ctl if not x[1]]}")
+    print(f"CM.EL R2 entries: {_cm_n} (gen loaded {len(gen.SETASIDE_CMEL)}), listed on a page: {_cm_listed}; negative controls rejected: {sum(x[1] for x in _cm_ctl)} of {len(_cm_ctl)}")
+
+
+_cmel_r2_block()
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)
@@ -912,8 +981,8 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (155, 119, 19, 8, 28):     # 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 155 / 119 / 19 / 8 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (156, 120, 20, 8, 28):     # 16 December 2026: 1 r8 record added (mh, 3.13 with SciPy); was 155 / 119 / 19 / 8 / 28.  15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 156 / 120 / 20 / 8 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(_sent.split()) not in _vtxt:

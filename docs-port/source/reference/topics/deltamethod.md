@@ -72,10 +72,6 @@ deltamethod(x, vcov=None, fun, order=1, level=None, H0=0, digits=None)
 <p class="small">R's examples translated to Python (from <code>examples/rd/deltamethod.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
 ```
 
-```{raw} html
-<p class="note examples-missing"><strong>Not translated.</strong> The Python version does not include these calls of R's example: <code>transf.ztor()</code>.</p>
-```
-
 ```{code-block} python
 :class: rd-verbatim
 
@@ -244,8 +240,4 @@ var1.var2asom.conf   -0.4872  0.0580  -8.3964  &lt;.0001  -0.6010  -0.3735  ***
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/deltamethod.html#examples">the examples of the R help page <code>deltamethod</code></a>.</p>
 ```

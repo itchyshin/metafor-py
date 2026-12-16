@@ -246,7 +246,3 @@ estimate      se     zval    pval    ci.lb    ci.ub
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(predict(res, transf=transf_ilogit))</code></p><pre class="out">   pred  ci.lb  ci.ub  pi.lb  pi.ub 
  0.4721 0.3822 0.5638 0.2021 0.7594 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/rma.glmm.html#examples">the examples of the R help page <code>rma.glmm</code></a>.</p>
-```

@@ -9,7 +9,7 @@ orphan: true
 # `influence.rma.uni`
 
 ```{raw} html
-<p class="rd-title">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>influence.rma.uni</code>, <code>print.infl.rma.uni</code>, <code>cooks.distance.rma.uni</code>, <code>dfbetas.rma.uni</code>, <code>hatvalues.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></li><li><a href="../influence.html"><code>influence</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_infl.html"><code>render_infl</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+<p class="rd-title">Model Diagnostics for &#x27;rma.uni&#x27; Objects</p><p class="small">R help page <a href="influence.rma.uni.html"><code>influence.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>influence.rma.uni</code>, <code>print.infl.rma.uni</code>, <code>cooks.distance.rma.uni</code>, <code>dfbetas.rma.uni</code>, <code>hatvalues.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cooks_distance.html"><code>cooks_distance</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../hatvalues.html"><code>hatvalues</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></li><li><a href="../influence.html"><code>influence</code></a> <span class="badge ok" title="Measured, 5 cases set aside">Measured, 5 cases set aside</span></li><li><a href="../dfbetas.html"><code>dfbetas</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_infl.html"><code>render_infl</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -172,8 +172,4 @@ $dfbs
 13 -0.8276  0.6269  0.8279 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(hatvalues(res))</code></p><pre class="out">[0.1725007  0.23668273 0.04870101 0.80821407 0.24826116 0.40606407
  0.07657599 0.36274386 0.10304034 0.13102564 0.22140605 0.02353859
  0.1612458 ]</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html#examples">the examples of the R help page <code>influence.rma.uni</code></a>.</p>
 ```

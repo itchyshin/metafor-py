@@ -9,7 +9,7 @@ orphan: true
 # `radial`
 
 ```{raw} html
-<p class="rd-title">Radial Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="radial.html"><code>radial</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/radial.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>radial</code>, <code>radial.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../radial.html"><code>radial</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Radial Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="radial.html"><code>radial</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/radial.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>radial</code>, <code>radial.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../radial.html"><code>radial</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -145,8 +145,4 @@ radial(res, transf=np.exp)
 11 -0.3394 0.0124 
 12  0.4459 0.5325 
 13 -0.0173 0.0714 </pre><p class="small ex-call">Printed by <code class="ex-call-src">print(np.asarray(dat[&quot;yi&quot;], dtype=float)[3])</code></p><pre class="out">-1.4415511900213054</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/radial.html#examples">the examples of the R help page <code>radial</code></a>.</p>
 ```

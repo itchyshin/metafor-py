@@ -124,7 +124,3 @@ H2        2.2396  0.0000  1.3299  2.1063  3.1939  8.0225
 tau       0.0000  0.0000  0.0000  0.0000  0.0000  0.0000 
 estimate -0.3424 -2.4075 -0.5535  0.0148  0.0354  0.2231 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/gosh.html#examples">the examples of the R help page <code>gosh</code></a>.</p>
-```

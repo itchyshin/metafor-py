@@ -102,7 +102,3 @@ print(getitem_escalc(dat, lambda c: np.asarray(c["alloc"]) == "random"))
 8     8        TPT Madras 1980  505 87886  499 87892    13 random  0.0120 0.0040 
 9     9  Coetzee &amp; Berjak 1968   29  7470   45  7232    27 random -0.4694 0.0564 </pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.escalc.html#examples">the examples of the R help page <code>methods.escalc</code></a>.</p>
-```

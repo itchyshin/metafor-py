@@ -98,7 +98,3 @@ print(model_matrix_rma(res))
  [1.000e+00 3.300e+01 1.969e+03]
  [1.000e+00 3.300e+01 1.976e+03]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/model.matrix.rma.html#examples">the examples of the R help page <code>model.matrix.rma</code></a>.</p>
-```

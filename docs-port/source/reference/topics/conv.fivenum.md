@@ -9,7 +9,7 @@ orphan: true
 # `conv.fivenum`
 
 ```{raw} html
-<p class="rd-title">Estimate Means and Standard Deviations from Five-Number Summary Values</p><p class="small">R help page <a href="conv.fivenum.html"><code>conv.fivenum</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>conv.fivenum</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Estimate Means and Standard Deviations from Five-Number Summary Values</p><p class="small">R help page <a href="conv.fivenum.html"><code>conv.fivenum</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>conv.fivenum</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../conv_fivenum.html"><code>conv_fivenum</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -204,8 +204,4 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 1   2.0  NaN  4.0     6.0  10.0   NaN  6.719500  4.787076  20.0
 2   3.0  2.0  4.0     6.0  14.0  20.0  8.758702  6.740320  20.0
 3   NaN  NaN  NaN     NaN   NaN   NaN  7.000000  4.200000  20.0</pre><p class="small ex-call">Printed by <code class="ex-call-src">print(attrs_of(dat, &quot;mean&quot;))</code></p><pre class="out">{&#x27;tval&#x27;: array([0.333, 0.333, 0.353,   nan]), &#x27;crit&#x27;: array([0.416, 0.578, 0.666,   nan])}</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html#examples">the examples of the R help page <code>conv.fivenum</code></a>.</p>
 ```

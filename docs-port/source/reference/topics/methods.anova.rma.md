@@ -9,7 +9,7 @@ orphan: true
 # `methods.anova.rma`
 
 ```{raw} html
-<p class="rd-title">Methods for &#x27;anova.rma&#x27; Objects</p><p class="small">R help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.anova.rma</code>, <code>as.data.frame.list.anova.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Methods for &#x27;anova.rma&#x27; Objects</p><p class="small">R help page <a href="methods.anova.rma.html"><code>methods.anova.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>as.data.frame.anova.rma</code>, <code>as.data.frame.list.anova.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../as_data_frame_anova.html"><code>as_data_frame_anova</code></a> <span class="badge ok" title="Measured, 14 cases set aside">Measured, 14 cases set aside</span></li><li><a href="../as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../as_data_frame.html"><code>as_data_frame</code></a> <span class="badge ok" title="Measured, 34 cases set aside">Measured, 34 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -122,8 +122,4 @@ Reduced  2 29.33015 30.46005 30.53015 -12.665076 11.30323 0.01019428 152.23301
              tau^2      R^2
 Full    0.02941209       NA
 Reduced 0.28002817 89.49674</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html#examples">the examples of the R help page <code>methods.anova.rma</code></a>.</p>
 ```

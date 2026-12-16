@@ -9,7 +9,7 @@ orphan: true
 # `cumul`
 
 ```{raw} html
-<p class="rd-title">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="cumul.html"><code>cumul</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/cumul.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cumul</code>, <code>cumul.rma.uni</code>, <code>cumul.rma.mh</code>, <code>cumul.rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cumul.html"><code>cumul</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Cumulative Meta-Analysis for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="cumul.html"><code>cumul</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/cumul.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>cumul</code>, <code>cumul.rma.uni</code>, <code>cumul.rma.mh</code>, <code>cumul.rma.peto</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../cumul.html"><code>cumul</code></a> <span class="badge ok" title="Measured, 17 cases set aside">Measured, 17 cases set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -379,8 +379,4 @@ Comstock et al, 1974       0.188 83.286  5.983
 Comstock et al, 1976       0.208 84.088  6.284 
 Hart &amp; Sutherland, 1977    0.283 89.108  9.181 
 TPT Madras, 1980           0.314 93.304 14.935 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/cumul.html#examples">the examples of the R help page <code>cumul</code></a>.</p>
 ```

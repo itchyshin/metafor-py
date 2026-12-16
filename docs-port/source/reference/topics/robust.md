@@ -345,7 +345,3 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 1) results based on cluster-robust inference (var-cov estimator: CR1,
    approx t/F-tests and confidence intervals, df: residual method)</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/robust.html#examples">the examples of the R help page <code>robust</code></a>.</p>
-```

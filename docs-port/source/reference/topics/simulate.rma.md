@@ -161,7 +161,3 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 12 -1.632695 -1.352510 -1.947772 -2.375442 -1.330358
 13 -1.195965 -1.612709 -0.897053 -1.075536 -0.719249</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html#examples">the examples of the R help page <code>simulate.rma</code></a>.</p>
-```

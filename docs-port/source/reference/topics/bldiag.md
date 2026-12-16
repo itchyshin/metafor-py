@@ -127,7 +127,3 @@ print(Vb)
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0148 0.0072]
  [0.     0.     0.     0.     0.     0.     0.     0.     0.0072 0.0304]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/bldiag.html#examples">the examples of the R help page <code>bldiag</code></a>.</p>
-```

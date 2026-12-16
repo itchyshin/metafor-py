@@ -9,7 +9,7 @@ orphan: true
 # `profile.rma`
 
 ```{raw} html
-<p class="rd-title">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="profile.rma.html"><code>profile.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>profile</code>, <code>profile.rma.uni</code>, <code>profile.rma.mv</code>, <code>profile.rma.uni.selmodel</code>, <code>profile.rma.ls</code>, <code>print.profile.rma</code>, <code>plot.profile.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_profile.html"><code>plot_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile.html"><code>profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_profile.html"><code>render_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Profile Likelihood Plots for &#x27;rma&#x27; Objects</p><p class="small">R help page <a href="profile.rma.html"><code>profile.rma</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>profile</code>, <code>profile.rma.uni</code>, <code>profile.rma.mv</code>, <code>profile.rma.uni.selmodel</code>, <code>profile.rma.ls</code>, <code>print.profile.rma</code>, <code>plot.profile.rma</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_profile.html"><code>plot_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile.html"><code>profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../profile_rma_ls.html"><code>profile_rma_ls</code></a> <span class="badge ok" title="Measured, 11 cases set aside">Measured, 11 cases set aside</span></li><li><a href="../profile_selmodel.html"><code>profile_selmodel</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../render_profile.html"><code>render_profile</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
 ```
 
 ```{raw} html
@@ -204,8 +204,4 @@ groupexp   -0.7414  0.1880  -3.9430  &lt;.0001  -1.1099  -0.3729  ***
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/profile.rma.html#examples">the examples of the R help page <code>profile.rma</code></a>.</p>
 ```

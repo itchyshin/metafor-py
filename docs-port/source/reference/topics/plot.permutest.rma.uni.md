@@ -9,7 +9,7 @@ orphan: true
 # `plot.permutest.rma.uni`
 
 ```{raw} html
-<p class="rd-title">Plot Method for &#x27;permutest.rma.uni&#x27; Objects</p><p class="small">R help page <a href="plot.permutest.rma.uni.html"><code>plot.permutest.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.permutest.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_permutest.html"><code>plot_permutest</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Plot Method for &#x27;permutest.rma.uni&#x27; Objects</p><p class="small">R help page <a href="plot.permutest.rma.uni.html"><code>plot.permutest.rma.uni</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>plot.permutest.rma.uni</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../plot_permutest.html"><code>plot_permutest</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -172,8 +172,4 @@ year       0.0019   0.0147   0.1299  0.9130    -0.0269   0.0307
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 1) p-values based on permutation testing</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.permutest.rma.uni.html#examples">the examples of the R help page <code>plot.permutest.rma.uni</code></a>.</p>
 ```

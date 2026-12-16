@@ -9,7 +9,7 @@ orphan: true
 # `regplot`
 
 ```{raw} html
-<p class="rd-title">Scatter Plots / Bubble Plots</p><p class="small">R help page <a href="regplot.html"><code>regplot</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/regplot.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>regplot</code>, <code>regplot.rma</code>, <code>points.regplot</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../regplot.html"><code>regplot</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li><li><a href="../points_regplot.html"><code>points_regplot</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../points.html"><code>points</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
+<p class="rd-title">Scatter Plots / Bubble Plots</p><p class="small">R help page <a href="regplot.html"><code>regplot</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/regplot.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>regplot</code>, <code>regplot.rma</code>, <code>points.regplot</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../regplot.html"><code>regplot</code></a> <span class="badge ok" title="Measured, 2 cases set aside">Measured, 2 cases set aside</span></li><li><a href="../points_regplot.html"><code>points_regplot</code></a> <span class="badge ok" title="Measured">Measured</span></li><li><a href="../points.html"><code>points</code></a> <span class="badge ok" title="Measured">Measured</span></li></ul>
 ```
 
 ```{raw} html
@@ -382,8 +382,4 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 1 -0.5180 0.4412 -1.3827  0.3468 -1.9796 0.9437 
 2 -0.9658 0.2672 -1.4896 -0.4420 -2.2554 0.3238 
 3 -0.4289 0.3449 -1.1050  0.2472 -1.7875 0.9297 </pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/regplot.html#examples">the examples of the R help page <code>regplot</code></a>.</p>
 ```

@@ -213,7 +213,3 @@ print({k: np.asarray(agg[k])[:5] for k in ("mdur", "mbase", "time", "yi", "vi")}
        -32.9       ]), &#x27;vi&#x27;: array([ 14.3       ,   5.61151079,   7.3       ,   4.56237127,
        125.        ])}</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/aggregate.escalc.html#examples">the examples of the R help page <code>aggregate.escalc</code></a>.</p>
-```

@@ -90,10 +90,6 @@ forest(
 <p class="small">R's examples translated to Python (from <code>examples/rd/forest.rma.py</code> in the repository, shown without the lines that record results for the test run). The comments come from R's help page, with R code in them written as Python.</p>
 ```
 
-```{raw} html
-<p class="note examples-missing"><strong>Not translated.</strong> The Python version does not include these calls of R's example: <code>coef()</code>.</p>
-```
-
 ```{code-block} python
 :class: rd-verbatim
 
@@ -231,8 +227,4 @@ forest(res, cex=0.6, shade=(np.unique(np.asarray(dat["district"]), return_invers
 <details class="ex-output" open><summary class="ex-out">What this prints with <code>metafor</code> for Python (3 lines)</summary><pre class="out">{&#x27;xlim&#x27;: [-7.74, 5.08], &#x27;alim&#x27;: [-3.0, 2.0], &#x27;at&#x27;: array([-3., -2., -1.,  0.,  1.,  2.]), &#x27;ylim&#x27;: [-2.0, 16.0], &#x27;rows&#x27;: array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), &#x27;cex&#x27;: 1.0, &#x27;cex.lab&#x27;: 1.0, &#x27;cex.axis&#x27;: 1.0, &#x27;ilab.xpos&#x27;: None, &#x27;ilab.pos&#x27;: None, &#x27;textpos&#x27;: [-7.74, 5.08], &#x27;areas&#x27;: [0.4, 0.35, 0.25], &#x27;trace&#x27;: &lt;metafor.plot_trace.Trace object at 0x10e068910&gt;, &#x27;usr&#x27;: [-7.74, 5.08, -2.0, 16.0], &#x27;fig&#x27;: None, &#x27;ax&#x27;: None}
 [-7.74, 5.08]
 [-7.74, 5.08]</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/forest.rma.html#examples">the examples of the R help page <code>forest.rma</code></a>.</p>
 ```

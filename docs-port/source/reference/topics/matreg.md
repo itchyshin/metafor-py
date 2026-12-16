@@ -9,7 +9,7 @@ orphan: true
 # `matreg`
 
 ```{raw} html
-<p class="rd-title">Fit Regression Models based on a Correlation and Covariance Matrix</p><p class="small">R help page <a href="matreg.html"><code>matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../matreg.html"><code>matreg</code></a> <span class="badge partly" title="Partly matches R">Partly matches R</span></li></ul>
+<p class="rd-title">Fit Regression Models based on a Correlation and Covariance Matrix</p><p class="small">R help page <a href="matreg.html"><code>matreg</code></a> of R <code>metafor</code> 5.3-4, translated for Python (R docs, external, not link-checked: <a href="https://wviechtb.github.io/metafor/reference/matreg.html">wviechtb.github.io/metafor</a>).</p><p>R functions on this help page: <code>matreg</code>.</p><p>Python functions documented here (each has its own reference page with its status against R):</p><ul><li><a href="../matreg.html"><code>matreg</code></a> <span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></li></ul>
 ```
 
 ```{raw} html
@@ -393,8 +393,4 @@ x1         0.7300  0.0866   8.4276  &lt;.0001   0.5602   0.8998  ***
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
-```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/matreg.html#examples">the examples of the R help page <code>matreg</code></a>.</p>
 ```

@@ -103,7 +103,3 @@ plot_infl(inf, plotinf=[1, 2, 3, 4])
 ### plot the DFBETAS values
 plot_infl(inf, plotinf=False, plotdfbs=True)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/plot.infl.rma.uni.html#examples">the examples of the R help page <code>plot.infl.rma.uni</code></a>.</p>
-```

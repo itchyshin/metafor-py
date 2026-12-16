@@ -105,7 +105,3 @@ addpoly(np.ravel(x["pred"]), sei=np.ravel(x["se"]), rows=-2,
 fo["trace"].abline(h=0)
 fo["trace"].text(-9, -1, "Model-Based Estimates:", pos=4, cex=0.9, font=2)
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/addpoly.default.html#examples">the examples of the R help page <code>addpoly.default</code></a>.</p>
-```

@@ -96,7 +96,3 @@ intrcpt -3.545505  29.095880 -0.121856  0.915 -60.572382  53.481371
 ablat   -0.028011   0.010234 -2.737069  0.016  -0.048070  -0.007953
 year     0.001908   0.014684  0.129909  0.915  -0.026872   0.030687</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/coef.permutest.rma.uni.html#examples">the examples of the R help page <code>coef.permutest.rma.uni</code></a>.</p>
-```

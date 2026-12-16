@@ -800,7 +800,3 @@ print(cov2cor(Vs[28]))  # study with separate rows for three genotypes
  [0. 1. 0.]
  [0. 0. 1.]]</pre></details>
 ```
-
-```{raw} html
-<p class="small rd-r-link">The same example in R: <a href="https://wviechtb.github.io/metafor/reference/vcalc.html#examples">the examples of the R help page <code>vcalc</code></a>.</p>
-```
