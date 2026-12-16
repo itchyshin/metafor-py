@@ -891,7 +891,7 @@ _ENTRY_KEY = {"measured": "measured", "matches": "matches", "partly": "partly", 
 SUPERSEDE_ENTRIES = True
 # Names held at their group label by the owner's ruling of 14 December 2026 (anova was released the same day: "Yes, release anova"): they never read "Measured, K cases set aside", their set-aside entries in setaside_wire.json stay on file
 # unedited, and their own Compared with R entries keep their label.  The reason is printed on the page of each name (HELD_REASON).
-HELD_NAMES = frozenset({"hettest"})
+HELD_NAMES = frozenset()      # 16 December 2026: the hold on hettest is released by the owner's ruling of 16 December 2026 (its two cases are set aside under R1 on a 20-seed run of that day, setaside_add_l1_16dec.json); was frozenset({"hettest"})
 HELD_REASON = {
     "hettest": ("Two cases of hettest are entered for setting aside in the owner's list, but while this hold stands neither is counted as set aside. The first, uk2_REML/hettest/boot=False, returns a missing value where R returns a number. An earlier record attributed this to a residual-degrees-of-freedom rule applied too widely; that cause was wrong. "
                 "The cause is last-bit differences from R's LAPACK and BLAS arithmetic: at k = 2 with REML the information matrix is near-singular, whether R's solve() stops depends on an rcond at the 2.2e-16 edge (R itself gives NA in 12 of 20 jittered seeds), "
@@ -1258,6 +1258,31 @@ if SETASIDE_CMEL_FILE.exists() and not CMEL_MISSING:
                     raise SystemExit(f"{SETASIDE_CMEL_FILE.name}: {_n}/{_k}: entry does not hold (rule R2, texts of cmel16.py, guard, no duplicate of an entry on file): {_it.get('case')!r}")
                 SETASIDE_WIRE.setdefault(_n, {"cases": {}})["cases"].setdefault(_k, []).append(_it)
                 SETASIDE_CMEL[(_n, _k, _it["case"])] = _it
+# setaside_add_l1_16dec.json (py-l1-16dec): NEW entries under R1, R2 and R3 from the evidence of 16 December 2026 (20 seeds of live R 5.3-4 for the R1 and R3 cases, live R for the R2 case).
+# Same form as setaside_wire.json.  A name may already hold entries in setaside_wire.json (forest, confint_selmodel, render_regtest): the new entries are added next to them, and a case that
+# is already on file is refused.  Neither setaside_wire.json nor the vif file is edited.  check.py recomputes every note from the evidence file and pins both files by SHA-256.
+SETASIDE_ADD_L1_FILE = HERE / "setaside_add_l1_16dec.json"
+SETASIDE_ADDED_L1: dict = {}        # (name, group, case) -> entry, kept for check.py
+SETASIDE_SUPERSEDED_L1: dict = {}   # (name, group, case) -> the earlier entry of setaside_wire.json that an entry of this file replaces (same case and rule), kept for check.py
+if SETASIDE_ADD_L1_FILE.exists():
+    for _n, _w in json.loads(SETASIDE_ADD_L1_FILE.read_text(encoding="utf-8")).items():
+        if _n not in ASSIGN or set(_w) != {"cases"}:
+            raise SystemExit(f"{SETASIDE_ADD_L1_FILE.name}: {_n!r} must be an exported name")
+        for _k, _items in _w["cases"].items():
+            if _k not in ASSIGN[_n][1]:
+                raise SystemExit(f"{SETASIDE_ADD_L1_FILE.name}: {_n}: {_k!r} is not a group that covers this name")
+            _on = {x["case"]: x for x in ((SETASIDE_WIRE.get(_n) or {}).get("cases") or {}).get(_k, [])}
+            for _it in _items:
+                if (set(_it) != {"case", "rule", "evidence", "note"} or _it["rule"] not in ("R1", "R2", "R3") or not all(isinstance(_it[f], str) and _it[f].strip() for f in ("case", "evidence", "note"))
+                        or (_n, _k, _it["case"]) in SETASIDE_ADDED_L1 or (_it["case"] in _on and _on[_it["case"]]["rule"] != _it["rule"])):
+                    raise SystemExit(f"{SETASIDE_ADD_L1_FILE.name}: {_n}/{_k}: an added entry needs a unique case, rule R1, R2 or R3 (the same rule as the entry on file, if the case is on file), evidence and note: {_it!r}")
+                SETASIDE_ADDED_L1[(_n, _k, _it["case"])] = _it
+                if _it["case"] in _on:      # a later entry for a case that setaside_wire.json already holds (same rule): the page prints the later one, the case still counts once
+                    SETASIDE_SUPERSEDED_L1[(_n, _k, _it["case"])] = _on[_it["case"]]
+        _cur = SETASIDE_WIRE.setdefault(_n, {"cases": {}})
+        for _k, _v in _w["cases"].items():
+            _old = [x for x in _cur["cases"].get(_k, []) if (_n, _k, x["case"]) not in SETASIDE_SUPERSEDED_L1]
+            _cur["cases"][_k] = _old + list(_v)
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
@@ -1817,6 +1842,7 @@ _PLAIN = [
     (r"MORNING\.md", "the project notes (overall summary)"),
     (r"PROVENANCE-\*\.md files|PROVENANCE-W\*\.md( files)?|PROVENANCE files|<code>PROVENANCE-\*\.md</code> files", "per-file provenance notes"),
     (r"PROVENANCE-[\w-]+\.md", "the project notes"),
+    (r"\s*\(copied from planning/w5/[\w./-]+\)", ""),     # 16 December 2026 (py-l1-16dec): the evidence text of 37 entries of setaside_wire.json names the lane folder the file was copied from; shown on a page once labbe reads Measured
     (r"planning/m2/api-contract\.csv", "the API contract list"),
     (r"<code>the API contract list</code>", "the API contract list"),
     (r"the W2 to W5 lane reports|the lane reports W2 to W5|lane reports W2 to W5", "the project notes"),
@@ -3328,7 +3354,7 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64
+MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "dfbetas", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.
 MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
 MAC_ONLY_R21_NOTE = ("Measured on macOS arm64 only. The comparison of 16 December 2026 behind this label was run on macOS arm64, where NumPy and SciPy use Apple's Accelerate for BLAS. "
                      "For a plain rma.uni fit, rstandard, rstudent, cooks_distance and influence compute in the call order of R's LINPACK QR and BLAS (a scoped path of the package, on by default on every system and used by no other function). "

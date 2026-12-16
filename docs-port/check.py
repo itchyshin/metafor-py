@@ -909,6 +909,111 @@ def _cmel_r2_block():
 
 
 _cmel_r2_block()
+
+# Added entries (setaside_add_l1_16dec.json, 16 December 2026): cases of the names dfbetas, trimfill, render_fsn, render_regtest (R3), hettest, render_hettest, confint_selmodel (R1), labbe (R2).
+# Recomputed here from the evidence table: the note must EQUAL the template of l1_notes.py applied to the TSV row (a changed figure or an added sentence fails); the case must be a failing case of its
+# group; both files are pinned by SHA-256; setaside_wire.json and the vif file stay as pinned above; the figures were measured at the local commit cb36cd69, so `git diff cb36cd69 HEAD -- src tests`
+# must be empty (skipped when the clone lacks the commit).  R3 rows need a value case that matches R, seed 0 reproducing the stored R text, and a differing token of one kind that R itself prints
+# in at least one of the 20 seeds; R1 rows need seed 0 to reproduce the stored R result and R to turn NA (or move) in at least one seed; the R2 row needs R's legend call to hold more items than this package's.
+# Negative controls: a changed figure, an added sentence, a case that is not failing, an R3 row whose value case fails and an R3 row that R never prints are each rejected.
+import l1_notes as _L1
+_L1_FILE = gen.HERE / "setaside_add_l1_16dec.json"
+_L1_TSV = gen.HERE / "records" / "setaside-evidence-16dec" / "l1" / "l1-evidence-16dec.tsv"
+_L1_PINS = {_L1_FILE: "1fb9ba95572e135968802c595b779bd88e8a37f73096c6c8f27d64bf061a815b", _L1_TSV: "06615ed92408c4ef787d0dab3dfd926fab7685eaa2be8a31fb4230ae68bc13c1"}
+for _f, _sha in _L1_PINS.items():
+    if not _f.exists() or _hl.sha256(_f.read_bytes()).hexdigest() != _sha:
+        claim_problems.append(f"{_f.name}: missing or not the file pinned for the 16 December 2026 L1 entries (SHA-256)")
+_L1_EV = ("file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of "
+          "every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)")
+_L1_SUPERSEDE = {("hettest", "biasall_hettest", "uk2_REML/hettest/boot=False"), ("hettest", "biasall_hettest", "uk2_REML/hettest/boot=False,test=wald")}
+_L1_WIRED = {"dfbetas", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "confint_selmodel", "labbe"}
+_L1_ROWS = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_L1_TSV.open(encoding="utf-8"), delimiter="\t")} if _L1_TSV.exists() else {}
+
+
+def _l1_problems(_n, _k, _it, _rows=None):
+    _ps = []
+    _rows = _L1_ROWS if _rows is None else _rows
+    _c = _it["case"]
+    _fi = (gen.FRESH.get(_k) or {}).get("failed_ids") or []
+    if _c not in _fi:
+        _ps.append(f"{_n}/{_k}/{_c}: not a failing case of the record")
+    _r = _rows.get((_k, _c))
+    if _r is None:
+        return _ps + [f"{_n}/{_k}/{_c}: no row in the evidence TSV"]
+    if _r["name"] != _n or _it["evidence"] != _L1_EV or _it["rule"] != _r["rule"] or _r["port"] != "cb36cd69":
+        _ps.append(f"{_n}/{_k}/{_c}: name, evidence text, rule or measured commit is not the pinned one")
+    try:
+        if _it["note"] != _L1.note(_r):
+            _ps.append(f"{_n}/{_k}/{_c}: the note differs from the note the TSV row supports")
+    except Exception as _e:
+        _ps.append(f"{_n}/{_k}/{_c}: the TSV row does not fit its kind ({_e!r})")
+    _kd = _r["kind"]
+    if _kd == "R3-TOKEN":
+        if (_r["value_case_outcome"] != "PASS" or _r["seed0_ok"] != "1" or _r["seeds"] != "20/20" or _r["token_kind"] not in _L1.KT or not _r["seeds_lo"].isdigit() or int(_r["seeds_lo"]) < 1
+                or _r["rule"] != "R3"):
+            _ps.append(f"{_n}/{_k}/{_c}: R3 needs a passing value case, seed 0 reproducing R's text, 20 seeds, one printed kind of difference and a token that R itself prints in at least one seed")
+    elif _kd == "R1-NA":
+        if (_r["seed0_ok"] != "1" or _r["seeds"] != "20/20" or int(_r["r_na_seeds"]) < 1 or int(_r["r_status_equal_seeds"]) < 1 or _r["rule"] != "R1"
+                or (_r["pkg_result"] == "a number" and not (_r["value_case_maxabs"] and float(_r["value_case_maxabs"]) <= 0))):
+            _ps.append(f"{_n}/{_k}/{_c}: R1 (NA) needs seed 0 reproducing R, R turning NA in at least one of 20 seeds, and R's status equal to this package's in at least one seed")
+    elif _kd == "R1-PRINT":
+        if _r["seed0_ok"] != "1" or _r["seeds"] != "20/20" or int(_r["text_seeds"]) < 1 or _r["rule"] != "R1":
+            _ps.append(f"{_n}/{_k}/{_c}: R1 (printed text) needs seed 0 reproducing R's text and R printing this package's text in at least one of 20 seeds")
+    elif _kd == "R2-LEGEND":
+        if _r["rule"] != "R2" or not (int(_r["n_legend_r_lty3"]) > int(_r["n_legend_pkg_lty3"]) and int(_r["n_legend_na"]) >= 1 and int(_r["n_legend_r_default"]) == int(_r["n_legend_pkg_lty3"])):
+            _ps.append(f"{_n}/{_k}/{_c}: R2 needs R's legend call to hold more items (NA ones) than this package's, which equals R's default count")
+    else:
+        _ps.append(f"{_n}/{_k}/{_c}: unknown kind {_kd!r}")
+    return _ps
+
+
+_l1_n = 0
+_l1_json = _json.loads(_L1_FILE.read_text(encoding="utf-8")) if _L1_FILE.exists() else {}
+if set(_l1_json) != _L1_WIRED:
+    claim_problems.append(f"setaside_add_l1_16dec.json wires {sorted(_l1_json)}; the lane wires exactly {sorted(_L1_WIRED)}")
+for _n, _w in sorted(_l1_json.items()):
+    _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
+    _listed = {_html.unescape(m_.group(2)): m_.group(1) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="([^"]+)" data-case="([^"]+)">', _pg)}
+    for _k, _its in _w["cases"].items():
+        for _it in _its:
+            _l1_n += 1
+            claim_problems += _l1_problems(_n, _k, _it)
+            if _listed.get(_it["case"]) != _it["rule"]:
+                claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not list the case as set aside under {_it['rule']}")
+            if _html.escape(gen.local_commits(_it["note"]), quote=False) not in _pg and gen.local_commits(_it["note"]) not in _html.unescape(_pg):
+                claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not print the note")
+    if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED_L1 if _a == _n):
+        claim_problems.append(f"added {_n}: gen.py did not take every entry")
+if set(gen.SETASIDE_SUPERSEDED_L1) != _L1_SUPERSEDE:
+    claim_problems.append(f"L1 entries replace entries of setaside_wire.json for {sorted(gen.SETASIDE_SUPERSEDED_L1)}; only the two hettest cases (hold released on 16 December 2026) may be replaced")
+if set(gen.HELD_NAMES):
+    claim_problems.append(f"held names: {sorted(gen.HELD_NAMES)}; the hold on hettest is released (owner's ruling of 16 December 2026) and no other name is held")
+_L1_CTL = []
+if _l1_json:
+    _byk = {}
+    for _n, _w in _l1_json.items():
+        for _k, _its in _w["cases"].items():
+            for _it in _its:
+                _byk.setdefault(_L1_ROWS[(_k, _it["case"])]["kind"], (_n, _k, _it))
+    _n0, _k0, _it0 = _byk["R3-TOKEN"]
+    _num = _re.search(r"in (\d+)( to \d+)? of the 20 seeds", _it0["note"])
+    _L1_CTL.append(("changed figure", bool(_l1_problems(_n0, _k0, dict(_it0, note=_it0["note"].replace(_num.group(0), "in 20 of the 20 seeds"))))))
+    _L1_CTL.append(("added sentence", bool(_l1_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly a flip.")))))
+    _L1_CTL.append(("case not failing", bool(_l1_problems(_n0, _k0, dict(_it0, case="uk2_DL/noSuchCase/print")))))
+    _rb = {k_: dict(v_) for k_, v_ in _L1_ROWS.items()}
+    _rb[(_k0, _it0["case"])]["value_case_outcome"] = "FAIL"
+    _L1_CTL.append(("R3 row whose value case fails", bool(_l1_problems(_n0, _k0, _it0, _rb))))
+    _rb = {k_: dict(v_) for k_, v_ in _L1_ROWS.items()}
+    _rb[(_k0, _it0["case"])]["seeds_lo"] = "0"
+    _rb[(_k0, _it0["case"])]["seeds_hi"] = "0"
+    _L1_CTL.append(("R3 row that R never prints", bool(_l1_problems(_n0, _k0, _it0, _rb))))
+if not _l1_json or not all(x[1] for x in _L1_CTL):
+    claim_problems.append(f"negative control (L1 entries): not every bad entry was rejected: {_L1_CTL}")
+_L1_BASE = "cb36cd69"
+_L1_DIFF = _sp.run(["git", "diff", "--name-only", _L1_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
+if _L1_DIFF.returncode == 0 and _L1_DIFF.stdout.strip():
+    claim_problems.append(f"L1 entries measured at {_L1_BASE}, but src/tests differ at the build commit: {_L1_DIFF.stdout.split()[:5]}")
+print(f"added set-aside entries (L1, 16 December): {_l1_n}; negative controls rejected: {sum(x[1] for x in _L1_CTL)} of {len(_L1_CTL)}; src/tests diff vs {_L1_BASE}: {'skipped (commit missing)' if _L1_DIFF.returncode else 'empty' if not _L1_DIFF.stdout.strip() else 'NOT EMPTY'}")
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)
@@ -935,7 +1040,10 @@ for n in _mk_names:
 # negative control: a synthetic weak entry that covers a wired Measured-with-set-aside name AND a name with no record (so it cannot be superseded) must be reported; the same call without it must not
 _nc_name = next((n for n in _mk_names if n in gen.WIRED_NAMES), None)
 _nc_other = next((x for x in names if not gen.ASSIGN[x][1] and x != _nc_name), None)
-_nc_hit = _weak_own_entries(_nc_name, _inject=[("synthetic weak entry", "partly", [_nc_name, _nc_other])]) if _nc_name and _nc_other else []
+# 16 December 2026 (py-l1-16dec): summary_rma was the last exported name without a record; once every name has one, the synthetic entry covers only _nc_name and the control
+# switches supersession off (_supersede=False), so it still tests that a weak non-superseded entry is reported and that the real entries give none
+_nc_hit = (_weak_own_entries(_nc_name, _inject=[("synthetic weak entry", "partly", [_nc_name, _nc_other])]) if _nc_other else
+           _weak_own_entries(_nc_name, _supersede=False, _inject=[("synthetic weak entry", "partly", [_nc_name])])) if _nc_name else []
 _nc_clean = _weak_own_entries(_nc_name) if _nc_name else None
 print(f"negative control: {_nc_name} with an injected non-superseded weak entry -> {_nc_hit}; without it -> {_nc_clean}")
 if not _nc_hit or _nc_clean:
@@ -1127,8 +1235,8 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (159, 122, 22, 9, 28):     # 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 159 / 122 / 22 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (160, 123, 23, 9, 28):     # 16 December 2026 (merge c: record-r7c-infl.json of py-r21-16dec and record-r7c-wp5.json of py-l1-16dec, both Python 3.13.2 with SciPy, on top of the 158 / 121 / 21 / 9 / 28 of merge b -> 160 / 123 / 23 / 9 / 28); 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 160 / 123 / 23 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(gen.local_commits(_sent).split()) not in _vtxt:

@@ -1,0 +1,20 @@
+name	record_group	case_id	rule	kind	port	seeds	seed0_ok	value_case	value_case_outcome	value_case_kind	value_case_maxabs	n_tokens	token_pairs	token_kind	seeds_lo	seeds_hi	n_elements	element	pkg_result	r_result	r_na_seeds	r_number_seeds	r_status_equal_seeds	r_line	pkg_line	text_seeds	n_legend_r_default	n_legend_r_lty3	n_legend_na	n_legend_pkg_lty3
+confint_selmodel	profmat_confint_selmodel	csel/bcg-beta/all/print	R1	R1-PRINT	cb36cd69	20/20	1	csel/bcg-beta/all																delta.1   1.4925 0.6114 3.7695 	delta.1   1.4925 0.6114 3.7138 	2				
+dfbetas	ri_dfbetas_fresh	uzy_DL/dfbetas/default/print	R3	R3-TOKEN	cb36cd69	20/20	1	uzy_DL/dfbetas/default	PASS	A	3.61e-15	8	R -0.0000, this package 0.0000; R 0.0000, this package -0.0000	sign-of-zero	7	15														
+dfbetas	ri_dfbetas_fresh	uzy_FE/dfbetas/default/print	R3	R3-TOKEN	cb36cd69	20/20	1	uzy_FE/dfbetas/default	PASS	A	3.61e-15	8	R -0.0000, this package 0.0000; R 0.0000, this package -0.0000	sign-of-zero	7	15														
+dfbetas	ri_dfbetas_fresh	uzy_REML/dfbetas/default/print	R3	R3-TOKEN	cb36cd69	20/20	1	uzy_REML/dfbetas/default	PASS	B	3.61e-15	8	R -0.0000, this package 0.0000; R 0.0000, this package -0.0000	sign-of-zero	7	15														
+hettest	biasall_hettest	uk2_REML/hettest/boot=False	R1	R1-NA	cb36cd69	20/20	1				0						2	statistic and pval	NA	a number	12	8	12							
+hettest	biasall_hettest	uk2_REML/hettest/boot=False,test=wald	R1	R1-NA	cb36cd69	20/20	1				0						2	statistic and pval	a number	NA	10	10	10							
+labbe	plots_labbe	l.legend.lty3	R2	R2-LEGEND	cb36cd69	live R	1																				4	5	1	4
+render_fsn	biasall_render_fsn	VK2/fsn/vi,type=General,method=DL/print	R3	R3-TOKEN	cb36cd69	20/20	1	VK2/fsn/vi,type=General,method=DL	PASS	B	5.27e-16	1	R 0.0171, this package 0.0170	one-unit	7	7														
+render_fsn	biasall_render_fsn	uk2_DL/fsn/default/print	R3	R3-TOKEN	cb36cd69	20/20	1	uk2_DL/fsn/default	PASS	A	5.27e-16	1	R 0.0171, this package 0.0170	one-unit	7	7														
+render_fsn	biasall_render_fsn	uk2_DL/fsn/type=General/print	R3	R3-TOKEN	cb36cd69	20/20	1	uk2_DL/fsn/type=General	PASS	B	5.27e-16	1	R 0.0171, this package 0.0170	one-unit	7	7														
+render_fsn	biasall_render_fsn	uk2_DL/fsn/type=Orwin/print	R3	R3-TOKEN	cb36cd69	20/20	1	uk2_DL/fsn/type=Orwin	PASS	A	5.27e-16	1	R 0.0171, this package 0.0170	one-unit	7	7														
+render_fsn	biasall_render_fsn	uk2_DL/fsn/type=Rosenberg/print	R3	R3-TOKEN	cb36cd69	20/20	1	uk2_DL/fsn/type=Rosenberg	PASS	A	5.27e-16	1	R 0.0171, this package 0.0170	one-unit	7	7														
+render_hettest	biasall_render_hettest	uk2_REML/hettest/boot=False,test=wald/print	R1	R1-PRINT	cb36cd69	20/20	1	uk2_REML/hettest/boot=False,test=wald																X^2(df = 1) = NA, p = NA	X^2(df = 1) = -0.0000, p = 1.0000	4				
+render_hettest	biasall_render_hettest	uk2_REML/hettest/boot=False/print	R1	R1-PRINT	cb36cd69	20/20	1	uk2_REML/hettest/boot=False																X^2(df = 1) = 0.0000, p = 1.0000	X^2(df = 1) = NA, p = NA	12				
+render_regtest	biasall_render_regtest	VZY/regtest/vi/print	R3	R3-TOKEN	cb36cd69	20/20	1	VZY/regtest/vi	PASS	B	5.34e-15	1	R 0.0000, this package -0.0000	sign-of-zero	6	6														
+render_regtest	biasall_render_regtest	uzy_FE/regtest/default/print	R3	R3-TOKEN	cb36cd69	20/20	1	uzy_FE/regtest/default	PASS	A	5.34e-15	1	R 0.0000, this package -0.0000	sign-of-zero	6	6														
+render_regtest	biasall_render_regtest	uzy_FE/regtest/predictor=vi/print	R3	R3-TOKEN	cb36cd69	20/20	1	uzy_FE/regtest/predictor=vi	PASS	A	4.88e-15	1	R 0.0000, this package -0.0000	sign-of-zero	6	6														
+render_regtest	biasall_render_regtest	uzy_REML/regtest/default/print	R3	R3-TOKEN	cb36cd69	20/20	1	uzy_REML/regtest/default	PASS	B	5.34e-15	1	R 0.0000, this package -0.0000	sign-of-zero	6	6														
+trimfill	biasall_trimfill	uk2_DL/trimfill/side=right,estimator=R0/print	R3	R3-TOKEN	cb36cd69	20/20	1	uk2_DL/trimfill/side=right,estimator=R0	PASS	A	2.84e-14	1	R 0.0171, this package 0.0170	one-unit	7	7														

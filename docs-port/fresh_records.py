@@ -111,6 +111,7 @@ _F['bt'] = 'record-r7b-bt.json'     # 16 December 2026: the full rerun of the bi
 _R8_LANE = {'mh': 'py-cmel-16dec/mh'}
 _F7_NOWNAME = {k: _F[k] for k in _R8_LANE}      # the r7 record names (the retired set-aside entries name them)
 _F.update({k: f'record-r8-{k}.json' for k in _R8_LANE})
+_F['wp5'] = 'record-r7c-wp5.json'     # 16 December 2026 (py-l1-16dec): the WP5 record of 8 December with the harness copy in which the summary.rma cases call summary_rma (one case, gen/summary.rma/err-class, changed to matched); counted for the name summary_rma
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -714,6 +715,9 @@ _PLOT_SECOND = {
 }
 
 
+_PLOT_SECOND_IS_LISTED_CASE = {"plots_labbe": "l.legend.lty3"}
+
+
 def _plots_tol(d: dict):
     tolm = re.search(r"<=\s*([0-9.]+e-?\d+)\s*\+\s*([0-9.]+e-?\d+)\s*\|R\|", d.get("tolerance", {}).get("numeric", ""))
     return f"relative {tolm.group(2)}, absolute {tolm.group(1)}" if tolm else None
@@ -753,8 +757,11 @@ def _build_plots(d: dict) -> dict:
             gap += ". A second comparison with R (coverage tests of 4 December 2026) records differences that are not among these cases: " + second
         # failed_ids: the family's "failing_ids" in the lane record file _F["plots"]; not given when a second comparison records differences outside these cases,
         # since the name-level set-aside wiring reads only the failing ids and would not see that gap.
+        # 16 December 2026 (py-l1-16dec): the second comparison of plots_labbe is the listed failing case itself (the legend of R with a three-element lty, case l.legend.lty3: R's own fault),
+        # so its failing id is known; plots_forest keeps its second comparison (graphics arguments are not forwarded), which no listed case holds.
+        _same = second and key in _PLOT_SECOND_IS_LISTED_CASE and ids == [_PLOT_SECOND_IS_LISTED_CASE[key]]
         out[key] = _entry(key, "plots", cases, passes, tol, label, py, gap, note, WHO_PLOTS, r_err, r_same, mg, ci, tol_issue, failed > 0 or bool(second),
-                          failed_ids=None if second else ids)
+                          failed_ids=None if (second and not _same) else ids)
     return out
 
 
