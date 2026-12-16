@@ -1,0 +1,23 @@
+Tracing function "ucminf" in package "ucminf"
+[1] "ucminf"
+$par
+[1] -2.732417 -3.419266  0.000000  0.000000  0.000000  0.000000
+
+$value
+[1] 7.958724
+
+$convergence
+[1] 4
+
+$message
+[1] "Stopped by zero step from line search"
+
+$invhessian.lt
+ [1] 0.28220090 0.06127435 0.00000000 0.00000000 0.00000000 0.00000000
+ [7] 0.32967773 0.00000000 0.00000000 0.00000000 0.00000000 1.00000000
+[13] 0.00000000 0.00000000 0.00000000 1.00000000 0.00000000 0.00000000
+[19] 1.00000000 0.00000000 1.00000000
+
+ maxgradient     laststep      stepmax        neval 
+1.014242e-06 0.000000e+00 4.287500e-02 1.800000e+01 
+[1] "Optimizer (ucminf::ucminf) did not achieve convergence (convergence = 4)."
