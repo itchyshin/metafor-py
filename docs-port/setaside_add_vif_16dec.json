@@ -74,7 +74,7 @@
      "case": "lsNA_c/vif/sim=10,seed=42/dist",
      "rule": "R1",
      "evidence": "file records/setaside-evidence-16dec/vif-r1/vif-r1-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, 20 seeds, run 16 Dec 2026 against this package at commit d85341f4; seed 0 reproduces the stored R value in every case)",
-     "note": "Measured at commit d85341f4 of this package (16 December 2026): this package returns NA where R returns a number, at 2 elements (beta.sim[16]); R itself is NA in 3 of 20 seeds. The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. The owner's acceptance of that clause on 14 December 2026 named the anova cases; this case awaits the same ruling."
+     "note": "Measured at commit d85341f4 of this package (16 December 2026): this package returns NA where R returns a number, at 2 elements (beta.sim[16]); R itself is NA in 3 of 20 seeds. The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. The NA clause was accepted for the anova cases on 14 December 2026; by the user's ruling of 16 December 2026 it is extended to this one vif case, and to no other."
     }
    ]
   }

@@ -653,9 +653,13 @@ else:
         _sdd2 = _chk("diff", "--stat", "d85341f4", _shead, "--", "src", "tests") if _chk("cat-file", "-e", "d85341f4^{commit}").returncode == 0 else None
         _idj = _json.loads(_ANOVA_ID.read_text(encoding="utf-8")) if _ANOVA_ID.exists() else {}
         _id_ok = set(_idj) == _ANOVA_CASES and all(v.get("identical") is True for v in _idj.values())
+        # 16 December 2026: the only source change after d85341f4 is the print path of vif for rma.ls fits (and its tests); it cannot change an anova value, so it is allowed here
+        _vp_allowed = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/")
+        _sdd2n = _chk("diff", "--name-only", "d85341f4", _shead, "--", "src", "tests") if _sdd2 is not None else None
+        _sdd2_only_vp = _sdd2n is not None and _sdd2n.returncode == 0 and all(f_.startswith(_vp_allowed) for f_ in _sdd2n.stdout.split())
         print(f"git diff d85341f4 {_shead[:8]} -- src tests: {'empty' if _sdd2 is not None and _sdd2.returncode == 0 and not _sdd2.stdout.strip() else 'NOT EMPTY or commit absent'}; "
               f"anova port values at d85341f4 identical to 36fd8e7f: {sum(v.get('identical') is True for v in _idj.values())} of {len(_ANOVA_CASES)}")
-        if _sdd2 is None or _sdd2.returncode != 0 or _sdd2.stdout.strip() or not _id_ok:
+        if _sdd2 is None or _sdd2.returncode != 0 or (_sdd2.stdout.strip() and not _sdd2_only_vp) or not _id_ok:
             claim_problems.append(f"src or tests differ between 36fd8e7f (where the anova figures were measured) and the build commit {_shead[:8]}, and the identity of the anova port values is not shown for it: rerun the anova evidence")
 # Retired set-aside entries (setaside_retired_d85341f4.json, 15 December 2026): recomputed here from the pinned setaside_wire.json bytes (not gen's pruned copy), FRESH and the record file:
 # each retired entry is an entry on file (same case and rule), its case is not among the group's failing ids (which are known and complete), the record read now lists it as changed
@@ -710,7 +714,7 @@ print(f"retired set-aside entries: {_ret_n} (gen retired {len(gen.SETASIDE_RETIR
 # Negative controls: a changed figure, an added sentence, a case that is not failing and a TSV row of verdict NOT NOISE are each rejected.
 _ADD_FILE = gen.HERE / "setaside_add_vif_16dec.json"
 _ADD_TSV = gen.HERE / "records" / "setaside-evidence-16dec" / "vif-r1" / "vif-r1-16dec.tsv"
-_ADD_PINS = {_ADD_FILE: "ee2e881fde81a59a27b329d99bcdc402ceecf147c7b2b6637b448cd53dd236e1", _ADD_TSV: "f9e3c4002f59be607617444b14d1a3c74f683820d8fb81b6dfb91da2eb00e037"}
+_ADD_PINS = {_ADD_FILE: "b467310bfce485766dbb0de0f351debcbc2c1a6d0f6b181677f4f1070390e7a7", _ADD_TSV: "f9e3c4002f59be607617444b14d1a3c74f683820d8fb81b6dfb91da2eb00e037"}
 for _f, _sha in _ADD_PINS.items():
     if not _f.exists() or _hl.sha256(_f.read_bytes()).hexdigest() != _sha:
         claim_problems.append(f"{_f.name}: missing or not the file pinned for the 16 December 2026 vif entries (SHA-256)")
@@ -730,7 +734,7 @@ def _add_template(_r):
     if _v.startswith("NA-POSITION"):
         return (_head + f"this package returns NA where R returns a number, at {_n} element{'s' if _n != '1' else ''} ({_r['tightest_element']}); R itself is NA in {_r[_SUP_NA]} of 20 seeds. "
                 "The numeric move-to-gap rule is not defined at a position where one side is NA, so this case rests on the NA clause of R1 alone. "
-                "The owner's acceptance of that clause on 14 December 2026 named the anova cases; this case awaits the same ruling.")
+                "The NA clause was accepted for the anova cases on 14 December 2026; by the user's ruling of 16 December 2026 it is extended to this one vif case, and to no other.")
     return None
 
 
@@ -776,6 +780,9 @@ for _n, _w in sorted(_add_json.items()):
                 claim_problems.append(f"added {_n}/{_k}/{_it['case']}: the page does not print the note")
     if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED if _a == _n):
         claim_problems.append(f"added {_n}: gen.py did not take every entry")
+_NA_ROWS = [k_ for k_, v_ in _ADD_ROWS.items() if v_[_SUP_VERD].startswith("NA-POSITION")]
+if _NA_ROWS != [("biasall_vif", "lsNA_c/vif/sim=10,seed=42/dist")]:
+    claim_problems.append(f"the NA clause is extended by the user's ruling of 16 December 2026 to exactly one vif case (lsNA_c/vif/sim=10,seed=42/dist); the evidence table has: {_NA_ROWS}")
 _ADD_CTL = []
 if _add_json:
     _n0 = sorted(_add_json)[0]
@@ -791,10 +798,13 @@ if _add_json:
 if not _add_json or not all(x[1] for x in _ADD_CTL):
     claim_problems.append(f"negative control (added entries): not every bad entry was rejected: {_ADD_CTL}")
 _ADD_BASE = "d85341f4"
-_ADD_DIFF = _sp.run(["git", "diff", "--stat", _ADD_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
-if _ADD_DIFF.returncode == 0 and _ADD_DIFF.stdout.strip():
-    claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit: {_ADD_DIFF.stdout.strip()[:200]}")
-print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls rejected: {sum(x[1] for x in _ADD_CTL)} of {len(_ADD_CTL)}; src/tests diff vs {_ADD_BASE}: {'skipped (commit missing)' if _ADD_DIFF.returncode else 'empty' if not _ADD_DIFF.stdout.strip() else 'NOT EMPTY'}")
+_ADD_DIFF = _sp.run(["git", "diff", "--name-only", _ADD_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
+# the only source change since d85341f4 is the print path of vif for rma.ls fits (16 December 2026, owner ruling: copy R's 1-digit p column) and its tests; it does not touch any number the entries rest on
+_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/")
+_ADD_EXTRA = [f_ for f_ in _ADD_DIFF.stdout.split() if not f_.startswith(_ADD_ALLOWED)] if _ADD_DIFF.returncode == 0 else []
+if _ADD_EXTRA:
+    claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit beyond the vif print path: {_ADD_EXTRA[:5]}")
+print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls rejected: {sum(x[1] for x in _ADD_CTL)} of {len(_ADD_CTL)}; src/tests diff vs {_ADD_BASE}: {'skipped (commit missing)' if _ADD_DIFF.returncode else ('only the vif print path (' + str(len(_ADD_DIFF.stdout.split())) + ' files)') if not _ADD_EXTRA else 'BEYOND the vif print path'}")
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)
