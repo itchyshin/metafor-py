@@ -562,11 +562,20 @@ def render_vif(x, digits=None, num=False):
     if _g(x, "alpha") is not None and not isinstance(_g(x, "alpha"), (int, float)):
         # R: the outer object stores no digits, so without print(digits=) both parts are shown with 4
         d = stored_digits(None, digits, False)
+        if digits is None or isinstance(digits, dict):
+            # R: without print(digits=), or with a NAMED digits vector, .get.digits() starts from the NULL digits of the outer object, so the named
+            # values are dropped and every field of both tables keeps its default of 4 decimals, except that the p-value column is formatted with
+            # one digit (0.3, <.1; verified against R 5.3-4, a fault of R that is copied here by the owner's ruling of 16 December 2026).
+            d = {n: 4 for n in d}
+            d["pval"] = 1
+            d["_ls1"] = True      # marks this path: the inner print keeps the 1 digit (print_digits would raise a p-value digit of 1 to 2, as R's .get.digits() does when it runs)
         gap = "" if space_on() else "\n"           # R: .space(FALSE) between the two parts
         end = "" if space_on() else "\n"           # (kept: @spaced drops one newline at the end)
         return ("\n" + "Location Coefficients:\n" + render_vif(_g(x, "beta"), digits=d, num=num) + gap
                 + "Scale Coefficients:\n" + render_vif(_g(x, "alpha"), digits=d, num=num) + end)
     d = print_digits(_g(x, "digits"), digits)
+    if isinstance(digits, dict) and digits.get("_ls1"):
+        d["pval"] = 1
     items = _vif_items(x)
     prop = _g(x, "prop")
     has_sim = _g(x, "sim") is not None
