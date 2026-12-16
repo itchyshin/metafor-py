@@ -1211,6 +1211,23 @@ if SETASIDE_RETIRE_FILE.exists():
         SETASIDE_WIRE[_n]["cases"] = {k: v for k, v in SETASIDE_WIRE[_n]["cases"].items() if v}
         if not SETASIDE_WIRE[_n]["cases"]:
             del SETASIDE_WIRE[_n]
+# setaside_add_vif_16dec.json (docs-wire-py-16dec): NEW entries (name vif) of the form of setaside_wire.json, from the 20-seed R jitter run of 16 December 2026; setaside_wire.json is NOT edited.
+# Each entry must name a name and a group that exist, a case that setaside_wire.json does not already hold, rule R1, and the evidence file; check.py recomputes every note from the TSV.
+SETASIDE_ADD_FILE = HERE / "setaside_add_vif_16dec.json"
+SETASIDE_ADDED: dict = {}           # (name, group, case) -> entry, kept for check.py
+if SETASIDE_ADD_FILE.exists():
+    for _n, _w in json.loads(SETASIDE_ADD_FILE.read_text(encoding="utf-8")).items():
+        if _n not in ASSIGN or set(_w) != {"cases"} or _n in SETASIDE_WIRE:
+            raise SystemExit(f"{SETASIDE_ADD_FILE.name}: {_n!r} must be an exported name with no entries on file in setaside_wire.json")
+        for _k, _items in _w["cases"].items():
+            if _k not in ASSIGN[_n][1]:
+                raise SystemExit(f"{SETASIDE_ADD_FILE.name}: {_n}: {_k!r} is not a group that covers this name")
+            for _it in _items:
+                if (set(_it) != {"case", "rule", "evidence", "note"} or _it["rule"] != "R1" or not all(isinstance(_it[f], str) and _it[f].strip() for f in ("case", "evidence", "note"))
+                        or (_n, _k, _it["case"]) in SETASIDE_ADDED):
+                    raise SystemExit(f"{SETASIDE_ADD_FILE.name}: {_n}/{_k}: an added entry needs a unique case, rule R1, evidence and note: {_it!r}")
+                SETASIDE_ADDED[(_n, _k, _it["case"])] = _it
+        SETASIDE_WIRE[_n] = {"cases": {_k: list(_v) for _k, _v in _w["cases"].items()}}
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
