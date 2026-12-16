@@ -5,7 +5,7 @@
 # `RmaUni`
 
 ```{raw} html
-<p class="rd-title sig-summary">Fitted model of class c(&quot;rma.uni&quot;, &quot;rma&quot;); attribute names follow R (&#x27;.&#x27; -&gt; &#x27;_&#x27;).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.RmaUni()</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L419-L483">Source on GitHub</a></p></div>
+<p class="rd-title sig-summary">Fitted model of class c(&quot;rma.uni&quot;, &quot;rma&quot;); attribute names follow R (&#x27;.&#x27; -&gt; &#x27;_&#x27;).</p><div class="sig-block"><pre class="py-sig"><span class="sig-l">class metafor.RmaUni()</span></pre><p class="src-link"><a href="https://github.com/itchyshin/metafor-py/blob/main/src/metafor/rma_uni.py#L436-L500">Source on GitHub</a></p></div>
 ```
 
 ```{raw} html

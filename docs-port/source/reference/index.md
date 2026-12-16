@@ -135,9 +135,9 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 ```{raw} html
 <p>Functions for identifying outliers / influential studies, sensitivity analyses, and checking for multicollinearity.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="cooks_distance.html"><code>cooks_distance</code></a></td><td>cooks.distance.rma.mv, cooks.distance.rma.uni</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="cooks_distance.html"><code>cooks_distance</code></a></td><td>cooks.distance.rma.mv, cooks.distance.rma.uni</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="hatvalues.html"><code>hatvalues</code></a></td><td>hatvalues.rma.mv, hatvalues.rma.uni</td><td><span class="badge ok" title="Measured, 1 case set aside">Measured, 1 case set aside</span></td></tr>
-<tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge ok" title="Measured, 5 cases set aside">Measured, 5 cases set aside</span></td></tr>
+<tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge ok" title="Measured, 3 cases set aside">Measured, 3 cases set aside</span></td></tr>
 <tr><td><a href="leave1out.html"><code>leave1out</code></a></td><td>leave1out, leave1out.rma.mh, leave1out.rma.peto, ...</td><td><span class="badge ok" title="Measured, 5 cases set aside">Measured, 5 cases set aside</span></td></tr>
 <tr><td><a href="rstandard.html"><code>rstandard</code></a></td><td>rstandard.rma.mh, rstandard.rma.mv, rstandard.rma.peto, ...</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="rstudent.html"><code>rstudent</code></a></td><td>rstudent.rma.mh, rstudent.rma.mv, rstudent.rma.peto, ...</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
@@ -297,7 +297,7 @@ R's own list of the functions: [wviechtb.github.io/metafor](https://wviechtb.git
 <tr><td><a href="weights_mv.html"><code>weights_mv</code></a></td><td>weights.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="residuals_mv.html"><code>residuals_mv</code></a></td><td>residuals.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="anova_mv.html"><code>anova_mv</code></a></td><td>anova.rma</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
-<tr><td><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></td><td>cooks.distance.rma.mv</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
+<tr><td><a href="cooks_distance_mv.html"><code>cooks_distance_mv</code></a></td><td>cooks.distance.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="dfbetas_mv.html"><code>dfbetas_mv</code></a></td><td>dfbetas.rma.mv</td><td><span class="badge ok" title="Measured">Measured</span></td></tr>
 <tr><td><a href="render_fsn.html"><code>render_fsn</code></a></td><td>print.fsn</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>
 <tr><td><a href="render_regtest.html"><code>render_regtest</code></a></td><td>print.regtest</td><td><span class="badge partly" title="Partly matches R">Partly matches R</span></td></tr>

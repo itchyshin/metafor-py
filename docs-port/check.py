@@ -652,7 +652,7 @@ else:
     if _sdd.returncode != 0 or _sdd.stdout.strip():
         _vp_allowed = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/")     # 16 December 2026: the print path of vif for rma.ls fits (and its tests) cannot change an anova value
         _ok_ref = None
-        for _ref, _idf in (("d4133665", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d4133665" / "anova-identity-d4133665.json"), ("d85341f4", _ANOVA_ID)):
+        for _ref, _idf in (("d6415bd8", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d6415bd8" / "anova-identity-d6415bd8.json"), ("d4133665", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d4133665" / "anova-identity-d4133665.json"), ("d85341f4", _ANOVA_ID)):
             _sdd2 = _chk("diff", "--stat", _ref, _shead, "--", "src", "tests") if _chk("cat-file", "-e", f"{_ref}^{{commit}}").returncode == 0 else None
             _sdd2n = _chk("diff", "--name-only", _ref, _shead, "--", "src", "tests") if _sdd2 is not None else None
             _sdd2_only_vp = _sdd2n is not None and _sdd2n.returncode == 0 and all(f_.startswith(_vp_allowed) for f_ in _sdd2n.stdout.split())
@@ -680,14 +680,18 @@ def _ret_problems(_n, _k, _it):
     elif _it["case"] in _fi:
         _ps.append(f"retired {_n}/{_k}/{_it['case']}: the case still fails")
     _rf = gen.FR.DIR / _it["record"]
-    _fl = (_json.loads(_rf.read_text(encoding="utf-8")).get("rerun_15dec_flips") or {}) if _rf.exists() else {}
+    _rj = _json.loads(_rf.read_text(encoding="utf-8")) if _rf.exists() else {}
+    _fl = {"to_matched": list((_rj.get("rerun_15dec_flips") or {}).get("to_matched") or []) + list((_rj.get("rerun_16dec_flips") or {}).get("to_matched") or [])}
     if _it["case"] not in (_fl.get("to_matched") or []) or _it["record"] != gen.FR._F.get(_fr.get("file_id")):
         _ps.append(f"retired {_n}/{_k}/{_it['case']}: the record read now does not show the case changed to matched in its 15 December rerun")
     return _ps
 
 
-_RET_FILE = gen.HERE / "setaside_retired_d85341f4.json"
-_ret = _json.loads(_RET_FILE.read_text(encoding="utf-8")) if _RET_FILE.exists() else {}
+_ret = {}
+for _RET_FILE in (gen.HERE / "setaside_retired_d85341f4.json", gen.HERE / "setaside_retired_r21_16dec.json"):
+    for _rn, _rw in (_json.loads(_RET_FILE.read_text(encoding="utf-8")) if _RET_FILE.exists() else {}).items():
+        for _rk, _ri in _rw["cases"].items():
+            _ret.setdefault(_rn, {"cases": {}})["cases"].setdefault(_rk, []).extend(_ri)
 _ret_n = 0
 for _n, _w in sorted(_ret.items()):
     _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
@@ -807,7 +811,7 @@ if not _add_json or not all(x[1] for x in _ADD_CTL):
 _ADD_BASE = "d85341f4"
 _ADD_DIFF = _sp.run(["git", "diff", "--name-only", _ADD_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
 # the only source change since d85341f4 is the print path of vif for rma.ls fits (16 December 2026, owner ruling: copy R's 1-digit p column) and its tests; it does not touch any number the entries rest on
-_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/")   # 16 December 2026: plus the CM.EL default Hessian of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
+_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/") + ("src/metafor/rma_uni.py", "src/metafor/influence_diagnostics.py", "src/metafor/_rlinalg.py", "tests/test_r21_infl.py", "tests/oracle_r21_infl/")   # 16 December 2026: plus the CM.EL default Hessian; plus the scoped R-order arithmetic of d6415bd8 (off by default; bias-tests rerun at d6415bd8 equals record-r7b-bt) of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
 _ADD_EXTRA = [f_ for f_ in _ADD_DIFF.stdout.split() if not f_.startswith(_ADD_ALLOWED)] if _ADD_DIFF.returncode == 0 else []
 if _ADD_EXTRA:
     claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit beyond the vif print path: {_ADD_EXTRA[:5]}")
@@ -1043,9 +1047,18 @@ for _ogn in sorted(gen.OWN_GROUP_NAMES):
     if _ogr != (True, False, True):
         claim_problems.append(f"negative control failed (guard): {_ogn}: real {_ogr[0]}, own-function injection {_ogr[1]}, other-function injection {_ogr[2]}")
 # cooks_distance_mv and cooks_distance share a real group with failing rma_mv cases and keep the merged label
+# 16 December 2026 (py-r21-16dec): derived instead of fixed.  The name is Partly iff a group that covers it (or its merged group) still has a failing case.
+_cd_groups = lambda n_: [k_ for k_ in gen.ASSIGN[n_][1]] + (["infl_cooks_distance"] if n_ == "cooks_distance_mv" else [])
+_cd_fail = lambda n_, inj=(): any((gen.FRESH.get(k_) or {}).get("failed_ids") or k_ in inj for k_ in _cd_groups(n_))
 for n in ("cooks_distance_mv", "cooks_distance"):
-    if ref_label.get(n) != SP_.DISPLAY["partly"]:
-        claim_problems.append(f"{n}: must stay {SP_.DISPLAY['partly']!r} (shares a group with failing rma_mv cases), the page says {ref_label.get(n)!r}")
+    _want = SP_.DISPLAY["partly"] if _cd_fail(n) else None
+    _got = ref_label.get(n)
+    if (_want is not None and _got != _want) or (_want is None and not str(_got).startswith("Measured")):
+        claim_problems.append(f"{n}: the derived rule says {'Partly' if _want else 'Measured'} (failing cases in its groups: {_cd_fail(n)}), the page says {_got!r}")
+_cd_ctl = (_cd_fail("cooks_distance", inj=("infl_cooks_distance",)), _cd_fail("cooks_distance"), _cd_fail("cooks_distance_mv"))
+print(f"cooks_distance / cooks_distance_mv label derived from the failing cases of their groups; negative control (failing case injected -> Partly): {_cd_ctl[0]}; real: {_cd_ctl[1:]}")
+if _cd_ctl[0] is not True:
+    claim_problems.append("negative control (cooks_distance derived rule) failed")
 # a group that sets cases aside has every unmatched case in the set-aside list (the rule is recomputed above from passes + set_aside == cases)
 for k, r in gen.FRESH.items():
     if r.get("set_aside") and (r["passes"] + len(r["set_aside"]) != r["cases"] or r["gaps"] or not r["tol"]):
@@ -1085,8 +1098,8 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (158, 121, 21, 9, 28):     # 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 158 / 121 / 21 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (159, 122, 22, 9, 28):     # 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 159 / 122 / 22 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(gen.local_commits(_sent).split()) not in _vtxt:
