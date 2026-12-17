@@ -19,6 +19,9 @@ every cell may carry an offset (``Clusters(..., off=)``; the offset is added to 
 """
 
 import math
+import os
+import platform
+import sys
 import warnings
 from ._warn import MetaforWarning
 
@@ -382,6 +385,12 @@ class GlmError(ArithmeticError):
 
 _EPS = np.finfo(float).eps
 _GL_THRESH = 30.0
+# The least-squares step of glm.fit() for the identity and log links (R's Cdqrls = LINPACK dqrdc2 / dqrsl) through the BLAS call order of R itself
+# (_rlinalg, scipy's BLAS: Apple's vecLib on the oracle machine): ON by default on macOS arm64 only, the platform whose arithmetic it reproduces; OFF
+# elsewhere (_gl_dqrls: the arithmetic of R's reference BLAS).  METAFOR_GLM_VECLIB=0 opts out, =1 opts in.  The sign of a last-bit residue decides
+# whether R's saturated identity-link fit of the PR_li_EE case survives its first step (see tests/port/test_l8_glm_identity_veclib_17dec.py).
+_VECLIB_GLM = {"1": True, "0": False}.get(os.environ.get("METAFOR_GLM_VECLIB", "").strip(),
+                                          sys.platform == "darwin" and platform.machine().lower() in ("arm64", "aarch64"))
 _GL_INVEPS = 1.0 / _EPS
 
 
@@ -542,6 +551,37 @@ def _gl_dqrls(A, yv, tol=1e-11):
     return coef, k
 
 
+def _gl_dqrls_veclib(A, yv, tol=1e-11):
+    """_gl_dqrls with R's BLAS call order through scipy's BLAS (_rlinalg.dqrdc2 / dqrcf): same coefficients and rank, same pivoting."""
+    from . import _rlinalg as _rl
+    A = np.asfortranarray(np.array(A, float))
+    y = np.asfortranarray(np.array(yv, float).reshape(-1, 1))
+    qraux, jpvt, k = _rl.dqrdc2(A, tol)
+    b = _rl.dqrcf(A, qraux, k, y)
+    coef = np.zeros(A.shape[1])
+    for a in range(k):
+        coef[jpvt[a]] = b[a, 0]
+    return coef, k
+
+
+def _gl_chol2inv_qr(Xk, wlast):
+    """R's unscaled covariance of a glm: chol2inv() of the R factor of dqrdc2 on the weighted design of the last IRLS step (LAPACK dpotri)."""
+    from scipy.linalg import lapack
+    from . import _rlinalg as _rl
+    good = wlast > 0
+    A = np.asfortranarray(Xk[good] * np.sqrt(wlast[good])[:, None])
+    q = A.shape[1]
+    qraux, jpvt, rank = _rl.dqrdc2(A, 1e-11)
+    if rank < q or jpvt != list(range(q)):
+        raise GlmError("the last weighted design is rank deficient")
+    Rm = np.triu(A[:q, :q])
+    inv, info = lapack.dpotri(Rm, lower=0)
+    if info != 0:
+        raise GlmError("chol2inv: the leading minor of order %d is not positive definite" % info)
+    V = np.triu(inv)
+    return V + np.triu(V, 1).T
+
+
 def _ref_dgemv(X, b):
     """x %*% b with the reference dgemv (column by column, fused multiply-add)."""
     fma = math.fma
@@ -601,7 +641,7 @@ def glm_fit_link(X, x, n, link, off=None, maxit=25, epsilon=1e-8):
         z = (eta - off)[good] + (y - mu)[good] / me[good]
         w = np.sqrt(wts[good] * me[good] ** 2 / varmu[good])
         if rls:
-            start = _gl_dqrls(Xk[good] * w[:, None], z * w, tol=min(1e-7, epsilon / 1000))[0]
+            start = (_gl_dqrls_veclib if _VECLIB_GLM else _gl_dqrls)(Xk[good] * w[:, None], z * w, tol=min(1e-7, epsilon / 1000))[0]
         else:
             start = np.linalg.lstsq(Xk[good] * w[:, None], z * w, rcond=None)[0]
         wlast = np.zeros(N)
@@ -652,11 +692,14 @@ def glm_fit_link(X, x, n, link, off=None, maxit=25, epsilon=1e-8):
     e10 = 10 * _EPS
     if np.any((mu > 1 - e10) | (mu < e10)):
         gwarn.append("glm.fit: fitted probabilities numerically 0 or 1 occurred")
-    A = Xk.T @ (wlast[:, None] * Xk)
-    try:
-        Vk = np.linalg.inv(A)
-    except np.linalg.LinAlgError as err:
-        raise GlmError(str(err))
+    if rls and _VECLIB_GLM:
+        Vk = _gl_chol2inv_qr(Xk, wlast)      # summary.glm: chol2inv(Qr$qr[p1, p1]) of the last IRLS step, in R's BLAS order
+    else:
+        A = Xk.T @ (wlast[:, None] * Xk)
+        try:
+            Vk = np.linalg.inv(A)
+        except np.linalg.LinAlgError as err:
+            raise GlmError(str(err))
     coef = np.full(q, np.nan)
     coef[kept] = start
     V = np.full((q, q), np.nan)

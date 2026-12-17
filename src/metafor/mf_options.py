@@ -905,7 +905,7 @@ class EmmGrid:
             return (lambda z: np.maximum(z, 0) ** 2), (lambda z: 2 * np.maximum(z, 0))
         return None
 
-    def emmeans(self, spec="1", type="link", level=0.95, by=None):
+    def emmeans(self, spec="1", type="link", level=0.95, by=None, at=None):
         """Estimated marginal means from the reference grid.
 
         Parameters
@@ -919,6 +919,9 @@ class EmmGrid:
             Confidence level.
         by : str or list of str, optional
             By variables (added to those after a ``|`` in ``spec``): the table is printed in one block per by group.
+        at : optional
+            Accepted and ignored, as in R: ``emmeans()`` of an existing reference grid does not use ``at`` (set it in
+            ``emmprep(..., at = )`` instead).
 
         Returns
         -------
@@ -1482,8 +1485,8 @@ class _RegridGrid(EmmGrid, EmmTable):
         """The table of the cells (R: ``summary(grid)``), with confidence limits at ``level``."""
         return self.emmeans(self._own_spec, level=level)
 
-    def emmeans(self, spec=None, type="link", level=0.95, by=None):
-        return EmmGrid.emmeans(self, self._s(spec), type, level, by)
+    def emmeans(self, spec=None, type="link", level=0.95, by=None, at=None):
+        return EmmGrid.emmeans(self, self._s(spec), type, level, by, at)
 
     def test(self, spec=None, *args, **kw):
         return EmmGrid.test(self, self._s(spec), *args, **kw)
@@ -2405,9 +2408,10 @@ def _reporter_save_model(x, rdata, call):
         return "c(" + ",".join('"%s"' % str(t).replace("\\", "\\\\").replace('"', '\\"') for t in v) + ")"
 
     fix = bool(getattr(x, "tau2_fix", False))
+    slab = "" if getattr(x, "slab_null", False) else "slab=%s, " % chr_(np.asarray(x.slab).ravel())     # no slab= in R keeps slab.null (forest labels "Study 1", ...)
     code = ["suppressMessages(library(metafor))",
-            "x <- rma(yi=%s, vi=%s, slab=%s, measure=\"%s\", method=\"%s\", test=\"%s\", level=%s%s)" % (
-                vec(np.asarray(x.yi, float)), vec(np.asarray(x.vi, float)), chr_(np.asarray(x.slab).ravel()),
+            "x <- rma(yi=%s, vi=%s, %smeasure=\"%s\", method=\"%s\", test=\"%s\", level=%s%s)" % (
+                vec(np.asarray(x.yi, float)), vec(np.asarray(x.vi, float)), slab,
                 x.measure, x.method, x.test, _g(100 * (1 - x.level)), (", tau2=" + repr(float(x.tau2))) if fix else ""),
             "cat('CHECK', format(c(x$beta), digits=17), format(x$tau2, digits=17), '\\n')",
             "save(x, file=\"%s\")" % rdata.replace("\\", "/")]
