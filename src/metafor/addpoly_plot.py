@@ -123,7 +123,7 @@ def addpoly_default(x, vi=None, sei=None, ci_lb=None, ci_ub=None, pi_lb=None, pi
     if preddist is not None:
         if k != 1:
             raise ValueError("Can only use 'preddist' when plotting a single estimate.")
-        pdo = process_preddist(preddist, pi_level)
+        pdo = process_preddist(preddist, pi_level, trace=tr)
         pi_level = pdo["level"]
 
     if efac is None:

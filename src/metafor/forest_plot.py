@@ -214,8 +214,9 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     lvl = _level(x.level if level is None else level)
     predlevel = lvl     # R: needed when 'preddist' carries its own level
     pdo = None
+    tr = Trace() if trace is None else trace      # R: density(preddist) is a traced call made before plot()
     if preddist is not None:
-        pdo = process_preddist(preddist, predlevel)
+        pdo = process_preddist(preddist, predlevel, trace=tr)
         predlevel = pdo["level"]
     digits = digits_as_r(digits)
     if np.ndim(digits) == 0:
@@ -587,7 +588,6 @@ def forest_rma(x, annotate=True, addfit=True, addpred=False, predstyle="line", s
     ylim = [float(v) for v in ylim]
 
     # ---- the drawing (recorded) ----
-    tr = Trace() if trace is None else trace
     tr.dots = dict(ddd)
     fnt = process_fonts(fonts, 3, tr.family)     # R: par(family=names(fonts)[1], font=fonts[1])
     tr.set_font(*fnt[0])
