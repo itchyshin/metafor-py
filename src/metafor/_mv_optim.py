@@ -890,6 +890,32 @@ class MVLik:
             return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
                                   nfree=len(fr), optimizer="nlm", engine="nlm", convergence=res["code"],
                                   iterations=res["iterations"])
+        if optimizer == "nloptr":
+            # R: nloptr::nloptr(x0=c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv, opts=optcontrol)
+            # with .chkopt() adding algorithm="NLOPT_LN_BOBYQA" and ftol_rel=1e-8 when absent, then .chkconv(): the status
+            # must be 1 to 4.  The routine is the translation of NLopt 2.10.1's BOBYQA behind nloptr 2.2.1 (_nlopt.py) on R's
+            # whole vector (see nlminb above).  Other NLopt algorithms are not translated.
+            from . import _nlopt
+
+            oc = dict(optcontrol or {})
+            alg = oc.pop("algorithm", "NLOPT_LN_BOBYQA")
+            if alg != "NLOPT_LN_BOBYQA":
+                raise NotImplementedError("nloptr algorithm '%s' is not implemented (only NLOPT_LN_BOBYQA)." % alg)
+            oc.setdefault("ftol_rel", 1e-8)
+            start, pos = self._r_start(par0)
+            try:
+                res = _nlopt.nloptr_bobyqa(start, lambda z: float(self.negll(embed(np.asarray(z, dtype=float)[pos][fr]))),
+                                           opts=oc)
+            except (RuntimeError, ArithmeticError, np.linalg.LinAlgError, ValueError):
+                raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more "
+                                 "details on the optimization routines.") from None
+            if not (1 <= res["status"] <= 4):
+                raise ValueError("Optimizer (nloptr::nloptr) did not achieve convergence (status = %d)." % res["status"])
+            x = np.asarray(res["solution"], dtype=float)[pos][fr]
+            no_grad = self.vccon is not None or self.nearpd
+            return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
+                                  nfree=len(fr), optimizer="nloptr", engine="nloptr NLOPT_LN_BOBYQA", convergence=res["status"],
+                                  iterations=res["iterations"])
         from scipy import optimize
         if optimizer == "optim":
             if optmethod == "Nelder-Mead":
@@ -920,7 +946,7 @@ class MVLik:
                                     options=dict(ftol=1e-15, gtol=1e-10, maxiter=10000, maxfun=100000))
             x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
             engine = "scipy L-BFGS-B (stand-in for optimParallel)"
-        elif optimizer in ("uobyqa", "newuoa", "bobyqa", "nloptr"):
+        elif optimizer in ("uobyqa", "newuoa", "bobyqa"):
             try:
                 res = optimize.minimize(fun, x0, method="COBYQA", options=dict(final_tr_radius=1e-10, maxiter=100000))
                 engine = "scipy COBYQA (stand-in for %s)" % optimizer
