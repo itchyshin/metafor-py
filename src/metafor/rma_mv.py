@@ -662,9 +662,10 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         con["optmethod"] = "Nelder-Mead"  # R: match.arg(NULL, c("Nelder-Mead", "BFGS", ...)) is the first choice
     _r_optim = (con["optimizer"] in ("Nelder-Mead", "BFGS")
                 or (con["optimizer"] == "optim" and any(x.startswith(str(con["optmethod"])) for x in ("Nelder-Mead", "BFGS"))))
-    if optcontrol and con["optimizer"] != "nlminb" and not _r_optim:
-        # R hands these to the optimizer.  nlminb() and optim() with method "BFGS" or "Nelder-Mead" honour them here as
-        # in R (rel.tol, iter.max, eval.max, x.tol; maxit, reltol, abstol, ndeps); the other optimizers are stand-ins
+    if optcontrol and con["optimizer"] not in ("nlminb", "nlm") and not _r_optim:
+        # R hands these to the optimizer.  nlminb(), nlm() and optim() with method "BFGS" or "Nelder-Mead" honour them
+        # here as in R (rel.tol, iter.max, eval.max, x.tol; typsize, fscale, ndigit, gradtol, stepmax, steptol, iterlim,
+        # hessian; maxit, reltol, abstol, ndeps); the other optimizers are stand-ins
         # for R's, so they cannot be honoured
         _mfwarn("Control argument%s (%s) not used: the optimizer here is a stand-in for R's '%s', so %s ignored." % (
             "s" if len(optcontrol) > 1 else "", ", ".join("'%s'" % n for n in optcontrol), con["optimizer"],
