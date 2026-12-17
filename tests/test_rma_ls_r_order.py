@@ -145,3 +145,47 @@ def test_signature_unchanged():
     import inspect
     p = list(inspect.signature(mf.rma_uni).parameters)
     assert p[:6] == ["yi", "vi", "sei", "weights", "mods", "scale"]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# S2: the memory alignment of R's work arrays in qr() / qr.coef() (vecLib's ddot and dnrm2 depend on it)
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+
+_Q = json.load(open(os.path.join(_H, "oracle_rmals_s1", "oracle_qr.json")))
+
+
+def test_alignment_off_by_default():
+    """Outside the rma.ls scope invcalc() is the earlier one (NumPy's copies): the influence functions' scoped path does not change."""
+    from metafor import _rlinalg as rl
+    assert rl._R_ALIGN[0] is False
+
+
+def test_alignment_of_work_arrays():
+    from metafor import _rlinalg as rl
+    with rl.r_alloc_alignment(True):
+        small = rl._ralloc(np.arange(16.0).reshape(8, 2))
+        large = rl._ralloc(np.arange(18.0).reshape(9, 2))
+        assert small.ctypes.data % 16 == 8 and large.ctypes.data % 16 == 0
+        assert np.array_equal(small, np.arange(16.0).reshape(8, 2)) and small.flags.f_contiguous
+    assert not rl._R_ALIGN[0]
+
+
+@MAC
+def test_qr_p2_bit_exact():
+    """invcalc on the 8 x 2 problem where the aligned ddot of SciPy differs from R's by one ulp: with R's alignment the QR, st and the objective are R's."""
+    from metafor import _rlinalg as rl
+    k = 8
+    sWX = _h(_Q["sWX"]).reshape(k, 2, order="F")
+    d = _csv("pcA.csv")
+    X = np.column_stack([np.ones(k), d["x1m"]])
+    Z = np.column_stack([np.ones(k), _h(_Q["Zcol"])])
+    a = _h(_Q["a"])
+    with ru._ls_r_scope():
+        qr = rl._ralloc(sWX)
+        qraux, jpvt, rank = rl.dqrdc2(qr, 1e-7)
+        assert np.array_equal(qr.ravel(order="F"), _h(_Q["qr"]))
+        assert np.array_equal(qraux, _h(_Q["qraux"]))
+        tau2 = ru._ls_tau2(a, Z, "log")
+        W = np.diag(1 / (d["vi"] + tau2))
+        assert np.array_equal(rl.invcalc(X, W, k).ravel(order="F"), _h(_Q["st"]))
+        assert ru._ll_ls(a, d["yi"], d["vi"], X, Z, True, True, "log") == _h(_Q["ll"])[0]

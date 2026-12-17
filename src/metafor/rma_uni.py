@@ -1573,6 +1573,15 @@ def rma_uni(yi=None, vi=None, sei=None, weights=None, mods=None, scale=None, mea
 _rma_uni_plain = rma_uni
 
 
+@contextlib.contextmanager
+def _ls_r_scope():
+    """The scope of an rma.ls fit in R's arithmetic: R's call order (_r_linalg_scope), nlminb's ddot/dnrm2 of vecLib (_nlminb_blas) and, where
+    vecLib is there (macOS arm64), R's memory alignment of the work matrices of qr() / qr.coef() (_rlinalg.r_alloc_alignment)."""
+    from . import _mv_optim as _mvo
+    with _r_linalg_scope(), _mvo._nlminb_blas(), _rl.r_alloc_alignment(_mvo._rl._lib is not None):
+        yield
+
+
 @functools.wraps(_rma_uni_plain)
 def rma_uni(*a, **kw):   # noqa: F811
     """rma.ls fits (scale given) run in R's arithmetic where the R-order switch is on: macOS arm64 with Accelerate by default
@@ -1580,7 +1589,7 @@ def rma_uni(*a, **kw):   # noqa: F811
     if (kw.get("scale") is not None or (len(a) > 5 and a[5] is not None)) and not _R_ORDER[0]:
         from . import _mv_optim as _mvo
         if _mvo._R_LINALG:
-            with _r_linalg_scope(), _mvo._nlminb_blas():
+            with _ls_r_scope():
                 return _rma_uni_plain(*a, **kw)
     return _rma_uni_plain(*a, **kw)
 
