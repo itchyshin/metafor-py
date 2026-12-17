@@ -1594,7 +1594,9 @@ def rma_uni(*a, **kw):   # noqa: F811
     (METAFOR_MV_RLINALG=0 opts out, =1 opts in elsewhere; the switch of rma_mv, see _mv_optim); every other call is the plain function."""
     if (kw.get("scale") is not None or (len(a) > 5 and a[5] is not None)) and not _LS_R[0]:
         from . import _mv_optim as _mvo
-        if _mvo._R_LINALG:
+        ctl = kw.get("control") or {}
+        # only the nlminb fits without randhet are emulated bit for bit; optim/nlm/uobyqa etc. and randhet keep the earlier arithmetic
+        if _mvo._R_LINALG and ctl.get("optimizer", "nlminb") in (None, "nlminb") and not kw.get("randhet", False):
             with _ls_r_scope():
                 return _rma_uni_plain(*a, **kw)
     return _rma_uni_plain(*a, **kw)

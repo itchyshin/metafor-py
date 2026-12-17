@@ -210,3 +210,20 @@ def test_influence_scope_leaves_the_ls_path_alone():
     finally:
         ru._ll_ls_r = orig
     assert called == [1]
+
+
+@MAC
+@pytest.mark.parametrize("extra", [dict(control=dict(optimizer="optim", optmethod="BFGS")), dict(randhet=True)])
+def test_other_optimizers_and_randhet_keep_the_earlier_path(extra):
+    """Only nlminb fits without randhet are emulated bit for bit; optim (and the other optimizers) and randhet are the earlier arithmetic."""
+    d = _csv("bcg.csv")
+    seen = []
+    orig = ru._ll_ls
+    ru._ll_ls = lambda *a, **k: seen.append(ru._LS_R[0]) or orig(*a, **k)
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            mf.rma_uni(yi=d["yi"], vi=d["vi"], scale="~ ablatc", data=d, method="REML", **extra)
+    finally:
+        ru._ll_ls = orig
+    assert not any(seen)
