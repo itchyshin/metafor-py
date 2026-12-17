@@ -847,7 +847,21 @@ def _f16_template(_r):
             f"{_r[_SUP_MOVE]} and R's largest move is {_r[_SUP_R]}); " + ("R is never NA at those elements." if _r[_SUP_NA] == "0" else "R is also NA at an element in some seeds."))
 
 
-_F16_ROWS = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_F16_TSV.open(encoding="utf-8"), delimiter="\t")} if _F16_TSV.exists() else {}
+def _f16_read_rows():
+    """The rows of the evidence TSV; a file that is missing, unreadable or without the expected columns gives no rows (and so a claim problem, never a traceback)."""
+    if not _F16_TSV.exists():
+        return {}
+    try:
+        _rd = list(_csv.DictReader(_F16_TSV.open(encoding="utf-8"), delimiter="\t"))
+    except (OSError, UnicodeDecodeError, _csv.Error):
+        return {}
+    _need = {"record_group", "case_id", "port", "n_failing_elements", "tightest_element", _SUP_MOVE, _SUP_R, _SUP_RATIO, "valid_seeds/seeds", "seed0_vs_stored_R_maxrel", _SUP_NA, _SUP_VERD}
+    if not _rd or any(not _need <= {k_ for k_ in _r_ if k_ is not None} or None in _r_ for _r_ in _rd):
+        return {}
+    return {(_r["record_group"], _r["case_id"]): _r for _r in _rd}
+
+
+_F16_ROWS = _f16_read_rows()
 
 
 def _f16_problems(_n, _k, _it, _rows=None):

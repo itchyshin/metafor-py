@@ -598,6 +598,16 @@ _R7_REPAIR = {
 }
 
 
+# 17 December 2026 (merge d, py-ranef-16dec): the fits comparison was run again at the commit that names the columns of the ranef() tables of an rma_mv fit as R names them (record-r7d-fits.json, block rerun_16dec_ranef).
+_RF = _J7_NOW["fits"].get("rerun_16dec_ranef")
+if _RF:
+    assert (_RF["cases"], _RF["passed"], _RF["failed"], sorted(_RF["changed_to_matched"]), _RF["changed_to_not_matched"]) == (1318, 1253, 65, ["mvranef/berkey", "mvranef/kon"], []), _RF
+    _R7_REPAIR["fits"] = ("Rerun of 16 December 2026, made after the results were seen (not blind): the whole comparison (1318 cases) was run again, Python side only, on the committed source of git commit 6c4b8e49 "
+                          "(the source of the run of 15 December 2026 plus the later commits of the package, and one change to ranef() for an rma_mv fit: the tables it returns now give R's column names pi.lb and pi.ub in their data-frame view, to_dict()), "
+                          "with the runner, the specification, the stored R results, the comparison and the tolerances unchanged. "
+                          "Two cases changed to matched (mvranef/kon, mvranef/berkey), none to not matched; the comparison as a whole then matched 1253 of its 1318 cases.")
+
+
 def _r7_stack(fid: str) -> str:
     st = _J7_NOW[fid]["run_stack"]
     return f"Python {st['python']}, NumPy {st['numpy']}, SciPy {st['scipy']}, BLAS and LAPACK {st['numpy_blas_lapack'].split(' / ')[0].capitalize()} (macOS arm64)"
@@ -646,6 +656,10 @@ def _r7_state(fid: str) -> str:
     if d.get("port_commit", "").startswith("960739fd"):     # 16 December 2026: the resid-influence comparison was run again at the merged build
         return (f"State of the package at run time: the counts given here are from the rerun of 16 December 2026, on {_r7_stack(fid)}, on the committed source of git commit 960739fd (not a released version; "
                 "its source differs from that of local commit d85341f4 in the default Hessian of rma.glmm with model CM.EL, the print path of vif for rma.ls fits, and an R-order arithmetic that rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas) use on plain rma.uni fits); "
+                "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
+    if fid == "fits" and d.get("rerun_16dec_ranef"):     # 17 December 2026 (merge d): the fits comparison was run again at the ranef_mv fix
+        return (f"State of the package at run time: the counts given here are from the rerun of 16 December 2026, on {_r7_stack(fid)}, on the committed source of git commit 6c4b8e49 (not a released version; "
+                "its source differs from that of local commit d85341f4 in the default Hessian of rma.glmm with model CM.EL, the print path of vif for rma.ls fits, an R-order arithmetic that rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas) use on plain rma.uni fits, and the column names of the ranef() tables of an rma_mv fit); "
                 "earlier runs of this comparison used the working copy of the package or earlier commits, as the run history says. Post-fix rerun, not blind.")
     assert d.get("port_commit", "").startswith("d85341f4"), fid
     return (f"State of the package at run time: the counts given here are from the rerun of 15 December 2026, on {_r7_stack(fid)}, on the committed source of git commit d85341f4 (not a released version); "
