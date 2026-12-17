@@ -59,7 +59,7 @@ def test_scope_restored_after_fit_and_influence_scope_kept():
 
 
 @pytest.mark.parametrize("kw", [dict(method="REML"), dict(method="ML", mods=AB), dict(method="DL"), dict(method="FE", mods=AB),
-                                dict(method="REML", scale=AB, control=dict(optimizer="optim"))])
+                                dict(method="REML", scale=AB), dict(method="REML", scale=AB, control=dict(optimizer="optim"))])
 def test_switch_off_is_byte_identical_to_the_plain_function(kw):
     """opt-out / non-Mac: the wrapper calls the plain function with no R-order scope (no call of the R-order routines, same bits)."""
     with mvo.r_order_linalg(False), _count_invcalc() as c:
