@@ -192,14 +192,21 @@ def test_qr_p2_bit_exact():
 
 
 def test_influence_scope_leaves_the_ls_path_alone():
-    """The scoped R-order path of the influence functions (_r_linalg_scope, on every system) does not switch the rma.ls objective: inside it _ll_ls is the earlier NumPy path
-    (so nothing changes off macOS arm64, or with METAFOR_MV_RLINALG=0)."""
+    """The scoped R-order path of the influence functions (_r_linalg_scope, on every system) does not switch on the R-order rma.ls objective or
+    start chain: inside it _ll_ls is the earlier function (so nothing changes off macOS arm64, or with METAFOR_MV_RLINALG=0)."""
     c = _O["bcg_ablatc_REML"]
     X = _mat(c, "X", c["ncolX"][0])
     Z = _mat(c, "Z", c["ncolZ"][0])
     yi, vi = _h(c["yi"]), _h(c["vi"])
-    pts = [_h(pt["par"]) for pt in c["pts"][:20]]
-    outside = [ru._ll_ls(a, yi, vi, X, Z, True, True, "log") for a in pts]
-    with ru._r_linalg_scope():
-        inside = [ru._ll_ls(a, yi, vi, X, Z, True, True, "log") for a in pts]
-    assert outside == inside and not ru._LS_R[0]
+    called = []
+    orig = ru._ll_ls_r
+    ru._ll_ls_r = lambda *a, **k: called.append(1) or orig(*a, **k)
+    try:
+        with ru._r_linalg_scope():
+            ru._ll_ls(_h(c["pts"][0]["par"]), yi, vi, X, Z, True, True, "log")
+            assert not ru._LS_R[0]
+        with ru._ls_r_scope():
+            ru._ll_ls(_h(c["pts"][0]["par"]), yi, vi, X, Z, True, True, "log")
+    finally:
+        ru._ll_ls_r = orig
+    assert called == [1]
