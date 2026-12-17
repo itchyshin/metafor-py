@@ -662,10 +662,11 @@ def rma_mv(yi=None, V=None, W=None, mods=None, data=None, slab=None, subset=None
         con["optmethod"] = "Nelder-Mead"  # R: match.arg(NULL, c("Nelder-Mead", "BFGS", ...)) is the first choice
     _r_optim = (con["optimizer"] in ("Nelder-Mead", "BFGS")
                 or (con["optimizer"] == "optim" and any(x.startswith(str(con["optmethod"])) for x in ("Nelder-Mead", "BFGS"))))
-    if optcontrol and con["optimizer"] not in ("nlminb", "ucminf", "nlm") and not _r_optim:
-        # R hands these to the optimizer.  nlminb(), ucminf(), nlm() and optim() with method "BFGS" or "Nelder-Mead"
-        # honour them here as in R (rel.tol, iter.max, eval.max, x.tol; grtol, xtol, stepmax, maxeval, grad, gradstep,
-        # invhessian.lt; typsize, fscale, ndigit, gradtol, steptol, iterlim, hessian; maxit, reltol, abstol, ndeps);
+    if optcontrol and con["optimizer"] not in ("nlminb", "ucminf", "nlm", "nloptr") and not _r_optim:
+        # R hands these to the optimizer.  nlminb(), ucminf(), nlm(), nloptr() (NLOPT_LN_BOBYQA) and optim() with method
+        # "BFGS" or "Nelder-Mead" honour them here as in R (rel.tol, iter.max, eval.max, x.tol; grtol, xtol, stepmax,
+        # maxeval, grad, gradstep, invhessian.lt; typsize, fscale, ndigit, gradtol, steptol, iterlim, hessian;
+        # xtol_rel, ftol_rel, ftol_abs, xtol_abs, maxeval, stopval, algorithm; maxit, reltol, abstol, ndeps);
         # the other optimizers are stand-ins
         # for R's, so they cannot be honoured
         _mfwarn("Control argument%s (%s) not used: the optimizer here is a stand-in for R's '%s', so %s ignored." % (
