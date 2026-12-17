@@ -1264,8 +1264,17 @@ if SETASIDE_CMEL_FILE.exists() and not CMEL_MISSING:
 SETASIDE_ADD_L1_FILE = HERE / "setaside_add_l1_16dec.json"
 SETASIDE_ADDED_L1: dict = {}        # (name, group, case) -> entry, kept for check.py
 SETASIDE_SUPERSEDED_L1: dict = {}   # (name, group, case) -> the earlier entry of setaside_wire.json that an entry of this file replaces (same case and rule), kept for check.py
+# l1_withdrawn_merge_c_16dec.json (merge c, 16 December 2026): entries of the L1 overlay that are NOT wired in this build because the case no longer fails at the merged package.  The L1 entries of
+# dfbetas (R3, the printed sign of zero) were measured at cb36cd69; with the scoped R-order arithmetic of d6415bd8 in the package the three cases print R's text (evidence file
+# records/setaside-evidence-16dec/merge-c/remeasure-merged-16dec.tsv).  The overlay file itself is not edited; check.py pins both files and recomputes the withdrawal.
+L1_WITHDRAWN_FILE = HERE / "l1_withdrawn_merge_c_16dec.json"
+L1_WITHDRAWN: dict = json.loads(L1_WITHDRAWN_FILE.read_text(encoding="utf-8")) if L1_WITHDRAWN_FILE.exists() else {}      # name -> {group: [case, ...]}
 if SETASIDE_ADD_L1_FILE.exists():
     for _n, _w in json.loads(SETASIDE_ADD_L1_FILE.read_text(encoding="utf-8")).items():
+        if _n in L1_WITHDRAWN:      # withdrawn after the re-measurement at the merged package: every entry of the name must be listed, none is wired
+            if {_k: sorted(x["case"] for x in _v) for _k, _v in _w["cases"].items()} != {_k: sorted(_v) for _k, _v in L1_WITHDRAWN[_n].items()}:
+                raise SystemExit(f"{L1_WITHDRAWN_FILE.name}: {_n}: the withdrawn cases are not exactly the cases of the overlay entry")
+            continue
         if _n not in ASSIGN or set(_w) != {"cases"}:
             raise SystemExit(f"{SETASIDE_ADD_L1_FILE.name}: {_n!r} must be an exported name")
         for _k, _items in _w["cases"].items():
@@ -3354,8 +3363,8 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "dfbetas", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.
-MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
+MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "influence", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.   # merge c (16 December 2026): dfbetas is not in the list (its L1 entries are withdrawn, it stays Partly matches R); influence is added: its set-aside count of 3 (5 before) rests on the influence comparison with the scoped R-order arithmetic on macOS arm64 (MAC_ONLY_R21_NOTE)
+MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv", "influence")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
 MAC_ONLY_R21_NOTE = ("Measured on macOS arm64 only. The comparison of 16 December 2026 behind this label was run on macOS arm64, where NumPy and SciPy use Apple's Accelerate for BLAS. "
                      "For a plain rma.uni fit, rstandard, rstudent, cooks_distance and influence compute in the call order of R's LINPACK QR and BLAS (a scoped path of the package, on by default on every system and used by no other function). "
                      "The model with the uncentred moderator year (REML_mods) has a badly conditioned X'WX, so its match to R at relative 1e-10 depends on the last bits of the BLAS; it was measured with Accelerate only, "

@@ -1,0 +1,99 @@
+{
+ "bt_lane": {
+  "cases": 7204,
+  "evidence_files_identical_to_l1": {
+   "hettest-print-lines.json": true,
+   "hettest-r1.json": true,
+   "print-analysis-bt.json": true
+  },
+  "evidence_sha256": {
+   "hettest-print-lines.json": "0dfdd50232e6439eebec7de266bef5e08e03e33578f86cb91e7223e4c2522a19",
+   "hettest-r1.json": "c6e87fe2fcb26267c1f2e5aac42338ca9d75ac96476508b362d768a8a4acacde",
+   "print-analysis-bt.json": "c279fd960311be3e1aa291c08bcda8ea15fa20572d7e9bd2535dbc8a9fd3909d"
+  },
+  "live_R_seed_files_identical_to_stored": 21,
+  "live_R_seed_files_rerun": 21,
+  "outcome_changes": 0,
+  "outputs_identical_to_cb36cd69_port_timing_ignored": 7204,
+  "pass_fail_skip": [
+   5219,
+   98,
+   1887
+  ]
+ },
+ "note": "Re-measurement of the L1 lanes at the merged package (merge c), 16 December 2026; Python 3.13.2, NumPy 2.3.3, SciPy 1.16.2 (miniconda), macOS arm64, one process per lane, OPENBLAS_NUM_THREADS=1; R 5.3-4 live (R_LIBS_SITE= R_LIBS=Rlib-5.3-4).",
+ "pf_lane": {
+  "cases": 1246,
+  "csel_cases_identical": true,
+  "only_difference": "the install path inside the add-on-missing error text of conv_fivenum(method=qe) (35 cases); the confint_selmodel cases (csel/...) and every other case byte-identical",
+  "outputs_differing_from_cb36cd69_port": 35
+ },
+ "ri_lane": {
+  "cases": 2722,
+  "live_R_seed_files_rerun": 21,
+  "outcome_changes": {
+   "ueqv_FE/rstandard/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uk3_REML/rstudent/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uzy_DL/dfbetas/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uzy_DL/influence/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uzy_FE/dfbetas/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uzy_FE/influence/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uzy_REML/dfbetas/default/print": [
+    "FAIL",
+    "PASS"
+   ],
+   "uzy_REML/influence/default/print": [
+    "FAIL",
+    "PASS"
+   ]
+  },
+  "outputs_differing_from_cb36cd69_port": 270,
+  "pass_fail_skip_cb36cd69": [
+   2316,
+   24,
+   382
+  ],
+  "pass_fail_skip_merged": [
+   2324,
+   16,
+   382
+  ]
+ },
+ "wp5_lane": {
+  "cases": 549,
+  "differing_ids": [
+   "listrma/subset/rstandard",
+   "listrma/head/rstandard",
+   "listrma/as.data.frame/rstandard",
+   "listrma/as.matrix/rstandard"
+  ],
+  "outcome_changes": 0,
+  "outputs_differing_from_cb36cd69_port": 4,
+  "pass_fail": [
+   547,
+   2
+  ],
+  "summary_rma_cases_pass": [
+   13,
+   13
+  ]
+ }
+}

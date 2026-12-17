@@ -926,7 +926,7 @@ for _f, _sha in _L1_PINS.items():
 _L1_EV = ("file records/setaside-evidence-16dec/l1/l1-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R; for the R1 and R3 cases 20 seeds of a random relative 1e-12 change of "
           "every non-integer input, run 16 Dec 2026 against this package at its local commit cb36cd69; seed 0 reproduces the stored R result in every case)")
 _L1_SUPERSEDE = {("hettest", "biasall_hettest", "uk2_REML/hettest/boot=False"), ("hettest", "biasall_hettest", "uk2_REML/hettest/boot=False,test=wald")}
-_L1_WIRED = {"dfbetas", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "confint_selmodel", "labbe"}
+_L1_WIRED = {"trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "confint_selmodel", "labbe"}
 _L1_ROWS = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_L1_TSV.open(encoding="utf-8"), delimiter="\t")} if _L1_TSV.exists() else {}
 
 
@@ -968,7 +968,8 @@ def _l1_problems(_n, _k, _it, _rows=None):
 
 
 _l1_n = 0
-_l1_json = _json.loads(_L1_FILE.read_text(encoding="utf-8")) if _L1_FILE.exists() else {}
+_l1_json_all = _json.loads(_L1_FILE.read_text(encoding="utf-8")) if _L1_FILE.exists() else {}
+_l1_json = {_n: _w for _n, _w in _l1_json_all.items() if _n not in gen.L1_WITHDRAWN}      # merge c: the withdrawn names are checked in the block below, not as wired entries
 if set(_l1_json) != _L1_WIRED:
     claim_problems.append(f"setaside_add_l1_16dec.json wires {sorted(_l1_json)}; the lane wires exactly {sorted(_L1_WIRED)}")
 for _n, _w in sorted(_l1_json.items()):
@@ -989,7 +990,7 @@ if set(gen.SETASIDE_SUPERSEDED_L1) != _L1_SUPERSEDE:
 if set(gen.HELD_NAMES):
     claim_problems.append(f"held names: {sorted(gen.HELD_NAMES)}; the hold on hettest is released (owner's ruling of 16 December 2026) and no other name is held")
 _L1_CTL = []
-if _l1_json:
+if _l1_json and all((_k, _it["case"]) in _L1_ROWS for _w in _l1_json.values() for _k, _its in _w["cases"].items() for _it in _its):      # merge c: a missing or short evidence table is reported above (pin and "no row" problems), not as a KeyError here
     _byk = {}
     for _n, _w in _l1_json.items():
         for _k, _its in _w["cases"].items():
@@ -1010,10 +1011,70 @@ if _l1_json:
 if not _l1_json or not all(x[1] for x in _L1_CTL):
     claim_problems.append(f"negative control (L1 entries): not every bad entry was rejected: {_L1_CTL}")
 _L1_BASE = "cb36cd69"
+# merge c (16 December 2026): the package at the build commit differs from cb36cd69 by exactly the source of two later commits, d4133665 (CM.EL accurate Hessian) and d6415bd8 (scoped R-order arithmetic of the
+# influence functions).  The bias-test and pf cases of the L1 entries were re-run at the merged package (evidence file below): outputs of the bias-test lane identical, R evidence reproduced.
 _L1_DIFF = _sp.run(["git", "diff", "--name-only", _L1_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
-if _L1_DIFF.returncode == 0 and _L1_DIFF.stdout.strip():
-    claim_problems.append(f"L1 entries measured at {_L1_BASE}, but src/tests differ at the build commit: {_L1_DIFF.stdout.split()[:5]}")
-print(f"added set-aside entries (L1, 16 December): {_l1_n}; negative controls rejected: {sum(x[1] for x in _L1_CTL)} of {len(_L1_CTL)}; src/tests diff vs {_L1_BASE}: {'skipped (commit missing)' if _L1_DIFF.returncode else 'empty' if not _L1_DIFF.stdout.strip() else 'NOT EMPTY'}")
+_L1_LATER = [_sp.run(["git", "show", "--name-only", "--format=", _c, "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True) for _c in ("d4133665", "d6415bd8")]
+if _L1_DIFF.returncode == 0 and all(_x.returncode == 0 for _x in _L1_LATER):
+    _L1_EXTRA = sorted(set(_L1_DIFF.stdout.split()) - set(_L1_LATER[0].stdout.split()) - set(_L1_LATER[1].stdout.split()))
+    if _L1_EXTRA:
+        claim_problems.append(f"L1 entries measured at {_L1_BASE}, but src/tests differ at the build commit beyond the two later commits d4133665 and d6415bd8: {_L1_EXTRA[:5]}")
+print(f"added set-aside entries (L1, 16 December): {_l1_n}; negative controls rejected: {sum(x[1] for x in _L1_CTL)} of {len(_L1_CTL)}; src/tests diff vs {_L1_BASE}: {'skipped (commit missing)' if _L1_DIFF.returncode or any(_x.returncode for _x in _L1_LATER) else 'only the files of d4133665 and d6415bd8' if not _L1_EXTRA else 'EXTRA FILES'}")
+# L1 entries withdrawn at the merged package (l1_withdrawn_merge_c_16dec.json): the cases pass there, so they are no longer cases to set aside.  Both files pinned; every row recomputed.
+_WD_FILE = gen.HERE / "l1_withdrawn_merge_c_16dec.json"
+_WD_TSV = gen.HERE / "records" / "setaside-evidence-16dec" / "merge-c" / "remeasure-merged-16dec.tsv"
+_WD_SUM = gen.HERE / "records" / "setaside-evidence-16dec" / "merge-c" / "remeasure-merged-16dec-summary.json"
+_WD_PINS = {_WD_FILE: "4f631fee29a9d5cbea992b6742f12190217fb408132009a3586e49351b0cd731", _WD_TSV: "fe3f0f9c683ade83593796b692710316f96046469730d44fc349daba1395af2f", _WD_SUM: "ca9546b4055e534fc5555c6fdc3aa9a30c708d45963b04beac8793a20a3dd92f"}
+for _f, _sha in _WD_PINS.items():
+    if not _f.exists() or _hl.sha256(_f.read_bytes()).hexdigest() != _sha:
+        claim_problems.append(f"{_f.name}: missing or not the file pinned for the withdrawn L1 entries of merge c (SHA-256)")
+
+
+def _wd_problems(_wd, _rows, _overlay):
+    """The withdrawn entries must be exactly the overlay's entries of those names, each a case that failed at cb36cd69 (record) and that passes at the merged package with R's own text (seed 0 of the stored R result)."""
+    _ps = []
+    for _n, _gs in _wd.items():
+        _o = {_k: sorted(x["case"] for x in _v) for _k, _v in (_overlay.get(_n) or {}).get("cases", {}).items()}
+        if _o != {_k: sorted(_v) for _k, _v in _gs.items()}:
+            _ps.append(f"withdrawn {_n}: not exactly the cases of the overlay entry")
+        for _k, _cs in _gs.items():
+            for _c in _cs:
+                _r = _rows.get((_k, _c))
+                if _r is None:
+                    _ps.append(f"withdrawn {_n}/{_k}/{_c}: no row in the re-measurement table")
+                elif not (_r["outcome_cb36cd69"] == "FAIL" and _r["outcome_merged"] == "PASS" and _r["text_equals_stored_R_merged"] == "1"):
+                    _ps.append(f"withdrawn {_n}/{_k}/{_c}: the table does not show a case that fails at cb36cd69 and passes at the merged package with R's text")
+                if _c not in ((gen.FRESH.get(_k) or {}).get("failed_ids") or []):
+                    _ps.append(f"withdrawn {_n}/{_k}/{_c}: not a failing case of the record read now (the record is the earlier run)")
+    return _ps
+
+
+if _WD_FILE.exists() and _WD_TSV.exists():
+    _wd_rows = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_WD_TSV.open(encoding="utf-8"), delimiter="\t")}
+    _wd = _json.loads(_WD_FILE.read_text(encoding="utf-8"))
+    _wd_p = _wd_problems(_wd, _wd_rows, _l1_json_all)
+    claim_problems.extend(_wd_p)
+    if set(gen.L1_WITHDRAWN) != set(_wd):
+        claim_problems.append("withdrawn L1 entries: gen.py and the pinned file disagree")
+    for _n in _wd:
+        if _n in gen.SETASIDE_WIRE and any(_x for _x in (gen.SETASIDE_WIRE[_n].get("cases") or {}).values()):
+            claim_problems.append(f"withdrawn {_n}: set-aside entries are still wired for the name")
+        if _n in gen.MAC_ONLY_NAMES:
+            claim_problems.append(f"withdrawn {_n}: still in the Mac-only list")
+    _wd_ctl = []
+    _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}
+    _k0 = next(iter(_bad)); _bad[_k0]["outcome_merged"] = "FAIL"
+    _wd_ctl.append(("case that still fails at the merged package", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+    _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}; _bad[_k0]["text_equals_stored_R_merged"] = "0"
+    _wd_ctl.append(("text not R's", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+    _bad = {k_: v_ for k_, v_ in _wd_rows.items() if k_ != _k0}
+    _wd_ctl.append(("row missing", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+    _wd_ctl.append(("a name that is not withdrawn by the overlay", bool(_wd_problems({"trimfill": {"biasall_trimfill": ["x"]}}, _wd_rows, _l1_json_all))))
+    if not all(x[1] for x in _wd_ctl):
+        claim_problems.append(f"negative control (withdrawn L1 entries): {_wd_ctl}")
+    print(f"withdrawn L1 entries: {sorted(_wd)} ({sum(len(v) for g_ in _wd.values() for v in g_.values())} cases); negative controls rejected: {sum(x[1] for x in _wd_ctl)} of {len(_wd_ctl)}")
+else:
+    claim_problems.append("withdrawn L1 entries: the file or the re-measurement table is missing")
 # A name that reads "Measured, K cases set aside" has no hand-written Compared with R entry of its own that is weaker than Measured.  An entry that gen.py supersedes for the name's
 # label (it records a lower label of its own but does not join the name's group) never decides the name's label; the supersede rule is recomputed here from the entry list and FRESH.
 _cmp_items = extra_pages.load_comparison(HERE)

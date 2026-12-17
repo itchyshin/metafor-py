@@ -1,0 +1,9 @@
+{
+ "dfbetas": {
+  "ri_dfbetas_fresh": [
+   "uzy_DL/dfbetas/default/print",
+   "uzy_FE/dfbetas/default/print",
+   "uzy_REML/dfbetas/default/print"
+  ]
+ }
+}
