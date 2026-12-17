@@ -1,0 +1,4 @@
+tests/test_ucminf_r.py
+tests/test_rma_mv_ucminf.py
+tests/test_nlm_r.py
+tests/test_rma_mv_nlm.py

@@ -1,0 +1,17 @@
+{
+ "harness": "docs-wire-py-14dec/bt (copies), python miniconda 3.13.2",
+ "base": "py-optports-16dec cb872629",
+ "new": "py-ucminf-16dec",
+ "n": 7204,
+ "base_counts": {
+  "PASS": 5216,
+  "SKIP": 1887,
+  "FAIL": 101
+ },
+ "new_counts": {
+  "PASS": 5216,
+  "SKIP": 1887,
+  "FAIL": 101
+ },
+ "changes": []
+}
