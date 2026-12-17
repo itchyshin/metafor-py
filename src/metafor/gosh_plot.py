@@ -20,7 +20,7 @@ from . import r_rng
 from ._rhelp import make_names, quantile7 as _q7
 from .r_sample import dbinom, sample_noreplace, sample_prob_replace
 from .rma_mh_peto import rma_mh, rma_peto
-from .rma_uni import rma_uni
+from .rma_uni import _r_linalg_scope, rma_uni
 from ._plot_utils import PlotData
 from .plot_common import chkclass, cls, finish, scalar
 from .r_graphics_funs import rgb_unit
@@ -74,10 +74,13 @@ def _fit_subset(x, mask, model, kind, fast):
     try:
         if kind == "uni":
             tau2_fix = bool(getattr(x, "tau2_fix", False))
-            res = rma_uni(np.asarray(x.yi, float), np.asarray(x.vi, float), weights=getattr(x, "weights", None),
-                          mods=np.asarray(x.X, float), intercept=False, method=x.method, weighted=x.weighted,
-                          test=x.test, level=x.level, control=x.control,
-                          tau2=scalar(x.tau2) if tau2_fix else None, subset=mask, skipr2=True)
+            # R refits every subset with rma.uni(); its matrix arithmetic (LINPACK .invcalc, BLAS call order) is what
+            # decides the last digits of QE for an ill-conditioned subset (uncentred moderator), so the refit uses it
+            with _r_linalg_scope():
+                res = rma_uni(np.asarray(x.yi, float), np.asarray(x.vi, float), weights=getattr(x, "weights", None),
+                              mods=np.asarray(x.X, float), intercept=False, method=x.method, weighted=x.weighted,
+                              test=x.test, level=x.level, control=x.control,
+                              tau2=scalar(x.tau2) if tau2_fix else None, subset=mask, skipr2=True)
         else:
             od = x.outdat_f
             nn = np.asarray(x.not_na, bool)

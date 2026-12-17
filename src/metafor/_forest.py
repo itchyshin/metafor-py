@@ -125,7 +125,7 @@ def _is_numvec(v):
     return a.ndim == 1
 
 
-def process_preddist(pd, predlevel):
+def process_preddist(pd, predlevel, trace=None):
     """R: the processing of 'preddist' in forest.rma() / addpoly.default().
 
     ``pd`` is one of: a numeric vector of draws (R: density() of it; the PI bounds are its quantiles), a pair
@@ -133,9 +133,11 @@ def process_preddist(pd, predlevel):
     or a dict with ``x`` and ``y`` (or ``xs`` and ``ys``) plus the optional ``level``, ``pi_lb`` and ``pi_ub``
     (R: the elements of the list), or a dict with ``samples`` (R: a numeric vector carrying the attributes
     'level', 'pi.lb' and 'pi.ub').  Returns dict(xs, ys, pi_lb, pi_ub, level, density); pi_lb / pi_ub are None
-    when 'preddist' does not carry them (the bounds then come from its cdf, see preddist_bounds())."""
+    when 'preddist' does not carry them (the bounds then come from its cdf, see preddist_bounds()).  With ``trace`` the call
+    R makes, ``density(preddist)`` (inside try()), is recorded in it, as R's traced density() is (addpoly.default, forest.rma)."""
     from .rma_uni import _level
     from .r_graphics_funs import r_density
+    dens = r_density if trace is None else trace.density
 
     def get(o, *names):
         for nm in names:
@@ -155,7 +157,7 @@ def process_preddist(pd, predlevel):
         try:
             if np.any(np.isnan(s)):
                 raise ValueError("NA")
-            d = r_density(s)
+            d = dens(s)
         except Exception:
             raise ValueError("Could not construct the density from the 'preddist' values.")
         out = dict(xs=np.asarray(d["x"], float), ys=np.asarray(d["y"], float), pi_lb=None, pi_ub=None,
@@ -182,7 +184,7 @@ def process_preddist(pd, predlevel):
         try:
             if np.any(np.isnan(s)):
                 raise ValueError("NA")
-            d = r_density(s)
+            d = dens(s)
         except Exception:
             raise ValueError("Could not construct the density from the 'preddist' values.")
         return dict(xs=np.asarray(d["x"], float), ys=np.asarray(d["y"], float),
