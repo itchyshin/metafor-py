@@ -691,7 +691,7 @@ def _ret_problems(_n, _k, _it):
 
 _ret = {}
 for _RET_FILE in (gen.HERE / "setaside_retired_d85341f4.json", gen.HERE / "setaside_retired_r21_16dec.json", gen.HERE / "setaside_retired_merge_c_16dec.json"):
-    for _rn, _rw in (_json.loads(_RET_FILE.read_text(encoding="utf-8")) if _RET_FILE.exists() else {}).items():
+    for _rn, _rw in (gen._jload(_RET_FILE) if _RET_FILE.exists() else {}).items():
         for _rk, _ri in _rw["cases"].items():
             _ret.setdefault(_rn, {"cases": {}})["cases"].setdefault(_rk, []).extend(_ri)
 _ret_n = 0
@@ -1062,21 +1062,24 @@ if _WD_FILE.exists() and _WD_TSV.exists():
         if _n in gen.SETASIDE_WIRE and any(_x for _x in (gen.SETASIDE_WIRE[_n].get("cases") or {}).values()):
             claim_problems.append(f"withdrawn {_n}: set-aside entries are still wired for the name")
     _wd_ctl = []
-    _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}
-    _k0 = next(iter(_bad)); _bad[_k0]["outcome_merged"] = "FAIL"
-    _wd_ctl.append(("case that still fails at the merged package", bool(_wd_problems(_wd, _bad, _l1_json_all))))
-    _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}; _bad[_k0]["text_equals_stored_R_merged"] = "0"
-    _wd_ctl.append(("text not R's", bool(_wd_problems(_wd, _bad, _l1_json_all))))
-    _bad = {k_: v_ for k_, v_ in _wd_rows.items() if k_ != _k0}
-    _wd_ctl.append(("row missing", bool(_wd_problems(_wd, _bad, _l1_json_all))))
-    _fk = next(iter(_wd[next(iter(_wd))]))
-    _saved = gen.FRESH[_fk]["failed_ids"]
-    try:
-        gen.FRESH[_fk]["failed_ids"] = list(_saved) + [c_ for c_ in _wd[next(iter(_wd))][_fk]]
-        _wd_ctl.append(("case failing in the record read now", bool(_wd_problems(_wd, _wd_rows, _l1_json_all))))
-    finally:
-        gen.FRESH[_fk]["failed_ids"] = _saved
-    _wd_ctl.append(("a name that is not withdrawn by the overlay", bool(_wd_problems({"trimfill": {"biasall_trimfill": ["x"]}}, _wd_rows, _l1_json_all))))
+    if not _wd:
+        claim_problems.append("withdrawn L1 entries: the pinned file is empty or not valid JSON; the negative controls were not run")
+    if _wd:
+        _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}
+        _k0 = next(iter(_bad)); _bad[_k0]["outcome_merged"] = "FAIL"
+        _wd_ctl.append(("case that still fails at the merged package", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+        _bad = {k_: dict(v_) for k_, v_ in _wd_rows.items()}; _bad[_k0]["text_equals_stored_R_merged"] = "0"
+        _wd_ctl.append(("text not R's", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+        _bad = {k_: v_ for k_, v_ in _wd_rows.items() if k_ != _k0}
+        _wd_ctl.append(("row missing", bool(_wd_problems(_wd, _bad, _l1_json_all))))
+        _fk = next(iter(_wd[next(iter(_wd))]))
+        _saved = gen.FRESH[_fk]["failed_ids"]
+        try:
+            gen.FRESH[_fk]["failed_ids"] = list(_saved) + [c_ for c_ in _wd[next(iter(_wd))][_fk]]
+            _wd_ctl.append(("case failing in the record read now", bool(_wd_problems(_wd, _wd_rows, _l1_json_all))))
+        finally:
+            gen.FRESH[_fk]["failed_ids"] = _saved
+        _wd_ctl.append(("a name that is not withdrawn by the overlay", bool(_wd_problems({"trimfill": {"biasall_trimfill": ["x"]}}, _wd_rows, _l1_json_all))))
     if not all(x[1] for x in _wd_ctl):
         claim_problems.append(f"negative control (withdrawn L1 entries): {_wd_ctl}")
     print(f"withdrawn L1 entries: {sorted(_wd)} ({sum(len(v) for g_ in _wd.values() for v in g_.values())} cases); negative controls rejected: {sum(x[1] for x in _wd_ctl)} of {len(_wd_ctl)}")
