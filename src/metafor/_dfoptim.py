@@ -41,12 +41,12 @@ import numpy as np
 
 from . import r_rng
 from ._rhelp import r_as_character_num as _chr
+from ._warn import MetaforWarning
 
 __all__ = ["hjk", "nmk", "mads", "DfoptimWarning"]
 
 
-class DfoptimWarning(UserWarning):
-    """A warning R's dfoptim gives with warning()."""
+DfoptimWarning = MetaforWarning  # the category of the warnings R's dfoptim gives with warning()
 
 
 def _na_error():
@@ -133,7 +133,7 @@ def _apply_control(ctrl, control, choices):
     if names is not None:
         vals = list(control.values())
         if len(vals) > len(namc):  # R: first values used, with a warning
-            warnings.warn("number of items to replace is not a multiple of replacement length", DfoptimWarning)
+            warnings.warn("number of items to replace is not a multiple of replacement length", MetaforWarning)
         for k, nm in enumerate(namc):
             ctrl[nm] = vals[k % len(vals)]
     return ctrl
@@ -180,10 +180,10 @@ def hjk(par, fn, control=None):
             sys.stdout.write("%d \t %d \t %s \t %s ...\n" % (ns, fcount, _chr(fx / scale), _chr(x[0])))
 
     if fcount > maxfeval:
-        warnings.warn("Function evaluation limit exceeded -- may not converge.", DfoptimWarning)
+        warnings.warn("Function evaluation limit exceeded -- may not converge.", MetaforWarning)
         conv = 1
     elif _lt(target, abs(fx)):
-        warnings.warn("Function exceeds min/max value -- may not converge.", DfoptimWarning)
+        warnings.warn("Function exceeds min/max value -- may not converge.", MetaforWarning)
         conv = 1
     else:
         conv = 0
@@ -308,7 +308,7 @@ def nmk(par, fn, control=None):
     if n == 1:
         raise ValueError("Use `optimize' for univariate optimization")
     if n > 30:
-        warnings.warn("Nelder-Mead should not be used for high-dimensional optimization", DfoptimWarning)
+        warnings.warn("Nelder-Mead should not be used for high-dimensional optimization", MetaforWarning)
 
     V = np.hstack([np.zeros((n, 1)), np.eye(n)])
     f = np.zeros(n + 1)
