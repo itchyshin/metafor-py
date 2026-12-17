@@ -556,6 +556,10 @@ for n in sorted(gen.WIRED_NAMES):
 # -- src tests` must be empty (skipped with a message when the clone lacks that commit).
 import csv as _csv
 import hashlib as _hl
+# merge d (17 December 2026): the source and test files that differ at the build commit from the commits the older set-aside evidence was measured at, because of py-ranef-16dec (the columns of the ranef_mv tables are named
+# as R names them in to_dict(); no value changes; tests/port/oracle_ranef_names, test_ranef_mv_rnames_live.py) and py-forest-16dec (a new live-R test of forest; no source change).  None of the three touches an anova,
+# vif, L1 (bias-test, pf, plots-lane) or CM.EL figure: the lanes that carry them were re-run at the merged package with identical outcomes (py-ranef-16dec/lane-others: wp5, ri, mh identical).
+_MERGE_D_ALLOWED = ("src/metafor/tr_other_rma_mv_extractor_diagnostic_methods.py", "tests/port/oracle_ranef_names/", "tests/port/test_ranef_mv_rnames_live.py", "tests/port/test_forest_dots_na_live_r.py")
 import subprocess as _sp
 _SUP_BASE_SHA = "c071a55dddf093e4cbba8523367cdfd645e9dea7af6f93992d3949157f037573"      # git show e231a4a7:docs-port/setaside_wire.json | shasum -a 256
 _SUP_BASE_BYTES = (gen.HERE / "setaside_wire.json").read_bytes()
@@ -652,7 +656,7 @@ else:
     _sdd = _chk("diff", "--stat", "36fd8e7f", _shead, "--", "src", "tests")
     print(f"git diff 36fd8e7f {_shead[:8]} -- src tests: {'empty' if _sdd.returncode == 0 and not _sdd.stdout.strip() else 'NOT EMPTY'}")
     if _sdd.returncode != 0 or _sdd.stdout.strip():
-        _vp_allowed = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/")     # 16 December 2026: the print path of vif for rma.ls fits (and its tests) cannot change an anova value
+        _vp_allowed = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + _MERGE_D_ALLOWED     # 16 December 2026: the print path of vif for rma.ls fits (and its tests) cannot change an anova value
         _ok_ref = None
         for _ref, _idf in (("d6415bd8", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d6415bd8" / "anova-identity-d6415bd8.json"), ("d4133665", gen.HERE / "records" / "setaside-evidence-16dec" / "anova-port-d4133665" / "anova-identity-d4133665.json"), ("d85341f4", _ANOVA_ID)):
             _sdd2 = _chk("diff", "--stat", _ref, _shead, "--", "src", "tests") if _chk("cat-file", "-e", f"{_ref}^{{commit}}").returncode == 0 else None
@@ -813,11 +817,105 @@ if not _add_json or not all(x[1] for x in _ADD_CTL):
 _ADD_BASE = "d85341f4"
 _ADD_DIFF = _sp.run(["git", "diff", "--name-only", _ADD_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
 # the only source change since d85341f4 is the print path of vif for rma.ls fits (16 December 2026, owner ruling: copy R's 1-digit p column) and its tests; it does not touch any number the entries rest on
-_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/") + ("src/metafor/rma_uni.py", "src/metafor/influence_diagnostics.py", "src/metafor/_rlinalg.py", "tests/test_r21_infl.py", "tests/oracle_r21_infl/")   # 16 December 2026: plus the CM.EL default Hessian; plus the scoped R-order arithmetic of d6415bd8 (off by default; bias-tests rerun at d6415bd8 equals record-r7b-bt) of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
+_ADD_ALLOWED = ("src/metafor/tr_r_style_printing_of_bias_heterogeneity_influence_results.py", "tests/port/test_vif_ls_print_16dec.py", "tests/port/oracle_vif_print_16dec/") + ("src/metafor/glmm_cm.py", "src/metafor/rma_glmm.py", "src/metafor/PROVENANCE.md", "tests/port/test_cmel_accurate_hessian.py", "tests/port/test_glmm.py", "tests/test_r20_numderiv_glmm.py", "tests/port/data/glmm_known_gaps_cmel_16dec.json", "tests/port/oracle_cmel_16dec/") + ("src/metafor/rma_uni.py", "src/metafor/influence_diagnostics.py", "src/metafor/_rlinalg.py", "tests/test_r21_infl.py", "tests/oracle_r21_infl/") + _MERGE_D_ALLOWED   # 16 December 2026: plus the CM.EL default Hessian; plus the scoped R-order arithmetic of d6415bd8 (off by default; bias-tests rerun at d6415bd8 equals record-r7b-bt) of rma_glmm (d4133665), which does not touch rma.ls fits or any vif figure
 _ADD_EXTRA = [f_ for f_ in _ADD_DIFF.stdout.split() if not f_.startswith(_ADD_ALLOWED)] if _ADD_DIFF.returncode == 0 else []
 if _ADD_EXTRA:
     claim_problems.append(f"added entries measured at {_ADD_BASE}, but src/tests differ at the build commit beyond the vif print path: {_ADD_EXTRA[:5]}")
 print(f"added set-aside entries (vif, 16 December): {_add_n}; negative controls rejected: {sum(x[1] for x in _ADD_CTL)} of {len(_ADD_CTL)}; src/tests diff vs {_ADD_BASE}: {'skipped (commit missing)' if _ADD_DIFF.returncode else ('only the vif print path (' + str(len(_ADD_DIFF.stdout.split())) + ' files)') if not _ADD_EXTRA else 'BEYOND the vif print path'}")
+# Added entry of forest (setaside_add_f16_17dec.json, merge d, 17 December 2026): case f.mods2 of the group plots_forest, set aside under the EXISTING rule R1 on a 20-seed run of live R 5.3-4 against the merged
+# package.  Same checks as the vif entries, with their own pins: both files pinned by SHA-256; the note must EQUAL a template built from the TSV row (a wrong figure, a count or an added sentence fails); the row must
+# show 20 valid seeds, seed 0 reproducing the stored R value, no NA, and a NOISE verdict that follows from its own smallest move/gap >= 1; the case must be a failing case of its group in the record read now;
+# no other forest entry may be added by this file; `git diff <measured commit> HEAD -- src tests` must be empty (skipped when the clone lacks the commit).  Negative controls: a changed figure, an added sentence,
+# a case that is not failing, a NOT NOISE row and a row with move/gap below 1 are each rejected.  No rule is extended: R1 is used as it stands.
+_F16_FILE = gen.HERE / "setaside_add_f16_17dec.json"
+_F16_TSV = gen.HERE / "records" / "setaside-evidence-16dec" / "forest" / "f16-evidence-16dec.tsv"
+_F16_PINS = {_F16_FILE: "c514eb71e575c20e4afbae9f582a241a9a7fc0004e115c7b3f43de17f5259a14", _F16_TSV: "1bde92ab3eee75ce868e92a37e37f8adaa5bf7dffdbe25331b299d41fbbda378"}
+for _f, _sha in _F16_PINS.items():
+    if not _f.exists() or _hl.sha256(_f.read_bytes()).hexdigest() != _sha:
+        claim_problems.append(f"{_f.name}: missing or not the file pinned for the 17 December 2026 forest entry (SHA-256)")
+_F16_BASE = "6ca38417"
+_F16_EV = ("file records/setaside-evidence-16dec/forest/f16-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R, 20 seeds, run 17 Dec 2026 against this package at commit "
+           f"{_F16_BASE}; a random relative 1e-12 change of every non-integer input of the R call; seed 0 reproduces the stored R value in every case; the package side ran on macOS arm64 with Python 3.13.2, NumPy 2.3.3 and SciPy 1.16.2)")
+
+
+def _f16_template(_r):
+    _n = _r["n_failing_elements"]
+    if not _r[_SUP_VERD].startswith("NOISE"):
+        return None
+    return (f"Measured at commit {_r['port']} of this package (17 December 2026): the confidence-band polygon coordinates of the moderator model with the uncentred year (case f.mods2) differ from R at {_n} elements "
+            f"(largest absolute gap 4.5e-11). R moves at least the gap at all {_n} failing elements over 20 seeds (smallest move/gap {_r[_SUP_RATIO]}; at the tightest element {_r['tightest_element']} the gap is "
+            f"{_r[_SUP_MOVE]} and R's largest move is {_r[_SUP_R]}); " + ("R is never NA at those elements." if _r[_SUP_NA] == "0" else "R is also NA at an element in some seeds."))
+
+
+_F16_ROWS = {(_r["record_group"], _r["case_id"]): _r for _r in _csv.DictReader(_F16_TSV.open(encoding="utf-8"), delimiter="\t")} if _F16_TSV.exists() else {}
+
+
+def _f16_problems(_n, _k, _it, _rows=None):
+    _ps = []
+    _rows = _F16_ROWS if _rows is None else _rows
+    _c = _it["case"]
+    if _c not in ((gen.FRESH.get(_k) or {}).get("failed_ids") or []):
+        _ps.append(f"{_n}/{_k}/{_c}: not a failing case of the record")
+    _r = _rows.get((_k, _c))
+    if _r is None:
+        return _ps + [f"{_n}/{_k}/{_c}: no row in the evidence TSV"]
+    if _it["evidence"] != _F16_EV or _it["rule"] != "R1":
+        _ps.append(f"{_n}/{_k}/{_c}: evidence text or rule is not the pinned one")
+    _tp = _f16_template(_r)
+    if _tp is None:
+        _ps.append(f"{_n}/{_k}/{_c}: TSV verdict {_r[_SUP_VERD]!r} is not NOISE")
+    elif _it["note"] != _tp:
+        _ps.append(f"{_n}/{_k}/{_c}: the note differs from the note the TSV row supports")
+    try:
+        if not float(_r[_SUP_RATIO]) >= 1:
+            _ps.append(f"{_n}/{_k}/{_c}: the numeric R1 claim does not follow from the TSV row (move/gap below 1)")
+    except ValueError:
+        _ps.append(f"{_n}/{_k}/{_c}: the move/gap of the TSV row is not a number")
+    if _r["valid_seeds/seeds"] != "20/20" or _r["seed0_vs_stored_R_maxrel"] != "0" or _r[_SUP_NA] != "0" or _r["port"] != _F16_BASE:
+        _ps.append(f"{_n}/{_k}/{_c}: TSV does not show 20 valid seeds, no NA and seed 0 reproducing the stored R value at {_F16_BASE}")
+    return _ps
+
+
+_f16_n = 0
+_f16_json = gen._jload(_F16_FILE) if _F16_FILE.exists() else {}
+if set(_f16_json) != {"forest"} or {_k: [x["case"] for x in _v] for _k, _v in _f16_json.get("forest", {}).get("cases", {}).items()} != {"plots_forest": ["f.mods2"]}:
+    claim_problems.append("forest entry file: it must hold exactly forest / plots_forest / f.mods2")
+for _n, _w in sorted(_f16_json.items()):
+    _pg = (ROOT / "reference" / f"{stem[_n]}.html").read_text(encoding="utf-8")
+    _listed = {_html.unescape(m_.group(1)) for m_ in _re.finditer(r'<li class="setaside-case" data-rule="[^"]+" data-case="([^"]+)">', _pg)}
+    for _k, _its in _w["cases"].items():
+        for _it in _its:
+            _f16_n += 1
+            claim_problems += _f16_problems(_n, _k, _it)
+            if _it["case"] not in _listed:
+                claim_problems.append(f"forest entry {_n}/{_k}/{_it['case']}: the page does not list the case as set aside under R1")
+            if _html.escape(gen.local_commits(_it["note"]), quote=False) not in _pg and gen.local_commits(_it["note"]) not in _html.unescape(_pg):
+                claim_problems.append(f"forest entry {_n}/{_k}/{_it['case']}: the page does not print the note")
+    if sum(len(x) for x in _w["cases"].values()) != sum(1 for (_a, _b, _c) in gen.SETASIDE_ADDED_F16 if _a == _n):
+        claim_problems.append(f"forest entry {_n}: gen.py did not take every entry")
+_F16_CTL = []
+if _f16_json:
+    _n0, _k0 = "forest", "plots_forest"
+    _it0 = dict(_f16_json[_n0]["cases"][_k0][0])
+    _num = _re.search(r"smallest move/gap ([0-9.]+)", _it0["note"])
+    _F16_CTL.append(("changed figure", bool(_f16_problems(_n0, _k0, dict(_it0, note=_it0["note"].replace(_num.group(1), "9.9999"))) if _num else True)))
+    _F16_CTL.append(("added sentence", bool(_f16_problems(_n0, _k0, dict(_it0, note=_it0["note"] + " This is certainly noise.")))))
+    _F16_CTL.append(("case not failing", bool(_f16_problems(_n0, _k0, dict(_it0, case="f.noSuchCase")))))
+    _rows_bad = {k_: dict(v_) for k_, v_ in _F16_ROWS.items()}
+    if (_k0, _it0["case"]) in _rows_bad:
+        _rows_bad[(_k0, _it0["case"])][_SUP_VERD] = "NOT NOISE"
+        _F16_CTL.append(("NOT NOISE row", bool(_f16_problems(_n0, _k0, _it0, _rows_bad))))
+        _rows_lo = {k_: dict(v_) for k_, v_ in _F16_ROWS.items()}
+        _rows_lo[(_k0, _it0["case"])][_SUP_RATIO] = "0.9500"
+        _F16_CTL.append(("move/gap below 1", bool(_f16_problems(_n0, _k0, _it0, _rows_lo))))
+    else:
+        _F16_CTL.append(("NOT NOISE row (no row for the entry in the evidence table)", False))
+if not _f16_json or not all(x[1] for x in _F16_CTL):
+    claim_problems.append(f"negative control (forest entry): not every bad entry was rejected: {_F16_CTL}")
+_F16_DIFF = _sp.run(["git", "diff", "--name-only", _F16_BASE, "HEAD", "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True)
+if _F16_DIFF.returncode == 0 and _F16_DIFF.stdout.strip():
+    claim_problems.append(f"forest entry measured at {_F16_BASE}, but src/tests differ at the build commit: {_F16_DIFF.stdout.split()[:5]}")
+print(f"added set-aside entry (forest f.mods2, 17 December): {_f16_n}; negative controls rejected: {sum(x[1] for x in _F16_CTL)} of {len(_F16_CTL)}; src/tests diff vs {_F16_BASE}: {'skipped (commit missing)' if _F16_DIFF.returncode else 'empty' if not _F16_DIFF.stdout.strip() else 'NOT EMPTY'}")
 # CM.EL set-asides under rule R2 (setaside_cmel_16dec.json, owner ruling of 16 December 2026): pinned bytes, independent recomputation of the guard, listing on the page, negative controls.
 def _cmel_r2_block():
     import csv as _csv
@@ -1019,6 +1117,7 @@ _L1_DIFF = _sp.run(["git", "diff", "--name-only", _L1_BASE, "HEAD", "--", "src",
 _L1_LATER = [_sp.run(["git", "show", "--name-only", "--format=", _c, "--", "src", "tests"], cwd=str(gen.HERE.parent), capture_output=True, text=True) for _c in ("d4133665", "d6415bd8")]
 if _L1_DIFF.returncode == 0 and all(_x.returncode == 0 for _x in _L1_LATER):
     _L1_EXTRA = sorted(set(_L1_DIFF.stdout.split()) - set(_L1_LATER[0].stdout.split()) - set(_L1_LATER[1].stdout.split()))
+    _L1_EXTRA = [f_ for f_ in _L1_EXTRA if not f_.startswith(_MERGE_D_ALLOWED)]      # merge d: the ranef_mv column names and the live-R tests (see _MERGE_D_ALLOWED)
     if _L1_EXTRA:
         claim_problems.append(f"L1 entries measured at {_L1_BASE}, but src/tests differ at the build commit beyond the two later commits d4133665 and d6415bd8: {_L1_EXTRA[:5]}")
 print(f"added set-aside entries (L1, 16 December): {_l1_n}; negative controls rejected: {sum(x[1] for x in _L1_CTL)} of {len(_L1_CTL)}; src/tests diff vs {_L1_BASE}: {'skipped (commit missing)' if _L1_DIFF.returncode or any(_x.returncode for _x in _L1_LATER) else 'only the files of d4133665 and d6415bd8' if not _L1_EXTRA else 'EXTRA FILES'}")
@@ -1306,8 +1405,9 @@ for _f in sorted((gen.FR.DIR).glob("record-*.json")):
     if _a and _b:
         claim_problems.append(f"{_f.name}: states both Python stacks")
     _pe["records"] += 1; _pe["py313"] += bool(_a); _pe["scipy313"] += bool(_a and "scipy 1.16.2" in _t.lower()); _pe["py314"] += bool(_b); _pe["none"] += not (_a or _b)
-if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (161, 124, 24, 9, 28):     # 16 December 2026 (merge c: record-r7c-infl.json of py-r21-16dec and record-r7c-wp5.json of py-l1-16dec, both Python 3.13.2 with SciPy, on top of the 158 / 121 / 21 / 9 / 28 of merge b -> 160 / 123 / 23 / 9 / 28); 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
-    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 161 / 124 / 24 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
+if (_pe["records"], _pe["py313"], _pe["scipy313"], _pe["py314"], _pe["none"]) != (162, 125, 25, 9, 28):     # 17 December 2026 (merge d: record-r7d-fits.json of py-ranef-16dec, Python 3.13.2 with SciPy 1.16.2, one more record on that stack)
+       # 16 December 2026 (merge c: record-r7c-infl.json of py-r21-16dec and record-r7c-wp5.json of py-l1-16dec, both Python 3.13.2 with SciPy, on top of the 158 / 121 / 21 / 9 / 28 of merge b -> 160 / 123 / 23 / 9 / 28); 16 December 2026: record-r8-mh.json added (Python 3.13.2 with SciPy); record-r7b-bt.json added (Python 3.13.2 with SciPy); record-r7b-rt.json added (Python 3.14.8); 15 December 2026: 14 r7 records added (11 on 3.13.2 with SciPy, 3 on 3.14.8); was 141 / 108 / 8 / 5 / 28
+    claim_problems.append(f"BLAS statement: the Python-stack counts in the records are {_pe}, not 162 / 125 / 25 / 9 / 28 (the statement prints the counts of the build; update the brief's numbers)")
 _sent = (f"Of the {_pe['records']} comparison records, {_pe['py313']} state Python 3.13.2 and NumPy 2.3.3 ({_pe['scipy313']} also give SciPy 1.16.2), in a separate development worktree or, for the reruns of 13 and 15 December 2026, on an export of a commit; "
          f"{_pe['py314']} state the Python 3.14.8 / NumPy 2.5.5 / SciPy 1.18.1 stack; {_pe['none']} state no Python or NumPy version.")
 if _sent not in gen.BLAS_NOTE or " ".join(gen.local_commits(_sent).split()) not in _vtxt:

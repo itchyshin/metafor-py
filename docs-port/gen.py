@@ -117,9 +117,16 @@ NAME_CAVEAT = {
     "hatvalues": "For rma.mv, the 3 December comparison builds the model with the variance components held at R's estimates, so it checks the hat matrix itself but not the estimation of those components. "
                  "The 27 November records disagreed about rma.mv hatvalues; they no longer stand behind this name.",
     "ranef": "For an rma_mv fit, ranef hands the fit to ranef_mv, so the rma_mv cases of the comparisons are counted for ranef_mv (see that page); "
-             "there the returned object is a list of tables where R returns a list of data frames (fits comparison, mvranef/kon and mvranef/berkey).",
-    "ranef_mv": "ranef(fit) on an rma_mv fit calls this function, so the rma_mv cases of ranef in the methods and fits comparisons are counted here; "
-                "two of them (mvranef/kon, mvranef/berkey) do not match because the returned object is a list of tables where R returns a list of data frames.",
+             "there the returned tables read as R's data frames do (column names pi.lb and pi.ub in the data-frame view and in printed text), while keys() keeps the underscore spelling. "
+             "The same underscore spelling is still the only one for the tables of ranef on an rma_uni fit, which were not changed.",
+    "ranef_mv": "ranef(fit) on an rma_mv fit calls this function, so the rma_mv cases of ranef in the methods, fits, resid-influence and WP5 comparisons are counted here. "
+                "R returns a list of data frames; here each table is a list-type result object. Since 16 December 2026 its to_dict() (the data-frame view) and its printed text use R's column names "
+                "(intrcpt, se, pi.lb, pi.ub); the two cases of the fits comparison that failed on the spelling (mvranef/kon, mvranef/berkey) now match R (largest difference 7.2e-16). "
+                "keys() keeps the spelling with underscores (pi_lb, pi_ub), as every list-type result of the package does; fr.pi_lb and fr['pi.lb'] both work. "
+                "The label rests on both readings: the fits comparison reads the data-frame view (to_dict, R's names), and the resid-influence comparison reads keys() with R's names mapped to underscores "
+                "(its 41 ranef_mv cases pass on that spelling; renaming keys() made 20 of them fail, because that comparison maps R's names to underscores). "
+                "No value differs. The spelling of keys() is a remaining difference from R's names(): dots written as underscores is the package's documented convention for function and argument names (COMPATIBILITY.md), "
+                "but COMPATIBILITY.md does not list it for the members of result objects, so it is a known small gap, not a documented difference.",
     **{n: extra_pages.FIT_STORY for n in ("fitstats", "logLik", "deviance", "AIC", "BIC", "df_residual", "fitted")},
     "nobs": extra_pages.FIT_STORY + extra_pages.NOBS_EXTRA,
 }
@@ -1305,6 +1312,26 @@ if SETASIDE_ADD_L1_FILE.exists():
         for _k, _v in _w["cases"].items():
             _old = [x for x in _cur["cases"].get(_k, []) if (_n, _k, x["case"]) not in SETASIDE_SUPERSEDED_L1]
             _cur["cases"][_k] = _old + list(_v)
+# setaside_add_f16_17dec.json (py-merge-d-16dec, 17 December 2026): one NEW entry under the existing rule R1, for forest (case f.mods2 of the group plots_forest), from the 20-seed run of live R 5.3-4 of 17 December 2026
+# against the merged package.  Same form as setaside_wire.json; the name already holds entries there (plotdat_forest, R4), the new entry is added next to them, and a case already on file is refused.  Neither
+# setaside_wire.json nor any earlier overlay is edited.  check.py recomputes the note from the evidence TSV and pins both files by SHA-256.
+SETASIDE_ADD_F16_FILE = HERE / "setaside_add_f16_17dec.json"
+SETASIDE_ADDED_F16: dict = {}       # (name, group, case) -> entry, kept for check.py
+if SETASIDE_ADD_F16_FILE.exists():
+    for _n, _w in _jload(SETASIDE_ADD_F16_FILE).items():
+        if _n not in ASSIGN or set(_w) != {"cases"}:
+            raise SystemExit(f"{SETASIDE_ADD_F16_FILE.name}: {_n!r} must be an exported name")
+        _cur = SETASIDE_WIRE.setdefault(_n, {"cases": {}})
+        for _k, _items in _w["cases"].items():
+            if _k not in ASSIGN[_n][1]:
+                raise SystemExit(f"{SETASIDE_ADD_F16_FILE.name}: {_n}: {_k!r} is not a group that covers this name")
+            _on = {x["case"] for x in _cur["cases"].get(_k, [])}
+            for _it in _items:
+                if (set(_it) != {"case", "rule", "evidence", "note"} or _it["rule"] != "R1" or not all(isinstance(_it[f], str) and _it[f].strip() for f in ("case", "evidence", "note"))
+                        or (_n, _k, _it["case"]) in SETASIDE_ADDED_F16 or _it["case"] in _on):
+                    raise SystemExit(f"{SETASIDE_ADD_F16_FILE.name}: {_n}/{_k}: an added entry needs a unique case that is not on file, rule R1, evidence and note: {_it!r}")
+                SETASIDE_ADDED_F16[(_n, _k, _it["case"])] = _it
+            _cur["cases"][_k] = list(_cur["cases"].get(_k, [])) + list(_items)
 # every name whose label may come from name-level wiring (noise_wire.json or setaside_wire.json)
 WIRED_NAMES = NOISE_WIRE_NAMES | frozenset(SETASIDE_WIRE)
 # added to the label key of "Measured, K cases set aside" only while a set-aside rule of 12 December 2026 is in use (empty otherwise, so the text is unchanged)
@@ -3376,7 +3403,7 @@ NOISE_NOTES.pop("se_default", None)
 
 # 15 December 2026 (docs-wire-py-15dec-c): the names whose label changed with the records of the post-fix rerun at commit d85341f4.  Those records were run on macOS arm64, where rma_mv and
 # rma_glmm use R's arithmetic by default; the notice says so on the page of each (the build stops if a listed name is not Measured).
-MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "influence", "dfbetas", "rstandard", "rstudent", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel")     # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.   # merge c (16 December 2026): influence, dfbetas, rstandard and rstudent are added (second round of merge c): their labels rest on the influence comparison (record-r7c-infl) or the resid-influence comparison (record-r7c-ri) with the scoped R-order arithmetic on macOS arm64 (MAC_ONLY_R21_NOTE); the L1 entries of dfbetas stay withdrawn
+MAC_ONLY_NAMES = ("AIC", "RmaMv", "coef", "dfbetas_mv", "fitstats", "funnel", "logLik", "radial", "vif", "RmaGlmm", "cooks_distance", "cooks_distance_mv", "influence", "dfbetas", "rstandard", "rstudent", "trimfill", "render_fsn", "render_regtest", "hettest", "render_hettest", "labbe", "confint_selmodel", "ranef_mv", "forest")     # merge d (17 December 2026): ranef_mv and forest added: ranef_mv: its four covering groups are rma_mv cases measured on the R-order rma_mv path of macOS arm64; forest: plotdat_forest holds rma_glmm cases measured on the lme4-exact path (seven of them set aside as R4)   # RmaMv added 16 December 2026: on the earlier rma_mv path one of its 383 cases (a/m_nest/el/opt.res) and 5 cases of a/g_0 differ from R (planning/w5/py-mvopt-16dec); RmaGlmm added 16 December 2026: its CM.EL set-asides (planning/w5/py-cmel-16dec) rest on the lme4-exact path of macOS arm64   # 16 December 2026 (py-l1-16dec): dfbetas, trimfill, render_fsn, render_regtest, hettest, render_hettest, labbe and confint_selmodel added: their covering groups hold rma_mv and rma_glmm cases measured on the Mac paths.   # merge c (16 December 2026): influence, dfbetas, rstandard and rstudent are added (second round of merge c): their labels rest on the influence comparison (record-r7c-infl) or the resid-influence comparison (record-r7c-ri) with the scoped R-order arithmetic on macOS arm64 (MAC_ONLY_R21_NOTE); the L1 entries of dfbetas stay withdrawn
 MAC_ONLY_R21_NAMES = ("cooks_distance", "cooks_distance_mv", "influence", "dfbetas", "rstandard", "rstudent")     # 16 December 2026 (py-r21-16dec): the label rests on the influence comparison rerun at the commit with the scoped R-order arithmetic, on macOS arm64
 MAC_ONLY_R21_NOTE = ("Measured on macOS arm64 only. The comparison of 16 December 2026 behind this label was run on macOS arm64, where NumPy and SciPy use Apple's Accelerate for BLAS. "
                      "For a plain rma.uni fit, rstandard, rstudent, cooks_distance, influence and the functions built on influence (such as dfbetas) compute in the call order of R's LINPACK QR and BLAS (a scoped path of the package, on by default on every system). "

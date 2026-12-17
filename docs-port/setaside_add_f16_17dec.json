@@ -1,0 +1,14 @@
+{
+ "forest": {
+  "cases": {
+   "plots_forest": [
+    {
+     "case": "f.mods2",
+     "rule": "R1",
+     "evidence": "file records/setaside-evidence-16dec/forest/f16-evidence-16dec.tsv in the repository's documentation folder (R metafor 5.3-4, live R, 20 seeds, run 17 Dec 2026 against this package at commit 6ca38417; a random relative 1e-12 change of every non-integer input of the R call; seed 0 reproduces the stored R value in every case; the package side ran on macOS arm64 with Python 3.13.2, NumPy 2.3.3 and SciPy 1.16.2)",
+     "note": "Measured at commit 6ca38417 of this package (17 December 2026): the confidence-band polygon coordinates of the moderator model with the uncentred year (case f.mods2) differ from R at 123920 elements (largest absolute gap 4.5e-11). R moves at least the gap at all 123920 failing elements over 20 seeds (smallest move/gap 1.3967; at the tightest element 11:polygon.x[17715] the gap is 4.225e-11 and R's largest move is 5.901e-11); R is never NA at those elements."
+    }
+   ]
+  }
+ }
+}

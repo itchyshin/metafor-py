@@ -113,6 +113,7 @@ _R8_LANE = {'mh': 'py-cmel-16dec/mh'}
 _F7_NOWNAME = {k: _F[k] for k in _R8_LANE}      # the r7 record names (the retired set-aside entries name them)
 _F.update({k: f'record-r8-{k}.json' for k in _R8_LANE})
 _F['wp5'] = 'record-r7c-wp5.json'     # 16 December 2026 (py-l1-16dec): the WP5 record of 8 December with the harness copy in which the summary.rma cases call summary_rma (one case, gen/summary.rma/err-class, changed to matched); counted for the name summary_rma
+_F['fits'] = 'record-r7d-fits.json'     # 16 December 2026 (py-ranef-16dec): the fits comparison run again at the ranef_mv fix (the two mvranef cases changed to matched); runner, oracle and comparison unchanged
 # Where the lane folders live.  The records are COPIED from here into records/fresh by `--sync`; gen.py reads only the copies, so a build never sees a
 # half-written record.  Re-run `--sync`, `--write` and the audit whenever a lane re-runs (docs-port/tools/integrate_fresh.py does all three).
 W5 = Path(os.environ.get("METAFOR_W5_DIR", "~/Dropbox/Github Local/metafor-py/planning/w5")).expanduser()
@@ -711,8 +712,9 @@ _PLOT_SECOND = {
     # 4 December 2026, after the plot fixes of that day (planning/w5/DAY2-python-wp4.md): the lines for funnel(legend='oops'), radial(pch of length 3), plot_infl(slab_style=7),
     # the plot_cumul colour and forest_cumul(tabfig=) are gone, because those tests now pass (tests/port/test_cov_plots.py, test_cov_plots2.py and test_cov_forest.py were run:
     # no failure left but the four KNOWN_BUG cases of test_cov_plots2.py).  What is listed here is what the KNOWN_BUG lists of the coverage tests still hold.
-    "plots_forest": ("forest_default(zzz=1) and forest_default(na_action='na.fail'): Python plots do not forward graphics arguments; the argument is accepted with a warning and has no effect, "
-                     "where R hands zzz to its drawing calls and takes na.action"),
+    # 16 December 2026 (py-forest-16dec): the plots_forest line (forest_default(zzz=1) and forest_default(na_action='na.fail'): graphics arguments not forwarded) is gone.  The forwarding was repaired on 9 December
+    # (Trace.dots); tests/port/test_forest_dots_na_live_r.py runs zzz, yyy, na.action (argument and options) and real graphics parameters through forest.rma, forest.default, forest.cumul.rma, mf.forest
+    # against live R 5.3-4 (176 cases: 165 match, 11 strict expected failures with one other cause, the measure that selmodel() drops, which is not forwarding).
     # 10 December 2026: the radial(lcol=...) clause is gone (named/radial/lcol on three fits, all matched, in py-w2-plot-data-legacy-r14).  The arc clause stays: no case of the lane records holds that combination of arguments.
     # 11 December 2026: the arc clause (12 points in Python, 13 in R) is gone: py-qqnorm-radial-r15 runs radial(level = 99, digits = 2, arc_res = 50) and every non-glmm fit matches (the unmatched ones are the rma.glmm fit).
     "plots_labbe": ("labbe(pi=True, ci=True, legend=True): R's legend has 5 entries, Python's 4; the fifth entry in R is NA and comes from a fault in R's own selection of the legend entries, "
@@ -766,7 +768,7 @@ def _build_plots(d: dict) -> dict:
         # failed_ids: the family's "failing_ids" in the lane record file _F["plots"]; not given when a second comparison records differences outside these cases,
         # since the name-level set-aside wiring reads only the failing ids and would not see that gap.
         # 16 December 2026 (py-l1-16dec): the second comparison of plots_labbe is the listed failing case itself (the legend of R with a three-element lty, case l.legend.lty3: R's own fault),
-        # so its failing id is known; plots_forest keeps its second comparison (graphics arguments are not forwarded), which no listed case holds.
+        # so its failing id is known; the plots_forest second comparison (graphics arguments not forwarded) is gone since 16 December 2026 (py-forest-16dec), so its failing ids are known too.
         _same = second and key in _PLOT_SECOND_IS_LISTED_CASE and ids == [_PLOT_SECOND_IS_LISTED_CASE[key]]
         out[key] = _entry(key, "plots", cases, passes, tol, label, py, gap, note, WHO_PLOTS, r_err, r_same, mg, ci, tol_issue, failed > 0 or bool(second),
                           failed_ids=None if (second and not _same) else ids)

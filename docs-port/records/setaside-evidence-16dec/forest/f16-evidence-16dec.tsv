@@ -1,0 +1,2 @@
+record_group	case_id	port	n_failing_elements	tightest_element	gap_port_vs_R (abs, tightest element)	R_max_move_over_20_seeds (same element)	min_over_failing_elements(move/gap)	valid_seeds/seeds	seed0_vs_stored_R_maxrel	R_NA_seeds (max over failing elements)	R1_verdict_at_36fd8e7f
+plots_forest	f.mods2	6ca38417	123920	11:polygon.x[17715]	4.225e-11	5.901e-11	1.3967	20/20	0	0	NOISE (R1 met)
