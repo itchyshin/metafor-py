@@ -1590,14 +1590,19 @@ def _ls_r_scope():
 
 @functools.wraps(_rma_uni_plain)
 def rma_uni(*a, **kw):   # noqa: F811
-    """rma.ls fits (scale given) run in R's arithmetic where the R-order switch is on: macOS arm64 with Accelerate by default
-    (METAFOR_MV_RLINALG=0 opts out, =1 opts in elsewhere; the switch of rma_mv, see _mv_optim); every other call is the plain function."""
-    if (kw.get("scale") is not None or (len(a) > 5 and a[5] is not None)) and not _LS_R[0]:
-        from . import _mv_optim as _mvo
-        ctl = kw.get("control") or {}
-        # only the nlminb fits without randhet are emulated bit for bit; optim/nlm/uobyqa etc. and randhet keep the earlier arithmetic
-        if _mvo._R_LINALG and ctl.get("optimizer", "nlminb") in (None, "nlminb") and not kw.get("randhet", False):
-            with _ls_r_scope():
+    """rma_uni fits run in R's arithmetic where the R-order switch is on: macOS arm64 with Accelerate by default (METAFOR_MV_RLINALG=0 opts
+    out, =1 opts in elsewhere; the switch of rma_mv, see _mv_optim); everywhere else, and with the switch off, the plain function runs.
+    rma.ls fits (scale given) use the full scope of _ls_r_scope (nlminb without randhet); every other fit uses R's call order (_r_linalg_scope)."""
+    from . import _mv_optim as _mvo
+    if _mvo._R_LINALG and not _LS_R[0]:
+        if kw.get("scale") is not None or (len(a) > 5 and a[5] is not None):
+            ctl = kw.get("control") or {}
+            # only the nlminb fits without randhet are emulated bit for bit; optim/nlm/uobyqa etc. and randhet keep R's call order only
+            if ctl.get("optimizer", "nlminb") in (None, "nlminb") and not kw.get("randhet", False):
+                with _ls_r_scope():
+                    return _rma_uni_plain(*a, **kw)
+        if not _R_ORDER[0]:
+            with _r_linalg_scope():
                 return _rma_uni_plain(*a, **kw)
     return _rma_uni_plain(*a, **kw)
 
