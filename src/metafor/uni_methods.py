@@ -308,7 +308,7 @@ def _frame_text(d):
     from .tr_print_permutest_gosh_profile_selmodel import format_real    # R: formatReal (fixed or scientific)
     keys = [k for k in d if k != "rownames"]
     names = r_make_names([{"pi_lb": "pi.lb", "pi_ub": "pi.ub"}.get(k, k) for k in keys])   # data.frame(check.names=TRUE)
-    cols = [format_real(d[k]) for k in keys]
+    cols = [format_real(d[k], nan_text="NA") for k in keys]
     return "\n".join(df_lines([str(r) for r in d["rownames"]], names, cols, gap=1)) + "\n"
 
 

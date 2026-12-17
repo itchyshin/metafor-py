@@ -131,9 +131,12 @@ def _scientific(x, digits):
     return kpower, nsig, widens
 
 
-def format_real(vals, digits=7):
+def format_real(vals, digits=7, nan_text="NaN"):
     """R's format() of a numeric vector (formatReal with R_print.digits = digits, scipen = 0): fixed notation
-    with a common number of decimals unless scientific notation is narrower; NA as "NA"; common width."""
+    with a common number of decimals unless scientific notation is narrower; common width.  As in R, None is NA
+    and prints "NA", and NaN prints "NaN" (owner ruling of 13 December 2026).  The package itself stores a missing
+    value as NaN: its own printers pass ``nan_text="NA"`` so that a missing value keeps printing "NA"."""
+    na = [z is None for z in np.atleast_1d(np.asarray(vals, dtype=object)).ravel()]
     v = _vec(vals)
     fin = [z for z in v if math.isfinite(z)]
     wfin = 0
@@ -154,9 +157,9 @@ def format_real(vals, digits=7):
         fixed = wF <= wE
         wfin = wF if fixed else wE
     out = []
-    for z in v:
+    for z, isna in zip(v, na):
         if math.isnan(z):
-            out.append("NA")
+            out.append("NA" if isna else nan_text)
         elif math.isinf(z):
             out.append("Inf" if z > 0 else "-Inf")
         elif fixed:
@@ -316,7 +319,7 @@ def render_gosh(x, digits=None):
 
 def _frame2(names, v1, v2):
     """R: print(data.frame(x[1], x[2])) -- two numeric columns, row names 1..n."""
-    c1, c2 = format_real(v1), format_real(v2)
+    c1, c2 = format_real(v1, nan_text="NA"), format_real(v2, nan_text="NA")
     rn = [str(i + 1) for i in range(len(c1))]
     return df_lines(rn, list(names), [c1, c2], gap=1)
 

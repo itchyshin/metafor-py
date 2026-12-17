@@ -246,7 +246,7 @@ def _fmt_pval_r(pv, digits):
         for sel in (True, False):
             ii = [i for i, f in enumerate(fixp) if f == sel]
             if ii:
-                for i, s in zip(ii, format_real([sub[i] for i in ii], digits)):
+                for i, s in zip(ii, format_real([sub[i] for i in ii], digits, nan_text="NA")):
                     rr[i] = s
         for i, s in zip(idx, rr):
             r[i] = s
@@ -259,7 +259,7 @@ def _fmt_pval_r(pv, digits):
             sep = "" if (dg == 1 and nc <= 6) else " "
         else:
             sep = "" if dg == 1 else " "
-        s0 = format_real([eps], dg)[0]
+        s0 = format_real([eps], dg, nan_text="NA")[0]
         for i, z in enumerate(is0):
             if z:
                 r[i] = "<" + sep + s0
@@ -300,9 +300,9 @@ def _print_summary_lm(fit, digits=4):
         rq = np.asarray(_q7(wr, [0, 0.25, 0.5, 0.75, 1]), dtype=float)
         mx = float(np.max(np.abs(rq)))
         rq = r_round(rq, math.floor(max(0.0, 5 - math.log10(mx)) + 0.5) if mx > 0 else 5)   # R >= 4.4 zapsmall(): no ceiling; round() takes floor(digits + 0.5)
-        o.append(_named_vector_text(["Min", "1Q", "Median", "3Q", "Max"], format_real(list(rq), digits)))
+        o.append(_named_vector_text(["Min", "1Q", "Median", "3Q", "Max"], format_real(list(rq), digits, nan_text="NA")))
     elif rdf > 0:
-        o.append(_named_vector_text([str(i + 1) for i in range(n)], format_real(list(wr), digits)))
+        o.append(_named_vector_text([str(i + 1) for i in range(n)], format_real(list(wr), digits, nan_text="NA")))
     else:
         o.append("ALL %d residuals are 0: no residual degrees of freedom!\n" % p)
     o.append("\nCoefficients:\n")
@@ -319,15 +319,15 @@ def _print_summary_lm(fit, digits=4):
         digmin = 1 + (math.floor(math.log10(float(acs.min()))) if len(acs) else 0)
         rnd = max(1, digits - digmin)
         rcs = [float(v) for v in r_round(cs, rnd)]
-        fm = format_real(rcs, digits)
+        fm = format_real(rcs, digits, nan_text="NA")
         cf["e"], cf["s"] = [s.strip() for s in fm[:p]], [s.strip() for s in fm[p:]]
-    cf["t"] = [s.strip() for s in format_real([float(v) for v in r_round(tv, dig_tst)], digits)]
+    cf["t"] = [s.strip() for s in format_real([float(v) for v in r_round(tv, dig_tst)], digits, nan_text="NA")]
     # elements that are 0 in one form but not the other are reformatted at digits - 1
     for k in ("e", "s"):
         bad = [i for i in range(p) if not ina[k][i] and cf[k][i] not in ("", "NaN", "NA")
                and ((xm[k][i] == 0) != (float(cf[k][i]) == 0))]
         if bad:
-            for i, s in zip(bad, format_real([float(xm[k][i]) for i in bad], max(1, digits - 1))):
+            for i, s in zip(bad, format_real([float(xm[k][i]) for i in bad], max(1, digits - 1), nan_text="NA")):
                 cf[k][i] = s.strip()
     for k in xm:
         for i in range(p):
@@ -351,7 +351,7 @@ def _print_summary_lm(fit, digits=4):
     if stars:
         o.append("---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n")
     sg = float("%.*g" % (digits, sigma)) if math.isfinite(sigma) else sigma
-    o.append("\nResidual standard error: %s on %d degrees of freedom\n" % (format_real([sg])[0].strip(), rdf))
+    o.append("\nResidual standard error: %s on %d degrees of freedom\n" % (format_real([sg], nan_text="NA")[0].strip(), rdf))
     r2 = mss / (mss + rss) if (mss + rss) != 0 else float("nan")
     adj = 1 - (1 - r2) * (n / rdf) if rdf > 0 else float("nan")
     fst = (mss / p) / resvar if rdf > 0 else float("nan")

@@ -439,10 +439,42 @@ class RmaCall:
         return self.args[key]
 
     def __repr__(self):
+        """The call as R prints it: ``rma(yi = yi, vi = vi, mods = ~x1, data = dat, method = "DL")``.  A string argument
+        of a data-variable formal (yi, vi, slab, ...) is a column name, which R writes as a symbol; other strings are
+        R strings, a formula text is deparsed as a formula."""
         def show(k, v):
             sym = self.symbols.get(k)
-            return "%s = %s" % (k, sym if sym is not None and self.args.get(k) is v else repr(v))
-        return "%s(%s)" % (self.name, ", ".join(show(k, v) for k, v in self.args.items()))
+            return "%s = %s" % (k, sym if sym is not None and self.args.get(k) is v else _rdeparse_arg(k, v))
+        return "%s(%s)" % (_R_CALL_NAMES.get(self.name, self.name), ", ".join(show(k, v) for k, v in self.args.items()))
+
+
+_R_CALL_NAMES = {"rma_uni": "rma", "rma_mv": "rma.mv", "rma_glmm": "rma.glmm", "rma_mh": "rma.mh", "rma_peto": "rma.peto"}
+# formal arguments whose value R takes from the data (a symbol in the call)
+_R_VARIABLE_ARGS = frozenset(("yi", "vi", "sei", "weights", "ai", "bi", "ci", "di", "n1i", "n2i", "x1i", "x2i", "t1i", "t2i",
+                              "m1i", "m2i", "sd1i", "sd2i", "xi", "mi", "ri", "ti", "fi", "pi", "sdi", "r2i", "mini", "maxi",
+                              "ni", "slab", "subset", "V", "W"))
+
+
+def _rdeparse_arg(k, v):
+    """R's deparse() of one argument value of a stored call (strings, numbers, logicals, NULL, lists); anything else keeps repr()."""
+    if v is None:
+        return "NULL"
+    if isinstance(v, (bool, np.bool_)):
+        return "TRUE" if v else "FALSE"
+    if isinstance(v, (int, np.integer)):
+        return str(int(v))
+    if isinstance(v, (float, np.floating)):
+        z = float(v)
+        return "NA" if z != z else ("Inf" if z == float("inf") else "-Inf") if z in (float("inf"), float("-inf")) else "%.15g" % z
+    if isinstance(v, str):
+        if _is_formula(v):
+            return deparse_formula(v)
+        if k in _R_VARIABLE_ARGS:
+            return v
+        return '"%s"' % v.replace("\\", "\\\\").replace('"', '\\"')
+    if isinstance(v, dict):
+        return "list(%s)" % ", ".join("%s = %s" % (a, _rdeparse_arg(a, b)) for a, b in v.items())
+    return repr(v)
 
 
 # Formal arguments of the R model-fitting functions, in R's order (without '...').  The order decides which
