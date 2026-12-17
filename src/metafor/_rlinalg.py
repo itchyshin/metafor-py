@@ -13,10 +13,46 @@ macOS), results agree with R to the last bit; elsewhere they are the same algori
 Matrices with a non-finite value take R's NaN-safe path (``simple_matprod``: plain triple loop), as R does.
 """
 
+import contextlib
 import math
 
 import numpy as np
 from scipy.linalg import blas as _B
+
+# Memory alignment of R's work arrays (rma.ls, D-287 stage S2).  vecLib's ddot and dnrm2 return different last bits for a vector at an address
+# that is 8 mod 16 than for one that is 16-aligned, and R's .Fortran() copies of a matrix of at most 16 doubles (128 bytes) come from R's small-vector
+# pools, whose data start 8 mod 16 (R_PAGE header of 8 bytes), while the copies of larger matrices come from malloc and are 16-aligned (measured:
+# qr() and qr.coef() of 792 random matrices, 3 to 24 rows, 1 to 3 columns: every one with at most 16 elements matches with an 8 mod 16 base, every
+# larger one with a 16-aligned base).  invcalc() allocates the matrix it factorises, and the right-hand side of qr.coef, at that alignment when the
+# flag is on.  Off by default (the earlier copies, 16-aligned by NumPy's allocator); rma_uni(scale=) turns it on inside its R-order scope on macOS
+# arm64 (see rma_uni._ls_r_scope).
+_R_ALIGN = [False]
+
+
+@contextlib.contextmanager
+def r_alloc_alignment(on=True):
+    """Within the block, invcalc() puts its work matrices at the alignment of R's copies (see _R_ALIGN)."""
+    saved = _R_ALIGN[0]
+    _R_ALIGN[0] = bool(on)
+    try:
+        yield
+    finally:
+        _R_ALIGN[0] = saved
+
+
+def _ralloc(a):
+    """A Fortran-ordered copy of ``a`` whose data pointer has R's alignment for an array of that size (see _R_ALIGN)."""
+    a = np.asarray(a, dtype=float)
+    if not _R_ALIGN[0] or a.size == 0:
+        return np.asfortranarray(a.copy())
+    want = 8 if a.size <= 16 else 0
+    buf = np.empty(a.size + 2)
+    off = 0
+    while (buf.ctypes.data + 8 * off) % 16 != want:
+        off += 1
+    v = buf[off:off + a.size].reshape(a.shape, order="F")
+    v[...] = a
+    return v
 
 
 def _f(a):
@@ -247,11 +283,11 @@ def invcalc(X, W, k):
     if not _finite(sWX):   # .Fortran(dqrdc2) without NAOK
         raise ValueError("NA/NaN/Inf in foreign function call (arg 1)")
     n, p = sWX.shape
-    qr = np.asfortranarray(sWX.copy())
+    qr = _ralloc(sWX)
     qraux, jpvt, rank = dqrdc2(qr, 1e-7)
     if rank != min(n, p):
         raise ValueError("singular matrix 'a' in solve")
-    y = np.asfortranarray(np.eye(k))
+    y = _ralloc(np.eye(k))
     coef = dqrcf(qr, qraux, rank, y)
     res = np.zeros((p, k), order="F")
     res[jpvt[:rank], :] = coef
