@@ -1,0 +1,41 @@
+$ python run3.py   # ucminf, metafor kon case, R trace lookup
+veclib bit-equal leading calls 161 of 161 | calls made 161 | {'convergence': 4, 'value': np.float64(7.958724033724163), 'maxgradient': 1.014242434795561e-06, 'laststep': 0.0, 'stepmax': 0.04287499999999999, 'neval': 18, 'par': array([-2.73241657, -3.4192656 ])}
+scipy-accelerate bit-equal leading calls 161 of 161 | calls made 161 | {'convergence': 4, 'value': np.float64(7.958724033724163), 'maxgradient': 1.014242434795561e-06, 'laststep': 0.0, 'stepmax': 0.04287499999999999, 'neval': 18, 'par': array([-2.73241657, -3.4192656 ])}
+py bit-equal leading calls 161 of 161 | calls made 161 | {'convergence': 4, 'value': np.float64(7.958724033724163), 'maxgradient': 1.014242434795561e-06, 'laststep': 0.0, 'stepmax': 0.04287499999999999, 'neval': 18, 'par': array([-2.73241657, -3.4192656 ])}
+
+$ python run4.py   # ucminf, three extra R traces (rosen, wood, rosen with control)
+rosen veclib calls R 126 py 126 bit-equal leading 126 | conv 4 neval 37 value 9.1799921443968752e-08 stepmax 0.12249999999999998 maxgrad 6.9955455189506474e-06
+rosen scipy-accelerate calls R 126 py 126 bit-equal leading 126 | conv 4 neval 37 value 9.1799921443968752e-08 stepmax 0.12249999999999998 maxgrad 6.9955455189506474e-06
+rosen py calls R 126 py 126 bit-equal leading 9 | conv 4 neval 37 value 9.1800125624720235e-08 stepmax 0.12249999999999998 maxgrad 6.988641132706201e-06
+wood veclib calls R 445 py 445 bit-equal leading 445 | conv 4 neval 84 value 2.5864014883363585e-09 stepmax 0.15634449140624992 maxgrad 0.00020401273227998228
+wood scipy-accelerate calls R 445 py 445 bit-equal leading 445 | conv 4 neval 84 value 2.5864014883363585e-09 stepmax 0.15634449140624992 maxgrad 0.00020401273227998228
+wood py calls R 445 py 430 bit-equal leading 10 | conv 1 neval 86 value 2.6429614542149586e-09 stepmax 0.15634449140624995 maxgrad 3.8158601120968606e-08
+rosen_ctl veclib calls R 138 py 138 bit-equal leading 138 | conv 4 neval 41 value 9.1734118245319837e-08 stepmax 0.070904531249999958 maxgrad 1.1503413095838183e-05
+rosen_ctl scipy-accelerate calls R 138 py 138 bit-equal leading 138 | conv 4 neval 41 value 9.1734118245319837e-08 stepmax 0.070904531249999958 maxgrad 1.1503413095838183e-05
+rosen_ctl py calls R 138 py 138 bit-equal leading 12 | conv 4 neval 41 value 9.1734110393177429e-08 stepmax 0.070904531249999958 maxgrad 1.1503073195990501e-05
+
+$ python e2e_ucminf.py   # ucminf driven by the port objective
+start [-3.67449373 -3.67449373  0.          0.          0.          0.        ] | calls 161 R 161 | bit-equal leading (x and f) 161
+result conv 4 neval 18 value 7.9587240337241631 maxgrad 1.014242e-06 stepmax 0.042875
+R:     conv 4 neval 18 value 7.958724 maxgrad 1.014242e-06 stepmax 4.2875e-02 -> metafor error "Optimizer (ucminf::ucminf) did not achieve convergence (convergence = 4)."
+
+$ python nlm_proto2.py ; python nlm_extra.py
+fma False bit-equal leading R trace points 58 of 58 (calls made 59)
+fma True bit-equal leading R trace points 58 of 58 (calls made 59)
+rosen fma False bit-equal leading 5 of 93
+rosen fma True bit-equal leading 24 of 93
+wood fma False bit-equal leading 6 of 196
+wood fma True bit-equal leading 6 of 196
+
+$ python nloptr_probe.py
+bounds +-1e300 (HUGE_VAL-like) : R trace points reproduced (leading) 21 of 53 | first mismatch: R [-2.70488139 -3.43109056  0.08162673 -0.         -0.         -0.        ] probe [-2.70488139 -3.43109056  0.08162673 -0.         -0.         -0.        ]
+call 22 difference (probe - R): [ 1.33226763e-15 -1.77635684e-15  4.69069228e-15  0.00000000e+00
+  0.00000000e+00  0.00000000e+00] | ulps: [3, 4, 338, 0, 0, 0]
+
+$ python a9.py   # scipy.linalg.blas (Accelerate) vs R libRblas (vecLib), random inputs n=2..12
+{'npdot': '3000/3000', 'np_norm': '2666/3000', 'sp_ddot': '3000/3000', 'sp_dnrm2': '3000/3000', 'sp_dspmv': '3000/3000', 'sp_dspr2': '3000/3000', 'sp_daxpy': '3000/3000'}
+
+$ python a7.py   # plain Python loops vs vecLib
+2 {'ddot': '2000/2000', 'ddot_fma': '1515/2000', 'dnrm2': '2000/2000', 'dnrm2_fma': '1843/2000', 'daxpy': '1191/2000', 'daxpy_fma': '2000/2000', 'dscal': '2000/2000', 'dspmv': '1166/2000', 'dspr2': '659/2000'}
+4 {'ddot': '1206/2000', 'ddot_fma': '978/2000', 'dnrm2': '1694/2000', 'dnrm2_fma': '1667/2000', 'daxpy': '732/2000', 'daxpy_fma': '2000/2000', 'dscal': '2000/2000', 'dspmv': '289/2000', 'dspr2': '57/2000'}
+6 {'ddot': '1015/2000', 'ddot_fma': '859/2000', 'dnrm2': '1589/2000', 'dnrm2_fma': '1583/2000', 'daxpy': '476/2000', 'daxpy_fma': '2000/2000', 'dscal': '2000/2000', 'dspmv': '34/2000', 'dspr2': '1/2000'}

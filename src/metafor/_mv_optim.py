@@ -849,6 +849,28 @@ class MVLik:
             return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
                                   nfree=len(fr), optimizer="optim", engine="optim %s" % optmethod, convergence=0,
                                   counts=res["counts"])
+        if optimizer == "ucminf":
+            # R: ucminf::ucminf(par=c(sigma2.init, tau2.init, rho.init, gamma2.init, phi.init), .ll.rma.mv,
+            # control=optcontrol) followed by .chkconv(): convergence must be 1 or 2.  The routine is the translation
+            # of ucminf 1.2.3 (_ucminf.py) on R's whole vector (see nlminb above).  An error inside the call (an
+            # unknown control name, for example) is R's try-error.
+            from . import _ucminf
+
+            start, pos = self._r_start(par0)
+            try:
+                res = _ucminf.ucminf(start, lambda z: self.negll(embed(np.asarray(z, dtype=float)[pos][fr])),
+                                     control=optcontrol)
+            except (RuntimeError, ArithmeticError, np.linalg.LinAlgError, ValueError):
+                raise ValueError("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more "
+                                 "details on the optimization routines.") from None
+            if res["convergence"] not in (1, 2):
+                raise ValueError("Optimizer (ucminf::ucminf) did not achieve convergence (convergence = %d)."
+                                 % res["convergence"])
+            x = np.asarray(res["par"], dtype=float)[pos][fr]
+            no_grad = self.vccon is not None or self.nearpd
+            return embed(x), dict(converged=True, gnorm=np.nan if no_grad else float(np.max(np.abs(jac(x)))),
+                                  nfree=len(fr), optimizer="ucminf", engine="ucminf", convergence=res["convergence"],
+                                  message=res["message"], info=res["info"])
         from scipy import optimize
         if optimizer == "optim":
             if optmethod == "Nelder-Mead":
@@ -878,10 +900,6 @@ class MVLik:
             res = optimize.minimize(fun, x0, jac=jac, method="BFGS", options=dict(gtol=1e-9, maxiter=10000))
             x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
             engine = "scipy BFGS (stand-in for nlm)"
-        elif optimizer == "ucminf":
-            res = optimize.minimize(fun, x0, jac=jac, method="BFGS", options=dict(gtol=1e-9, maxiter=10000))
-            x, ok = res.x, bool(res.success) or float(np.max(np.abs(jac(res.x)))) < 1e-5
-            engine = "scipy BFGS (stand-in for ucminf)"
         elif optimizer == "optimParallel":
             res = optimize.minimize(fun, x0, jac=jac, method="L-BFGS-B",
                                     options=dict(ftol=1e-15, gtol=1e-10, maxiter=10000, maxfun=100000))
